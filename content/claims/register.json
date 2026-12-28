@@ -89868,6 +89868,121 @@
       "owner": "Project review: home page words",
       "status": "pending-ben",
       "withdrawWhen": "The page, the service named or the behaviour described changes."
+    },
+    {
+      "id": "CLM-429-288",
+      "wording": "On a compatible Fire tablet, an Amazon Kids child profile gives your child access to books, games and videos you make available.",
+      "sources": [
+        "lib/member/data/app-guides.json"
+      ],
+      "surfaces": [
+        "/library/platforms/amazon-kids"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra run-28-dec R58 J01-3 (W21.2), Astra's words. Replaces: It is often the default route to books, games and video on a first tablet. Source: https://www.amazon.co.uk/gp/help/customer/display.html?nodeId=GHRVRLACAYKJXF7Y (What Is Amazon Kids?). Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings as at 28 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: members' app guides, Astra 28 Dec fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-429-289",
+      "wording": "The family organiser and anyone designated as a parent or guardian receive requests. Agree which adult will respond and what questions to ask before approving one. Use Apple’s guide to check which devices and requests are covered.",
+      "sources": [
+        "lib/member/data/app-guides.json"
+      ],
+      "surfaces": [
+        "/library/platforms/apple-ask-to-buy"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra run-28-dec R58 J01-4 (W22.1), Astra's words. Apple: the notification is sent to the organiser and any parent/guardian in the Family Sharing group (https://support.apple.com/en-gb/105055, read 28 Dec 2026). Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings as at 28 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: members' app guides, Astra 28 Dec fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-429-290",
+      "wording": "Read the parent guidance for the exact title. Agree which teams or clubs your child may join and check who can add other players. Plan for purchases through the device’s store and the Supercell Store.",
+      "sources": [
+        "lib/member/data/app-guides.json"
+      ],
+      "surfaces": [
+        "/library/platforms/supercell-games"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra run-28-dec R59 J01-2 (W11.1), Astra's words. Sources: https://support.supercell.com/brawl-stars/en/articles/clubs-and-club-roles-3.html and https://supercell.com/en/parents/. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings as at 28 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: members' app guides, Astra 28 Dec fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-429-291",
+      "wording": "Official: [Nintendo Switch and Nintendo Switch 2 parental controls](https://www.nintendo.com/en-gb/Support/Parental-Controls/Parents-642522.html).",
+      "sources": [
+        "content/platforms/game-consoles.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/game-consoles"
+      ],
+      "kind": "sources",
+      "evidence": "Astra run-28-dec R59 J01-1 (W2.1), Astra's words and link. The old address returned 404; the linked Nintendo UK parents' page opened on 28 Dec 2026. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings as at 28 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: members' app guides, Astra 28 Dec fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-429-292",
+      "wording": "Supervision is for teens aged 13 to 17 and an eligible parent or guardian. Both must agree. Only one parent or guardian can supervise each account at a time.",
+      "sources": [
+        "lib/first-phone/facts.ts"
+      ],
+      "surfaces": [
+        "/start",
+        "/plan",
+        "/sample",
+        "/library/first-phone"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra run-28-dec R55 J01-1 (W7.11), Astra's words. Sources: https://help.instagram.com/472274307935829, https://help.instagram.com/26331837296464331/ and https://familycenter.meta.com/uk/supervision. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings as at 28 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: members' app guides, Astra 28 Dec fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-429-293",
+      "wording": "Filters for Chrome, Google Search and Google Play. On an iPhone, website filters can work while your child is signed in to Chrome with their supervised account. They don’t apply if your child signs out or uses another browser.",
+      "sources": [
+        "features/monitoring-apps/tools.ts"
+      ],
+      "surfaces": [
+        "/library/x/monitoring-apps"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra run-28-dec R57 J01-1 (W9.14), Astra's words for the second and third sentences. Sources: https://support.google.com/families/answer/7087030?hl=en-GB and https://support.google.com/families/answer/9037996?hl=en-GB. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings as at 28 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: members' app guides, Astra 28 Dec fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-429-294",
+      "wording": "On Windows, Android, iPhone and iPad. For web monitoring on iPhone and iPad, use Norton Family’s browser. Norton recommends it on Android too. Search and YouTube reports need Norton’s browser on mobile or its browser extension on Windows.",
+      "sources": [
+        "features/monitoring-apps/tools.ts"
+      ],
+      "surfaces": [
+        "/library/x/monitoring-apps"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra run-28-dec R57 J01-2 (W9.22), Astra's words after the first sentence. Sources: https://support.norton.com/sp/en/gb/manage-my-account/current/solutions/v116875818 and https://uk.norton.com/products/norton-family. Ben has not checked it yet.",
+      "scope": "Guide copy describing third-party settings as at 28 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: members' app guides, Astra 28 Dec fixes",
+      "status": "pending-ben",
+      "withdrawWhen": "The platform changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
     }
   ]
 }

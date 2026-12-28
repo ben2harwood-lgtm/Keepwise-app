@@ -88,7 +88,7 @@ export const tools: Tool[] = [
     needs: {
       time: { status: "part", text: "On supervised devices. Time limits don’t apply on an iPhone." },
       apps: { status: "part", text: "On supervised devices. App controls don’t apply on an iPhone." },
-      web: { status: "part", text: "Filters for Chrome, Google Search and Google Play. Chrome limits don’t apply on an iPhone." },
+      web: { status: "part", text: "Filters for Chrome, Google Search and Google Play. On an iPhone, website filters can work while your child is signed in to Chrome with their supervised account. They don’t apply if your child signs out or uses another browser." },
       location: { status: "part", text: "For their Android device only." },
       messages: { status: "no", text: "Google says you can’t read emails or messages, or listen to calls. You can manage who they call and text in some apps." },
     },
@@ -143,7 +143,7 @@ export const tools: Tool[] = [
     needs: {
       time: { status: "yes", text: "On Windows, Android, iPhone and iPad." },
       apps: { status: "part", text: "On Android and Windows, not on iPhone or iPad." },
-      web: { status: "yes", text: "On Windows, Android, iPhone and iPad. On phones, Norton suggests using its own browser." },
+      web: { status: "yes", text: "On Windows, Android, iPhone and iPad. For web monitoring on iPhone and iPad, use Norton Family’s browser. Norton recommends it on Android too. Search and YouTube reports need Norton’s browser on mobile or its browser extension on Windows." },
       location: { status: "yes", text: "An approximate location for your child’s device." },
       messages: { status: "no", text: "Norton says text message supervision is currently switched off." },
     },
