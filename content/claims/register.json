@@ -82365,7 +82365,7 @@
     },
     {
       "id": "CLM-366-979",
-      "wording": "Phone missing? Lock it remotely if you can and contact your mobile provider straight away. Contact every bank, card issuer and payment provider linked to the phone or its number straight away. Report any card lost with it too. Account taken over? Recover it, secure it, warn your contacts and check for money taken.",
+      "wording": "Phone missing? Lock it remotely if you can and contact your mobile provider straight away. Contact every bank or other financial provider linked to the phone or its number straight away, even if it only sends you codes. Report any card lost with it too. Account taken over? Recover it, secure it, warn your contacts and check for money taken.",
       "sources": [
         "content/guides/hacked-account-or-lost-phone.mdx"
       ],
@@ -82373,7 +82373,7 @@
         "/guides/hacked-account-or-lost-phone"
       ],
       "kind": "boundary",
-      "evidence": "Added 27 Dec 2026: Astra R26 W2.1 J01-1 (blocker): guide summary, also shown on /guides (https://www.met.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/mobile-phone-advice/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Changed 28 Dec 2026 after Astra roll-12 (Q04, Q09, Q11, Q12, Q16) and the emergency thread's shared item 0 (999 or 101, 28 December): new words are pending Ben's sign-off.",
+      "evidence": "Added 27 Dec 2026: Astra R26 W2.1 J01-1 (blocker): guide summary, also shown on /guides (https://www.met.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/mobile-phone-advice/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Changed 28 Dec 2026 after Astra roll-12 (Q04, Q09, Q11, Q12, Q16) and the emergency thread's shared item 0 (999 or 101, 28 December): new words are pending Ben's sign-off. Reworded 28 Dec 2026 after Astra roll-17 Q02: Astra's words for the financial provider sentence, the same as shared item 10. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "UK reporting and help routes as at 27 December 2026. Not legal advice.",
       "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
@@ -89900,6 +89900,22 @@
       "owner": "Project review: home page words",
       "status": "pending-ben",
       "withdrawWhen": "The page, the service named or the behaviour described changes."
+    },
+    {
+      "id": "CLM-366-988",
+      "wording": "Did they ring you on a landline? Hang up. Use a different phone line if you can. If you call your child on the same landline, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes after hanging up, because the scammer may still be connected.",
+      "sources": [
+        "content/guides/hi-mum-texts.mdx"
+      ],
+      "surfaces": [
+        "/guides/hi-mum-texts"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 28 Dec 2026: rolling shared-words.md item 5, variant for calling your child back on the landline (emergency thread, 28 Dec 09:13), after a fresh reader found the bank-only wording left that call unchecked. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 28 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
     }
   ]
 }
