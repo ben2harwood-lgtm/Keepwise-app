@@ -774,6 +774,15 @@ extension ShareDeliveryTests {
         XCTAssertEqual(lost.take(newestRequest: "A"), false)
     }
 
+    /// Review of 1ff5cc40f (blocker): a share lost, then the account changes (StoreRulesPlugin.accountChanged calls
+    /// dropWaitingShare). The lost share's "couldn't check" note must not show on the next account's Home.
+    func testAnAccountChangeForgetsALostShareSoItsNoteNeverReachesTheNextAccount() {
+        let bridge = KeepWiseBridgeViewController()
+        bridge.lostShare.lost("A", text: false)
+        bridge.dropWaitingShare()
+        XCTAssertNil(bridge.lostShare.take(newestRequest: "A"), "no note for the next account, though A is still the newest request")
+    }
+
     func testOnlyThePlainHomeReportsIt() {
         let start = URL(string: "capacitor://localhost")!
         XCTAssertTrue(CheckerPage.isPlainHome(URL(string: "capacitor://localhost/index.html"), start: start))

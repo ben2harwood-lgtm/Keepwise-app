@@ -30,7 +30,8 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     /// Whether the newest share is text (typed or shared), for the right "couldn't check" note.
     private var shareIsText = false
     /// Q03: a share lost before the checker was ready (ShareDelivery.Outcome.lost), reported once on the next Home.
-    private var lostShare = LostShare()
+    /// Not private so AppTests can see an account change forget it.
+    var lostShare = LostShare()
     let rules = StoreRulesPlugin()
     private var urlObserver: NSKeyValueObservation?
     /// N6: sits in front of Capacitor's navigation delegate to see failed or stalled loads of the site.
@@ -197,7 +198,12 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         // Back from the background: a picture that missed its deadline is dropped, never delivered late.
         guard ready, let webView, site != nil else { return }
         if delivery.resumed(now: ShareClock.now()) == .failed { stopPolling(); shareFailed(webView) }
-        reportLostShare(webView)
+        // A lost share's note waits until the sign-in cookies have been read: if the account changed while away,
+        // dropWaitingShare forgets it first, so it never reaches the next account.
+        rules.readSignIn(webView.configuration.websiteDataStore.httpCookieStore) { [weak self, weak webView] in
+            guard let self, let webView else { return }
+            self.reportLostShare(webView)
+        }
         if failedWhileAway {
             failedWhileAway = false
             cancelWaitingHandOver(webView)
@@ -315,6 +321,8 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     func dropWaitingShare() {
         SharedInbox.discard()
         SharedImageInbox.discard()
+        // A lost share's "couldn't check" note goes too: the next Home is the new account's.
+        lostShare = LostShare()
         guard let webView else { return }
         cancelWaitingHandOver(webView)
         if let site, CheckerPage.matches(webView.url, site: site, needFragment: false),
