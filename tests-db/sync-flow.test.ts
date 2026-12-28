@@ -13,7 +13,7 @@ import {
   checkDigits, forget, importHouseholdKey, keyFingerprint, makeDeviceKeys, makeHouseholdKey, openRecord, safetyCode, verifyKeyLink,
   sealKeyLink, sealRecord, unwrapForDevice, wrapForDevice, type DeviceKeys,
 } from "../lib/sync/crypto";
-import { contents, readContents, type RosterEntry } from "../lib/sync/client";
+import { contents, newInviteCode, readContents, type RosterEntry } from "../lib/sync/client";
 import { handleSync, readSyncRequest } from "../lib/sync/server";
 import { mergeHousehold, type SyncedHousehold } from "../lib/sync/merge";
 import { markDone, splitHousehold, startMap, tagEveryone, updatePerson, type HouseholdMap } from "../lib/household/state";
@@ -73,7 +73,12 @@ describe("encrypted household sync, two adults", () => {
     await send(a.user, { action: "create", household, device: a.id, publicKey: a.keys.publicKey, wrapped, ...sealed, recovery: null, recoveryCheck: null });
 
     // A invites B. B joins with a fresh key pair and is pending, with nothing to read.
-    const { token } = await send(a.user, { action: "invite", device: a.id });
+    // The browser makes the code and sends only its hash; the server keeps no code and returns none.
+    const { token, tokenHash } = await newInviteCode();
+    const invited = await send(a.user, { action: "invite", device: a.id, tokenHash });
+    expect(Object.keys(invited)).toEqual(["expires"]);
+    expect(JSON.stringify(invited)).not.toContain(token);
+    await expect(send(a.user, { action: "invite", device: a.id })).rejects.toThrow("refused shape: invite");
     const bKeys = await makeDeviceKeys(); const bUser = await adult();
     const joined = await send(bUser, { action: "join", token, publicKey: bKeys.publicKey }, false);
     const b: Device = { user: bUser, id: joined.device, keys: bKeys };

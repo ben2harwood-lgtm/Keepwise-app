@@ -62,3 +62,29 @@ describe("corrected sheet words", () => {
     expect(JSON.stringify(toolPrint(item, { ...toolDefaults(item), handover: "none" }))).toContain("No direct contact between the adults.");
   });
 });
+
+describe("the sheet's intro line (rehearsal 2, B3 item 3)", () => {
+  const SEVEN = ["screen-routine", "new-app-decision", "first-device-decision", "ai-homework-agreement", "independence-review",
+    "gaming-spending", "caregiver-sheet"];
+  const NEW = "Your wording, based on the choices shown above. Come back to it together.";
+  const OLD = "Draft wording based on the choices shown above. Come back to it together.";
+  beforeEach(() => { member.ready = true; member.readError = false; });
+
+  it("covers exactly the seven sheet tools", () => expect([...sheets].sort()).toEqual([...SEVEN].sort()));
+
+  it.each(SEVEN)("%s: keeps the earlier line while CLM-424-187 waits (group tool-sheet closed)", (id) => {
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times");
+    const html = render(id);
+    expect(html).toContain(OLD);
+    expect(html).not.toContain(NEW);
+    vi.unstubAllEnvs();
+  });
+
+  it.each(SEVEN)("%s: shows the new line once the group is open", (id) => {
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "tool-sheet");
+    const html = render(id);
+    expect(html).toContain(NEW);
+    expect(html).not.toContain("Draft wording");
+    vi.unstubAllEnvs();
+  });
+});

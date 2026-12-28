@@ -1,0 +1,22 @@
+/** Rehearsal 2, B3 item 3: the household sheet's new intro line is one pending row in its own closed group. */
+import { describe, expect, it } from "vitest";
+import { claims } from "../../content/claims/register.json";
+import { dashboardApprovals } from "../../lib/household/approval.mjs";
+
+describe("tool-sheet group", () => {
+  const row = claims.find((c) => c.id === "CLM-424-187")!;
+  it("is one pending row, owned by the group, sourced to MemberTool, on all seven tool pages", () => {
+    expect(row).toMatchObject({ owner: "KW-352/tool-sheet", status: "pending-ben", sources: ["components/MemberTool.tsx"],
+      wording: "Your wording, based on the choices shown above. Come back to it together." });
+    expect(row.surfaces).toHaveLength(7);
+    expect(claims.filter((c) => c.owner === "KW-352/tool-sheet")).toHaveLength(1);
+  });
+  it("stays closed in an ordinary build until Ben signs it", () => {
+    expect(dashboardApprovals().split(",")).not.toContain("tool-sheet");
+  });
+  it("opens with a signed, dated row", () => {
+    const signed = claims.map((c) => c.id === "CLM-424-187" ? { ...c, status: "approved", approvedBy: "Ben", approvedOn: "2026-12-28",
+      editor: "test", editedOn: "2026-12-28" } : c);
+    expect(dashboardApprovals(signed, "2026-12-29").split(",")).toContain("tool-sheet");
+  });
+});

@@ -473,7 +473,9 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept, mar
       className="button button-secondary" aria-haspopup="dialog" disabled={!ready} onClick={() => { setFrom("clear"); askToClear("map"); }}>Clear only the household map</button>}
   </>;
   // Unfolded, the section itself answers links to #keep-a-copy (the menu, lessons, practice); folded, its fold does.
-  const copySection = <section id={folded ? undefined : "keep-a-copy"} className="no-print"><span id="backup" /><h2>Download and restore</h2>
+  // Folded, the fold's own heading ("Keep a copy of your saved plan") names this part, so no second heading sits straight
+  // under it, and nothing in a closed fold reads as a heading with no text after it (rehearsal 2, B3 item 5).
+  const copySection = <section id={folded ? undefined : "keep-a-copy"} className="no-print"><span id="backup" />{!folded && <h2>Download and restore</h2>}
       <p>{folded ? COPY_HOLDS : "A download includes first-phone answers, dated set-up ticks, completed lessons, tool choices and fictional branch choices."} Restoring replaces those saved choices in this browser. Keep your download somewhere private. Signing out hides saved choices and tries to clear them from this browser. Files you have downloaded stay on your device. Only this account can restore a new household download here.</p>
       {schema.sliceReaders && <p>{slices.length > 0
         ? folded ? alsoIncludes(slices) : `The download also includes saved choices for ${slices.map((slug) => slug.replace(/-/g, " ")).join(", ")}.`
@@ -649,7 +651,8 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept, mar
       <p><Link prefetch={false} href="/library/whats-changing">{folded ? UPDATES_LINK : "Match source consultations to your saved first-phone choices"}</Link></p>
     </section>
     {folded ? <>
-      <Fold id="keep-a-copy" title="Keep a copy of your saved plan" hint="Download it, or bring it to a new phone or browser.">{copySection}</Fold>
+      {/* Everything in it is for the screen (download, restore), so the fold isn't printed as a heading over nothing. */}
+      <Fold id="keep-a-copy" className="no-print" title="Keep a copy of your saved plan" hint="Download it, or bring it to a new phone or browser.">{copySection}</Fold>
       <Fold id="clear-everything" title={approved("clear-scope") ? CLEAR_SCOPE.title : "Clear everything saved in this browser"} hint="Your account and membership stay.">
         {approved("clear-scope") && <p>{CLEAR_SCOPE.not}</p>}
         <div className="no-print" style={{ display: "flex", flexWrap: "wrap", gap: "1rem" }}>{clearButtons}</div>
