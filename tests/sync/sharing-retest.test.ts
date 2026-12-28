@@ -17,7 +17,9 @@ import { readSyncRequest, type SyncRequest } from "../../lib/sync/server";
 
 const schema = { ...getMemberSchema(), sliceReaders };
 const day = "2026-12-09";
-const original = startMap({ adults: [], children: ["11-12"], older: [] }, day);
+// A plan from before anyone on it had a tag (startMap now gives the adult who makes it one).
+const started = startMap({ adults: [], children: ["11-12"], older: [] }, day);
+const original: typeof started = { ...started, people: started.people.map(person => { const { k: _, ...rest } = person; return rest; }) };
 
 // Switch only between completed client calls. Each browser keeps its own keys and member record.
 function browser() {

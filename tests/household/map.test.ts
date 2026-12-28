@@ -84,9 +84,10 @@ describe("household map record", () => {
   });
 
   it("confirms an unchanged age band for another year", () => {
-    const map = confirmBand(family(), "p3", "2027-12-08");
+    const before = family();
+    const map = confirmBand(before, "p3", "2027-12-08");
     expect(map.people[2].bandOn).toBe("2027-12-08");
-    expect(confirmBand(family(), "p2", "2027-12-08").people[1]).toEqual(family().people[1]);
+    expect(confirmBand(before, "p2", "2027-12-08").people[1]).toEqual(before.people[1]);
   });
 
   it("caps the household and forgets a removed person everywhere", () => {

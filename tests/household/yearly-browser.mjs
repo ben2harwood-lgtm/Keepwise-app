@@ -93,7 +93,7 @@ try {
     await card.getByRole("checkbox").first().waitFor();
     await page.waitForFunction(() => document.querySelectorAll("section[aria-labelledby=check-in] input:checked").length === 2);
     const kept = JSON.parse(await page.evaluate(k => localStorage.getItem(k), TICKS));
-    assert.deepEqual(Object.keys(kept).sort(), ["day", "done", "first", "kids", "open", "since", "v"]);
+    assert.deepEqual(Object.keys(kept).sort(), ["day", "done", "first", "kids", "open", "plan", "rev", "since", "v"]);
     assert.doesNotMatch(await page.evaluate(() => localStorage.getItem("member:slices:v2")), /"changed"|"phones"/);
     // Finishing with the age group unanswered still finishes, and says so on screen with the focus there.
     const before = await page.evaluate(() => localStorage.getItem("member:slices:v2"));
@@ -237,7 +237,7 @@ try {
       const slices = JSON.parse(localStorage.getItem("member:slices:v2"));
       slices["household-map"].checkIns.push("2028-01-02");
       localStorage.setItem("member:slices:v2", JSON.stringify(slices));
-      localStorage.setItem(k, JSON.stringify({ v: 2, since: "2028-01-02", first: false, day: "2028-01-02", open: true, done: ["ai"], kids: [] }));
+      localStorage.setItem(k, JSON.stringify({ v: 3, plan: slices["household-map"].people[0].k, rev: "1", since: "2028-01-02", first: false, day: "2028-01-02", open: true, done: ["ai"], kids: [] }));
     }, TICKS);
     await card.getByRole("checkbox").last().click();
     await seen("A newer check-in has started. We’ve kept its ticks. Check the latest check-in before trying again.");
@@ -298,7 +298,7 @@ try {
     // Old ticks that won't delete are reported. Days later on the same page the delete works, so the message goes with them.
     const jam = on => page.evaluate(([k, on]) => { const remove = window.remove ??= Storage.prototype.removeItem;
       Storage.prototype.removeItem = function (key) { if (on && key === k) throw new Error("stuck"); return remove.call(this, key); }; }, [TICKS, on]);
-    await page.evaluate(k => localStorage.setItem(k, JSON.stringify({ v: 2, since: "2027-12-20", first: false, day: "2027-11-01", open: true, done: ["ai"], kids: [] })), TICKS);
+    await page.evaluate(k => localStorage.setItem(k, JSON.stringify({ v: 3, plan: JSON.parse(localStorage.getItem("member:slices:v2"))["household-map"].people[0].k, rev: "1", since: "2027-12-20", first: false, day: "2027-11-01", open: true, done: ["ai"], kids: [] })), TICKS);
     await page.addInitScript(k => { if (!sessionStorage.getItem("jam")) return; const remove = window.remove = Storage.prototype.removeItem;
       Storage.prototype.removeItem = function (key) { if (key === k) throw new Error("stuck"); return remove.call(this, key); }; }, TICKS);
     await page.evaluate(() => sessionStorage.setItem("jam", "1"));
@@ -325,9 +325,51 @@ try {
     await jam(false);
     await page.evaluate(() => window.seed([], "2028-01-04"));
     await page.waitForFunction(k => localStorage.getItem(k) === null, TICKS);
-    await card.getByRole("checkbox").first().waitFor();
-    await page.waitForFunction(() => !document.querySelector("section[aria-labelledby=check-in] input:checked"));
+    await start.click();
+    assert.equal(await card.locator("input:checked").count(), 0);
     await page.clock.setFixedTime(new Date("2028-01-02T18:00:00Z"));
+    // Ticks dated later than this device's day: said once, and neither shown nor touched until the dates agree.
+    await page.evaluate(k => { localStorage.removeItem(k); window.seed(["2027-10-03", "2027-12-20"]); }, TICKS);
+    await page.clock.setFixedTime(new Date("2028-01-06T18:00:00Z"));
+    await page.reload();
+    await start.click();
+    await card.getByRole("checkbox").first().check();
+    await page.waitForFunction(k => localStorage.getItem(k) !== null, TICKS);
+    const ahead = await page.evaluate(k => localStorage.getItem(k), TICKS);
+    await page.clock.setFixedTime(new Date("2028-01-02T18:00:00Z"));
+    await page.reload();
+    await start.click();
+    await card.getByText("Your saved ticks are dated later than today, so we’ve left them alone. Check your device’s date and time. If they’re right, you can clear these ticks.").waitFor();
+    assert.equal(await card.getByRole("checkbox").count(), 0);
+    await fits(); await picture("ticks-ahead", card);
+    assert.equal(await page.evaluate(k => localStorage.getItem(k), TICKS), ahead);
+    await page.clock.setFixedTime(new Date("2028-01-06T18:00:00Z"));
+    await page.reload();
+    await card.locator("input:checked").waitFor();
+    // While one step is still being saved it can't be changed again, and the check-in can't be finished.
+    await page.evaluate(k => { navigator.locks.request(k, () => new Promise(done => { window.letGo = done; })); }, TICKS);
+    const slow = card.getByRole("checkbox").nth(1);
+    await slow.click();
+    await slow.click({ force: true });
+    assert.equal(await slow.isChecked(), true);
+    assert.equal(await slow.getAttribute("aria-disabled"), "true");
+    assert.equal(await card.getByRole("button", { name: "Finish check-in" }).isDisabled(), true);
+    // Going to another app and back puts the card up again. It still knows the save isn't over.
+    await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+    await page.waitForTimeout(300);
+    assert.equal(await slow.isChecked(), true);
+    assert.equal(await card.getByRole("button", { name: "Finish check-in" }).isDisabled(), true);
+    await page.evaluate(() => window.letGo());
+    await page.waitForFunction(k => JSON.parse(localStorage.getItem(k)).done.length === 2, TICKS);
+    await page.waitForFunction(() => !document.querySelector("#check-in-finish").disabled);
+    assert.equal(await slow.isChecked(), true);
+    // If the date was wrong when they were ticked, the adult can clear them.
+    await page.clock.setFixedTime(new Date("2028-01-02T18:00:00Z"));
+    await page.reload();
+    await start.click();
+    await card.getByRole("button", { name: "Clear my ticks" }).click();
+    await card.getByRole("checkbox").first().waitFor();
+    assert.equal(await page.evaluate(k => localStorage.getItem(k), TICKS), null);
     // Another child with a phone in place of the one whose phone was reviewed: that step is asked again.
     await page.clock.setFixedTime(new Date("2028-01-02T18:00:00Z"));
     await page.evaluate(() => window.seed());

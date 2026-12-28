@@ -4,7 +4,7 @@ import React, { useEffect, useState, type ReactNode } from "react";
 import { downloadCalendarReminder } from "../../features/calendar-reminders/download";
 import { AGE_BAND_LABELS, PHONES } from "../../lib/household/catalogue";
 import { CHECK_IN_DAYS, bandsToConfirm, checkInState, rechecks, withdrawnGuide, yearlyCheckIn, type Plan } from "../../lib/household/plan";
-import { canTick, clearFinished, clearTicks, keepOpen, kidsChanged, loadTicks, openFor, phoneKids, saveAside, saveTick, saving, settled, tidyTicks, TICKS_KEY, type Cleared, type Step, type Ticks } from "../../lib/household/check-in-ticks";
+import { NOTHING, canTick, checkInId, clearFinished, clearTicks, keepOpen, kidsChanged, loadTicks, openFor, phoneKids, saveAside, saveTick, saving, savingSteps, settled, tidyTicks, TICKS_KEY, type Cleared, type Loaded, type Step } from "../../lib/household/check-in-ticks";
 import { approved } from "../../lib/household/copy";
 import { addDays, confirmBand, finishCheckIn, type HouseholdMap, type Person } from "../../lib/household/state";
 import { YEARLY as Y } from "../../lib/household/yearly-copy";
@@ -53,10 +53,10 @@ export function CheckIn({ map, plan, today, save, onEdit, onConfirmed }: {
   // Age groups are confirmed a year after they were set, often the day after this. Ask now, so it isn't a second visit.
   const bands = bandsToConfirm(map, yearly && showSteps ? addDays(today, CHECK_IN_DAYS) : today);
   const yearlyNext = fuller && yearlyCheckIn(map, state.dueOn);
-  const ticking = fuller && canTick();
   // What's stored, as last read. The screen shows nothing else, apart from a change in the moment it's being saved.
-  const [stored, setStored] = useState<{ ticks: Ticks | null; raw: string | null }>({ ticks: null, raw: null });
-  const [trying, setTrying] = useState<Partial<Record<Step, boolean>>>({});
+  const [stored, setStored] = useState<Loaded>(NOTHING);
+  const ticking = fuller && canTick() && !stored.ahead;
+  const [trying, setTrying] = useState<Partial<Record<Step, boolean>>>(savingSteps);
   const busy = Object.keys(trying).length > 0;
   const [unsaved, setUnsaved] = useState<Step[]>([]);
   const covered = phoneKids(map);
@@ -65,7 +65,7 @@ export function CheckIn({ map, plan, today, save, onEdit, onConfirmed }: {
   // A message about the ticks, and what its button tries again. `tidy`: old ticks the page couldn't delete by itself.
   const [problem, setProblem] = useState<{ text: string; retry?: () => Promise<Cleared>; tidy?: true } | null>(null);
   const [asking, setAsking] = useState(false);
-  const begun = `${map.madeOn} ${state.last ?? ""}`;
+  const begun = checkInId(map);
   function read() {
     const latest = loadTicks(map, today);
     setStored(latest);
@@ -78,8 +78,9 @@ export function CheckIn({ map, plan, today, save, onEdit, onConfirmed }: {
     setUnsaved([]);
     const saved = read();
     setOpen(openFor(map) ?? !!saved?.open);
-    // A save this card started before it was taken off the page and put back.
-    void saving().then(() => { if (!gone) read(); });
+    // A save started before this card was taken off the page and put back: still under way here until it's over.
+    setTrying(savingSteps());
+    void saving().then(() => { if (!gone) { read(); setTrying(savingSteps()); } });
     // Tried again for this day and check-in, so an earlier failure's message and button never outlast it.
     const tidy = () => tidyTicks(map, today);
     setProblem(now => now?.tidy ? null : now);
@@ -107,6 +108,8 @@ export function CheckIn({ map, plan, today, save, onEdit, onConfirmed }: {
     heading?.scrollIntoView({ block: "start" });
   });
   async function tick(step: Step, on: boolean) {
+    // One change to a step at a time. The box says so with aria-disabled: "disabled" would take the keyboard off it.
+    if (step in trying) return;
     setTrying(now => ({ ...now, [step]: on }));
     setUnsaved(now => now.filter(other => other !== step));
     setAsking(false);
@@ -116,6 +119,7 @@ export function CheckIn({ map, plan, today, save, onEdit, onConfirmed }: {
     read();
     setTrying(now => Object.fromEntries(Object.entries(now).filter(([other]) => other !== step)));
     setUnsaved(now => [...now.filter(other => other !== step), ...(result === "failed" ? [step] : [])]);
+    if (result === "ahead") toTop();
     if (result === "older" || result === "children") {
       // Another window has changed the plan. The tick is let go, and the latest plan is shown.
       setProblem({ text: result === "older" ? Y.newer : Y.kidsChanged });
@@ -136,7 +140,7 @@ export function CheckIn({ map, plan, today, save, onEdit, onConfirmed }: {
     className={`button button-secondary ${styles.button} ${styles.noPrint}`} onClick={() => void clear(attempt, text)}>{Y.clear}</button>;
   const done = (step: Step, title: string): ReactNode => ticking && <div className={styles.noPrint}>
     <label className={styles.tick}>
-      <input type="checkbox" aria-label={`${Y.done}: ${title}`} checked={ticked(step)} onChange={event => void tick(step, event.target.checked)} />{Y.done}
+      <input type="checkbox" aria-label={`${Y.done}: ${title}`} checked={ticked(step)} aria-disabled={step in trying || undefined} onChange={event => void tick(step, event.target.checked)} />{Y.done}
     </label>
     {unsaved.includes(step) && <p role="alert" className={styles.small} style={{ margin: 0 }}>{Y.unsaved}</p>}
     {step === "phones" && kidsChanged(stored.ticks, covered) && <p className={styles.small} style={{ margin: 0 }}>{Y.kidsChanged}</p>}
@@ -181,7 +185,7 @@ export function CheckIn({ map, plan, today, save, onEdit, onConfirmed }: {
     setFinishedOn(today);
     if (!fuller) return;
     keepOpen(map, false);
-    setStored({ ticks: null, raw: null });
+    setStored(NOTHING);
     setUnsaved([]);
     setProblem(null);
     const attempt = () => clearFinished(map);
@@ -220,6 +224,7 @@ export function CheckIn({ map, plan, today, save, onEdit, onConfirmed }: {
       {fuller && <>
         <p>{beforeNumber}<a href="tel:999">999</a>{afterNumber} {Y.told} <Link href="/emergency">{Y.help}</Link></p>
         {ticking && <p className={`${styles.small} ${styles.noPrint}`}>{Y.ticks}</p>}
+        {stored.ahead && <p role="status" className={`${styles.small} ${styles.noPrint}`}>{Y.ticksAhead}</p>}
       </>}
       <ol className={styles.week}>
         <li className={styles.task}>
@@ -271,7 +276,7 @@ export function CheckIn({ map, plan, today, save, onEdit, onConfirmed }: {
       </div> : <div className={`${styles.actions} ${styles.noPrint}`}>
         <button type="button" id="check-in-finish" className={`button button-primary ${styles.button}`} disabled={busy} onClick={() => finish()}>{fuller ? Y.finish : "We’ve done our check-in"}</button>
         {!state.due && <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => { show(false); setAside(true); void saveAside(map, today).then(read); }}>Not now</button>}
-        {fuller && !!stored.ticks && !problem?.retry && clearButton(() => clearTicks(stored.raw), Y.notCleared)}
+        {fuller && (!!stored.ticks || stored.ahead) && !problem?.retry && clearButton(() => clearTicks(stored.raw), Y.notCleared)}
       </div>}
     </>}
     <p role="status" aria-live="polite" className={styles.small} style={{ marginBottom: 0 }}>{note || (!fuller && recorded ? nextLine : "")}</p>

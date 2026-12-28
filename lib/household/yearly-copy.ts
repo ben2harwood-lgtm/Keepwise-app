@@ -27,6 +27,7 @@ export const YEARLY = {
   changedTicks: "Your ticks have changed in another window. We’ve kept the newer ticks. Check them before clearing anything.",
   newer: "A newer check-in has started. We’ve kept its ticks. Check the latest check-in before trying again.",
   datedLater: "Your last check-in is dated later than today. Check your device’s date and time before finishing. Your saved dates haven’t changed.",
+  ticksAhead: "Your saved ticks are dated later than today, so we’ve left them alone. Check your device’s date and time. If they’re right, you can clear these ticks.",
   kidsChanged: "The children with phones have changed. Review this step again.",
   finish: "Finish check-in",
   confirm: "Some steps aren’t ticked. Finish anyway? We’ll try to clear this check-in’s ticks.",
