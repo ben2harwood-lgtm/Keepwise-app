@@ -19,6 +19,8 @@ const readReview = (input: unknown) => {
   return input.choice === "later" || input.choice === "today" ? { choice: input.choice } : null;
 };
 const schema: MemberSchema = { ...legacySchema, sliceReaders: { "review-plan": readReview } };
+/** Waits its turn where there are Web Locks (every current browser, and Node 24 on CI), and is done at once where there are none. */
+const change = async (make: Parameters<typeof updateMember>[1]) => updateMember(schema, make);
 const day = "2026-11-27";
 const fixture = {
   version: 1,
@@ -121,14 +123,14 @@ describe("existing browser records and optional v2 slices", () => {
     expect(setItem).not.toHaveBeenCalled();
   });
 
-  it("preserves new slices when launch-mode pages read, update, export or restore old records", () => {
+  it("preserves new slices when launch-mode pages read, update, export or restore old records", async () => {
     restoreBackup(parseBackup(sliced(today), schema)!, schema);
     expect(JSON.parse(store.get(MEMBER_KEY)!)).toEqual(fixture.member);
     const slices = store.get(MEMBER_SLICES_KEY);
     getItem.mockClear();
     expect(readBackup(legacySchema)).toEqual(fixture);
     expect(getItem).not.toHaveBeenCalledWith(MEMBER_SLICES_KEY);
-    updateMember(legacySchema, (member) => ({ ...member, practice: {} }));
+    await updateMember(legacySchema, (member) => ({ ...member, practice: {} }));
     expect(readMember(schema)).toEqual({ ...sliced(today).member, practice: {} });
     restoreBackup(emptyBackup(), legacySchema);
     expect(store.get(MEMBER_SLICES_KEY)).toBe(slices);
@@ -162,11 +164,11 @@ describe("existing browser records and optional v2 slices", () => {
     vi.runAllTimers();
   });
 
-  it("makes unknown retired slices recoverable with explicit clear and refuses writes beforehand", () => {
+  it("makes unknown retired slices recoverable with explicit clear and refuses writes beforehand", async () => {
     const stored = JSON.stringify({ retired: { choice: "later" } });
     store.set(MEMBER_SLICES_KEY, stored);
     expect(() => readMember(schema)).toThrow("Invalid saved choices");
-    expect(() => updateMember(schema, (member) => member)).toThrow("Invalid saved choices");
+    await expect(change((member) => member)).rejects.toThrow("Invalid saved choices");
     expect(readBackup(legacySchema)).toEqual(emptyBackup());
     expect(store.get(MEMBER_SLICES_KEY)).toBe(stored);
     expect(setItem).not.toHaveBeenCalled();
@@ -174,7 +176,7 @@ describe("existing browser records and optional v2 slices", () => {
     expect(readBackup(schema)).toEqual(emptyBackup(schema));
   });
 
-  it("rejects invalid restore and rolled-back writes restore prior legacy and slice bytes", () => {
+  it("rejects invalid restore and rolled-back writes restore prior legacy and slice bytes", async () => {
     restoreBackup(parseBackup(sliced(today), schema)!, schema);
     const previous = new Map(store);
     setItem.mockClear();
@@ -183,9 +185,9 @@ describe("existing browser records and optional v2 slices", () => {
     expect(setItem).not.toHaveBeenCalled();
     const set = setItem.getMockImplementation()!;
     setItem.mockImplementationOnce(set).mockImplementationOnce(() => { throw new Error("quota"); });
-    expect(() => updateMember(schema, (member) => member.version === 2
+    await expect(change((member) => member.version === 2
       ? { ...member, practice: {}, slices: { "review-plan": { choice: "later" } } }
-      : member)).toThrow("quota");
+      : member)).rejects.toThrow("quota");
     expect(store).toEqual(previous);
     setItem.mockImplementationOnce(set).mockImplementationOnce(set).mockImplementationOnce(() => { throw new Error("quota"); });
     const replacement = parseBackup(sliced({ "review-plan": { choice: "later" } }), schema)!;

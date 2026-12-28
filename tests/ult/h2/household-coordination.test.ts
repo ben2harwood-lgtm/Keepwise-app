@@ -94,21 +94,21 @@ describe("local household coordination", () => {
     }] })).toBeNull();
   });
 
-  it("round-trips through S2 export/import and clears only the coordination slice data", () => {
+  it("round-trips through S2 export/import and clears only the coordination slice data", async () => {
     const values = new Map<string, string>();
     vi.stubGlobal("window", { localStorage: {
       getItem: (key: string) => values.get(key) ?? null,
       setItem: (key: string, value: string) => values.set(key, value),
       removeItem: (key: string) => values.delete(key),
     } });
-    updateMember(schema, (member) => {
+    await updateMember(schema, (member) => {
       if (member.version !== 2) throw new Error("Expected member with slices");
       return edit({ ...member, slices: { ...member.slices, unrelated: "kept" } }, accept);
     });
     const exported = parseBackupFile(JSON.stringify(readBackup(schema)), schema);
     if (!exported) throw new Error("Expected an export");
     expect(saved(exported.member).history).toHaveLength(1);
-    updateMember(schema, (member) => edit(member, { type: "clear" }));
+    await updateMember(schema, (member) => edit(member, { type: "clear" }));
     const cleared = readMember(schema);
     expect(cleared.version === 2 && cleared.slices.unrelated).toBe("kept");
     expect(saved(cleared).history).toEqual([]);

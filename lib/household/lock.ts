@@ -16,5 +16,6 @@ export const canHoldHouseholdLock = (): boolean => lockManager() !== null;
 export function withHouseholdLock<T>(work: () => T): T | Promise<T> {
   const locks = lockManager();
   if (!locks) return work();
-  return locks.request(HOUSEHOLD_LOCK, { mode: "exclusive" }, () => work());
+  // async, so a throw is always a rejection: Node 24 (CI) never lets go of a lock whose callback throws at once. Browsers do.
+  return locks.request(HOUSEHOLD_LOCK, { mode: "exclusive" }, async () => work()) as Promise<T>;
 }

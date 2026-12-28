@@ -25,8 +25,9 @@ const choose = vi.fn(async () => "attach" as const);
 const signIn = (id: string) => openBrowser(async () => adult(id), choose);
 const signOut = () => { beginSignOut(); return openBrowser(async () => null, choose, true); };
 const keys = [MEMBER_KEY, MEMBER_SLICES_KEY, "member:other", "first-phone:choices:v1", "keepwise:first-phone:v1", "keepwise:course:v1"];
-function saveLesson() {
-  updateMember(schema, (member) => ({ ...member, lessons: { one: "2026-12-13" } }));
+// Waits its turn where there are Web Locks (every current browser, and Node 24 on CI), and is done at once where there are none.
+async function saveLesson() {
+  await updateMember(schema, (member) => ({ ...member, lessons: { one: "2026-12-13" } }));
 }
 
 // CI uses the same in-memory storage contract as the member tests. Run the same assertions
@@ -103,7 +104,7 @@ describe("shared browser", () => {
 
   it("locks other tabs immediately, and clears nothing for a sign-out whose answer never came (Q12 J01-6)", async () => {
     await signIn("a");
-    saveLesson();
+    await saveLesson();
     beginSignOut();
     expect(() => readBackup(schema)).toThrow();
     expect(window.localStorage.getItem(MEMBER_KEY)).not.toBeNull();
@@ -118,7 +119,7 @@ describe("shared browser", () => {
     let finish!: (account: ReturnType<typeof adult>) => void;
     const stale = openBrowser(() => new Promise((resolve) => { finish = resolve; }), choose);
     await signIn("b");
-    saveLesson();
+    await saveLesson();
     finish(adult("a"));
     await expect(stale).rejects.toThrow();
     expect(readBackup(schema).member.lessons.one).toBe("2026-12-13");
@@ -126,7 +127,7 @@ describe("shared browser", () => {
 
   it("holds on expiry or unavailable identity and only reopens for the same account", async () => {
     await signIn("a");
-    saveLesson();
+    await saveLesson();
     const saved = readBackup(schema);
     expect(await openBrowser(async () => null, choose)).toBe("expired");
     expect(() => readBackup(schema)).toThrow();
@@ -172,7 +173,7 @@ describe("shared browser", () => {
 
   it("keeps inaccessible records through unknown sharing and retries before another account can read", async () => {
     await signIn("a");
-    saveLesson();
+    await saveLesson();
     const before = window.localStorage.getItem(MEMBER_KEY);
     vi.spyOn(sync, "markClearedHere").mockResolvedValueOnce("unknown");
     await expect(signIn("b")).rejects.toThrow();
@@ -185,7 +186,7 @@ describe("shared browser", () => {
 
   it("marks before clearing a shared plan and removes the retained device copy", async () => {
     await signIn("a");
-    saveLesson();
+    await saveLesson();
     await new Promise<void>((resolve, reject) => {
       const open = indexedDB.open("keepwise-sync", 1);
       open.onupgradeneeded = () => open.result.createObjectStore("device");
@@ -210,7 +211,7 @@ describe("shared browser", () => {
 
   it("rejects retained downloads, stale previews and unbound files for another adult", async () => {
     await signIn("a");
-    saveLesson();
+    await saveLesson();
     const saved = readBackup(schema);
     const file = await sealBackup(saved);
     expect(file).not.toContain("2026-12-13");
@@ -233,12 +234,12 @@ describe("shared browser", () => {
     vi.stubGlobal("document", { createElement: () => link, body: { append: vi.fn() } });
     vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:x");
     vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});
-    saveLesson();
+    await saveLesson();
     const cleared = downloadBackup(readBackup(schema), schema);
     window.localStorage.removeItem(MEMBER_KEY);
     expect(await cleared).toBe("failed");
     expect(link.click).not.toHaveBeenCalled();
-    saveLesson();
+    await saveLesson();
     expect(await downloadBackup(readBackup(schema), schema)).toBe("started");
     expect(link.click).toHaveBeenCalledOnce();
   });
@@ -246,12 +247,12 @@ describe("shared browser", () => {
   it("refuses stale tabs and a session change during export", async () => {
     let id = "a";
     await openBrowser(async () => adult(id), choose);
-    saveLesson();
+    await saveLesson();
     id = "b";
     await expect(downloadBackup(readBackup(schema), schema)).rejects.toThrow();
     window.localStorage.setItem(OWNER_KEY, "b");
     expect(() => readBackup(schema)).toThrow();
-    expect(saveLesson).toThrow();
+    await expect(saveLesson()).rejects.toThrow();
   });
 });
 
@@ -275,10 +276,10 @@ it("excludes legacy helper lists and personal routines from both backup formats 
 
 describe("sign out everywhere", () => {
   const visit = (id: string | null) => openBrowser(async () => id ? adult(id) : null, choose);
-  const press = async () => { await signIn("a"); saveLesson(); beginSignOutEverywhere(); };
+  const press = async () => { await signIn("a"); await saveLesson(); beginSignOutEverywhere(); };
   it("locks the page at once, and clears this browser only once the server has confirmed this press (A06 J01-4)", async () => {
     await press();
-    expect(saveLesson).toThrow();
+    await expect(saveLesson()).rejects.toThrow();
     // The answer never arrived: hidden, but kept.
     expect(await visit(null)).toBe("expired");
     expect(window.localStorage.getItem(MEMBER_KEY)).not.toBeNull();
@@ -321,7 +322,7 @@ describe("sign out everywhere", () => {
 
 it("clears this browser when an account is deleted here, but not when a scheduled deletion ran without it", async () => {
   const saved = () => window.localStorage.getItem(MEMBER_KEY);
-  await signIn("a"); saveLesson();
+  await signIn("a"); await saveLesson();
   // The account has gone, but nobody was in this browser: it only looks like an ended session.
   expect(await openBrowser(async () => null, choose)).toBe("expired");
   expect(saved()).not.toBeNull();
@@ -337,7 +338,7 @@ it("clears this browser when an account is deleted here, but not when a schedule
   expect(window.sessionStorage.getItem(LEAVING_KEY)).toBeNull();
 });
 it("forgets a deletion the server refused, and never clears another adult's plan for it", async () => {
-  await signIn("a"); saveLesson();
+  await signIn("a"); await saveLesson();
   beginLeaving();
   refuse(true);
   await signIn("a"); // Refused: still signed in.

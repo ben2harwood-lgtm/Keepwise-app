@@ -66,7 +66,7 @@ it("keeps saving after the offline record would have ended", async () => {
   const asked = Date.now();
   await vi.advanceTimersByTimeAsync(20 * MINUTE);
   expect(() => checkMember()).not.toThrow();
-  updateMember(schema, member => ({ ...member, lessons: { one: "2027-02-08" } }));
+  await updateMember(schema, member => ({ ...member, lessons: { one: "2027-02-08" } }));
   expect(readMember(schema).lessons).toEqual({ one: "2027-02-08" });
   // The offline window starts again from this check.
   expect(record()).toMatchObject({ owner: "a", issued: asked, expires: asked + 7 * DAY });

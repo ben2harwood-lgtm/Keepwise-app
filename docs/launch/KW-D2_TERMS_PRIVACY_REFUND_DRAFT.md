@@ -212,7 +212,7 @@ Signing out here, deleting your account here or signing in with a different acco
 
 If your sign-in expires, or you sign out elsewhere, saved information can remain here. Deletion by email does not clear your devices. Files, printouts and device backups can also remain.
 
-Safari can remove saved website information after seven days of using Safari without interacting with KeepWise. Other browsers can remove saved information too. A valid household backup can help you restore your choices while you can still sign in to the same account. Keep the file somewhere private. [Confirm at build: once Founding Families invitations have opened, the page adds a section called “If you join as a Founding Family.”:
+Safari can remove saved website information after seven days of using Safari without clicking, tapping or typing on KeepWise. Simply opening the page or scrolling does not count. Other browsers can remove saved information too. A valid household backup can help you restore your choices while you can still sign in to the same account. Keep the file somewhere private. [Confirm at build: once Founding Families invitations have opened, the page adds a section called “If you join as a Founding Family.”:
 
 _Your free year._ Your invitation works once and expires 60 days after we make it. We store a coded version of an unused invitation. When you use it, we record when it was issued and used, your free year’s start and end dates, any early end and any reminder we send. We may keep a batch label without personal details. We use this to give you the free year under our agreement with you.
 

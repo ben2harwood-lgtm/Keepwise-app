@@ -26,7 +26,7 @@ describe("July browser progress and v2 backups", () => {
     expect(parsePhoneProgress(migrated, schema)).toEqual(migrated);
   });
 
-  it("saves the new slice and exports normalized progress without changing July bytes until explicit restore", () => {
+  it("saves the new slice and exports normalized progress without changing July bytes until explicit restore", async () => {
     const original = JSON.stringify(oldRecord);
     const values = new Map([[PROGRESS_KEY, original]]);
     const setItem = vi.fn((key: string, value: string) => { values.set(key, value); });
@@ -37,7 +37,7 @@ describe("July browser progress and v2 backups", () => {
     } });
     expect(readBackup(schema).progress).toEqual(migrated);
     expect(setItem).not.toHaveBeenCalled();
-    const member = updateMember(schema, (old) => old.version === 2
+    const member = await updateMember(schema, (old) => old.version === 2
       ? { ...old, slices: { "fixture-choice": "chosen" } } : old);
     expect(member).toMatchObject({ version: 2, slices: { "fixture-choice": "chosen" } });
     expect(values.get(MEMBER_SLICES_KEY)).toBe('{"fixture-choice":"chosen"}');

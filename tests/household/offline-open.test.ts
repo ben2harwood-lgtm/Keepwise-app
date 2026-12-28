@@ -41,7 +41,7 @@ afterEach(() => {
 
 it("reopens the same adult's plan offline in the app, without the download key", async () => {
   await openBrowser(async () => adult("a"), choose);
-  updateMember(schema, member => ({ ...member, lessons: { one: "2026-12-20" } }));
+  await updateMember(schema, member => ({ ...member, lessons: { one: "2026-12-20" } }));
   const pass = JSON.parse(window.localStorage.getItem(OFFLINE_KEY)!);
   expect(Object.keys(pass).sort()).toEqual(["expires", "issued", "owner", "seen"]);
   expect(pass.owner).toBe("a");
@@ -51,7 +51,7 @@ it("reopens the same adult's plan offline in the app, without the download key",
   expect(account).toMatchObject({ owner: "a", backup: "" });
   expect(window.localStorage.getItem(MEMBER_KEY)).toContain("2026-12-20");
   expect(() => checkMember()).not.toThrow();
-  updateMember(schema, member => ({ ...member, lessons: { one: "2026-12-21" } }));
+  await updateMember(schema, member => ({ ...member, lessons: { one: "2026-12-21" } }));
   expect(window.localStorage.getItem(MEMBER_KEY)).toContain("2026-12-21");
   await expect(verifyAccount()).rejects.toThrow(); // Backups need the server.
   expect(choose).not.toHaveBeenCalled();
