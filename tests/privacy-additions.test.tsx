@@ -80,7 +80,7 @@ describe("lines the outside check asked the privacy notice to add", () => {
     vi.stubEnv("KEEPWISE_PWA", "1");
     try {
       for (const accounts of [true, false]) expect(has(await notice(ids, { accounts }), NOTICE_ADDITIONS.offlineGuides.id)).toBe(true);
-      expect(has(await notice([]), NOTICE_ADDITIONS.offlineGuides.id)).toBe(false);
+      expect(has(await notice([], { waiting: true }), NOTICE_ADDITIONS.offlineGuides.id)).toBe(false);
     } finally { vi.unstubAllEnvs(); }
   });
 
