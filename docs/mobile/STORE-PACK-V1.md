@@ -161,26 +161,27 @@ temporary content", so:
 
 ## 3. Notes for the reviewers
 
-Google Play (App access, "All or some functionality is restricted"). Proposed CLM-q06-019, pending Ben + Astra. It is
+Google Play (App access, "All or some functionality is restricted"). CLM-9318, pending Ben + Astra (registered as pending-ben). It is
 not the base for Apple's note any more; Apple's is below.
 
 > KeepWise is a free companion to the KeepWise household plan. Families set up and pay for their plan on keepwise.uk; the app has no purchase offers or purchase links.
-> Native features: Face ID, fingerprint or passcode lock on the household plan and family code word; Home Screen widgets; offline "Who to contact" page with tap-to-call; local check-in reminders; offline reading of the plan and course lessons.
+> Native features: fingerprint, face or screen lock on the household plan and family code word; Home Screen widgets; offline "Who to contact" page with tap-to-call; local check-in reminders; offline reading of the plan and course lessons.
 > "Who to contact" never needs unlocking and works without a connection. Calls, texts and websites need service.
 > Demo sign-in: [reviewer email] and code [ten digits], entered in Play Console App access. It stays valid at all times while the app is published. The account holds only made-up details. It can be deleted in the app under Account, Delete my account; it is recreated on the next sign-in.
 
 Not part of the note (never paste this): this Play wording is for Google Play only, never Apple's note; include
-each native feature only if it is in the submitted build. The Play note's "offline reading of the plan and course
+each native feature only if it is in the submitted build. The lock is named with the Android lock words of the
+Play listing (fingerprint, face or screen lock: `BIOMETRIC_STRONG` or `DEVICE_CREDENTIAL`); never Face ID, which is Apple's. The Play note's "offline reading of the plan and course
 lessons" and "Home Screen widgets" (the line commit c7ef4389 also edits) stay only once section 6 steps 5a, 8 and 9
 pass on the signed Android build; otherwise cut them.
 
-Apple (App Review Information, Notes; at most 4,000 bytes). Proposed CLM-q06-018, pending Ben + Astra; replaces
+Apple (App Review Information, Notes; at most 4,000 bytes). CLM-9317, pending Ben + Astra (registered as pending-ben); replaces
 CLM-5413 for Apple. Fill every bracket with real, tested details before submission; never put the code or
 contact details in the repo.
 
 > KeepWise helps adults and families in the UK agree a household plan for online risks, with guides and a family course. Accounts and purchases are for adults. Children can use the family course and guides with an adult.
 >
-> The app has native screens (home, Who to contact, check-in reminders, the lock, widgets) and shows keepwise.uk inside the app for the rest. Services: Cloudflare (hosting), Supabase (accounts and sign-in), [email sender] (sign-in emails), Stripe (memberships bought on our website), Apple StoreKit (memberships bought in this app).
+> The app has native screens (home, Who to contact, check-in reminders, the lock[, and only if section 6 step 9 passed on the signed iPhone and iPad build: widgets]) and shows keepwise.uk inside the app for the rest. Services: Cloudflare (hosting), Supabase (accounts and sign-in), [email sender] (sign-in emails), Stripe (memberships bought on our website), Apple StoreKit (memberships bought in this app).
 >
 > REVIEW ACCESS
 > Sign in with the account in the sign-in fields: enter its email, tick the adult box, and type the ten-digit code supplied instead of an emailed code. No inbox is needed. [If more accounts are supplied: their states, for example a lapsed Apple subscription, an active membership and a second adult in the same household.] All details in them are made up. You can delete the account under Account, Delete my account; it is recreated at the next sign-in [and, if a review account carries a subscription state, how that state is restored].
@@ -202,8 +203,8 @@ contact details in the repo.
 >
 > Tested on [devices, iOS and iPadOS versions, build number]. Available in [storefronts].
 
-Not part of the note (never paste this): the Widgets line stays only once section 6 step 9 passes on the signed
-iPhone and iPad build, as in LISTING.md; otherwise cut it. "It offers deletion now" stays only once CLM-400-120,
+Not part of the note (never paste this): the Widgets line, and "widgets" in the list of native screens, stay only
+once section 6 step 9 passes on the signed iPhone and iPad build, as in LISTING.md; otherwise cut them. "It offers deletion now" stays only once CLM-400-120,
 CLM-400-121 and CLM-400-123 are approved (the HOLD in RELEASE.md).
 
 Apple's contact fields (name, a monitored email, a phone number in international format) are filled in App Store

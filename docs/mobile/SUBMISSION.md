@@ -5,7 +5,7 @@ Revised 28 Dec 2026 after the outside review Q06 (Astra). This replaces the old 
 the website, Android, and iPhone and iPad with the Apple in-app subscription, opening together once Apple approves
 (STORE-PACK-V1.md sections 1 and 7).
 
-- Store text: [LISTING.md](LISTING.md) **version 3** only (pending Ben + Astra, CLM-q06-001 to CLM-q06-019). No "What's
+- Store text: [LISTING.md](LISTING.md) **version 3** only (pending Ben + Astra, CLM-9300 to CLM-9318). No "What's
   New" for 1.0. Keywords as listed there (no two-letter keywords).
 - Privacy answers, reviewer notes, release order and device test: [STORE-PACK-V1.md](STORE-PACK-V1.md).
 - Screenshots: the single specification in [LISTING.md](LISTING.md#screenshots-the-one-specification-submissionmd-follows-it).
@@ -42,8 +42,8 @@ Each item below names who does it. Nothing here is claimed as done until its evi
    states Apple asks for (a lapsed subscription; active and shared membership) or a note saying which can't be
    shown; `KEEPWISE_REVIEW_PURCHASE=1` only with Ben's yes and only during the Apple review. **Who:** engineering
    (more than one reviewer address; whether the 45-day limit is lifted) and Ben (settings, decisions).
-6. **Claims.** Ben and Astra approve LISTING.md version 3 (CLM-q06-001 to CLM-q06-017), the screenshot captions and the
-   reviewer notes (CLM-q06-018, CLM-q06-019). Ben decides each line in "Emergency wording held for Ben" in LISTING.md;
+6. **Claims.** Ben and Astra approve LISTING.md version 3 (CLM-9300 to CLM-9316), the screenshot captions and the
+   reviewer notes (CLM-9317, CLM-9318). Ben decides each line in "Emergency wording held for Ben" in LISTING.md;
    nothing in these papers changes emergency wording. **Who:** Ben, Astra.
 7. **UK subscription rules for contracts from 1 January 2027.** For each way to pay, write down who the trader is
    and how each duty is met: pre-contract information, reminders, easy cancellation, end-of-contract notices,
