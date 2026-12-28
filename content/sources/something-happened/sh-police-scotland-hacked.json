@@ -1,0 +1,28 @@
+{
+  "id": "sh-police-scotland-hacked",
+  "version": 1,
+  "status": "draft",
+  "url": "https://www.scotland.police.uk/advice/internet-safety/hacked-accounts/",
+  "supportingSection": "In Scotland, report a hacked account to the police online, by phone or in person.",
+  "claims": [
+    "something-happened"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "f654e3e787568b0b71fe27df89fc59385f3ab8b2fedf6432aec262d4826d9c0d",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

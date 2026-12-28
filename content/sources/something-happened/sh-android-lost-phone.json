@@ -1,0 +1,28 @@
+{
+  "id": "sh-android-lost-phone",
+  "version": 1,
+  "status": "draft",
+  "url": "https://android.com/intl/en_uk/articles/what-to-do-if-your-phone-is-lost-or-stolen/",
+  "supportingSection": "Find it, lock it, sign out of the Google Account, and erase it as a last resort. Ask the network to block it and give the police its IMEI or serial number.",
+  "claims": [
+    "something-happened"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "43ad611c742b48ea465fc9eaed634ee6c009c955309c0a761547e620b2408c3f",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

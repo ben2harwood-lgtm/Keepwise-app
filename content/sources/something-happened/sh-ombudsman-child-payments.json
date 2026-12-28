@@ -1,0 +1,28 @@
+{
+  "id": "sh-ombudsman-child-payments",
+  "version": 1,
+  "status": "draft",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-3162148.pdf",
+  "supportingSection": "A final decision: payments a child made on a phone with saved payment details were treated as authorised, because the parent had given the child the phone.",
+  "claims": [
+    "something-happened"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "662541ba2d1f15abcb5778627fc75fcf1d68049edddb5fd43b04a009a8bac42c",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

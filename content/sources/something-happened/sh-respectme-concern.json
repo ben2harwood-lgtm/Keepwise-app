@@ -1,0 +1,28 @@
+{
+  "id": "sh-respectme-concern",
+  "version": 1,
+  "status": "draft",
+  "url": "https://respectme.org.uk/parents-raising-concern",
+  "supportingSection": "In Scotland, ask for the anti-bullying policy, meet the school, agree a plan and a date to meet again, and ask for the incident to be recorded on SEEMiS.",
+  "claims": [
+    "something-happened"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "786ac1a47a887a6465e163d4b45894246357a56583e05b0bdf53cf863d86f4b6",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

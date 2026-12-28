@@ -1,0 +1,28 @@
+{
+  "id": "sh-govuk-bullying",
+  "version": 1,
+  "status": "draft",
+  "url": "https://www.gov.uk/bullying-at-school",
+  "supportingSection": "State schools must have a policy to prevent bullying. Violence, theft, repeated harassment and hate crimes should be reported to the police. Call 999 if anyone is in immediate danger.",
+  "claims": [
+    "something-happened"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "b559a1531f3773f95a90c755c1526a960d64883bdb5ae6b20e86303fad8cc73b",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

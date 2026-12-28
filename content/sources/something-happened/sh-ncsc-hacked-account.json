@@ -1,0 +1,28 @@
+{
+  "id": "sh-ncsc-hacked-account",
+  "version": 1,
+  "status": "draft",
+  "url": "https://www.ncsc.gov.uk/guidance/recovering-a-hacked-account",
+  "supportingSection": "Go through the provider's own recovery pages, check email forwarding rules, change passwords, sign out other devices, turn on 2-step verification, tell contacts and check bank statements.",
+  "claims": [
+    "something-happened"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "0d954c2adf3840e30b90d53a6ed6c21d558337b51a31bd3837b7854503c87587",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

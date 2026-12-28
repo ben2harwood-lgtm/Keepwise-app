@@ -1,0 +1,28 @@
+{
+  "id": "sh-education-ni-bullying",
+  "version": 1,
+  "status": "draft",
+  "url": "https://www.education-ni.gov.uk/articles/addressing-bullying-schools",
+  "supportingSection": "In Northern Ireland, schools must record every bullying incident, and the Board of Governors is responsible for the anti-bullying policy.",
+  "claims": [
+    "something-happened"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "f1bff4b56f7d88338675e2836b3b506c100ad6e9e19c20b308b1537253bd321e",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

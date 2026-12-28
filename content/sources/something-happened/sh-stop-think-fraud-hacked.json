@@ -1,0 +1,28 @@
+{
+  "id": "sh-stop-think-fraud-hacked",
+  "version": 1,
+  "status": "draft",
+  "url": "https://stopthinkfraud.campaign.gov.uk/recovery-from-fraud/recovering-losses/what-to-do-if-youve-been-hacked",
+  "supportingSection": "The same recovery steps for a hacked account, including switching off email forwarding rules you don't recognise.",
+  "claims": [
+    "something-happened"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "6a1b2469a183de8e04d86399011c5fee264c376b7ba11a72bcba130ad686a224",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

@@ -1,0 +1,28 @@
+{
+  "id": "sh-nspcc-bullying",
+  "version": 1,
+  "status": "draft",
+  "url": "https://www.nspcc.org.uk/advice-for-families/dealing-with-bullying/",
+  "supportingSection": "Talk to the class teacher, form tutor or head of year first, keep notes, then write to the chair of governors. Taking the internet away is unlikely to solve it. Report the bullying to the platform.",
+  "claims": [
+    "something-happened"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "199df31831d11876bf710a5f0dc794156bd5d34cdb7ed649fdce8978d21d0026",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

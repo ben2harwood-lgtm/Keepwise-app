@@ -1,0 +1,28 @@
+{
+  "id": "sh-roblox-charges",
+  "version": 1,
+  "status": "draft",
+  "url": "https://en.help.roblox.com/hc/en-us/articles/203312650",
+  "supportingSection": "Contact Roblox before disputing a card, PayPal or Google Play charge, because no refund can follow a dispute. Contact Xsolla if its name is on the charge. App shops and consoles handle their own refunds.",
+  "claims": [
+    "something-happened"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "e471306de93e453861dd2f4f6fbc9708b611ff63ecf925a521e25ba3603e0f7a",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

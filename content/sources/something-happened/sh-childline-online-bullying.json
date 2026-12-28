@@ -1,0 +1,28 @@
+{
+  "id": "sh-childline-online-bullying",
+  "version": 1,
+  "status": "draft",
+  "url": "https://www.childline.org.uk/info-advice/bullying-abuse-safety/types-bullying/bullying-cyberbullying/",
+  "supportingSection": "Don't reply. Report and block. Keep a diary and screenshots of messages. A report from the person it happened to is more likely to work.",
+  "claims": [
+    "something-happened"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "c11228b46b21fda637ebc237abf02d96e292edd6a06b7e730e92bc9dcbad7837",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

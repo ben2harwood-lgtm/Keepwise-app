@@ -1,0 +1,28 @@
+{
+  "id": "sh-citizens-advice-lost-phone",
+  "version": 1,
+  "status": "draft",
+  "url": "https://www.citizensadvice.org.uk/consumer/phone-internet-downloads-or-tv/what-to-do-if-your-mobile-phone-is-lost-or-stolen/",
+  "supportingSection": "Tell the network straight away. Report a theft to the police, and keep the crime reference number for an insurance claim. Dispute charges made after you reported it.",
+  "claims": [
+    "something-happened"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "860f2d78face65d11b3b00c9c982dcc83b76bc3cdd2f06ea3e0cd373422003fa",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

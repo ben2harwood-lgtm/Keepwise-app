@@ -1,0 +1,28 @@
+{
+  "id": "sh-govuk-childrens-games",
+  "version": 1,
+  "status": "draft",
+  "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/432443/Children_s_apps_and_online_games.pdf",
+  "supportingSection": "Check bills for money taken without your knowledge or consent. If it has been, contact the game operator or platform.",
+  "claims": [
+    "something-happened"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "c0ec6e80c499b9efbc721dd8af7c352d12ea5229674c18190d4421117796816f",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}
