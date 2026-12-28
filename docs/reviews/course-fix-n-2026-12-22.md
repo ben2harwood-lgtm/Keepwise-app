@@ -18,7 +18,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-2967 approved for course 8-11, 12-14, 15-18, adults: keepwise.uk/emergency
 - CLM-2979 approved for course 8-11, 12-14, 15-18, adults: If they get stuck, ask what changed. Offer to show one example, take a break or stop.
 - CLM-3040 approved for course 8-11, 12-14, 15-18, adults: as you take turns, or ask someone to read to you
-- CLM-8460 approved for course 8-11, 12-14, 15-18, adults: My account
 - CLM-3073 approved for course 8-11, 12-14, 15-18, adults: One way to do it.
 - CLM-3092 approved for course 8-11, 12-14, 15-18: When and where it first appeared.
 - CLM-6015 approved for course 8-11, 12-14, 15-18, adults: My photo or ID
@@ -63,6 +62,7 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-8426 approved for course 8-11, 12-14: This is pretend. Keep the app closed. Your group is making a poster about rivers. What would you do with each message?
 - CLM-2920 approved for course 8-11, 12-14, 15-18, adults: Let’s try that choice again.
 - CLM-2924 approved for course 8-11, 12-14, 15-18, adults: Print the questions, and print the adult answer sheet separately if you have no second screen.
+- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: My account
 - CLM-349-020 approved for course 8-11, 12-14, 15-18, adults: Someone could use that code to sign in. How could Mum reach Grandma another way?
 - CLM-349-021 approved for course 8-11, 12-14, 15-18, adults: Keep every digit private. How can Mum check another way?
 - CLM-349-022 approved for course 8-11, 12-14, 15-18: They know a bit about it, but they didn’t set this up. Who did?

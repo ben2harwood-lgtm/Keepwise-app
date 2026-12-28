@@ -37368,25 +37368,6 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-8458",
-      "wording": "Money or bank details",
-      "sources": [
-        "components/course/help.tsx"
-      ],
-      "surfaces": [
-        "/course/the-voice-and-the-ask",
-        "/course/the-voice-and-the-ask/paper",
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
-      "kind": "boundary",
-      "evidence": "Astra advice review round 5 (20 Dec 2026). Withdrawn 20 Dec 2026: the wording was replaced in the Astra round 6 fixes, and the replacement is registered as a new pending line.",
-      "scope": "Course Help now section heading.",
-      "owner": "Team 8 Content",
-      "status": "withdrawn",
-      "withdrawWhen": "The wording, the source page or its advice changes."
-    },
-    {
       "id": "CLM-8459",
       "wording": "A link or download",
       "sources": [
@@ -37404,38 +37385,6 @@
       "owner": "Team 8 Content",
       "status": "withdrawn",
       "withdrawWhen": "The wording, the source page or its advice changes."
-    },
-    {
-      "id": "CLM-8460",
-      "wording": "My account",
-      "sources": [
-        "components/course/help.tsx"
-      ],
-      "surfaces": [
-        "/course/the-voice-and-the-ask",
-        "/course/[session]"
-      ],
-      "kind": "boundary",
-      "evidence": "Astra advice review round 5 (20 Dec 2026).",
-      "scope": "Course Help now section heading.",
-      "owner": "Team 8 Content",
-      "status": "pending-ben",
-      "withdrawWhen": "The wording, the source page or its advice changes.",
-      "audienceReviews": [
-        {
-          "area": "course",
-          "audience": [
-            "8-11",
-            "12-14",
-            "15-18",
-            "adults"
-          ],
-          "review": "docs/reviews/course-fix-n-2026-12-22.md",
-          "reviewer": "Claude reviewer N",
-          "author": "Claude writer (course thread)",
-          "on": "2026-12-22"
-        }
-      ]
     },
     {
       "id": "CLM-8461",
@@ -46107,6 +46056,7 @@
         "More steps",
         "Ask them to stop the payment and block any card at risk. Don’t wait for a scan.",
         "Gift card photo or code sent? Contact the shop or service that sold the gift card straight away, and the card brand if it’s different. Ask whether the card can be stopped. Tell a trusted adult. Keep the card and receipt. Don’t save or forward private pictures or videos.",
+        "My account",
         "Bank login, bank code, card details or a payment? Use the money steps above.",
         "Could someone who hurts or controls you be watching this device or your accounts? If you’re afraid of them, don’t change anything yet. Use a device they can’t check and get domestic abuse advice first. Otherwise: school or work login? Tell their IT team now. Another account? If someone may have access to your email, secure that first. Use another device you trust. Open the app or website yourself. If you can sign in, change the password. If you can’t, use its account recovery, even if you see no alert.",
         "A separate profile pretending to be you? Report impersonation on the platform, then block it. If it’s your own account, use the steps above.",
@@ -46315,6 +46265,19 @@
           ],
           "review": "docs/reviews/course-chrome-m-2026-12-22.md",
           "reviewer": "Claude reviewer M",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-22"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "8-11",
+            "12-14",
+            "15-18",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-n-2026-12-22.md",
+          "reviewer": "Claude reviewer N",
           "author": "Claude writer (course thread)",
           "on": "2026-12-22"
         },
