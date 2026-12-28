@@ -8,8 +8,8 @@ import { fetchWithoutRedirects } from "../no-redirect-fetch";
 import { supabaseUrl } from "../supabase-url";
 import type { AccessUser } from "../access";
 import type { AdultIdentity } from "../household/contracts";
-import { appOrigin, isTemporarySessionFailure, SESSION_COOKIE, tokenExpiry } from "./policy";
-import { KEEP_SECONDS, provedAt, signedOutSince } from "./renewal";
+import { appOrigin, isTemporarySessionFailure, tokenExpiry } from "./policy";
+import { KEEP_SECONDS, provedAt, signInHere } from "./renewal";
 import { accessOpen, membershipAccessDays, membershipEndsAt } from "../membership";
 
 export interface VerifiedIdentity { id: string; email: string }
@@ -205,9 +205,8 @@ export async function getAdultSession(): Promise<AdultSession> {
   if (!authConfigured()) return { status: "unavailable", user: null };
   try {
     noStore();
-    const jar = await cookies();
     // A renewal that crossed a sign-out can put a working session back, so it is refused here for every page and route.
-    const token = signedOutSince(jar) ? undefined : jar.get(SESSION_COOKIE)?.value;
+    const token = signInHere(await cookies())?.session;
     const client = getAuthClient();
     const db = getDb();
     if (!client || !db) return { status: "unavailable", user: null };

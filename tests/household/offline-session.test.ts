@@ -1,15 +1,17 @@
 // A4: the server's answer that decides offline opening: library access, and the window measured on its own clock.
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { browserSession } from "../../lib/household/browser-session";
-import { KEEP_SECONDS, KEPT_COOKIE, RENEW_COOKIE, SESSION_COOKIE } from "../../lib/auth/renewal";
+import { KEEP_SECONDS } from "../../lib/auth/renewal";
 import { OFFLINE_KEPT_WINDOW_MS, OFFLINE_WINDOW_MS } from "../../lib/household/offline-window";
+import { cookiesOf } from "../helpers/sign-in-cookies";
+const HERE = cookiesOf("adult-a");
 
 const session = vi.hoisted(() => vi.fn());
 const enabled = vi.hoisted(() => vi.fn(() => true));
 vi.mock("../../lib/pwa/app-offline", () => ({ appOfflineEnabled: enabled }));
 const jar = vi.hoisted(() => new Map<string, string>());
 vi.mock("../../lib/auth/session", () => ({ getAdultSession: session }));
-vi.mock("next/headers", () => ({ cookies: async () => ({ has: (name: string) => jar.has(name), get: (name: string) => jar.has(name) ? { value: jar.get(name)! } : undefined }) }));
+vi.mock("next/headers", () => ({ cookies: async () => ({ getAll: () => [...jar].map(([name, value]) => ({ name, value })), has: (name: string) => jar.has(name), get: (name: string) => jar.has(name) ? { value: jar.get(name)! } : undefined }) }));
 afterEach(() => vi.restoreAllMocks());
 
 const HOUR = 3_600_000;
@@ -20,9 +22,9 @@ const token = (proved?: number) => ["h", Buffer.from(JSON.stringify({
 /** What the browser holds: a sign-in without the tick, or one with it (both cookies carry the same mark). */
 function signIn(proved?: number, mark?: string, keptMark = mark) {
   jar.clear();
-  jar.set(SESSION_COOKIE, token(proved));
-  if (mark) jar.set(RENEW_COOKIE, `${mark}.provider-token`);
-  if (keptMark) jar.set(KEPT_COOKIE, keptMark);
+  jar.set(HERE.session, token(proved));
+  if (mark) jar.set(HERE.renew, `${mark}.provider-token`);
+  if (keptMark) jar.set(HERE.kept, keptMark);
 }
 const MARK = "a".repeat(32);
 beforeEach(() => signIn());
@@ -92,7 +94,7 @@ it("answers signed out when a late renewal put the cookies back after a sign-out
   session.mockResolvedValue({ status: "authenticated", user: user(true), expiresAt: Date.now() / 1000 + 1800 });
   signIn(Date.now(), MARK, "b".repeat(32));
   expect(await browserSession()).toBeNull();
-  jar.delete(KEPT_COOKIE);
+  jar.delete(HERE.kept);
   expect(await browserSession()).toBeNull();
 });
 

@@ -52255,7 +52255,7 @@
     },
     {
       "id": "CLM-400-093",
-      "wording": "This page is still open. If you’re still signed in to the same account, it comes back with anything you typed.",
+      "wording": "This page is still open. If you’re still signed in to the same account, it comes back. You may need to type some things again.",
       "sources": ["lib/household/gate-words.ts"],
       "surfaces": ["/library", "/account", "/account/delete", "/sign-in", "/plan", "/start", "/course", "/checkout/system", "/checkout/stay-current"],
       "kind": "privacy",

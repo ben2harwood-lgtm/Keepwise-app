@@ -42,7 +42,7 @@ vi.mock("next/navigation", async original => ({
   useRouter: () => ({ push: () => { throw new Error("Unexpected navigation while rendering"); } }),
 }));
 // Static R1 rendering includes the deletion page. This adult has no erasure receipt.
-vi.mock("next/headers", () => ({ headers: async () => new Headers(), cookies: async () => new Map() }));
+vi.mock("next/headers", () => ({ headers: async () => new Headers(), cookies: async () => Object.assign(new Map(), { getAll: () => [] }) }));
 vi.mock("../lib/auth/session", () => ({
   authConfigured: () => false,
   getAdultSession: vi.fn(async () => ({ status: "authenticated", user: { id: "adult", email: "adult@example.invalid", hasPaidPurchase: true } })),

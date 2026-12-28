@@ -2,7 +2,7 @@
 // passed, until the window from the last online check ends, and never on a clock wound back past the check.
 import { IDBFactory } from "fake-indexeddb";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { beginSignOut, beginSignOutEverywhere, checkMember, openBrowser, OFFLINE_KEY, OWNER_KEY, PENDING_KEY, signOutFailed, verifyAccount } from "../../lib/household/browser-privacy";
+import { beginSignOut, beginSignOutEverywhere, checkMember, openBrowser, LEAVING_KEY, OFFLINE_KEY, OWNER_KEY, PENDING_KEY, pressRefused, verifyAccount } from "../../lib/household/browser-privacy";
 import { OFFLINE_KEPT_WINDOW_MS } from "../../lib/household/offline-window";
 import { updateMember } from "../../lib/member/browser";
 import { MEMBER_KEY } from "../../lib/member/state";
@@ -17,13 +17,13 @@ const offline = vi.fn(async () => { throw new TypeError("Load failed"); });
 
 const lock = vi.fn(async () => ({ unlocked: true as unknown }));
 function browser() {
-  const map = new Map<string, string>();
-  return { dispatchEvent: () => true, Capacitor: { Plugins: { StoreRules: { householdUnlocked: lock } } }, localStorage: {
+  const storage = () => { const map = new Map<string, string>(); return {
     get length() { return map.size; }, key: (i: number) => [...map.keys()][i] ?? null,
     getItem: (key: string) => map.get(key) ?? null,
     setItem: (key: string, value: string) => map.set(key, value),
     removeItem: (key: string) => map.delete(key),
-  } };
+  }; };
+  return { dispatchEvent: () => true, Capacitor: { Plugins: { StoreRules: { householdUnlocked: lock } } }, localStorage: storage(), sessionStorage: storage() };
 }
 const phone = (userAgent: string, onLine = true) => vi.stubGlobal("navigator", { userAgent, onLine });
 
@@ -196,7 +196,7 @@ it("reopens on the seventh day of a kept sign-in whose hour ended long ago, and 
 it("allows offline opening again once Sign out everywhere has failed", async () => {
   await openBrowser(async () => adult("a"), choose);
   beginSignOutEverywhere();
-  signOutFailed();
+  pressRefused(JSON.parse(window.sessionStorage.getItem(LEAVING_KEY)!).press);
   await openBrowser(async () => adult("a"), choose);
   expect(window.localStorage.getItem(OFFLINE_KEY)).not.toBeNull();
   beginSignOutEverywhere();

@@ -12,7 +12,7 @@ import { syncPaused } from "./lib/sync/switch";
 import { allowHeader, clientIp, isLimitedPath, methodSupported, overLimit } from "./lib/edge-guard";
 import { workerPath } from "./lib/pwa/config";
 import { renamedGuide } from "./lib/guide-renames";
-import { KEPT_COOKIE, keptSignIn, needsRenewal, RENEW_COOKIE, renewCookieValue, renewSession, SESSION_COOKIE, signedOutSince } from "./lib/auth/renewal";
+import { KEPT_COOKIE, keptSignIn, needsRenewal, RENEW_COOKIE, renewCookieValue, renewSession, SESSION_COOKIE, signedOutSince, signInHere, signIns } from "./lib/auth/renewal";
 
 /** Switches off every page that is not on the launch list (lib/launch.ts). LAUNCH_ALL=1 turns them all back on.
  * The renewal checkout is served only while MEMBERSHIP_ACCESS_DAYS is set (KW-A8D). */
@@ -50,7 +50,7 @@ export function serve(request: NextRequest) {
   const learn = request.nextUrl.pathname.replace(/\/+$/, "") === "/app/learn";
   // The quiet opening (lib/holding.ts). A sign-in cookie or the app's name is enough to be shown the real site.
   const holding = holdingAnswer(request.nextUrl.pathname,
-    storeApp || request.cookies.has(SESSION_COOKIE) || request.cookies.has(RENEW_COOKIE), request.headers.get("host"));
+    storeApp || signInHere(request.cookies) !== null, request.headers.get("host"));
   let response: NextResponse;
   if (holding === "page") response = holdingPage();
   else if (holding === "closed" || (storeAppPath && storeApp)) response = notFound();
@@ -87,30 +87,38 @@ const mayRenew = (path: string, method: string) =>
  */
 export async function middleware(request: NextRequest) {
   const served = serve(request);
-  const late = signedOutSince(request.cookies);
-  const kept = keptSignIn(request.cookies);
-  if (!(late || kept) || served.headers.get("x-middleware-next") !== "1" || !mayRenew(request.nextUrl.pathname, request.method) ||
-      (kept && !needsRenewal(request.cookies.get(SESSION_COOKIE)?.value, kept.token))) return served;
-  const renewal = kept ? await renewSession(kept.token) : { status: "ended" as const };
-  if (renewal.status === "unavailable") return served;
-  const renewed = kept && renewal.status === "renewed"
-    ? { ...renewal, renew: renewCookieValue(kept.mark, renewal.renew) } : null;
+  const here = signInHere(request.cookies);
+  const kept = keptSignIn(here);
+  const due = kept !== null && needsRenewal(here!.session, kept.token);
+  // Each sign-in's cookies have names of their own, so nothing here can touch another one.
+  const over = signIns(request.cookies).filter(signedOutSince);
+  if (!(due || over.length) || served.headers.get("x-middleware-next") !== "1" || !mayRenew(request.nextUrl.pathname, request.method)) return served;
+  const renewal = due ? await renewSession(kept.token) : null;
+  if (renewal?.status === "unavailable") return served;
+  const renewed = renewal?.status === "renewed" ? { ...renewal, renew: renewCookieValue(kept!.mark, renewal.renew) } : null;
   if (renewed) {
-    request.cookies.set(SESSION_COOKIE, renewed.session);
-    request.cookies.set(RENEW_COOKIE, renewed.renew);
-  } else {
-    request.cookies.delete(SESSION_COOKIE);
-    request.cookies.delete(RENEW_COOKIE);
-    request.cookies.delete(KEPT_COOKIE);
+    request.cookies.set(`${SESSION_COOKIE}-${here!.id}`, renewed.session);
+    request.cookies.set(`${RENEW_COOKIE}-${here!.id}`, renewed.renew);
+  } else if (renewal) over.push(here!);
+  for (const { id } of over) {
+    request.cookies.delete(`${SESSION_COOKIE}-${id}`);
+    request.cookies.delete(`${RENEW_COOKIE}-${id}`);
+    request.cookies.delete(`${KEPT_COOKIE}-${id}`);
   }
   const response = NextResponse.next({ request: { headers: request.headers } });
   served.headers.forEach((value, name) => { if (!name.startsWith("x-middleware-")) response.headers.set(name, value); });
   response.headers.set("Cache-Control", "private, no-store, max-age=0");
   const options = (maxAge: number) => ({ httpOnly: true, sameSite: "lax" as const, path: "/", maxAge,
     secure: process.env.NODE_ENV === "production" || request.nextUrl.protocol === "https:" });
-  response.cookies.set(SESSION_COOKIE, renewed?.session ?? "", options(renewed?.sessionSeconds ?? 0));
-  response.cookies.set(RENEW_COOKIE, renewed?.renew ?? "", options(renewed?.keepSeconds ?? 0));
-  if (!renewed) response.cookies.set(KEPT_COOKIE, "", options(0));
+  if (renewed) {
+    response.cookies.set(`${SESSION_COOKIE}-${here!.id}`, renewed.session, options(renewed.sessionSeconds));
+    response.cookies.set(`${RENEW_COOKIE}-${here!.id}`, renewed.renew, options(renewed.keepSeconds));
+  }
+  for (const { id } of over) {
+    response.cookies.set(`${SESSION_COOKIE}-${id}`, "", options(0));
+    response.cookies.set(`${RENEW_COOKIE}-${id}`, "", options(0));
+    response.cookies.set(`${KEPT_COOKIE}-${id}`, "", options(0));
+  }
   return response;
 }
 

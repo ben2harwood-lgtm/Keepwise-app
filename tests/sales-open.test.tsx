@@ -8,7 +8,7 @@ import { configureTestSales } from "./setup/legal-sales";
 
 const request = vi.hoisted(() => ({ host: "keepwise.uk" as string | null, session: vi.fn(), purchase: vi.fn(), own: vi.fn() }));
 vi.mock("next/headers", () => ({
-  headers: async () => new Headers(request.host ? { host: request.host } : {}), cookies: async () => ({ get: () => undefined }),
+  headers: async () => new Headers(request.host ? { host: request.host } : {}), cookies: async () => ({ get: () => undefined, getAll: () => [] }),
 }));
 vi.mock("../lib/auth/session", () => ({ getAdultSession: request.session }));
 vi.mock("../lib/db", () => ({ getDb: () => ({}) }));

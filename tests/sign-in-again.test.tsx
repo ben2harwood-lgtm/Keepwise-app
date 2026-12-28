@@ -3,12 +3,13 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 const session = vi.hoisted(() => vi.fn());
 const jar = vi.hoisted(() => new Map<string, { value: string }>());
-vi.mock("next/headers", () => ({ cookies: async () => jar }));
+vi.mock("next/headers", () => ({ cookies: async () => ({ getAll: () => [...jar].map(([name, { value }]) => ({ name, value })) }) }));
 vi.mock("../lib/auth/session", () => ({ authConfigured: () => true, getAdultSession: session }));
 import SignInPage from "../app/sign-in/page";
-import { KEPT_COOKIE, RENEW_COOKIE } from "../lib/auth/renewal";
 import { SignOutState } from "../components/household/ClearSavedChoices";
 import { Blocked } from "../components/household/BrowserBoundary";
+import { cookiesOf } from "./helpers/sign-in-cookies";
+const HERE = cookiesOf("adult");
 afterEach(() => { vi.unstubAllEnvs(); vi.useRealTimers(); jar.clear(); });
 
 const page = async (query: Record<string, string>) => renderToStaticMarkup(await SignInPage({ searchParams: Promise.resolve(query) }));
@@ -51,10 +52,10 @@ it("never says from the address alone that every device is signed out (A05 J03-1
 it("never says signed out while a kept sign-in could still open this browser again", async () => {
   session.mockResolvedValue({ status: "absent", user: null });
   const mark = "0123456789abcdef".repeat(2);
-  jar.set(RENEW_COOKIE, { value: `${mark}.renew-token` }); jar.set(KEPT_COOKIE, { value: mark });
+  jar.set(HERE.renew, { value: `${mark}.renew-token` }); jar.set(HERE.kept, { value: mark });
   const checked = async (signed_out: string) => renderToStaticMarkup(<SignOutState.Provider value={{ checked: true }}>{await SignInPage({ searchParams: Promise.resolve({ signed_out }) })}</SignOutState.Provider>);
   for (const signed_out of ["1", "everywhere"]) expect(await checked(signed_out)).not.toContain("You are signed out");
-  jar.delete(KEPT_COOKIE); // Signed out here since: the old renewal cookie can do nothing.
+  jar.delete(HERE.kept); // Signed out here since: the old renewal cookie can do nothing.
   expect(await checked("1")).toContain("You are signed out on this browser.");
 });
 it("still says signing out everywhere failed when the sign-in service is down, or this browser is signed in again", async () => {

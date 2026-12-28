@@ -16,7 +16,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 // Stand in for Next's per-request cookie store and cache switch. F8 also simulates a listed event route.
 const browser = vi.hoisted(() => ({ session: undefined as string | undefined }));
 vi.mock("next/headers", () => ({
-  cookies: () => ({ get: (name: string) => (name === "kw_adult_session" && browser.session ? { name, value: browser.session } : undefined) }),
+  cookies: () => ({ get: () => undefined, getAll: () => browser.session ? [{ name: HERE.session, value: browser.session }] : [] }),
 }));
 vi.mock("next/cache", () => ({ unstable_noStore: () => {} }));
 // KW-A9: the checkout route now refuses without seller details. Made-up details, set before the app loads.
@@ -35,7 +35,7 @@ import { cancelDeadlines } from "../lib/billing/subscription";
 import { getDb } from "../lib/db";
 import { hasLibraryAccess, type AccessUser } from "../lib/access";
 import { ensureAdultIdentity, getAdultSession, identityStore } from "../lib/auth/session";
-import { EMAIL_COOKIE, FLOW_COOKIE, SESSION_COOKIE } from "../lib/auth/policy";
+import { EMAIL_COOKIE, FLOW_COOKIE } from "../lib/auth/policy";
 import { checkoutConfig, databaseCheckoutIo, prepareCheckout, startNowWording, type CheckoutIo } from "../lib/checkout";
 import { eventHash, parseBillingEvent, persistBillingEvent, nativeTerminalUnpaid, type BillingEvent } from "../lib/billing/fulfilment";
 import { STRIPE_API_VERSION } from "../lib/billing/stripe-api-version.mjs";
@@ -100,7 +100,7 @@ async function askForLink(email: string, next = "/library") {
 async function openLink(link: string, browserCookie?: string) {
   const response = await openCallback(new NextRequest(link, { headers: browserCookie ? { cookie: browserCookie } : {} }));
   expect(response.status).toBe(303);
-  return { to: new URL(response.headers.get("location")!), session: response.cookies.get(SESSION_COOKIE)?.value || undefined };
+  return { to: new URL(response.headers.get("location")!), session: setBy(response, "session")?.value || undefined };
 }
 async function signIn(email: string): Promise<string> {
   const { link, browserCookie } = await askForLink(email);
@@ -292,10 +292,10 @@ describe("sign-in by emailed link, against the stand-in", () => {
     const session = await signIn(newEmail());
     expect(await adultFor(session)).not.toBeNull();
     const response = await signOut(new NextRequest(`${APP}/auth/sign-out`, {
-      method: "POST", headers: { origin: APP, cookie: `${SESSION_COOKIE}=${session}` },
+      method: "POST", headers: { origin: APP, cookie: `${HERE.session}=${session}` },
     }));
     expect(response.status).toBe(303);
-    expect(response.cookies.get(SESSION_COOKIE)?.value).toBe("");
+    expect(setBy(response, "session")?.value).toBe("");
     expect(await adultFor(session)).toBeNull();
   });
 });
@@ -1091,7 +1091,7 @@ describe("KW-ERASE atomic account erasure", () => {
     const pendingCallback = await openCallback(new NextRequest(pendingLink.link, { headers: { cookie: pendingLink.browserCookie } }));
     expect(pendingCallback.headers.get("location")).toBe(`${APP}/account/delete?state=retry`);
     expect(pendingCallback.cookies.get("kw_erasure_retry")?.value).toMatch(/^[a-f0-9]{64}$/);
-    expect(pendingCallback.cookies.get(SESSION_COOKIE)?.value).toBe("");
+    expect(setBy(pendingCallback, "session")?.value).toBe("");
     // The verified sign-in rebinds the pending job to the receipt it just issued (the job was created with an
     // arbitrary hash above, standing in for a lost cookie or a rotated server key).
     const { finishErasure, receiptHash } = await import("../lib/account-erasure");
@@ -1162,6 +1162,8 @@ import { renewalRehearsal, rehearsalCheckout } from "../scripts/local-stack/rene
 import { resolveAdultSession } from "../lib/auth/session";
 import { accessOpen, renewalOpen } from "../lib/membership";
 import { stubSender } from "../tests/helpers/sender-env";
+import { cookiesOf, setBy } from "../tests/helpers/sign-in-cookies";
+const HERE = cookiesOf("adult");
 
 it("synthetic purchase-expiry-renewal journey through the existing checkout and access reader", async () => {
   let session: string;

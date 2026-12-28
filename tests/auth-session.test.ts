@@ -10,7 +10,9 @@ import {
   ensureAdultIdentity, getAuthClient, resolveAdultSession, verifyProviderIdentity,
   type IdentityStore, type SessionIo,
 } from "../lib/auth/session";
-import { appOrigin, cookieOptions, EMAIL_COOKIE, FLOW_COOKIE, isTemporaryEmailFailure, isTemporarySessionFailure, safeReturnPath, SESSION_COOKIE, tokenExpiry } from "../lib/auth/policy";
+import { appOrigin, cookieOptions, EMAIL_COOKIE, FLOW_COOKIE, isTemporaryEmailFailure, isTemporarySessionFailure, safeReturnPath, tokenExpiry } from "../lib/auth/policy";
+import { cookiesOf, setBy } from "./helpers/sign-in-cookies";
+const HERE = cookiesOf("adult");
 
 const NOW = Date.parse("2026-10-31T09:00:00Z");
 const adult = { id: "app-adult", auth_subject: "provider-adult", email: "adult@example.test", is_admin: false };
@@ -107,8 +109,8 @@ describe("scoped provider logout", () => {
     }));
     vi.stubGlobal("fetch", fetchProvider);
     let completed = false;
-    const responsePromise = signOut(new NextRequest(`${origin}/auth/sign-out`, { method: "POST", headers: {
-      origin, cookie: `${SESSION_COOKIE}=${browserToken}`,
+    const responsePromise = signOut(new NextRequest(`${origin}/auth/sign-out`, { method: "POST", body: `owner=${HERE.id}`, headers: {
+      origin, cookie: `${HERE.session}=${browserToken}; ${FLOW_COOKIE}=made-up; ${EMAIL_COOKIE}=made-up`, "content-type": "application/x-www-form-urlencoded",
     } })).then((response) => { completed = true; return response; });
     try {
       await vi.advanceTimersByTimeAsync(2000);
@@ -121,7 +123,7 @@ describe("scoped provider logout", () => {
       expect(options?.signal?.aborted).toBe(true);
       const response = await responsePromise;
       expect(response.status).toBe(303);
-      for (const name of [SESSION_COOKIE, FLOW_COOKIE, EMAIL_COOKIE]) expect(response.cookies.get(name)?.maxAge).toBe(0);
+      for (const name of [HERE.session, FLOW_COOKIE, EMAIL_COOKIE]) expect(response.cookies.get(name)?.maxAge).toBe(0);
     } finally {
       releaseProvider();
       await responsePromise;

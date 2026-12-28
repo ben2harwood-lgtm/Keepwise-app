@@ -43,7 +43,7 @@ export async function GET(request: NextRequest) {
     // this browser's request until its own ten minutes end (Astra Q11 J01-3).
     if (error) return isTemporaryEmailFailure(error) ? failure("unavailable") : failure("invalid", error.code !== "otp_expired");
     providerAcceptedOtp = true;
-    const result = await completeSignIn(client, db, data.session?.access_token, email, new URL(next, origin),
+    const result = await completeSignIn(request, client, db, data.session?.access_token, email, new URL(next, origin),
       request.cookies.get(KEEP_COOKIE)?.value === "1" ? data.session?.refresh_token : undefined);
     return typeof result === "string" ? failure(result, true) : result;
   } catch { return failure("unavailable", providerAcceptedOtp); }

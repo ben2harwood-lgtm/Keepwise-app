@@ -61,6 +61,15 @@ export async function eraseAccount(db: SupabaseClient, userId: string, subject: 
 }
 
 export const ERASURE_COOKIE = "kw_erasure_retry";
+/**
+ * The receipt, then the opaque name of the adult it was issued to (lib/household/adult-tag.ts). A deletion finished
+ * with it alone can then still say whose it was, once the account itself has gone (Astra Q12 J01-6).
+ */
+export const receiptCookie = (receipt: string, adult: string | null) => adult ? `${receipt}.${adult}` : receipt;
+export function readReceipt(value: string | undefined): { receipt: string; adult: string | null } | null {
+  const [, receipt, adult] = /^([a-f0-9]{64})(?:\.([A-Za-z0-9+/]{43}=))?$/.exec(value ?? "") ?? [];
+  return receipt ? { receipt, adult: adult ?? null } : null;
+}
 export const receiptHash = (receipt: string) => createHash("sha256").update(receipt).digest("hex");
 export function erasureReceipt(subject: string): string {
   const key = process.env.ERASURE_RECEIPT_SECRET;

@@ -42,7 +42,7 @@ import { contentTrace } from "../content/legacy-trace.mjs";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const SITE = "https://keepwise.uk";
-const SESSION_COOKIE = "kw_adult_session";
+const SESSION_COOKIE = "kw_adult_session-" + "0".repeat(36);
 const SUBJECT = "11111111-1111-4111-8111-111111111111";
 const USER = "22222222-2222-4222-8222-222222222222";
 const EMAIL = "workerd-member@example.test";

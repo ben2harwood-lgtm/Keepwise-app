@@ -55,7 +55,7 @@ it("shows the line beside Sign out everywhere only while the switch works", asyn
   const user = { id: "adult", email: "adult@example.test", hasPaidPurchase: false, isCurrent: false, isAdmin: false };
   for (const [list, shown] of [[rows(), true], [rows({ status: "pending-ben" }), false]] as const) {
     await build(list);
-    vi.doMock("next/headers", () => ({ headers: async () => new Headers(), cookies: async () => new Map() }));
+    vi.doMock("next/headers", () => ({ headers: async () => new Headers(), cookies: async () => Object.assign(new Map(), { getAll: () => [] }) }));
     vi.doMock("@/lib/auth/session", () => ({ getAdultSession: async () => ({ status: "authenticated", user, expiresAt: Date.now() / 1000 + 600 }) }));
     vi.doMock("@/lib/db", () => ({ getDb: () => null }));
     const { default: Account } = await import("@/app/account/page");

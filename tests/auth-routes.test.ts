@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
-import { EMAIL_COOKIE, FLOW_COOKIE, SESSION_COOKIE } from "../lib/auth/policy";
+import { EMAIL_COOKIE, FLOW_COOKIE } from "../lib/auth/policy";
 import { ERASURE_COOKIE } from "../lib/account-erasure";
 
 const mocks = vi.hoisted(() => ({
@@ -15,8 +15,10 @@ import { GET as callback } from "../app/auth/callback/route";
 import { POST as signOut } from "../app/auth/sign-out/route";
 import { POST as signOutEverywhere } from "../app/auth/sign-out-everywhere/route";
 import { adultTag } from "../lib/household/adult-tag";
-import { KEEP_COOKIE, KEPT_COOKIE, RENEW_COOKIE } from "../lib/auth/renewal";
+import { KEEP_COOKIE } from "../lib/auth/renewal";
 import { POST as typeCode } from "../app/auth/code/route";
+import { cookiesOf, setBy } from "./helpers/sign-in-cookies";
+const HERE = cookiesOf("app-adult");
 
 const ORIGIN = "https://keepwise.example";
 /** As the account page's forms carry it: the adult the page was made for. */
@@ -28,7 +30,7 @@ const TOKEN = `header.${Buffer.from(JSON.stringify({ exp: NOW / 1000 + 3600 })).
 function post(path: string, body = "", origin: string | null = ORIGIN) {
   return new NextRequest(`${ORIGIN}${path}`, { method: "POST", headers: {
     "content-type": "application/x-www-form-urlencoded", ...(origin ? { origin } : {}),
-    cookie: `${SESSION_COOKIE}=${TOKEN}`,
+    cookie: `${HERE.session}=${TOKEN}`,
   }, body });
 }
 function link(cookie = NONCE, state = NONCE, extra = "", email: string | null = "adult@example.test") {
@@ -89,7 +91,7 @@ describe("one-use provider callback (fixtures)", () => {
     const response = await callback(link(cookie, state));
     expect(new URL(response.headers.get("location")!).searchParams.get("reason")).toBe("invalid");
     expect(mocks.verifyOtp).not.toHaveBeenCalled();
-    expect(response.cookies.get(SESSION_COOKIE)).toBeUndefined();
+    expect(setBy(response, "session")).toBeUndefined();
   });
   it.each([null, "malformed"])("requires the browser's request email cookie before verifying a link", async (email) => {
     const response = await callback(link(NONCE, NONCE, "", email));
@@ -102,14 +104,14 @@ describe("one-use provider callback (fixtures)", () => {
     const response = await callback(link());
     expect(reasonOf(response)).toBe("invalid");
     expect(mocks.ensureAdultIdentity).not.toHaveBeenCalled();
-    expect(response.cookies.get(SESSION_COOKIE)).toBeUndefined();
+    expect(setBy(response, "session")).toBeUndefined();
     expect(response.cookies.get(FLOW_COOKIE)?.maxAge).toBe(0);
     expect(response.cookies.get(EMAIL_COOKIE)?.maxAge).toBe(0);
     expect(response.headers.get("location")).not.toContain("another");
   });
   it("allows the provider to normalize the case of the requested email", async () => {
     const response = await callback(link(NONCE, NONCE, "", "Adult@Example.Test"));
-    expect(response.cookies.get(SESSION_COOKIE)?.value).toBe(TOKEN);
+    expect(setBy(response, "session")?.value).toBe(TOKEN);
   });
   it("verifies token and identity, consumes nonce, sets bounded secure cookie and strips secret/referrer data", async () => {
     const response = await callback(link(NONCE, NONCE, "&next=https%3A%2F%2Fevil.test"));
@@ -118,7 +120,7 @@ describe("one-use provider callback (fixtures)", () => {
     expect(response.headers.get("location")).toBe(`${ORIGIN}/library`);
     expect(response.headers.get("referrer-policy")).toBe("no-referrer");
     expect(response.headers.get("cache-control")).toContain("no-store");
-    expect(response.cookies.get(SESSION_COOKIE)?.value).toBe(TOKEN);
+    expect(setBy(response, "session")?.value).toBe(TOKEN);
     expect(response.cookies.get(FLOW_COOKIE)?.value).toBe("");
     expect(response.headers.get("set-cookie")).toMatch(/HttpOnly/);
     expect(response.headers.get("set-cookie")).toMatch(/SameSite=lax/i);
@@ -128,7 +130,7 @@ describe("one-use provider callback (fixtures)", () => {
   it("does not mint a cookie for reused/rejected provider tokens", async () => {
     mocks.verifyOtp.mockResolvedValue({ data: { session: null }, error: { message: "private token details", status: 403, code: "otp_expired" } });
     const response = await callback(link());
-    expect(response.cookies.get(SESSION_COOKIE)).toBeUndefined();
+    expect(setBy(response, "session")).toBeUndefined();
     expect(response.headers.get("location")).not.toContain("private");
   });
   it.each([0, 429, 503])("keeps the waiting browser on temporary verify status %s", async (status) => {
@@ -172,14 +174,14 @@ describe("one-use provider callback (fixtures)", () => {
     mocks.ensureAdultIdentity.mockResolvedValue(null);
     const response = await callback(link());
     expect(new URL(response.headers.get("location")!).searchParams.get("reason")).toBe("link-required");
-    expect(response.cookies.get(SESSION_COOKIE)).toBeUndefined();
+    expect(setBy(response, "session")).toBeUndefined();
   });
   it("denies expired tokens and failed authoritative identity verification", async () => {
     mocks.verifyProviderIdentity.mockResolvedValue(null);
-    expect((await callback(link())).cookies.get(SESSION_COOKIE)).toBeUndefined();
+    expect(setBy((await callback(link())), "session")).toBeUndefined();
     const expired = `header.${Buffer.from(JSON.stringify({ exp: NOW / 1000 - 1 })).toString("base64url")}.signature`;
     mocks.verifyOtp.mockResolvedValue({ data: { session: { access_token: expired } }, error: null });
-    expect((await callback(link())).cookies.get(SESSION_COOKIE)).toBeUndefined();
+    expect(setBy((await callback(link())), "session")).toBeUndefined();
   });
 });
 
@@ -205,7 +207,7 @@ describe("emailed code typed in the browser that asked (cross-device sign-in)", 
     expect(mocks.verifyOtp).toHaveBeenCalledWith({ email: "adult@example.test", token: "123456", type: "email" });
     expect(mocks.verifyProviderIdentity).toHaveBeenCalledWith(mocks.getAuthClient(), TOKEN);
     expect(response.headers.get("location")).toBe(`${ORIGIN}/checkout/system`);
-    expect(response.cookies.get(SESSION_COOKIE)?.value).toBe(TOKEN);
+    expect(setBy(response, "session")?.value).toBe(TOKEN);
     expect(response.cookies.get(FLOW_COOKIE)?.value).toBe("");
     expect(response.cookies.get(EMAIL_COOKIE)?.value).toBe("");
     expect(response.headers.get("cache-control")).toContain("no-store");
@@ -220,7 +222,7 @@ describe("emailed code typed in the browser that asked (cross-device sign-in)", 
     const response = await typeCode(codePost("code=123456", cookies));
     expect(reasonOf(response)).toBe("code-no-request");
     expect(mocks.verifyOtp).not.toHaveBeenCalled();
-    expect(response.cookies.get(SESSION_COOKIE)).toBeUndefined();
+    expect(setBy(response, "session")).toBeUndefined();
   });
   it.each(["", "12345", "12345678901", "abcdef", "123456%3Cscript%3E"])("refuses a malformed code %j without asking the provider", async (code) => {
     expect(reasonOf(await typeCode(codePost(`code=${code}`)))).toBe("code-invalid");
@@ -230,7 +232,7 @@ describe("emailed code typed in the browser that asked (cross-device sign-in)", 
     mocks.verifyOtp.mockResolvedValue({ data: { session: null }, error: { message: "private token details", status: 403, code: "otp_expired" } });
     const response = await typeCode(codePost("code=000000"));
     expect(reasonOf(response)).toBe("code-invalid");
-    expect(response.cookies.get(SESSION_COOKIE)).toBeUndefined();
+    expect(setBy(response, "session")).toBeUndefined();
     expect(response.cookies.get(FLOW_COOKIE)).toBeUndefined();
     expect(response.headers.get("location")).not.toContain("private");
   });
@@ -259,7 +261,7 @@ describe("emailed code typed in the browser that asked (cross-device sign-in)", 
     const response = await typeCode(codePost("code=123456"));
     expect(reasonOf(response)).toBe("invalid");
     expect(mocks.ensureAdultIdentity).not.toHaveBeenCalled();
-    expect(response.cookies.get(SESSION_COOKIE)).toBeUndefined();
+    expect(setBy(response, "session")).toBeUndefined();
     expect(response.cookies.get(FLOW_COOKIE)?.maxAge).toBe(0);
     expect(response.cookies.get(EMAIL_COOKIE)?.maxAge).toBe(0);
     expect(response.headers.get("location")).not.toContain("another");
@@ -268,7 +270,7 @@ describe("emailed code typed in the browser that asked (cross-device sign-in)", 
     mocks.ensureAdultIdentity.mockResolvedValue(null);
     const response = await typeCode(codePost("code=123456"));
     expect(reasonOf(response)).toBe("link-required");
-    expect(response.cookies.get(SESSION_COOKIE)).toBeUndefined();
+    expect(setBy(response, "session")).toBeUndefined();
     expect(response.cookies.get(EMAIL_COOKIE)?.value).toBe("");
   });
   it("reports unavailable, not a wrong code, when the provider is down", async () => {
@@ -279,7 +281,7 @@ describe("emailed code typed in the browser that asked (cross-device sign-in)", 
 
 it("drops the previous adult's erasure receipt on both successful sign-in paths", async () => {
   for (const response of [await callback(link()), await typeCode(codePost("code=123456"))]) {
-    expect(response.cookies.get(SESSION_COOKIE)?.value).toBe(TOKEN);
+    expect(setBy(response, "session")?.value).toBe(TOKEN);
     expect(response.cookies.get(ERASURE_COOKIE)).toMatchObject({ value: "", maxAge: 0, path: "/" });
   }
 });
@@ -291,10 +293,11 @@ describe("sign out", () => {
   });
   it("clears this browser even if provider revocation fails", async () => {
     mocks.revokeProviderSession.mockRejectedValue(new Error("private provider details"));
-    const response = await signOut(post("/auth/sign-out"));
+    const carried = `${HERE.session}=${TOKEN}; ${ERASURE_COOKIE}=${"e".repeat(64)}; ${FLOW_COOKIE}=${NONCE}`;
+    const response = await signOut(new NextRequest(`${ORIGIN}/auth/sign-out`, { method: "POST", body: OWNER, headers: { origin: ORIGIN, "content-type": "application/x-www-form-urlencoded", cookie: carried } }));
     expect(response.cookies.get(ERASURE_COOKIE)).toMatchObject({ value: "", maxAge: 0, path: "/" });
     expect(response.status).toBe(303);
-    expect(response.cookies.get(SESSION_COOKIE)?.value).toBe("");
+    expect(setBy(response, "session")?.value).toBe("");
     expect(response.cookies.get(FLOW_COOKIE)?.value).toBe("");
     expect(response.headers.get("set-cookie")).toMatch(/Max-Age=0/);
     expect(response.headers.get("location")).toBe(`${ORIGIN}/sign-in?signed_out=1`);
@@ -318,7 +321,7 @@ describe("sign out", () => {
     }
     const nobody = new NextRequest(`${ORIGIN}/auth/sign-out-everywhere`, { method: "POST", headers: { origin: ORIGIN } });
     expect((await signOutEverywhere(nobody)).headers.get("location")).toBe(`${ORIGIN}/sign-in?reason=still-signed-in&next=/account`);
-    expect(done.cookies.get(SESSION_COOKIE)?.maxAge).toBe(0); expect(done.cookies.get(RENEW_COOKIE)?.maxAge).toBe(0); expect(done.cookies.get(KEPT_COOKIE)?.maxAge).toBe(0);
+    expect(setBy(done, "session")?.maxAge).toBe(0); expect(setBy(done, "renew")?.maxAge).toBe(0); expect(setBy(done, "kept")?.maxAge).toBe(0);
     expect((await signOutEverywhere(post("/auth/sign-out-everywhere", "", "https://evil.test"))).status).toBe(403);
   });
   it("never signs out an adult the page was not made for (R73 J01-2)", async () => {
@@ -329,17 +332,17 @@ describe("sign out", () => {
       expect(everywhere.headers.get("location")).toBe(`${ORIGIN}/account?result=still-signed-in`);
       expect(everywhere.headers.get("set-cookie")).toBeNull();
     }
-    const here = await signOut(post("/auth/sign-out", OWNER));
+    const here = await signOut(post("/auth/sign-out", `owner=${encodeURIComponent(adultTag("app-other"))}`));
     expect(here.headers.get("location")).toBe(`${ORIGIN}/sign-in`); expect(here.headers.get("set-cookie")).toBeNull();
     mocks.tokenAdult.mockRejectedValue(new Error("auth_unavailable"));
     expect((await signOutEverywhere(post("/auth/sign-out-everywhere", OWNER))).headers.get("location")).toBe(`${ORIGIN}/account?result=still-signed-in`);
     expect(mocks.revokeProviderSession).not.toHaveBeenCalled();
     // Clearing this browser never waits for a provider that is down.
-    expect((await signOut(post("/auth/sign-out", `${OWNER}&press=${"c".repeat(32)}`))).headers.get("location")).toBe(`${ORIGIN}/sign-in?signed_out=1&press=${"c".repeat(32)}`);
+    expect((await signOut(post("/auth/sign-out", `${OWNER}&press=${"c".repeat(32)}`))).headers.get("location")).toBe(`${ORIGIN}/sign-in?signed_out=1&press=${"c".repeat(32)}&adult=${encodeURIComponent(adultTag("app-adult"))}`);
   });
   describe("after the hour is over, with only the renewal cookie left", () => {
     const FRESH = `header.${Buffer.from(JSON.stringify({ exp: NOW / 1000 + 3600, amr: [{ method: "otp", timestamp: NOW / 1000 - 7200 }] })).toString("base64url")}.signature`;
-    const kept = (path: string) => new NextRequest(`${ORIGIN}${path}`, { method: "POST", body: OWNER, headers: { origin: ORIGIN, "content-type": "application/x-www-form-urlencoded", cookie: `${RENEW_COOKIE}=${"0123456789abcdef".repeat(2)}.renew-token` } });
+    const kept = (path: string) => new NextRequest(`${ORIGIN}${path}`, { method: "POST", body: OWNER, headers: { origin: ORIGIN, "content-type": "application/x-www-form-urlencoded", cookie: `${HERE.renew}=${"0123456789abcdef".repeat(2)}.renew-token; ${HERE.kept}=${"0123456789abcdef".repeat(2)}` } });
     const provider = (status: number) => vi.stubGlobal("fetch", vi.fn(async () =>
       new Response(JSON.stringify({ access_token: FRESH, refresh_token: "next-renew-token" }), { status })));
     beforeEach(() => { vi.stubEnv("SUPABASE_URL", "https://supabase.example"); vi.stubEnv("SUPABASE_ANON_KEY", "sb_publishable_synthetic"); });
@@ -349,8 +352,8 @@ describe("sign out", () => {
         provider(200); mocks.revokeProviderSession.mockResolvedValue(true);
         const response = await route(kept(path));
         expect(mocks.revokeProviderSession).toHaveBeenCalledWith(FRESH, ...scope);
-        expect(response.cookies.get(SESSION_COOKIE)).toMatchObject({ value: "", maxAge: 0 });
-        expect(response.cookies.get(RENEW_COOKIE)).toMatchObject({ value: "", maxAge: 0 });
+        expect(setBy(response, "session")).toMatchObject({ value: "", maxAge: 0 });
+        expect(setBy(response, "renew")).toMatchObject({ value: "", maxAge: 0 });
         expect(response.headers.get("set-cookie")).not.toMatch(/next-renew-token|signature/);
       });
     it.each([503, 400])("never says it signed out everywhere when the provider answers %i", async status => {
@@ -373,16 +376,16 @@ describe("Keep me signed in", () => {
   });
   it("keeps the renewal token only when ticked, for 30 days, out of reach of scripts", async () => {
     const kept = await typeCode(codePost("code=123456", { ...waiting, [KEEP_COOKIE]: "1" }));
-    const mark = kept.cookies.get(KEPT_COOKIE)!;
+    const mark = setBy(kept, "kept")!;
     expect(mark).toMatchObject({ value: expect.stringMatching(/^[a-f0-9]{32}$/), httpOnly: true, secure: true, sameSite: "lax", maxAge: 30 * 86_400 });
-    expect(kept.cookies.get(RENEW_COOKIE)).toMatchObject({ value: `${mark.value}.renew-token`, httpOnly: true, secure: true, sameSite: "lax", maxAge: 30 * 86_400 });
+    expect(setBy(kept, "renew")).toMatchObject({ value: `${mark.value}.renew-token`, httpOnly: true, secure: true, sameSite: "lax", maxAge: 30 * 86_400 });
     expect(kept.cookies.get(KEEP_COOKIE)?.maxAge).toBe(0);
     const not = await typeCode(codePost("code=123456", waiting));
-    expect(not.cookies.get(SESSION_COOKIE)?.value).toBe(PROVED);
-    for (const name of [RENEW_COOKIE, KEPT_COOKIE]) expect(not.cookies.get(name)).toMatchObject({ value: "", maxAge: 0 });
+    expect(setBy(not, "session")?.value).toBe(PROVED);
+    for (const part of ["renew", "kept"] as const) expect(setBy(not, part)).toBeUndefined();
   });
   it("falls back to an hour when the provider does not say when the adult signed in", async () => {
     mocks.verifyOtp.mockResolvedValue({ data: { session: { access_token: TOKEN, refresh_token: "renew-token" } }, error: null });
-    expect((await typeCode(codePost("code=123456", { ...waiting, [KEEP_COOKIE]: "1" }))).cookies.get(RENEW_COOKIE)?.maxAge).toBe(0);
+    expect(setBy((await typeCode(codePost("code=123456", { ...waiting, [KEEP_COOKIE]: "1" }))), "renew")).toBeUndefined();
   });
 });
