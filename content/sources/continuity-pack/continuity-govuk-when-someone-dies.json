@@ -1,0 +1,31 @@
+{
+  "id": "continuity-govuk-when-someone-dies",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "after-a-death-steps"
+  ],
+  "url": "https://www.gov.uk/when-someone-dies",
+  "supportingSection": "What to do when someone dies: step by step. Register the death; tell government (Tell Us Once); arrange the funeral; check bereavement benefits; value the estate and check Inheritance Tax; apply for probate; deal with the estate as set out in the will or by law. Probate may be needed before the estate can be handled.",
+  "consulted": "2026-12-28",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Used only if the death example is switched on (DEATH_AND_INCAPACITY_SCENARIOS_ENABLED)."
+      ]
+    }
+  ],
+  "reviewBy": "2027-03-28",
+  "review": null,
+  "contentHash": "79b48eaa2767d947c96e9757b2abeb0e33144c586acc449faab1597ef4b9d7bd",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official guidance. Original paraphrase only."
+}

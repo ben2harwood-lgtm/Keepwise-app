@@ -354,3 +354,94 @@ describe("an account that changed before the hand-over (Astra B34 J03-2)", () =>
     expect(native).not.toHaveBeenCalled();
   });
 });
+
+describe("a change of page without a full load (roll-46 Q01 J01-15)", () => {
+  const go = (href: string) => { (window as unknown as { location: { href: string } }).location.href = href; };
+
+  it("asks the app again for the new page, and not for a jump within the same page", async () => {
+    const ask = vi.fn(async () => ({ save: true, print: true }));
+    setup({ app: true, bridge: { fileSupport: ask } });
+    await fileSupport();
+    await fileSupport();
+    go("https://keepwise.uk/plan#step-2");
+    await fileSupport();
+    expect(ask).toHaveBeenCalledOnce();
+    go("https://keepwise.uk/library/household");
+    await fileSupport();
+    expect(ask).toHaveBeenCalledTimes(2);
+  });
+
+  it("shows no Print control on a page where the app refuses print, and hides it while asking", async () => {
+    let answer!: (reply: { save: boolean; print: boolean }) => void;
+    const ask = vi.fn()
+      .mockResolvedValueOnce({ save: true, print: true })
+      .mockImplementationOnce(() => new Promise((resolve) => { answer = resolve; }));
+    const native = vi.fn(async () => ({ outcome: "opened" }));
+    const { attrs } = setup({ app: true, bridge: { fileSupport: ask, print: native } });
+    await applyFileSupport();
+    expect(attrs.get("data-files-print")).toBe("1");
+    go("https://keepwise.uk/library/household");
+    const applying = applyFileSupport();
+    expect(attrs.has("data-files-print")).toBe(false); // Hidden until the app answers for this page.
+    expect(attrs.has("data-files-save")).toBe(false);
+    answer({ save: true, print: false });
+    await applying;
+    expect(attrs.has("data-files-print")).toBe(false);
+    expect(attrs.get("data-files-save")).toBe("1");
+    await expect(printPage()).resolves.toBe("unavailable");
+    expect(native).not.toHaveBeenCalled();
+    await expect(printLabel("Print")).resolves.toBe("Print");
+  });
+
+  it("hides the last page's controls even when a print label asked about the new page first", async () => {
+    let answer!: (reply: { save: boolean; print: boolean }) => void;
+    const ask = vi.fn()
+      .mockResolvedValueOnce({ save: true, print: true })
+      .mockImplementationOnce(() => new Promise((resolve) => { answer = resolve; }));
+    const { attrs } = setup({ app: true, bridge: { fileSupport: ask } });
+    await applyFileSupport();
+    go("https://keepwise.uk/library/household");
+    const label = printLabel("Print");
+    const applying = applyFileSupport();
+    expect(attrs.has("data-files-print")).toBe(false);
+    answer({ save: true, print: false });
+    await Promise.all([label, applying]);
+    expect(attrs.has("data-files-print")).toBe(false);
+    expect(ask).toHaveBeenCalledTimes(2);
+  });
+
+  it("shows the controls after the ?part changes while the app is still answering", async () => {
+    let answer!: (reply: { save: boolean; print: boolean }) => void;
+    const ask = vi.fn()
+      .mockImplementationOnce(() => new Promise((resolve) => { answer = resolve; }))
+      .mockResolvedValue({ save: true, print: true });
+    const { attrs } = setup({ app: true, bridge: { fileSupport: ask } });
+    const applying = applyFileSupport();
+    go("https://keepwise.uk/plan?agreement=shorts");
+    answer({ save: false, print: false });
+    await applying;
+    expect(attrs.get("data-files-print")).toBe("1");
+    expect(attrs.get("data-files-save")).toBe("1");
+  });
+
+  it("never applies an answer for a page that is no longer on screen", async () => {
+    let late!: (reply: { save: boolean; print: boolean }) => void;
+    const ask = vi.fn()
+      .mockImplementationOnce(() => new Promise((resolve) => { late = resolve; }))
+      .mockResolvedValueOnce({ save: false, print: false });
+    const { attrs } = setup({ app: true, bridge: { fileSupport: ask } });
+    const first = applyFileSupport();
+    go("https://keepwise.uk/library/household");
+    await applyFileSupport();
+    late({ save: true, print: true }); // The old page's answer arrives last.
+    await first;
+    expect(attrs.has("data-files-print")).toBe(false);
+    expect(attrs.has("data-files-save")).toBe(false);
+  });
+
+  it("the layout's FileSupport and every print label ask again on each change of page", async () => {
+    const { readFileSync } = await import("node:fs");
+    expect(readFileSync("components/FileSupport.tsx", "utf8")).toMatch(/useEffect\(\(\) => \{ void applyFileSupport\(\); \}, \[pathname\]\);/);
+    expect(readFileSync("components/files/PrintLabel.tsx", "utf8")).toMatch(/\}, \[children, pathname\]\);/);
+  });
+});

@@ -1,0 +1,28 @@
+{
+  "id": "sh-govuk-consumer-advice",
+  "version": 1,
+  "status": "draft",
+  "url": "https://www.gov.uk/consumer-advice",
+  "supportingSection": "Who gives consumer advice in England and Wales, Scotland and Northern Ireland, with numbers and hours.",
+  "claims": [
+    "something-happened"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "9e0af5d9232f507e1c007acece8b1e0937878d43607ebf6a38a9d3a4a4062c30",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

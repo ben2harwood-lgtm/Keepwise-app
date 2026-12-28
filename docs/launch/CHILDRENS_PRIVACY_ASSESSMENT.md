@@ -58,6 +58,7 @@ The course and academy rows come from today's code. Their final versions aren't 
 | Sign-in cookies, and an account reference in the browser | Keep an adult signed in, and keep one adult's plans apart from another's | This browser, and us when it contacts the site | Up to an hour, or 30 days if the adult ticks "Keep me signed in". The reference stays until sign-out |
 | Emails we send | Address, message and delivery record | Us and Resend | 30 days at Resend, then seven days of backups. Our delivery record goes with the account |
 | Resend's list of addresses it can't send to | An email address, and why an email to it failed or was refused | Us and Resend | Resend has no set end date for it. We remove an address when the person asks and whenever an account is deleted. The entry is found by its own id during the deletion, and removed then or at the next monthly clear-out |
+| Fetching a page again | The time this tab fetched a fresh page, after one made for a different account | Only this tab | Until the tab closes |
 | Deletion receipt | A coded receipt and the time | Us and Supabase | Up to two days after deletion |
 | Founding Family feedback and quotes | What an adult writes. We ask them to leave children's details out | Us and Zoho | 24 months after the free year ends |
 
@@ -71,6 +72,10 @@ The apps show the same site to an adult who has signed in. On top of the above:
 | --- | --- | --- | --- |
 | Opening a plan with no connection | A copy of up to three plan pages, a note that a plan is saved, a scrambled account reference, and when it was last checked and opened | Only someone who gets past the device's own lock | Seven days after the last check, or an hour without "Keep me signed in". Signing out in the app stops it at once |
 | Reminders on the device | A plain sentence that doesn't say what the worry is | Whoever sees the lock screen | Until it is dismissed or switched off |
+| Household lock in the app | The phone checks a face, fingerprint or passcode and tells the app only whether it worked | Only the phone | The lock goes back on when the adult signs out in the app. If the sign-in ran out while the app was closed, it goes back on the next time the app opens |
+| Noticing a different adult in the app | While an adult is signed in, a scrambled mark of their account, and the random number that scrambles it. Never the email address or the sign-in itself | Only the phone. It is left out of backups | The mark goes at sign-out, or when the app notices the sign-in has ended. The random number stays until the app is deleted |
+| Check-in reminder choice in the app | Monthly, quarterly or off, and the date of the last reminder | Whoever sees the notifications or the widget | Until switched off or the app is deleted. Signing out doesn't change it |
+| Which course session to go back to in the app | A session number from 1 to 10. No answers and no name | Anyone using the app on that phone | Until course progress is forgotten, the adult signs out in the app, the app notices the sign-in has ended, or the app is deleted |
 | Widget, and the emergency screen | Links and numbers, with no family details | Whoever sees the screen | Nothing is recorded by us. A call shows in the call log |
 | The app stores | Apple or Google know that the account holder installed the app | Apple or Google | Under their own rules |
 

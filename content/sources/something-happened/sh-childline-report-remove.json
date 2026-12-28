@@ -1,0 +1,28 @@
+{
+  "id": "sh-childline-report-remove",
+  "version": 1,
+  "status": "draft",
+  "url": "https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/",
+  "supportingSection": "Under 18s in the UK can report a sexual picture or video of themselves for free and in confidence. Childline passes it to the Internet Watch Foundation.",
+  "claims": [
+    "something-happened"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "3fd4900d088883e252d2e1ad08696dd56f3f0c49058694af6192d25a7cdb642a",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

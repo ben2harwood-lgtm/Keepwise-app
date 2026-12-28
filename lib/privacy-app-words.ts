@@ -1,0 +1,84 @@
+import { claimSignedOff } from "./trust/claims";
+
+/**
+ * Lines the outside check asked the privacy notice to add before the full launch (roll-46 Q06, 28 December 2026).
+ * Each one shows only once its own claim is approved. tests/gate/launch-ready.ts keeps the launch shut until they all are.
+ */
+export const NOTICE_ADDITIONS = {
+  app: {
+    id: "CLM-1227-043",
+    lines: [
+      "If you use the KeepWise app.",
+      "The KeepWise app on iPhone and Android shows this website and a few pages of its own, so everything in this notice applies there too. The app also keeps a few things on your phone: your reminder and lock choices, which family course session to go back to, and whether a household plan is saved for use without a connection. While you’re signed in, it keeps a scrambled mark for your account, so it can notice if your sign-in ends or a different adult signs in. The mark doesn’t show your email address, and it can’t be used to sign in. The app removes it when you sign out, or when it notices your sign-in has ended. The random code used to make the mark stays until you delete the app. On Android the app also keeps the folder you chose for saved files and a random code that shows a reminder really came from the app. It doesn’t send these to us.",
+    ],
+  },
+  appReminders: {
+    id: "CLM-1227-044",
+    lines: ["If you turn on check-in reminders in the app, your phone keeps your choice and the dates, and shows the reminders itself. They don’t say anything about your family or your plan, but anyone who can see your phone’s notifications may see them. A KeepWise widget can show how many days are left until the next one, and anyone who can see your Home Screen can see it."],
+  },
+  appLock: {
+    id: "CLM-1227-045",
+    lines: ["The app can ask for your face, fingerprint or phone passcode before it opens your household pages. Your phone does the check and tells the app only whether it worked. We never receive your face, fingerprint or passcode."],
+  },
+  appRemoval: {
+    id: "CLM-1227-046",
+    lines: ["Deleting the app removes what it keeps on that phone, but your phone’s own backups may hold a copy."],
+  },
+  appAccount: {
+    id: "CLM-1227-058",
+    lines: ["When you sign out in the app, its lock goes back on. The app also forgets which course session to go back to, whether a plan is saved and any folder you chose. If your sign-in runs out while the app is closed, the lock goes back on and the app forgets these things the next time it opens. Your reminders stay until you turn them off in the app or delete the app, even if you delete your account. Deleting the app doesn’t delete your KeepWise account."],
+  },
+  applePays: {
+    id: "CLM-1227-047",
+    lines: ["Apple takes the payment and deals with refunds. Apple also tells us when something about your subscription changes, and we check with Apple regularly, so we know whether your membership is running. If you restore a purchase, Apple gives us the same details again."],
+  },
+  appleHandles: {
+    id: "CLM-1227-048",
+    lines: ["Apple takes payments made in our iPhone app. Apple decides how it uses the information it collects, under its own privacy policy. It does this for itself, not on our behalf."],
+  },
+  appleRecords: {
+    id: "CLM-1227-049",
+    lines: ["This is about payments made to us through Stripe. What we keep about payments made through Apple is set out above, under “What we get from Apple”."],
+  },
+  appleEmails: {
+    id: "CLM-1227-050",
+    lines: ["If you pay through Apple, Apple sends its own receipts and messages about your subscription. We don’t send renewal reminders for payments you make through Apple."],
+  },
+  sharingLater: {
+    id: "CLM-1227-051",
+    lines: ["Adults approved later, even by someone else, can also see and change everything in the shared plan."],
+  },
+  sharingLinks: {
+    id: "CLM-1227-052",
+    lines: ["This means we hold a record of which adults are linked to each other in a household, who made an invitation, who is waiting and who is approved."],
+  },
+  sharingChild: {
+    id: "CLM-1227-053",
+    lines: ["If an adult shares your family’s plan, other adults they approve can see what it says about you, such as your phone times and apps. Those adults can invite other people too. We can’t read the plan."],
+  },
+  deleteNow: {
+    id: "CLM-1227-054",
+    lines: ["If you pay us through Stripe, you can end a running membership and then confirm that you want your account deleted. You lose any time you have left, and the deletion page tells you about refunds first. Or you can have your account deleted when the time you’ve paid for ends. In other cases, including if you pay through Apple or have a gift or a free year, we delete your account as soon as you confirm, and you lose any time you have left."],
+  },
+  deleteApple: {
+    id: "CLM-1227-055",
+    lines: ["Deleting your account doesn’t cancel a subscription you pay for through Apple. Cancel that with Apple as well."],
+  },
+  fetchedAgain: {
+    id: "CLM-1227-056",
+    lines: ["If a page was made for a different account, this tab notes the time it fetched a fresh one, so it doesn’t keep reloading. The note goes when the tab closes."],
+  },
+  happenedCodes: {
+    id: "CLM-1227-057",
+    lines: ["Each record in Something’s happened also holds random codes: one for the record, one for its latest change and one for each plan in it. They say nothing about who it is about."],
+  },
+  /** On /terms, which promises reminder emails before a renewal. */
+  termsApple: {
+    id: "CLM-1227-059",
+    lines: ["If you pay through Apple, Apple takes your payments, renews your membership and sends its own messages about it. We don’t send renewal reminders for those payments. Cancel in your Apple subscriptions settings, and ask Apple for any refund. The rest of this section, section 6 (including our own 14-day refund promise) and the purchase and renewal emails in section 7 are for memberships bought on keepwise.uk. The rest of these terms still apply to you, including our promises in sections 11 and 12. Nothing here takes away your legal rights, whether against us or Apple."],
+  },
+} as const;
+
+/** The lines of one addition once its claim is approved, and nothing before. */
+export const addition = (name: keyof typeof NOTICE_ADDITIONS): readonly string[] =>
+  claimSignedOff(NOTICE_ADDITIONS[name].id) ? NOTICE_ADDITIONS[name].lines : [];

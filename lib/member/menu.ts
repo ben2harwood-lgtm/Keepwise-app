@@ -5,7 +5,8 @@ import type { approved } from "../household/copy";
  * Pure, so the rules that keep it quiet are tested without a browser:
  * - only what is open shows: an item needs its page served, its approval group open and, for a capability, the capability open;
  * - a section with nothing in it for this family is hidden, and nothing says "coming soon".
- * Every visible word here is in content/claims/register.json (owner KW-352/menu, CLM-3956 to CLM-3959 and CLM-3978).
+ * Every visible word here is in content/claims/register.json (owner KW-352/menu, CLM-3956 to CLM-3959,
+ * CLM-3978, CLM-422-950 and CLM-422-951).
  */
 export type ApprovalGroup = Parameters<typeof approved>[0];
 /** What the household map must hold before an item shows: a child on the map, or any map at all. */
@@ -49,6 +50,10 @@ export const MENU_SECTIONS: readonly MenuSection[] = [
   ] },
   { id: "learn", title: "Learn", items: [
     { id: "courses", label: "Parent courses", href: "/library/courses" },
+    // Each only while its page is served: the family course is off the launch list, the academy opens address by address.
+    // The names are the two pages' own titles (lib/course/sessions.ts COURSE_TITLE, app/library/academy/page.tsx).
+    { id: "familycourse", label: "AI, Fakes & What to Trust", href: "/course" },
+    { id: "academy", label: "Academy", href: "/library/academy" },
     { id: "talk", label: "Practise a conversation", href: "/library/practice" },
     { id: "guides", label: "App, device and console guides", href: "/library/platforms" },
     // In Guides (placement plan), built by the AI, monitoring and clean-up guides thread (guides.bundle, KW309, KW315).

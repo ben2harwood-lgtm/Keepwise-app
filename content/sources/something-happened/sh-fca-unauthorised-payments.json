@@ -1,0 +1,28 @@
+{
+  "id": "sh-fca-unauthorised-payments",
+  "version": 1,
+  "status": "draft",
+  "url": "https://www.fca.org.uk/consumers/unauthorised-payments-account",
+  "supportingSection": "Tell the bank within 13 months of a payment you didn't agree to. The refund is due by the end of the next business day, apart from listed exceptions.",
+  "claims": [
+    "something-happened"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "e52b87deffaf8cb9e3f32d06079c07eb9797ca84c21857c525e9c8a4deb970eb",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

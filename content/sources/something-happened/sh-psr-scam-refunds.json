@@ -1,0 +1,28 @@
+{
+  "id": "sh-psr-scam-refunds",
+  "version": 1,
+  "status": "draft",
+  "url": "https://www.psr.org.uk/information-for-consumers/app-fraud-reimbursement-protections",
+  "supportingSection": "Bank transfer scams only, not cards or cash. Report within 13 months. Refund within 5 business days, or an outcome within 35 if the firm needs information. £85,000 maximum. A firm can take off up to £100, but not from a vulnerable customer.",
+  "claims": [
+    "something-happened"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "feafdf9838578abfdc708ff6ac1f7fbc29acb8b0930fc4d1f91d2ebb0978da99",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

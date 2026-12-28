@@ -1,0 +1,28 @@
+{
+  "id": "sh-apple-lost-iphone",
+  "version": 1,
+  "status": "draft",
+  "url": "https://support.apple.com/en-gb/101593",
+  "supportingSection": "Mark it as lost in Find My. Erase it only once you've tried everything else. Don't remove it from Find My, because that turns off Activation Lock. Report a theft to the police.",
+  "claims": [
+    "something-happened"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "56bd229158bf62a65bd3d8370fd9df11ab3e853f1846dc944daf48166ae0d95d",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

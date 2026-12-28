@@ -1,0 +1,28 @@
+{
+  "id": "sh-ceop-nude-selfies",
+  "version": 1,
+  "status": "draft",
+  "url": "https://ceopeducation.co.uk/parents/articles/7-questions-parents-ask-about-nude-selfies",
+  "supportingSection": "Pick a quiet time to talk, avoid sounding judgemental, and explain that nobody should be pressured into sending a picture.",
+  "claims": [
+    "something-happened"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "a24683b1e665ebd5eae8f467caf8dbc612327c9c531586b99c1b68af6c45e00f",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

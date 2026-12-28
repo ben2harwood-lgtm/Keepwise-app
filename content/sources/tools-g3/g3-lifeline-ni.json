@@ -1,0 +1,28 @@
+{
+  "id": "g3-lifeline-ni",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "lifeline-ni"
+  ],
+  "url": "https://www.lifelinehelpline.info/",
+  "supportingSection": "Lifeline is Northern Ireland's crisis response helpline, 0808 808 8000. Calls are free. Available 24 hours a day, 7 days a week.",
+  "consulted": "2026-12-28",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-03-28",
+  "review": null,
+  "contentHash": "0d1c61bc0f0a9c1e5d3bb489adcef161634c1180812c0ce084b3ec61eb7f8723",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

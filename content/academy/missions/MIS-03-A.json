@@ -128,7 +128,7 @@
     },
     {
       "id": "known-route",
-      "instruction": "Now check another way. Practise saying ‘I’ll use a number I already had.’ Don’t use a number the caller gives you, or the one that shows on your screen. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
+      "instruction": "Now check another way. Practise saying ‘I’ll use a number I already had.’ Don’t use a number the caller gives you, or the one that shows on your screen. Use a different phone line if you can. If you call back on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
       "alternative": "Think of where you’d find that number, such as your own address book. You don’t have to say whose it is."
     },
     {
@@ -148,7 +148,7 @@
     }
   ],
   "expectedOutput": "A routine you can remember: pause, end the call, check another way, and don’t pay if you can’t check. A plan for yourself. Sharing it is up to you.",
-  "safeStop": "This is practice, so don’t ring anyone or pay anything. Has this really happened to you? Stop here. If the caller is still on the line, hang up. If you’re afraid of someone who may be watching your accounts, open the help at the top of this page first. Otherwise, if money or bank details may be at risk, call your bank now. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then use the number on your card.",
+  "safeStop": "This is practice, so don’t ring anyone or pay anything. Has this really happened to you? Stop here. If the caller is still on the line, hang up. If you’re afraid of someone who may be watching your accounts, open the help at the top of this page first. Otherwise, if money or bank details may be at risk, call your bank now. Use a different phone line if you can. If you call back on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then use the number on your card.",
   "evidence": "adult-confirmed",
   "checkId": null,
   "privacyBoundary": "Keep any household phrase, names, numbers and recordings out of the app and the worksheet. Practise with the supplied fictional examples."

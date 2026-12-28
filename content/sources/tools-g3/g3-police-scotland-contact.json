@@ -1,0 +1,28 @@
+{
+  "id": "g3-police-scotland-contact",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "police-999-101"
+  ],
+  "url": "https://www.scotland.police.uk/contact-us/",
+  "supportingSection": "Call 999 if someone's in danger, you need help now, or a serious incident is happening or about to happen; otherwise call 101. Do not go near the suspects or try to stop them. The page does not use the words \"the suspect is still at the scene\"; that part of shared-words.md item 0 is Astra's wording (roll-13 Q01, roll-31 Q01).",
+  "consulted": "2026-12-28",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-03-28",
+  "review": null,
+  "contentHash": "bbbac0dc5e7461ef0e7941e7cebbbc9bf6713c3efe21395eed64975b557add92",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

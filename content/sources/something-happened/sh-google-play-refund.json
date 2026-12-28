@@ -1,0 +1,28 @@
+{
+  "id": "sh-google-play-refund",
+  "version": 1,
+  "status": "draft",
+  "url": "https://support.google.com/googleplay/answer/15575720?hl=en-GB",
+  "supportingSection": "A decision usually comes within one day but can take up to four. The app's developer can also give refunds under its own policy.",
+  "claims": [
+    "something-happened"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "f14ea949e919e7316a8d5a29c4c9c02f185416b3a502564a0ae477ceab017fe8",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

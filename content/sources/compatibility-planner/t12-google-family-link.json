@@ -7,8 +7,8 @@
     "t12-family-link-site-rules"
   ],
   "url": "https://support.google.com/chromebook/answer/7680868?hl=en-GB",
-  "supportingSection": "System requirements, profile limits and Chrome browsing options: ChromeOS 71 or later, supervised account in Chrome; other profiles or guest mode may sit outside the setting. School-issued devices have administrator-defined access.",
-  "consulted": "2026-11-27",
+  "supportingSection": "Family Link works with Chromebooks on ChromeOS 71 or higher. Chrome options for a supervised account: allow all sites, try to block explicit sites (no filter is perfect), only allow approved sites. Guest mode or new users left allowed can let a child use the Chromebook without the settings. School administrators decide access for school accounts and school-issued Chromebooks.",
+  "consulted": "2026-12-28",
   "sourceUpdated": null,
   "applicability": [
     {
@@ -22,9 +22,9 @@
       "region": "GB"
     }
   ],
-  "reviewBy": "2027-02-27",
+  "reviewBy": "2027-03-28",
   "review": null,
-  "contentHash": "ba899a25329ddfae1d47530838598d1aa3461fa8605dcb766a9c319c76edfb51",
+  "contentHash": "fcf5767ac20dbc21a620833128bbb4924fb502231c78c372695d192b1bdcdad9",
   "replacement": null,
   "withdrawalReason": null,
   "licence": "Primary reference for factual support. No source material bundled."

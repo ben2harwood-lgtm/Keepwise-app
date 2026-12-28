@@ -1,0 +1,28 @@
+{
+  "id": "g3-refuge-ndah",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "domestic-abuse-england-women"
+  ],
+  "url": "https://www.nationaldahelpline.org.uk/",
+  "supportingSection": "Refuge's National Domestic Abuse Helpline: call for free and in confidence, 24 hours a day, on 0808 2000 247. Open to any woman who is afraid of her partner.",
+  "consulted": "2026-12-28",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-03-28",
+  "review": null,
+  "contentHash": "fcab0fc6462a174ddf8c50db09a2be6fdf014dada5c7f7996d79fd648900f5ee",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

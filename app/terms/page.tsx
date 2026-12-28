@@ -1,3 +1,5 @@
+import { appleStore } from "../../lib/billing/apple/store";
+import { addition } from "../../lib/privacy-app-words";
 import { claimSignedOff } from "../../lib/trust/claims";
 import { searchMetadata } from "@/lib/search";
 import React from "react";
@@ -144,6 +146,7 @@ function MembershipTerms({ identity, email }: { identity: string; email: string 
       </section>
       <section>
         <h2>5. How long it lasts and renewal.</h2>
+        {appleStore() !== null && addition("termsApple").map(words => <p key={words}>{words}</p>)}
         {SUBSCRIPTION_BILLING_READY && <p><strong>Gift membership.</strong> {GIFT_TERMS}</p>}
         <p>{SUBSCRIPTION_BILLING_READY && <strong>Family and Family Plus. </strong>}{membershipStart} Your membership then renews automatically for another year or month on your chosen plan, and the renewal price becomes due on the renewal date, and we charge your card on or after it, unless you cancel before then.</p>
         <p>For example, if you pay yearly on 18 December 2026, your first renewal is on {firstRenewalDate(new Date("2026-12-18T12:00:00Z"))}. If you pay on 8 January 2027, it is on {firstRenewalDate(new Date("2027-01-08T12:00:00Z"))}.</p>

@@ -20,6 +20,7 @@ import { deletionRuns } from "../../lib/billing/retention-run";
 import { companyIntro, legal, noticeDetails, privacyChecked, noticesReady, sharingOn, syncLive } from "../../lib/legal";
 import { claimSignedOff } from "../../lib/trust/claims";
 import { CLEARING_WARNING } from "../../lib/deletion-copies";
+import { addition, NOTICE_ADDITIONS } from "../../lib/privacy-app-words";
 import { CHECKINS_FOR_FREE_ACCOUNTS } from "../../lib/notices/choices";
 import { manifest as photoCleaner } from "../../features/photo-cleaner/manifest";
 
@@ -35,6 +36,25 @@ const ticksNotice = () => groupApproved("yearly-check-in");
 // What approved adults see about each child (CLM-7823): its own group, opened with the sharing screens' lines.
 const sharingDetails = () => groupApproved("sharing-details");
 // The records an adult chooses to keep in "Something's happened": described whenever that tool is open.
+
+/** One line the outside check asked for, once its claim is approved (lib/privacy-app-words.ts). */
+const Added = ({ line }: { line: keyof typeof NOTICE_ADDITIONS }) => <>{addition(line).map(words => <p key={words}>{words}</p>)}</>;
+/** Whether memberships can be bought through Apple here. */
+const applePays = () => appleStore() !== null && claimSignedOff("CLM-400-238");
+
+/** The app shows this website, and keeps a few things of its own. Shown on every release, because the app has no other notice. */
+function AppPrivacy({ accounts }: { accounts: boolean }) {
+  const [heading, ...words] = addition("app");
+  if (!heading) return null;
+  return <section id="app">
+    <h2>{heading}</h2>
+    {words.map(line => <p key={line}>{line}</p>)}
+    <Added line="appReminders" />
+    <Added line="appLock" />
+    <Added line="appRemoval" />
+    {accounts && <Added line="appAccount" />}
+  </section>;
+}
 
 /** The company the site was built for. Set to anything else, the notice names no host until that one is checked. */
 const hostKnown = legal.hostingProvider === VERIFIED_HOST;
@@ -70,6 +90,7 @@ export default async function PrivacyPage() {
             {accounts
               ? <AccountPrivacy running={running} checked={checked} membership={membership} course={course} email={email} />
               : <FreePrivacy checked={checked} />}
+            <AppPrivacy accounts={accounts} />
             {email && <section>
               <h2>If you contact us</h2>
               <p>We use your email address and message to answer your question and deal with any follow-up or complaint. Please leave out children’s personal details.</p>
@@ -104,6 +125,7 @@ export default async function PrivacyPage() {
               <p>This part is written for you. You can {course ? "use the family course and the guides" : "read the guides"} without giving us your name.{accounts && " Accounts are for adults."}</p>
               <p>{checked ? <>When you open a page, our website gets the page address, the time and a number your internet connection uses. {legal.hostingProvider} helps us send the page and stop attacks. We can see some records for up to {PRIVACY_VERIFICATION.cloudflareRetentionDays} days. {legal.hostingProvider} may keep other records for longer and may use computers outside the UK.</> : hostKnown ? <>When you open a page, our website gets the page address, the time and a number your internet connection uses. Cloudflare helps us send the page and stop attacks. It may keep records of this and may use computers outside the UK.</> : "Your device sends its internet address so the page can reach you."}</p>
               <p>Someone using this device might see which pages you visited. An adult can also save things about your phone and apps on this device. We cannot read their saved answers.</p>
+              {syncLive() && <Added line="sharingChild" />}
               <p>You can ask what we know about you. You can ask us to correct it, delete it or stop using it. You can complain to us too. You can do this yourself or ask somebody you trust to help.{" "}{email ? `If you email us, we will see your email address and message. Use an email account only you can open. Someone who can read your emails could see your message and our reply. If the law says we must, or we need to protect someone, we may tell the police, emergency services or people whose job is to look after children and adults at risk. We share only what they need to know. We cannot give emergency help by email. Our email address is ${email}.` : "If the law says we must, or we need to protect someone, we may tell the police, emergency services or people whose job is to look after children and adults at risk. We share only what they need to know. We cannot give emergency help."}</p>
               <p>You can also ask the ICO for help at ico.org.uk.</p>
               {course && <ul>
@@ -196,9 +218,10 @@ function AccountPrivacy({ checked, running, membership, course, email }: { check
         <h2>What we get from Stripe.</h2>
         <p>When a payment is made or refunded, Stripe tells us the amount, the date and its reference. When your membership changes, for example when renewal is switched off or the membership ends, Stripe tells us the new status and the dates.</p>
       </section>}
-      {membership && appleStore() !== null && claimSignedOff("CLM-400-238") && <section>
+      {membership && applePays() && <section>
         <h2>What we get from Apple.</h2>
         <p>If you subscribe in our iPhone app, Apple tells us your plan, the price and dates of each payment, its references, and whether it was refunded or will renew. Apple doesn’t give us your card details. We give Apple a random account number, so it can tell us whose payment it is.</p>
+        <Added line="applePays" />
         <p>If you delete your account, we delete these records. We keep only a coded form of Apple’s reference, so nobody else can claim your subscription, until 24 months after Apple last tells us about it.</p>
       </section>}
       <section>
@@ -219,6 +242,7 @@ function AccountPrivacy({ checked, running, membership, course, email }: { check
         <p>If your sign-in expires, or you sign out elsewhere, saved information can remain here. Deletion by email does not clear your devices. Files, printouts and device backups can also remain.</p>
         {/* The Something's happened thread's words (CLM-9869, 39713f90), plus the outside check's warning (A16, J01-21). */}
         {capabilityVisible(somethingHappened, false) && <p>If you choose to keep a record in Something’s happened, this browser stores which kind of problem it is, with your dates, ticks, choices and reference numbers, and a code that links it to your account. Later changes are saved automatically. We don’t receive them. For a picture of a child, we never keep what the picture shows or your answers about threats. Anyone using this browser may be able to see a record, and your dashboard may show a link to carry on, with a date but not the subject. You can delete a record at any time. We also try to delete it when you sign out here or another account signs in here. When your sign-in expires, the record is hidden but not deleted. If you choose ‘Sign out everywhere’ on another device, this browser may still show the record until its current sign-in expires, normally within an hour. An open page may still be visible. It is due to be deleted 30 days after you finish or 12 months after your last change, whichever comes first. After that date, we try to delete it the next time someone who is signed in opens the library or account in the same browser and profile. It may stay there longer if nobody signs in. Deleting it doesn’t remove printouts, calendar reminders or your device’s own backups. Avoid saving a record on a device that isn’t safe, and check that deleting it worked.</p>}
+        {capabilityVisible(somethingHappened, false) && <Added line="happenedCodes" />}
         {appOfflineEnabled() && <p>{OFFLINE_NOTICE.privacy.wording}</p>}
         <p>Safari can remove saved website information after seven days of using Safari without interacting with KeepWise. Other browsers can remove saved information too. A valid household backup can help you restore your choices while you can still sign in to the same account. Keep the file somewhere private.</p>
       </section>
@@ -226,6 +250,7 @@ function AccountPrivacy({ checked, running, membership, course, email }: { check
         <h2>If you share your household plan.</h2>
         {!sharingOn() && <p><strong>Sharing is paused.</strong> Nothing new is shared and no library access comes from a household. If sharing resumes, a browser still in a household sends the changes made on it while paused, so leave first if you don&apos;t want that. We keep what is listed below until you leave (from your account page), delete your account, or we delete it.</p>}
         <p>Sharing is optional. When you turn it on, your household plan is locked on your device before it is sent, together with the keys needed to share it. We cannot read the plan, and it is padded to a fixed size so its length gives nothing away. We can see which accounts share a household, how many browsers each adult has and when each was added, when the plan was made and last changed, and how often sharing requests are made.</p>
+        <Added line="sharingLinks" />
         <p>We store:</p>
         <ul>
           <li>the locked plan, when it was made and last changed, numbers that say which version and which key it uses, how many browsers hold the current key, and a check that links each new household key to the one before it (a locked fingerprint, not the key);</li>
@@ -235,6 +260,7 @@ function AccountPrivacy({ checked, running, membership, course, email }: { check
           <li>a count of your recent sharing requests and when the current ten-minute count started, to stop misuse. It is overwritten as you use sharing and deleted with your account.</li>
         </ul>
         <p><strong>What other adults see.</strong> Every approved adult in a household can see and change the whole shared plan, including who can recover each person&apos;s accounts, who people check with, and dated marks and check-ins. Every approved adult can invite, approve and remove others; there is no administrator. Each approved adult sees every other adult&apos;s email address partly hidden (its first letter and the part after the @), which browsers belong to each adult, and each browser&apos;s join date and short code. When you ask to join, the approved adults see your partly hidden email, request date and short code straight away, before anyone approves you. You see none of theirs until you are approved.</p>
+        <Added line="sharingLater" />
         {sharingDetails() && <p>Every approved adult also sees what the map says about each child: their age band and when you last confirmed it, devices, apps and AI tools, what kind of main account they have, who can get them back into it, who they check with, phone times and where their phone charges, when their phone was last replaced, the school’s AI and device rules, spending rules, and whether they live across two homes.</p>}
         <p><strong>Leaving.</strong> Leaving the household (from the sharing screen or your account page), removing a browser, removing an adult or deleting your account removes those browsers from our server&apos;s list. We send no email when someone leaves or is removed, but the other adults will see the change the next time they look. While any other approved adult remains, the locked shared plan, including any entries about you, stays on our server and on their devices. When you stop sharing on a browser, it tries to delete its keys and asks our server to remove it, and the screen tells you whether each step worked. It removes its copy of the plan only if you tick “Also remove the household plan from this browser”; otherwise the plan as it was stays readable there. Another open tab of this site can stop the browser deleting them: close other tabs and try again if it says so. If our server could not be reached, the browser stays listed there until you retry from that screen (keep it open), remove the browser from another approved browser, or use “Leave shared households” on your account page. A household with no approved browsers left is deleted, along with any browsers still waiting to join.</p>
         <p><strong>On your device.</strong> Your browser keeps its own key, the household key, reference numbers for the household and the browser, version numbers, the last copy it shared and which person on the household map you are, in this site&apos;s storage. Stopping sharing on this browser removes the keys when it reports success, and removes the plan only if you tick “Also remove the household plan from this browser” and it reports the plan as removed. Clearing this site&apos;s data removes everything. Deleting your account clears the plan and its keys only from the browser you delete it in. Leaving from your account page or another device, scheduling deletion or asking us to delete your account by email clears nothing on this one, so sign out here or clear this site’s data, above all on a shared computer.</p>
@@ -258,6 +284,7 @@ function AccountPrivacy({ checked, running, membership, course, email }: { check
         {membership ? <>
           <p>{claimSignedOff("CLM-400-175") ? "We use your email address for sign-in codes, membership and gift purchase confirmations, cancellation records, refund notices, renewal reminders, notices about failed payments and notices about your cancellation rights."
             : "We use your email address for sign-in codes, subscription confirmations, renewal reminders and notices about your cancellation rights."} We send no marketing emails.</p>
+          {applePays() && <Added line="appleEmails" />}
           <p>We record your current choices and when you opted in. We send optional emails only with your consent. You can choose quarterly check-in reminders when available. Weekly scam radar sign-up is closed. To stop either email, use its unsubscribe link or your email settings.</p>
           <p>For membership notices, we record the message reference and any reports of sending, delivery or failure. We use these to retry failed notices and calculate cancellation and refund deadlines. Deleting your account removes your email choices and linked delivery history. The date we gave you cancellation information can stay on the payment record.</p>
         </> : <>
@@ -284,6 +311,7 @@ function AccountPrivacy({ checked, running, membership, course, email }: { check
         <p>While account deletion is unfinished, we keep a coded receipt, the time and the account reference needed to finish it. When deletion succeeds, we remove the account reference. We keep the coded receipt for up to two days, so that a repeated request can show the result safely.</p>
         <h3>Keeping one adult’s choices apart from another’s</h3>
         <p>To keep one adult’s saved choices apart from another’s, this browser keeps a coded reference to the signed-in account. It is removed or replaced after you sign out here or another account signs in here. If your sign-in simply expires, it stays. When you sign out here or confirm account deletion, this browser also keeps a short record of it: what you asked for, a random code, a time limit and the same coded reference. It removes that when KeepWise next opens here and finds that the request has finished or failed. Clearing KeepWise’s site data removes both. This tab briefly keeps a copy of that record so we clear the right person’s choices. We remove that copy when the check finishes. If the check is interrupted, it may stay until the tab closes.</p>
+        <Added line="fetchedAgain" />
         {PLAN_REMINDERS && storageNotice() && <p>Once you save a plan, one more cookie remembers for up to a year that this browser holds a saved plan for your account, so we can tell you if it disappears. It holds no part of the plan. Signing out removes it. When you clear everything saved while online, we also try to remove this cookie. If that fails, you can remove it in your browser’s site-data settings.</p>}
         <p>We do not use advertising or tracking cookies.</p>
       </section>
@@ -300,6 +328,7 @@ function AccountPrivacy({ checked, running, membership, course, email }: { check
           <li>{PROVIDER_WORDS.databaseAndSignIn}{syncLive() && " It also holds the locked household plan and the sharing details above."} Deleting your KeepWise account removes its active records. Older copies may remain in protected backups for up to {PRIVACY_VERIFICATION.databaseBackupDays} days, and in security logs for up to {PRIVACY_VERIFICATION.databaseLogDays} days.</li>
           <li>{legal.emailSender} sends our sign-in and automatic emails. It receives your email address, the message and delivery information. It stores these in the United States. On our plan, it keeps sent emails and delivery logs for {PRIVACY_VERIFICATION.emailSenderRetentionDays} days. Backup copies can remain for a further seven days. {PROVIDER_WORDS.emailSender}</li>
           {membership && <li>Stripe takes payments. {PRIVACY_VERIFICATION.stripeWords}</li>}
+          {membership && applePays() && addition("appleHandles").map(words => <li key={words}>{words}</li>)}
         </ul> :
           <p>Provisional until checked: We are checking which companies handle your information{syncLive() && ", including the locked household plan and the sharing details above"}, where they process it and what safeguards apply.</p>}
       </section>
@@ -308,6 +337,9 @@ function AccountPrivacy({ checked, running, membership, course, email }: { check
         {membership && approved("CLM-1001") && <p>When we delete your account, we also remove Plus interest requests, quiz responses and enquiries matching your account email address. If you schedule deletion, we keep your request until you cancel it or we delete your account after your membership ends and billing is settled.</p>}
         <h3>Your account</h3>
         <p>You can ask us to delete your account at any time. We can also close an account under our terms.</p>
+        {/* Only while the deletion page itself offers both (app/account/delete/page.tsx). */}
+        {membership && ["CLM-400-120", "CLM-400-123"].every(claimSignedOff) && <Added line="deleteNow" />}
+        {membership && applePays() && claimSignedOff("CLM-400-121") && <Added line="deleteApple" />}
         {!running && <p><strong>Automatic deletion is not running yet.</strong> We will update this notice when it starts.</p>}
         <p>{running ? "We keep" : "We plan to keep"} your account while your own membership or a household membership covers you.</p>
         <p>Once that cover ends, {running ? "we delete" : "we plan to delete"} your account 24 months after the latest of these dates:</p>
@@ -325,6 +357,7 @@ function AccountPrivacy({ checked, running, membership, course, email }: { check
         {membership && <p>{legal.hostingProvider === VERIFIED_HOST
           ? <><strong>Payment records:</strong> {PAYMENT_RETENTION}</>
           : "We are checking how long payment records are kept."}</p>}
+        {membership && applePays() && <Added line="appleRecords" />}
       </section>
     </>
   );

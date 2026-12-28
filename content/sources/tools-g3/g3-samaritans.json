@@ -1,0 +1,28 @@
+{
+  "id": "g3-samaritans",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "samaritans-116-123"
+  ],
+  "url": "https://www.samaritans.org/how-we-can-help/contact-samaritan/",
+  "supportingSection": "Call 116 123 any time, from any phone, free; day or night, 365 days a year.",
+  "consulted": "2026-12-28",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-03-28",
+  "review": null,
+  "contentHash": "47b6bd6d45144e02d368258c418543c5ac59496b25d8a00fbed8e0370c3e4cf9",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

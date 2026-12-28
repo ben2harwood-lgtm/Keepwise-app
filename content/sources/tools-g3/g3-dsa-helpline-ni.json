@@ -1,0 +1,28 @@
+{
+  "id": "g3-dsa-helpline-ni",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "domestic-abuse-northern-ireland"
+  ],
+  "url": "https://dsahelpline.org/",
+  "supportingSection": "Domestic and Sexual Abuse Helpline, Northern Ireland, 0808 802 1414: a free, confidential service for anyone aged 18+, 24/7, 365 days.",
+  "consulted": "2026-12-28",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-03-28",
+  "review": null,
+  "contentHash": "298056795c9f8247667bbe6f1ec404fd0dde51c60e0f01fa0168224813c16b24",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

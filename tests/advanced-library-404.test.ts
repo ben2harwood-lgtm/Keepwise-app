@@ -2,6 +2,9 @@ import { NextRequest } from "next/server";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { serve as middleware } from "../middleware";
 
+// Nothing listed as open here. tests/academy/open.test.tsx covers listed sessions.
+vi.mock("../lib/academy/open.mjs", () => ({ ACADEMY_OPEN: [], academyOpens: () => false }));
+
 const status = (path: string) => middleware(new NextRequest(new URL(path, "https://example.test"))).status;
 const paths = ["/library/advanced", "/library/advanced/teens", "/library/advanced/teens/group-chat-screenshots"];
 

@@ -1,0 +1,28 @@
+{
+  "id": "sh-safer-internet-child-photo",
+  "version": 1,
+  "status": "draft",
+  "url": "https://saferinternet.org.uk/blog/help-someone-else-has-posted-a-photo-of-my-child-on-social-media",
+  "supportingSection": "Ask the person to take the photo down, then report it on the platform. If nothing happens, go to Report Harmful Content.",
+  "claims": [
+    "something-happened"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "fe404b3cebd8251faa26616b29d7304279bb4b5eb6cb3a9b05a13b56c1821845",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

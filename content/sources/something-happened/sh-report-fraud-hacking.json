@@ -1,0 +1,28 @@
+{
+  "id": "sh-report-fraud-hacking",
+  "version": 1,
+  "status": "draft",
+  "url": "https://www.reportfraud.police.uk/computer-hacking/",
+  "supportingSection": "Report a hacked email or social media account to Report Fraud online or on 0300 123 2040.",
+  "claims": [
+    "something-happened"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "65a7dacfb09bb244060193d9d9346b2605158a51c0d86e4bd91ae3529beb30c5",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

@@ -1,5 +1,5 @@
 import type { Reference } from "./classify";
-import { CATEGORIES, TEST_SITES, type Category } from "./sites";
+import { ACTIVE_CATEGORIES, TEST_SITES, type Category } from "./sites";
 
 /** How long one answer is shared: briefly when both sites were up, more briefly after any problem. */
 export const REFERENCE_FRESH_MS = 60_000;
@@ -57,9 +57,10 @@ export function looksLikeSvg(contentType: string | null, body: string): boolean 
  * Server side: whether KeepWise can fetch Cloudflare's published test images right now, as images, so the browser
  * set-up check never reads an outage or an error page at the test site as a filter block. It takes no input and
  * keeps nothing about the caller. One answer (and one refresh in flight) is shared by every caller for a
- * minute (20 seconds after any problem), so the test sites get at most two requests in each interval however many people run the check.
+ * minute (20 seconds after any problem), so each active test site gets at most one request in each interval however many
+ * people run the check. A test site that is switched off (ADULT_FILTER_TEST_ENABLED) is never fetched.
  */
-export function createReferenceCheck(fetcher: typeof fetch = fetch, now: () => number = Date.now) {
+export function createReferenceCheck(fetcher: typeof fetch = fetch, now: () => number = Date.now, categories: readonly Category[] = ACTIVE_CATEGORIES) {
   let cached: { at: number; value: Record<Category, Reference> } | null = null;
   let refreshing: Promise<Record<Category, Reference>> | null = null;
 
@@ -83,14 +84,15 @@ export function createReferenceCheck(fetcher: typeof fetch = fetch, now: () => n
   }
 
   async function refresh(): Promise<Record<Category, Reference>> {
-    const entries = await Promise.all(CATEGORIES.map(async (category) => [category, await reach(category)] as const));
-    const value = Object.fromEntries(entries) as Record<Category, Reference>;
+    // A switched-off test site is never fetched; it reads as unknown.
+    const entries = await Promise.all(categories.map(async (category) => [category, await reach(category)] as const));
+    const value = { malware: "unknown", adult: "unknown", ...Object.fromEntries(entries) } as Record<Category, Reference>;
     cached = { at: now(), value };
     return value;
   }
 
   return function reference(): Promise<Record<Category, Reference>> {
-    const allUp = cached && Object.values(cached.value).every((value) => value === "up");
+    const allUp = cached && categories.every((category) => cached?.value[category] === "up");
     if (cached && now() - cached.at <= (allUp ? REFERENCE_FRESH_MS : REFERENCE_RETRY_MS)) return Promise.resolve(cached.value);
     refreshing ??= refresh().finally(() => { refreshing = null; });
     return refreshing;

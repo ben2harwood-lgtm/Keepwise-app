@@ -1,0 +1,28 @@
+{
+  "id": "sh-govuk-complain-school",
+  "version": 1,
+  "status": "draft",
+  "url": "https://www.gov.uk/complain-about-school",
+  "supportingSection": "How to complain about a school in England. The route depends on whether the school is state or private. Scotland, Wales and Northern Ireland have their own.",
+  "claims": [
+    "something-happened"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "4e1e4b6233b01a57832ef709736b97047de6e7d3f11d6defe486d463120a27dd",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

@@ -30,11 +30,9 @@ jobs:
       # The build regenerates the precompiled MDX (gitignored, so nothing exists to check before it). This only
       # confirms the output the build used matches a fresh, read-only generation: it catches non-deterministic output.
       - run: node scripts/generate-mdx.mjs --check
-      - name: Worker bundle stays within the project budget (3 MiB compressed)
-        run: |
-          npx wrangler deploy --dry-run --outdir .wrangler/dry-run | tee dry-run.txt
-          gzip_kib=$(sed -n 's/.*gzip: \([0-9.]*\) KiB.*/\1/p' dry-run.txt)
-          test -n "$gzip_kib" && awk -v k="$gzip_kib" 'BEGIN { exit !(k <= 3072) }'
+      # 64 MiB uncompressed and one second to start, on every plan. Warns from half of each.
+      - name: Worker stays within Cloudflare's limits
+        run: node scripts/cloudflare/worker-limits.mjs
       - run: node scripts/validate-content.mjs --check-bundle
       # Opens the member pages in workerd (Miniflare) as a paid member, an adult with no membership and a signed-out
       # visitor, with a stand-in for the sign-in and data provider: no secrets, nothing contacted. Fails on any page

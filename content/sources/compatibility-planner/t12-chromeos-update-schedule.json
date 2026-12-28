@@ -6,8 +6,8 @@
     "t12-check-device-schedule"
   ],
   "url": "https://support.google.com/chromebook/answer/9367166?hl=en-GB",
-  "supportingSection": "About ChromeOS > Additional details > Update schedule. The final-update notification marks the end of ChromeOS and browser updates.",
-  "consulted": "2026-11-27",
+  "supportingSection": "Settings, About ChromeOS, Additional details, Update schedule. After the last update the device shows a Final software update notification and stops getting ChromeOS and browser updates, including security fixes.",
+  "consulted": "2026-12-28",
   "sourceUpdated": null,
   "applicability": [
     {
@@ -19,9 +19,9 @@
       "region": "GB"
     }
   ],
-  "reviewBy": "2027-02-27",
+  "reviewBy": "2027-03-28",
   "review": null,
-  "contentHash": "bee236ff97831aa03358c787ec429eff81e3c5461f9fdf3fe999c0bdf7bc4faf",
+  "contentHash": "3b55dcb4236cf03833202cc59fc6bef028c9937c01652ef00738f3cc05aa614a",
   "replacement": null,
   "withdrawalReason": null,
   "licence": "Primary reference for factual support. No source material bundled."

@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
+import { FIRST_HOUR_LINES } from "../../../lib/safety/help-page-lines";
 import { describe, expect, it } from "vitest";
 import { parseSourceRecord } from "../../../contracts/source";
 import { parseWorkflow } from "../../../contracts/workflow";
@@ -71,5 +72,14 @@ describe("W33 sign-in and account readiness", () => {
     expect(html).not.toContain("private browser profile");
     expect(html).not.toMatch(/style="/);
     expect(html).not.toMatch(/<form|<textarea|type="(?:text|email|password|file)"/);
+  });
+
+  it("puts the shared abuse question and its helplines before any breach, password, recovery or app step", () => {
+    const html = renderToStaticMarkup(<AccountGuidance schema={schema} />).replace(/&#x27;/g, "'");
+    const watched = html.indexOf(FIRST_HOUR_LINES.WATCHED);
+    expect(watched).toBeGreaterThan(-1);
+    expect(html.indexOf(FIRST_HOUR_LINES.ABUSE_LINES)).toBeGreaterThan(watched);
+    expect(html.indexOf("Breach notice practice")).toBeGreaterThan(html.indexOf(FIRST_HOUR_LINES.ABUSE_LINES));
+    expect(html).toContain("Source checked <time dateTime=\"2026-11-27\">27 November 2026</time>");
   });
 });

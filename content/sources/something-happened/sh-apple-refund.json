@@ -1,0 +1,28 @@
+{
+  "id": "sh-apple-refund",
+  "version": 1,
+  "status": "draft",
+  "url": "https://support.apple.com/118223",
+  "supportingSection": "Ask for a refund at reportaproblem.apple.com and wait 24 to 48 hours for an update. A family organiser can ask about purchases charged to the shared payment method.",
+  "claims": [
+    "something-happened"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "accbcbe9297ebb6de7bae6313bf3161fbb8bd0f7ea727d8adb0b46cc92f49532",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

@@ -1,0 +1,28 @@
+{
+  "id": "t12-chromebook-extended-updates-help",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "t12-extended-updates-consumer-opt-in"
+  ],
+  "url": "https://support.google.com/chromebook/answer/14514725",
+  "supportingSection": "Extended updates support, Chromebook Help: eligible Chromebooks released before 2021 can get extended updates; models marked * must opt in. On an eligible device you set it up in the ChromeOS settings app under About ChromeOS. Opting in can't be reversed. All Android-related data is erased, on-device Android apps and Google Play are removed. Admins of managed devices use the Enterprise and Education Help Center.",
+  "consulted": "2026-12-28",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "chromeos",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-03-28",
+  "review": null,
+  "contentHash": "87661cf606581f123b0ab1f9db7ac334f315f71531ffd7f1ab16125803e120e4",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Primary reference for factual support. No source material bundled."
+}

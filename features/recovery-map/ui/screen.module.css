@@ -21,6 +21,7 @@
   align-items: start;
   gap: 0.75rem;
   max-width: 32rem;
+  min-width: 0;
   margin-block: 0.75rem;
 }
 
@@ -35,9 +36,9 @@
   min-width: 0;
   max-width: 100%;
   min-height: 44px;
-  padding: 0.45rem 0.65rem;
+  padding: var(--kw-space-2) var(--kw-space-4);
   border: 1px solid currentColor;
-  border-radius: 0.35rem;
+  border-radius: var(--radius-control);
   color: inherit;
   background: transparent;
   font: inherit;
@@ -72,4 +73,19 @@
   border-inline-start: 2px solid currentColor;
   margin-block: 1rem;
   padding-inline-start: 1rem;
+}
+
+.editor {
+  margin-block: var(--kw-space-3);
+}
+
+.editor summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+}
+
+.clear {
+  margin-block-start: var(--kw-space-4);
 }

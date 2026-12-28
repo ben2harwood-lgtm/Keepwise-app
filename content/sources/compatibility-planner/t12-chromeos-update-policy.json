@@ -6,8 +6,8 @@
     "t12-chromeos-update-months"
   ],
   "url": "https://support.google.com/chrome/a/answer/6220366?hl=en-GB",
-  "supportingSection": "Google approved ChromeOS devices, Acer rows: CP514-1H June 2031, CP514-3H June 2032, D651N August 2023, CP311-1H June 2027 with extended-update opt-in required. Dates are month-level.",
-  "consulted": "2026-11-27",
+  "supportingSection": "Automatic updates until, Acer rows: Chromebook Spin 514 (CP514-1H, CP514-1HH, CP514-1W, CP514-1WH) Jun 2031; Chromebook Spin 514 (CP514-3H, CP514-3HH) Jun 2032; Chromebook Spin 11 (CP311-1H, CP311-1HN) Jun 2027, asterisked (must opt in to extended updates); Chromebook Tab 10 D651N Aug 2023. Dates are month-level.",
+  "consulted": "2026-12-28",
   "sourceUpdated": null,
   "applicability": [
     {
@@ -19,9 +19,9 @@
       "region": "GB"
     }
   ],
-  "reviewBy": "2027-02-27",
+  "reviewBy": "2027-03-28",
   "review": null,
-  "contentHash": "d665491469bd917f60d96bd32f5a9fe760dd88b34ec4bfbdc2c9d151d8164207",
+  "contentHash": "dea6f41bc5889e10f300795e2561b3da3705635f04667e968da0639354c4a0c8",
   "replacement": null,
   "withdrawalReason": null,
   "licence": "Primary reference for factual support. No source material bundled."

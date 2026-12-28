@@ -1,0 +1,28 @@
+{
+  "id": "sh-ombudsman-how-to-complain",
+  "version": 1,
+  "status": "draft",
+  "url": "https://www.financial-ombudsman.org.uk/consumers/how-to-complain",
+  "supportingSection": "Complain to the business first. It has 15 days for fraud, scams and payment services, and up to 8 weeks for most other complaints. Go to the ombudsman within 6 months of the final response.",
+  "claims": [
+    "something-happened"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "db7229cb3be2e0508a5a94eccd39b1f1b858a3aca27df9f3ef3588a03c8179cd",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

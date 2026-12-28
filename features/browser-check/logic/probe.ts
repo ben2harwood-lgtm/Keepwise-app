@@ -1,5 +1,5 @@
 import type { Attempt, Reference, RunObservations } from "./classify";
-import { CATEGORIES, OTHER_SITE_CONTROL, PROBE_BUDGET, TEST_SITES, type Category } from "./sites";
+import { ACTIVE_CATEGORIES, OTHER_SITE_CONTROL, PROBE_BUDGET, TEST_SITES, type Category } from "./sites";
 
 const defaultPause = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
@@ -14,9 +14,10 @@ export const REFERENCE_PATH = "/api/set-up-check/reference";
 /** A small image served by KeepWise itself: if this doesn't load, the connection is the problem. */
 export const CONTROL_PATH = "/icon.svg";
 
-/** The same list at run time: the type alone can be cast away, so the loader refuses anything else. */
+/** The same list at run time: the type alone can be cast away, so the loader refuses anything else, including
+ * a test site that is switched off (ADULT_FILTER_TEST_ENABLED). */
 export const PROBE_BASES: ReadonlySet<string> = new Set<string>([
-  CONTROL_PATH, OTHER_SITE_CONTROL.url, ...CATEGORIES.map((category) => TEST_SITES[category].url),
+  CONTROL_PATH, OTHER_SITE_CONTROL.url, ...ACTIVE_CATEGORIES.map((category) => TEST_SITES[category].url),
 ]);
 
 const unknownReference = (): Record<Category, Reference> => ({ malware: "unknown", adult: "unknown" });
@@ -25,9 +26,9 @@ const unknownReference = (): Record<Category, Reference> => ({ malware: "unknown
  * Loads one image without adding it to the page. No referrer is sent and nothing is read from the image:
  * only whether it loaded, and how long that took.
  */
-export function browserImageLoader(now: () => number = () => performance.now()): LoadImage {
+export function browserImageLoader(now: () => number = () => performance.now(), allowed: ReadonlySet<string> = PROBE_BASES): LoadImage {
   return (base, query, timeoutMs) => new Promise<Attempt>((resolve, reject) => {
-    if (!PROBE_BASES.has(base)) {
+    if (!allowed.has(base)) {
       reject(new Error("The set-up check only loads its own fixed images."));
       return;
     }
@@ -99,20 +100,22 @@ export function freshToken(random: (bytes: Uint8Array) => Uint8Array = (bytes) =
 
 
 /**
- * One run: the server reference, KeepWise's image and a neutral other-site image before and after, and every test
+ * One run: the server reference, KeepWise's image and a neutral other-site image before and after, and every active test
  * site tried `PROBE_BUDGET.attempts` times with a pause between tries (the two sites in parallel).
  */
-export async function runBrowserCheck({ load, reference, online, token, pause = defaultPause }: {
+export async function runBrowserCheck({ load, reference, online, token, pause = defaultPause, categories = ACTIVE_CATEGORIES }: {
   load: LoadImage;
   reference: FetchReference;
   online: () => boolean;
   token: string;
   pause?: (ms: number) => Promise<void>;
+  /** The test sites to load. Anything switched off is never loaded and reads as not run. */
+  categories?: readonly Category[];
 }): Promise<RunObservations> {
   const control = (attempt: number) => load(CONTROL_PATH, `${token}-c${attempt}`, PROBE_BUDGET.timeoutMs);
   const other = (attempt: number) => load(OTHER_SITE_CONTROL.url, `${token}-o${attempt}`, PROBE_BUDGET.timeoutMs);
   const [seen, before, otherBefore] = await Promise.all([reference(), control(0), other(0)]);
-  const sites = await Promise.all(CATEGORIES.map(async (category) => {
+  const sites = await Promise.all(categories.map(async (category) => {
     const attempts: Attempt[] = [];
     for (let attempt = 0; attempt < PROBE_BUDGET.attempts; attempt += 1) {
       if (attempt > 0) await pause(PROBE_BUDGET.pauseMs);
@@ -125,7 +128,7 @@ export async function runBrowserCheck({ load, reference, online, token, pause = 
     online: online(),
     control: [before, after],
     otherSiteControl: [otherBefore, otherAfter],
-    sites: Object.fromEntries(sites) as Record<Category, Attempt[]>,
+    sites: { malware: [], adult: [], ...Object.fromEntries(sites) } as Record<Category, Attempt[]>,
     reference: seen,
   };
 }

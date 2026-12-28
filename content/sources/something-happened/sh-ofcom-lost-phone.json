@@ -1,0 +1,28 @@
+{
+  "id": "sh-ofcom-lost-phone",
+  "version": 1,
+  "status": "draft",
+  "url": "https://www.ofcom.org.uk/phones-and-broadband/mobile-phones/lost-or-stolen-phone",
+  "supportingSection": "Tell the network as soon as possible, ideally within 24 hours, so it can bar the SIM and block the IMEI. Some networks limit what you pay to £100 if you report in that time.",
+  "claims": [
+    "something-happened"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "8e3779cfef8cb50c99124a80bfec91324616a07b0eb789a424f282fe7b2ef1e5",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

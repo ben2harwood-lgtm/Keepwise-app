@@ -132,6 +132,7 @@ export const PAGES: readonly SearchEntry[] = [
  */
 const MENU_PAGES: Readonly<Record<string, SearchKind>> = {
   times: "tool", rules: "tool", copy: "tool", checkin: "tool", changed: "guide", courses: "guide", guides: "guide",
+  familycourse: "lesson", academy: "lesson",
 };
 export function menuPages(approved: (group: NonNullable<MenuItem["group"]>) => boolean = copyApproved): SearchEntry[] {
   return ALL_MENU_ITEMS.filter((item) => MENU_PAGES[item.id] && !item.feature && (!item.group || approved(item.group)))

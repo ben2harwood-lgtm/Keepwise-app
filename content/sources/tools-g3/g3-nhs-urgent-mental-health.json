@@ -1,0 +1,28 @@
+{
+  "id": "g3-nhs-urgent-mental-health",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "urgent-mental-health-111"
+  ],
+  "url": "https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/",
+  "supportingSection": "Call 111 and select the mental health option. Call 999 or go to A&E now if someone's life is at risk, or if you do not feel you can keep yourself or someone else safe.",
+  "consulted": "2026-12-28",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-03-28",
+  "review": null,
+  "contentHash": "66a9de0686f72b3fd421a890a020cfaeb619c031937fc0963099653594f8c421",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

@@ -1,0 +1,28 @@
+{
+  "id": "sh-college-of-policing-images",
+  "version": 1,
+  "status": "draft",
+  "url": "https://www.app.college.police.uk/guidance/responding-taking-or-sharing-nude-and-semi-nude-images-young-people",
+  "supportingSection": "Police can choose a supportive approach instead of a criminal process, and can record the crime with no formal action where the sharing isn't abusive.",
+  "claims": [
+    "something-happened"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "76c4ac7d76e977669706287db377c7a57e778a7e8ab86e2af8609016f18a9bae",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

@@ -5,7 +5,9 @@ Same pattern as JobGuard (`docs/operations/cloudflare-hosting.md` in that repo).
 - Set `KEEPWISE_RELEASE` (`r0`, `r0m` or `r1`) for every production build. Without it the build stops.
 - Build: `npm run build:cloudflare` (OpenNext 1.20.12 runs `next build --webpack`, then makes `.open-next/worker.js`).
 - Local check, no login and no deploy: put made-up values in `.dev.vars` (git ignores it), then `npm run preview:cloudflare`.
-- Size: `npx wrangler deploy --dry-run` prints the upload and gzip size. Keep gzip within 3 MiB (Workers Free).
+- Size and start: `node scripts/cloudflare/worker-limits.mjs` after a build. Cloudflare allows 64 MiB uncompressed and one second to
+  start on every plan ([limits](https://developers.cloudflare.com/workers/platform/limits/)). It [dropped the 3 MB compressed limit](https://developers.cloudflare.com/changelog/post/2026-09-04-increased-worker-size-limit/)
+  on 4 September 2026. The check warns from half of each limit.
 - `NEXT_PUBLIC_*` settings (brand, prices, seller details, app address) are baked in at build time. Set them as
   build variables, not only as Worker variables, or the site shows "to be confirmed" and checkout stays closed.
 - Server settings (`APP_URL`, `SUPABASE_*`, `BILLING_MODE`, `STRIPE_*`, `MEMBERSHIP_ACCESS_DAYS`) live in the Cloudflare

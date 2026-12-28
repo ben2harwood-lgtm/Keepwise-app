@@ -1,0 +1,28 @@
+{
+  "id": "sh-report-harmful-content",
+  "version": 1,
+  "status": "draft",
+  "url": "https://reportharmfulcontent.com/",
+  "supportingSection": "Helps people report harmful content to online platforms. It can't take reports of sexual images of under 18s.",
+  "claims": [
+    "something-happened"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "08474b0b3e68539c6ff662cfbc0d91613e60cf99fcdbc1e8f0e58855f0849fb7",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

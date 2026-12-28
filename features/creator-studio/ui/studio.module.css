@@ -1,0 +1,53 @@
+/* KW118 layout. Version B tokens only. */
+.form {
+  display: grid;
+  gap: var(--kw-space-3);
+  min-width: 0;
+}
+
+.field {
+  display: grid;
+  gap: var(--kw-space-2);
+  margin-block: var(--kw-space-3);
+}
+
+.field select {
+  width: 100%;
+  max-width: 32rem;
+  min-height: 44px;
+  padding: var(--kw-space-2);
+  font: inherit;
+  box-sizing: border-box;
+  border-radius: var(--kw-radius-md);
+}
+
+.details {
+  display: grid;
+  gap: var(--kw-space-2);
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.check {
+  display: flex;
+  gap: var(--kw-space-2);
+  align-items: flex-start;
+  min-height: 44px;
+}
+
+.check input {
+  flex: none;
+  margin-top: 0.3em;
+}
+
+.canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.button {
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.4;
+}

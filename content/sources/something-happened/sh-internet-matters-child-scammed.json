@@ -1,0 +1,28 @@
+{
+  "id": "sh-internet-matters-child-scammed",
+  "version": 1,
+  "status": "draft",
+  "url": "https://www.internetmatters.org/issues/online-scams/deal-with-online-scams/",
+  "supportingSection": "Tell the child it isn't their fault. Change passwords they gave away, sign out other devices, and contact the bank if card details were entered.",
+  "claims": [
+    "something-happened"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "babea9ec80279016cb28085d75d4d55c67321422225d7fee5bf5cc9ddc650fa5",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}
