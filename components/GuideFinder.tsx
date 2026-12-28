@@ -8,7 +8,7 @@ import Link from "next/link";
 import { sliceReaders } from "../features/_shell/generated-state";
 import { useMember } from "../lib/member/browser";
 import type { MemberSchema } from "../lib/member/types";
-import { askWhich, findGuides, GUIDE_GROUPS, GUIDE_LIST, guideHref, guideName, guidesFor, isGuideName, list, noGuide } from "../lib/member/guide-list";
+import { askWhich, findGuides, GUIDE_GROUPS, GUIDE_LIST, guideHref, guideName, guidesFor, list, noGuide } from "../lib/member/guide-list";
 import { AGE_BAND_LABELS } from "../lib/household/catalogue";
 import { personLabel, type HouseholdMap, type PersonId } from "../lib/household/state";
 import { servedPath } from "../lib/release";
@@ -28,7 +28,7 @@ export function GuideFinder({ slugs, baseSchema }: { slugs: readonly string[]; b
   const [seen, setSeen] = useState(false);
   useEffect(() => { if (loaded) setSeen(true); }, [loaded]);
   // A read that fails, or takes too long to answer, counts as someone new: the box empties and can be used again.
-  const looking = !here.loaded ? undefined : here.unknown ? "error" : whoIsLooking(display, here.shared);
+  const looking = !here.loaded ? undefined : here.unknown ? "error" : whoIsLooking(display);
   const [slow, setSlow] = useState(false);
   useEffect(() => {
     if (looking !== undefined) { setSlow(false); return; }
@@ -39,13 +39,10 @@ export function GuideFinder({ slugs, baseSchema }: { slugs: readonly string[]; b
     household={display.view === "map" ? { map: display.map, viewer: display.viewer } : display.view === "empty" ? null : undefined} />;
 }
 
-/**
- * Who this browser is showing the page to, or undefined while that is still being read. Only a family that shares has
- * said which adult uses this browser ("map:"). Every other answer names nobody, so it never proves it's the same person.
- */
-export function whoIsLooking(display: ReturnType<typeof householdDisplay>, shared: boolean): string | undefined {
+/** Who this browser is showing the page to, or undefined while that is still being read. */
+export function whoIsLooking(display: ReturnType<typeof householdDisplay>): string | undefined {
   if (display.view === "checking") return undefined;
-  return display.view === "map" && shared ? `map:${display.viewer ?? ""}` : display.view;
+  return display.view === "map" ? `map:${display.viewer ?? ""}` : display.view;
 }
 
 export function GuideFinderView({ slugs, household, looking, ready = true }: {
@@ -54,35 +51,29 @@ export function GuideFinderView({ slugs, household, looking, ready = true }: {
   household: { map: HouseholdMap; viewer: PersonId | null } | null | undefined;
 }) {
   const [query, setQuery] = useState("");
-  // What one adult typed must not be there for the next. Nothing typed shows while the browser checks who is looking,
-  // and it comes back only for the same known adult.
-  const known = (who?: string) => who?.startsWith("map:") ?? false;
+  // What one adult typed must not be there for the next. It goes whenever the browser checks again who is looking, or
+  // the answer changes, or the tab is left, and never comes back: typing it again costs a few seconds.
   const [last, setLast] = useState(looking);
-  const [waited, setWaited] = useState(false);
-  if (looking === undefined) {
-    if (!waited) setWaited(true);
-  } else if (waited || looking !== last) {
-    if (last !== undefined && (looking !== last || !known(looking))) setQuery("");
+  const [opened, setOpened] = useState(looking !== undefined);
+  if (looking !== last) {
+    if (last !== undefined) setQuery("");
     setLast(looking);
-    setWaited(false);
+    setOpened(true);
   }
-  // With nobody known, nothing typed is kept once they leave the tab.
-  const nobody = !known(looking ?? last);
   useEffect(() => {
-    if (!nobody) return;
     const left = () => { if (document.visibilityState === "hidden") setQuery(""); };
     document.addEventListener("visibilitychange", left);
     return () => document.removeEventListener("visibilitychange", left);
-  }, [nobody]);
+  }, []);
   const box = useRef<HTMLDivElement>(null);
-  const checking = looking === undefined && last !== undefined;
+  const checking = looking === undefined && opened;
   const asked = checking ? "" : query.trim();
   const none = noGuide(asked);
   const found = findGuides(slugs, asked);
   const which = askWhich(asked);
   const count = found.length + (which?.options.length ?? 0);
   const byName = [...slugs].sort((a, b) => GUIDE_LIST[a].name.localeCompare(GUIDE_LIST[b].name, "en-GB"));
-  const asking = query.trim() !== "";
+  const asking = asked !== "";
   // The first letter brings the box to the top, so on a phone the answers are above the keyboard.
   useEffect(() => { if (asking) box.current?.scrollIntoView({ block: "start" }); }, [asking]);
   // Hidden, not missing, until the household map is read: otherwise the list jumps down when the child's apps arrive.
@@ -91,10 +82,10 @@ export function GuideFinderView({ slugs, household, looking, ready = true }: {
     <div role="search" ref={box} tabIndex={-1} className={styles.find}>
       <label htmlFor="guide-query">Find an app or device</label>
       <input id="guide-query" type="search" autoComplete="off" autoCapitalize="none" spellCheck={false} enterKeyHint="search"
-        value={checking ? "" : query} readOnly={checking} onChange={(event) => setQuery(event.target.value)} />
+        value={checking ? "" : query} readOnly={checking} placeholder={checking ? "Checking who’s here…" : undefined}
+        onChange={(event) => setQuery(event.target.value)} />
     </div>
-    {checking && asking && <p aria-hidden="true">Checking who’s here…</p>}
-    <p role="status" className="visually-hidden">{checking && asking ? "Checking who’s here…" : none ? `No guide yet for ${none.name}.` : asked ? count === 1 ? "1 result found" : `${count} results found` : ""}</p>
+    <p role="status" className="visually-hidden">{none ? `No guide yet for ${none.name}.` : asked ? count === 1 ? "1 result found" : `${count} results found` : ""}</p>
     {asked ? <div className={styles.answers}>{count > 0 && !none
       ? <>
         {which && <div className={styles.which}>
@@ -102,7 +93,7 @@ export function GuideFinderView({ slugs, household, looking, ready = true }: {
           <Chips items={which.options} />
         </div>}
         <Names items={found.map((slug) => ({ slug, label: guideName(slug) }))} />
-        {!isGuideName(asked) && <Urgent />}
+        <Urgent />
       </>
       : <div className={styles.none}>
         {none ? <p><b>No guide yet for {none.name}.</b></p>
