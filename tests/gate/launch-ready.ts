@@ -1,4 +1,5 @@
 // Run only by scripts/release-ready.mjs, in the environment the live build uses. It fails until everything is ready.
+import { NOTICE_ADDITIONS } from "../../lib/privacy-app-words";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { icoRegistration } from "../../components/TrustNotes";
@@ -52,6 +53,10 @@ describe("the one full launch", () => {
   it("tells people about the cookie every sign-in sets", () => expect(claimSignedOff("CLM-400-114"), "CLM-400-114 is not approved").toBe(true));
 
   it("warns what clearing site data takes with it", () => expect(claimSignedOff("CLM-400-122"), "CLM-400-122 is not approved").toBe(true));
+
+  it("shows every line the outside check asked the privacy notice to add", () => {
+    expect(Object.values(NOTICE_ADDITIONS).map(({ id }) => id).filter(id => !claimSignedOff(id)), "not approved").toEqual([]);
+  });
 
   it("shows a finished privacy notice, with the postal address people can complain to", () => {
     // Every version of the complaints line points to the address, so an email alone isn't enough.

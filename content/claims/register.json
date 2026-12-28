@@ -159627,6 +159627,249 @@
         "The text pack was shared."
       ],
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-1227-043",
+      "wording": "The KeepWise app on iPhone and Android shows this website and a few pages of its own, so everything in this notice applies there too. The app also keeps a few things on your phone, listed here. It doesn’t send them to us.",
+      "lines": [
+        "If you use the KeepWise app."
+      ],
+      "sources": [
+        "lib/privacy-app-words.ts"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "The apps' own code at PR 418 (73a22cc6d): mobile/www/app.js keeps the reminder choice in the app's own storage, the lock and widget choices sit in UserDefaults or SharedPreferences, and nothing sends them. PrivacyInfo.xcprivacy lists no collected data.",
+      "scope": "Privacy notice, hidden until approved (lib/privacy-app-words.ts). From the outside check roll-46 Q06. Renumber to the real pull request.",
+      "owner": "Project review",
+      "status": "pending-ben",
+      "withdrawWhen": "What the notice describes changes."
+    },
+    {
+      "id": "CLM-1227-044",
+      "wording": "If you turn on check-in reminders in the app, your phone keeps your choice and the dates, and shows the reminders itself. They don’t say anything about your family or your plan, but anyone who can see your phone’s notifications may see them. A KeepWise widget can show how many days are left until the next one.",
+      "sources": [
+        "lib/privacy-app-words.ts"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "The apps' own code at PR 418 (73a22cc6d): mobile/www/app.js reminder() sends only \"Family check-in\" and one general question. WidgetData holds the reminder choice and the last scheduled date, and shows the days left.",
+      "scope": "Privacy notice, hidden until approved (lib/privacy-app-words.ts). From the outside check roll-46 Q06. Renumber to the real pull request.",
+      "owner": "Project review",
+      "status": "pending-ben",
+      "withdrawWhen": "What the notice describes changes."
+    },
+    {
+      "id": "CLM-1227-045",
+      "wording": "The app can ask for your face, fingerprint or phone passcode before it opens your household pages. Your phone does the check and tells the app only whether it worked. We never receive your face, fingerprint or passcode.",
+      "sources": [
+        "lib/privacy-app-words.ts"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "The apps' own code at PR 418 (73a22cc6d): KeepWiseBridge.swift uses LAContext with the device owner policy; HouseholdLock.java and StoreRulesPlugin.java use the phone's own prompt. Both return only a result.",
+      "scope": "Privacy notice, hidden until approved (lib/privacy-app-words.ts). From the outside check roll-46 Q06. Renumber to the real pull request.",
+      "owner": "Project review",
+      "status": "pending-ben",
+      "withdrawWhen": "What the notice describes changes."
+    },
+    {
+      "id": "CLM-1227-046",
+      "wording": "Signing out doesn’t switch off the app’s reminders or change its lock setting. Deleting the app removes what it keeps on that phone, but your phone’s own backups may hold a copy. Deleting the app doesn’t delete your KeepWise account.",
+      "sources": [
+        "lib/privacy-app-words.ts"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "The apps' own code at PR 418 (73a22cc6d): no sign-out code changes the reminder or lock choice. Android turns app backup off; an iPhone backup includes app settings.",
+      "scope": "Privacy notice, hidden until approved (lib/privacy-app-words.ts). From the outside check roll-46 Q06. Renumber to the real pull request.",
+      "owner": "Project review",
+      "status": "pending-ben",
+      "withdrawWhen": "What the notice describes changes."
+    },
+    {
+      "id": "CLM-1227-047",
+      "wording": "Apple takes the payment and deals with refunds. Apple also tells us when something about your subscription changes, and we check with Apple regularly, so we know whether your membership is running. If you restore a purchase, Apple gives us the same details again.",
+      "sources": [
+        "lib/privacy-app-words.ts"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/billing/apple/catch-up.ts asks Apple every hour, app/api/billing/apple/notifications takes Apple's messages, and the app's Restore sends the same signed purchase to lib/billing/apple/record.ts.",
+      "scope": "Privacy notice, hidden until approved (lib/privacy-app-words.ts). From the outside check roll-46 Q06. Renumber to the real pull request.",
+      "owner": "Project review",
+      "status": "pending-ben",
+      "withdrawWhen": "What the notice describes changes."
+    },
+    {
+      "id": "CLM-1227-048",
+      "wording": "Apple takes payments made in our iPhone app. Apple decides how it uses the information it collects, under its own privacy policy.",
+      "sources": [
+        "lib/privacy-app-words.ts"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "Apple takes App Store payments and handles refunds: https://support.apple.com/en-gb/118223. Its own privacy policy: https://www.apple.com/uk/legal/privacy/en-ww/.",
+      "scope": "Privacy notice, hidden until approved (lib/privacy-app-words.ts). From the outside check roll-46 Q06. Renumber to the real pull request.",
+      "owner": "Project review",
+      "status": "pending-ben",
+      "withdrawWhen": "What the notice describes changes."
+    },
+    {
+      "id": "CLM-1227-049",
+      "wording": "This is about payments made to us through Stripe. What we keep about payments made through Apple is set out above, under “What we get from Apple”.",
+      "sources": [
+        "lib/privacy-app-words.ts"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "kwa_subscriptions and kwa_transactions are deleted with the account (supabase/migrations/kwa_apple.sql, on delete cascade and kwa_forget_trg), unlike Stripe's payment rows.",
+      "scope": "Privacy notice, hidden until approved (lib/privacy-app-words.ts). From the outside check roll-46 Q06. Renumber to the real pull request.",
+      "owner": "Project review",
+      "status": "pending-ben",
+      "withdrawWhen": "What the notice describes changes."
+    },
+    {
+      "id": "CLM-1227-050",
+      "wording": "If you pay through Apple, Apple sends its own receipts and messages about your subscription. We don’t send renewal reminders for payments you make through Apple.",
+      "sources": [
+        "lib/privacy-app-words.ts"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/notices sends nothing about an Apple purchase. docs/launch/APPLE-SUBSCRIPTIONS.md: Ben, 22 December 2026, no renewal reminders for people who pay Apple. The legal answer is still open; change this line if it changes.",
+      "scope": "Privacy notice, hidden until approved (lib/privacy-app-words.ts). From the outside check roll-46 Q06. Renumber to the real pull request.",
+      "owner": "Project review",
+      "status": "pending-ben",
+      "withdrawWhen": "What the notice describes changes."
+    },
+    {
+      "id": "CLM-1227-051",
+      "wording": "That includes adults who join later, even if someone else approves them. They see everything listed here too.",
+      "sources": [
+        "lib/privacy-app-words.ts"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "Every approved adult holds the household key and can approve others; there is no administrator (lib/sync).",
+      "scope": "Privacy notice, hidden until approved (lib/privacy-app-words.ts). From the outside check roll-46 Q06. Renumber to the real pull request.",
+      "owner": "Project review",
+      "status": "pending-ben",
+      "withdrawWhen": "What the notice describes changes."
+    },
+    {
+      "id": "CLM-1227-052",
+      "wording": "This means we hold a record of which adults are linked to each other in a household, who made an invitation, who is waiting and who is approved.",
+      "sources": [
+        "lib/privacy-app-words.ts"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "The sharing tables keep each browser's account, household and waiting or approved state, and the account that made each invitation.",
+      "scope": "Privacy notice, hidden until approved (lib/privacy-app-words.ts). From the outside check roll-46 Q06. Renumber to the real pull request.",
+      "owner": "Project review",
+      "status": "pending-ben",
+      "withdrawWhen": "What the notice describes changes."
+    },
+    {
+      "id": "CLM-1227-053",
+      "wording": "If an adult shares your family’s plan, other adults they approve can see what it says about you, such as your phone times and apps. Those adults can invite other people too. We can’t read the plan.",
+      "sources": [
+        "lib/privacy-app-words.ts"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "The household map each approved adult can open (CLM-7823) and the sharing rules above. The plan is locked before it is sent.",
+      "scope": "Privacy notice, hidden until approved (lib/privacy-app-words.ts). From the outside check roll-46 Q06. Renumber to the real pull request.",
+      "owner": "Project review",
+      "status": "pending-ben",
+      "withdrawWhen": "What the notice describes changes."
+    },
+    {
+      "id": "CLM-1227-054",
+      "wording": "If your membership is still running, you can end it and delete your account straight away, or choose to have your account deleted when the time you’ve paid for ends.",
+      "sources": [
+        "lib/privacy-app-words.ts"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "app/account/delete/page.tsx, DELETE_NOW (CLM-400-120) and scheduled deletion.",
+      "scope": "Privacy notice, hidden until approved (lib/privacy-app-words.ts). From the outside check roll-46 Q06. Renumber to the real pull request.",
+      "owner": "Project review",
+      "status": "pending-ben",
+      "withdrawWhen": "What the notice describes changes."
+    },
+    {
+      "id": "CLM-1227-055",
+      "wording": "Deleting your account doesn’t cancel a subscription you pay for through Apple. Cancel that with Apple as well.",
+      "sources": [
+        "lib/privacy-app-words.ts"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "Only Apple can stop an App Store subscription: https://support.apple.com/en-gb/118428. The deletion page says the same (CLM-400-121).",
+      "scope": "Privacy notice, hidden until approved (lib/privacy-app-words.ts). From the outside check roll-46 Q06. Renumber to the real pull request.",
+      "owner": "Project review",
+      "status": "pending-ben",
+      "withdrawWhen": "What the notice describes changes."
+    },
+    {
+      "id": "CLM-1227-056",
+      "wording": "If a page was made for a different account, this tab notes the time it fetched a fresh one, so it doesn’t keep reloading. The note goes when the tab closes.",
+      "sources": [
+        "lib/privacy-app-words.ts"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "components/household/BrowserBoundary.tsx, keepwise:fetched-again:v1 in sessionStorage.",
+      "scope": "Privacy notice, hidden until approved (lib/privacy-app-words.ts). From the outside check roll-46 Q06. Renumber to the real pull request.",
+      "owner": "Project review",
+      "status": "pending-ben",
+      "withdrawWhen": "What the notice describes changes."
+    },
+    {
+      "id": "CLM-1227-057",
+      "wording": "Each record in Something’s happened also holds two random codes that tell one version from another.",
+      "sources": [
+        "lib/privacy-app-words.ts"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "features/something-happened keeps two random codes with each record so an older open tab can't overwrite a newer one.",
+      "scope": "Privacy notice, hidden until approved (lib/privacy-app-words.ts). From the outside check roll-46 Q06. Renumber to the real pull request.",
+      "owner": "Project review",
+      "status": "pending-ben",
+      "withdrawWhen": "What the notice describes changes."
     }
   ]
 }
