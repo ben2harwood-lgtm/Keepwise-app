@@ -3,7 +3,7 @@
 Status: draft v3, 28 Dec 2026, after the outside review Q06 (Astra, findings J01-1 to J01-21). Not submitted.
 The store text to use is the **version 3** section below. Every new or changed public line in it is marked
 **pending Ben + Astra** with a claim id (CLM-9300 to CLM-9318, registered as pending-ben in content/claims/register.json).
-The subtitle and the 999 line are registered as CLM-9319 and CLM-9320 (pending-ben). Lines kept word for word from
+The subtitle, the 999 line and the copyright line are registered as CLM-9319, CLM-9320 and CLM-9321 (pending-ben). Lines kept word for word from
 version 2 keep their ids (CLM-5404, CLM-5407, CLM-5410) and are still pending Ben; CLM-5405 stays pending, held for Ben.
 The version 2 lines that version 3 replaces (CLM-5402, 5403, 5406, 5408, 5409, 5411, 5412, 5413) are withdrawn in the register. The version 2
 text is kept further down only as a record and must not be pasted. The old minimal fallback (CLM-167 to CLM-169) is
@@ -67,6 +67,7 @@ then the App Store copy leaves the HOME SCREEN WIDGETS section out (it is marked
 ### App Store (iPhone and iPad)
 
 - **Subtitle (30 max):** Family safety for the AI age
+- **Copyright:** © 2027 Frm Systems Ltd
 - **Promotional text (170 max):** A family code word, check-in reminders, step-by-step guides and a family course in one calm place. Member lessons need a membership.
 - **Keywords (100 max):** family,parents,scam,deepfake,code word,online,guides,course,phone,fraud,grandparent,check-in
 - **Description:**

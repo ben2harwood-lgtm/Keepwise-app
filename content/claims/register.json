@@ -16588,7 +16588,6 @@
     {
       "id": "CLM-9300",
       "wording": "A family code word, check-in reminders, step-by-step guides and a family course in one calm place. Member lessons need a membership.",
-      "lines": " Replaces CLM-5402.",
       "sources": [
         "docs/mobile/LISTING.md"
       ],
@@ -16596,7 +16595,7 @@
         "Apple promotional text"
       ],
       "kind": "access",
-      "evidence": "docs/mobile/LISTING.md listing draft v3 (28 Dec 2026, after outside review Q06, findings J01-1 to J01-21; project file astra-batches/rolling/roll-46/Q06-fixes-final.md). Proof for each section is the real-device step in STORE-PACK-V1.md section 6 on the signed release build; not yet run. Proposed, pending Ben + Astra.",
+      "evidence": "Replaces CLM-5402. docs/mobile/LISTING.md listing draft v3 (28 Dec 2026, after outside review Q06, findings J01-1 to J01-21; project file astra-batches/rolling/roll-46/Q06-fixes-final.md). Proof for each section is the real-device step in STORE-PACK-V1.md section 6 on the signed release build; not yet run. Proposed, pending Ben + Astra.",
       "scope": "Store listings and reviewer notes for app version 1 (one January release). Each version 3 section stays out until its STORE-PACK-V1.md section 6 step passes on that store's signed release build (LISTING.md table and version 3 rule).",
       "owner": "Team 13 Store apps",
       "status": "pending-ben",
@@ -16605,7 +16604,6 @@
     {
       "id": "CLM-9301",
       "wording": "Agree a private family code word. If someone asks for money, pause and check using a number you already trust.",
-      "lines": " Replaces the first sentence of CLM-5406.",
       "sources": [
         "docs/mobile/LISTING.md"
       ],
@@ -16613,7 +16611,7 @@
         "Store description: code word"
       ],
       "kind": "access",
-      "evidence": "docs/mobile/LISTING.md listing draft v3 (28 Dec 2026, after outside review Q06, findings J01-1 to J01-21; project file astra-batches/rolling/roll-46/Q06-fixes-final.md). Proof for each section is the real-device step in STORE-PACK-V1.md section 6 on the signed release build; not yet run. Proposed, pending Ben + Astra.",
+      "evidence": "Replaces the first sentence of CLM-5406. docs/mobile/LISTING.md listing draft v3 (28 Dec 2026, after outside review Q06, findings J01-1 to J01-21; project file astra-batches/rolling/roll-46/Q06-fixes-final.md). Proof for each section is the real-device step in STORE-PACK-V1.md section 6 on the signed release build; not yet run. Proposed, pending Ben + Astra.",
       "scope": "Store listings and reviewer notes for app version 1 (one January release). Each version 3 section stays out until its STORE-PACK-V1.md section 6 step passes on that store's signed release build (LISTING.md table and version 3 rule).",
       "owner": "Team 13 Store apps",
       "status": "pending-ben",
@@ -16622,7 +16620,6 @@
     {
       "id": "CLM-9302",
       "wording": "On iPhone and iPad you can keep your code word and saved plan behind Face ID, Touch ID or your device passcode.",
-      "lines": " The lock uses deviceOwnerAuthentication, so it falls back to the passcode.",
       "sources": [
         "docs/mobile/LISTING.md"
       ],
@@ -16630,7 +16627,7 @@
         "App Store description: code word lock"
       ],
       "kind": "access",
-      "evidence": "docs/mobile/LISTING.md listing draft v3 (28 Dec 2026, after outside review Q06, findings J01-1 to J01-21; project file astra-batches/rolling/roll-46/Q06-fixes-final.md). Proof for each section is the real-device step in STORE-PACK-V1.md section 6 on the signed release build; not yet run. Proposed, pending Ben + Astra.",
+      "evidence": "The lock uses deviceOwnerAuthentication, so it falls back to the passcode. docs/mobile/LISTING.md listing draft v3 (28 Dec 2026, after outside review Q06, findings J01-1 to J01-21; project file astra-batches/rolling/roll-46/Q06-fixes-final.md). Proof for each section is the real-device step in STORE-PACK-V1.md section 6 on the signed release build; not yet run. Proposed, pending Ben + Astra.",
       "scope": "Store listings and reviewer notes for app version 1 (one January release). Each version 3 section stays out until its STORE-PACK-V1.md section 6 step passes on that store's signed release build (LISTING.md table and version 3 rule).",
       "owner": "Team 13 Store apps",
       "status": "pending-ben",
@@ -16639,7 +16636,6 @@
     {
       "id": "CLM-9303",
       "wording": "You can keep your code word and saved plan behind your fingerprint, face or screen lock, where your phone supports it.",
-      "lines": " Android lock: BIOMETRIC_STRONG or DEVICE_CREDENTIAL.",
       "sources": [
         "docs/mobile/LISTING.md"
       ],
@@ -16647,7 +16643,7 @@
         "Google Play description: code word lock"
       ],
       "kind": "access",
-      "evidence": "docs/mobile/LISTING.md listing draft v3 (28 Dec 2026, after outside review Q06, findings J01-1 to J01-21; project file astra-batches/rolling/roll-46/Q06-fixes-final.md). Proof for each section is the real-device step in STORE-PACK-V1.md section 6 on the signed release build; not yet run. Proposed, pending Ben + Astra.",
+      "evidence": "Android lock: BIOMETRIC_STRONG or DEVICE_CREDENTIAL. docs/mobile/LISTING.md listing draft v3 (28 Dec 2026, after outside review Q06, findings J01-1 to J01-21; project file astra-batches/rolling/roll-46/Q06-fixes-final.md). Proof for each section is the real-device step in STORE-PACK-V1.md section 6 on the signed release build; not yet run. Proposed, pending Ben + Astra.",
       "scope": "Store listings and reviewer notes for app version 1 (one January release). Each version 3 section stays out until its STORE-PACK-V1.md section 6 step passes on that store's signed release build (LISTING.md table and version 3 rule).",
       "owner": "Team 13 Store apps",
       "status": "pending-ben",
@@ -16656,7 +16652,6 @@
     {
       "id": "CLM-9304",
       "wording": "Step-by-step guides for phones, apps, games and AI, and a family course to work through together. Some guides are free. The full guide library and member course lessons need a membership.",
-      "lines": " Replaces CLM-5408.",
       "sources": [
         "docs/mobile/LISTING.md"
       ],
@@ -16664,7 +16659,7 @@
         "Store description: guides and course"
       ],
       "kind": "access",
-      "evidence": "docs/mobile/LISTING.md listing draft v3 (28 Dec 2026, after outside review Q06, findings J01-1 to J01-21; project file astra-batches/rolling/roll-46/Q06-fixes-final.md). Proof for each section is the real-device step in STORE-PACK-V1.md section 6 on the signed release build; not yet run. Proposed, pending Ben + Astra.",
+      "evidence": "Replaces CLM-5408. docs/mobile/LISTING.md listing draft v3 (28 Dec 2026, after outside review Q06, findings J01-1 to J01-21; project file astra-batches/rolling/roll-46/Q06-fixes-final.md). Proof for each section is the real-device step in STORE-PACK-V1.md section 6 on the signed release build; not yet run. Proposed, pending Ben + Astra.",
       "scope": "Store listings and reviewer notes for app version 1 (one January release). Each version 3 section stays out until its STORE-PACK-V1.md section 6 step passes on that store's signed release build (LISTING.md table and version 3 rule).",
       "owner": "Team 13 Store apps",
       "status": "pending-ben",
@@ -16673,7 +16668,6 @@
     {
       "id": "CLM-9305",
       "wording": "Sign in to see your family's plan and check-ins. Once your plan has been opened on this device, you can read it without a connection.",
-      "lines": " Replaces CLM-5409. Ben confirms whether the plan needs a membership.",
       "sources": [
         "docs/mobile/LISTING.md"
       ],
@@ -16681,7 +16675,7 @@
         "Store description: household plan"
       ],
       "kind": "access",
-      "evidence": "docs/mobile/LISTING.md listing draft v3 (28 Dec 2026, after outside review Q06, findings J01-1 to J01-21; project file astra-batches/rolling/roll-46/Q06-fixes-final.md). Proof for each section is the real-device step in STORE-PACK-V1.md section 6 on the signed release build; not yet run. Proposed, pending Ben + Astra.",
+      "evidence": "Replaces CLM-5409. Ben confirms whether the plan needs a membership. docs/mobile/LISTING.md listing draft v3 (28 Dec 2026, after outside review Q06, findings J01-1 to J01-21; project file astra-batches/rolling/roll-46/Q06-fixes-final.md). Proof for each section is the real-device step in STORE-PACK-V1.md section 6 on the signed release build; not yet run. Proposed, pending Ben + Astra.",
       "scope": "Store listings and reviewer notes for app version 1 (one January release). Each version 3 section stays out until its STORE-PACK-V1.md section 6 step passes on that store's signed release build (LISTING.md table and version 3 rule).",
       "owner": "Team 13 Store apps",
       "status": "pending-ben",
@@ -16690,7 +16684,6 @@
     {
       "id": "CLM-9306",
       "wording": "Add a widget to open Who to contact, see your next check-in or go to your family code word. The widget never shows the word itself.",
-      "lines": " Replaces CLM-5411. Held with the emergency wording for Ben (LISTING.md item 5).",
       "sources": [
         "docs/mobile/LISTING.md"
       ],
@@ -16698,7 +16691,7 @@
         "Store description: widgets (conditional on STORE-PACK-V1.md section 6 step 9)"
       ],
       "kind": "access",
-      "evidence": "docs/mobile/LISTING.md listing draft v3 (28 Dec 2026, after outside review Q06, findings J01-1 to J01-21; project file astra-batches/rolling/roll-46/Q06-fixes-final.md). Proof for each section is the real-device step in STORE-PACK-V1.md section 6 on the signed release build; not yet run. Proposed, pending Ben + Astra.",
+      "evidence": "Replaces CLM-5411. Held with the emergency wording for Ben (LISTING.md item 5). docs/mobile/LISTING.md listing draft v3 (28 Dec 2026, after outside review Q06, findings J01-1 to J01-21; project file astra-batches/rolling/roll-46/Q06-fixes-final.md). Proof for each section is the real-device step in STORE-PACK-V1.md section 6 on the signed release build; not yet run. Proposed, pending Ben + Astra.",
       "scope": "Store listings and reviewer notes for app version 1 (one January release). Each version 3 section stays out until its STORE-PACK-V1.md section 6 step passes on that store's signed release build (LISTING.md table and version 3 rule).",
       "owner": "Team 13 Store apps",
       "status": "pending-ben",
@@ -16707,7 +16700,6 @@
     {
       "id": "CLM-9307",
       "wording": "KeepWise is free to download. The family code word, check-in reminders and some guides work without a membership. The full guide library and member course lessons need an active membership. You can subscribe in the app through Apple. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period, and you can manage or cancel them in your Apple Account settings. If you already have a membership, sign in to use it.",
-      "lines": " New (Apple 2.3.2).",
       "sources": [
         "docs/mobile/LISTING.md"
       ],
@@ -16715,7 +16707,7 @@
         "App Store description: membership"
       ],
       "kind": "access",
-      "evidence": "docs/mobile/LISTING.md listing draft v3 (28 Dec 2026, after outside review Q06, findings J01-1 to J01-21; project file astra-batches/rolling/roll-46/Q06-fixes-final.md). Proof for each section is the real-device step in STORE-PACK-V1.md section 6 on the signed release build; not yet run. Proposed, pending Ben + Astra.",
+      "evidence": "New (Apple 2.3.2). docs/mobile/LISTING.md listing draft v3 (28 Dec 2026, after outside review Q06, findings J01-1 to J01-21; project file astra-batches/rolling/roll-46/Q06-fixes-final.md). Proof for each section is the real-device step in STORE-PACK-V1.md section 6 on the signed release build; not yet run. Proposed, pending Ben + Astra.",
       "scope": "Store listings and reviewer notes for app version 1 (one January release). Each version 3 section stays out until its STORE-PACK-V1.md section 6 step passes on that store's signed release build (LISTING.md table and version 3 rule).",
       "owner": "Team 13 Store apps",
       "status": "pending-ben",
@@ -16724,7 +16716,6 @@
     {
       "id": "CLM-9308",
       "wording": "KeepWise is free to download. The family code word, check-in reminders and some guides work without a membership. If you already have a KeepWise membership, sign in to use it. Memberships can't be bought in this app.",
-      "lines": " New.",
       "sources": [
         "docs/mobile/LISTING.md"
       ],
@@ -16732,7 +16723,7 @@
         "Google Play description: membership"
       ],
       "kind": "access",
-      "evidence": "docs/mobile/LISTING.md listing draft v3 (28 Dec 2026, after outside review Q06, findings J01-1 to J01-21; project file astra-batches/rolling/roll-46/Q06-fixes-final.md). Proof for each section is the real-device step in STORE-PACK-V1.md section 6 on the signed release build; not yet run. Proposed, pending Ben + Astra.",
+      "evidence": "New. docs/mobile/LISTING.md listing draft v3 (28 Dec 2026, after outside review Q06, findings J01-1 to J01-21; project file astra-batches/rolling/roll-46/Q06-fixes-final.md). Proof for each section is the real-device step in STORE-PACK-V1.md section 6 on the signed release build; not yet run. Proposed, pending Ben + Astra.",
       "scope": "Store listings and reviewer notes for app version 1 (one January release). Each version 3 section stays out until its STORE-PACK-V1.md section 6 step passes on that store's signed release build (LISTING.md table and version 3 rule).",
       "owner": "Team 13 Store apps",
       "status": "pending-ben",
@@ -16741,7 +16732,6 @@
     {
       "id": "CLM-9309",
       "wording": "No ads, and no tracking across other companies' apps or websites.",
-      "lines": " Replaces CLM-5412; needs the archive and network check in STORE-PACK-V1.md section 4.",
       "sources": [
         "docs/mobile/LISTING.md"
       ],
@@ -16749,7 +16739,7 @@
         "Store description: private by design"
       ],
       "kind": "access",
-      "evidence": "docs/mobile/LISTING.md listing draft v3 (28 Dec 2026, after outside review Q06, findings J01-1 to J01-21; project file astra-batches/rolling/roll-46/Q06-fixes-final.md). Proof for each section is the real-device step in STORE-PACK-V1.md section 6 on the signed release build; not yet run. Proposed, pending Ben + Astra.",
+      "evidence": "Replaces CLM-5412; needs the archive and network check in STORE-PACK-V1.md section 4. docs/mobile/LISTING.md listing draft v3 (28 Dec 2026, after outside review Q06, findings J01-1 to J01-21; project file astra-batches/rolling/roll-46/Q06-fixes-final.md). Proof for each section is the real-device step in STORE-PACK-V1.md section 6 on the signed release build; not yet run. Proposed, pending Ben + Astra.",
       "scope": "Store listings and reviewer notes for app version 1 (one January release). Each version 3 section stays out until its STORE-PACK-V1.md section 6 step passes on that store's signed release build (LISTING.md table and version 3 rule).",
       "owner": "Team 13 Store apps",
       "status": "pending-ben",
@@ -16758,7 +16748,6 @@
     {
       "id": "CLM-9310",
       "wording": "Terms of Use: https://keepwise.uk/terms. Privacy notice: https://keepwise.uk/privacy.",
-      "lines": " New (Apple subscription metadata).",
       "sources": [
         "docs/mobile/LISTING.md"
       ],
@@ -16766,7 +16755,7 @@
         "App Store description: Terms of Use and privacy links"
       ],
       "kind": "access",
-      "evidence": "docs/mobile/LISTING.md listing draft v3 (28 Dec 2026, after outside review Q06, findings J01-1 to J01-21; project file astra-batches/rolling/roll-46/Q06-fixes-final.md). Proof for each section is the real-device step in STORE-PACK-V1.md section 6 on the signed release build; not yet run. Proposed, pending Ben + Astra.",
+      "evidence": "New (Apple subscription metadata). docs/mobile/LISTING.md listing draft v3 (28 Dec 2026, after outside review Q06, findings J01-1 to J01-21; project file astra-batches/rolling/roll-46/Q06-fixes-final.md). Proof for each section is the real-device step in STORE-PACK-V1.md section 6 on the signed release build; not yet run. Proposed, pending Ben + Astra.",
       "scope": "Store listings and reviewer notes for app version 1 (one January release). Each version 3 section stays out until its STORE-PACK-V1.md section 6 step passes on that store's signed release build (LISTING.md table and version 3 rule).",
       "owner": "Team 13 Store apps",
       "status": "pending-ben",
@@ -16775,7 +16764,6 @@
     {
       "id": "CLM-9311",
       "wording": "A family code word, check-in reminders, step-by-step guides and a family course.",
-      "lines": " Replaces CLM-5403.",
       "sources": [
         "docs/mobile/LISTING.md"
       ],
@@ -16783,7 +16771,7 @@
         "Google Play short description"
       ],
       "kind": "access",
-      "evidence": "docs/mobile/LISTING.md listing draft v3 (28 Dec 2026, after outside review Q06, findings J01-1 to J01-21; project file astra-batches/rolling/roll-46/Q06-fixes-final.md). Proof for each section is the real-device step in STORE-PACK-V1.md section 6 on the signed release build; not yet run. Proposed, pending Ben + Astra.",
+      "evidence": "Replaces CLM-5403. docs/mobile/LISTING.md listing draft v3 (28 Dec 2026, after outside review Q06, findings J01-1 to J01-21; project file astra-batches/rolling/roll-46/Q06-fixes-final.md). Proof for each section is the real-device step in STORE-PACK-V1.md section 6 on the signed release build; not yet run. Proposed, pending Ben + Astra.",
       "scope": "Store listings and reviewer notes for app version 1 (one January release). Each version 3 section stays out until its STORE-PACK-V1.md section 6 step passes on that store's signed release build (LISTING.md table and version 3 rule).",
       "owner": "Team 13 Store apps",
       "status": "pending-ben",
@@ -16934,7 +16922,6 @@
     {
       "id": "CLM-9319",
       "wording": "Family safety for the AI age",
-      "lines": " Kept word for word from version 2; the home page's own line (app/page.tsx).",
       "sources": [
         "docs/mobile/LISTING.md"
       ],
@@ -16942,16 +16929,31 @@
         "App Store subtitle"
       ],
       "kind": "access",
-      "evidence": "docs/mobile/LISTING.md listing draft v3 (28 Dec 2026, after outside review Q06, findings J01-1 to J01-21; project file astra-batches/rolling/roll-46/Q06-fixes-final.md). Proof for each section is the real-device step in STORE-PACK-V1.md section 6 on the signed release build; not yet run. Proposed, pending Ben + Astra.",
+      "evidence": "Kept word for word from version 2; the home page's own line (app/page.tsx). docs/mobile/LISTING.md listing draft v3 (28 Dec 2026, after outside review Q06, findings J01-1 to J01-21; project file astra-batches/rolling/roll-46/Q06-fixes-final.md). Proof for each section is the real-device step in STORE-PACK-V1.md section 6 on the signed release build; not yet run. Proposed, pending Ben + Astra.",
       "scope": "Store listings and reviewer notes for app version 1 (one January release). Each version 3 section stays out until its STORE-PACK-V1.md section 6 step passes on that store's signed release build (LISTING.md table and version 3 rule).",
       "owner": "Team 13 Store apps",
       "status": "pending-ben",
       "withdrawWhen": "The submitted build no longer has the feature described, device testing contradicts the wording, or the store text changes."
     },
     {
+      "id": "CLM-9321",
+      "wording": "© 2027 Frm Systems Ltd",
+      "sources": [
+        "docs/mobile/LISTING.md"
+      ],
+      "surfaces": [
+        "App Store copyright field"
+      ],
+      "kind": "access",
+      "evidence": "The company that publishes the app (Frm Systems Ltd, trading as KeepWise; ICO register ZC332779). A legal line, so Ben approves it. docs/mobile/LISTING.md version 3.",
+      "scope": "Store listings and reviewer notes for app version 1 (one January release). Each version 3 section stays out until its STORE-PACK-V1.md section 6 step passes on that store's signed release build (LISTING.md table and version 3 rule).",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The publishing company or the year changes."
+    },
+    {
       "id": "CLM-9320",
       "wording": "KeepWise doesn't handle emergencies. If someone is in immediate danger, call 999.",
-      "lines": " Existing emergency wording, unchanged; Astra passes it (LISTING.md item 6). No identical claim exists elsewhere in the register.",
       "sources": [
         "docs/mobile/LISTING.md"
       ],
@@ -16959,7 +16961,7 @@
         "Store description: emergency line"
       ],
       "kind": "boundary",
-      "evidence": "docs/mobile/LISTING.md listing draft v3 (28 Dec 2026, after outside review Q06, findings J01-1 to J01-21; project file astra-batches/rolling/roll-46/Q06-fixes-final.md). Proof for each section is the real-device step in STORE-PACK-V1.md section 6 on the signed release build; not yet run. Proposed, pending Ben + Astra.",
+      "evidence": "Existing emergency wording, unchanged; Astra passes it (LISTING.md item 6). No identical claim exists elsewhere in the register. docs/mobile/LISTING.md listing draft v3 (28 Dec 2026, after outside review Q06, findings J01-1 to J01-21; project file astra-batches/rolling/roll-46/Q06-fixes-final.md). Proof for each section is the real-device step in STORE-PACK-V1.md section 6 on the signed release build; not yet run. Proposed, pending Ben + Astra.",
       "scope": "Store listings and reviewer notes for app version 1 (one January release). Each version 3 section stays out until its STORE-PACK-V1.md section 6 step passes on that store's signed release build (LISTING.md table and version 3 rule).",
       "owner": "Team 13 Store apps",
       "status": "pending-ben",
