@@ -388,7 +388,7 @@ async function startWorker({ worker, assets, logs }) {
 function sessionCookie() {
   const now = Math.floor(Date.now() / 1000);
   const claims = { sub: SUBJECT, exp: now + 3600, iat: now - 60, amr: [{ method: "otp", timestamp: now - 60 }] };
-  return `${SESSION_COOKIE}=e30.${Buffer.from(JSON.stringify(claims)).toString("base64url")}.made-up`;
+  return `kw_adult_current=${"0".repeat(20)}; ${SESSION_COOKIE}=e30.${Buffer.from(JSON.stringify(claims)).toString("base64url")}.made-up`;
 }
 
 const ERROR_LOG = /error|not implemented|ENOENT|EvalError|Code generation/i;

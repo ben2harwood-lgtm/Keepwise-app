@@ -14,13 +14,18 @@ type Opened = { owner: string; backup: string; expires: number; member?: boolean
 type Page = {
   /** Hide the page while asking, once the time is already up. */
   cover?: (hidden: boolean) => void;
-  /** Hands over a way to ask the server now, such as after this page was refreshed. Says whether the page may stay. */
+  /**
+   * Hands over a way to ask the server now, such as after this page was refreshed. True only when the server itself has
+   * answered that this is still the same adult, never for the app's leave to stay open offline (roll-44 Q03 J01-5).
+   */
   ask?: (now: () => Promise<boolean>) => void;
   /**
    * The page is hidden because the server did not answer. again asks once more; null once the page is back. kept is
    * false when only a fresh page can ask, so nothing typed here can come back.
    */
   offer?: (again: (() => void) | null, kept?: boolean) => void;
+  /** The server has just said that this is still the same adult, whoever asked. */
+  confirmed?: () => void;
   /** This sign-in stops within ENDING_MS, or no longer does. */
   ending?: (soon: boolean) => void;
 };
@@ -67,13 +72,14 @@ export function watchSession(account: Opened, check: CheckSession, reload: () =>
   /** Only the same adult, with the same access, keeps the page. */
   const kept = (now: Awaited<ReturnType<CheckSession>>) => now !== null && now.owner === account.owner &&
     (account.member === undefined || now.member === account.member);
+  /** A new release no longer knows this page's question. Only a fresh page can ask. */
+  const unknownQuestion = (failure: unknown) => failure instanceof Error && /was not found on the server/.test(failure.message);
   /** The server's answer. With none, whether only a fresh page can ask, and the app's leave to carry on without one. */
   async function question() {
     let failure: unknown;
     const now = await check().catch((error: unknown) => { failure = error; return undefined; });
     if (now !== undefined) return { now };
-    // A new release no longer knows this page's question. Only a fresh page can ask.
-    if (failure instanceof Error && /was not found on the server/.test(failure.message)) return { stale: true };
+    if (unknownQuestion(failure)) return { stale: true };
     return { offline: await offlineAllowed(failure) };
   }
   /** One question at a time. */
@@ -83,6 +89,12 @@ export function watchSession(account: Opened, check: CheckSession, reload: () =>
     return doing;
   }
   function close() { cover(true); reload(); return false; }
+  /** The page is covered at its end even if the server never answers. */
+  function hideAtEnd() {
+    clearTimeout(timer);
+    if (Date.now() >= expires) cover(true);
+    else timer = setTimeout(() => cover(true), expires - Date.now());
+  }
   function conceal(stale: boolean) {
     hidden = true;
     cover(true);
@@ -91,74 +103,94 @@ export function watchSession(account: Opened, check: CheckSession, reload: () =>
     if (!stale && tries < RETRIES_MS.length) timer = setTimeout(look, RETRIES_MS[tries++]);
     return false;
   }
-  /** The page stays, or comes back. */
-  function stay(longest?: number) {
-    if (hidden) page.offer?.(null);
-    hidden = false;
+  /**
+   * The page stays, or comes back. While someone who has just come back to it waits for a newer answer, only that one
+   * may uncover it (roll-44 Q03 J01-4). sure: the server said so.
+   */
+  function stay(sure: boolean, longest?: number) {
     tries = 0;
-    cover(false);
+    if (!next) {
+      if (hidden) page.offer?.(null);
+      hidden = false;
+      cover(false);
+    }
     wait(longest);
-    return true;
+    if (sure) page.confirmed?.();
+    return sure;
+  }
+  /** The server's answer about a plan opened offline: the page is checked now, and ends when the sign-in does. */
+  function checked(now: Awaited<ReturnType<CheckSession>>, asked: number) {
+    if (now?.owner !== account.owner || now.member !== true) { forgetOffline(); reload(); return false; }
+    // Locked, such as while a sign-out is on its way: nothing to renew, and a reload could cancel it.
+    if (!confirmOpened(now, asked)) return stay(false, RETRY_MS);
+    unchecked = false;
+    answered = false;
+    expires = now.expires;
+    return stay(true);
   }
   /**
    * Asks the server, and says whether the page may stay. wanted: someone has come back to the page or it was refreshed,
    * so no answer hides it. Otherwise the time is nearly up and there is still time to ask again.
    */
   async function fresh(wanted: boolean): Promise<boolean> {
-    clearTimeout(timer);
     // Nothing shows past the end while the answer is on its way.
-    if (Date.now() >= expires) cover(true);
-    else timer = setTimeout(() => cover(true), expires - Date.now());
+    hideAtEnd();
     const asked = Date.now();
     const { now, stale = false, offline } = await question();
     if (stopped) return false;
     const over = Date.now() >= expires;
     try {
       if (now === undefined) {
-        if (offline && !over && !hidden) return stay();
+        // Not again at once: the app would ask without pause until the end (roll-44 Q03 J01-10).
+        if (offline && !over && !hidden) {
+          answered = false;
+          retryAt = Date.now() + RENEW_MS / 3;
+          return stay(false);
+        }
         // The device lock has just been passed, so the page itself carries on: a reload would lose what is typed (Q12 J01-8).
         if (offline && carryOnOffline(offline)) {
           expires = offline.expires;
           unchecked = true;
-          return stay(navigator.onLine ? RETRY_MS : RECHECK_MS);
+          return stay(false, navigator.onLine ? RETRY_MS : RECHECK_MS);
         }
         if (over || hidden || wanted) return conceal(stale);
         // Ask again before the time is up. A clock that runs fast asks too early, so the last question is at the end.
         answered = false;
         retryAt = Date.now() + RENEW_MS / 3;
-        return stay();
+        return stay(false);
       }
+      if (unchecked) return checked(now, asked);
       if (!kept(now)) return close();
       if (now!.expires > expires && now!.expires > Date.now() && extendOpened(now!, asked)) {
         expires = now!.expires;
         answered = false;
         if (told) { told = false; page.ending?.(false); }
-        return stay();
+        return stay(true);
       }
       if (over || (hidden && now!.expires > expires)) return close();
       answered ||= Date.now() >= expires - RENEW_MS;
-      return stay();
+      return stay(true);
     } catch {
       // The browser has stopped letting us read what is saved, so only a fresh page can tell whose this is (Q12 J01-9).
       return conceal(true);
     }
   }
-  /** The same for a plan opened offline, which stays open without an answer until its own window ends. */
+  /**
+   * The same for a plan opened offline, which stays open without a connection until its own window ends. When the server
+   * is reached but can't say, the page is hidden and kept: that is no word that the adult has lost it (Q03 J01-9).
+   */
   async function reconnect(): Promise<boolean> {
+    hideAtEnd();
     const asked = Date.now();
-    const now = await check().catch((error: unknown) => error instanceof TypeError || !navigator.onLine ? "offline" as const : "refused" as const);
+    let failure: unknown;
+    const now = await check().catch((error: unknown) => { failure = error; return undefined; });
     if (stopped) return false;
-    if (now === "offline") return stay(navigator.onLine ? RETRY_MS : RECHECK_MS);
-    // The server answered but not with a check, such as after a new release. A fresh page asks properly.
-    if (now === "refused") { reload(); return false; }
-    if (now?.owner !== account.owner || now.member !== true) { forgetOffline(); reload(); return false; }
-    try {
-      // Locked, such as while a sign-out is on its way: nothing to renew, and a reload could cancel it.
-      if (!confirmOpened(now, asked)) return stay(RETRY_MS);
-    } catch { return conceal(true); }
-    unchecked = false;
-    expires = now.expires;
-    return stay();
+    if (now === undefined) {
+      const offline = failure instanceof TypeError || !navigator.onLine;
+      if (offline && Date.now() >= expires) { reload(); return false; }
+      return offline ? stay(false, navigator.onLine ? RETRY_MS : RECHECK_MS) : conceal(unknownQuestion(failure));
+    }
+    try { return checked(now, asked); } catch { return conceal(true); }
   }
   /**
    * Ask without hiding anything first: the adult is reading. Only a missing answer, or one that they no longer have this
@@ -166,20 +198,20 @@ export function watchSession(account: Opened, check: CheckSession, reload: () =>
    */
   function ask(): Promise<boolean> {
     // Timers stand still in a sleep, so on waking the time may be long up. Nothing shows while the server is asked.
-    if (!stopped && !unchecked && Date.now() >= expires) cover(true);
+    if (!stopped && Date.now() >= expires) cover(true);
     return next ??= (async () => {
       do await busy; while (busy);
       next = undefined;
       if (stopped) return false;
-      if (unchecked && Date.now() >= expires) { reload(); return false; }
+      if (unchecked && !hidden && Date.now() >= expires) { reload(); return false; }
       tries = 0;
-      return run(unchecked ? reconnect : () => fresh(true));
+      return run(unchecked && !hidden ? reconnect : () => fresh(true));
     })();
   }
   function look() {
     if (stopped) return;
     const time = Date.now();
-    if (busy) { if (!unchecked && time >= expires) cover(true); return; }
+    if (busy) { if (time >= expires) cover(true); return; }
     if (hidden) return void run(() => fresh(true));
     if (unchecked) return time >= expires ? reload() : void run(reconnect);
     if (time >= expires || (!answered && time >= Math.max(expires - RENEW_MS, retryAt))) return void run(() => fresh(false));

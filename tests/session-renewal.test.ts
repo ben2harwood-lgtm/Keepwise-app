@@ -129,7 +129,7 @@ describe("middleware", () => {
   const MARK = "0123456789abcdef".repeat(2);
   const KEPT = { [HERE.renew]: `${MARK}.renew-token`, [HERE.kept]: MARK };
   const visit = (path: string, cookies: Record<string, string>, method = "GET") => middleware(new NextRequest(`https://keepwise.example${path}`, { method,
-    headers: { cookie: Object.entries(cookies).map(([k, v]) => `${k}=${v}`).join("; ") } }));
+    headers: { cookie: Object.entries({ kw_adult_current: HERE.mark, ...cookies }).map(([k, v]) => `${k}=${v}`).join("; ") } }));
   it("renews before the page runs, and hands the page the new session", async () => {
     vi.stubGlobal("fetch", good());
     const response = await visit("/library", { [HERE.session]: OLD, ...KEPT, other: "kept" });
@@ -144,7 +144,7 @@ describe("middleware", () => {
     vi.stubGlobal("fetch", answer(400, { error_code: "refresh_token_not_found" }));
     const response = await visit("/library", { [HERE.session]: OLD, ...KEPT });
     expect(setBy(response, "session")?.maxAge).toBe(0); expect(setBy(response, "renew")?.maxAge).toBe(0); expect(setBy(response, "kept")?.maxAge).toBe(0);
-    expect(response.headers.get("x-middleware-request-cookie") ?? "").not.toContain("kw_adult");
+    expect(response.headers.get("x-middleware-request-cookie") ?? "").not.toMatch(/kw_adult_(session|renew|kept)/);
   });
   it("changes nothing while the provider is down", async () => {
     vi.stubGlobal("fetch", answer(503));
@@ -187,7 +187,7 @@ describe("middleware", () => {
   it.each([["no mark", {}], ["another sign-in's mark", { [HERE.kept]: "f".repeat(32) }]])("removes cookies a late renewal put back: %s", async (_, mark) => {
     const call = good(); vi.stubGlobal("fetch", call);
     const response = await visit("/library", { [HERE.session]: token(S), [HERE.renew]: `${MARK}.renew-token`, ...mark });
-    expect(call).not.toHaveBeenCalled(); expect(response.headers.get("x-middleware-request-cookie") ?? "").not.toContain("kw_adult");
+    expect(call).not.toHaveBeenCalled(); expect(response.headers.get("x-middleware-request-cookie") ?? "").not.toMatch(/kw_adult_(session|renew|kept)/);
     for (const name of [HERE.session, HERE.renew, HERE.kept]) expect(response.cookies.get(name)?.maxAge).toBe(0);
   });
   it("leaves a public page's shared copy without cookies then too", async () => {

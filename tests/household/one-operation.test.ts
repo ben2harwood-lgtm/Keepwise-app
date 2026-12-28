@@ -1,7 +1,7 @@
 // One sign-out or deletion is one record, for one adult and one press (Astra R73, 28 Dec). Nothing else clears a plan.
 import { IDBFactory } from "fake-indexeddb";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { answersPress, beginLeaving, beginSignOut, beginSignOutEverywhere, CHECK_MS, LEAVING_KEY, openBrowser, OWNER_KEY, PENDING_KEY, PENDING_MS, pressRefused } from "../../lib/household/browser-privacy";
+import { answersPress, beginClear, beginLeaving, beginSignOut, beginSignOutEverywhere, CHECK_MS, LEAVING_KEY, openBrowser, outstanding, OWNER_KEY, PENDING_MS, pressRefused } from "../../lib/household/browser-privacy";
 import { MEMBER_KEY } from "../../lib/member/state";
 import * as sync from "../../lib/sync/client";
 
@@ -42,7 +42,7 @@ it.each([["sign out", beginSignOut], ["sign out everywhere", beginSignOutEverywh
     expect(opened).toBeUndefined(); expect(plan()).toBe("mine");
     await settle(5_000);
     expect(opened).toMatchObject({ owner: "a" }); expect(plan()).toBe("mine");
-    expect(window.localStorage.getItem(PENDING_KEY)).toBeNull();
+    expect(outstanding()).toEqual([]);
   });
 it("clears nothing when a sign-out failed and the hour later runs out (J01-3)", async () => {
   await visit("a"); window.localStorage.setItem(MEMBER_KEY, "mine");
@@ -115,8 +115,34 @@ it("lets only the answer to a press end its wait (Q12 J01-3)", async () => {
   const mine = window.sessionStorage;
   vi.stubGlobal("window", { ...window, localStorage: window.localStorage, sessionStorage: storage() });
   for (const other of [null, "f".repeat(32), press]) pressRefused(other);
-  expect(window.localStorage.getItem(PENDING_KEY)).not.toBeNull();
+  expect(outstanding()).toHaveLength(1);
   vi.stubGlobal("window", { ...window, localStorage: window.localStorage, sessionStorage: mine });
   pressRefused(press);
-  expect(window.localStorage.getItem(PENDING_KEY)).toBeNull(); expect(mine.getItem(LEAVING_KEY)).toBeNull();
+  expect(outstanding()).toEqual([]); expect(mine.getItem(LEAVING_KEY)).toBeNull();
+});
+it("keeps every press apart, so one that is refused never ends another tab's wait (roll-44 Q03 J01-7)", async () => {
+  await visit("a");
+  const { press: first } = beginSignOutEverywhere();
+  const mine = window.sessionStorage;
+  vi.stubGlobal("window", { ...window, localStorage: window.localStorage, sessionStorage: storage() });
+  const { press: second } = beginLeaving();
+  expect(outstanding().map(({ press }) => press).sort()).toEqual([first, second].sort());
+  pressRefused(second);
+  expect(outstanding().map(({ press }) => press)).toEqual([first]);
+  let opened: unknown;
+  void visit("a").then((account) => { opened = account; });
+  await settle(PENDING_MS - 3_000);
+  expect(opened).toBeUndefined();
+  await settle(5_000);
+  expect(opened).toMatchObject({ owner: "a" });
+  vi.stubGlobal("window", { ...window, localStorage: window.localStorage, sessionStorage: mine });
+});
+it("clears for nobody in particular only where the button says so and the server says nobody is signed in (roll-44 Q03 J01-2)", async () => {
+  await visit("a");
+  for (const [begin, nobody, yes] of [[beginSignOut, true, false], [beginClear, false, false], [beginClear, true, true]] as const) {
+    const { press } = begin();
+    expect(answersPress("sign-out", press, null, nobody)).toBe(yes);
+    expect(answersPress("sign-out", "f".repeat(32), null, nobody)).toBe(false);
+    for (const type of ["delete", "everywhere"] as const) expect(answersPress(type, press, null, nobody)).toBe(false);
+  }
 });

@@ -7,7 +7,7 @@ import { isLaunchPath } from "../../lib/launch.ts";
 import { isStoreAppBlockedPath } from "../../lib/store-app.ts";
 import { affectedRoutes, CONFIG } from "../../scripts/gate/routes.mjs";
 import { axeViolations, isMemberRoute, layoutProblems } from "../../scripts/gate/browser.mjs";
-import { memberCookie, SESSION_COOKIE } from "../../scripts/gate/member.mjs";
+import { CURRENT, memberCookie, SESSION_COOKIE } from "../../scripts/gate/member.mjs";
 
 const read = path => JSON.parse(readFileSync(path, "utf8"));
 const server = "http://localhost:3101";
@@ -46,8 +46,8 @@ try {
       try {
         await page.context().clearCookies();
         if (isMemberRoute(path)) {
-          await page.context().addCookies([{ name: SESSION_COOKIE, value: await memberCookie({ server, outboxUrl }),
-            url: server, httpOnly: true, secure: true, sameSite: "Lax" }]);
+          await page.context().addCookies([CURRENT, { name: SESSION_COOKIE, value: await memberCookie({ server, outboxUrl }) }]
+            .map((c) => ({ ...c, url: server, httpOnly: true, secure: true, sameSite: "Lax" })));
         }
         const query = (CONFIG.member.query[path] ?? "").replace("{purchase}", encodeURIComponent(purchase));
         const response = await page.goto(server + path + query, { waitUntil: "networkidle" });

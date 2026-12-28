@@ -21,7 +21,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { tmpdir } from "node:os";
 import { CONFIG, ROOT, darkRouteErrors, darkRouteFor } from "./routes.mjs";
 import { isLaunchPath } from "../../lib/launch.ts";
-import { memberCookie, SESSION_COOKIE } from "./member.mjs";
+import { CURRENT, memberCookie, SESSION_COOKIE, sessionHeader } from "./member.mjs";
 import { skipAuditsFor } from "./crawl.mjs";
 
 const args = process.argv.slice(2);
@@ -49,7 +49,8 @@ const withQuery = (route) => route + (CONFIG.member.query[route] ?? "").replace(
 /** A fresh session for each route and server, so none runs out during a long run. */
 const sessionFor = (server) => memberCookie({ server, outboxUrl: memberInfo.outboxUrl });
 async function signedIn(ctx, url, cookie) {
-  if (cookie) await ctx.addCookies([{ name: SESSION_COOKIE, value: cookie, url: new URL(url).origin, httpOnly: true, secure: true, sameSite: "Lax" }]);
+  if (cookie) await ctx.addCookies([CURRENT, { name: SESSION_COOKIE, value: cookie }]
+    .map((c) => ({ ...c, url: new URL(url).origin, httpOnly: true, secure: true, sameSite: "Lax" })));
 }
 
 /** Compressed bytes of JavaScript a route loads on first view at 375px. */
@@ -151,7 +152,7 @@ async function lighthouseRun(url, { noindex = false, cookie } = {}) {
       logLevel: "error",
       output: "json",
       onlyCategories: ["performance", "accessibility", "best-practices", "seo"],
-      ...(cookie ? { extraHeaders: { Cookie: `${SESSION_COOKIE}=${cookie}` } } : {}),
+      ...(cookie ? { extraHeaders: { Cookie: sessionHeader(cookie) } } : {}),
       // A page or site that asks not to be crawled (sign-in, or search held across releases) isn't marked down for it.
       ...(skipAuditsFor({ noindex, robotsTxt }).length ? { skipAudits: skipAuditsFor({ noindex, robotsTxt }) } : {}),
     })]);

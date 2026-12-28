@@ -8,7 +8,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { chromium } from "playwright-core";
-import { memberCookie, SESSION_COOKIE } from "../../scripts/gate/member.mjs";
+import { CURRENT, memberCookie, SESSION_COOKIE } from "../../scripts/gate/member.mjs";
 
 const server = process.env.KW_BASE ?? "http://localhost:3101";
 const household = "/library/household";
@@ -20,8 +20,8 @@ try {
     userAgent: APP_UA, serviceWorkers: "allow" });
   if (existsSync("gate-out/member/member.json")) {
     const { outboxUrl } = JSON.parse(readFileSync("gate-out/member/member.json", "utf8"));
-    await context.addCookies([{ name: SESSION_COOKIE, value: await memberCookie({ server, outboxUrl }),
-      url: server, httpOnly: true, secure: true, sameSite: "Lax" }]);
+    await context.addCookies([CURRENT, { name: SESSION_COOKIE, value: await memberCookie({ server, outboxUrl }) }]
+      .map((c) => ({ ...c, url: server, httpOnly: true, secure: true, sameSite: "Lax" })));
   }
   // Stand-in for the native bridge (StoreRules). window.__kwLock is what A3's householdUnlocked would answer;
   // openEmergency records the call instead of loading the bundled page.

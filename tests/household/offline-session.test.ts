@@ -22,7 +22,7 @@ const token = (proved?: number) => ["h", Buffer.from(JSON.stringify({
 /** What the browser holds: a sign-in without the tick, or one with it (both cookies carry the same mark). */
 function signIn(proved?: number, mark?: string, keptMark = mark) {
   jar.clear();
-  jar.set(HERE.session, token(proved));
+  jar.set("kw_adult_current", HERE.mark); jar.set(HERE.session, token(proved));
   if (mark) jar.set(HERE.renew, `${mark}.provider-token`);
   if (keptMark) jar.set(HERE.kept, keptMark);
 }

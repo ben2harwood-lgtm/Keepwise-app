@@ -145,7 +145,7 @@ it.each([301, 302, 303, 307, 308])("never follows a %s with a key or token, and 
 });
 
 it("signs out and checks a sign-in through the real functions", async () => {
-  answer = request => request.url.includes("/auth/v1/user") ? WorkerResponse.json({ id: "adult", email: "adult@example.test", email_confirmed_at: "2026-12-01T00:00:00Z" })
+  answer = request => request.url.includes("/auth/v1/user") ? WorkerResponse.json({ id: "adult", email: "adult@example.test", email_confirmed_at: "2026-12-01T00:00:00Z", is_anonymous: false })
     : new WorkerResponse(null, { status: 204 });
   expect((await ask("/revoke")).value).toEqual({ revoked: true });
   expect((await ask("/identity")).value).toEqual({ id: "adult", email: "adult@example.test" });

@@ -126,7 +126,7 @@ describe.skipIf(!existsSync(chrome))("a saved plan when the sign-in is over", ()
     await other.waitForTimeout(2500);
     expect(await other.evaluate(() => !!document.getElementById("held"))).toBe(false);
     // As after a sign-out that took longer than the shared mark lasts.
-    await other.evaluate(() => localStorage.removeItem("keepwise:sign-out-pending:v1"));
+    await other.evaluate(() => { for (const key of Object.keys(localStorage)) if (key.startsWith("keepwise:sign-out-pending:v1:")) localStorage.removeItem(key); });
     answer();
     await page.waitForURL((url) => url.href.startsWith(site + path));
     await page.waitForFunction((key) => localStorage.getItem(key) === null, PLAN);
@@ -291,13 +291,104 @@ describe.skipIf(!existsSync(chrome))("a saved plan when the sign-in is over", ()
   it("offers a way on when storage stops working while another tab signs out (R73 J01-9)", async () => {
     const page = await saved();
     await page.evaluate(() => {
-      const send = () => dispatchEvent(new StorageEvent("storage", { key: "keepwise:sign-out-pending:v1", newValue: "{}" }));
+      const send = () => dispatchEvent(new StorageEvent("storage", { key: "keepwise:sign-out-pending:v1:" + "a".repeat(32), newValue: "{}" }));
       send();
       Object.defineProperty(window, "localStorage", { get() { throw new Error("blocked"); } });
     });
     await hiddenNow(page);
     await page.getByRole("heading", { name: "Saved choices are unavailable" }).waitFor();
     expect(await page.isVisible("#held")).toBe(false);
+  });
+
+  it("tells the server a name is a guess only for a plain sign-out (roll-44 Q03 J01-6)", async () => {
+    await saved();
+    failing = true;
+    const sentBy = async (press: (page: Page) => Promise<unknown>) => {
+      const page = await open("/library");
+      const [sent] = await Promise.all([page.waitForRequest((request) => request.method() === "POST"), press(page)]);
+      return Object.fromEntries(new URLSearchParams(sent.postData()!));
+    };
+    refused = true;
+    const everywhere = await sentBy((page) => page.getByRole("button", { name: "Sign out everywhere" }).click());
+    expect(everywhere).toMatchObject({ owner: "a" }); expect(everywhere).not.toHaveProperty("guess");
+    // The page that says a deletion must be tried again was made for nobody, so its form names no one.
+    failing = false; await saved(); session = null;
+    const page = await open("/account/delete?state=retry");
+    await ready(page);
+    const [sent] = await Promise.all([page.waitForRequest((request) => request.method() === "POST"), page.click("#delete-account button")]);
+    const deletion = Object.fromEntries(new URLSearchParams(sent.postData()!));
+    expect(deletion).toMatchObject({ owner: "a" }); expect(deletion).not.toHaveProperty("guess");
+  });
+
+  it.each([["Sign out and clear saved choices", true], ["#sign-out", false]])("when nobody was signed in, %s clears: %s (roll-44 Q03 J01-2)", async (button, clears) => {
+    await saved(); session = null;
+    // As the real route answers a name that was only guessed.
+    await context.route("**/auth/sign-out", (route) => {
+      const sent = new URLSearchParams(route.request().postData()!);
+      return route.fulfill({ contentType: "text/html", body: `<script>location.replace("/sign-in?signed_out=1&press=${sent.get("press")}${sent.has("guess") ? "&nobody=1" : ""}")</script>` });
+    });
+    failing = clears;
+    const page = await open(clears ? "/library" : "/sign-in");
+    if (clears) {
+      const press = page.getByRole("button", { name: button });
+      await press.waitFor(); failing = false; await press.click();
+    } else { await ready(page); await page.click(`${button} button`); }
+    await page.waitForURL(/signed_out=1/);
+    await ready(page);
+    await page.waitForTimeout(300);
+    expect(await plan(page)).toBe(clears ? null : "mine");
+  });
+
+  it("stays hidden in a third tab while one of two presses is still on its way (roll-44 Q03 J01-7)", async () => {
+    const [first, second] = [await saved(), await open("/library")];
+    await ready(second);
+    const third = await open("/library");
+    await ready(third);
+    // The deletion is refused at once. The sign-out is slow.
+    let answer = () => {};
+    const waiting = new Promise<void>((resolve) => { answer = resolve; });
+    await context.route("**/auth/sign-out-everywhere", async (route) => { await waiting; session = null; await route.fulfill({ contentType: "text/html", body: "<script>location.replace('/sign-in?signed_out=everywhere')</script>" }); });
+    refused = true;
+    await first.click("#sign-out-everywhere button", { noWaitAfter: true });
+    await hiddenNow(third);
+    await second.evaluate(() => document.querySelector<HTMLButtonElement>("#delete-account button")!.click());
+    await second.waitForURL((url) => url.searchParams.get("state") === "payment");
+    await third.waitForTimeout(5000);
+    expect(await third.evaluate(() => document.documentElement.hidden)).toBe(true);
+    answer();
+    await expect.poll(() => third.evaluate(() => !document.documentElement.hidden && !document.querySelector("[inert]")).catch(() => false), { timeout: 20_000 }).toBe(true);
+  });
+
+  it("asks the server itself before a signed-out page shows something new (roll-44 Q03 J01-5)", async () => {
+    session = null;
+    const page = await context.newPage();
+    await page.addInitScript(() => { Object.assign(window, { nobody: true }); });
+    await page.goto(site + "/account/delete");
+    await ready(page);
+    const news = () => page.evaluate(() => document.getElementById("news")?.textContent ?? null);
+    const refresh = (text: string) => page.evaluate((news) => { Object.assign(window, { news }); (window as unknown as { refresh: () => void }).refresh(); }, text);
+    await refresh("Still nobody");
+    await expect.poll(news).toBe("Still nobody");
+    // Someone signs in here meanwhile, and the server is slow to say so.
+    let answer = () => {};
+    await context.route("**/check", async (route) => { await new Promise<void>((resolve) => { answer = resolve; }); await route.fulfill({ json: signedIn() }); });
+    await page.evaluate(() => { (window as unknown as { kept: boolean }).kept = true; });
+    await refresh("Too late");
+    await page.waitForTimeout(500);
+    expect(await news()).toBe("Still nobody");
+    answer();
+    await page.waitForFunction(() => !(window as unknown as { kept?: boolean }).kept);
+  });
+
+  it("shows what waited once the page's own next question is answered (roll-44 Q03 J01-11)", async () => {
+    made = "a";
+    const page = await saved();
+    failing = true;
+    await page.evaluate(() => { Object.assign(window, { news: "New" }); (window as unknown as { refresh: () => void }).refresh(); });
+    await page.getByRole("button", { name: "Try again" }).waitFor();
+    failing = false; // It asks again by itself after two seconds.
+    await expect.poll(() => page.evaluate(() => document.getElementById("news")?.textContent ?? null), { timeout: 15_000 }).toBe("New");
+    expect(await page.isVisible("#held")).toBe(true);
   });
 
   it("says signed out only once the check has found nobody signed in (R73 J01-10)", async () => {

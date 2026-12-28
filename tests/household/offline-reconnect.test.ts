@@ -124,7 +124,8 @@ it.each([["Sign out", beginSignOut], ["Sign out everywhere", beginSignOutEverywh
 
 it("keeps no record while another tab is signing out everywhere", async () => {
   await openedOffline();
-  window.localStorage.setItem(PENDING_KEY, String(Date.now()));
+  const press = "a".repeat(32);
+  window.localStorage.setItem(PENDING_KEY + press, JSON.stringify({ type: "everywhere", adult: "a", press, expires: Date.now() + 1000 }));
   await reconnect();
   expect(record()).toBeNull();
 });

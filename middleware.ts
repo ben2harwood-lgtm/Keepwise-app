@@ -12,7 +12,7 @@ import { syncPaused } from "./lib/sync/switch";
 import { allowHeader, clientIp, isLimitedPath, methodSupported, overLimit } from "./lib/edge-guard";
 import { workerPath } from "./lib/pwa/config";
 import { renamedGuide } from "./lib/guide-renames";
-import { KEPT_COOKIE, keptSignIn, needsRenewal, RENEW_COOKIE, renewCookieValue, renewSession, SESSION_COOKIE, signedOutSince, signInHere, signIns } from "./lib/auth/renewal";
+import { KEPT_COOKIE, keptSignIn, needsRenewal, RENEW_COOKIE, renewCookieValue, renewSession, SESSION_COOKIE, overHere, signInHere, signIns } from "./lib/auth/renewal";
 
 /** Switches off every page that is not on the launch list (lib/launch.ts). LAUNCH_ALL=1 turns them all back on.
  * The renewal checkout is served only while MEMBERSHIP_ACCESS_DAYS is set (KW-A8D). */
@@ -83,7 +83,7 @@ const mayRenew = (path: string, method: string) =>
 /**
  * Serves the page, first renewing an ended hour for an adult who ticked "Keep me signed in" (lib/auth/renewal.ts).
  * This is the only place a sign-in is renewed. The page sees the new session in the same request. Cookies that a late
- * renewal put back after a sign-out are removed instead.
+ * renewal put back after a sign-out, or of a sign-in that another has replaced, are removed instead.
  */
 export async function middleware(request: NextRequest) {
   const served = serve(request);
@@ -91,7 +91,7 @@ export async function middleware(request: NextRequest) {
   const kept = keptSignIn(here);
   const due = kept !== null && needsRenewal(here!.session, kept.token);
   // Each sign-in's cookies have names of their own, so nothing here can touch another one.
-  const over = signIns(request.cookies).filter(signedOutSince);
+  const over = signIns(request.cookies).filter(signIn => overHere(request.cookies, signIn));
   if (!(due || over.length) || served.headers.get("x-middleware-next") !== "1" || !mayRenew(request.nextUrl.pathname, request.method)) return served;
   const renewal = due ? await renewSession(kept.token) : null;
   if (renewal?.status === "unavailable") return served;
