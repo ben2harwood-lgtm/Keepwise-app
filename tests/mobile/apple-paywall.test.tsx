@@ -9,7 +9,7 @@ import { claims } from "@/content/claims/register.json";
 import { APPLE_PRODUCT_IDS, APPLE_TRANSACTION_PATH, accountToken, appleIapEnabled, isIosStoreApp } from "@/lib/apple-iap/config";
 import { APPLE_PAYWALL_COPY, applePaywallCopy, type ApplePaywallCopy } from "@/lib/apple-iap/copy";
 import { STORE_APP_BLOCKED, isStoreAppBlockedPath } from "@/lib/store-app";
-import { middleware } from "../../middleware";
+import { serve as middleware } from "../../middleware";
 
 const page = vi.hoisted(() => ({
   states: [] as unknown[], at: 0, cleanup: [] as (() => void)[], ua: "", session: { status: "absent", user: null } as unknown,
@@ -191,7 +191,7 @@ it("with the flag on outside preview (after the hold), the screen still needs th
     ...await original<typeof import("@/lib/apple-iap/config")>(), appleIapEnabled: () => true,
   }));
   vi.resetModules();
-  const { middleware: gated } = await import("../../middleware");
+  const { serve: gated } = await import("../../middleware");
   const { isLaunchPath } = await import("@/lib/launch");
   vi.stubEnv("KEEPWISE_RELEASE", "r1");
   expect(isLaunchPath("/app/membership")).toBe(false);
