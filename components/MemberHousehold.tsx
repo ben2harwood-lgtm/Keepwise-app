@@ -39,6 +39,12 @@ function hasIncidents(): boolean | null {
   try { return INCIDENT_KEYS.some((key) => window.localStorage.getItem(key) !== null); } catch { return null; }
 }
 
+/** What Clear removes, and what it doesn't (Astra R58 J01-2, group clear-scope, CLM-422-467, 468). */
+export const CLEAR_SCOPE = {
+  title: "Clear the KeepWise choices saved in this browser",
+  not: "This does not clear your browsing history or delete downloaded copies of your plan.",
+} as const;
+
 /**
  * Clear everything's line for Something's happened records. With clear-words open (CLM-422-309) it is listed whether or
  * not any exist, so opening the dialog never shows that a record was kept (Astra B03 J03-10). Closed: as before, only
@@ -382,7 +388,7 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
     {keysFor(shown).map((key) => <li key={key}>{taskLabels.get(key)}{belong && <> — {isTicked(progress, key) ? tickLine(progress.completed[key]) : "Still open."}</>}</li>)}
   </ul>;
   const clearButtons = <>
-    <button type="button" style={memberButton} className="button button-secondary" aria-haspopup="dialog" onClick={() => { setFrom("clear"); askToClear("all"); }}>Clear everything saved in this browser</button>
+    <button type="button" style={memberButton} className="button button-secondary" aria-haspopup="dialog" onClick={() => { setFrom("clear"); askToClear("all"); }}>{approved("clear-scope") ? CLEAR_SCOPE.title : "Clear everything saved in this browser"}</button>
     {schema.sliceReaders && <button type="button" style={{ ...memberButton, fontSize: "0.875rem", padding: "0.5rem 0.75rem" }}
       className="button button-secondary" aria-haspopup="dialog" disabled={!ready} onClick={() => { setFrom("clear"); askToClear("map"); }}>Clear only the household map</button>}
   </>;
@@ -402,8 +408,9 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
         if (clearing) event.preventDefault(); else setScope(null);
       }} style={{ maxWidth: "min(32rem, 92vw)", background: "var(--canvas)", color: "var(--text)", border: "none", borderRadius: "var(--radius-card)" }}>
         {scope && <>
-          <h3 id="clear-title">{scope === "all" ? "Clear everything saved in this browser?" : "Clear only the household map?"}</h3>
+          <h3 id="clear-title">{scope === "all" ? approved("clear-scope") ? `${CLEAR_SCOPE.title}?` : "Clear everything saved in this browser?" : "Clear only the household map?"}</h3>
           <p>This removes the following from this browser.</p>
+          {approved("clear-scope") && <p>{CLEAR_SCOPE.not}</p>}
           <ul>
             {scope === "all" && <>
               <li>Lessons and progress, including academy activities</li>
@@ -554,7 +561,8 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
     </section>
     {folded ? <>
       <Fold id="keep-a-copy" title="Keep a copy of your saved plan" hint="Download it, or bring it to a new phone or browser.">{copySection}</Fold>
-      <Fold id="clear-everything" title="Clear everything saved in this browser" hint="Your account and membership stay.">
+      <Fold id="clear-everything" title={approved("clear-scope") ? CLEAR_SCOPE.title : "Clear everything saved in this browser"} hint="Your account and membership stay.">
+        {approved("clear-scope") && <p>{CLEAR_SCOPE.not}</p>}
         <div className="no-print" style={{ display: "flex", flexWrap: "wrap", gap: "1rem" }}>{clearButtons}</div>
         {/* The result of a clear, here too: the copy section above may be closed. */}
         <p role="status" aria-live="polite">{from === "clear" ? message : ""}</p>

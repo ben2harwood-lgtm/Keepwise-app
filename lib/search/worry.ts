@@ -243,6 +243,9 @@ const THEMES: readonly { name: string; patterns: readonly RegExp[] }[] = [
     // Astra R41 (J01-3): something that has already happened is still a disclosure when a way to stop it follows
     // ("she saw explicit content how do i block it"). Only a past form, and never "being shown" or "getting sent".
     /(?<! being| getting| get| gets| from) (?:downloaded|watched|saw|seen|shown|showed|sent|opened|viewed|found|looked at) (?:\w+ ){0,2}explicit (?:content|videos?|vids?|pics|images?|stuff|material|sites?|websites?|films?) /,
+    // Astra Q18 (J01-7): a past or ongoing passive disclosure ("she was being shown", "he was getting sent", "she got sent")
+    // is a disclosure whatever follows. A question about the future ("stop him being shown", "if she is shown") has no "was" or "got".
+    / (?:was|were|been|got|keeps) (?:being |getting )?(?:shown|showed|sent|given) (?:\w+ ){0,2}explicit (?:content|videos?|vids?|pics|images?|stuff|material|sites?|websites?|films?) /,
     / (?:porn\w*|pornograph\w*|xxx|onlyfans|only fans|hentai|nsfw) /,
     / (?:dick|d|cock|willy|privates|explicit|rude|dirty|sexy|sexual|naked|nude|nudes|nudez|nood\w*) (?:pics|photos?|images?|videos?|snaps?|messages|parts) /,
     / (?:pics|videos?|selfies|snaps|photos?) of (?:her|him|them)sel(?:f|ves) /, / send (?:him|her|them|me|you) (?:pics|videos?|selfies|snaps|nudes|stuff) /, / (?:sending|sent|send\w*) (?:pics|videos?|selfies|snaps|nudes)(?: \w+){0,3} to (?:a|an|this|that|some|older|the) /,
