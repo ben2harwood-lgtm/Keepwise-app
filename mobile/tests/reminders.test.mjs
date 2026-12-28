@@ -564,3 +564,31 @@ test("Q03 J01-4: the Preferences plugin is installed in both apps", () => {
   assert.match(read("android/capacitor.settings.gradle"), /include ':capacitor-preferences'/);
   assert.match(read("android/app/capacitor.build.gradle"), /implementation project\(':capacitor-preferences'\)/);
 });
+
+test("Q03 J01-4: no choice stored anywhere is unknown, not Off: scheduled reminders are kept", async () => {
+  // A complete monthly batch, then both stores emptied (the system cleared the web view, say).
+  const first = home("monthly", {}, undefined, preferences());
+  await settle();
+  const batch = first.ours();
+  assert.equal(batch.length, 12);
+  for (const prefs of [preferences(), undefined]) {
+    const app = home(null, {}, undefined, prefs);
+    batch.forEach(n => app.pending.set(n.id, n));
+    await settle();
+    assert.equal(app.ours().length, 12, "nothing cancelled");
+    assert.deepEqual(app.ours().map(n => n.id), batch.map(n => n.id));
+    assert.equal(app.status(), "12 monthly reminders scheduled. Timing can vary.");
+    assert.equal(prefs ? prefs.store.has("kw.reminder") : app.saved() !== null, false, "nothing written as the choice");
+  }
+  // Not one complete batch: still kept, and said to be unknown.
+  const partial = home(null, {}, undefined, preferences());
+  batch.slice(0, 5).forEach(n => partial.pending.set(n.id, n));
+  await settle();
+  assert.equal(partial.ours().length, 5);
+  assert.match(partial.status(), /Could not confirm reminders/);
+  // Nothing scheduled and nothing stored (a first start): Off, as before.
+  const fresh = home(null, {}, undefined, preferences());
+  await settle();
+  assert.equal(fresh.ours().length, 0);
+  assert.equal(fresh.status(), "Off.");
+});

@@ -327,8 +327,25 @@
     localStorage.removeItem(key);
   }
 
+  // Q03 J01-4 (audit: "preserve verified schedules"): no choice stored anywhere (native storage and localStorage both
+  // empty, as after the system cleared the web view's storage) is not a choice of "off". KeepWise reminders still
+  // scheduled stay as they are: shown as their choice when they are exactly one complete batch, otherwise as unknown.
+  async function unknownChoice(found) {
+    const shown = await delivered();
+    const tok = await reminderToken();
+    for (const value of ["monthly", "quarterly"]) {
+      const list = wanted(value, shown);
+      if (exactly(list, found, tok)) return [value, describe(value, list.length), true];
+    }
+    return [null, unknown];
+  }
+
   async function update(request, resume) {
     const saved = await readChoice();
+    if (!request && saved === null) {
+      const found = await scheduled();
+      if (found.size) return unknownChoice(found);
+    }
     const previous = saved === "monthly" || saved === "quarterly" ? saved : "off";
     const value = request || previous;
     let message;
