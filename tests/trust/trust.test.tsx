@@ -2,11 +2,13 @@ import fs from "node:fs";
 import path from "node:path";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+// The freshness page asks for a request (connection) once it renders; outside Next there is none.
+vi.mock("next/server", async (load) => ({ ...(await load<typeof import("next/server")>()), connection: vi.fn(async () => undefined) }));
 import { addPendingClaims } from "../setup/pending-claims";
 import { claims as slimClaims } from "../../lib/trust/claims-slim.generated.json";
-import { FRESHNESS_PAGE_CLAIMS, freshnessPageReady } from "../../lib/trust/freshness-page";
-import { FRESHNESS_OPEN, isLaunchPath } from "../../lib/launch";
+import { FRESHNESS_PAGE_CLAIMS, freshnessListAvailable, freshnessPageReady } from "../../lib/trust/freshness-page";
+import { FRESHNESS_OPEN, GUIDE_CHECK_DATES_OPEN, isLaunchPath } from "../../lib/launch";
 import { isSearchPage } from "../../lib/search";
 import log from "../../content/corrections/log.json";
 import { checkCorrections, getCorrections } from "../../lib/trust/corrections";
@@ -22,6 +24,16 @@ import EvidenceLibrary from "../../app/trust/evidence/page";
 import EvidenceCardRoute from "../../app/trust/evidence/[slug]/page";
 import { checkCard, getEvidenceCards, cardsForPage } from "../../lib/trust/evidence";
 import config from "../../scripts/gate/config.json";
+import { claimSignedOff } from "../../lib/trust/claims";
+
+// What the build really holds, read before any test signs or withholds a line.
+const REAL_READY = freshnessPageReady();
+const LIST_PROMISE_SIGNED = claimSignedOff("CLM-7492");
+const LEDE_SIGNED = claimSignedOff("CLM-8176");
+/** Every line the /trust pages wait on (app/trust/page.tsx, components/trust/TrustFooter.tsx, lib/trust/freshness-page.ts). */
+const TRUST_LINES = ["CLM-009", "CLM-011", "CLM-1043", "CLM-366-821", "CLM-433-002", "CLM-433-003", "CLM-433-012", "CLM-433-013",
+  "CLM-7486", "CLM-7488", "CLM-7489", "CLM-7490", "CLM-7491", "CLM-7492", "CLM-7493", "CLM-7494", "CLM-7495", "CLM-860",
+  "CLM-857", "CLM-858", ...FRESHNESS_PAGE_CLAIMS];
 
 /** Trust centre (Team 10): freshness maths, the correction log's shape, and that every page renders with live links. */
 
@@ -99,7 +111,8 @@ describe("trust centre pages", () => {
   });
 
   it.each(pages)("%s renders one h1, marks itself current and links only to pages that exist", async (href, Page) => {
-    if (href === "/trust/freshness") return expect(Promise.resolve().then(Page)).rejects.toThrow(/404/); // Not served until shown whole; see below.
+    // Not served until shown whole (see below); once every line is signed it gets the same checks as the others.
+    if (href === "/trust/freshness" && !REAL_READY) return expect(Promise.resolve().then(Page)).rejects.toThrow(/404/);
     const html = renderToStaticMarkup(await Page());
     expect(html.match(/<h1/g)?.length).toBe(1);
     expect(html).toContain(`aria-current="page" href="${href}"`);
@@ -117,8 +130,18 @@ describe("trust centre pages", () => {
 
   it("keeps the pending check wording off /trust (Astra B61)", () => {
     const trust = renderToStaticMarkup(<TrustPage />);
-    expect(trust).not.toMatch(/every changed page|Every guide shows|automatic checks that|AI model checked|We show confirmed/);
-    expect(freshnessMetadata.description).toBeUndefined();
+    expect(trust).not.toMatch(/every changed page|Every guide shows|automatic checks that/);
+    // What a check date means (CLM-433-016, lib/trust/check-rule.ts) shows only once signed and the dates are open, and then word for word.
+    const rule = "A check date means an AI model checked every part of that version of the guide against the sources it lists, on that day.";
+    if (claimSignedOff("CLM-433-016") && GUIDE_CHECK_DATES_OPEN) {
+      expect(trust.replace(/<[^>]+>/g, "")).toContain(rule);
+      expect(trust.match(/AI model checked/g)).toHaveLength(1);
+    } else expect(trust).not.toMatch(/AI model checked/);
+    // CLM-7492's promise of the list shows only once signed and the list is really there.
+    if (!LIST_PROMISE_SIGNED || !freshnessListAvailable()) expect(trust).not.toMatch(/We show confirmed/);
+    else expect(trust).toContain('href="/trust/freshness"');
+    // The search description follows the intro's approval (CLM-8176).
+    expect(freshnessMetadata.description).toBe(LEDE_SIGNED ? "See which free guides have a confirmed source check and when those checks are due again." : undefined);
   });
   it("never says expert reviewed", () => {
     for (const [href, Page] of pages) {
@@ -130,7 +153,13 @@ describe("trust centre pages", () => {
 
 describe("pages shown whole while wording waits for Ben", () => {
   const original = slimClaims.slice();
-  beforeEach(() => { addPendingClaims(slimClaims); });
+  // Wait for Ben on every /trust line, whatever the build holds, so this is checked the same way before and after approval.
+  beforeEach(() => {
+    addPendingClaims(slimClaims);
+    slimClaims.forEach((c, i) => {
+      if (TRUST_LINES.includes(c.id)) slimClaims[i] = Object.assign({}, c, { status: "pending-ben", approvedBy: undefined, approvedOn: undefined, complete: false });
+    });
+  });
   afterEach(() => { slimClaims.splice(0, slimClaims.length, ...original); });
   /** As if Ben had signed these claims. */
   const sign = (ids: readonly string[]) => slimClaims.forEach((c, i) => {
@@ -170,8 +199,9 @@ describe("pages shown whole while wording waits for Ben", () => {
       expect(html).not.toContain('href="/trust/freshness"');
     }
     expect(isSearchPage("/trust/freshness")).toBe(false);
-    // Middleware serves it only when every line is signed: the switch and the register must agree.
-    expect(FRESHNESS_OPEN).toBe(freshnessPageReady());
+    // Middleware serves it only when every line is signed: the switch and the register (as the build holds it) must agree.
+    expect(freshnessPageReady()).toBe(false);
+    expect(FRESHNESS_OPEN).toBe(REAL_READY);
     expect(isLaunchPath("/trust/freshness")).toBe(FRESHNESS_OPEN);
     // Signing all but one line still keeps it closed.
     sign(FRESHNESS_PAGE_CLAIMS.slice(1));
@@ -188,9 +218,8 @@ describe("pages shown whole while wording waits for Ben", () => {
     expect(html).toContain("Free guides, confirmed source checks and next review dates.");
     expect(html.match(/No full source check confirmed for this version\./g)).toHaveLength(getGuides().length);
     expect(html.match(/Review date not confirmed\./g)).toHaveLength(getGuides().length);
-    // Signed but still switched off in middleware: the page renders for previews, but nothing links to it yet.
-    expect(FRESHNESS_OPEN).toBe(false);
-    expect(renderToStaticMarkup(<ReportPage />)).not.toContain('href="/trust/freshness"');
+    // Signed: linked only once middleware serves it and the guide check dates are open too; until then it renders for previews only.
+    expect(renderToStaticMarkup(<ReportPage />).includes('href="/trust/freshness"')).toBe(FRESHNESS_OPEN && GUIDE_CHECK_DATES_OPEN);
   });
 });
 

@@ -12,6 +12,8 @@ import { isOfferedPlan, isPlan, plans } from "../lib/pricing";
 import { syncDisclosed, syncLive } from "../lib/sync/switch";
 import type { CapabilityManifest } from "../contracts/capability";
 import { capabilityVisible } from "../features/_shell/catalogue";
+import { academyOpens } from "../lib/academy/open.mjs";
+import { COURSE_OPEN } from "./helpers/switch-state";
 import { brand } from "../lib/brand";
 import { byType } from "../lib/content";
 import { getPlatformCatalogue } from "../lib/catalogue";
@@ -41,6 +43,8 @@ vi.mock("next/navigation", async original => ({
   ...await original<typeof import("next/navigation")>(),
   useRouter: () => ({ push: () => { throw new Error("Unexpected navigation while rendering"); } }),
 }));
+// Pages that open with their switches (the guide check list, dated guides) ask for a request; outside Next there is none.
+vi.mock("next/server", async original => ({ ...await original<typeof import("next/server")>(), connection: async () => undefined }));
 // Static R1 rendering includes the deletion page. This adult has no erasure receipt.
 vi.mock("next/headers", () => ({ headers: async () => new Headers(), cookies: async () => Object.assign(new Map(), { getAll: () => [] }) }));
 vi.mock("../lib/auth/session", () => ({
@@ -86,15 +90,19 @@ vi.setConfig({ testTimeout: 30_000 });
 
 describe("child-facing and closed pages", () => {
   it("holds direct and nested routes in R0 and ordinary R1, preserving preview and the course-only study", () => {
+    // A held page opens only by its own switch: the course with /course's launch line, an academy page by its approval
+    // (lib/academy/open.mjs). Opened, it is served on the members site and still never on the free site (R0).
+    const opens = (path: string) => (COURSE_OPEN && /^\/course(\/|$)/.test(path)) || academyOpens(path);
+    expect(held.filter(opens).every((path) => /^\/(course|library\/academy)(\/|$)/.test(path))).toBe(true);
     for (const path of held) {
-      expect(isLaunchPath(path), path).toBe(false);
+      expect(isLaunchPath(path), path).toBe(opens(path));
       expect(isFreeSitePath(path), path).toBe(false);
-      expect(status(path + "/"), path).toBe(404);
+      expect(status(path + "/"), path).toBe(opens(path) ? 200 : 404);
     }
     vi.stubEnv("KEEPWISE_RELEASE", "r1");
-    for (const path of held) expect(status(path), path).toBe(404);
+    for (const path of held) expect(status(path), path).toBe(opens(path) ? 200 : 404);
     vi.stubEnv("KEEPWISE_STUDY", "1");
-    for (const path of held) expect(status(path), path).toBe(path.startsWith("/course") ? 200 : 404);
+    for (const path of held) expect(status(path), path).toBe(path.startsWith("/course") || opens(path) ? 200 : 404);
     vi.stubEnv("KEEPWISE_STUDY", "");
     vi.stubEnv("LAUNCH_ALL", "1");
     for (const path of held) expect(status(path), path).toBe(200);
@@ -145,7 +153,9 @@ describe("child-facing and closed pages", () => {
     const html = render();
     expect(html).toContain("Closed");
     expect(html).not.toContain("/library/playbooks/");
-    expect(html).not.toContain("/library/academy");
+    // The academy link comes back exactly when /library/academy is served.
+    if (academyOpens("/library/academy")) expect(html).toContain('href="/library/academy"');
+    else expect(html).not.toContain("/library/academy");
     expect(html).toContain('href="/library?agreement=shorts#plan"');
     expect(html).toContain('href="https://example.org/"');
     for (const mode of ["LAUNCH_ALL", "KEEPWISE_PREVIEW"]) {
@@ -178,7 +188,18 @@ async function renderScreen(screen: string, release: string, guest = false) {
   const file = `../app${route === "/" ? "" : route}/page.tsx`;
   const { default: Page } = await (pages[file] ?? pages[`../app${base}/[slug]/page.tsx`])();
   if (path === "/account/receipt") searchParams.set("purchase", "test");
-  let page = await Page({ params: Promise.resolve({ slug, tier: slug }), searchParams: Promise.resolve(Object.fromEntries(searchParams)) });
+  const props = { params: Promise.resolve({ slug, tier: slug }), searchParams: Promise.resolve(Object.fromEntries(searchParams)) };
+  let page: ReactElement;
+  try {
+    page = await Page(props);
+  } catch (error) {
+    // A members-only page sends a signed-out visitor to sign in and back (as /gift does once gifts are sold). That is
+    // the screen they see, so it is checked instead: the redirect must go to sign-in and back to this exact address.
+    const digest = String((error as { digest?: string }).digest ?? "");
+    if (!guest || !digest.startsWith("NEXT_REDIRECT")) throw error;
+    expect(digest.split(";")[2], screen).toBe(`/sign-in?next=${encodeURIComponent(path)}`);
+    return renderScreen("/sign-in", release, guest);
+  }
   if (screen === "/library") page = await (page.type as () => Promise<ReactElement>)();
   let html = renderToStaticMarkup(path.startsWith("/library") ? <LibraryLayout>{page}</LibraryLayout> : page);
   // The server sends the waiting state. Also check the plan assembled in the browser after /start.

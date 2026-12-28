@@ -8,6 +8,9 @@ import { companyDisclosure } from "./helpers/company";
 import { configureTestSales } from "./setup/legal-sales";
 // Describes the legal pages as they will be once the sharing pull request lifts the hold (lib/sync/held.ts).
 import { stubSender } from "./helpers/sender-env";
+import { SUBSCRIPTION_BILLING_READY } from "../lib/account-release.mjs";
+import { syncLive } from "../lib/sync/switch";
+import { GIFT_TERMS, giftRefunds } from "../lib/billing/gift";
 vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
 vi.mock("../lib/sync/held", () => ({ sharingHeld: () => false }));
 
@@ -158,9 +161,18 @@ describe("legal notices by release", () => {
     vi.stubEnv(key, value);
     if (value === "live") vi.stubEnv("STRIPE_SECRET_KEY", "sk_live_fixture");
     const { terms, privacy } = await notices();
+    expect(privacy).toContain("so you can sign in");
+    if (value === "live" && SUBSCRIPTION_BILLING_READY) {
+      // Live keys with subscription billing ready is the open sale itself: the full terms, never "closed".
+      const { planPrices } = await import("../lib/offer");
+      expect(terms).not.toContain("Checkout is closed");
+      expect(terms).toContain(planPrices());
+      expect(terms).toContain('id="cancellation-form"');
+      expect(privacy).toContain("Your purchase and membership");
+      return;
+    }
     expect(terms).toContain("Checkout is closed");
     expect(terms).toContain('<p id="cancelling">Checkout is closed.');
-    expect(privacy).toContain("so you can sign in");
     expect(terms + privacy).not.toMatch(/renewal reminders|renews automatically|cancellation-form|Your purchase and membership|Stripe|six years|£79/i);
   });
 
@@ -309,7 +321,10 @@ describe("legal notices by release", () => {
   it("offers inherited access only while sharing is live", async () => {
     fixture();
     vi.stubEnv("SYNC_PAUSED", "1");
-    expect((await notices()).terms).toContain("only the adult who holds the membership can use it to sign in to the library");
+    // Paused only means something while sharing isn't live; once the hold is off, sharing is live on the members site.
+    const paused = (await notices()).terms;
+    expect(paused).toContain(syncLive() ? "approved adults in your household" : "only the adult who holds the membership can use it to sign in to the library");
+    expect(paused).not.toContain(syncLive() ? "only the adult who holds the membership can use it to sign in to the library" : "approved adults in your household");
     vi.stubEnv("LAUNCH_ALL", "1"); vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "notice");
     const { terms } = await notices();
     expect(terms).toContain("approved adults in your household");
@@ -324,7 +339,7 @@ describe("legal notices by release", () => {
       expect(html).toContain("support@fixture.example");
       expect(html).not.toMatch(/example.com/i);
     }
-    expect(terms).toContain("only the adult who holds the membership can use it to sign in to the library");
+    expect(terms).toContain(syncLive() ? "approved adults in your household can use the library with their own sign-ins" : "only the adult who holds the membership can use it to sign in to the library");
     for (const phrase of ["check-in", "scam radar", "reports of sending, delivery or failure", "cancellation deadline", "receipt cookie", "one hour"]) {
       expect(privacy).toContain(phrase);
     }
@@ -349,7 +364,10 @@ describe("legal notices by release", () => {
     for (const value of [undefined, "   ", "hello@example.com"]) {
       vi.stubEnv("SUPPORT_EMAIL", value);
       const { terms, privacy } = await notices();
-      expect(terms + privacy).not.toMatch(/@|email to be confirmed|Contact: to be confirmed|mailto:/i);
+      // While sharing is live, the privacy notice says how an adult's email is partly hidden "(its first letter and the part
+      // after the @)": that is not a contact address, so only that exact phrase is taken out before the check.
+      const shown = syncLive() ? (terms + privacy).split("(its first letter and the part after the @)").join("") : terms + privacy;
+      expect(shown).not.toMatch(/@|email to be confirmed|Contact: to be confirmed|mailto:/i);
     }
     vi.stubEnv("SUPPORT_EMAIL", "help@fixture.example");
     const { terms, privacy } = await notices();
@@ -403,8 +421,14 @@ describe("launch legal settings and copy", () => {
     fixture();
     const Terms = (await import("../app/terms/page")).default;
     const html = text(renderToStaticMarkup(await Terms()));
-    expect(html).not.toContain("Gift membership.");
-    expect(html).not.toContain("Gift refunds.");
+    // Closed: no gift terms. Once subscription billing is ready, the gift terms and refunds show whole, as approved.
+    if (SUBSCRIPTION_BILLING_READY) {
+      expect(html).toContain(`Gift membership. ${text(GIFT_TERMS).trim()}`);
+      expect(html).toContain(`Gift refunds. ${text(giftRefunds()).trim()}`);
+    } else {
+      expect(html).not.toContain("Gift membership.");
+      expect(html).not.toContain("Gift refunds.");
+    }
   });
 
   it("tells a Founding Family what is kept once invitations have opened, and after they stop", async () => {

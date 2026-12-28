@@ -1,3 +1,5 @@
+import { COURSE_OPEN, pendingOpen, waitingOrApproved } from "../helpers/switch-state";
+import { academyOpens } from "../../lib/academy/open.mjs";
 import React from "react";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -135,10 +137,12 @@ describe("member side menu", () => {
     }
     for (const { slug, release } of manifests) if (release !== "enabled")
       expect(shown.map(i => i.href)).not.toContain(`/library/x/${slug}`);
-    // Today: the carer brief (w3-carer) and the capabilities are closed, so none of them shows.
-    expect(shown.map(i => i.id)).not.toEqual(expect.arrayContaining(["rules"]));
-    expect(shown.map(i => i.id)).not.toContain("happened");
-    expect(shown.map(i => i.id)).not.toContain("clean");
+    // Each shows exactly when its own switch is on: the carer brief with w3-carer (anyHome has a child), the capabilities
+    // with their launch lines. As built on 22 Dec all three were closed.
+    const ids = shown.map(i => i.id);
+    expect(ids.includes("rules"), "rules").toBe(open.includes("w3-carer"));
+    expect(ids.includes("happened"), "happened").toBe(pendingOpen("/library/x/something-happened"));
+    expect(ids.includes("clean"), "clean").toBe(pendingOpen("/library/x/clean-up-whats-public"));
   });
 
   it("has every visible word in the register, in the menu group", () => {
@@ -149,9 +153,11 @@ describe("member side menu", () => {
     for (const item of ALL_MENU_ITEMS.filter(i => i.group === "search")) expect(search, item.label).toContain(item.label);
     for (const text of [...ALL_MENU_ITEMS.filter(i => i.group !== "search").map(i => i.label), ...MENU_SECTIONS.map(s => s.title), "Dashboard menu", "Family dashboard", "Close the menu"])
       expect(words, text).toContain(text);
-    expect(dashboardApprovals()).not.toContain("search");
-    expect(rows.every(c => c.status === "pending-ben")).toBe(true);
-    expect(dashboardApprovals()).not.toContain("menu");
+    // The menu and search groups open only once every row is approved (named, dated); until then every row waits.
+    const open = dashboardApprovals().split(",");
+    if (open.includes("menu")) expect(rows.every(c => c.status === "approved" && waitingOrApproved(c as never))).toBe(true);
+    else expect(rows.every(c => c.status === "pending-ben")).toBe(true);
+    if (open.includes("search")) expect(claims.filter(c => c.owner === "KW-352/search").every(c => c.status === "approved" && waitingOrApproved(c as never))).toBe(true);
   });
 });
 
@@ -238,8 +244,10 @@ describe("the family course and the academy in Learn", () => {
   it("follows the release's own served rule: both closed in r1 as built, both open with everything launched", () => {
     vi.stubEnv("KEEPWISE_RELEASE", "r1");
     vi.stubEnv("LAUNCH_ALL", "");
-    expect(learn(href => !!servedPath(href)).map(i => i.id)).not.toEqual(expect.arrayContaining(["familycourse"]));
-    expect(learn(href => !!servedPath(href)).map(i => i.id)).not.toContain("academy");
+    // As built: each open exactly when its own switch is (the course's launch line, the academy's approvals).
+    const ids = learn(href => !!servedPath(href)).map(i => i.id);
+    expect(ids.includes("familycourse")).toBe(COURSE_OPEN);
+    expect(ids.includes("academy")).toBe(academyOpens("/library/academy"));
     vi.stubEnv("LAUNCH_ALL", "1");
     expect(learn(href => !!servedPath(href)).map(i => i.id)).toEqual(expect.arrayContaining(["familycourse", "academy"]));
   });
@@ -281,7 +289,8 @@ describe("library layout", () => {
     expect(html.match(/<nav[^>]*aria-label="([^"]+)"/g)).toEqual(['<nav class="' + html.match(/<nav class="([^"]+)" aria-label="Family dashboard"/)![1] + '" aria-label="Family dashboard"', '<nav aria-label="Dashboard menu"']);
     expect(html).toContain('aria-current="page"'); // /library/courses, from the mocked pathname
     expect(html).toContain("<h1>Page</h1>");
-    expect(html).not.toContain("Something’s happened");
+    // Something's happened is in the menu exactly when its launch line is on.
+    expect(html.includes("Something’s happened")).toBe(pendingOpen("/library/x/something-happened"));
     access.mockResolvedValueOnce(false);
     expect(renderToStaticMarkup(await MenuShell({ children: page }))).toBe('<main class="section"><h1>Page</h1></main>');
   });

@@ -22,6 +22,8 @@ import { getMemberSchema } from "../../lib/member/content";
 import { emptyMember, type MemberState } from "../../lib/member/state";
 import { collectSources } from "../../scripts/sources/watch.mjs";
 
+import { isLaunchPath } from "../../lib/launch";
+import { pendingOpen } from "../helpers/switch-state";
 const today = "2026-12-22";
 const guides = [
   { manifest: aiManifest, sources: ai.sources as Record<string, CheckedSource>, checkedOn: ai.checkedOn, used: ["ai-common-sense", "ai-family-link-web", ...ai.apps.flatMap((app) => app.sources)], html: renderToStaticMarkup(<><AiAppsCompared today={today} /><AiAppsCompared today={today} initialAge="under-13" /></>) },
@@ -32,7 +34,10 @@ const guides = [
 describe.each(guides)("$manifest.slug", ({ manifest, sources, checkedOn, html }) => {
   it("is one strict entry that ordinary builds leave out", () => {
     expect(parseCapabilityManifest(manifest)).toEqual(manifest);
-    expect(capabilityVisible(parseCapabilityManifest(manifest)!, false)).toBe(false);
+    // Left out until its launch line is on (lib/launch.ts LAUNCH_PENDING); then shown, and on the launch list.
+    const open = pendingOpen(`/library/x/${manifest.slug}`);
+    expect(capabilityVisible(parseCapabilityManifest(manifest)!, false)).toBe(open);
+    expect(isLaunchPath(`/library/x/${manifest.slug}`)).toBe(open);
     expect([...manifest.sourceIds].sort()).toEqual(Object.keys(sources).sort());
   });
   it("links every source on the page", () => {

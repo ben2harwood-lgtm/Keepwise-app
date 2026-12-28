@@ -26,6 +26,9 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { claims } from "../../content/claims/register.json";
 import { dashboardApprovals } from "../../lib/household/approval.mjs";
+import { academyOpens } from "../../lib/academy/open.mjs";
+import { servedPath } from "../../lib/release";
+import { LESSON_REASONS } from "../../components/household/NextLesson";
 import { HouseholdApp } from "../../components/household/HouseholdApp";
 import { HouseholdPageBody } from "../../components/household/HouseholdPageBody";
 import { MapHome } from "../../components/household/MapHome";
@@ -64,7 +67,14 @@ vi.mock("../../components/SiteHeader", () => ({ SiteHeader: () => null }));
 vi.mock("next/navigation", () => ({ usePathname: () => "/library", useRouter: () => ({ push: () => {}, replace: () => {} }),
   redirect: (to: string) => { throw new Error("redirect:" + to); }, notFound: () => { throw new Error("notFound"); } }));
 
-const OPEN = dashboardApprovals();
+/** The groups the register really opens today. */
+const REAL_OPEN = dashboardApprovals().split(",");
+/**
+ * The pages as they stood on 22 December: the first three groups. Pinned, so each test below checks the same state before
+ * and after more groups are signed; each later group is checked by adding it, as the tests do. "open only the groups Ben
+ * has signed off" checks REAL_OPEN against the register.
+ */
+const OPEN = REAL_OPEN.filter((group) => ["dashboard", "times", "child"].includes(group)).join(",");
 const day = "2026-12-22";
 const normalise = (s: string) => s.replace(/&#x27;|&#39;|[‘’]/g, "'").replace(/&amp;/g, "&").replace(/&quot;|[“”]/g, '"')
   .replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
@@ -295,8 +305,20 @@ describe("member pages with today's open groups", () => {
   });
 
   it("open only the groups Ben has signed off", () => {
-    expect(OPEN.split(",")).not.toEqual(expect.arrayContaining(["household-page"]));
-    for (const group of ["household-page", "times-step", "problem-line", "plurals", "practise-title", "menu", "search", "restore-answers", "remove-confirm", "holiday-times", "restore-date", "worries-help"]) expect(OPEN.split(",")).not.toContain(group);
+    expect(OPEN.split(",")).toEqual(["dashboard", "times", "child"]);
+    for (const group of ["household-page", "times-step", "problem-line", "plurals", "practise-title", "menu", "search", "restore-answers", "remove-confirm", "holiday-times", "restore-date", "worries-help"]) {
+      const rows = claims.filter((c) => c.owner === `KW-352/${group}` && c.status !== "withdrawn") as Array<(typeof claims)[number] & { approvedBy?: string; approvedOn?: string }>;
+      expect(rows.length, group).toBeGreaterThan(0);
+      if (!REAL_OPEN.includes(group)) continue;
+      // Open only with every row approved by a named person on a real date, and one row still waiting closes it again.
+      for (const row of rows) {
+        expect(row.status, row.id).toBe("approved");
+        expect(row.approvedBy, row.id).toBeTruthy();
+        expect(row.approvedOn, row.id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      }
+      const waiting = claims.map((c) => c.id === rows[0].id ? { ...c, status: "pending-ben" } : c);
+      expect(dashboardApprovals(waiting as typeof claims).split(","), group).not.toContain(group);
+    }
   });
 
   it("show no wording that is still waiting for Ben", async () => {
@@ -424,9 +446,20 @@ describe("the member frame and the top of Learn (22 Dec)", () => {
   it("with w3-lesson open, put the next lesson at the top of Learn, opening the lesson it names", async () => {
     vi.stubEnv("KEEPWISE_DASHBOARD_COPY", `${OPEN},w3-lesson,lesson-words`);
     const html = normalise(await coursesPage());
-    expect(html).toMatch(/^.*Suggested next lesson Make the first-week plan Their First Phone/);
     expect(html.indexOf("Suggested next lesson")).toBeLessThan(html.indexOf("Each course has three practical lessons"));
-    expect(await coursesPage()).toContain('href="/library/courses/their-first-phone#lesson-1"');
+    expect(html.match(/Suggested next lesson/g)).toHaveLength(1);
+    if (academyOpens("/library/academy")) {
+      // While the academy is served, a lesson for a child's age on the map comes first (components/household/NextLesson.tsx),
+      // with its one reason, linking to that lesson's served page.
+      const card = (await coursesPage()).split('aria-labelledby="lesson-heading"')[1].split("</section>")[0];
+      const href = card.match(/href="([^"]+)"/)?.[1] ?? "";
+      expect(href).toMatch(/^\/library\/academy\//);
+      expect(servedPath(href.split("#")[0]), href).toBeTruthy();
+      expect(Object.values(LESSON_REASONS).filter((reason) => normalise(card).includes(normalise(reason)))).toHaveLength(1);
+    } else {
+      expect(html).toMatch(/^.*Suggested next lesson Make the first-week plan Their First Phone/);
+      expect(await coursesPage()).toContain('href="/library/courses/their-first-phone#lesson-1"');
+    }
     // Without its reasons (lesson-words) the card stays closed, and the page keeps its earlier line.
     vi.stubEnv("KEEPWISE_DASHBOARD_COPY", `${OPEN},w3-lesson`);
     expect(normalise(await coursesPage())).not.toContain("Suggested next lesson");

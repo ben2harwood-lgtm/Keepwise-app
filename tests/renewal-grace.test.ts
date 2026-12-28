@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, it, vi } from "vitest";
+import { claimSignedOff } from "../lib/trust/claims";
 import { START_NOW_VERSIONS, startNowWording, upgradeStartWording } from "../lib/checkout";
 import { RENEWAL_GRACE_DAYS } from "../lib/billing/subscription";
 import { runNotices } from "../lib/notices/job";
@@ -27,11 +28,29 @@ it("keeps the page wording and the database on the same number of days, and noth
 it.each(["family-year", "family-month", "plus-year"] as Plan[])("the database accepts the tick each %s buyer sees, and the earlier one", plan => {
   const line = [...sql.matchAll(new RegExp(`when '${plan}' then wording in \\('([^']+)', '([^']+)'\\)`, "g"))];
   const [december, january] = [new Date("2026-12-30T12:00:00Z"), new Date("2027-01-01T00:00:00Z")].map(at => startNowWording(at, plan));
-  expect(line.map(m => m[2])).toEqual([december.version, january.version]);
-  for (const tick of [december, january]) {
-    expect(tick.label).toContain("it opens once my confirmation has reached me, or I have saved it, inside my 14 days to cancel");
-    expect(tick.label).not.toContain("as soon as I pay");
-    expect(START_NOW_VERSIONS[tick.version]).toBe(tick.label);
+  // The ticks of 22 December, kept in kws_renewal_grace.sql: the ones shown until CLM-400-218 is approved.
+  const earlier = line.map(m => m[2]);
+  if (!claimSignedOff("CLM-400-218")) {
+    expect(earlier).toEqual([december.version, january.version]);
+    for (const tick of [december, january]) {
+      expect(tick.label).toContain("it opens once my confirmation has reached me, or I have saved it, inside my 14 days to cancel");
+      expect(tick.label).not.toContain("as soon as I pay");
+      expect(START_NOW_VERSIONS[tick.version]).toBe(tick.label);
+    }
+  } else {
+    // Approved: the ticks of 28 December. The database's last definition of kwn_start_wording_fits (in SQL_FILES order) must
+    // accept them as the newest of each period, and still every earlier one, so a buyer is never refused for what they ticked.
+    const last = SQL_FILES.map(file => readFileSync(file, "utf8")).flatMap(text => text.split(/^(?=create )/m))
+      .filter(part => /^create (?:or replace )?function kwn_start_wording_fits\b/.test(part)).at(-1)!;
+    const lists = [...last.matchAll(new RegExp(`when '${plan}' then wording in \\(([^)]*)\\)`, "g"))].map(m => m[1].match(/'([^']+)'/g)!.map(v => v.slice(1, -1)));
+    expect(lists).toHaveLength(2);
+    expect(lists.map(list => list.at(-1))).toEqual([december.version, january.version]);
+    for (const [i, version] of earlier.entries()) expect(lists[i]).toContain(version);
+    for (const tick of [december, january]) {
+      expect(tick.label).toContain("it opens when you record delivery of my confirmation email or I confirm that I have saved my copy");
+      expect(tick.label).not.toMatch(/as soon as I pay|opens once my confirmation has reached me, or I have saved it, inside my 14 days/);
+      expect(START_NOW_VERSIONS[tick.version]).toBe(tick.label);
+    }
   }
   for (const [, earlier] of line) expect(START_NOW_VERSIONS[earlier]).toContain("it opens as soon as I pay");
   // An upgrade starts from an open membership, so its wording is unchanged.
