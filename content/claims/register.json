@@ -164659,6 +164659,387 @@
       "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
     },
     {
+      "id": "CLM-423-331",
+      "wording": "Find your situation",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency",
+        "iOS and Android offline emergency page"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps the rebuilt pages off. Added 28 Dec 2026, because no claim held this line's exact words. Ben has already signed these words: CLM-324-043, \"Something else? Find your situation\", 22 Dec 2026. Astra passed them in roll-55/Q01 (W2.24). Don't ask him again unless the outside check changes them.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-332",
+      "wording": "If you or your child are struggling to cope, call Samaritans free, any time, on 116 123.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency",
+        "iOS and Android offline emergency page"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps the rebuilt pages off. Added 28 Dec 2026, because no claim held this line's exact words. Ben has already signed these words: CLM-324-006, 22 Dec 2026, and item 11 of Part 1, 28 Dec 2026. Astra passed them in roll-55/Q01 (W2.15). Don't ask him again unless the outside check changes them.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-333",
+      "wording": "Ask the bank to try to stop or recall the payment, block your cards, and check for any other payments or new payees.",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps the rebuilt pages off. Added 28 Dec 2026, because no claim held this line's exact words. No record that Ben has signed these words. They are on the older page today.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-334",
+      "wording": "Your child is being bullied online",
+      "sources": [
+        "lib/safety/picture-help.ts"
+      ],
+      "surfaces": [
+        "/emergency",
+        "iOS and Android offline emergency page"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps the rebuilt pages off. Added 28 Dec 2026, because no claim held this line's exact words. Ben has already signed these words: item 26 of Part 1, the same card title, 28 Dec 2026. Don't ask him again unless the outside check changes them.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-335",
+      "wording": "Cyberbullying: what to do first",
+      "sources": [
+        "lib/safety/picture-help.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps the rebuilt pages off. Added 28 Dec 2026, because no claim held this line's exact words. Ben has already signed these words: item 34 of Part 1, the same link, 28 Dec 2026. Astra passed them in roll-3/Q01 (W1.9). Don't ask him again unless the outside check changes them.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-336",
+      "wording": "A scam, fraud, or money lost",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency",
+        "iOS and Android offline emergency page"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps the rebuilt pages off. Added 28 Dec 2026, because no claim held this line's exact words. Ben has already signed these words: the same card title in CLM-8317, for the apps' page, 21 Dec 2026. Don't ask him again unless the outside check changes them.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-337",
+      "wording": "What to do in the first hour after a scam",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps the rebuilt pages off. Added 28 Dec 2026, because no claim held this line's exact words. No record that Ben has signed these words. They are on the older page today.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-338",
+      "wording": "Harmful content or abuse on a platform",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency",
+        "iOS and Android offline emergency page"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps the rebuilt pages off. Added 28 Dec 2026, because no claim held this line's exact words. Ben has already signed these words: the same card title in CLM-8318, for the apps' page, 21 Dec 2026. Don't ask him again unless the outside check changes them.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-339",
+      "wording": "If that doesn't resolve it, use Report Harmful Content for platform-reporting guidance.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency",
+        "iOS and Android offline emergency page"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps the rebuilt pages off. Added 28 Dec 2026, because no claim held this line's exact words. Ben has already signed these words: CLM-8318, for the apps' page, 21 Dec 2026. Don't ask him again unless the outside check changes them.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-340",
+      "wording": "Childline (under-19s): 0800 1111",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency",
+        "iOS and Android offline emergency page"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps the rebuilt pages off. Added 28 Dec 2026, because no claim held this line's exact words. Ben has already signed these words: CLM-324-001 and CLM-390-018, 22 Dec 2026, and items 7 and 20 of Part 1, 28 Dec 2026. Don't ask him again unless the outside check changes them.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-341",
+      "wording": "Shout (24/7 text): text SHOUT to 85258",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency",
+        "iOS and Android offline emergency page"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps the rebuilt pages off. Added 28 Dec 2026, because no claim held this line's exact words. Signed once, then replaced: CLM-905, for the apps' page, 19 Dec 2026, is withdrawn, and CLM-8502, which takes its place, is still pending. So count it as not signed.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-342",
+      "wording": "Samaritans (anyone, 24/7): 116 123",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency",
+        "iOS and Android offline emergency page"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps the rebuilt pages off. Added 28 Dec 2026, because no claim held this line's exact words. Signed once, then replaced: CLM-905, for the apps' page, 19 Dec 2026, is withdrawn, and CLM-8502, which takes its place, is still pending. So count it as not signed.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-343",
+      "wording": "A concern connected to school",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency",
+        "iOS and Android offline emergency page"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps the rebuilt pages off. Added 28 Dec 2026, because no claim held this line's exact words. Ben has already signed these words: the same card title in CLM-906, for the apps' page, 19 Dec 2026. Don't ask him again unless the outside check changes them.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-344",
+      "wording": "Worried about a child in general",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency",
+        "iOS and Android offline emergency page"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps the rebuilt pages off. Added 28 Dec 2026, because no claim held this line's exact words. Ben has already signed these words: the same card title in CLM-907, for the apps' page, 19 Dec 2026. Don't ask him again unless the outside check changes them.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-345",
+      "wording": "NSPCC Helpline: 0808 800 5000 (phone Mon–Fri 10am–4pm).",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency",
+        "iOS and Android offline emergency page"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps the rebuilt pages off. Added 28 Dec 2026, because no claim held this line's exact words. Ben has already signed these words: CLM-907, for the apps' page, 19 Dec 2026. Don't ask him again unless the outside check changes them.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-346",
+      "wording": "The NSPCC receives email at help@nspcc.org.uk from 11am to 4pm every day. Email sent outside those hours will not be received.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency",
+        "iOS and Android offline emergency page"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps the rebuilt pages off. Added 28 Dec 2026, because no claim held this line's exact words. Ben has already signed these words: CLM-907, for the apps' page, 19 Dec 2026. Don't ask him again unless the outside check changes them.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-347",
+      "wording": "Don't argue or tell them you know. Just stop.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps the rebuilt pages off. Added 28 Dec 2026, because no claim held this line's exact words. No record that Ben has signed these words. They are on the older page today.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-348",
+      "wording": "If you gave card details, call the bank or card provider and ask them to block the card.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps the rebuilt pages off. Added 28 Dec 2026, because no claim held this line's exact words. Ben has already signed these words: the first sentence of CLM-8314, 21 Dec 2026. The rebuilt page gives its second sentence, about banking apps, in a line of its own. Don't ask him again unless the outside check changes them.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-349",
+      "wording": "If this has left you very low, talk to someone now: Samaritans, any time, on 116 123.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps the rebuilt pages off. Added 28 Dec 2026, because no claim held this line's exact words. No record that Ben has signed these words. They are on the older page today.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-350",
+      "wording": "We can't tell you whether you'll get money back.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps the rebuilt pages off. Added 28 Dec 2026, because no claim held this line's exact words. No record that Ben has signed these words. They are on the older page today.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-351",
+      "wording": "Different rules apply. Tell your bank straight away that the payment was taken without your permission. Normally you must report it within 13 months of the money leaving your account. If your bank didn't make the required payment information available, tell them even if it's later. It usually has to refund you.",
+      "sources": [
+        "lib/safety/help-page-lines.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps the rebuilt pages off. Added 28 Dec 2026, because no claim held this line's exact words. Not signed yet. CLM-423-137 already holds part of this line and Astra passed that part; this is the whole line. Ask Ben about the whole line once, not both.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-352",
+      "wording": "We can't tell you whether you'll get money back. Your bank has to look at your claim, and you can challenge its answer.",
+      "sources": [
+        "lib/safety/help-page-lines.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps the rebuilt pages off. Added 28 Dec 2026, because no claim held this line's exact words. Not signed yet. CLM-423-134 already holds part of this line and Astra passed that part; this is the whole line. Ask Ben about the whole line once, not both.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-353",
+      "wording": "Paid by card? Call your card provider in the same way.",
+      "sources": [
+        "lib/safety/help-page-lines.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps the rebuilt pages off. Added 28 Dec 2026, because no claim held this line's exact words. Not signed yet. CLM-423-130 already holds part of this line and Astra passed that part; this is the whole line. Ask Ben about the whole line once, not both.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
       "id": "CLM-429-295",
       "wording": "not available under 16. For 16 and 17, message requests are set to \"Don't receive\" by default; confirm it.",
       "sources": [
