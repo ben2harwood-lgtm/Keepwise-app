@@ -32,6 +32,10 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     /// Q03: a share lost before the checker was ready (ShareDelivery.Outcome.lost), reported once on the next Home.
     /// Not private so AppTests can see an account change forget it.
     var lostShare = LostShare()
+    /// A hand-over still under way when the last run ended (LostAfterRestart): its request and whether it was text,
+    /// until reported. Not private so AppTests can see an account change, or a newer share, forget it.
+    var leftOver: (request: String, text: Bool, at: Double)?
+    private let restart = LostAfterRestart(defaults: .standard)
     let rules = StoreRulesPlugin()
     /// A7-1: StoreKit 2 subscriptions (AppleStore.swift). Unused until the website's KEEPWISE_APPLE_IAP flag is on.
     let appleStore = AppleStorePlugin()
@@ -58,6 +62,8 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     func allowsWake(_ url: URL) -> Bool { KeepWiseLink.route(url, checkerLive: checkerLive) == .wake }
 
     override func capacitorDidLoad() {
+        // A hand-over the last run didn't finish (it was closed meanwhile): reported once the sign-in has been read.
+        leftOver = restart.takeLeftOver(newestRequest: ShareRequest.current()?.id)
         super.capacitorDidLoad()
         bridge?.registerPluginInstance(rules)
         bridge?.registerPluginInstance(WidgetsPlugin())
@@ -181,6 +187,7 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
             // Q03: back on Home (with no note of its own) after leaving the checker before it was ready.
             if let home = self.bridge?.config.appStartServerURL, CheckerPage.isPlainHome(webView.url, start: home) {
                 self.reportLostShare(webView)
+                self.reportLeftOver(webView)
             }
         }
     }
@@ -217,6 +224,13 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         rules.readSignIn(webView.configuration.websiteDataStore.httpCookieStore) { [weak self, weak webView] in
             guard let self, let webView else { return }
             self.reportLostShare(webView)
+        }
+        // A hand-over the last run didn't finish: the same wait for the sign-in cookies (LostAfterRestart).
+        if leftOver != nil {
+            rules.readSignIn(webView.configuration.websiteDataStore.httpCookieStore) { [weak self, weak webView] in
+                guard let self, let webView else { return }
+                self.reportLeftOver(webView)
+            }
         }
         // A newer share request started (even one that failed): nothing older may be delivered or asked about.
         let newest = ShareRequest.current()
@@ -278,6 +292,8 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     private func showHeldShare(confirmed: Bool = false) {
         guard let held = heldShare, let webView, let site else { return }
         heldShare = nil
+        // A share now starts: one the last run didn't finish is never reported over it.
+        leftOver = nil
         guard confirmed ? checkerLive : sharesOpen, let newest = ShareRequest.current(), newest.id == held.request else { return }
         guard online else { loadHomeNote(webView, "offline-share"); return }
         // J01-12: the clock runs from when the request started, by elapsed time, before the extension read anything.
@@ -291,6 +307,7 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         // The share stays here, in memory, until the checker page says it is ready (ShareDelivery).
         delivery.wait(held.payload, expires: expires, request: held.request)
         startExpiry(expires, webView)
+        restart.started(held.request, text: held.payload.isText)
         // Already on the checker: changing only the #fragment wouldn't reload the page, so start asking it now.
         if !webView.isLoading, CheckerPage.matches(webView.url, site: site, needFragment: false) {
             act(on: delivery.checkerAlreadyOpen(newestRequest: ShareRequest.current()?.id, now: ShareClock.now()), webView)
@@ -308,6 +325,7 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         cancelWaitingHandOver(webView)
         let request = ShareRequest.begin()
         lastShareRequest = request
+        leftOver = nil
         guard ShareRequest.current()?.id == request else { return false }
         shareIsText = true
         heldShare = (.text(clean, cut: cut || SharedInbox.isCut(text)), request)
@@ -332,6 +350,8 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         SharedImageInbox.discard()
         // A lost share's "couldn't check" note goes too: the next Home is the new account's.
         lostShare = LostShare()
+        leftOver = nil
+        restart.ended()
         guard let webView else { return }
         cancelWaitingHandOver(webView)
         if let site, CheckerPage.matches(webView.url, site: site, needFragment: false),
@@ -347,6 +367,7 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         heldShare = nil
         shareQuestion?.dismiss(animated: false)
         shareQuestion = nil
+        restart.ended()
         stopPolling()
         stopWatching()
         webView.evaluateJavaScript(CheckerPage.cancelScript, completionHandler: nil)
@@ -359,11 +380,12 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         case .deliverText(let text, let cut, let cutoff): handOver(text: text, cut: cut, cutoff: cutoff, request: request, webView)
         // Too late: say the picture wasn't checked rather than dropping it silently.
         case .failed: stopPolling(); shareFailed(webView)
-        case .dropped: stopPolling()
+        case .dropped: stopPolling(); restart.ended()
         // Left the checker before it was ready: said on the next Home or return, not over the page they went to.
         case .lost:
             stopPolling()
             if let id = request ?? ShareRequest.current()?.id { lostShare.lost(id, text: shareIsText) }
+            restart.ended()
         case .nothing: break
         }
     }
@@ -450,6 +472,7 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
                 case .stop: self.stopWatching()
                 case .note: self.stopWatching(); self.shareFailed(webView)
                 }
+                if self.handOverWatch.request == nil { self.restart.ended() }
             }
         }
     }
@@ -478,6 +501,30 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     /// (#share-text-failed, CLM-418-007), only while shares are open; the picture line is unchanged.
     private func shareFailed(_ webView: WKWebView) {
         loadHomeNote(webView, CheckerPage.failureNote(text: shareIsText, sharesOpen: sharesOpen))
+        restart.ended()
+    }
+
+    /// A hand-over the last run didn't finish, reported once after this run's first look at the sign-in cookies (an
+    /// account that changed while closed has dropped it by then). Its note's words await approval: until then, nothing.
+    /// Only on the plain Home, never over a page just opened (a widget's, a reminder's, emergency help): otherwise it
+    /// waits for the next plain Home, as reportLostShare does. Only while nothing newer is under way: a newer share
+    /// request drops it, and one being asked about or handed over keeps it waiting.
+    func reportLeftOver(_ webView: WKWebView) {
+        guard let left = leftOver else { return }
+        let plainHome = (bridge?.config.appStartServerURL).map { CheckerPage.isPlainHome(webView.url, start: $0) } ?? false
+        let busy = heldShare != nil || delivery.isWaiting || handOverWatch.request != nil
+        switch LeftOverNow.decide(looked: rules.signIn.looked, plainHome: plainHome, request: left.request,
+                                  newest: ShareRequest.current()?.id, busy: busy, started: left.at, now: ShareClock.seconds()) {
+        case .wait:
+            return
+        case .drop:
+            leftOver = nil
+        case .report:
+            leftOver = nil
+            guard ShareLostNote.approved, sharesOpen else { return }
+            shareIsText = left.text
+            loadHomeNote(webView, ShareLostNote.note)
+        }
     }
 
     /// The app is going into the background (App.swift). A waiting picture is dropped; the note shows on return.
@@ -510,6 +557,8 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     private func loadHomeNote(_ webView: WKWebView, _ note: String) {
         // Home replaces the page: whatever a hand-over was still waiting for is over (and isn't reported twice).
         stopWatching()
+        // A note replaces whatever the share was doing: it ended here, so the next start never says KeepWise closed.
+        restart.ended()
         guard let home = bridge?.config.appStartServerURL else { return }
         var parts = URLComponents(url: home.appendingPathComponent("index.html"), resolvingAgainstBaseURL: false)
         parts?.fragment = note
@@ -672,6 +721,81 @@ final class KeyActivity: NSObject, WKScriptMessageHandler {
         guard message.name == Self.name, message.world == Self.world, message.frameInfo.isMainFrame else { return }
         onKey()
     }
+}
+
+/// Dry run 28 Dec: the lock screen's mark follows the device (www/lock.js draws it): Face ID, Touch ID or Optic ID,
+/// or a plain lock when there's no biometry, or none set up (the passcode unlocks then). Glyph only. Unit-tested.
+enum LockGlyph {
+    static func kind(_ type: LABiometryType, usable: Bool) -> String {
+        guard usable else { return "lock" }
+        switch type {
+        case .faceID: return "face"
+        case .touchID: return "touch"
+        case .opticID: return "optic"
+        default: return "lock"
+        }
+    }
+}
+
+/// Dry run 28 Dec: a share handed to the checker, then KeepWise closed (swiped away, or stopped by the system) before
+/// the checker had it, was lost without a word. Between runs the app keeps only that a hand-over was under way: its
+/// request id, whether it was text, and when (UserDefaults). Never what was shared, and nothing about the account.
+/// At the next start it is taken once, and only while no newer share has started and within an hour, by elapsed time
+/// from the same boot (ShareClock, J01-12: moving the phone's clock can't revive it). Unit-tested.
+struct LostAfterRestart {
+    static let key = "kw.shareUnderWay"
+    static let maxAge: TimeInterval = 3600
+    let defaults: UserDefaults
+
+    func started(_ request: String, text: Bool, boot: String? = ShareClock.boot, at: Double = ShareClock.seconds()) {
+        defaults.set("\(request)|\(text ? 1 : 0)|\(boot ?? "-")|\(at)", forKey: Self.key)
+    }
+
+    func ended() {
+        defaults.removeObject(forKey: Self.key)
+    }
+
+    /// Within the hour (monotonic seconds, this boot): checked when taken, and again when finally reported.
+    static func fresh(_ started: Double, at: Double) -> Bool {
+        let age = at - started
+        return age >= 0 && age <= maxAge
+    }
+
+    /// What the last run left: its request, whether it was text and when it started, or nil (nothing, damaged, from
+    /// another boot, too old, or a newer share started since). Once.
+    func takeLeftOver(newestRequest: String?, boot: String? = ShareClock.boot, at: Double = ShareClock.seconds()) -> (request: String, text: Bool, at: Double)? {
+        guard let value = defaults.string(forKey: Self.key) else { return nil }
+        ended()
+        let parts = value.split(separator: "|", omittingEmptySubsequences: false).map(String.init)
+        guard parts.count == 4, !parts[0].isEmpty, parts[1] == "0" || parts[1] == "1", let boot, parts[2] == boot,
+              let stamped = Double(parts[3]) else { return nil }
+        guard Self.fresh(stamped, at: at) else { return nil }
+        if let newestRequest, newestRequest != parts[0] { return nil }
+        return (parts[0], parts[1] == "1", stamped)
+    }
+}
+
+/// What to do with a left-over hand-over now (KeepWiseBridgeViewController.reportLeftOver). Unit-tested.
+enum LeftOverNow: Equatable {
+    case wait, drop, report
+
+    /// Waits until this run's first look at the sign-in cookies and the plain Home (never over a page just opened: a
+    /// widget's, a reminder's, emergency help). A newer share request, or the hour running out while it waited, drops
+    /// it; a share being asked about or handed over keeps it waiting.
+    static func decide(looked: Bool, plainHome: Bool, request: String, newest: String?, busy: Bool, started: Double,
+                       now: Double) -> LeftOverNow {
+        guard looked, plainHome else { return .wait }
+        if let newest, newest != request { return .drop }
+        guard LostAfterRestart.fresh(started, at: now) else { return .drop }
+        return busy ? .wait : .report
+    }
+}
+
+/// The note for a share lost because KeepWise was closed (CLM-9322, www/app.js #share-lost). Its words await
+/// approval: until then the app shows nothing.
+enum ShareLostNote {
+    static let approved = false
+    static let note = "share-lost"
 }
 
 /// Q03: a share that was lost before the checker said it was ready (the person went to another page, or a new load
@@ -1107,6 +1231,7 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "householdUnlocked", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "changeLock", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "unlock", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "lockGlyph", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "openEmergency", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "setPlanSaved", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "planSaved", returnType: CAPPluginReturnPromise),
@@ -1505,6 +1630,17 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
                 return call.reject("Not available here")
             }
             call.resolve(["unlocked": self.session.unlocked && self.enabled])
+        }
+    }
+
+    /// The lock screen's mark: how this device unlocks (LockGlyph). Only the kind, and only to the bundled lock screen.
+    @objc func lockGlyph(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            guard self.bundled(self.bridge?.webView?.url, "lock.html") else { return call.reject("Lock screen only") }
+            let context = LAContext()
+            var error: NSError?
+            let usable = context.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: &error)
+            call.resolve(["glyph": LockGlyph.kind(context.biometryType, usable: usable)])
         }
     }
 

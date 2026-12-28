@@ -17,6 +17,9 @@ final class ReminderTaps {
     /** Something newer replaces the page: a share, a widget tap or emergency help. A waiting reminder tap is dropped. */
     static synchronized void superseded() { turn++; }
 
+    /** A reminder tap is still on its way to check-in (nothing newer since). */
+    static synchronized boolean pending() { return ticket != 0 && ticket == turn; }
+
     /** StoreRules.openCheckIn: true only for the latest reminder tap, with nothing newer since. Used once. */
     static synchronized boolean take() {
         boolean current = ticket != 0 && ticket == turn;

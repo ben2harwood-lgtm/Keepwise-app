@@ -75,6 +75,11 @@ final class SignInWatch {
         return true;
     }
 
+    /** Whether the cookies have had their first look this run (an account check that really ran). */
+    boolean looked() {
+        return last != null;
+    }
+
     /** Writes the stored mark for the account now signed in, once its change has been acted on. */
     void commit() {
         if (memory == null || pending == null) return;

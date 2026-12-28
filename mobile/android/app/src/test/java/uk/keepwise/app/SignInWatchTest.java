@@ -44,6 +44,14 @@ public class SignInWatchTest {
     }
 
     @Test
+    public void lookedOnlyAfterTheFirstRealLook() {
+        SignInWatch watch = new SignInWatch();
+        assertFalse(watch.looked());
+        watch.changed(cookies(null, null));
+        assertTrue(watch.looked());
+    }
+
+    @Test
     public void anHourlyRenewalIsNotAChange() {
         SignInWatch watch = new SignInWatch();
         watch.changed(cookies(token("adult-a", 1), "renew-1"));

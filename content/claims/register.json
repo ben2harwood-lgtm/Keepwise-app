@@ -164676,6 +164676,18 @@
       "owner": "Project review",
       "status": "pending-ben",
       "withdrawWhen": "What the notice describes changes."
+    },
+    {
+      "id": "CLM-9322",
+      "wording": "KeepWise closed before it could check what you shared, and it wasn't kept, so please share it again.",
+      "sources": ["mobile/www/app.js"],
+      "surfaces": ["iPhone and Android app home screen, after a share was lost because KeepWise closed"],
+      "kind": "privacy",
+      "evidence": "Dry run 28 Dec 2026: a share handed to the checker was lost without a word when KeepWise was closed (swiped away) before the checker had it. Between runs the apps keep only that a hand-over was under way (its request id, whether it was text, and when; never what was shared, nothing about the account): iOS LostAfterRestart in KeepWiseBridge.swift, Android LostAfterRestart.java. On the next start it is reported once with this note on Home (#share-lost), only on the plain Home (never over a page just opened, such as emergency help or a check-in; it waits for the next plain Home), only after the first look at the sign-in cookies (an account that changed while closed drops it), only while no newer share has started, and within an hour by elapsed time from the same boot. See mobile/tests/share-lost.test.mjs and AppTests LostAfterRestartTests.",
+      "scope": "Store apps, checker-enabled release only. Not shown in any build until SHARE_LOST_APPROVED (www/app.js), ShareLostNote.approved (iOS) and LostAfterRestart.APPROVED (Android) are switched on after approval, and the checker is live.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "A lost share is no longer reported after a restart, or what the apps keep between runs changes."
     }
   ]
 }

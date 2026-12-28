@@ -63,6 +63,16 @@ final class StoreRules {
         }
     }
 
+    /**
+     * Dry run 28 Dec: the lock screen's mark (www/lock.js draws it). The fingerprint or face this phone unlocks with,
+     * or a plain lock when no strong biometric is set up, or the phone has both kinds or neither (it isn't known which
+     * one it will ask for). Glyph only.
+     */
+    static String lockGlyph(boolean biometricReady, boolean fingerprint, boolean face) {
+        if (!biometricReady || fingerprint == face) return "lock";
+        return fingerprint ? "fingerprint" : "face";
+    }
+
     static boolean isBlocked(String url) {
         if (url == null) return false;
         URI uri;

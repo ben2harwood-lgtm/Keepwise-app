@@ -1,5 +1,6 @@
 import XCTest
 import WebKit
+import LocalAuthentication
 @testable import App
 
 /// S3/B3: a shared picture stays in the app until the checker on our site, opened for it, says it is ready; it is
@@ -933,5 +934,135 @@ extension ShareDeliveryTests {
         XCTAssertFalse(CheckerPage.isPlainHome(URL(string: "capacitor://localhost/check-in.html"), start: start))
         XCTAssertFalse(CheckerPage.isPlainHome(URL(string: "https://keepwise.uk/index.html"), start: start))
         XCTAssertFalse(CheckerPage.isPlainHome(nil, start: start))
+    }
+}
+
+/// Dry run 28 Dec: the lock screen drew a Face ID face on every device, Touch ID iPhones and iPads included. The mark
+/// now follows the device: Face ID, Touch ID or Optic ID, or a plain lock when there's no biometry set up.
+final class LockGlyphTests: XCTestCase {
+    func testEachBiometryHasItsOwnGlyph() {
+        XCTAssertEqual(LockGlyph.kind(.faceID, usable: true), "face")
+        XCTAssertEqual(LockGlyph.kind(.touchID, usable: true), "touch")
+        if #available(iOS 17, *) { XCTAssertEqual(LockGlyph.kind(.opticID, usable: true), "optic") }
+    }
+
+    func testNoBiometryShowsThePlainLock() {
+        XCTAssertEqual(LockGlyph.kind(.none, usable: true), "lock")
+        XCTAssertEqual(LockGlyph.kind(.none, usable: false), "lock")
+    }
+
+    func testBiometryNotSetUpShowsThePlainLock() {
+        // The passcode unlocks then, so no face or finger is drawn.
+        var types: [LABiometryType] = [.faceID, .touchID]
+        if #available(iOS 17, *) { types.append(.opticID) }
+        for type in types { XCTAssertEqual(LockGlyph.kind(type, usable: false), "lock") }
+    }
+}
+
+/// Dry run 28 Dec: a share handed to the checker, then KeepWise closed (swiped away) before the checker had it, was
+/// lost without a word. Between runs the app keeps only that a hand-over was under way: its request, whether it was
+/// text, and when. Never what was shared, and nothing about the account.
+final class LostAfterRestartTests: XCTestCase {
+    private var defaults: UserDefaults!
+    private var suite = ""
+
+    override func setUp() {
+        suite = "LostAfterRestartTests-" + UUID().uuidString
+        defaults = UserDefaults(suiteName: suite)
+    }
+
+    override func tearDown() {
+        defaults.removePersistentDomain(forName: suite)
+    }
+
+    func testAHandOverStillUnderWayAtTheNextStartIsReportedOnce() {
+        let restart = LostAfterRestart(defaults: defaults)
+        restart.started("A", text: true, boot: "B1", at: 100)
+        XCTAssertEqual(restart.takeLeftOver(newestRequest: "A", boot: "B1", at: 160)?.text, true)
+        restart.started("A", text: true, boot: "B1", at: 100)
+        XCTAssertEqual(restart.takeLeftOver(newestRequest: "A", boot: "B1", at: 160)?.request, "A")
+        XCTAssertNil(restart.takeLeftOver(newestRequest: "A", boot: "B1", at: 161), "once")
+        restart.started("A", text: false, boot: "B1", at: 100)
+        XCTAssertEqual(restart.takeLeftOver(newestRequest: nil, boot: "B1", at: 160)?.text, false)
+    }
+
+    func testAHandOverThatEndedLeavesNothing() {
+        let restart = LostAfterRestart(defaults: defaults)
+        restart.started("A", text: true, boot: "B1", at: 100)
+        restart.ended()
+        XCTAssertNil(restart.takeLeftOver(newestRequest: "A", boot: "B1", at: 100))
+    }
+
+    func testANewerShareAnotherBootOrAnHourLaterDropsIt() {
+        let restart = LostAfterRestart(defaults: defaults)
+        restart.started("A", text: true, boot: "B1", at: 100)
+        XCTAssertNil(restart.takeLeftOver(newestRequest: "B", boot: "B1", at: 100), "a newer share started")
+        restart.started("A", text: true, boot: "B1", at: 100)
+        XCTAssertNil(restart.takeLeftOver(newestRequest: "A", boot: "B1", at: 3701), "too old")
+        restart.started("A", text: true, boot: "B1", at: 100)
+        XCTAssertNil(restart.takeLeftOver(newestRequest: "A", boot: "B2", at: 101), "the phone restarted")
+        restart.started("A", text: true, boot: nil, at: 100)
+        XCTAssertNil(restart.takeLeftOver(newestRequest: "A", boot: nil, at: 101), "no boot to compare")
+        restart.started("A", text: true, boot: "B1", at: 100)
+        XCTAssertNil(restart.takeLeftOver(newestRequest: "A", boot: "B1", at: 99), "earlier than it started")
+    }
+
+    func testOnlyTheRequestTheKindAndTheTimeAreKept() {
+        LostAfterRestart(defaults: defaults).started("A", text: true, boot: "B1", at: 100)
+        XCTAssertEqual(defaults.dictionaryRepresentation().keys.filter { $0.hasPrefix("kw.") }, [LostAfterRestart.key])
+        XCTAssertEqual(defaults.string(forKey: LostAfterRestart.key), "A|1|B1|100.0")
+        defaults.set("damaged", forKey: LostAfterRestart.key)
+        XCTAssertNil(LostAfterRestart(defaults: defaults).takeLeftOver(newestRequest: "A", boot: "B1", at: 100))
+    }
+
+    /// Never to another account: an account that changed while the app was closed drops it (accountChanged calls
+    /// dropWaitingShare during the first look at the sign-in cookies, before the note may show).
+    func testAnAccountChangeDropsItSoItNeverReachesTheNextAccount() {
+        let bridge = KeepWiseBridgeViewController()
+        bridge.leftOver = ("A", true, 0)
+        bridge.dropWaitingShare()
+        XCTAssertNil(bridge.leftOver)
+    }
+
+    /// Review of 84b978eef: never over a page just opened (a widget's or a reminder's, or emergency help); it waits for
+    /// the next plain Home.
+    func testItWaitsForThePlainHome() {
+        let bridge = KeepWiseBridgeViewController()
+        bridge.rules.signIn = SignInWatch()
+        _ = bridge.rules.signIn.changed(session: nil, renew: nil)
+        XCTAssertTrue(bridge.rules.signIn.looked, "past the sign-in look, so only the page decides")
+        bridge.leftOver = ("A", false, ShareClock.seconds())
+        bridge.reportLeftOver(WKWebView())
+        XCTAssertEqual(bridge.leftOver?.request, "A", "not on the plain Home: kept for later")
+    }
+
+    /// Review of 469140756: every case of what happens to a left-over now, the hour included when it waited.
+    func testWhatHappensToALeftOverNow() {
+        func now(looked: Bool = true, plainHome: Bool = true, newest: String? = nil, busy: Bool = false,
+                 at: Double = 100) -> LeftOverNow {
+            LeftOverNow.decide(looked: looked, plainHome: plainHome, request: "A", newest: newest, busy: busy,
+                               started: 0, now: at)
+        }
+        XCTAssertEqual(now(), .report)
+        XCTAssertEqual(now(newest: "A"), .report)
+        XCTAssertEqual(now(looked: false), .wait)
+        XCTAssertEqual(now(plainHome: false), .wait, "a page just opened: wait for the next plain Home")
+        XCTAssertEqual(now(busy: true), .wait)
+        XCTAssertEqual(now(newest: "B"), .drop, "a newer share")
+        XCTAssertEqual(now(at: LostAfterRestart.maxAge), .report)
+        XCTAssertEqual(now(at: LostAfterRestart.maxAge + 1), .drop, "waited past the hour")
+        XCTAssertEqual(now(busy: true, at: LostAfterRestart.maxAge + 1), .drop)
+    }
+
+    func testItWaitsForTheFirstLookAtTheSignInCookies() {
+        var watch = SignInWatch()
+        XCTAssertFalse(watch.looked)
+        _ = watch.changed(session: nil, renew: nil)
+        XCTAssertTrue(watch.looked)
+    }
+
+    func testTheNoteStaysOffUntilItsWordsAreApproved() {
+        XCTAssertFalse(ShareLostNote.approved)
+        XCTAssertEqual(ShareLostNote.note, "share-lost")
     }
 }

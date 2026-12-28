@@ -94,10 +94,17 @@
   var SHARE_TEXT_FAILED_NOTE = "KeepWise couldn't check that message, and it wasn't kept. Please try again, or paste the words into the box above.";
   var textFailedNote = document.getElementById("share-text-failed-note");
   if (SHARE_TEXT_FAILED_APPROVED && textFailedNote) textFailedNote.textContent = SHARE_TEXT_FAILED_NOTE;
+  // Dry run 28 Dec: a share lost because KeepWise closed before the checker had it lands with #share-lost on the next
+  // start. Its line (CLM-9322) is pending: until approved nothing shows (the apps don't send it either).
+  var SHARE_LOST_APPROVED = false;
+  var SHARE_LOST_NOTE = "KeepWise closed before it could check what you shared, and it wasn't kept, so please share it again.";
+  var lostNote = document.getElementById("share-lost-note");
+  if (SHARE_LOST_APPROVED && lostNote) lostNote.textContent = SHARE_LOST_NOTE;
   var notes = {
     "#offline-share": "offline-share-note", "#share-failed": "share-failed-note", "#checker-soon": "checker-soon-note",
     "#share-text-failed": SHARE_TEXT_FAILED_APPROVED ? "share-text-failed-note" : "share-failed-note"
   };
+  if (SHARE_LOST_APPROVED) notes["#share-lost"] = "share-lost-note";
   function showShareNote() {
     var hash = window.location.hash;
     if (!Object.prototype.hasOwnProperty.call(notes, hash)) return;
