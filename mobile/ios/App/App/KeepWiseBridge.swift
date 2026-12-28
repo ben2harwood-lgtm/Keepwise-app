@@ -30,7 +30,8 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     /// Whether the newest share is text (typed or shared), for the right "couldn't check" note.
     private var shareIsText = false
     /// Q03: a share lost before the checker was ready (ShareDelivery.Outcome.lost), reported once on the next Home.
-    private var lostShare = LostShare()
+    /// Not private so AppTests can see an account change forget it.
+    var lostShare = LostShare()
     let rules = StoreRulesPlugin()
     /// A7-1: StoreKit 2 subscriptions (AppleStore.swift). Unused until the website's KEEPWISE_APPLE_IAP flag is on.
     let appleStore = AppleStorePlugin()
@@ -132,6 +133,8 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
             webView?.navigationDelegate = signInResponses
             signInResponses.check = { [weak self] view, url, answer in
                 guard let self else { return answer(true) }
+                // The site has answered: the saved cookies are loaded, so an empty read now is a real sign-out.
+                self.rules.signIn.siteResponded()
                 self.rules.readSignIn(cookies) { answer(self.rules.mayShow(url)) }
             }
         }
@@ -201,7 +204,12 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         // Back from the background: a picture that missed its deadline is dropped, never delivered late.
         guard ready, let webView, site != nil else { return }
         if delivery.resumed(now: ShareClock.now()) == .failed { stopPolling(); shareFailed(webView) }
-        reportLostShare(webView)
+        // A lost share's note waits until the sign-in cookies have been read: if the account changed while away,
+        // dropWaitingShare forgets it first, so it never reaches the next account.
+        rules.readSignIn(webView.configuration.websiteDataStore.httpCookieStore) { [weak self, weak webView] in
+            guard let self, let webView else { return }
+            self.reportLostShare(webView)
+        }
         if failedWhileAway {
             failedWhileAway = false
             cancelWaitingHandOver(webView)
@@ -319,6 +327,8 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     func dropWaitingShare() {
         SharedInbox.discard()
         SharedImageInbox.discard()
+        // A lost share's "couldn't check" note goes too: the next Home is the new account's.
+        lostShare = LostShare()
         guard let webView else { return }
         cancelWaitingHandOver(webView)
         if let site, CheckerPage.matches(webView.url, site: site, needFragment: false),
@@ -1184,7 +1194,10 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
     private var sheetCover: UIView?
     /// Q02 J01-1: who is signed in (a SHA-256 in memory). Between runs only a salted SHA-256 of the account's `sub` is
     /// kept (SignInMarkFile, excluded from backup), so an account that changed while the app was closed is noticed.
-    var signIn = SignInWatch(memory: SignInMarkFile.standard())
+    /// A mark file that can't be read before the phone's first unlock is left and looked at again on the next look.
+    /// A signed-out first look waits for the site's first answer (cold start: WebKit's cookies may not be loaded yet).
+    var signIn = SignInWatch(memory: SignInMarkFile.standard(), deviceUnlocked: { UIApplication.shared.isProtectedDataAvailable },
+                             waitsForSite: true)
     /// Q02 J01-1: Back and Forward pages from before the last account change.
     private var lastAccountPages = LastAccountPages<WKBackForwardListItem> { [$0.url, $0.initialURL] }
     /// Q02: checks every 30 seconds, while unlocked, for five minutes in front with no touch.

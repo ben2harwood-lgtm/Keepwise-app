@@ -326,11 +326,19 @@ test("Q03: a share lost before the checker was ready is reported once on the nex
   // iOS: .lost is recorded, never shown over the page the person went to.
   assert.match(swift, /case \.lost:\s*stopPolling\(\)\s*if let id = request \?\? ShareRequest\.current\(\)\?\.id \{ lostShare\.lost\(id, text: shareIsText\) \}/);
   assert.match(swift, /private func reportLostShare\(_ webView: WKWebView\) \{\s*guard let text = lostShare\.take\(newestRequest: ShareRequest\.current\(\)\?\.id\) else \{ return \}\s*shareIsText = text\s*shareFailed\(webView\)/);
-  assert.match(swift, /func openPendingShare\(\) \{[\s\S]{0,400}reportLostShare\(webView\)/);
+  assert.match(swift, /func openPendingShare\(\) \{[\s\S]{0,800}reportLostShare\(webView\)/);
+  // Review of 1ff5cc40f: on a return, only after the sign-in cookies are read (an account change forgets it first),
+  // and an account change forgets it.
+  assert.match(swift, /rules\.readSignIn\(webView\.configuration\.websiteDataStore\.httpCookieStore\) \{ \[weak self, weak webView\] in\s*guard let self, let webView else \{ return \}\s*self\.reportLostShare\(webView\)\s*\}/);
+  assert.doesNotMatch(swift, /\n\s*reportLostShare\(webView\)\n/, "never synchronously before the cookie read");
+  assert.match(swift, /func dropWaitingShare\(\) \{[\s\S]{0,300}lostShare = LostShare\(\)/);
   assert.match(swift, /if let home = self\.bridge\?\.config\.appStartServerURL, CheckerPage\.isPlainHome\(webView\.url, start: home\) \{\s*self\.reportLostShare\(webView\)/);
   // Android: the same, by share generation (a newer share moves it on).
   assert.match(main, /case LOST: lostGeneration = reads\.shareGeneration; lostWasText = shareIsText; break;/);
   assert.match(main, /if \(bridge != null && ShareImage\.isPlainHome\(view\.getUrl\(\), bridge\.getLocalUrl\(\)\)\) reportLostShare\(\);/);
-  assert.match(main, /public void onResume\(\) \{[\s\S]{0,400}reportLostShare\(\);/);
+  assert.match(main, /public void onResume\(\) \{[\s\S]{0,800}reportLostShare\(\);/);
+  // Review of 3dae60ef8: on a return only on Home or the checker, never over the page a picker or dialog returns to.
+  assert.match(main, /if \(bridge != null && ShareImage\.reportsLostShareOn\(bridge\.getWebView\(\)\.getUrl\(\), bridge\.getLocalUrl\(\),\s*getString\(R\.string\.keepwise_site\)\)\) \{\s*reportLostShare\(\);\s*\}/);
+  assert.doesNotMatch(main, /\n {8}reportLostShare\(\);\n {4}\}/, "never on every resume");
   assert.match(main, /private void reportLostShare\(\) \{\s*int lost = lostGeneration;\s*lostGeneration = -1;\s*if \(lost < 0 \|\| lost != reads\.shareGeneration \|\| bridge == null \|\| isFinishing\(\)\) return;\s*shareIsText = lostWasText;\s*shareFailed\(\);/);
 });

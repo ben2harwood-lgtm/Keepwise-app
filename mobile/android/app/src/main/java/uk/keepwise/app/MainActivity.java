@@ -241,7 +241,12 @@ public class MainActivity extends BridgeActivity {
         if (pending.resumed(SystemClock.elapsedRealtime()) == PendingShare.Outcome.FAILED && bridge != null) {
             shareFailed();
         }
-        reportLostShare();
+        // Only on Home or the checker: a picker or system dialog closing also lands here, and the note never replaces
+        // the page it returns to (the next Home reports it instead).
+        if (bridge != null && ShareImage.reportsLostShareOn(bridge.getWebView().getUrl(), bridge.getLocalUrl(),
+                getString(R.string.keepwise_site))) {
+            reportLostShare();
+        }
     }
 
     // A6: sign-in that stays. Write the site's sign-in cookie to disk when the app leaves the screen, so closing the

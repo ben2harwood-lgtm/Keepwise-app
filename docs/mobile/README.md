@@ -39,8 +39,10 @@ Turning the setting off or back on requires device authentication.
   five minutes in front with no touch, key or D-pad press while unlocked. On iPhone and iPad, touches and typing both
   count: typing on a hardware keyboard in the page reaches the app through `KeyActivity`, a keydown listener in
   its own content world that only restarts the idle count, at most once every five seconds.
-- Account change (Astra Q02 J01-1): the app watches the site's sign-in cookies natively (`kw_adult_session`,
-  `kw_adult_renew`; HttpOnly, so a page can't fake them), keeping only a SHA-256 of the signed-in account (the
+- Account change (Astra Q02 J01-1): the app watches the site's sign-in cookies natively (HttpOnly, so a page can't
+  fake them). Each sign-in has its own `kw_adult_session-<id>`, `kw_adult_renew-<id>` and `kw_adult_kept-<id>`, and
+  `kw_adult_current` names the one in use, by the website's own rule (`lib/auth/renewal.ts`, `signInHere`); the older
+  fixed `kw_adult_session` and `kw_adult_renew` count only while no named cookie is present. It keeps only a SHA-256 of the signed-in account (the
   session token's `sub`) in memory, so the hourly renewal is not a change. A session that expires counts as
   signing out. On sign-in, sign-out or another adult:
   the household re-locks, a Face ID or credential prompt is cancelled, file tickets and print are dropped (and on

@@ -466,6 +466,89 @@ final class HouseholdLockTests: XCTestCase {
         XCTAssertNil(SignInMarkFile(url: url).get(SignInWatch.markKey))
     }
 
+    /// Review of 1ff5cc40f: at a cold start WebKit may answer with no cookies before it has loaded its saved ones. That
+    /// empty read is not a sign-out: the lock-off choice and the mark stay. A delayed store, then the cookies arrive.
+    func testAColdStartsEmptyCookieReadIsNotASignOut() {
+        let marks = Marks()
+        _ = start(marks, token("adult-a", 1))
+        let stored = marks.values[SignInWatch.markKey]
+        var watch = SignInWatch(memory: marks, waitsForSite: true)
+        XCTAssertFalse(watch.changed(session: nil, renew: nil), "nothing loaded yet: not a sign-out")
+        XCTAssertEqual(marks.values[SignInWatch.markKey], stored)
+        XCTAssertFalse(watch.changed(session: token("adult-a", 2), renew: nil), "the saved cookies arrive: the same adult")
+        XCTAssertTrue(watch.changed(session: nil, renew: nil), "a real sign-out later is still a change")
+        // Another adult's saved cookies arriving late is still a change against the stored mark.
+        let again = Marks()
+        _ = start(again, token("adult-a", 3))
+        var late = SignInWatch(memory: again, waitsForSite: true)
+        XCTAssertFalse(late.changed(session: nil, renew: nil))
+        XCTAssertTrue(late.changed(session: token("adult-b", 4), renew: nil))
+    }
+
+    /// Signed out while the app was closed: acted on once the site has answered (every site page's response reads
+    /// the cookies again before it is shown, SignInResponseWatch).
+    func testASignOutWhileClosedIsActedOnOnceTheSiteHasAnswered() {
+        let marks = Marks()
+        _ = start(marks, token("adult-a", 1))
+        var watch = SignInWatch(memory: marks, waitsForSite: true)
+        XCTAssertFalse(watch.changed(session: nil, renew: nil))
+        watch.siteResponded()
+        XCTAssertTrue(watch.changed(session: nil, renew: nil), "the site has answered: signed out is real")
+        watch.commit()
+        XCTAssertNil(marks.values[SignInWatch.markKey])
+    }
+
+    /// Review of 1ff5cc40f: a mark file that is there but can't be decoded (damaged), with the phone unlocked, is a
+    /// change of account, never a first start that records the account and clears nothing.
+    func testADamagedMarkFileIsAChangeNotAFirstStart() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let url = folder.appendingPathComponent("sign-in-mark.json")
+        try Data("{not json".utf8).write(to: url)
+        var watch = SignInWatch(memory: SignInMarkFile(url: url))
+        XCTAssertTrue(watch.changed(session: token("adult-a", 1), renew: nil))
+        watch.commit()
+        // Started again, now holding this account.
+        let file = SignInMarkFile(url: url)
+        XCTAssertTrue(file.readable)
+        let salt = try XCTUnwrap(file.get(SignInWatch.saltKey))
+        XCTAssertEqual(file.get(SignInWatch.markKey), SignInWatch.mark(salt: salt, sub: "adult-a"))
+        // No file at all is still the first start ever.
+        var first = SignInWatch(memory: SignInMarkFile(url: folder.appendingPathComponent("none.json")))
+        XCTAssertFalse(first.changed(session: token("adult-a", 1), renew: nil))
+    }
+
+    /// Review of 1ff5cc40f: before the phone's first unlock the mark file can't be read. Nothing is looked at or
+    /// written; the next look tries again, and compares once it can read the file.
+    func testAMarkFileUnreadableBeforeTheFirstUnlockIsLeftAndReadAgainLater() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let url = folder.appendingPathComponent("sign-in-mark.json")
+        var earlier = SignInWatch(memory: SignInMarkFile(url: url))
+        XCTAssertFalse(earlier.changed(session: token("adult-a", 1), renew: nil), "the first start ever")
+        let before = try Data(contentsOf: url)
+        // File protection: the file is there, but reading it fails.
+        try FileManager.default.setAttributes([.posixPermissions: 0o000], ofItemAtPath: url.path)
+        defer { try? FileManager.default.setAttributes([.posixPermissions: 0o644], ofItemAtPath: url.path) }
+        let file = SignInMarkFile(url: url)
+        XCTAssertFalse(file.readable)
+        var unlocked = false
+        var watch = SignInWatch(memory: file, deviceUnlocked: { unlocked })
+        XCTAssertFalse(watch.changed(session: token("adult-b", 2), renew: nil), "not looked at yet")
+        XCTAssertFalse(watch.changed(session: nil, renew: nil), "still not")
+        file.set("x", for: SignInWatch.markKey)
+        try FileManager.default.setAttributes([.posixPermissions: 0o644], ofItemAtPath: url.path)
+        XCTAssertEqual(try Data(contentsOf: url), before, "never written over")
+        // Readable again (the phone was unlocked): the next look compares with what was stored.
+        XCTAssertTrue(watch.changed(session: token("adult-b", 3), renew: nil), "another adult than the stored one")
+        // Still unreadable after the unlock: a change.
+        try FileManager.default.setAttributes([.posixPermissions: 0o000], ofItemAtPath: url.path)
+        unlocked = true
+        var damaged = SignInWatch(memory: SignInMarkFile(url: url), deviceUnlocked: { unlocked })
+        XCTAssertTrue(damaged.changed(session: token("adult-a", 4), renew: nil))
+    }
+
     private func cookie(_ name: String, _ value: String, domain: String = "keepwise.uk", path: String = "/",
                         httpOnly: Bool = true) -> HTTPCookie {
         var properties: [HTTPCookiePropertyKey: Any] = [.name: name, .value: value, .domain: domain, .path: path]
@@ -485,6 +568,99 @@ final class HouseholdLockTests: XCTestCase {
         XCTAssertNil(SignInWatch.pick([cookie(SignInWatch.session, "x", path: "/library")], host: "keepwise.uk").session)
         XCTAssertEqual(SignInWatch.pick([cookie(SignInWatch.renew, "r", domain: ".keepwise.uk")], host: "keepwise.uk").renew, "r")
         XCTAssertNil(SignInWatch.pick([real], host: nil).session)
+    }
+
+    // The joined website's cookies (lib/auth/renewal.ts): one set per sign-in, named by its 36-hex id (12 hex of time,
+    // 8 random, 16 of whose it is), and kw_adult_current with the id's first 20. Made-up values.
+    private let older = "018bcfe56800a1b2c3d40123456789abcdef"
+    private let newer = "018bcfe9a2f0e5f60718fedcba9876543210"
+    private let kept = String(repeating: "7", count: 32)
+
+    private func signIn(_ id: String, session: String? = nil, renewToken: String? = nil, renewMark: String? = nil,
+                        kept: String?) -> [HTTPCookie] {
+        var cookies: [HTTPCookie] = []
+        if let session { cookies.append(cookie("kw_adult_session-\(id)", session)) }
+        if let renewToken { cookies.append(cookie("kw_adult_renew-\(id)", "\(renewMark ?? self.kept).\(renewToken)")) }
+        if let kept { cookies.append(cookie("kw_adult_kept-\(id)", kept)) }
+        return cookies
+    }
+
+    private func current(_ id: String) -> HTTPCookie { cookie(SignInWatch.current, String(id.prefix(20))) }
+
+    private func picked(_ cookies: [HTTPCookie]) -> (session: String?, renew: String?) {
+        SignInWatch.pick(cookies, host: "keepwise.uk")
+    }
+
+    func testTheJoinedSitesSignInIsTheOneItsCurrentCookieNames() {
+        let a = token("adult-a", 1), b = token("adult-b", 2)
+        // One sign-in, kept.
+        let one = picked(signIn(older, session: a, renewToken: "r1", kept: kept) + [current(older)])
+        XCTAssertEqual(one.session, a)
+        XCTAssertEqual(one.renew, "\(kept).r1")
+        // Two sign-ins after answers crossed: kw_adult_current picks one, even the older id.
+        let both = signIn(older, session: a, kept: nil) + signIn(newer, session: b, kept: nil)
+        XCTAssertEqual(picked(both + [current(older)]).session, a)
+        XCTAssertEqual(picked(both + [current(newer)]).session, b)
+        // It names the id's first 20 characters, no more and no fewer.
+        XCTAssertNil(picked(both + [cookie(SignInWatch.current, older)]).session)
+        XCTAssertNil(picked(both + [cookie(SignInWatch.current, String(older.prefix(19)))]).session)
+        XCTAssertNil(picked(both).session, "with no kw_adult_current, no sign-in is in use")
+        // Signed out: the sign-in's cookies went, kw_adult_current stayed. On its own it never means signed in.
+        let out = picked([current(older)])
+        XCTAssertNil(out.session)
+        XCTAssertNil(out.renew)
+        XCTAssertNotNil(SignInWatch.account(session: out.session, renew: out.renew), "told: signed out")
+        // Only the HttpOnly cookies the site set count, for the named ones too.
+        XCTAssertNil(picked([cookie("kw_adult_session-\(older)", a, httpOnly: false), current(older)]).session)
+        // Ids are 36 lowercase hex: anything else isn't a sign-in.
+        XCTAssertNil(picked([cookie("kw_adult_session-\(older.uppercased())", a), cookie(SignInWatch.current, String(older.uppercased().prefix(20)))]).session)
+    }
+
+    func testARenewalCookieCountsOnlyWithTheMarkItCameWith() {
+        // Renewal only, with its kept mark: the session ran out and the next page renews it. Nothing can be told.
+        let waiting = picked(signIn(older, renewToken: "r1", kept: kept) + [current(older)])
+        XCTAssertNil(waiting.session)
+        XCTAssertEqual(waiting.renew, "\(kept).r1")
+        XCTAssertNil(SignInWatch.account(session: waiting.session, renew: waiting.renew))
+        // Kept missing or different: signed out since (a late renewal put it back). Signed out, session or not.
+        for stale in [signIn(older, renewToken: "r1", kept: nil), signIn(older, renewToken: "r1", kept: String(repeating: "8", count: 32)),
+                      signIn(older, session: token("adult-a", 1), renewToken: "r1", kept: nil),
+                      signIn(older, renewToken: "r1", renewMark: "not-a-mark", kept: "not-a-mark")] {
+            let out = picked(stale + [current(older)])
+            XCTAssertNil(out.session)
+            XCTAssertNil(out.renew)
+        }
+        // A session alone (not kept) is signed in.
+        XCTAssertEqual(picked(signIn(older, session: token("adult-a", 1), kept: nil) + [current(older)]).session, token("adult-a", 1))
+    }
+
+    func testTheJoinedSitesRenewalAndSignInsAreSeenByTheWatch() {
+        var watch = SignInWatch()
+        func look(_ cookies: [HTTPCookie]) -> Bool {
+            let (session, renew) = picked(cookies)
+            return watch.changed(session: session, renew: renew)
+        }
+        XCTAssertFalse(look([current(older)]), "the first look, signed out, is the starting point")
+        XCTAssertTrue(look(signIn(older, session: token("adult-a", 1), renewToken: "r1", kept: kept) + [current(older)]), "signed in")
+        // The hourly renewal rewrites the same id's cookies with new values: not a change.
+        XCTAssertFalse(look(signIn(older, session: token("adult-a", 3601), renewToken: "r2", kept: kept) + [current(older)]))
+        XCTAssertFalse(look(signIn(older, renewToken: "r2", kept: kept) + [current(older)]), "renewal only: can't tell")
+        // Another adult signs in: a new id, and kw_adult_current moves to it.
+        XCTAssertTrue(look(signIn(older, session: token("adult-a", 3601), kept: nil) + signIn(newer, session: token("adult-b", 9), kept: nil) + [current(newer)]))
+        XCTAssertTrue(look([current(newer)]), "signed out")
+    }
+
+    func testTheOlderFixedNamesCountOnlyWithNoNamedCookie() {
+        let a = token("adult-a", 1)
+        XCTAssertEqual(picked([cookie(SignInWatch.session, a), cookie(SignInWatch.renew, "r")]).session, a, "today's preview site")
+        // Any named sign-in cookie here: the website's rule alone decides, and the old names are ignored.
+        XCTAssertNil(picked([cookie(SignInWatch.session, a), cookie("kw_adult_kept-\(older)", kept)]).session)
+        XCTAssertNil(picked([cookie(SignInWatch.session, a), cookie("kw_adult_session-\(older)", token("adult-b", 2))]).session,
+                     "not named by kw_adult_current")
+        XCTAssertEqual(picked([cookie(SignInWatch.session, a), cookie("kw_adult_session-\(older)", token("adult-b", 2)), current(older)]).session,
+                       token("adult-b", 2))
+        // kw_adult_current alone isn't a named sign-in cookie: the old names still count beside it.
+        XCTAssertEqual(picked([cookie(SignInWatch.session, a), current(older)]).session, a)
     }
 
     private final class Page {
@@ -679,6 +855,15 @@ extension ShareDeliveryTests {
         XCTAssertNil(lost.take(newestRequest: "A"))
         lost.lost("A", text: false)
         XCTAssertEqual(lost.take(newestRequest: "A"), false)
+    }
+
+    /// Review of 1ff5cc40f (blocker): a share lost, then the account changes (StoreRulesPlugin.accountChanged calls
+    /// dropWaitingShare). The lost share's "couldn't check" note must not show on the next account's Home.
+    func testAnAccountChangeForgetsALostShareSoItsNoteNeverReachesTheNextAccount() {
+        let bridge = KeepWiseBridgeViewController()
+        bridge.lostShare.lost("A", text: false)
+        bridge.dropWaitingShare()
+        XCTAssertNil(bridge.lostShare.take(newestRequest: "A"), "no note for the next account, though A is still the newest request")
     }
 
     func testOnlyThePlainHomeReportsIt() {

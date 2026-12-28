@@ -77,20 +77,41 @@ struct HouseholdLock {
 /// excluded from backup (SignInMarkFile). The first look of a run compares with it:
 ///  - no salt yet (the first start ever, or the first with this version): the account is recorded, nothing is cleared;
 ///  - signed in as another account, or signed in with no mark left (the last run ended signed out): a change;
-///  - signed out with a mark stored (the sign-in ran out or was ended while closed): a change, and the mark goes.
+///  - signed out with a mark stored (the sign-in ran out or was ended while closed): a change, and the mark goes;
+///  - the file is there but can't be read: before the phone's first unlock (file protection), nothing is looked at or
+///    written, and the next look (a return to the app, a cookie change) tries again; still unreadable with the phone
+///    unlocked (a damaged file), a change, and the file starts again.
+/// With waitsForSite, a first look that finds nobody signed in counts only once the site has answered (siteResponded):
+/// at a cold start WebKit may not have loaded its saved cookies yet, and that empty read isn't a sign-out. Every site
+/// page's response reads the cookies again before it is shown, so a sign-out while closed is still acted on first.
 /// A change is acted on first, and the mark updated after (commit()), so a stop in between means clearing again.
 struct SignInWatch {
+    /// The older site's fixed names, read only while no named sign-in cookie is present (pick).
     static let session = "kw_adult_session"
     static let renew = "kw_adult_renew"
+    /// Which sign-in the site uses: the first 20 characters of its id. A sign-out leaves it behind.
+    static let current = "kw_adult_current"
     /// The stored items (the privacy notice names them): a salted SHA-256 of the account's `sub`, and its salt.
     static let markKey = "signInMark"
     static let saltKey = "signInSalt"
     private var last: String?
     private let memory: SignInMemory?
+    /// Whether the phone has been unlocked since it started (protected files can be read).
+    private let deviceUnlocked: () -> Bool
     /// What commit() writes: a new mark, "" to remove it, or nil for nothing.
     private var pending: String?
+    /// Whether a signed-out first look waits for the site's first answer.
+    private let waitsForSite: Bool
+    private var siteAnswered = false
 
-    init(memory: SignInMemory? = nil) { self.memory = memory }
+    init(memory: SignInMemory? = nil, deviceUnlocked: @escaping () -> Bool = { true }, waitsForSite: Bool = false) {
+        self.memory = memory
+        self.deviceUnlocked = deviceUnlocked
+        self.waitsForSite = waitsForSite
+    }
+
+    /// A main-frame response from the site has come in: WebKit's saved cookies are loaded by now.
+    mutating func siteResponded() { siteAnswered = true }
 
     /// True when the account in these cookie values differs from the one seen last time (or, on the first look of a
     /// run, from the stored mark). After acting on a change, call commit().
@@ -99,6 +120,20 @@ struct SignInWatch {
         let signedOut = session?.isEmpty ?? true
         let sub = signedOut ? nil : session.flatMap(Self.subject)
         guard let last else {
+            // Cold start: an empty cookie store may only mean WebKit hasn't loaded its cookies yet. Looked at again later.
+            if signedOut, waitsForSite, !siteAnswered { return false }
+            if let memory, !memory.readable {
+                memory.reload()
+                if !memory.readable {
+                    // Before the phone's first unlock: no first look yet and nothing written; the next look tries again.
+                    guard deviceUnlocked() else { return false }
+                    // Still unreadable with the phone unlocked (damaged): a change, never a first start.
+                    memory.reset()
+                    self.last = now
+                    pending = remembered(sub: sub, signedOut: signedOut)
+                    return true
+                }
+            }
             self.last = now
             return firstLook(sub: sub, signedOut: signedOut)
         }
@@ -187,7 +222,8 @@ struct SignInWatch {
     }
 
     /// The sign-in cookies the site itself set: HttpOnly, path "/", on the configured site's host only. A cookie a
-    /// page script could write (not HttpOnly), or one for another host or path, is ignored.
+    /// page script could write (not HttpOnly), or one for another host or path, is ignored. Of those, the session and
+    /// renewal values of the sign-in the site uses now (choose).
     static func pick(_ cookies: [HTTPCookie], host: String?) -> (session: String?, renew: String?) {
         guard let host = host?.lowercased() else { return (nil, nil) }
         let ours = cookies.filter { cookie in
@@ -195,7 +231,55 @@ struct SignInWatch {
             if domain.hasPrefix(".") { domain.removeFirst() }
             return cookie.isHTTPOnly && cookie.path == "/" && domain == host
         }
-        return (ours.first { $0.name == session }?.value, ours.first { $0.name == renew }?.value)
+        return choose(ours.map { (name: $0.name, value: $0.value) })
+    }
+
+    /// The website's own rule (lib/auth/renewal.ts, signInHere). Each sign-in has its own cookies,
+    /// kw_adult_{session,renew,kept}-<36 hex id>. The one in use is the newest id with a session or renewal cookie
+    /// that kw_adult_current names (its first 20 characters) and that hasn't signed out since. None: signed out
+    /// (kw_adult_current alone never means signed in). Only while no named cookie is here at all, the older fixed
+    /// names count instead. Mirrors SignInWatch.choose in SignInWatch.java.
+    static func choose(_ cookies: [(name: String, value: String)]) -> (session: String?, renew: String?) {
+        var found: [String: [String: String]] = [:]
+        for cookie in cookies where !cookie.value.isEmpty {
+            guard let (part, id) = named(cookie.name) else { continue }
+            found[id, default: [:]][part] = cookie.value
+        }
+        if found.isEmpty {
+            return (cookies.first { $0.name == session }?.value, cookies.first { $0.name == renew }?.value)
+        }
+        let inUse = cookies.first { $0.name == current }?.value
+        for id in found.keys.sorted(by: >) {
+            let signIn = found[id] ?? [:]
+            guard signIn["session"] != nil || signIn["renew"] != nil, inUse == currentMark(id),
+                  !signedOutSince(renew: signIn["renew"], kept: signIn["kept"]) else { continue }
+            return (signIn["session"], signIn["renew"])
+        }
+        return (nil, nil)
+    }
+
+    /// kw_adult_(session|renew|kept)-([a-f0-9]{36}): its part and id, or nil.
+    static func named(_ name: String) -> (part: String, id: String)? {
+        for part in ["session", "renew", "kept"] {
+            let prefix = "kw_adult_\(part)-"
+            guard name.hasPrefix(prefix) else { continue }
+            let id = String(name.dropFirst(prefix.count))
+            guard id.count == 36, id.allSatisfy({ ("0"..."9").contains($0) || ("a"..."f").contains($0) }) else { return nil }
+            return (part, id)
+        }
+        return nil
+    }
+
+    /// What kw_adult_current holds for a sign-in: its id without whose it is.
+    static func currentMark(_ id: String) -> String { String(id.prefix(20)) }
+
+    /// A renewal cookie here without the mark it came with (32 hex, then "."): this browser signed out since.
+    static func signedOutSince(renew: String?, kept: String?) -> Bool {
+        guard let renew else { return false }
+        let mark = String(renew.prefix(32))
+        let readable = renew.count > 32 && renew[renew.index(renew.startIndex, offsetBy: 32)] == "." &&
+            mark.allSatisfy { ("0"..."9").contains($0) || ("a"..."f").contains($0) }
+        return !readable || mark != (kept ?? "")
     }
 }
 
@@ -204,17 +288,53 @@ protocol SignInMemory: AnyObject {
     func get(_ key: String) -> String?
     func set(_ value: String, for key: String)
     func remove(_ key: String)
+    /// False when the stored items are there but can't be read (before the phone's first unlock, or damaged).
+    var readable: Bool { get }
+    /// Reads them again.
+    func reload()
+    /// Starts again with nothing stored, after a damaged file, so it can be written.
+    func reset()
+}
+
+extension SignInMemory {
+    var readable: Bool { true }
+    func reload() {}
+    func reset() {}
 }
 
 /// Brief D item 1: the mark's own small file, Library/Application Support/KeepWise/sign-in-mark.json, excluded from
 /// iCloud and computer backups (app preferences can't be). Holds only signInMark and signInSalt.
 final class SignInMarkFile: SignInMemory {
     private let url: URL
-    private var values: [String: String]
+    private var values: [String: String] = [:]
+    /// False when the file is there but can't be read or decoded. Never written over meanwhile.
+    private(set) var readable = true
 
     init(url: URL) {
         self.url = url
-        values = (try? Data(contentsOf: url)).flatMap { try? JSONDecoder().decode([String: String].self, from: $0) } ?? [:]
+        reload()
+    }
+
+    /// No file: nothing stored yet. A file that can't be read (file protection before the phone's first unlock, or
+    /// damaged) is not the same: it is left as it is.
+    func reload() {
+        guard FileManager.default.fileExists(atPath: url.path) else {
+            values = [:]
+            readable = true
+            return
+        }
+        if let data = try? Data(contentsOf: url), let decoded = try? JSONDecoder().decode([String: String].self, from: data) {
+            values = decoded
+            readable = true
+        } else {
+            values = [:]
+            readable = false
+        }
+    }
+
+    func reset() {
+        values = [:]
+        readable = true
     }
 
     static func standard() -> SignInMarkFile? {
@@ -227,6 +347,7 @@ final class SignInMarkFile: SignInMemory {
     func remove(_ key: String) { values.removeValue(forKey: key); save() }
 
     private func save() {
+        guard readable else { return }
         let folder = url.deletingLastPathComponent()
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         guard let data = try? JSONEncoder().encode(values) else { return }
