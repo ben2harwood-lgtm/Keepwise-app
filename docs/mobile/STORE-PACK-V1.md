@@ -165,7 +165,7 @@ Google Play (App access, "All or some functionality is restricted"). CLM-9318, p
 not the base for Apple's note any more; Apple's is below.
 
 > KeepWise is a free companion to the KeepWise household plan. Families set up and pay for their plan on keepwise.uk; the app has no purchase offers or purchase links.
-> Native features: fingerprint, face or screen lock on the household plan and family code word; Home Screen widgets; offline "Who to contact" page with tap-to-call; local check-in reminders; offline reading of the plan and course lessons.
+> Native features: fingerprint, face or screen lock on the household plan and family code word card; Home Screen widgets; offline "Who to contact" page with tap-to-call; local check-in reminders; offline reading of the plan and course lessons.
 > "Who to contact" never needs unlocking and works without a connection. Calls, texts and websites need service.
 > Demo sign-in: [reviewer email] and code [ten digits], entered in Play Console App access. It stays valid at all times while the app is published. The account holds only made-up details. It can be deleted in the app under Account, Delete my account; it is recreated on the next sign-in.
 
@@ -192,8 +192,8 @@ contact details in the repo.
 > FEATURES
 > Who to contact opens from the home screen without signing in and is bundled in the app. Please don't place real calls or texts.
 > Plan tab: open the household plan, then turn on airplane mode and reopen the app; the saved plan still reads.
-> The plan and code word ask for Face ID, Touch ID or the device passcode.
-> [Only if section 6 step 9 passed on the signed iPhone and iPad build:] Widgets: add KeepWise from the widget gallery. The code word widget opens the app's locked code word screen and never shows the word.
+> The plan and the code word card ask for Face ID, Touch ID or the device passcode.
+> [Only if section 6 step 9 passed on the signed iPhone and iPad build:] Widgets: add KeepWise from the widget gallery. The code word widget opens the app's locked code word card.
 > Reminders: [exact route], choose Every month or Every three months.
 > Course: Learn, Courses, open a session, leave, and reopen to resume.
 > [Only if household sharing ships in this build. Household sharing: the steps between the two adult accounts.]
@@ -434,8 +434,8 @@ it proves (LISTING.md version 3); a line whose step fails or isn't run comes out
    without asking (an empty first cookie read must not count as a sign-out).
 8. Offline plan (A4): open the plan, go offline, reopen the app: the plan reads with the "Saved on this phone" note.
 9. Widgets, on iPhone (N5) and Android (A5): add all three; Who to contact opens the app at Who to contact; the
-   code word widget opens the locked code word screen and never shows the word (also on the iPhone Lock Screen
-   and StandBy); check-in shows the right days.
+   code word widget opens the locked code word card; there is no Lock Screen or StandBy widget (left out on
+   purpose: a shared phone's Lock Screen shows to anyone); check-in shows the right days.
 10. Delete my account: offline note when offline. Online, with no membership: deletion completes and signs out.
     With an **active** membership (web and Apple sandbox): the page offers deletion **now** and at the end of the
     paid period, explains that Apple billing continues until cancelled in Apple's settings and links there, and

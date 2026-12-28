@@ -16619,7 +16619,7 @@
     },
     {
       "id": "CLM-9302",
-      "wording": "On iPhone and iPad you can keep your code word and saved plan behind Face ID, Touch ID or your device passcode.",
+      "wording": "On iPhone and iPad you can keep your code word card and saved plan behind Face ID, Touch ID or your device passcode.",
       "sources": [
         "docs/mobile/LISTING.md"
       ],
@@ -16635,7 +16635,7 @@
     },
     {
       "id": "CLM-9303",
-      "wording": "You can keep your code word and saved plan behind your fingerprint, face or screen lock, where your phone supports it.",
+      "wording": "You can keep your code word card and saved plan behind your fingerprint, face or screen lock, where your phone supports it.",
       "sources": [
         "docs/mobile/LISTING.md"
       ],
@@ -16683,7 +16683,7 @@
     },
     {
       "id": "CLM-9306",
-      "wording": "Add a widget to open Who to contact, see your next check-in or go to your family code word. The widget never shows the word itself.",
+      "wording": "Add a widget to open Who to contact, see your next check-in or go to your family code word card.",
       "sources": [
         "docs/mobile/LISTING.md"
       ],
@@ -16795,7 +16795,7 @@
     },
     {
       "id": "CLM-9313",
-      "wording": "A family code word, hidden until you unlock it",
+      "wording": "A code word card on when to call back",
       "sources": [
         "docs/mobile/LISTING.md"
       ],
@@ -16875,8 +16875,8 @@
         "FEATURES",
         "Who to contact opens from the home screen without signing in and is bundled in the app. Please don't place real calls or texts.",
         "Plan tab: open the household plan, then turn on airplane mode and reopen the app; the saved plan still reads.",
-        "The plan and code word ask for Face ID, Touch ID or the device passcode.",
-        "[Only if section 6 step 9 passed on the signed iPhone and iPad build:] Widgets: add KeepWise from the widget gallery. The code word widget opens the app's locked code word screen and never shows the word.",
+        "The plan and the code word card ask for Face ID, Touch ID or the device passcode.",
+        "[Only if section 6 step 9 passed on the signed iPhone and iPad build:] Widgets: add KeepWise from the widget gallery. The code word widget opens the app's locked code word card.",
         "Reminders: [exact route], choose Every month or Every three months.",
         "Course: Learn, Courses, open a session, leave, and reopen to resume.",
         "[Only if household sharing ships in this build. Household sharing: the steps between the two adult accounts.]",
@@ -16902,7 +16902,7 @@
       "id": "CLM-9318",
       "wording": "KeepWise is a free companion to the KeepWise household plan. Families set up and pay for their plan on keepwise.uk; the app has no purchase offers or purchase links.",
       "lines": [
-        "Native features: fingerprint, face or screen lock on the household plan and family code word; Home Screen widgets; offline \"Who to contact\" page with tap-to-call; local check-in reminders; offline reading of the plan and course lessons.",
+        "Native features: fingerprint, face or screen lock on the household plan and family code word card; Home Screen widgets; offline \"Who to contact\" page with tap-to-call; local check-in reminders; offline reading of the plan and course lessons.",
         "\"Who to contact\" never needs unlocking and works without a connection. Calls, texts and websites need service.",
         "Demo sign-in: [reviewer email] and code [ten digits], entered in Play Console App access. It stays valid at all times while the app is published. The account holds only made-up details. It can be deleted in the app under Account, Delete my account; it is recreated on the next sign-in."
       ],
