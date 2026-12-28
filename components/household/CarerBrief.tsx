@@ -65,10 +65,10 @@ export const CARER_SAFETY = {
   calls: "If someone may be in immediate danger, call 999 yourself. For any other unusual request, hang up or stop replying. Don’t send money or give out details. Check with an adult you trust using a number you already know is theirs.",
   tells: "If a child tells you something worrying, listen. Say ‘You did the right thing telling me. It isn’t your fault. I need to tell someone who can help.’ Don’t promise to keep it secret. Don’t contact anyone who may be involved. Get help straight away, even if you can reach a parent.",
   /**
-   * Astra R40 J01-9: the 999 line here matches the sheet's first line, so a crime happening now is never sent to 101. Then
+   * Astra roll-14 Q07 J01-1: shared item 0, after the medical 999 line. Astra R40 J01-9: the 999 line here matches the sheet's first line, so a crime happening now is never sent to 101. Then
    * the paper form of the shared Northern Ireland 101 line, word for word (shared-words.md item 4; R39 J01-2, W3.13).
    */
-  night: "Call 999 if anyone is in immediate danger, a crime is happening now, or someone is seriously hurt or dangerously ill. For other concerns about a child’s safety, don’t wait for a helpline to open. Call the police on 101, or contact children’s social services where the child lives. In Northern Ireland, that’s the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 wherever this sheet says 101.",
+  night: "If someone is seriously hurt or dangerously ill, call 999 now. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now. Don’t wait for a helpline to open. You can also contact children’s social services where the child lives. In Northern Ireland, that’s the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 wherever this sheet says 101.",
   /** The heading when no child is ticked for tonight (Astra R40 J01-15). */
   noChildTitle: "Tonight’s carer brief",
   picture: "Don’t open, save, screenshot, copy, download or forward a nude or sexual image or video of an under-18, and don’t ask a child to show or resend it.",
