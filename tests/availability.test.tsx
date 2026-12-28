@@ -1,3 +1,4 @@
+import { COURSE_OPEN } from "./helpers/switch-state";
 import { renderToStaticMarkup } from "react-dom/server";
 import { NextRequest } from "next/server";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
@@ -54,7 +55,8 @@ it("keeps privacy visible and only offers pricing from Trust when served", () =>
 
 it.each(["check-ai-answers-another-way", "dont-trust-how-it-looks-or-sounds"])(
   "%s lists the course only when the study route is open", async slug => {
-    for (const [release, study, open] of [["r0", "", false], ["r0", "1", false], ["r1", "", false], ["r1", "1", true]] as const) {
+    // On the members site (r1) the course is open by study, or for everyone once /course is on the launch list; never on R0.
+    for (const [release, study, open] of [["r0", "", false], ["r0", "1", false], ["r1", "", COURSE_OPEN], ["r1", "1", true]] as const) {
       vi.stubEnv("KEEPWISE_RELEASE", release);
       vi.stubEnv("KEEPWISE_STUDY", study);
       const card = await EvidenceCardRoute({ params: Promise.resolve({ slug }) });
@@ -120,7 +122,7 @@ it("does not mark preview items as live in markup or styling", () => {
 
 it.each([
   ["r0", "1", "1", false, false],
-  ["r1", "", "", false, false],
+  ["r1", "", "", COURSE_OPEN, false],
   ["r1", "1", "", true, false],
   ["r1", "", "1", true, true],
 ] as const)("checks route flags for current items (%s, study %s, all %s)", (release, study, all, course, pact) => {

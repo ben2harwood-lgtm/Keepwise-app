@@ -1,3 +1,5 @@
+import { academyOpens } from "../../lib/academy/open.mjs";
+import { COURSE_OPEN } from "../helpers/switch-state";
 import React from "react";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
@@ -300,10 +302,14 @@ describe("catalogue availability", () => {
     const topics = AREAS.map((area) => mainHtml(renderToStaticMarkup(<TopicAreaPage area={area} />))).join("");
     expect(visibleText(topics)).toContain("With membership Your household map");
     expect(visibleText(topics)).toContain("With membership Quarterly family check-in");
-    expect(visibleText(topics)).toContain("Planned AI, Fakes and What to Trust");
-    expect(visibleText(topics)).toContain("Planned Age tracks");
+    // The course is "Planned" and unlinked until /course is on the launch list; then "Available now", linked to /course.
+    expect(visibleText(topics)).toContain(COURSE_OPEN ? "AI, Fakes and What to Trust Available now" : "Planned AI, Fakes and What to Trust");
+    expect(visibleText(topics)).not.toContain(COURSE_OPEN ? "Planned AI, Fakes and What to Trust" : "AI, Fakes and What to Trust Available now");
+    // The academy's age tracks are "Planned" until /library/academy is served (lib/academy/open.mjs), then "With membership".
+    expect(visibleText(topics)).toContain(`${academyOpens("/library/academy") ? "With membership" : "Planned"} Age tracks in the family academy`);
     expect(visibleText(topics)).not.toContain("Planned Set-up guides for the AI apps");
     expect(internalHrefs(topics)).not.toContain("/family-pact");
-    expect(internalHrefs(topics)).not.toContain("/course");
+    if (COURSE_OPEN) expect(internalHrefs(topics)).toContain("/course");
+    else expect(internalHrefs(topics)).not.toContain("/course");
   });
 });

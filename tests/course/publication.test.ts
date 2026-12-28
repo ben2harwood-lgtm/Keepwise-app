@@ -9,6 +9,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import CoursePage from "../../app/course/page";
 import { COURSE_SESSIONS, COURSE_TITLE } from "../../lib/course/sessions";
+import { COURSE_OPEN, waitingOrApproved } from "../helpers/switch-state";
 import { claimEntries, courseClaims, heldTexts, holder, liveCourseCopy, shownLines } from "./live-copy";
 
 afterEach(() => { vi.unstubAllEnvs(); vi.resetModules(); });
@@ -34,11 +35,24 @@ beforeAll(async () => {
   holders = new Map(copy.flatMap(shownLines).map(line => [line, find(line)]));
 }, 120000);
 
-it.each(["0","1"])("holds the entire route graph even on preview and study builds with full=%s", full => {
+it.each(["0","1"])("holds the entire route graph even on preview and study builds with full=%s", async full => {
   vi.stubEnv("NEXT_PUBLIC_COURSE_FULL",full);
   vi.stubEnv("KEEPWISE_PREVIEW","1");
   vi.stubEnv("KEEPWISE_STUDY","1");
-  for (const page of [First,FirstPaper,Session,Paper]) expect(page).toThrow(/404/);
+  if (!COURSE_OPEN) for (const page of [First,FirstPaper,Session,Paper]) expect(page).toThrow(/404/);
+  else {
+    // Open (/course on the launch list): each session page and its paper render whole, and an unknown session is still a 404.
+    const params = (session: string) => ({ params: Promise.resolve({ session }) });
+    for (const html of [renderToStaticMarkup(React.createElement(First as never)), renderToStaticMarkup(React.createElement(FirstPaper as never))])
+      expect(html).toContain(COURSE_SESSIONS[0].title.replace(/'/g, "&#x27;"));
+    for (const { id, title, number } of COURSE_SESSIONS.slice(1)) {
+      for (const Page of [Session, Paper]) {
+        const html = renderToStaticMarkup(await (Page as unknown as (p: unknown) => Promise<React.ReactElement>)(params(id)));
+        expect(html, `${number} ${id}`).toContain(title.replace(/'/g, "&#x27;"));
+      }
+    }
+    await expect((Session as unknown as (p: unknown) => Promise<unknown>)(params("no-such-session"))).rejects.toThrow(/404/);
+  }
 });
 
 it("renders all ten sessions in every build, with the wording each part must keep", () => {
@@ -83,7 +97,9 @@ it("holds by the /course page only the titles that page shows", () => {
 it("keeps CLM-232 an ordinary claim for its own line, with no course wording kept outside the register", () => {
   const record = register.find(c => c.id === "CLM-232")!;
   expect(record.wording).toBe("What happens next in this story?");
-  expect(record.status).toBe("pending-ben");
+  // Waiting for Ben while the course is closed; approved by a named person on a date once it opens.
+  expect(record.status).toBe(COURSE_OPEN ? "approved" : "pending-ben");
+  expect(waitingOrApproved(record as never)).toBe(true);
   for (const key of ["courseCopyFile", "courseCopy", "scenes", "copy"]) expect(record, key).not.toHaveProperty(key);
   for (const c of register) expect(c, c.id).not.toHaveProperty("courseCopyFile");
   expect(existsSync("content/claims/course-copy.json")).toBe(false);
@@ -106,6 +122,10 @@ it("keeps the course's own claims held", () => {
   // The 20 exemplar claims. This PR's per-age course claims (CLM-349-NNN) can also cite the file for one of their lines.
   expect(claims.filter(c => c.sources.includes("components/course/exemplar-steps.ts") && !c.id.startsWith("CLM-349-"))).toHaveLength(20);
   // Withdrawn claims never show (claims replaced after the 26 Dec outside check); everything else stays held.
-  for (const c of claims.filter(c => c.owner === "KW-EDU-Course")) expect(c.status, c.id).toMatch(/^(pending-ben|withdrawn)$/);
+  // Once the course is open they are approved (named, dated) or withdrawn instead.
+  for (const c of claims.filter(c => c.owner === "KW-EDU-Course")) {
+    expect(c.status, c.id).toMatch(COURSE_OPEN ? /^(approved|withdrawn)$/ : /^(pending-ben|withdrawn)$/);
+    if (c.status !== "withdrawn") expect(waitingOrApproved(c as never), c.id).toBe(true);
+  }
   expect(readFileSync("scripts/study/study.env","utf8")).toMatch(/^NEXT_PUBLIC_COURSE_FULL=1$/m);
 });

@@ -28,3 +28,16 @@ export function waitingOrApproved(claim: Claim | undefined): boolean {
 export function wordingApproved(wording: string): boolean {
   return claims.some((c) => c.wording === wording && c.status === "approved" && waitingOrApproved(c as Claim));
 }
+
+import { REMINDER_WORDS } from "../../lib/notices/schedule";
+import { claimSignedOff } from "../../lib/trust/claims";
+/** CLM-400-215 and 216 change the renewal reminder promise together (lib/notices/schedule.ts). Read once, at load. */
+export const REMINDERS_APPROVED = REMINDER_WORDS.every((id) => claimSignedOff(id));
+/** The yearly reminder window as shown: "between 7 and 3 days" once approved, "in the 7 days" before. */
+export const YEARLY_REMINDER = REMINDERS_APPROVED
+  ? "between 30 and 8 days before each yearly renewal, and again between 7 and 3 days before it"
+  : "between 30 and 8 days before each yearly renewal, and again in the 7 days before it";
+/** The monthly promise as shown. */
+export const MONTHLY_REMINDER = REMINDERS_APPROVED
+  ? "We email you a reminder before the last renewal in each six months of your membership, which is usually every sixth one. It arrives between 7 and 3 days before that renewal"
+  : "in the 7 days before a renewal, at least once every six months";

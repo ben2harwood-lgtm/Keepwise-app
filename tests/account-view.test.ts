@@ -39,6 +39,9 @@ import PricingPage from "../app/pricing/page";
 import LibraryHubPage from "../app/library/page";
 import { confirmationFor } from "../lib/notices/job";
 import { claimSignedOff } from "../lib/trust/claims";
+import { CLEARING_WARNING } from "../lib/deletion-copies";
+import { MONTHLY_REMINDER, YEARLY_REMINDER } from "./helpers/switch-state";
+const realSignedOff = claimSignedOff;
 import * as trust from "../lib/trust/claims";
 import AccountPage from "../app/account/page";
 import ReceiptPage from "../app/account/receipt/page";
@@ -211,10 +214,15 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     expect(renderToStaticMarkup(await AccountPage({}))).not.toContain(line);
     signed.mockReturnValue(true);
     const html = renderToStaticMarkup(await AccountPage({}));
-    for (const action of ["/auth/sign-out", "/auth/sign-out-everywhere"]) expect(html).toContain(`<p>${line}</p><form action="${action}" method="post">`);
-    const failed = renderToStaticMarkup(await AccountPage({ searchParams: Promise.resolve({ result: "still-signed-in" }) }));
-    expect(failed.split(`<p>${line}</p><form action="/auth/sign-out-everywhere" method="post">`)).toHaveLength(3);
     signed.mockRestore();
+    // The site-data line is followed by CLM-400-122's warning once that is approved (read when the module loads), and by nothing before.
+    const warning = realSignedOff("CLM-400-122") ? " Clearing a site’s data removes everything KeepWise has saved in that browser profile, including anything saved by someone else who uses it. Save a copy of anything you or they still need first." : "";
+    expect(CLEARING_WARNING).toBe(warning);
+    for (const action of ["/auth/sign-out", "/auth/sign-out-everywhere"]) expect(html).toContain(`<p>${line}${warning}</p><form action="${action}" method="post">`);
+    const again = vi.spyOn(trust, "claimSignedOff").mockReturnValue(true);
+    const failed = renderToStaticMarkup(await AccountPage({ searchParams: Promise.resolve({ result: "still-signed-in" }) }));
+    again.mockRestore();
+    expect(failed.split(`<p>${line}${warning}</p><form action="/auth/sign-out-everywhere" method="post">`)).toHaveLength(3);
   });
   it("identifies the signed-in adult and explains what sign-out leaves on a shared browser", async () => {
     const html = await account();
@@ -1097,7 +1105,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
       payments: [{ ...sub().payments[0], paidAt: start, cancelInfoAt: start, periodEnd: end }] }));
     const html = await account();
     expect(html).toContain(`It renews on ${date} at £99 a year unless you cancel.`);
-    expect(html).toContain(`between 30 and 8 days before each yearly renewal, and again in the 7 days before it`);
+    expect(html).toContain(YEARLY_REMINDER);
   });
   it("states no legal cancellation date while there is no record the details arrived", async () => {
     vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ payments: [{ ...sub().payments[0], cancelInfoAt: null }] }));
@@ -1125,7 +1133,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
   it("never promises the two yearly emails to a monthly member", async () => {
     vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ plan: "family-month" }));
     const html = await account();
-    expect(html).toContain("in the 7 days before a renewal");
+    expect(html).toContain(MONTHLY_REMINDER);
     expect(html).not.toContain("each yearly renewal");
   });
   it("shows the renewal date and price with a one-step cancel, and hides the duplicate one-off card", async () => {

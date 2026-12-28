@@ -1,7 +1,10 @@
+import { claimSignedOff } from "../lib/trust/claims";
+import { SUBSCRIPTION_BILLING_READY } from "../lib/account-release.mjs";
+import { REMINDERS_APPROVED } from "./helpers/switch-state";
 import { createHash } from "node:crypto";
 import { stubSender } from "./helpers/sender-env";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { buyerTag, checkoutConfig, prepareCheckout, databaseCheckoutIo, startNowWording, checkoutOpenNow, checkoutSessionExpiry, START_NOW_DECEMBER, START_NOW_JANUARY, type CheckoutIo, type CheckoutIntent } from "../lib/checkout";
+import { buyerTag, checkoutConfig, prepareCheckout, databaseCheckoutIo, startNowWording, checkoutOpenNow, checkoutSessionExpiry, START_NOW_DECEMBER, START_NOW_JANUARY, START_NOW_VERSIONS, type CheckoutIo, type CheckoutIntent } from "../lib/checkout";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { offer, plans, pricing } from "../lib/pricing";
 import { POST } from "../app/api/billing/checkout/route";
@@ -356,6 +359,13 @@ describe("live checkout waits for subscription billing", () => {
     vi.stubEnv("NODE_ENV", "production"); vi.stubEnv("BILLING_MODE", "live"); vi.stubEnv("STRIPE_SECRET_KEY", "sk_live_fixture");
     vi.mocked(getDb).mockReturnValue(f.db);
     expect(stripeConfig()?.mode).toBe("live");
+    if (SUBSCRIPTION_BILLING_READY) {
+      // Ready: the subscription-billing gate no longer refuses first; the sale goes on to record its intent in the database.
+      // (What the provider step does with this test-mode fixture in live mode is written up separately, not checked here.)
+      expect((await POST(nativePost())).status).toBe(303);
+      expect(f.rpc.mock.calls.map(([name]) => name)[0]).toBe("kws_create_intent");
+      return;
+    }
     expectRefused(await POST(nativePost()));
     expect(vi.mocked(f.db.rpc)).not.toHaveBeenCalled();
     expect(f.fetcher).not.toHaveBeenCalled();
@@ -707,8 +717,11 @@ describe("KW-A9 rehearsal repairs at the checkout route", () => {
     await expect(prepareCheckout("system", f.db as never, other)).rejects.toThrow("checkout_wording");
   });
   it("Astra round 3: 31 December checkouts close at UK midnight, and the last 45 minutes refuse", () => {
-    expect(startNowWording(new Date("2026-12-31T23:59:59Z")).version).toBe(START_NOW_DECEMBER.version);
-    expect(startNowWording(new Date("2027-01-01T00:00:00Z")).version).toBe(START_NOW_JANUARY.version);
+    // The ticks in force: those of 28 December once CLM-400-218 is approved, the earlier pair until then.
+    const [december, january] = claimSignedOff("CLM-400-218") ? ["2026-12-28.1", "2027-01-01.9"] : [START_NOW_DECEMBER.version, START_NOW_JANUARY.version];
+    expect(START_NOW_VERSIONS[december]).toBeTruthy(); expect(START_NOW_VERSIONS[january]).toBeTruthy();
+    expect(startNowWording(new Date("2026-12-31T23:59:59Z")).version).toBe(december);
+    expect(startNowWording(new Date("2027-01-01T00:00:00Z")).version).toBe(january);
     expect(checkoutOpenNow(new Date("2026-12-31T23:14:00Z"))).toBe(true);
     expect(checkoutOpenNow(new Date("2026-12-31T23:16:00Z"))).toBe(false);
     expect(checkoutOpenNow(new Date("2027-01-01T00:00:00Z"))).toBe(true);
@@ -739,7 +752,8 @@ describe("KW-A9 rehearsal repairs at the checkout route", () => {
     } finally { vi.useRealTimers(); }
   });
   it("Astra round 4: Stripe's page states the renewal rule, never a date that can go stale after midnight", () => {
-    expect(renewalSummary()).toBe("Your membership starts on the day you pay. It opens when your confirmation email arrives, or as soon as you save the copy on screen. It renews automatically at £99 a year, 365 days after the day you pay (UK time), unless you cancel. We email you between 30 and 8 days before each renewal, and again in the 7 days before it. Cancel any time from your account page; cancel within 14 days of paying for a full refund.");
+    // The reminder window as approved (CLM-400-215 and 216): "between 7 and 3 days" once signed, "in the 7 days" before.
+    expect(renewalSummary()).toBe(`Your membership starts on the day you pay. It opens when your confirmation email arrives, or as soon as you save the copy on screen. It renews automatically at £99 a year, 365 days after the day you pay (UK time), unless you cancel. We email you between 30 and 8 days before each renewal, and again ${REMINDERS_APPROVED ? "between 7 and 3 days" : "in the 7 days"} before it. Cancel any time from your account page; cancel within 14 days of paying for a full refund.`);
   });
   function delayed(paymentStatus: string, extra: Record<string, unknown> = {}) {
     nativeEnv(); const f = nativeFixture();

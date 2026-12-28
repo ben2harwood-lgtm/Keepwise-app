@@ -1,3 +1,5 @@
+import { SUBSCRIPTION_BILLING_READY } from "../lib/account-release.mjs";
+import { correctionsHeld } from "../lib/opening-holds";
 import { readFileSync } from "node:fs";
 import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -65,14 +67,22 @@ describe("the quiet opening", () => {
     expect(holdingOn(new URL(address).host)).toBe(true);
     for (const value of ["", "off"]) {
       vi.stubEnv("KEEPWISE_HOLDING", value); vi.stubEnv("KEEPWISE_RELEASE", "r1"); vi.stubEnv("APP_URL", address);
-      expect(holdingOn(new URL(address).host), value).toBe(true);
-      expect(holdingOn(null), value).toBe(true);
+      // "off" opens the real site on r1 only once live buying is ready in code and no correction is held (this build is ready).
+      const opens = value === "off" && SUBSCRIPTION_BILLING_READY && correctionsHeld().length === 0;
+      expect(holdingOn(new URL(address).host), value).toBe(!opens);
+      expect(holdingOn(null), value).toBe(!opens);
     }
   });
   it("keeps the real address closed while the sales release can't sell yet", async () => {
     vi.stubEnv("KEEPWISE_HOLDING", "off"); vi.stubEnv("APP_URL", "https://keepwise.uk"); vi.stubEnv("KEEPWISE_RELEASE", "r1");
-    expect(await kind(await visit("/"))).toBe("holding");
-    expect(await kind(await visit("/pricing"))).not.toBe("site");
+    if (SUBSCRIPTION_BILLING_READY && correctionsHeld().length === 0) {
+      // Live buying is ready in code and nothing is held: the sales release opens the real address, pricing included.
+      expect(await kind(await visit("/"))).toBe("site");
+      expect(await kind(await visit("/pricing"))).toBe("site");
+    } else {
+      expect(await kind(await visit("/"))).toBe("holding");
+      expect(await kind(await visit("/pricing"))).not.toBe("site");
+    }
     expect(await kind(await visit("/emergency"))).toBe("site");
     vi.stubEnv("KEEPWISE_RELEASE", "r0m");
     expect(await kind(await visit("/"))).toBe("site");
