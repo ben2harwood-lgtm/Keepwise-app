@@ -108,6 +108,7 @@ export function StorageNotice({ baseSchema, markKept, forgetKept, restoreHref = 
 }) {
   const [view, setView] = useState<View>({ kind: "none" });
   const [busy, setBusy] = useState(false);
+  const [stuck, setStuck] = useState(false);
   useEffect(() => {
     let live = true;
     let round = 0;
@@ -166,8 +167,10 @@ export function StorageNotice({ baseSchema, markKept, forgetKept, restoreHref = 
       // The adult has seen it: the cookie goes, and so does this note. If it can't, the note stays and says so.
       const gone = await forgetCookie(forgetKept);
       setBusy(false);
+      setStuck(!gone);
       if (gone) { setView({ kind: "none" }); notifyReminders(); }
     }}>{W.stop}</button>
+    {stuck && <p>{W.clearCookieLeft}</p>}
   </div>;
   return <div className="no-print" data-storage-notice="tip">
     <p>{W.ifSafari} {W.sevenDays}</p>

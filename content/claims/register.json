@@ -53560,7 +53560,7 @@
       "surfaces": ["/privacy"],
       "kind": "privacy",
       "evidence": "WebKit: webkit.org/?p=10218 (Safari 13.1) deletes script-writable storage \"after seven days of Safari use without user interaction on the site\"; Home Screen web apps \"have their own counter of days of use\". Check note: /mnt/project-files/dashboard/safari-storage-check-2026-12-22.md. Reworded 26 Dec 2026 from the outside check A16 (J01-17 to J01-22).",
-      "scope": "Safari storage notes for signed-in members; shown only once the whole \"storage\" group is approved. Adult-held.",
+      "scope": "Privacy notice, for every account holder. The page doesn't hold it back, so it must be approved before the notice goes live.",
       "owner": "KW-352/storage",
       "status": "pending-ben",
       "withdrawWhen": "WebKit changes the seven-day rule, the cookie changes, or the wording or behaviour changes.",
@@ -53568,7 +53568,7 @@
     },
     {
       "id": "CLM-3886",
-      "wording": "If you turn on plan reminders, a cookie called kw_plan_kept tells us that this browser previously held saved choices for your account. It lasts up to a year and contains none of those choices. This browser also keeps a record that reminders are on, a marker beside your saved choices, and the date a backup was last prepared for your account. We use these with your consent to show backup and recovery reminders. You can turn reminders off at any time. Turning them off, signing out here or clearing everything removes these records. If we can’t remove the cookie, for example because you’re offline, we’ll tell you.",
+      "wording": "If you turn on plan reminders and have saved choices, a cookie called kw_plan_kept tells us that this browser previously held saved choices for your account. It holds a random value and a code linked to your account, but none of those choices. It lasts up to a year. This browser also keeps the date you turned reminders on, a marker beside your saved choices, and the date a backup was last prepared here. Both dates are kept with a coded reference to your account. Reminders stop after a year, and these records are removed the next time you open your library here. We use the cookie and records with your consent to show backup and recovery reminders. You can turn reminders off at any time. Turning them off, signing out here or clearing everything removes the records and the cookie. If you turn reminders off or clear everything and we can’t remove the cookie, for example because you’re offline, we’ll tell you.",
       "sources": [
         "app/privacy/page.tsx"
       ],

@@ -51,6 +51,9 @@ describe("J06-7, J06-8: clearing and leaving", () => {
   it("Clear everything says when the cookie couldn't be removed, and lists reminders when they were on", () => {
     const page = read("components/MemberHousehold.tsx");
     expect(page).toContain("else if (had) left.push(REMINDER_WORDS.clearCookieLeft);");
+    // Only the cookie left (Safari removed the records): a removal that fails still says so, as the privacy notice promises.
+    expect(page).toContain("const had = remindersAvailable() && (reminders || planHereNoted() || cookieHere());");
+    expect(read("components/household/StorageNotice.tsx")).toContain("{stuck && <p>{W.clearCookieLeft}</p>}");
     expect(page).toContain("{reminders && <li>{REMINDER_WORDS.clearItem}</li>}");
   });
   it("sign-out and another adult signing in remove the choice, the marker and the date", () => {

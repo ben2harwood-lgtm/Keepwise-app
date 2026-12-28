@@ -23,7 +23,7 @@ import { KEEP_ANSWERS } from "../lib/first-phone/keep-switch";
 import { MEMBER_CHANGE_EVENT, NotPutBack, SavedChoicesChanged, downloadBackup, isUnreadable, readBackup, readBackupInTurn, restoreBackup, savedState, updateMemberHeld, withHouseholdLock } from "../lib/member/browser";
 import { inTurn } from "../lib/first-phone/lock";
 import { answersBelong } from "../lib/member/first-phone";
-import { dropMarkerHeld, dropRecordsHeld, forgetCookie, notifyReminders, planHereNoted, recordBackupHeld, remindersOn } from "../lib/household/storage-keep";
+import { cookieHere, dropMarkerHeld, dropRecordsHeld, forgetCookie, notifyReminders, planHereNoted, recordBackupHeld, remindersOn } from "../lib/household/storage-keep";
 import { remindersAvailable } from "../lib/household/reminders-open";
 import { REMINDER_WORDS } from "../lib/household/reminder-words";
 import { PlanReminders } from "./household/PlanReminders";
@@ -431,7 +431,7 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept, mar
       // and the page says so if it couldn't (Astra A08 J06-7).
       const left = [...cleared];
       if (scope === "all" && forgetKept) {
-        const had = remindersAvailable() && (reminders || planHereNoted());
+        const had = remindersAvailable() && (reminders || planHereNoted() || cookieHere());
         if (await forgetCookie(forgetKept)) await withHouseholdLock(() => dropMarkerHeld(null, planSaved(schema)));
         else if (had) left.push(REMINDER_WORDS.clearCookieLeft);
         notifyReminders();
