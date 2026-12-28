@@ -4,9 +4,11 @@ import {
   SAVE_FAILED_MESSAGE, printLabel, resetFileSupportForTests, saveFile, saveFromUrl,
 } from "../../lib/files/output";
 
-type Bridge = { fileSupport?: unknown; saveFile?: unknown; print?: unknown; savePdf?: unknown };
+type Bridge = { fileSupport?: unknown; saveFile?: unknown; print?: unknown; savePdf?: unknown; fileTicket?: unknown };
 
 function setup({ app, bridge }: { app: boolean; bridge?: Bridge }) {
+  // The app's one-use ticket for each tap (roll-46 Q01 J01-12): a fixed one unless a test brings its own.
+  if (bridge && !("fileTicket" in bridge)) bridge.fileTicket = async () => ({ ticket: "ticket-1" });
   const attrs = new Map<string, string>(app ? [["data-app", "1"]] : []);
   const documentElement = {
     getAttribute: (name: string) => attrs.get(name) ?? null,
@@ -106,7 +108,7 @@ describe("in the apps", () => {
     const { link } = setup({ app: true, bridge: { fileSupport: async () => ({ save: true, print: true }), saveFile: native } });
     await expect(saveFile({ name: "card.txt", type: "text/plain", data: "Hello £" })).resolves.toBe("shared");
     expect(native).toHaveBeenCalledWith({ name: "card.txt", type: "text/plain", base64: "SGVsbG8gwqM=", // padded
-      page: "https://keepwise.uk/plan", since: expect.any(Number) });
+      ticket: "ticket-1" });
     await saveFile({ name: "backup.2026.JSON", type: "application/json", data: "{}" });
     expect(native).toHaveBeenLastCalledWith(expect.objectContaining({ name: "backup-2026.json" }));
     expect(link.click).not.toHaveBeenCalled();
@@ -236,9 +238,9 @@ describe("a slow file belongs to the page that asked (Astra Q03 J01-12)", () => 
     await expect(pending).resolves.toBe("cancelled");
     expect(native).not.toHaveBeenCalled();
     location.href = "https://keepwise.uk/plan";
-    vi.setSystemTime(5_000);
-    await expect(saveFile({ name: "a.txt", type: "text/plain", data: "x" }, { page: "https://keepwise.uk/plan", since: 4_000 })).resolves.toBe("shared");
-    expect(native).toHaveBeenLastCalledWith(expect.objectContaining({ page: "https://keepwise.uk/plan", since: 4_000 }));
+    await expect(saveFile({ name: "a.txt", type: "text/plain", data: "x" }, { page: "https://keepwise.uk/plan", ticket: Promise.resolve("t-9") })).resolves.toBe("shared");
+    expect(native).toHaveBeenLastCalledWith(expect.objectContaining({ ticket: "t-9" }));
+    expect(JSON.stringify(native.mock.lastCall)).not.toContain("since");
   });
 });
 
@@ -267,7 +269,7 @@ describe("Save as PDF where the app has print off (Astra Q03 J01-4)", () => {
     await expect(printLabel("Print this card")).resolves.toBe(LABEL);
     await expect(printPage()).resolves.toBe("shared");
     expect(print).not.toHaveBeenCalled();
-    expect(savePdf).toHaveBeenCalledWith({ page: "https://keepwise.uk/plan", since: expect.any(Number) });
+    expect(savePdf).toHaveBeenCalledWith({ ticket: "ticket-1" });
     expect(fileDone("shared")).toBe(true);
   });
 
@@ -305,5 +307,37 @@ describe("Save as PDF where the app has print off (Astra Q03 J01-4)", () => {
     await expect(printLabel("Print it")).resolves.toBe("Print it");
     await expect(printPage()).resolves.toBe("started");
     expect(print).toHaveBeenCalled();
+  });
+});
+
+describe("one native ticket per tap (roll-46 Q01 J01-12 and J01-13)", () => {
+  it("asks for the ticket at the tap, before any slow work, and sends only the ticket", async () => {
+    const fileTicket = vi.fn(async () => ({ ticket: "abc" }));
+    const native = vi.fn(async () => ({ outcome: "shared" }));
+    const print = vi.fn(async () => ({ outcome: "opened" }));
+    setup({ app: true, bridge: { fileSupport: async () => ({ save: true, print: true }), saveFile: native, print, fileTicket } });
+    let answer!: (value: unknown) => void;
+    vi.stubGlobal("fetch", vi.fn(() => new Promise((resolve) => { answer = resolve; })));
+    const pending = appSaveClick({ preventDefault: vi.fn(), currentTarget: { getAttribute: () => "/api/account/export" } },
+      "account.json", "application/json");
+    expect(fileTicket).toHaveBeenCalledWith({ page: "https://keepwise.uk/plan" }); // at the tap, before the export arrives
+    answer({ ok: true, redirected: false, headers: { get: () => "application/json" }, blob: async () => new Blob(["{}"], { type: "application/json" }) });
+    await expect(pending).resolves.toBe("shared");
+    expect(native).toHaveBeenCalledWith(expect.objectContaining({ ticket: "abc" }));
+    await expect(printPage()).resolves.toBe("opened");
+    expect(print).toHaveBeenCalledWith({ ticket: "abc" });
+  });
+
+  it("saves and prints nothing without a ticket (an older app, or the page had already changed)", async () => {
+    for (const fileTicket of [undefined, async () => ({}), async () => { throw new Error("unavailable"); }, () => { throw new Error("x"); }]) {
+      resetFileSupportForTests();
+      const native = vi.fn(async () => ({ outcome: "shared" }));
+      const print = vi.fn(async () => ({ outcome: "opened" }));
+      setup({ app: true, bridge: { fileSupport: async () => ({ save: true, print: true }), saveFile: native, print, fileTicket } });
+      await expect(saveFile({ name: "a.txt", type: "text/plain", data: "x" })).resolves.toBe("unavailable");
+      await expect(printPage()).resolves.toBe("unavailable");
+      expect(native).not.toHaveBeenCalled();
+      expect(print).not.toHaveBeenCalled();
+    }
   });
 });

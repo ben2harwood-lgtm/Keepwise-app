@@ -24,9 +24,10 @@ export type FileSupport = { save: boolean; print: boolean; pdf?: boolean; pdfLab
 type Reply = { outcome?: unknown } | undefined;
 type FileBridge = {
   fileSupport?: () => Promise<{ save?: unknown; print?: unknown; pdf?: unknown; pdfLabel?: unknown } | undefined>;
-  saveFile?: (file: { name: string; type: string; base64: string; page: string; since: number }) => Promise<Reply>;
-  print?: () => Promise<Reply>;
-  savePdf?: (origin: { page: string; since: number }) => Promise<Reply>;
+  saveFile?: (file: { name: string; type: string; base64: string; ticket: string }) => Promise<Reply>;
+  print?: (request: { ticket: string }) => Promise<Reply>;
+  savePdf?: (request: { ticket: string }) => Promise<Reply>;
+  fileTicket?: (request: { page: string }) => Promise<{ ticket?: unknown } | undefined>;
 };
 
 const SUPPORT_TIMEOUT_MS = 1500;
@@ -124,13 +125,28 @@ async function toBase64(blob: Blob): Promise<string> {
 }
 
 /**
- * Which page asked, and when (Astra Q03 J01-12). Taken at the tap, so a file prepared slowly can't be saved for a
- * different page: the helper drops it if the page has changed, and the apps refuse it if the household lock came
- * back on since then.
+ * Which page asked (Astra Q03 J01-12, roll-46 Q01 J01-12 and J01-13). Taken at the tap. In the apps it also asks
+ * the native side for a one-use ticket at once: the app ties the ticket to the page on screen at that moment and
+ * cancels it on any navigation (a return to the same address included), a household re-lock or a change of
+ * account. Every save, PDF and print carries it, and the app checks it again before showing a sheet and before
+ * writing, so a slow file or a late print can never land on another page. No clock is involved.
  */
-export type SaveOrigin = { page: string; since: number };
+export type SaveOrigin = { page: string; ticket?: Promise<string | undefined> };
 export function saveOrigin(): SaveOrigin {
-  return { page: typeof window === "undefined" ? "" : window.location.href, since: Date.now() };
+  const page = typeof window === "undefined" ? "" : window.location.href;
+  if (!inStoreApp()) return { page };
+  const native = bridge();
+  if (typeof native?.fileTicket !== "function") return { page, ticket: Promise.resolve(undefined) };
+  let asked: Promise<{ ticket?: unknown } | undefined>;
+  try { asked = native.fileTicket({ page }); } catch { asked = Promise.resolve(undefined); }
+  const ticket = Promise.resolve(asked).then((reply) => (typeof reply?.ticket === "string" && reply.ticket ? reply.ticket : undefined),
+    () => undefined);
+  return { page, ticket };
+}
+
+/** The tap's ticket, or undefined when the app gave none (an older app, or the page had already changed). */
+async function ticketOf(origin: SaveOrigin): Promise<string | undefined> {
+  return origin.ticket ? await origin.ticket : undefined;
 }
 
 /** Saves one file: a browser download, or the app's share or save sheet. Call from a tap or click. */
@@ -147,7 +163,9 @@ export async function saveFile(file: { name: string; type: string; data: string 
     const base64 = await toBase64(blob);
     // The family moved to another page while the file was being prepared: drop it quietly.
     if (window.location.href !== origin.page) return "cancelled";
-    const reply = await native.saveFile({ name: appFileName(file.name), type: file.type, base64, ...origin });
+    const ticket = await ticketOf(origin);
+    if (!ticket) return "unavailable";
+    const reply = await native.saveFile({ name: appFileName(file.name), type: file.type, base64, ticket });
     const outcome = reply?.outcome;
     return outcome === "saved" || outcome === "shared" || outcome === "cancelled" || outcome === "busy" ? outcome : "failed";
   } catch (error) {
@@ -237,7 +255,9 @@ export async function printPage(): Promise<PrintOutcome> {
     announce("");
     let outcome: PrintOutcome;
     try {
-      const reply = await native.savePdf(origin);
+      const ticket = await ticketOf(origin);
+      if (!ticket) throw new Error("unavailable");
+      const reply = await native.savePdf({ ticket });
       outcome = reply?.outcome === "shared" || reply?.outcome === "cancelled" || reply?.outcome === "busy" ? reply.outcome : "failed";
     } catch (error) {
       outcome = rejected(error);
@@ -247,7 +267,9 @@ export async function printPage(): Promise<PrintOutcome> {
   }
   if (!can.print || typeof native?.print !== "function") return "unavailable";
   try {
-    const reply = await native.print();
+    const ticket = await ticketOf(origin);
+    if (!ticket) return "unavailable";
+    const reply = await native.print({ ticket });
     const outcome = reply?.outcome;
     return outcome === "opened" || outcome === "cancelled" || outcome === "busy" ? outcome : "failed";
   } catch (error) {
