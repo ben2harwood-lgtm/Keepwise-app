@@ -9,6 +9,7 @@ import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { foundingDisclosed } from "../../lib/billing/founding";
 import { INTERIM_TRANSFER_WORDS, PRIVACY_VERIFICATION, PROVIDER_WORDS, VERIFIED_HOST } from "../../lib/privacy-verification";
+import { PLAN_REMINDERS } from "../../lib/household/reminders-switch";
 import { PAYMENT_RETENTION } from "../../lib/payment-retention";
 import { approved as groupApproved } from "../../lib/household/copy";
 import { capabilityVisible } from "../../features/_shell/catalogue";
@@ -69,7 +70,7 @@ export default async function PrivacyPage() {
               <p>We answer ordinary questions because we have a legitimate interest in helping you and improving the service. The law also requires us to deal with data protection complaints and requests to use your rights.</p>
               {checked
                 ? <p>Zoho runs our inbox for us. {PRIVACY_VERIFICATION.supportInboxWords} We remove ordinary support messages from our inbox within 12 months of the last message, or sooner if appropriate. We keep messages needed for a complaint or legal claim until that matter is settled. Zoho may keep recovery copies for another 30 days after permanent deletion. Backup copies are removed after three months. Zoho keeps email delivery logs for six months.{accounts && foundingDisclosed() && " Founding Family feedback has its own time limit, above."}</p>
-                : <p>Zoho runs our inbox for us. It may handle your message outside the UK. We remove ordinary support messages from our inbox within 12 months of the last message, or sooner if appropriate. We keep messages needed for a complaint or legal claim until that matter is settled. Zoho may keep backup copies and delivery records for a limited time after that.</p>}
+                : <p>Zoho runs our inbox for us. It may handle your message outside the UK. We remove ordinary support messages from our inbox within 12 months of the last message, or sooner if appropriate. We keep messages needed for a complaint or legal claim until that matter is settled. Zoho may keep backup copies and delivery records for a while after that.</p>}
               <p>If someone tells us about you in a message, we may receive your contact details or information about their concern. We use only what we need to deal with it.</p>
             </section>}
             <section>
@@ -124,7 +125,7 @@ function HostingDetails({ checked }: { checked: boolean }) {
   // The site runs on Cloudflare from its first day, so this is true before our own account checks are finished. It gives the length of
   // time and the safeguards only as Cloudflare publishes them, and the notice stays marked Draft (Astra, 28 December, Q23 J01-1).
   if (!checked) return hostKnown ? <>
-    <p>{legal.hostingProvider} runs this website for us. It receives details such as your internet address, the page requested, the time and technical information about your browser. It uses them to deliver pages and to stop attacks. We can see some security and visit records for a limited time. How long {legal.hostingProvider} keeps its own records depends on what they are needed for, security risks and any legal requirements. Read <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a>.</p>
+    <p>{legal.hostingProvider} runs this website for us. It receives details such as your internet address, the page requested, the time and technical information about your browser. It uses them to deliver pages and to stop attacks. We can see some security and visit records for a while. How long {legal.hostingProvider} keeps its own records depends on what they are needed for, security risks and any legal requirements. Read <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a>.</p>
     <p>{INTERIM_TRANSFER_WORDS}</p>
   </> : <p>We have not yet confirmed who handles request details, how long they are kept or whether they are handled outside the UK.</p>;
   return <>
@@ -266,7 +267,7 @@ function AccountPrivacy({ checked, running, membership, course, email }: { check
         <p>While account deletion is unfinished, we keep a coded receipt, the time and the account reference needed to finish it. When deletion succeeds, we remove the account reference. We keep the coded receipt for up to two days, so that a repeated request can show the result safely.</p>
         <h3>Keeping one adult’s choices apart from another’s</h3>
         <p>To keep one adult’s saved choices apart from another’s, this browser keeps a coded reference to the signed-in account. It is removed or replaced after you sign out here or another account signs in here. If your sign-in simply expires, it stays. When you sign out everywhere, this browser also keeps the time you asked. It removes that when KeepWise next opens here and finds that the sign-out has finished or failed. Clearing KeepWise’s site data removes both. When you sign out everywhere or confirm account deletion, this tab briefly keeps the account reference so we clear the right person’s choices. We remove that temporary reference when the check finishes. If the check is interrupted, it may stay until the tab closes.</p>
-        {storageNotice() && <p>Once you save a plan, one more cookie remembers for up to a year that this browser holds a saved plan for your account, so we can tell you if it disappears. It holds no part of the plan. Signing out removes it, and so does clearing everything saved while you are online.</p>}
+        {PLAN_REMINDERS && storageNotice() && <p>Once you save a plan, one more cookie remembers for up to a year that this browser holds a saved plan for your account, so we can tell you if it disappears. It holds no part of the plan. Signing out removes it. When you clear everything saved while online, we also try to remove this cookie. If that fails, you can remove it in your browser’s site-data settings.</p>}
         <p>We do not use advertising or tracking cookies.</p>
       </section>
       <section>

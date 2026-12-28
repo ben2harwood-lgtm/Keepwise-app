@@ -90,7 +90,7 @@ function FreeTerms({ accounts, membershipProposed, email }: { accounts: boolean;
       </section>}
       {accounts && <section>
         <h2>Closing your account</h2>
-        <p>You can delete your account at any time from your account page. We may close an account that is used to attack the site or harm anyone. Where it is safe to do so, we will explain why we closed the account and how you can ask us to reconsider.</p>
+        <p>You can delete your account at any time from your account page. We may close an account that is used to attack the site or harm anyone. Unless it could put someone at risk, we will explain why we closed the account and how you can ask us to reconsider.</p>
       </section>}
       <section>
         <h2>What {brand.name} is not</h2>

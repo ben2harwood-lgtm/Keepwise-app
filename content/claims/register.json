@@ -45204,7 +45204,7 @@
     },
     {
       "id": "CLM-3886",
-      "wording": "Once you save a plan, one more cookie remembers for up to a year that this browser holds a saved plan for your account, so we can tell you if it disappears. It holds no part of the plan. Signing out removes it, and so does clearing everything saved while you are online.",
+      "wording": "Once you save a plan, one more cookie remembers for up to a year that this browser holds a saved plan for your account, so we can tell you if it disappears. It holds no part of the plan. Signing out removes it. When you clear everything saved while online, we also try to remove this cookie. If that fails, you can remove it in your browser’s site-data settings.",
       "sources": [
         "app/privacy/page.tsx"
       ],
@@ -54759,7 +54759,7 @@
     },
     {
       "id": "CLM-1227-030",
-      "wording": "It uses them to deliver pages and to stop attacks. We can see some security and visit records for a limited time.",
+      "wording": "It uses them to deliver pages and to stop attacks. We can see some security and visit records for a while.",
       "lines": [
         "… runs this website for us. It receives details such as your internet address, the page requested, the time and technical information about your browser.",
         "How long … keeps its own records depends on what they are needed for, security risks and any legal requirements.",
@@ -54796,7 +54796,7 @@
     },
     {
       "id": "CLM-1227-032",
-      "wording": "Zoho runs our inbox for us. It may handle your message outside the UK. We remove ordinary support messages from our inbox within 12 months of the last message, or sooner if appropriate. We keep messages needed for a complaint or legal claim until that matter is settled. Zoho may keep backup copies and delivery records for a limited time after that.",
+      "wording": "Zoho runs our inbox for us. It may handle your message outside the UK. We remove ordinary support messages from our inbox within 12 months of the last message, or sooner if appropriate. We keep messages needed for a complaint or legal claim until that matter is settled. Zoho may keep backup copies and delivery records for a while after that.",
       "sources": [
         "app/privacy/page.tsx"
       ],
@@ -55769,7 +55769,7 @@
     },
     {
       "id": "CLM-8711",
-      "wording": "Where it is safe to do so, we will explain why we closed the account and how you can ask us to reconsider.",
+      "wording": "Unless it could put someone at risk, we will explain why we closed the account and how you can ask us to reconsider.",
       "sources": ["app/terms/page.tsx"],
       "surfaces": ["/terms"],
       "kind": "privacy",
