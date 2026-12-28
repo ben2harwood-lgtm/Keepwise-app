@@ -45,6 +45,19 @@ html[data-app="1"] :is([data-member-box]:has(> [data-kw-buy]), .hero-actions:has
   html[data-app="1"] {
     background: var(--kw-app-wash) fixed;
   }
+  /* The page runs under the status bar (viewport-fit=cover): a strip as tall as the status bar, in the page's own
+     background (light, or Night Forest when dark), keeps scrolled text from showing under the clock. */
+  html[data-app="1"] body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: env(safe-area-inset-top, 0px);
+    background: var(--kw-app-wash) fixed;
+    z-index: 2147483000;
+    pointer-events: none;
+  }
   html[data-app="1"] .kw-home {
     background: var(--kw-app-wash);
   }
