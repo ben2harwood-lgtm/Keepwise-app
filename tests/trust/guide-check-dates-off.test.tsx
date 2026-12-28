@@ -1,0 +1,84 @@
+import React from "react";
+import { renderToStaticMarkup as render } from "react-dom/server";
+import { afterEach, expect, it, vi } from "vitest";
+import Home from "../../app/page";
+import HowItWorksPage from "../../app/how-it-works/page";
+import Trust from "../../app/trust/page";
+import { GuidePage } from "../../components/guides/GuidePage";
+import { MemberGuideChanges } from "../../components/guides/MemberGuideChanges";
+import { SiteFooter } from "../../components/SiteFooter";
+import { contentCheckedOn } from "../../lib/content";
+import * as guides from "../../lib/guides";
+import { GUIDE_CHECK_DATES_OPEN, isLaunchPath } from "../../lib/launch";
+import * as trustClaims from "../../lib/trust/claims";
+import * as freshnessPage from "../../lib/trust/freshness-page";
+import { collectMdx } from "../../scripts/generate-mdx.mjs";
+
+/**
+ * Guide check dates are off for opening on 3 January (Astra roll-20 Q02): no guide shows a confirmed check date
+ * anywhere, and nothing promises one, even with every line signed and a guide carrying a date.
+ */
+
+vi.mock("../../components/Mdx", () => ({ Mdx: () => null }));
+afterEach(() => vi.restoreAllMocks());
+
+const DATED = "2026-12-01";
+const PROMISES = [
+  "We show confirmed check dates and any gaps in our guide list.",
+  "See guide check dates and gaps.",
+  "We show when a review is overdue.",
+  "shows when it was last checked",
+  "Sources checked",
+  "AI checked the product instructions",
+  "No full source check confirmed",
+  "No full source checks are confirmed",
+  "Recent guide checks",
+  "Next source review due",
+  "Our check was due",
+  "See confirmed guide checks and gaps.",
+  "Checked against",
+];
+
+function everythingSigned() {
+  vi.spyOn(trustClaims, "trustPageClaim").mockReturnValue(true);
+  vi.spyOn(trustClaims, "templateClaim").mockReturnValue(true);
+  vi.spyOn(trustClaims, "guideTemplateClaim").mockReturnValue(true);
+  vi.spyOn(trustClaims, "trustClaim").mockReturnValue(true);
+  vi.spyOn(freshnessPage, "freshnessListAvailable").mockReturnValue(true);
+}
+
+it("is off", () => {
+  expect(GUIDE_CHECK_DATES_OPEN).toBe(false);
+  expect(isLaunchPath("/trust/freshness")).toBe(false);
+  expect(freshnessPage.freshnessListAvailable()).toBe(false);
+});
+
+it("records no confirmed date for any guide, at build time or from the generated file", async () => {
+  const { docs } = await collectMdx({ check: true });
+  const guideDocs = docs.filter((d: { data: { type?: string } }) => d.data.type === "guide");
+  expect(guideDocs.length).toBeGreaterThan(30);
+  for (const doc of guideDocs) expect(doc, doc.file).not.toHaveProperty("checkedOn");
+  for (const g of guides.getGuides()) {
+    expect(g.sourcesCheckedOn, g.slug).toBeUndefined();
+    expect(contentCheckedOn(`content/guides/${g.slug}.mdx`), g.slug).toBeUndefined();
+  }
+});
+
+it("shows no check date and makes no promise of one, even with every line signed and a dated guide", async () => {
+  everythingSigned();
+  const guide = { ...guides.getGuides()[0], sourcesCheckedOn: DATED };
+  vi.spyOn(guides, "getGuides").mockReturnValue([guide]);
+  const pages: [string, string][] = [
+    ["guide", render(<GuidePage guide={guide} />)],
+    ["trust", render(<Trust />)],
+    ["footer", render(<SiteFooter />)],
+    ["home", render(<Home />)],
+    ["how it works", render(HowItWorksPage())],
+    ["what's changed", render(<MemberGuideChanges route="/library/whats-changed" showRecent />)],
+    ["what's changing", render(<MemberGuideChanges route="/library/whats-changing" />)],
+  ];
+  for (const [name, html] of pages) {
+    for (const promise of PROMISES) expect(html, `${name}: ${promise}`).not.toContain(promise);
+    expect(html, name).not.toContain(`dateTime="${DATED}"`);
+  }
+});

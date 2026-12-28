@@ -10,6 +10,7 @@ import { brand } from "../lib/brand";
 import { offer } from "../lib/offer";
 import { firstPhoneQuestion, showHomeEntries } from "../lib/home-entries";
 import { salesShown } from "../lib/release";
+import { GUIDE_CHECK_DATES_OPEN } from "../lib/launch";
 import { servedPath, showMembershipToday } from "../components/marketing/served";
 import { FullOffer, WhyNow } from "../components/marketing/Sections";
 
@@ -245,7 +246,8 @@ export default function HomePage() {
             </div>
             <div className="kw-home-trust">
               <div><h3>Your data</h3><p>{offer.data}</p></div>
-              <div><h3>Sourced and dated</h3><p>Every step links to its source and shows when it was last checked. When something changes, we correct it and say so.</p></div>
+              {/* Promises check dates, so it waits while guide check dates are off (lib/launch.ts). */}
+              {GUIDE_CHECK_DATES_OPEN && <div><h3>Sourced and dated</h3><p>Every step links to its source and shows when it was last checked. When something changes, we correct it and say so.</p></div>}
               <div><h3>What it isn&apos;t</h3><p>{offer.isnt}</p></div>
             </div>
             {about && <p className="kw-home-fine"><Link href={about}>Who is behind KeepWise</Link></p>}

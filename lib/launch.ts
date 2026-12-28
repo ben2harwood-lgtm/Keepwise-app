@@ -38,6 +38,15 @@ export const CHECKER_PATH = "/library/check";
 export const FRESHNESS_OPEN = false;
 export const FRESHNESS_PATH = "/trust/freshness";
 
+/**
+ * Confirmed guide check dates (lib/trust/source-review.ts) are off for opening on 3 January (Astra roll-20 Q02): while
+ * this is false the build records no confirmed date for any guide (scripts/generate-mdx.mjs), lib/content.ts returns
+ * none even from an older generated file, and nothing that shows a check date, a check gap or the check list, or
+ * promises them, renders (guide page, member what's-changed pages, trust page, footer, home and how-it-works). Flip
+ * to true in its own commit once the review records and their checker have passed Astra again and Ben agrees.
+ */
+export const GUIDE_CHECK_DATES_OPEN: boolean = false;
+
 /** The on-device screenshot reader's own files, served from public/ocr. Listed by name, nothing else under /ocr. */
 export const OCR_ASSETS: readonly string[] = [
   "/ocr/worker.min.js", "/ocr/tesseract-core-relaxedsimd-lstm.wasm.js", "/ocr/tesseract-core-simd-lstm.wasm.js",
@@ -51,7 +60,7 @@ export function isLaunchPath(pathname: string): boolean {
   if (path === CHECKER_PATH || path.startsWith(`${CHECKER_PATH}/`) || OCR_ASSETS.includes(path)) {
     return CHECKER_OPEN; // the checker and its screenshot reader (scripts/check-anything/copy-ocr.mjs) open together
   }
-  if (path === FRESHNESS_PATH) return FRESHNESS_OPEN;
+  if (path === FRESHNESS_PATH) return FRESHNESS_OPEN && GUIDE_CHECK_DATES_OPEN; // a list of guide check dates
   if (/^\/fonts\/[a-z0-9-]+\.woff2$/.test(path)) return true; // Version B type (public/fonts)
   if (/^\/images\/[a-z0-9-]+\/[a-z0-9-]+\.(webp|jpg|png)$/.test(path)) return true; // design pictures (public/images)
   if (!/^\/[a-zA-Z0-9/_-]*$/.test(path)) return false;

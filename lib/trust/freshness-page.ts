@@ -18,7 +18,7 @@ export function freshnessPageReady(): boolean {
   return FRESHNESS_PAGE_CLAIMS.every((id) => claimSignedOff(id));
 }
 
-import { FRESHNESS_OPEN } from "../launch";
+import { FRESHNESS_OPEN, GUIDE_CHECK_DATES_OPEN } from "../launch";
 export { FRESHNESS_PATH } from "../launch";
 
 /**
@@ -26,5 +26,6 @@ export { FRESHNESS_PATH } from "../launch";
  * that promises the list, or links to it, shows only then (Astra R21, J01-4).
  */
 export function freshnessListAvailable(): boolean {
-  return FRESHNESS_OPEN && freshnessPageReady();
+  // The list is of guide check dates, so it is closed while those are off (Astra roll-20 Q02).
+  return FRESHNESS_OPEN && GUIDE_CHECK_DATES_OPEN && freshnessPageReady();
 }

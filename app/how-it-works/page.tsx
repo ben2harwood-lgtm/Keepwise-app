@@ -12,6 +12,7 @@ import { displayItems, servedPath } from "../../components/marketing/served";
 import { brand } from "../../lib/brand";
 import { offer } from "../../lib/offer";
 import { salesShown } from "../../lib/release";
+import { GUIDE_CHECK_DATES_OPEN } from "../../lib/launch";
 
 export const metadata: Metadata = {
   ...searchMetadata("/how-it-works"),
@@ -111,7 +112,8 @@ export default function HowItWorksPage() {
             </div>
             <div className="kw-home-trust">
               <div><h3>Your data</h3><p>{offer.data}</p></div>
-              <div><h3>Sourced and dated</h3><p>Every step links to its source and shows when it was last checked. When something changes, we correct it and say so.</p></div>
+              {/* Promises check dates, so it waits while guide check dates are off (lib/launch.ts). */}
+              {GUIDE_CHECK_DATES_OPEN && <div><h3>Sourced and dated</h3><p>Every step links to its source and shows when it was last checked. When something changes, we correct it and say so.</p></div>}
               <div><h3>What it isn&apos;t</h3><p>{offer.isnt}</p></div>
             </div>
           </div>

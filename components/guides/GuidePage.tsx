@@ -11,6 +11,7 @@ import { RecheckReminder } from "../notices/RecheckReminder";
 import { guideArea, guideTabTitle, type Guide } from "../../lib/guides";
 import { Research } from "../trust/Research";
 import { guideTemplateClaim } from "../../lib/trust/claims";
+import { GUIDE_CHECK_DATES_OPEN } from "../../lib/launch";
 import { WhyWeAdvise } from "../trust/WhyWeAdvise";
 import { TwoPhoneTest } from "./TwoPhoneTest";
 import { WatchedDevice } from "../safety/WatchedDevice";
@@ -83,7 +84,7 @@ export function GuidePage({ guide, showFreshness }: { guide: Guide; showFreshnes
               ) : (
                 <>
                   {/* "Checked against" only after a recorded full check; a single consulted date is not a full check. */}
-                  <SourceList heading={recordedDay(guide.sourcesCheckedOn) ? "Checked against" : "Sources consulted"}
+                  <SourceList heading={GUIDE_CHECK_DATES_OPEN && recordedDay(guide.sourcesCheckedOn) ? "Checked against" : "Sources consulted"}
                     links={guide.sourceLinks.filter((s) => recordedDay(s.consultedOn))} />
                   <SourceList heading="Further reading" links={guide.sourceLinks.filter((s) => !recordedDay(s.consultedOn))} />
                 </>
@@ -110,10 +111,11 @@ export function GuidePage({ guide, showFreshness }: { guide: Guide; showFreshnes
           {recordedDay(guide.updatedAt) && guideTemplateClaim("Updated [date]", guide.slug) && (
             <p className={styles.note}>Updated <time dateTime={guide.updatedAt}>{checkedLabel(guide.updatedAt)}</time></p>
           )}
-          {recordedDay(guide.sourcesCheckedOn) && guideTemplateClaim(CHECKED, guide.slug) && (
+          {/* Off for opening (lib/launch.ts): neither a check date nor the line saying there is none. */}
+          {GUIDE_CHECK_DATES_OPEN && recordedDay(guide.sourcesCheckedOn) && guideTemplateClaim(CHECKED, guide.slug) && (
             <p className={styles.note}>AI checked the product instructions against official sources on <time dateTime={guide.sourcesCheckedOn}>{checkedLabel(guide.sourcesCheckedOn!)}</time>.</p>
           )}
-          {!recordedDay(guide.sourcesCheckedOn) && guideTemplateClaim(UNCONFIRMED, guide.slug) && (
+          {GUIDE_CHECK_DATES_OPEN && !recordedDay(guide.sourcesCheckedOn) && guideTemplateClaim(UNCONFIRMED, guide.slug) && (
             <p className={styles.note}>{UNCONFIRMED}</p>
           )}
           <Research surface="/guides/[slug]" />

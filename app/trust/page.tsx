@@ -6,6 +6,7 @@ import { Research } from "../../components/trust/Research";
 import { TrustShell } from "../../components/trust/TrustShell";
 import { claimSignedOff, trustPageClaim } from "../../lib/trust/claims";
 import { freshnessListAvailable } from "../../lib/trust/freshness-page";
+import { GUIDE_CHECK_DATES_OPEN } from "../../lib/launch";
 import { salesShown, servedPath } from "../../lib/release";
 import { brand } from "../../lib/brand";
 import { urgentLine } from "../../lib/safety/line-fixes";
@@ -43,10 +44,12 @@ const NO_LIST = "The guide check list is not available yet.";
 function currentAnswers() {
   // The list must really be open before anything promises it or links to it (Astra R21, J01-4).
   const list = freshnessListAvailable();
-  const shown = list && trustPageClaim("CLM-7492", SHOWN);
+  // Guide check dates are off for opening (lib/launch.ts): nothing here promises them, the list or its gaps.
+  const dates = GUIDE_CHECK_DATES_OPEN;
+  const shown = dates && list && trustPageClaim("CLM-7492", SHOWN);
   const windows = trustPageClaim("CLM-7493", EDIT) && trustPageClaim("CLM-7495", WINDOWS);
-  const overdue = list && windows && trustPageClaim("CLM-433-004", OVERDUE);
-  const gaps = list && trustPageClaim("CLM-7488", SEE_GAPS);
+  const overdue = dates && list && windows && trustPageClaim("CLM-433-004", OVERDUE);
+  const gaps = dates && list && trustPageClaim("CLM-7488", SEE_GAPS);
   const noList = !list && trustPageClaim("CLM-433-013", NO_LIST);
   return { shown, windows, overdue, gaps, noList, any: shown || windows || gaps || noList };
 }
