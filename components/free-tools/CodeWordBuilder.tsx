@@ -8,7 +8,7 @@ import styles from "./FreeTools.module.css";
 import { PrintButton } from "./PrintButton";
 import { printPage } from "../../lib/files/output";
 import { forgetOnLeave } from "../../features/library-search/ui/forget";
-import { CODE_WORD_FIXES as FIX, HELD_BANK, LANDLINE, SIGNED_999 } from "../../lib/free-tools/code-word-fixes";
+import { CODE_WORD_FIXES as FIX, HELD_BANK, CODE_WORD_LANDLINE as LANDLINE, SIGNED_999 } from "../../lib/free-tools/code-word-fixes";
 
 /**
  * Family code word and callback card (signature moment 1, free, no account).

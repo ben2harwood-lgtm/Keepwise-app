@@ -54,6 +54,12 @@ export const CODE_WORD_FIXES = {
     callBack: "Use a different phone line if you can. On the same landline, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes after hanging up. Call the person on their usual number.",
   },
   /**
+   * Everywhere the corrected page and cards used Ben's signed landline line (LANDLINE, CLM-3635): Astra roll-41 Q01 J01-1
+   * (W1.7), her words, so the line is checked by ringing someone else, not the person whose voice may have been copied.
+   * LANDLINE itself is unchanged for the other pages that use it.
+   */
+  LINE_CHECK: "Use a different phone line if you can. If you use the same landline, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes after hanging up. The scammer may still be connected.",
+  /**
    * Both cards, after the line check and before the callback (Astra Q03 J01-3). Astra roll-39 Q01 J01-4 (W1.5), her words,
    * except "as soon as you can do so safely", which is shared words item 9's "as soon as you can do that without risk".
    */
@@ -147,3 +153,6 @@ export const CODE_WORD_FIXES = {
    */
   PASSWORD_OR_CODE: "Gave away a password or a sign-in code? If you can still get in, change the password if there is one, then sign out all other devices. If you can't, start the service's own account recovery now. Type its address yourself. If you used that password anywhere else, change it there too.",
 } as const;
+
+/** The corrected /code-word's landline line (CLM-422-488), in place of LANDLINE there (Astra roll-41 Q01 J01-1). */
+export const CODE_WORD_LANDLINE = CODE_WORD_FIXES.LINE_CHECK;

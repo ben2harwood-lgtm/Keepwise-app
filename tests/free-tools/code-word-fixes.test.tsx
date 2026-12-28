@@ -101,7 +101,7 @@ describe("family code word: Astra B35 and B36", () => {
   });
 
   it("puts what to do now first, before any step, once open: 999, the line, the bank, the callback, then 101 (Astra Q03)", async () => {
-    const { CODE_WORD_FIXES: FIX, LANDLINE, BANK } = await import("../../lib/free-tools/code-word-fixes");
+    const { CODE_WORD_FIXES: FIX, CODE_WORD_LANDLINE: LANDLINE, BANK } = await import("../../lib/free-tools/code-word-fixes");
     const text = await page(false);
     const step1 = text.indexOf("Choose your word together, out loud");
     // 999 (a crime happening now and someone coming to collect included), hang up and the line check, the watching
@@ -131,7 +131,7 @@ describe("family code word: Astra B35 and B36", () => {
   });
 
   it("puts Ben's landline line before every callback once open, and never changes the shared rule (R41 J01-8)", async () => {
-    const { CODE_WORD_FIXES: FIX, LANDLINE } = await import("../../lib/free-tools/code-word-fixes");
+    const { CODE_WORD_FIXES: FIX, CODE_WORD_LANDLINE: LANDLINE } = await import("../../lib/free-tools/code-word-fixes");
     const { CALLBACK_RULE } = await import("../../components/free-tools/CallbackCard");
     const text = `${await page(false)} ${await answers(false)}`;
     // Each sentence that tells someone to call back, outside the cards' own ordered steps, has the landline line just before it.
@@ -158,6 +158,13 @@ describe("family code word: Astra B35 and B36", () => {
 
   it("uses the reviewer's words exactly (R39 J01-4, J01-5 and J01-2; shared words part 3 and 4)", async () => {
     const { CODE_WORD_FIXES: FIX } = await import("../../lib/free-tools/code-word-fixes");
+    // Astra roll-41 Q01 J01-1 (W1.7), her words, in place of Ben's signed landline line on the corrected page and cards only.
+    const { CODE_WORD_LANDLINE, LANDLINE: SIGNED_LANDLINE } = await import("../../lib/free-tools/code-word-fixes");
+    expect(CODE_WORD_LANDLINE).toBe("Use a different phone line if you can. If you use the same landline, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes after hanging up. The scammer may still be connected.");
+    expect(SIGNED_LANDLINE).toBe("Use a different phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to the scammer.");
+    const open = `${await page(false)} ${await answers(false)} ${parsePage(await builder(true)).text}`;
+    expect(open).not.toContain(SIGNED_LANDLINE);
+    expect(open.split(CODE_WORD_LANDLINE).length).toBeGreaterThan(5);
     // Astra roll-39 Q01 J01-1 and J01-2, her words; the cards keep shared words item 2 without its 101 sentence.
     expect(FIX.EMERGENCY.now).toBe("Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened.");
     expect(FIX.EMERGENCY.collectPage).toBe("If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don't hand anything over. If the scam is still happening and it isn't an emergency, call the police on 101.");
@@ -184,7 +191,7 @@ describe("family code word: Astra B35 and B36", () => {
     expect(text).not.toContain("call straight back");
     expect(text).not.toContain("school office");
     // Step 1 says hang up first, then the landline check, then call (R41 J01-8).
-    const { LANDLINE } = await import("../../lib/free-tools/code-word-fixes");
+    const { CODE_WORD_LANDLINE: LANDLINE } = await import("../../lib/free-tools/code-word-fixes");
     expect(text.split(`${FIX.HANG_UP_FIRST.lead} ${LANDLINE} ${FIX.HANG_UP_FIRST.rest}`)).toHaveLength(2);
   });
 
@@ -195,7 +202,7 @@ describe("family code word: Astra B35 and B36", () => {
     expect(held).not.toContain("A real emergency survives a callback");
     expect(held).toContain(SIGNED_999);
     const open = await answers(false);
-    const { LANDLINE } = await import("../../lib/free-tools/code-word-fixes");
+    const { CODE_WORD_LANDLINE: LANDLINE } = await import("../../lib/free-tools/code-word-fixes");
     // 999 first in every answer, then hang up, the landline check and only then the callback (Astra Q18 J01-1).
     expect(open).toContain(`${FIX.RIGHT_LABEL} ${SIGNED_999} ${FIX.RIGHT_WHY} ${LANDLINE} ${FIX.NO_ANSWER}`);
     expect(open).toContain(`${SIGNED_999} ${FIX.WORD_WHY.lead} ${LANDLINE} ${FIX.WORD_WHY.callBack}`);
@@ -209,11 +216,11 @@ describe("family code word: Astra B35 and B36", () => {
   it("says who to tell when someone at home is the danger, and never to share a code", async () => {
     const { CODE_WORD_FIXES: FIX } = await import("../../lib/free-tools/code-word-fixes");
     const text = await page(false);
-    for (const line of [`${FIX.MESSAGE.lead} ${(await import("../../lib/free-tools/code-word-fixes")).LANDLINE} ${FIX.MESSAGE.callBack}`, FIX.TELL, FIX.AFRAID, FIX.CHILDLINE, FIX.PRACTISE, FIX.PRIVATELY, FIX.REMEMBER, FIX.WATCHING]) expect(text).toContain(line);
+    for (const line of [`${FIX.MESSAGE.lead} ${(await import("../../lib/free-tools/code-word-fixes")).CODE_WORD_LANDLINE} ${FIX.MESSAGE.callBack}`, FIX.TELL, FIX.AFRAID, FIX.CHILDLINE, FIX.PRACTISE, FIX.PRIVATELY, FIX.REMEMBER, FIX.WATCHING]) expect(text).toContain(line);
   });
 
   it("warns before the first box, and gives both cards the same five short steps in order, with no 101 (Astra Q03)", async () => {
-    const { CODE_WORD_FIXES: FIX, LANDLINE } = await import("../../lib/free-tools/code-word-fixes");
+    const { CODE_WORD_FIXES: FIX, CODE_WORD_LANDLINE: LANDLINE } = await import("../../lib/free-tools/code-word-fixes");
     const html = await builder(true);
     expect(html.indexOf(FIX.CARDS_SEEN.replace(/'/g, "&#x27;"))).toBeLessThan(html.indexOf("<input"));
     const wallet = cardText(html, "Wallet card preview");
@@ -320,7 +327,7 @@ describe("family code word: Astra B35 and B36", () => {
   });
 
   it("puts Ben's landline line above the bank on the wallet card too, in the tighter print layout", async () => {
-    const { LANDLINE, CODE_WORD_FIXES: FIX } = await import("../../lib/free-tools/code-word-fixes");
+    const { CODE_WORD_LANDLINE: LANDLINE, CODE_WORD_FIXES: FIX } = await import("../../lib/free-tools/code-word-fixes");
     vi.resetModules();
     const { CodeWordBuilder } = await import("../../components/free-tools/CodeWordBuilder");
     const wallet = (html: string) => parsePage(html.split('aria-label="Wallet card preview"')[1].split("</div><p")[0]).text.replace(/\s+/g, " ");

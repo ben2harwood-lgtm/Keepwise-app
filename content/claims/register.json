@@ -51302,6 +51302,22 @@
       "withdrawWhen": "Astra's recheck or Ben changes the line, or the page gains numbering data for other countries."
     },
     {
+      "id": "CLM-422-488",
+      "wording": "Use a different phone line if you can. If you use the same landline, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes after hanging up. The scammer may still be connected.",
+      "sources": [
+        "lib/free-tools/code-word-fixes.ts"
+      ],
+      "surfaces": [
+        "/code-word"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra roll-41 Q01 J01-1 (W1.7), her words exactly. Replaces Ben's signed landline line CLM-3635 on /code-word (corrected version only: the box above step 1, step 1, step 2, both cards, the practice answers and It works both ways), because ringing someone whose voice you know could mean ringing the very person whose voice was copied (Police Scotland voice cloning scams; Virgin Media O2 scams advice; Age UK phone scams). It needs Ben's signature again. CLM-3635 and the LANDLINE constant are unchanged for the other pages that use them. FIX.LINE_CHECK and CODE_WORD_LANDLINE in lib/free-tools/code-word-fixes.ts. Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line; the corrected version is the one that opens. Read 28 Dec 2026.",
+      "scope": "Corrected /code-word, everywhere it used CLM-3635. Held.",
+      "owner": "KW-tools/code-word",
+      "status": "pending-ben",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
       "id": "CLM-413-005",
       "wording": "You're offline. Your answers are still here. When you're back online, tap the last button again to see your plan.",
       "sources": [

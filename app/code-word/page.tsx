@@ -9,7 +9,7 @@ import { SiteFooter } from "../../components/SiteFooter";
 import { CodeWordBuilder } from "../../components/free-tools/CodeWordBuilder";
 import { TryIt } from "../../components/free-tools/TryIt";
 import { WhatNext } from "../../components/free-tools/WhatNext";
-import { BANK, CODE_WORD_FIXES as FIX, LANDLINE, SIGNED_999, codeWordFixesHeld } from "../../lib/free-tools/code-word-fixes";
+import { BANK, CODE_WORD_FIXES as FIX, CODE_WORD_LANDLINE as LANDLINE, SIGNED_999, codeWordFixesHeld } from "../../lib/free-tools/code-word-fixes";
 import styles from "../../components/free-tools/FreeTools.module.css";
 
 export const metadata: Metadata = {
