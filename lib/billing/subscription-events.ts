@@ -465,7 +465,7 @@ export async function voidOpenInvoices(config: StripeConfig, id: string, fetcher
 interface SubscriptionCharge { paymentId: string; amount: number; created: string; refunded: number; waiting?: true }
 
 /** Past this many payments, reading each one alone would take more requests than a Worker may make in one go. */
-const READ_ALONE = 8;
+const READ_ALONE = 3;
 
 /** The first full refund and the remaining payments on the subscription, from Stripe's own record. */
 async function subscriptionCharges(id: string, config: StripeConfig, fetcher: typeof fetch, renewalsAfter?: string) {
