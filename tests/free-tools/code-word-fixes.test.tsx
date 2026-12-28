@@ -329,3 +329,10 @@ describe("family code word: Astra B35 and B36", () => {
     }
   });
 });
+
+describe("Astra roll-24 Q02 W1.5 (CLM-422-474)", () => {
+  it("doesn't assume the account has a password", async () => {
+    const { CODE_WORD_FIXES: FIX } = await import("../../lib/free-tools/code-word-fixes");
+    expect(FIX.PASSWORD_OR_CODE).toBe("Gave away a password or a sign-in code? If you can still get in, change the password if there is one, then sign out all other devices. If you can't, start the service's own account recovery now. Type its address yourself. If you used that password anywhere else, change it there too.");
+  });
+});

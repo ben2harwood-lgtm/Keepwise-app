@@ -123,5 +123,5 @@ export const CODE_WORD_FIXES = {
    * After the watching question: a password or a sign-in code given away (Astra Q18 J01-3). Ben's approved sign-in code
    * line (CLM-8313, SIGN_IN_CODE), widened to a password, and the NCSC's step for a password used anywhere else.
    */
-  PASSWORD_OR_CODE: "Gave away a password or a sign-in code? If you can still get in, change the password and sign out all other devices. If you can't, start the service's own account recovery now. Type its address yourself. If you used that password anywhere else, change it there too.",
+  PASSWORD_OR_CODE: "Gave away a password or a sign-in code? If you can still get in, change the password if there is one, then sign out all other devices. If you can't, start the service's own account recovery now. Type its address yourself. If you used that password anywhere else, change it there too.",
 } as const;
