@@ -41,7 +41,7 @@ test("StoreKit 2 only: no third-party SDK, no analytics, Apple's own manage shee
   assert.doesNotMatch(plugin, /SKPaymentQueue|RevenueCat|Analytics|URLSession/);
 });
 
-test("the StoreKit test file holds the three placeholder products, marked test-only, with no intro offers", () => {
+test("the StoreKit test file holds the three placeholder products, marked test-only, at the planned web prices, with no intro offers", () => {
   const storekit = JSON.parse(source("ios/App/App/Products.storekit"));
   const subs = storekit.subscriptionGroups.flatMap(group => group.subscriptions);
   assert.equal(storekit.subscriptionGroups.length, 1);
@@ -52,8 +52,15 @@ test("the StoreKit test file holds the three placeholder products, marked test-o
     assert.match(sub.localizations[0].description, /^TEST ONLY/);
     assert.equal(sub.introductoryOffer, null);
   }
-  // Not shipped in the app bundle: a project reference only, no Resources entry.
-  assert.doesNotMatch(project, /Products\.storekit in Resources/);
+  // The planned web prices (lib/pricing.ts); the Apple prices themselves still wait for approval.
+  assert.deepEqual(Object.fromEntries(subs.map(sub => [sub.productID, sub.displayPrice])),
+    { "uk.keepwise.family.monthly": "11.00", "uk.keepwise.family.yearly": "99.00", "uk.keepwise.familyplus.yearly": "199.00" });
+  // Not shipped in the app bundle: only the AppTests target (StoreKitTest) bundles it.
+  const appResources = project.match(/504EC3021FED79650016851F \/\* Resources \*\/ = \{[\s\S]*?\};/)[0];
+  const testResources = project.match(/0EA58DB936FF9D33BCB7E8EA \/\* Resources \*\/ = \{[\s\S]*?\};/)[0];
+  assert.doesNotMatch(appResources, /Products\.storekit/);
+  assert.match(testResources, /Products\.storekit in Resources/);
+  assert.equal(count(project, /Products\.storekit in Resources \*\/,/g), 1);
 });
 
 test("KWAppleIAP is off by default: plugin not registered, every method rejects, no listener starts", () => {
