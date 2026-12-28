@@ -54,6 +54,11 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         return true
     }
 
+    /// Q02 J01-1: the account changed, so a widget tap still waiting for the web view is dropped.
+    static func dropWaitingWidget() {
+        pendingWidgetPage = nil
+    }
+
     private func openPendingWidget() {
         guard ready, let page = Self.pendingWidgetPage else { return }
         Self.pendingWidgetPage = nil
@@ -683,6 +688,8 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
         var target = URLComponents(url: bridge.config.appStartServerURL.appendingPathComponent(parts[0]), resolvingAgainstBaseURL: false)
         target?.fragment = parts.count > 1 ? parts[1] : nil
         guard let url = target?.url else { return }
+        // J01-12: a widget tap replaces the page, so the file generation moves at once.
+        moved()
         supersedeQueuedLock()
         webView.load(URLRequest(url: url))
     }
@@ -817,6 +824,7 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
         moved()
         FileSheets.shared.closeForLock?()
         KeepWiseBridgeViewController.current?.dropWaitingShare()
+        KeepWiseBridgeViewController.dropWaitingWidget()
         UserDefaults.standard.removeObject(forKey: "kw.planSaved")
         CourseResume.save(0)
         UserDefaults.standard.removeObject(forKey: preference)

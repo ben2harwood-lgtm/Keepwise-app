@@ -50,8 +50,11 @@ Turning the setting off or back on requires device authentication.
   iOS: WKHTTPCookieStoreObserver, reading only HttpOnly cookies with path "/" on the configured site host; a site
   page is shown only after the cookies its response set have been read (so a sign-in that redirects to a protected
   page meets the lock), and again on return to the app. Android: CookieManager, read on each page start, page
-  finish, in-page address change, navigation decision and return to the app (it can't see cookie flags). Widgets aren't on this branch; their hand-overs need the same drop
-  when they merge.
+  finish, in-page address change, navigation decision and return to the app (it can't see cookie flags).
+  A widget tap still on its way is dropped too, with its cover (Android
+  widgetPage; iPhone the widget page waiting for the web view), and every widget tap moves the file generation.
+  On Android the widget cover, a cover waiting for a page to draw and the safe Home screen all count as covered for
+  every file ticket, save, Save as PDF and print check.
 - The bundled family card requires a fresh unlock, even with the plan lock off. It shows the callback
   rule from `components/free-tools/CallbackCard.tsx` and links online to the existing tool. The family
   chooses its word aloud. There is no saved word in the household record or the website tool.

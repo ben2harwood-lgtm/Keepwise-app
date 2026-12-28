@@ -557,6 +557,8 @@ public class StoreRulesPlugin extends Plugin {
      * before onResume. The page about to load decides the lock, not the protected page still on screen (CLM-8810).
      */
     void openFromWidget(String page) {
+        // J01-12: a widget tap replaces the page, so the file generation moves at once.
+        moved();
         String target = local(page);
         int tap = ++widgetTap;
         widgetPage = target;
@@ -672,8 +674,8 @@ public class StoreRulesPlugin extends Plugin {
      * Q02 J01-1: someone signed in, signed out or another adult signed in. Everything that belonged to the last one
      * stops at once: the household re-locks, an unlock prompt is cancelled, file tickets and print drawing are
      * dropped, a share waiting for the checker is dropped, the account's preferences are cleared (plan saved, course
-     * resume, and the lock-off choice goes back to on), and a protected page on screen is covered and replaced by
-     * Home with no Back history.
+     * resume, and the lock-off choice goes back to on), a widget tap still on its way and its cover are dropped, and
+     * a protected page on screen is covered and replaced by Home (shown once drawn) with no Back history.
      */
     private void accountChanged() {
         session.unlocked = false;
@@ -681,6 +683,10 @@ public class StoreRulesPlugin extends Plugin {
         moved();
         MainActivity activity = (MainActivity) getActivity();
         activity.dropWaitingShare();
+        // A widget's page still on its way: its retries and pending load stop, and its cover comes off below.
+        widgetTap++;
+        widgetPage = null;
+        widgetFrom = null;
         prefs().edit().remove(PLAN_SAVED).remove(COURSE).apply();
         // The folder the last adult chose for saves: the next adult picks their own.
         String folder = prefs().getString(SAVE_FOLDER, null);
@@ -688,12 +694,17 @@ public class StoreRulesPlugin extends Plugin {
         activity.getPreferences(Context.MODE_PRIVATE).edit().remove("lockDisabled").apply();
         WebView web = view();
         if (HouseholdLock.requiresUnlock(web.getUrl())) {
+            freshHome = true;
             web.setVisibility(View.INVISIBLE);
             supersedeQueuedLock();
-            freshHome = true;
-            web.post(() -> web.loadUrl(local("index.html")));
+            // Covered until Home is drawn; if it never is, Home again, then the native safe screen (J01-2). Posted:
+            // this can run inside a navigation decision (shouldOverrideLoad).
+            web.post(this::openSafeHome);
         } else {
+            coveredUntilDrawn = false;
+            drawWait++;
             web.post(web::clearHistory);
+            if (!away) showUnlessLocked();
         }
     }
 
@@ -857,9 +868,15 @@ public class StoreRulesPlugin extends Plugin {
             !getBridge().getConfig().isUsingLegacyBridge();
     }
 
-    /** J08-3: the app is covered, the lock screen is up or on its way, or a locked page is on screen. UI thread. */
+    /**
+     * J08-3: the app is covered, the lock screen is up or on its way, or a locked page is on screen. UI thread. Every
+     * file call (fileTicket, saveFile, savePdf, print) and each later check before a picker, sheet, write or drawing
+     * goes through filesAllowed(), so the widget cover blocks all of them.
+     */
     private boolean filesBlocked() {
-        return away || awaitingLockPage || prompt != null || view().getVisibility() != View.VISIBLE || lockedHere();
+        return away || awaitingLockPage || prompt != null || view().getVisibility() != View.VISIBLE || lockedHere() ||
+            // Covered for a widget's page, a page replacing a locked one, or the safe Home: covered counts as covered.
+            widgetPage != null || coveredUntilDrawn || safeScreen != null;
     }
 
     /** J08-10: the device has the printing feature and its print service. */

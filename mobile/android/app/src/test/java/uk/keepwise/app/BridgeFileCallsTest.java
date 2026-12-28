@@ -170,4 +170,26 @@ public class BridgeFileCallsTest {
         Intent[] picker = { null };
         assertTrue("the folder picker opened", waitFor(() -> (picker[0] = screen.getNextStartedActivity()) != null));
     }
+
+    @Test
+    public void aWidgetTapRefusesTheTicketAndItsCoverBlocksFiles() throws Exception {
+        MainActivity activity = Robolectric.buildActivity(MainActivity.class).setup().get();
+        Bridge bridge = activity.getBridge();
+        MessageHandler handler = handler(bridge);
+        WebView view = bridge.getWebView();
+        view.loadUrl(PAGE);
+        shadowOf(Looper.getMainLooper()).idle();
+        ShadowWebView web = shadowOf(view);
+        ShadowActivity screen = shadowOf(activity);
+        String old = ticket(handler, web, "ticket-5");
+        // A widget tap: the generation moves and the widget's cover goes up while its page is on its way.
+        activity.rules.openFromWidget("emergency.html");
+        handler.postMessage(saveFile("widget-save", old));
+        String refused = answer(web, "widget-save");
+        assertTrue(refused, refused.contains("unavailable"));
+        handler.postMessage(fileTicket("ticket-6"));
+        String noTicket = answer(web, "ticket-6");
+        assertTrue("no ticket while the widget cover is up", noTicket.contains("unavailable"));
+        assertNull(screen.getNextStartedActivity());
+    }
 }

@@ -521,7 +521,8 @@ test("Q02 J01-1: an account change locks everything, natively, and an idle app r
   const changed = android.slice(android.indexOf("private void accountChanged()"), android.indexOf("void touched()"));
   for (const step of [/session\.unlocked = false;/, /if \(prompt != null\) cancelPrompt\(\);/, /moved\(\);/, /activity\.dropWaitingShare\(\);/,
     /prefs\(\)\.edit\(\)\.remove\(PLAN_SAVED\)\.remove\(COURSE\)\.apply\(\);/, /remove\("lockDisabled"\)/,
-    /if \(HouseholdLock\.requiresUnlock\(web\.getUrl\(\)\)\) \{\s*web\.setVisibility\(View\.INVISIBLE\);[\s\S]{0,120}freshHome = true;\s*web\.post\(\(\) -> web\.loadUrl\(local\("index\.html"\)\)\);/]) {
+    // A protected page on screen: covered, and Home opened until drawn (checked with the widgets below).
+    /if \(HouseholdLock\.requiresUnlock\(web\.getUrl\(\)\)\) \{\s*freshHome = true;[\s\S]{0,300}web\.post\(this::openSafeHome\);/]) {
     assert.match(changed, step);
   }
   assert.match(android, /if \(freshHome && home\(web\.getUrl\(\)\)\) \{\s*freshHome = false;\s*web\.clearHistory\(\);/);
@@ -577,4 +578,29 @@ test("PR 414 review: a late render fails, old-account pages stay unreachable, co
   assert.match(activity, /public boolean dispatchKeyEvent\(android\.view\.KeyEvent event\) \{\s*if \(rules != null\) rules\.touched\(\);/);
   assert.match(android, /private void checkIdle\(\) \{\s*(\/\/[^\n]*\n\s*)*if \(!session\.unlocked \|\| away\) return;/);
   assert.match(android, /Activity activity = getActivity\(\);\s*if \(activity != null\) activity\.runOnUiThread\(\(\) -> printSheetClosed\(call\)\);/);
+});
+
+test("Q02 J01-1 with the widgets: an account change drops a widget tap and its cover; a widget tap moves the file generation; the widget cover blocks files", () => {
+  const android = read("android/app/src/main/java/uk/keepwise/app/StoreRulesPlugin.java");
+  const bridge = read("ios/App/App/KeepWiseBridge.swift");
+  const changed = android.slice(android.indexOf("private void accountChanged()"), android.indexOf("void touched()"));
+  assert.match(changed, /widgetTap\+\+;\s*widgetPage = null;\s*widgetFrom = null;/);
+  assert.match(changed, /if \(HouseholdLock\.requiresUnlock\(web\.getUrl\(\)\)\) \{\s*freshHome = true;\s*web\.setVisibility\(View\.INVISIBLE\);\s*supersedeQueuedLock\(\);\s*(\/\/[^\n]*\n\s*)*web\.post\(this::openSafeHome\);\s*\} else \{\s*coveredUntilDrawn = false;\s*drawWait\+\+;/);
+  assert.match(android, /void openFromWidget\(String page\) \{\s*(\/\/[^\n]*\n\s*)*moved\(\);/);
+  // Every file check goes through filesAllowed() -> filesBlocked(), which counts each cover as covered.
+  assert.match(android, /private boolean filesBlocked\(\) \{\s*return away \|\| awaitingLockPage \|\| prompt != null \|\| view\(\)\.getVisibility\(\) != View\.VISIBLE \|\| lockedHere\(\) \|\|\s*(\/\/[^\n]*\n\s*)*widgetPage != null \|\| coveredUntilDrawn \|\| safeScreen != null;/);
+  const files = android.slice(android.indexOf("---- A8"));
+  for (const method of ["fileTicket", "saveFile", "savePdf", "print"]) {
+    const body = files.slice(files.indexOf(`public void ${method}(PluginCall call)`));
+    assert.match(body.slice(0, 1200), /filesAllowed\(\)/, method);
+  }
+  for (const check of ["private void openFolderPicker(", "private void acceptPickedSave()", "private void savePdfInto("]) {
+    const body = files.slice(files.indexOf(check));
+    assert.match(body.slice(0, 1500), /!filesAllowed\(\) \|\| !tickets\.current\(savingGeneration\)/, check);
+  }
+  // iPhone: the widget route moves the generation, and an account change drops a widget tap still waiting.
+  assert.match(bridge, /guard let url = target\?\.url else \{ return \}\s*(\/\/[^\n]*\n\s*)*moved\(\)\s*supersedeQueuedLock\(\)/);
+  assert.match(bridge, /static func dropWaitingWidget\(\) \{\s*pendingWidgetPage = nil/);
+  const ios = bridge.slice(bridge.indexOf("func accountChanged()"), bridge.indexOf("func touched()"));
+  assert.match(ios, /KeepWiseBridgeViewController\.dropWaitingWidget\(\)/);
 });
