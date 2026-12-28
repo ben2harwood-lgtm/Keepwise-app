@@ -53555,7 +53555,7 @@
     },
     {
       "id": "CLM-3885",
-      "wording": "Safari can remove saved website information after seven days of using Safari without interacting with KeepWise. Other browsers can remove saved information too. A valid household backup can help you restore your choices while you can still sign in to the same account. Keep the file somewhere private.",
+      "wording": "Safari can remove saved website information after seven days of using Safari without clicking, tapping or typing on KeepWise. Simply opening the page or scrolling does not count. Other browsers can remove saved information too. A valid household backup can help you restore your choices while you can still sign in to the same account. Keep the file somewhere private.",
       "sources": ["app/privacy/page.tsx"],
       "surfaces": ["/privacy"],
       "kind": "privacy",
@@ -53568,7 +53568,7 @@
     },
     {
       "id": "CLM-3886",
-      "wording": "Once you save a plan, one more cookie remembers for up to a year that this browser holds a saved plan for your account, so we can tell you if it disappears. It holds no part of the plan. Signing out removes it. When you clear everything saved while online, we also try to remove this cookie. If that fails, you can remove it in your browser’s site-data settings.",
+      "wording": "If you turn on plan reminders, a cookie called kw_plan_kept tells us that this browser previously held saved choices for your account. It lasts up to a year and contains none of those choices. This browser also keeps a record that reminders are on, a marker beside your saved choices, and the date a backup was last prepared for your account. We use these with your consent to show backup and recovery reminders. You can turn reminders off at any time. Turning them off, signing out here or clearing everything removes these records. If we can’t remove the cookie, for example because you’re offline, we’ll tell you.",
       "sources": [
         "app/privacy/page.tsx"
       ],
@@ -53576,7 +53576,7 @@
         "/privacy"
       ],
       "kind": "privacy",
-      "evidence": "WebKit: webkit.org/?p=10218 (Safari 13.1) deletes script-writable storage \"after seven days of Safari use without user interaction on the site\"; Home Screen web apps \"have their own counter of days of use\". Check note: /mnt/project-files/dashboard/safari-storage-check-2026-12-22.md. Cookie: lib/household/plan-kept-cookie.ts (server-set, HttpOnly, one-way digest, 365 days; cleared by sign-out and Clear everything). Don't approve this group until there is a \"Don't remember this\" choice, or an adviser says the cookie is strictly necessary: approving it switches the cookie on.",
+      "evidence": "WebKit: webkit.org/?p=10218 (Safari 13.1) deletes script-writable storage \"after seven days of Safari use without user interaction on the site\"; Home Screen web apps \"have their own counter of days of use\". Check note: /mnt/project-files/dashboard/safari-storage-check-2026-12-22.md. Cookie: lib/household/plan-kept-cookie.ts (server-set, HttpOnly, up to 365 days; cleared by sign-out and Clear everything). Reworded 28 Dec 2026 with Astra's J06-10 words, now that reminders are the adult's own choice (lib/household/storage-keep.ts turnOnHeld). The cookie value is random plus a keyed code (plan-kept-cookie.ts).",
       "scope": "Safari storage notes for signed-in members; shown only once the whole \"storage\" group is approved. Adult-held.",
       "owner": "KW-352/storage",
       "status": "pending-ben",
@@ -65896,7 +65896,7 @@
       "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-19). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
       "scope": "The opening privacy notice, terms and account deletion.",
       "owner": "KW-PRIVACY-OPENING",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The law, a provider or what the site collects changes."
     },
     {
