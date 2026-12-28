@@ -52,7 +52,7 @@ function plugin() {
     purchase: vi.fn(async (): Promise<{ status: string; signedTransaction?: string }> =>
       ({ status: "purchased-verified", signedTransaction: "jws.signed.tx" })),
     restore: vi.fn(async (): Promise<{ signedTransactions: string[] }> => ({ signedTransactions: ["jws.restored"] })),
-    unfinished: vi.fn(async (): Promise<{ signedTransactions: string[]; unverified: number; waiting?: string[] }> =>
+    unfinished: vi.fn(async (): Promise<{ signedTransactions: string[]; unverified: number; waiting?: { productId: string; account: string }[] }> =>
       ({ signedTransactions: [], unverified: 0 })),
     finish: vi.fn(async (_options: { signedTransaction: string }) => ({ finished: true })),
     manageSubscriptions: vi.fn(async () => {}),
@@ -254,7 +254,7 @@ it("shows StoreKit's price and period, and buys only with the account id as appA
     method: "POST", body: JSON.stringify({ signedTransaction: "jws.signed.tx", restore: false }),
   }));
   const source = readFileSync("components/apple/ApplePaywall.tsx", "utf8");
-  expect(source).toMatch(/store\.purchase\(\{ productId, appAccountToken: start\.accountToken \}\)/);
+  expect(source).toMatch(/store\.purchase\(\{ productId, appAccountToken: start\.accountToken, account: start\.account \}\)/);
   expect(source).toMatch(/if \(!store \|\| !signedIn \|\| busy\) return;/);
   // Finished only through the plugin's finish(), after a recorded answer for the signed-in account's hash.
   expect(readFileSync("components/apple/transactions.ts", "utf8").match(/store\.finish\(/g)).toHaveLength(1);
@@ -428,6 +428,8 @@ function server(start: Reply = STARTED, transaction: Reply = RECORDED) {
 }
 
 // The preview site shows the buy buttons with the J01-2 and J01-3 slots still empty; live builds need them filled.
+const STATUS = 1; // The screen's second piece of state.
+let label0 = 0; // Each held purchase its own, because a delivery still retrying is shared.
 async function screen(store: ReturnType<typeof plugin>, { signedIn = true, gated = GATED_OFF as object, accountHash = null as string | null,
   preview = true } = {}) {
   vi.stubEnv("KEEPWISE_PREVIEW", preview ? "1" : "");
@@ -457,7 +459,7 @@ it("J01-5: asks the server before Apple's sheet, buys with its token, finishes o
   await buyFirst(view);
   expect(fetch.mock.calls[0][0]).toBe(APPLE_START_PATH);
   expect(JSON.parse(String(fetch.mock.calls[0][1]?.body))).toEqual({ productId: "uk.keepwise.family.monthly" });
-  expect(store.purchase).toHaveBeenCalledWith({ productId: "uk.keepwise.family.monthly", appAccountToken: TOKEN });
+  expect(store.purchase).toHaveBeenCalledWith({ productId: "uk.keepwise.family.monthly", appAccountToken: TOKEN, account: HASH });
   expect(sent()).toEqual([{ signedTransaction: "jws.signed.tx", restore: false }]);
   expect(store.finish).toHaveBeenCalledWith({ signedTransaction: "jws.signed.tx" });
   expect(window.location.assign).toHaveBeenCalledWith("/account");
@@ -485,7 +487,7 @@ it("sends the app's signed record with the start request when the plugin has one
     fake = server();
     await buyFirst(await screen(store));
     expect(body(fake.fetch), String(answer)).toEqual({ productId: "uk.keepwise.family.monthly" });
-    expect(store.purchase, String(answer)).toHaveBeenCalledWith({ productId: "uk.keepwise.family.monthly", appAccountToken: TOKEN });
+    expect(store.purchase, String(answer)).toHaveBeenCalledWith({ productId: "uk.keepwise.family.monthly", appAccountToken: TOKEN, account: HASH });
   }
   // StoreKit never answers: the request goes without it after a short wait.
   const { startPurchase, APP_RECORD_WAIT_MS } = await import("@/components/apple/transactions");
@@ -519,22 +521,52 @@ it("opened again while an earlier purchase is still waiting, it shows that and n
 it("Ask to Buy: opened again while a parent hasn't answered, it shows the confirming line and no buy button", async () => {
   const store = plugin(); stubDevice(IOS, store);
   const { sent } = server();
-  store.unfinished.mockResolvedValue({ signedTransactions: [], unverified: 0, waiting: ["uk.keepwise.family.monthly"] });
-  let view = (await screen(store, { gated: GATED_ON }))();
+  store.unfinished.mockResolvedValue({ signedTransactions: [], unverified: 0, waiting: [{ productId: "uk.keepwise.family.monthly", account: HASH }] });
+  let view = (await screen(store, { gated: GATED_ON, accountHash: HASH }))();
   expect(view.html).toContain(copy.confirming);
   expect(view.html).not.toContain(GATED_ON.awaiting);
   expect(view.html).not.toContain(copy.failed);
   expect(view.button(copy.subscribe)).toBeUndefined();
   expect(view.button(copy.restore)).toBeDefined();
   expect(sent()).toHaveLength(0); // Nothing to send: Apple hasn't made the transaction yet.
-  // Answered (the note is gone), or an app build without the note: buying as usual.
-  for (const waiting of [[], undefined]) {
+  // Answered (the note is gone), an app build without the note, or somebody else's request on the same phone: buying as usual.
+  for (const waiting of [[], undefined, [{ productId: "uk.keepwise.family.monthly", account: "ffffffffffffffff" }]]) {
     for (const cleanup of page.cleanup.splice(0)) cleanup(); // The earlier screen has gone.
     page.states = [];
     store.unfinished.mockResolvedValue({ signedTransactions: [], unverified: 0, waiting });
-    view = (await screen(store))();
+    view = (await screen(store, { accountHash: HASH }))();
     expect(view.button(copy.subscribe), String(waiting)).toBeDefined();
     expect(view.html, String(waiting)).not.toContain(copy.confirming);
+  }
+});
+
+it("Restore that brings nothing, or fails, never puts Subscribe back over a purchase already under way", async () => {
+  const note = { productId: "uk.keepwise.family.monthly", account: HASH };
+  for (const [label, held] of [["waiting for a parent", { signedTransactions: [], unverified: 0, waiting: [note] }],
+    ["not verified by the phone", { signedTransactions: [], unverified: 1 }],
+    ["not yet recorded", { signedTransactions: [`jws.under.way.${label0++}`], unverified: 0 }]] as const) {
+    for (const outcome of ["nothing", "failed"]) {
+      for (const cleanup of page.cleanup.splice(0)) cleanup();
+      page.states = [];
+      const store = plugin(); stubDevice(IOS, store); server(STARTED, OUTSTANDING);
+      store.unfinished.mockResolvedValue({ ...held, signedTransactions: [...held.signedTransactions], waiting: "waiting" in held ? [...held.waiting] : [] });
+      if (outcome === "nothing") store.restore.mockResolvedValue({ signedTransactions: [] });
+      else store.restore.mockRejectedValue(new Error("offline"));
+      const view = await screen(store, { gated: GATED_ON, accountHash: HASH });
+      const before = page.states[STATUS];
+      expect(["confirming", "awaiting"], label).toContain(before);
+      const press = view().button(copy.restore)!.props.onClick!;
+      await settle();
+      // From here nothing looks again (this file's stand-in for React would otherwise repeat the first look and hide the fault).
+      store.unfinished.mockImplementation(() => new Promise<never>(() => undefined));
+      press();
+      await settle();
+      expect(store.restore, label).toHaveBeenCalledTimes(1);
+      expect(page.states[STATUS], `${label}, ${outcome}`).toBe(before);
+      const shown = view();
+      expect(shown.button(copy.subscribe), `${label}, ${outcome}`).toBeUndefined();
+      expect(shown.html, `${label}, ${outcome}`).not.toContain(copy.failed);
+    }
   }
 });
 

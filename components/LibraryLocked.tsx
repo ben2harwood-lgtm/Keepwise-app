@@ -16,7 +16,7 @@ import { RENEWAL_PATH } from "../lib/launch";
 import { salesOpen } from "../lib/sales-open";
 import { offersAllowed } from "../lib/billing/offers";
 import { APPLE_PAYWALL_PATH } from "../lib/apple-iap/config";
-import { APPLE_MEMBERSHIP_LINK, appleLinkHere } from "../lib/apple-iap/link";
+import { APPLE_MEMBERSHIP_LINK, appleOfferTo } from "../lib/apple-iap/link";
 import { stripePriceId } from "../lib/billing/fulfilment";
 import { confirmationWaitingFor, latestPurchaseCopyFor } from "../lib/notices/waiting";
 import { ConfirmationDownload, ConfirmationGate } from "./notices/ConfirmationGate";
@@ -57,7 +57,7 @@ export async function LibraryLocked({ returned = false }: { returned?: boolean }
   const sales = open && allowed && (standing !== "ended" || stripePriceId("stay-current") !== null);
   return own(<>
     {confirming && <RefreshWhileConfirming />}
-    <LibraryLockedView sales={sales} quiet={open && !allowed} apple={await appleLinkHere()} record={record?.invoice ?? null} email={user?.email ?? null} returned={returned} {...details} />
+    <LibraryLockedView sales={sales} quiet={open && !allowed} apple={await appleOfferTo(user)} record={record?.invoice ?? null} email={user?.email ?? null} returned={returned} {...details} />
   </>);
 }
 

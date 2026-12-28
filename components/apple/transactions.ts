@@ -21,10 +21,11 @@ type Purchase = { status: PurchaseOutcome; signedTransaction?: string };
 type ListenerHandle = { remove(): Promise<void> | void };
 export type AppleStore = {
   products(options: { ids: readonly string[] }): Promise<{ products: StoreProduct[] }>;
-  purchase(options: { productId: string; appAccountToken: string }): Promise<Purchase>;
+  /** account: the start answer's mark, kept only with an Ask to Buy note, so the note says whose it is. */
+  purchase(options: { productId: string; appAccountToken: string; account: string }): Promise<Purchase>;
   restore(): Promise<{ signedTransactions: string[] }>;
-  /** waiting: products bought with Ask to Buy that no parent has answered yet (at most 7 days; older app builds: absent). */
-  unfinished(): Promise<{ signedTransactions: string[]; unverified: number; waiting?: string[] }>;
+  /** waiting: products bought with Ask to Buy that no parent has answered yet (at most 24 hours; older app builds: absent). */
+  unfinished(): Promise<{ signedTransactions: string[]; unverified: number; waiting?: { productId: string; account: string }[] }>;
   finish(options: { signedTransaction: string }): Promise<{ finished: boolean }>;
   manageSubscriptions(): Promise<void>;
   /** The App Store's signed record of this app (AppTransaction.shared). Missing from app builds made before it. */

@@ -39,7 +39,7 @@ import { AdultPage } from "../../components/household/AdultPage";
 import { APPLE_PAYWALL_PATH, isIosStoreApp } from "../../lib/apple-iap/config";
 import { applePaywallCopy } from "../../lib/apple-iap/copy";
 import { reviewPurchaseOn } from "../../lib/apple-iap/review";
-import { APPLE_MEMBERSHIP_LINK, appleLinkHere } from "../../lib/apple-iap/link";
+import { APPLE_MEMBERSHIP_LINK, appleOfferTo } from "../../lib/apple-iap/link";
 import { isReviewerEmail } from "../../lib/auth/reviewer";
 import { adultTag } from "../../lib/household/adult-tag";
 import { APPLE_ACCOUNT, APPLE_MANAGE, APPLE_REFUND, appleLine, appleLinesReady, appleStanding, appleTwiceReady, type AppleStanding } from "../../lib/billing/apple/standing";
@@ -234,8 +234,8 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   const reviewScreen = reviewPurchaseOn() && isReviewerEmail(session.user.email) && isIosStoreApp((await headers()).get("user-agent")) ? applePaywallCopy()?.heading : null;
   const showApple = apple && appleLinesReady() ? apple : null;
   // In the iPhone app while Apple sales are open, the membership offer below goes to the purchase screen instead of the
-  // website's checkout (which the app never shows). Not beside the reviewer's own link.
-  const appleOffer = !reviewScreen && await appleLinkHere();
+  // website's checkout (which the app never shows), for an adult the start route would let buy. Not beside the reviewer's own link.
+  const appleOffer = !reviewScreen && !unavailable && await appleOfferTo(session.user);
   const accessNote = showApple && state.source === "apple" ? null : state.source === "covered" || (!membership && state.kind !== "refunded") ? state.message : null;
   // Beside both buttons, because either one clears this browser. Hidden until the register has it signed off.
   const clearsHere = claimSignedOff("CLM-400-010") && <p>Signing out here normally clears the plans and progress linked to your account in this browser. Answers saved before signing in may still be here. If clearing fails, use this browser’s site-data settings. To keep your plans, first download a copy under “Saved plans and progress on this browser”. For your first-phone plan, choose “Download my answers” on its page. That file makes the plan again, but not your ticks. On a shared device, a download may not be safe either.{CLEARING_WARNING}</p>;

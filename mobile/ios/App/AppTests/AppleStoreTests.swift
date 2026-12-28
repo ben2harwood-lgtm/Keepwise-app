@@ -24,6 +24,7 @@ final class AppleStoreTests: XCTestCase {
     static let family = "uk.keepwise.family.yearly"
     static let monthly = "uk.keepwise.family.monthly"
     static let plus = "uk.keepwise.familyplus.yearly"
+    static let mark = "0123456789abcdef"
     let account = "6f1c2d3e-4b5a-4c6d-8e7f-9a0b1c2d3e4f"
 
     var session: SKTestSession!
@@ -108,6 +109,7 @@ final class AppleStoreTests: XCTestCase {
     func products(_ ids: [String]) async -> Outcome { await call("products", ["ids": ids]) { $0.products($1) } }
     func purchase(_ id: String, token: String?) async -> Outcome {
         var options: [String: Any] = ["productId": id]
+        options["account"] = Self.mark
         if let token { options["appAccountToken"] = token }
         return await call("purchase", options) { $0.purchase($1) }
     }
@@ -221,24 +223,43 @@ final class AppleStoreTests: XCTestCase {
         // Not unfinished, but the phone remembers it is waiting, so the screen offers nothing over it.
         let listed = await unfinished()
         XCTAssertEqual((listed.data?["signedTransactions"] as? [String])?.count, 0)
-        XCTAssertEqual(listed.data?["waiting"] as? [String], [Self.monthly])
+        XCTAssertEqual(listed.data?["waiting"] as? [[String: String]], [["productId": Self.monthly, "account": Self.mark]])
     }
 
-    /// The note itself: product and time, gone when that product's transaction arrives or after seven days.
-    func testAskToBuyNoteClearsOnItsTransactionOrAfterSevenDays() {
+    /// The note itself: gone when that account's transaction for the product arrives, or after 24 hours, which is also how
+    /// it ends when a parent says no (Apple tells the app nothing then).
+    func testAskToBuyNoteClearsOnItsTransactionOrAfterADay() {
         let marks = AskToBuyMarks(defaults: testDefaults())
-        let now = Date()
-        XCTAssertEqual(marks.products(now: now), [])
-        marks.mark(Self.monthly, at: now)
-        marks.mark(Self.family, at: now.addingTimeInterval(-6 * 24 * 60 * 60))
-        XCTAssertEqual(marks.products(now: now), [Self.monthly, Self.family])
-        marks.clear(Self.plus) // Another product's transaction leaves them.
-        XCTAssertEqual(marks.products(now: now), [Self.monthly, Self.family])
-        marks.clear(Self.monthly)
-        XCTAssertEqual(marks.products(now: now), [Self.family])
-        XCTAssertEqual(marks.products(now: now.addingTimeInterval(24 * 60 * 60 + 1)), [], "older than seven days: dropped")
-        XCTAssertEqual(marks.products(now: now), [], "and gone for good")
+        let now = Date(), hour: TimeInterval = 60 * 60
+        let mine = UUID(), other = UUID()
+        func waiting(_ at: Date) -> [String] { marks.list(now: at).map { "\($0["account"] ?? "") \($0["productId"] ?? "")" }.sorted() }
+        XCTAssertEqual(waiting(now), [])
+        marks.mark(Self.monthly, token: mine, account: "a", at: now)
+        marks.mark(Self.monthly, token: mine, account: "a", at: now) // Asked again: still one note.
+        marks.mark(Self.monthly, token: other, account: "b", at: now)
+        marks.mark(Self.family, token: mine, account: "a", at: now.addingTimeInterval(-23 * hour))
+        let all = ["a \(Self.monthly)", "a \(Self.family)", "b \(Self.monthly)"].sorted()
+        XCTAssertEqual(waiting(now), all)
+        marks.clear(Self.plus, token: mine) // Another product's transaction leaves them.
+        marks.clear(Self.family, token: other) // So does another account's.
+        XCTAssertEqual(waiting(now), all)
+        marks.clear(Self.monthly, token: mine)
+        XCTAssertEqual(waiting(now), ["a \(Self.family)", "b \(Self.monthly)"].sorted())
+        XCTAssertEqual(waiting(now.addingTimeInterval(hour + 1)), ["b \(Self.monthly)"], "older than a day: dropped")
+        XCTAssertEqual(waiting(now), ["b \(Self.monthly)"], "and gone for good")
+        marks.clear(Self.monthly, token: nil) // Names no account: could answer any of them.
+        XCTAssertEqual(waiting(now), [])
         XCTAssertNil(marks.defaults.object(forKey: AskToBuyMarks.key))
+    }
+
+    /// Changed from many threads at once, no note is lost and none comes back.
+    func testAskToBuyNotesSurviveManyThreads() {
+        let marks = AskToBuyMarks(defaults: testDefaults())
+        let tokens = (0..<50).map { _ in UUID() }
+        DispatchQueue.concurrentPerform(iterations: 50) { marks.mark(Self.monthly, token: tokens[$0], account: "\($0)") }
+        XCTAssertEqual(marks.list().count, 50)
+        DispatchQueue.concurrentPerform(iterations: 50) { marks.clear(Self.monthly, token: tokens[$0]) }
+        XCTAssertEqual(marks.list().count, 0)
     }
 
     /// J01-6: Apple took the payment but the transaction failed verification on the phone. Never "failed".

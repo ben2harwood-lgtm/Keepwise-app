@@ -45,7 +45,7 @@ final class AppleStorePlugin: CAPPlugin, CAPBridgedPlugin {
         guard Self.enabled else { return }
         updates = Task.detached { [weak self] in
             for await result in Transaction.updates {
-                Self.waiting.clear(result.unsafePayloadValue.productID)
+                Self.waiting.clear(result.unsafePayloadValue)
                 guard case .verified = result else { continue }
                 self?.notifyListeners("transaction", data: ["signedTransaction": result.jwsRepresentation], retainUntilConsumed: true)
             }
@@ -95,6 +95,8 @@ final class AppleStorePlugin: CAPPlugin, CAPBridgedPlugin {
             call.reject("Sign in first")
             return
         }
+        // The website's own mark for the signed-in account (not the account number). Kept only in an Ask to Buy note.
+        let account = call.getString("account") ?? ""
         Task {
             do {
                 guard let product = try await Product.products(for: [productId]).first else {
@@ -103,7 +105,7 @@ final class AppleStorePlugin: CAPPlugin, CAPBridgedPlugin {
                 }
                 switch try await product.purchase(options: [.appAccountToken(token)]) {
                 case .success(let result):
-                    Self.waiting.clear(productId)
+                    Self.waiting.clear(productId, token: token)
                     // Not finished here: see the finishing rule above.
                     guard case .verified = result else {
                         call.resolve(["status": "purchased-unverified"])
@@ -112,7 +114,7 @@ final class AppleStorePlugin: CAPPlugin, CAPBridgedPlugin {
                     call.resolve(["status": "purchased-verified", "signedTransaction": result.jwsRepresentation])
                 case .pending:
                     // Not in Transaction.unfinished until a parent answers: remembered here so the screen never offers it again meanwhile.
-                    Self.waiting.mark(productId)
+                    Self.waiting.mark(productId, token: token, account: account)
                     call.resolve(["status": "pending"])
                 case .userCancelled:
                     call.resolve(["status": "cancelled"])
@@ -138,7 +140,7 @@ final class AppleStorePlugin: CAPPlugin, CAPBridgedPlugin {
             }
             var signed: [String] = []
             for await result in Transaction.currentEntitlements {
-                Self.waiting.clear(result.unsafePayloadValue.productID)
+                Self.waiting.clear(result.unsafePayloadValue)
                 if case .verified = result { signed.append(result.jwsRepresentation) }
             }
             call.resolve(["signedTransactions": signed])
@@ -147,18 +149,18 @@ final class AppleStorePlugin: CAPPlugin, CAPBridgedPlugin {
 
     /// J01-7: transactions StoreKit still holds unfinished (bought, renewed or redelivered, but not yet accepted by
     /// the KeepWise server). The website asks at app start, after sign-in and on reconnect, wherever it is, and sends
-    /// each verified one to the server. Unverified ones are counted, never sent. "waiting": products bought with Ask to
-    /// Buy that no parent has answered yet, for at most seven days (AskToBuyMarks).
+    /// each verified one to the server. Unverified ones are counted, never sent. "waiting": bought with Ask to
+    /// Buy and not yet answered by a parent, with whose account asked, for at most 24 hours (AskToBuyMarks).
     @objc func unfinished(_ call: CAPPluginCall) {
         if refuseWhenOff(call) { return }
         Task {
             var signed: [String] = []
             var unverified = 0
             for await result in Transaction.unfinished {
-                Self.waiting.clear(result.unsafePayloadValue.productID)
+                Self.waiting.clear(result.unsafePayloadValue)
                 if case .verified = result { signed.append(result.jwsRepresentation) } else { unverified += 1 }
             }
-            call.resolve(["signedTransactions": signed, "unverified": unverified, "waiting": Self.waiting.products()])
+            call.resolve(["signedTransactions": signed, "unverified": unverified, "waiting": Self.waiting.list()])
         }
     }
 
@@ -228,39 +230,66 @@ final class AppleStorePlugin: CAPPlugin, CAPBridgedPlugin {
 }
 
 /// A7 (Ask to Buy): a purchase that returned .pending is in neither Transaction.unfinished nor currentEntitlements until a
-/// parent answers, so the purchase screen would offer it again. This small note on the phone (product id and when) says
-/// it is waiting. It goes when a transaction for that product arrives (bought, approved, listed unfinished or restored),
-/// or after seven days, when Apple has long since let the request lapse. It holds no account and no payment details.
+/// parent answers, so the purchase screen would offer it again. This small note on the phone says it is waiting: the
+/// product, when, and which account asked (its purchase token and the website's mark for it; no name, email or payment
+/// details). It goes when that account's transaction for the product arrives (bought, approved, listed unfinished or
+/// restored), or after 24 hours: Apple tells the app nothing when a parent says no, and an unanswered request has to be
+/// made again after 24 hours (support.apple.com/en-us/105055).
 struct AskToBuyMarks {
     static let key = "KWAskToBuyWaiting"
-    static let maxAge: TimeInterval = 7 * 24 * 60 * 60
+    static let maxAge: TimeInterval = 24 * 60 * 60
+    /// The purchase call, the updates listener and the website's look all change the note, from different threads.
+    private static let lock = NSLock()
     let defaults: UserDefaults
 
-    private func read() -> [String: Date] {
-        (defaults.dictionary(forKey: Self.key) ?? [:]).compactMapValues { $0 as? Date }
+    private struct Mark {
+        let productId: String, token: String, account: String, at: Date
+
+        init(productId: String, token: String, account: String, at: Date) {
+            (self.productId, self.token, self.account, self.at) = (productId, token, account, at)
+        }
+
+        init?(_ stored: Any) {
+            guard let mark = stored as? [String: Any], let productId = mark["productId"] as? String,
+                  let token = mark["token"] as? String, let account = mark["account"] as? String,
+                  let at = mark["at"] as? Date else { return nil }
+            self.init(productId: productId, token: token, account: account, at: at)
+        }
+
+        var stored: [String: Any] { ["productId": productId, "token": token, "account": account, "at": at] }
     }
 
-    private func write(_ marks: [String: Date]) {
-        if marks.isEmpty { defaults.removeObject(forKey: Self.key) } else { defaults.set(marks, forKey: Self.key) }
+    /// The one way to the note: reads it, changes it and writes it back as one step.
+    private func change<T>(_ body: (inout [Mark]) -> T) -> T {
+        Self.lock.lock()
+        defer { Self.lock.unlock() }
+        var marks = (defaults.array(forKey: Self.key) ?? []).compactMap(Mark.init)
+        let answer = body(&marks)
+        if marks.isEmpty { defaults.removeObject(forKey: Self.key) } else { defaults.set(marks.map(\.stored), forKey: Self.key) }
+        return answer
     }
 
-    func mark(_ productId: String, at now: Date = Date()) {
-        var marks = read()
-        marks[productId] = now
-        write(marks)
+    func mark(_ productId: String, token: UUID, account: String, at now: Date = Date()) {
+        change { marks in
+            marks.removeAll { $0.productId == productId && $0.token == token.uuidString }
+            marks.append(Mark(productId: productId, token: token.uuidString, account: account, at: now))
+        }
     }
 
-    func clear(_ productId: String) {
-        var marks = read()
-        guard marks.removeValue(forKey: productId) != nil else { return }
-        write(marks)
+    /// token nil (a transaction that names no account): the product's notes all go, because it could answer any of them.
+    func clear(_ productId: String, token: UUID?) {
+        change { marks in
+            marks.removeAll { $0.productId == productId && (token == nil || $0.token == token?.uuidString) }
+        }
     }
 
-    /// The products still waiting, oldest marks dropped. A mark from the future (the clock moved back) counts as fresh.
-    func products(now: Date = Date()) -> [String] {
-        let marks = read()
-        let fresh = marks.filter { now.timeIntervalSince($0.value) <= Self.maxAge }
-        if fresh.count != marks.count { write(fresh) }
-        return fresh.keys.sorted()
+    func clear(_ transaction: Transaction) { clear(transaction.productID, token: transaction.appAccountToken) }
+
+    /// Those still waiting, oldest dropped. A mark from the future (the clock moved back) counts as fresh.
+    func list(now: Date = Date()) -> [[String: String]] {
+        change { marks in
+            marks.removeAll { now.timeIntervalSince($0.at) > Self.maxAge }
+            return marks.map { ["productId": $0.productId, "account": $0.account] }
+        }
     }
 }
