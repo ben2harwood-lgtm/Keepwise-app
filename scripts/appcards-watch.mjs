@@ -12,7 +12,7 @@
  * Keep policy numbers when hashing readable text. Fetch failures are reported and change nothing.
  */
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, realpathSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isWatchableUrl, MAX_TEXT_CHARS, stripBlocks } from "./sources/watch.mjs";
@@ -117,7 +117,7 @@ function readState(root) {
   return existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : { sources: {} };
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+if (process.argv[1] && fileURLToPath(import.meta.url) === realpathSync(process.argv[1])) {
   const args = process.argv.slice(2);
   const today = new Date().toISOString().slice(0, 10);
   const write = (state) => writeFileSync(join(ROOT, STATE), `${JSON.stringify(state, null, 2)}\n`);
