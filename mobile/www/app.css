@@ -346,6 +346,8 @@ details p:last-child { margin-bottom: 0; }
 @media (min-width: 760px) {
   body { max-width: 52rem; }
   .tabs { max-width: 40rem; }
+  /* The page's end clears the floating tab bar at the smallest text sizes too (its tabs are at least 50px high). */
+  .foot:has(+ .tabs) { padding-bottom: max(6rem, 56px); }
   .lock-screen { max-width: 34rem; }
   /*
    * The emergency page widens only while its large-text arrangement can't change: at every text size where the old
@@ -353,6 +355,16 @@ details p:last-child { margin-bottom: 0; }
    * smaller sizes it widens up to 52rem. So 999, the band and the routes keep their places at every size.
    */
   body:has(.band) { max-width: max(640px, min(52rem, calc(1028px - 8.5rem))); }
+  /*
+   * Largest text sizes on a wide screen: the 52rem column is never narrower than 14em, so the rule below can't fire
+   * here. Once the screen is 28em of text wide or less (the biggest Accessibility sizes on every iPad), the tab bar
+   * sits at the page's end, as on iPhone, instead of floating over the page. Same order; only the tab bar changes.
+   */
+  @container (max-width: 28em) {
+    .tabs { position: static; margin-top: 16px; flex-wrap: wrap; border-radius: 24px; }
+    .tabs a { flex: 1 1 auto; min-width: min(100%, 5em); padding: 6px 10px; font-size: .875rem; }
+    .foot:has(+ .tabs) { padding: 8px 0 12px; }
+  }
 }
 
 /*
