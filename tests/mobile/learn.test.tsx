@@ -91,7 +91,8 @@ it("keeps preview reading lists published and resumes the first unfinished sessi
   const html = render();
   expect(html).toContain("Continue · session 3 of 10");
   expect(html).toContain('href="/course/a-source-can-exist"');
-  expect(html).toContain("About 15–25 min left");
+  // The course no longer gives a time per route (PR 349: honest reading times are per sitting), so no estimate shows.
+  expect(html).not.toContain("min left");
   getItem.mockReturnValue(JSON.stringify({ version: 1, done: dates(10) }));
   render();
   expect(render()).toContain("Completed");
