@@ -31,6 +31,13 @@ describe("slim claims register", () => {
     }
   });
 
+  it("leaves out approved words that only hold a place, wherever they sit in the claim", () => {
+    const claim = { id: "X", wording: "w", status: "approved" };
+    const held = "PLACEHOLDER, NOT FOR RELEASE: what this includes.";
+    expect(slimClaims({ claims: [{ ...claim, wording: held }, { ...claim, lines: ["one", held] }, { ...claim, fixedParts: [held] }, { ...claim, wording: "Not for release yet" }] })).toEqual([]);
+    expect(slimClaims({ claims: [{ ...claim, wording: "They use placeholders in the practice cards." }] })).toHaveLength(1);
+  });
+
   it("marks a claim complete only when evidence, scope, owner and withdrawWhen are filled in", () => {
     const [first] = slimClaims({ claims: [{ id: "X", wording: "w", status: "approved", owner: "ab", evidence: "abc", scope: "abc", withdrawWhen: "abc" }] });
     expect(first.complete).toBe(false);

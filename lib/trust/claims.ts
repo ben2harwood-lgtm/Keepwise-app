@@ -1,14 +1,14 @@
 import { claims } from "./claims-slim.generated.json";
 import { validDay } from "../../contracts/primitives";
 import { servedPath } from "../release";
-import { canApprove } from "./approver.mjs";
+import { canApprove, claimHoldsPlace } from "./approver.mjs";
 
 function signedOff(claim: typeof claims[number]) {
   const today = new Date().toISOString().slice(0, 10);
   return claim.status === "approved" && canApprove(claim.approvedBy) &&
     validDay(claim.approvedOn) && claim.approvedOn <= today &&
     (!("endsOn" in claim) || (validDay(claim.endsOn) && claim.endsOn >= today)) &&
-    claim.complete;
+    claim.complete && !claimHoldsPlace(claim);
 }
 
 // A register edit alone must never substitute new copy into the existing trust page.

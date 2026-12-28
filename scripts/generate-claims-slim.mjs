@@ -5,6 +5,7 @@
 // The file is gitignored and rebuilt by build, dev, test, typecheck and lint, so the two can never disagree.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { claimHoldsPlace } from "../lib/trust/approver.mjs";
 
 const root = new URL("../", import.meta.url);
 
@@ -30,9 +31,9 @@ export function slimClaim(c) {
   return slim;
 }
 
-/** Approved claims only. Every runtime reader treats a missing id as not approved, so its line stays hidden. */
+/** Approved claims only, and never words that only hold a place. Every runtime reader treats a missing id as not approved, so its line stays hidden. */
 export function slimClaims(register) {
-  return register.claims.filter((c) => c.status === "approved").map(slimClaim);
+  return register.claims.filter((c) => c.status === "approved" && !claimHoldsPlace(c)).map(slimClaim);
 }
 
 export function generateClaimsSlim() {

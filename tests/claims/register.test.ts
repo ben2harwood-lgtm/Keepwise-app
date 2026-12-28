@@ -28,6 +28,17 @@ describe("FIN-CLAIMS register (KW148)", () => {
     expect(checkRegister({ claims: [{ ...base, status: "approved", approvedBy: "Ben", approvedOn: "2026-12-05" }] })).toEqual([]);
   });
 
+  it("refuses to approve words that only hold a place, and lets them wait", () => {
+    const place = register.claims.find((c: { id: string }) => c.id === "CLM-393-020");
+    const held = { ...base, wording: "PLACEHOLDER, NOT FOR RELEASE: what this includes." };
+    const approval = { status: "approved", approvedBy: "Ben", approvedOn: "2026-12-05" };
+    expect(checkRegister({ claims: [{ ...held, ...approval }] }).join()).toMatch(/a placeholder can't be approved/);
+    for (const field of ["lines", "fixedParts", "scenes", "copy"]) {
+      expect(checkRegister({ claims: [{ ...base, ...approval, [field]: [held.wording] }] }).join(), field).toMatch(/a placeholder can't be approved/);
+    }
+    expect(checkRegister({ claims: [place] }).join()).not.toMatch(/placeholder/);
+  });
+
   it("fails when the copy drifts, a field is missing, a testing claim lacks its record, or an approval has expired", () => {
     expect(checkRegister({ claims: [{ ...base, wording: "Totally different words." }] })[0]).toMatch(/no longer appears/);
     expect(checkRegister({ claims: [{ ...base, evidence: "" }] })[0]).toMatch(/evidence is required/);
