@@ -1,5 +1,6 @@
 import XCTest
 import WebKit
+import LocalAuthentication
 @testable import App
 
 /// S3/B3: a shared picture stays in the app until the checker on our site, opened for it, says it is ready; it is
@@ -933,5 +934,27 @@ extension ShareDeliveryTests {
         XCTAssertFalse(CheckerPage.isPlainHome(URL(string: "capacitor://localhost/check-in.html"), start: start))
         XCTAssertFalse(CheckerPage.isPlainHome(URL(string: "https://keepwise.uk/index.html"), start: start))
         XCTAssertFalse(CheckerPage.isPlainHome(nil, start: start))
+    }
+}
+
+/// Dry run 28 Dec: the lock screen drew a Face ID face on every device, Touch ID iPhones and iPads included. The mark
+/// now follows the device: Face ID, Touch ID or Optic ID, or a plain lock when there's no biometry set up.
+final class LockGlyphTests: XCTestCase {
+    func testEachBiometryHasItsOwnGlyph() {
+        XCTAssertEqual(LockGlyph.kind(.faceID, usable: true), "face")
+        XCTAssertEqual(LockGlyph.kind(.touchID, usable: true), "touch")
+        if #available(iOS 17, *) { XCTAssertEqual(LockGlyph.kind(.opticID, usable: true), "optic") }
+    }
+
+    func testNoBiometryShowsThePlainLock() {
+        XCTAssertEqual(LockGlyph.kind(.none, usable: true), "lock")
+        XCTAssertEqual(LockGlyph.kind(.none, usable: false), "lock")
+    }
+
+    func testBiometryNotSetUpShowsThePlainLock() {
+        // The passcode unlocks then, so no face or finger is drawn.
+        var types: [LABiometryType] = [.faceID, .touchID]
+        if #available(iOS 17, *) { types.append(.opticID) }
+        for type in types { XCTAssertEqual(LockGlyph.kind(type, usable: false), "lock") }
     }
 }

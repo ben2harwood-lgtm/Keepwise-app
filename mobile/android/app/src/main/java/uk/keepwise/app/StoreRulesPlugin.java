@@ -806,6 +806,29 @@ public class StoreRulesPlugin extends Plugin {
         });
     }
 
+    // The lock screen's mark: how this phone unlocks (StoreRules.lockGlyph). Only the kind, and only to the lock screen.
+    @PluginMethod public void lockGlyph(PluginCall call) {
+        getActivity().runOnUiThread(() -> {
+            String page = view().getUrl();
+            if (!local("lock.html").equals(page) && !local("lock.html#card").equals(page)) {
+                call.reject("Lock screen only");
+                return;
+            }
+            boolean ready = false, fingerprint = false, face = false;
+            if (Build.VERSION.SDK_INT >= 30) {
+                BiometricManager manager = getContext().getSystemService(BiometricManager.class);
+                ready = manager != null && manager.canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_STRONG)
+                    == BiometricManager.BIOMETRIC_SUCCESS;
+                PackageManager packages = getContext().getPackageManager();
+                fingerprint = packages.hasSystemFeature(PackageManager.FEATURE_FINGERPRINT);
+                face = packages.hasSystemFeature(PackageManager.FEATURE_FACE);
+            }
+            JSObject response = new JSObject();
+            response.put("glyph", StoreRules.lockGlyph(ready, fingerprint, face));
+            call.resolve(response);
+        });
+    }
+
     @PluginMethod public void unlock(PluginCall call) {
         getActivity().runOnUiThread(() -> authenticate(call, false));
     }

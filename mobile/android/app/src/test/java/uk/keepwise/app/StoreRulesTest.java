@@ -242,4 +242,17 @@ public class StoreRulesTest {
         assertArrayEquals(new String[] { "keepwise.uk", "www.keepwise.uk" }, StoreRules.hosts(null));
         assertArrayEquals(new String[] { "keepwise.uk", "www.keepwise.uk", "preview.example" }, StoreRules.hosts("preview.example"));
     }
+
+    // Dry run 28 Dec: the lock screen's mark follows the phone: its fingerprint or face, or a plain lock.
+    @Test
+    public void lockGlyph() {
+        assertEquals("fingerprint", StoreRules.lockGlyph(true, true, false));
+        assertEquals("face", StoreRules.lockGlyph(true, false, true));
+        // Both, or neither: it isn't known which one the phone will ask for.
+        assertEquals("lock", StoreRules.lockGlyph(true, true, true));
+        assertEquals("lock", StoreRules.lockGlyph(true, false, false));
+        // Nothing set up (or too old to tell): the screen lock unlocks, so no finger or face is drawn.
+        assertEquals("lock", StoreRules.lockGlyph(false, true, false));
+        assertEquals("lock", StoreRules.lockGlyph(false, false, true));
+    }
 }

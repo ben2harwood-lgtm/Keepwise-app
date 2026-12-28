@@ -674,6 +674,20 @@ final class KeyActivity: NSObject, WKScriptMessageHandler {
     }
 }
 
+/// Dry run 28 Dec: the lock screen's mark follows the device (www/lock.js draws it): Face ID, Touch ID or Optic ID,
+/// or a plain lock when there's no biometry, or none set up (the passcode unlocks then). Glyph only. Unit-tested.
+enum LockGlyph {
+    static func kind(_ type: LABiometryType, usable: Bool) -> String {
+        guard usable else { return "lock" }
+        switch type {
+        case .faceID: return "face"
+        case .touchID: return "touch"
+        case .opticID: return "optic"
+        default: return "lock"
+        }
+    }
+}
+
 /// Q03: a share that was lost before the checker said it was ready (the person went to another page, or a new load
 /// started). Dropped at once; reported once, with the "couldn't check" note, on their next Home or return to the
 /// app, and only while its request is still the newest (a newer share replaces it). Unit-tested.
@@ -1107,6 +1121,7 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "householdUnlocked", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "changeLock", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "unlock", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "lockGlyph", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "openEmergency", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "setPlanSaved", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "planSaved", returnType: CAPPluginReturnPromise),
@@ -1505,6 +1520,17 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
                 return call.reject("Not available here")
             }
             call.resolve(["unlocked": self.session.unlocked && self.enabled])
+        }
+    }
+
+    /// The lock screen's mark: how this device unlocks (LockGlyph). Only the kind, and only to the bundled lock screen.
+    @objc func lockGlyph(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            guard self.bundled(self.bridge?.webView?.url, "lock.html") else { return call.reject("Lock screen only") }
+            let context = LAContext()
+            var error: NSError?
+            let usable = context.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: &error)
+            call.resolve(["glyph": LockGlyph.kind(context.biometryType, usable: usable)])
         }
     }
 
