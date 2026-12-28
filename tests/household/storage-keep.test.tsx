@@ -1,4 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+// The full version, for when keeping answers is switched on.
+vi.mock("../../lib/first-phone/keep-switch", () => ({ KEEP_ANSWERS: true }));
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 

@@ -1,5 +1,5 @@
 import React from "react";
-import { KeepAnswersNote, PurchaseNotes } from "../../components/TrustNotes";
+import { KeepAnswersNote, PurchaseNotes, TabOnlyNote } from "../../components/TrustNotes";
 import styles from "../member.module.css";
 import type { Metadata } from "next";
 import { SiteHeader } from "../../components/SiteHeader";
@@ -7,6 +7,7 @@ import { SiteFooter } from "../../components/SiteFooter";
 import { AdultPage } from "../../components/household/AdultPage";
 import { adultTag } from "../../lib/household/adult-tag";
 import { FirstPhonePlan } from "../../components/FirstPhonePlan";
+import { KEEP_ANSWERS } from "../../lib/first-phone/keep-switch";
 import { PLAN_TITLE } from "../../lib/first-phone/assemble";
 import { publicFacts } from "../../lib/first-phone/plan";
 import { canAccessLibrary } from "../../lib/guard";
@@ -49,8 +50,9 @@ export default async function PlanPage() {
         <section className="container narrow">
           <div className="kw-glass">
             {isMember && await renewalNotice(user)}
-            <FirstPhonePlan facts={publicFacts} isMember={isMember} notice={notice} sales={sales} keepNote={<KeepAnswersNote />}
+            <FirstPhonePlan facts={publicFacts} isMember={isMember} notice={notice} sales={sales} keepNote={KEEP_ANSWERS ? <KeepAnswersNote /> : <TabOnlyNote />}
               removeProblem={claimSignedOff("CLM-400-089") ? "We couldn’t confirm that your saved answers have gone from this browser. Before anyone else uses it, clear this site’s data in your browser settings." : null}
+              clearChanged={claimSignedOff("CLM-400-097") ? "Your saved answers changed in another tab, so they weren’t cleared. Check the answers saved now. To clear them, press the button again." : null}
               storedNote={claimSignedOff("CLM-400-068") && <p className="fine">These answers are only in this tab. The answers saved on this device are the ones kept before. To save these in their place, choose “Save these answers instead”.</p>}>
               {sales && !isMember && !notice && <PurchaseNotes surface="/plan" />}
             </FirstPhonePlan>

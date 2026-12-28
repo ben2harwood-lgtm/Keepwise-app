@@ -173,7 +173,7 @@ describe("first-phone answers kept for this visit only", () => {
     const html = renderToStaticMarkup(MemberChanges({ consultations }));
     expect(html).toContain("Matched source");
     expect(html).not.toContain("Other source");
-    expect(storage.getItem).not.toHaveBeenCalledWith(STORAGE_KEY);
+    expect(bytes.has(STORAGE_KEY)).toBe(false);
   });
 });
 

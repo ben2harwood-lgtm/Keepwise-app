@@ -7,7 +7,8 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { sliceReaders } from "../../features/_shell/generated-state";
 import { todayLocal } from "../../lib/first-phone/progress";
-import { useMember } from "../../lib/member/browser";
+import { NOT_VERIFIED, useMember } from "../../lib/member/browser";
+import { afterSave, type Saving } from "../../lib/member/saving";
 import type { MemberSchema } from "../../lib/member/types";
 import { MARKS_SLICE, SLICE, isPersonId, joinHousehold, personLabel, personPhrase, readHouseholdMap, readHouseholdMarks, type HouseholdMap, type Person, type PersonId } from "../../lib/household/state";
 import { takePersonTarget } from "../../lib/household/concern";
@@ -54,8 +55,8 @@ export function ProgrammesApp({ baseSchema, syncOn = false }: { baseSchema: Memb
   const map = stored && joinHousehold(stored, slices[MARKS_SLICE] === undefined ? null : readHouseholdMarks(slices[MARKS_SLICE]));
   const programmes = (slices[PROGRAMMES_SLICE] === undefined ? null : readProgrammes(slices[PROGRAMMES_SLICE])) ?? EMPTY;
 
-  /** Applies a change and stores it. Returns true only when something changed and was saved. */
-  function save(change: (current: StoredProgrammes) => StoredProgrammes): boolean {
+  /** Applies a change and stores it. True only once something has changed and been saved. */
+  function save(change: (current: StoredProgrammes) => StoredProgrammes): Saving {
     let changed = false;
     const saved = update((member) => {
       if (member.version !== 2) return member;
@@ -69,7 +70,7 @@ export function ProgrammesApp({ baseSchema, syncOn = false }: { baseSchema: Memb
       if (next.runs.length) slices[PROGRAMMES_SLICE] = next; else delete slices[PROGRAMMES_SLICE];
       return { ...member, slices };
     });
-    return saved && changed;
+    return afterSave(saved, (done) => done && changed);
   }
 
   const lede = <p className={styles.lede}>Guided plans for the moments that change a household’s setup, with steps for getting started and a look back later. Start whenever you’re ready: later dates count from the day you start. Kept in this browser only. Nothing here is sent to KeepWise.</p>;
@@ -95,7 +96,7 @@ export function ProgrammesApp({ baseSchema, syncOn = false }: { baseSchema: Memb
   return <div className={styles.root} data-programmes>
     {lede}
     {started && <p className={styles.celebrate} role="status">Started. The first steps are below.</p>}
-    {refused && <p role="status">{refused === "full"
+    {refused && message !== NOT_VERIFIED && <p role="status">{refused === "full"
       ? `You have ${MAX_RUNS} saved programmes. Remove a finished one to start another. You can finish a running one first.`
       : "This programme couldn’t be started. Your saved choices were not replaced."}</p>}
 
@@ -111,10 +112,11 @@ export function ProgrammesApp({ baseSchema, syncOn = false }: { baseSchema: Memb
       <ul className={styles.grid}>{PROGRAMME_IDS.map((id) => <li key={id}>
         <StartCard map={map} viewer={viewer} id={id} runs={running} preselect={link}
           replaces={(who, pick) => wouldReplace(programmes, id, who, pick, today)} onStart={(who, pick, replace) => {
-            const ok = save((current) => start(current, map, id, who, pick, today, replace));
-            setStarted(ok ? `${id}/${who}` : null);
             const full = runs.length >= MAX_RUNS && !runs.some((run) => run.p === id && run.who === who && run.on === today);
-            setRefused(ok ? null : full ? "full" : "failed");
+            void afterSave(save((current) => start(current, map, id, who, pick, today, replace)), (ok) => {
+              setStarted(ok ? `${id}/${who}` : null);
+              setRefused(ok ? null : full ? "full" : "failed");
+            });
           }} />
       </li>)}</ul>
     </section>
@@ -190,7 +192,7 @@ function StartCard({ map, viewer, id, runs, preselect, replaces, onStart }: {
 }
 
 function RunCard({ map, viewer, run, today, save, open }: {
-  map: HouseholdMap; viewer: PersonId | null; run: Run; today: string; save: (change: (c: StoredProgrammes) => StoredProgrammes) => boolean; open: boolean;
+  map: HouseholdMap; viewer: PersonId | null; run: Run; today: string; save: (change: (c: StoredProgrammes) => StoredProgrammes) => Saving; open: boolean;
 }) {
   const view = viewRun(map, run, today, viewer);
   const programme = PROGRAMMES[run.p];

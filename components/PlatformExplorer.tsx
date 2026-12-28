@@ -108,7 +108,7 @@ export function PlatformExplorerView({ catalogue, filters, onChange }: {
           <p>For an app we do not cover, check the publisher&apos;s current minimum age and content rating, contact settings,
             privacy defaults, purchases and family controls. Record the source and date for your own decision;
             this catalogue cannot verify those facts or recommend an equivalent alternative.</p>
-          <p><a href="/library/first-phone">Open the first phone walkthrough</a> for the existing setup checklist, or
+          <p><Link href="/library/first-phone" prefetch={false}>Open the first phone walkthrough</Link> for the existing setup checklist, or
             <Link href="/library/practice" prefetch={false}> use fictional conversation practice</Link> to discuss what your family wants to check.</p>
         </aside>
       </div>

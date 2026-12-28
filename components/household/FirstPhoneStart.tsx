@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
 import { latestDay, migrateProgress, progressFor } from "../../lib/first-phone/progress";
 import { AGE_BAND_LABELS, DEVICES } from "../../lib/household/catalogue";
 import { AGREEMENT_DAYS } from "../../lib/household/plan";
@@ -80,7 +81,7 @@ export function FirstPhoneStart({ schema, today, onDone }: {
             <summary>See the agreement you’ll add</summary>
             <AgreementLines />
           </details>
-        </> : <p>Want to include your agreement? <a href="/library/first-phone">Finish the walkthrough</a> first.</p>}
+        </> : <p>Want to include your agreement? <Link prefetch={false} href="/library/first-phone">Finish the walkthrough</Link> first.</p>}
         <p>Apps, print-only changes and completed device checks won’t be copied. You can also start from scratch below.</p>
       </div>
     </div>

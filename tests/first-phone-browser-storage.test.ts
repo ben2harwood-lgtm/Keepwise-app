@@ -1,4 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+// The full version, for when keeping answers is switched on.
+vi.mock("../lib/first-phone/keep-switch", () => ({ KEEP_ANSWERS: true }));
 import { STORAGE_KEY } from "../lib/first-phone/choices";
 
 const a = { ageBand: "11-12", childPhone: "iphone", parentPhone: "iphone", apps: ["whatsapp"] } as never;
@@ -224,29 +227,162 @@ describe("first-phone answers in this browser", () => {
     const { serialiseKeptChoices } = await import("../lib/first-phone/choices");
     const mine = { ageBand: "11-12", childPhone: "iphone", parentPhone: "iphone", apps: [] } as never;
     const others = { ageBand: "15-16", childPhone: "iphone", parentPhone: "iphone", apps: [] } as never;
-    for (const [keep, seen] of [[true, null], [false, mine]] as const) {
+    for (const [keep, seen] of [[true, null], [false, serialiseKeptChoices(mine)]] as const) {
       window.localStorage.setItem("first-phone:choices:v1", serialiseKeptChoices(others));
       expect(b.keepAnswersFrom(mine, keep, seen)).toBe("changed");
       expect(b.keptChoices()).toEqual(others);
       expect(b.readAnswers()).toEqual(mine);
       expect(b.besideKept()).toBe("elsewhere");
       // Asked again, the page now knows of them.
-      expect(b.keepAnswersFrom(mine, keep, b.keptChoices())).toBe("done");
+      expect(b.keepAnswersFrom(mine, keep, b.keptRecord())).toBe("done");
       expect(b.keptChoices()).toEqual(keep ? mine : null);
       b.setAnswers(null);
     }
   });
 
-  it("still replaces the answers a parent began from when another tab only added a child's number", async () => {
-    vi.resetModules();
-    const b = await import("../lib/first-phone/browser");
-    const { serialiseKeptChoices } = await import("../lib/first-phone/choices");
-    const mine = { ageBand: "11-12", childPhone: "iphone", parentPhone: "iphone", apps: [] };
-    b.setAnswers(mine as never, true);
+  const store = (raw: string) => { data.set(STORAGE_KEY, raw); };
+  const other = { ageBand: "15-16", childPhone: "android", parentPhone: "iphone", apps: [] };
+  const files = async () => ({ b: await import("../lib/first-phone/browser"), kept: (await import("../lib/first-phone/choices")).serialiseKeptChoices });
+
+  it("keeps a child another tab named, and this parent's changes in this tab (Q18 J01-1)", async () => {
+    const { b, kept } = await files();
+    b.setAnswers(a, true);
     const { started } = b.answersNow();
-    window.localStorage.setItem("first-phone:choices:v1", serialiseKeptChoices(mine as never, [2]));
-    b.changeAnswers({ ...mine, apps: ["roblox"] } as never, started);
-    expect(b.keptChoices()).toMatchObject({ apps: ["roblox"] });
-    expect(b.answersFor()).toEqual([]);
+    const named = kept(a, [2]);
+    store(named);
+    b.changeAnswers(other as never, started);
+    expect([data.get(STORAGE_KEY), b.readAnswers(), b.besideKept()]).toEqual([named, other, "elsewhere"]);
+  });
+
+  it("never treats a readable record as absent after a removal it couldn't confirm (Q18 J01-2)", async () => {
+    const { b, kept } = await files();
+    b.setAnswers(a, true);
+    failRemove = failGet = true;
+    expect(() => b.setAnswers(null)).toThrow("Could not confirm");
+    failRemove = failGet = false;
+    // Another tab saves healthy answers, and this one has some of its own.
+    store(kept(other as never));
+    expect(() => b.setTabAnswers(a, null)).toThrow("Could not read");
+    expect(b.storedAnswers()).toMatchObject({ state: "withdrawn", asked: false });
+    expect([b.readAnswers(), b.keptChoices(), b.savedUnreadable()]).toEqual([a, null, true]);
+    expect(() => b.answersToBackUp()).toThrow("Could not read");
+    expect(() => b.keepAnswersFrom(a, true, null)).toThrow("Could not read");
+    expect(() => b.clearAnswersFrom(null)).toThrow("Could not confirm");
+    expect(data.get(STORAGE_KEY)).toBe(kept(other as never));
+  });
+
+  it("tells a record saved since from the one it was asked to remove (Q18 J01-2)", async () => {
+    const { b, kept } = await files();
+    const get = window.localStorage.getItem;
+    b.setAnswers(a, true);
+    let looks = 0;
+    window.localStorage.getItem = (k: string) => { if (++looks > 1) throw new Error("blocked"); return get(k); };
+    failRemove = true;
+    expect(() => b.setAnswers(null)).toThrow("Could not confirm");
+    window.localStorage.getItem = get;
+    failRemove = false;
+    // The one it was asked to remove is still there: never shown, and Clear tries again.
+    expect(b.storedAnswers()).toMatchObject({ state: "withdrawn", asked: true });
+    expect(b.readAnswers()).toBeNull();
+    // Another tab's record is not that one.
+    store(kept(other as never));
+    expect(b.answersNow()).toMatchObject({ choices: other, problem: null });
+    expect(b.answersToBackUp()).toEqual(other);
+  });
+
+  it("never backs up this tab's answers in place of a damaged record (Q18 J01-2)", async () => {
+    const { b } = await files();
+    b.setAnswers(a);
+    store("{damaged");
+    expect(() => b.answersToBackUp()).toThrow("Could not read");
+    expect([b.readAnswers(), data.get(STORAGE_KEY)]).toEqual([a, "{damaged"]);
+  });
+
+  it("clears only the answers the page showed (Q18 J01-10)", async () => {
+    const { b, kept } = await files();
+    b.setAnswers(a, true);
+    const seen = b.keptRecord();
+    for (const newer of [kept(other as never), kept(a, [2])]) {
+      store(newer);
+      expect(b.clearAnswersFrom(seen)).toBe("changed");
+      expect(data.get(STORAGE_KEY)).toBe(newer);
+    }
+    // This tab's own answers go at once, so that the newer ones can be shown.
+    b.setTabAnswers(other as never);
+    expect([b.clearAnswersFrom(seen), b.readAnswers()]).toEqual(["changed", a]);
+    // Keeping the same answers here leaves the child another tab named.
+    b.setAnswers(a, true);
+    expect(data.get(STORAGE_KEY)).toBe(kept(a, [2]));
+    // Shown the newer ones, the parent decides again.
+    expect(b.clearAnswersFrom(b.keptRecord())).toBe("done");
+    expect([data.size, b.readAnswers()]).toEqual([0, null]);
+    // Damaged answers show nowhere, so clearing them is the way out.
+    store("{damaged");
+    expect(b.clearAnswersFrom(null)).toBe("done");
+    expect(data.size).toBe(0);
+  });
+
+  it("removes nothing it can't look at first, but drops this tab's answers (Q18 J01-10)", async () => {
+    const { b } = await files();
+    b.setAnswers(a, true);
+    const seen = b.keptRecord();
+    b.setTabAnswers(other as never);
+    failGet = true;
+    expect(() => b.clearAnswersFrom(seen)).toThrow("Could not confirm");
+    failGet = false;
+    expect([b.readAnswers(), data.has(STORAGE_KEY), b.storedAnswers().state]).toEqual([null, true, "withdrawn"]);
+    expect(b.clearAnswersFrom(seen)).toBe("done");
+    expect(data.size).toBe(0);
+  });
+
+  it("drops this tab's copies of answers cleared in another tab, and only those (Q18 J01-11)", async () => {
+    const { b } = await files();
+    const lost = () => { data.delete(STORAGE_KEY); };
+    // The same answers, held here since the box was unticked, then kept and cleared elsewhere.
+    b.setAnswers(a, true);
+    b.setTabAnswers(a, null);
+    lost();
+    expect(b.answersNow().choices).toBeNull();
+    // Changes meant to replace the cleared ones.
+    b.setAnswers(a, true);
+    b.changeAnswers(other as never, b.keptRecord(), false);
+    expect(b.besideKept()).toBe("unsaved");
+    lost();
+    expect(b.readAnswers()).toBeNull();
+    // Other answers made or loaded here were never saved, so they stay.
+    b.setAnswers(a, true);
+    b.setTabAnswers(other as never);
+    lost();
+    expect(b.readAnswers()).toEqual(other);
+    // This tab's own untick isn't another tab's clear.
+    b.setAnswers(a, true);
+    b.setAnswers(a, false);
+    expect(b.readAnswers()).toEqual(a);
+    // Cleared elsewhere before Keep is pressed again: they don't come back.
+    b.setAnswers(a, true);
+    const seen = b.keptRecord();
+    lost();
+    expect(b.keepAnswersFrom(a, false, seen)).toBe("gone");
+    expect([b.readAnswers(), data.size]).toEqual([null, 0]);
+  });
+
+  it("never brings a child's number back after a clear (Q18 J01-12)", async () => {
+    const { b } = await files();
+    const ends: Record<string, () => void> = {
+      "Clear": () => b.setAnswers(null),
+      "sign-out or a restore": () => { data.delete(STORAGE_KEY); b.restoreTemporaryAnswers(null, { keepStored: true }); },
+      "another tab": () => { data.delete(STORAGE_KEY); b.readAnswers(); },
+    };
+    for (const [by, end] of Object.entries(ends)) {
+      b.setAnswers(a, true);
+      const write = window.localStorage.setItem;
+      window.localStorage.setItem = () => { throw new Error("full"); };
+      b.answersAreFor(2, a);
+      window.localStorage.setItem = write;
+      expect(b.answersFor(), by).toEqual([2]);
+      end();
+      b.setAnswers(a, true);
+      expect(b.answersFor(), by).toEqual([]);
+    }
   });
 });

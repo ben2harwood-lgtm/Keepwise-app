@@ -1,9 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import type { Simulation } from "../../../contracts/simulation";
 import { todayLocal } from "../../../lib/first-phone/progress";
 import { readMember, updateMember } from "../../../lib/member/browser";
+import { settle } from "../../../lib/member/saving";
+import type { MemberState } from "../../../lib/member/state";
 import type { MemberSchema } from "../../../lib/member/types";
 import { memberButton } from "../../../lib/member/ui";
 import { sliceReaders } from "../../_shell/generated-state";
@@ -25,6 +27,9 @@ export function MissionView({ link, practiceCase, baseSchema }: {
   const result = progress.completedOn && recordMission(link, { kind: "adult-confirmed" }, progress.completedOn);
   const next = result && practiceCase && nextRevisit(mission, [practiceCase], progress.openedCase ? [progress.openedCase] : []);
 
+  // The saved choices as they were when this page last opened or saved its progress.
+  const opened = useRef<MemberState | undefined>(undefined);
+
   function storedProgress() {
     const member = readMember(schema);
     return member.version === 2 ? readSlice(member.slices[SLICE]) : null;
@@ -41,6 +46,7 @@ export function MissionView({ link, practiceCase, baseSchema }: {
   function openSaved() {
     try {
       const saved = storedProgress();
+      opened.current = readMember(schema);
       if (saved) setProgress(merge(saved));
       setMessage(saved ? "Saved progress opened." : "There is no saved mission progress in this browser.");
     } catch {
@@ -50,31 +56,31 @@ export function MissionView({ link, practiceCase, baseSchema }: {
 
   function save() {
     if (!result) return;
-    try {
-      const member = updateMember(schema, (current) => current.version === 2 ? {
-        ...current, slices: { ...current.slices, [SLICE]: merge(readSlice(current.slices[SLICE])) },
-      } : current);
+    void settle<MemberState, void>(() => updateMember(schema, (current) => current.version === 2 ? {
+      ...current, slices: { ...current.slices, [SLICE]: merge(readSlice(current.slices[SLICE])) },
+    } : current, opened.current), (member) => {
+      opened.current = member;
       if (member.version === 2) setProgress(readSlice(member.slices[SLICE]) ?? progress);
       setMessage("Progress saved in this browser.");
-    } catch {
+    }, () => {
+      // Cleared since it was opened, perhaps: a second press is the adult's own decision to save it again.
+      opened.current = undefined;
       setMessage("Could not save progress. You can continue on this page.");
-    }
+    });
   }
 
   function clearSaved() {
-    try {
-      if (storedProgress()) updateMember(schema, (current) => {
-        if (current.version !== 2 || !(SLICE in current.slices)) return current;
-        const slices = { ...current.slices };
-        delete slices[SLICE];
-        return { ...current, slices };
-      });
+    void settle<MemberState | null, void>(() => storedProgress() ? updateMember(schema, (current) => {
+      if (current.version !== 2 || !(SLICE in current.slices)) return current;
+      const slices = { ...current.slices };
+      delete slices[SLICE];
+      return { ...current, slices };
+    }) : null, () => {
+      opened.current = undefined;
       setProgress(blankProgress);
       setPractice(undefined);
       setMessage("Mission progress cleared.");
-    } catch {
-      setMessage("Could not clear saved progress.");
-    }
+    }, () => setMessage("Could not clear saved progress."));
   }
 
   return <section>

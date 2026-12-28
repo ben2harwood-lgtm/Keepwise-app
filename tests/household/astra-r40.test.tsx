@@ -111,7 +111,7 @@ describe("J01-3, J01-4: the screen never shows the file, or choices cleared else
 
 describe("J01-5: Clear everything deletes only records it listed", () => {
   it("fixes the records line when the dialog opens and deletes records only if that line was shown", () => {
-    expect(between(household, "function askToClear(", "async function clear()")).toContain('setIncidents(value === "all" ? incidentLine(hasIncidents()) : null);');
+    expect(between(household, "function askToClear(", "async function clear()")).toContain('setIncidents(value === "all" ? incidentLine(hasIncidents() ?? (incidentsLeft.current || null)) : null);');
     expect(household).toContain("{incidents && <li>{incidents}</li>}");
     expect(household).toContain("clearRest(forgetCourseProgress, hasIncidents, () => deleteRecords(), incidents !== null)");
   });

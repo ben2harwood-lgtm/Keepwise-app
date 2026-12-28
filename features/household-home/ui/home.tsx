@@ -7,6 +7,7 @@ import { EMPTY_PROGRESS, progressFor, todayLocal } from "../../../lib/first-phon
 import { allKeys } from "../../../components/FirstPhoneWalkthrough";
 import { answersBelong, readSavedProgress } from "../../../lib/member/first-phone";
 import { useMember } from "../../../lib/member/browser";
+import { afterSave, type Saving } from "../../../lib/member/saving";
 import type { MemberSchema } from "../../../lib/member/types";
 import { buildProgramme, type PhoneContext } from "../programme";
 import { downloadCalendarReminder } from "../../calendar-reminders/download";
@@ -46,7 +47,7 @@ export function HouseholdHome({ baseSchema, facts, consultations }: Pick<PhoneCo
     return () => window.removeEventListener("storage", load);
   }, [showPhone, facts]);
 
-  function change(changeHome: (current: HouseholdHomeState) => HouseholdHomeState): boolean {
+  function change(changeHome: (current: HouseholdHomeState) => HouseholdHomeState): Saving {
     setNote("");
     return update((member) => member.version === 2 ? {
       ...member,
@@ -70,9 +71,9 @@ export function HouseholdHome({ baseSchema, facts, consultations }: Pick<PhoneCo
     onConfirmedBy={(id, by) => change((current) => setConfirmedBy(current, id, by))}
     onGoal={(goal) => change((current) => toggleGoal(current, goal))}
     onStart={(event, starter, day) => {
-      if (change((current) => startPlan(current, event, starter, day) ?? current)) {
-        setNote("Plan started. It is saved in this browser only.");
-      }
+      void afterSave(change((current) => startPlan(current, event, starter, day) ?? current), (saved) => {
+        if (saved) setNote("Plan started. It is saved in this browser only.");
+      });
     }}
     onCalendar={async (day) => {
       try {

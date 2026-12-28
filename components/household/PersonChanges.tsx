@@ -10,9 +10,10 @@ import {
 } from "../../lib/household/state";
 import { Chips } from "./parts";
 import { DESIGN_CHANGES, type DesignChanges } from "../../lib/household/design-changes";
+import { afterSave, type Saving } from "../../lib/member/saving";
 import styles from "./household.module.css";
 
-type Props = { map: HouseholdMap; today: string; save: (map: HouseholdMap) => boolean; close: () => void; design?: DesignChanges };
+type Props = { map: HouseholdMap; today: string; save: (map: HouseholdMap) => Saving; close: () => void; design?: DesignChanges };
 
 /** Keep the choices (devices, apps and AI tools) local until an age band is chosen and the adult adds this child. */
 export function AddChild({ map, today, save, close, design = DESIGN_CHANGES }: Props) {
@@ -22,7 +23,9 @@ export function AddChild({ map, today, save, close, design = DESIGN_CHANGES }: P
   const [ai, setAi] = useState<AiToolId[]>([]);
   function add() {
     const id = nextPersonId(map);
-    if (age && id && save(updatePerson(addPerson(map, "child", today, age), id, { devices, apps, ...(design.addChildAiTools ? { ai } : {}) }))) close();
+    if (!age || !id) return;
+    void afterSave(save(updatePerson(addPerson(map, "child", today, age), id, { devices, apps, ...(design.addChildAiTools ? { ai } : {}) })),
+      (saved) => { if (saved) close(); });
   }
   return <fieldset className={`${styles.fieldset} ${styles.noPrint}`}>
     <legend>Start a separate plan for this child</legend>
@@ -44,7 +47,7 @@ export function AddChild({ map, today, save, close, design = DESIGN_CHANGES }: P
 }
 
 /** The map's own add (MapHome): adds an adult or older relative, opens them for editing, and ignores a double press. */
-export type AddSomeone = (event: Pick<React.MouseEvent, "detail">, role: "adult" | "older") => boolean;
+export type AddSomeone = (event: Pick<React.MouseEvent, "detail">, role: "adult" | "older") => Saving;
 
 export function PhoneChange({ map, person, today, save, onAdd }: Omit<Props, "close"> & { person: Person; onAdd?: AddSomeone }) {
   const [open, setOpen] = useState(false);
@@ -57,7 +60,7 @@ export function PhoneChange({ map, person, today, save, onAdd }: Omit<Props, "cl
   const previous = old && phones.includes(old) ? old : phones[0];
   const close = () => { setOpen(false); setDifferent(false); setOld(undefined); setChild(person.role === "child"); };
   function replace(phone: NewPhone) {
-    if (save(replacePhone(map, person.id, phone, today, previous))) close();
+    void afterSave(save(replacePhone(map, person.id, phone, today, previous)), (saved) => { if (saved) close(); });
   }
   return <div className={styles.noPrint}>
     <button type="button" className={`button button-secondary ${styles.button}`} aria-expanded={open}
@@ -75,7 +78,7 @@ export function PhoneChange({ map, person, today, save, onAdd }: Omit<Props, "cl
               // The second press of a double press lands here, or on Got a new phone? once this closes: ignored.
               if (event.detail > 1) return;
               if (role === "child") setChild(true);
-              else if (onAdd ? onAdd(event, role) : save(addPerson(map, role, today))) close();
+              else void afterSave(onAdd ? onAdd(event, role) : save(addPerson(map, role, today)), (saved) => { if (saved) close(); });
             }}>{role === "adult" ? "Add an adult" : role === "child" ? "Add a child" : "Add an older relative"}</button>)}
         </div> : <>
         {phones.length > 1 && <label className={styles.field}>Phone to replace
