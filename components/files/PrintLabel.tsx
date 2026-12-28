@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { printLabel } from "@/lib/files/output";
 
 /**
@@ -9,11 +10,12 @@ import { printLabel } from "@/lib/files/output";
  */
 export function PrintLabel({ children }: { children: string }) {
   const [label, setLabel] = useState(children);
+  const pathname = usePathname(); // A control kept across a change of page asks about the new page (J01-15).
   useEffect(() => {
     let live = true;
     setLabel(children);
     void printLabel(children).then((next) => { if (live) setLabel(next); });
     return () => { live = false; };
-  }, [children]);
+  }, [children, pathname]);
   return <>{label}</>;
 }

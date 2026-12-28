@@ -33,7 +33,8 @@ type FileBridge = {
 const SUPPORT_TIMEOUT_MS = 1500;
 /** The native side refuses bigger files (brief A8). */
 export const MAX_APP_FILE_BYTES = 10 * 1024 * 1024;
-let support: Promise<FileSupport> | null = null;
+/** The app's answer, for the page it was asked on. The app decides per page (Android, the household lock). */
+let support: { page: string; answer: Promise<FileSupport> } | null = null;
 
 function bridge(): FileBridge | undefined {
   if (typeof window === "undefined") return undefined;
@@ -71,18 +72,36 @@ async function askBridge(): Promise<FileSupport> {
   }
 }
 
-/** Browsers can always try; the apps only when the native bridge says so. Asked once per page load. */
-export function fileSupport(): Promise<FileSupport> {
-  if (!inStoreApp()) return Promise.resolve({ save: true, print: true });
-  support ??= askBridge();
-  return support;
+/** The page the app is asked about: the address without its #part, which a jump within the page changes. */
+function currentPage(): string {
+  const href = typeof window === "undefined" ? "" : window.location?.href ?? "";
+  const hash = href.indexOf("#");
+  return hash < 0 ? href : href.slice(0, hash);
 }
 
-/** Marks <html> so the CSS shows file and print controls in the apps only when they work. */
+/**
+ * Browsers can always try; the apps only when the native bridge says so. Asked once per page: again after every
+ * change of page, client-side ones included (roll-46 Q01 J01-15), because the app's answer differs from page to page.
+ */
+export function fileSupport(): Promise<FileSupport> {
+  if (!inStoreApp()) return Promise.resolve({ save: true, print: true });
+  const page = currentPage();
+  if (support?.page !== page) support = { page, answer: askBridge() };
+  return support.answer;
+}
+
+/**
+ * Marks <html> so the CSS shows file and print controls in the apps only when they work. Called on every change of
+ * page (components/FileSupport.tsx). While the app is asked about a new page, its controls stay hidden; an answer
+ * for a page that is no longer on screen is never applied.
+ */
 export async function applyFileSupport(): Promise<void> {
   if (!inStoreApp()) return;
-  const { save, print, pdf } = await fileSupport();
   const root = document.documentElement;
+  const page = currentPage();
+  if (support?.page !== page) for (const name of ["data-files-pdf", "data-files-save", "data-files-print"]) root.removeAttribute(name);
+  const { save, print, pdf } = await fileSupport();
+  if (currentPage() !== page) return; // Moved on meanwhile: that page's own call sets them.
   // Print controls stay visible where the page can be saved as a PDF instead (see printPage).
   if (pdf) root.setAttribute("data-files-pdf", "1"); else root.removeAttribute("data-files-pdf");
   if (save) root.setAttribute("data-files-save", "1"); else root.removeAttribute("data-files-save");
@@ -289,7 +308,8 @@ export function fileMessage(outcome: SaveOutcome | PrintOutcome, done: string, f
 
 /**
  * The words for a print control: its own label, or, where the app saves a PDF instead of printing, the app's
- * label for that. Subscribes once per page load; a print control renders <PrintLabel> (components/files).
+ * label for that. Asked for the page on screen; a print control renders <PrintLabel> (components/files), which asks
+ * again on each change of page.
  */
 export async function printLabel(label: string): Promise<string> {
   const can = await fileSupport();
