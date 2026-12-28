@@ -17,7 +17,7 @@ const sections = [
   { title: "Before handing it over", items: [
     "Set up the account and the first apps together. Agree who can contact it and what gets shared.",
     prompts.contact,
-    "Agree where the phone charges and how to stop at bedtime. Make the agreement something adults can follow too.",
+    "Agree where the phone stays overnight and how to stop at bedtime. Make the agreement something adults can follow too.",
   ] },
   { title: "After a few days", items: [
     "Ask what has felt useful and what has got in the way. Change one thing you can both explain.",

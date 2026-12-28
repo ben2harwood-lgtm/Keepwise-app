@@ -48,7 +48,7 @@ it("keeps the route out of search and unlinked from site code and content", () =
 it("pairs the free checklist task with a visibly fictional completed household agreement", () => {
   const html = renderToStaticMarkup(<MemberExample />);
   expect(html).toContain("<h2>Free task</h2>");
-  expect(html).toContain("Agree where the phone charges and how to stop at bedtime.");
+  expect(html).toContain("Agree where the phone stays overnight and how to stop at bedtime.");
   expect(html).toContain("<h2>Fictional member example</h2>");
   expect(html).toContain("Completed");
   expect(html).toContain("made-up Willow household");

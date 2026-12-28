@@ -13563,11 +13563,11 @@
     },
     {
       "id": "CLM-3431",
-      "wording": "Agree where the phone charges and how to stop at bedtime. Pick a time and a spot outside the bedrooms that work for adults too.",
+      "wording": "Agree where the phone stays overnight and how to stop at bedtime. Pick a time and a spot outside the bedrooms that work for adults too.",
       "sources": ["components/MemberExample.tsx"],
       "surfaces": ["/member-example"],
       "kind": "comparison",
-      "evidence": "Before handing it over in app/checklist/page.tsx.",
+      "evidence": "Before handing it over in app/checklist/page.tsx. Reworded 28 Dec 2026 after Astra's household-map finding: London Fire Brigade says not to leave phones charging overnight. Previous status: pending-ben.",
       "scope": "Closed comparison only. No testimonial or claim of a member outcome.",
       "owner": "kw-member-example",
       "status": "pending-ben",
@@ -13599,11 +13599,11 @@
     },
     {
       "id": "CLM-3434",
-      "wording": "Last night we put all three phones on the kitchen shelf to charge at 9 pm. On Sunday we’ll check together how the first week went.",
+      "wording": "Last night we put all three phones on the kitchen shelf at 9 pm. On Sunday we’ll check together how the first week went.",
       "sources": ["components/MemberExample.tsx"],
       "surfaces": ["/member-example"],
       "kind": "comparison",
-      "evidence": "Fictional response to the bedtime task in app/checklist/page.tsx and lib/household/plan.ts.",
+      "evidence": "Fictional response to the bedtime task in app/checklist/page.tsx and lib/household/plan.ts. Reworded 28 Dec 2026 after Astra's household-map finding: London Fire Brigade says not to leave phones charging overnight. Previous status: pending-ben.",
       "scope": "Closed comparison only. No testimonial or claim of a member outcome.",
       "owner": "kw-member-example",
       "status": "pending-ben",
@@ -68245,11 +68245,11 @@
     },
     {
       "id": "CLM-8884",
-      "wording": "Charging devices outside bedrooms is a family rule worth trying.",
+      "wording": "Keeping devices outside bedrooms overnight is a family rule worth trying.",
       "sources": ["content/evidence/phones-out-of-bedrooms-at-night.json"],
       "surfaces": ["/trust/evidence/phones-out-of-bedrooms-at-night"],
       "kind": "sources",
-      "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
+      "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck. Reworded 28 Dec 2026 after Astra's household-map finding: London Fire Brigade says not to leave phones charging overnight. Previous status: pending-ben.",
       "scope": "The public pages, before the 3 January opening.",
       "owner": "KW-PUBLIC-LINES",
       "status": "pending-ben",
@@ -164378,6 +164378,166 @@
       "owner": "Content: members' app guides (PR 429 split)",
       "status": "pending-ben",
       "withdrawWhen": "TikTok changes its direct message age or defaults."
+    },
+    {
+      "id": "CLM-433-020",
+      "wording": "Devices stay outside the bedroom overnight.",
+      "sources": [
+        "content/agebands/11-12.mdx"
+      ],
+      "surfaces": [
+        "/library/agebands/11-12"
+      ],
+      "kind": "boundary",
+      "evidence": "Reworded 28 Dec 2026 after Astra's household-map finding: London Fire Brigade says not to leave phones charging overnight. No claim held the old line. https://www.london-fire.gov.uk/safety/the-home/bedtime-checks/",
+      "scope": "Family guidance on where a phone or device is overnight, as at 28 December 2026.",
+      "owner": "Content: overnight charging fix",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source or its advice changes."
+    },
+    {
+      "id": "CLM-433-021",
+      "wording": "The tablet \"sleeps\" outside the bedroom and stays in a shared room overnight.",
+      "sources": [
+        "content/agebands/5-10.mdx"
+      ],
+      "surfaces": [
+        "/library/agebands/5-10"
+      ],
+      "kind": "boundary",
+      "evidence": "Reworded 28 Dec 2026 after Astra's household-map finding: London Fire Brigade says not to leave phones charging overnight. No claim held the old line. https://www.london-fire.gov.uk/safety/the-home/bedtime-checks/",
+      "scope": "Family guidance on where a phone or device is overnight, as at 28 December 2026.",
+      "owner": "Content: overnight charging fix",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source or its advice changes."
+    },
+    {
+      "id": "CLM-433-022",
+      "wording": "Decide where the phone stays overnight (outside the bedroom) and set this as the norm from day one.",
+      "sources": [
+        "content/playbooks/age-up-cards.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/age-up-cards"
+      ],
+      "kind": "boundary",
+      "evidence": "Reworded 28 Dec 2026 after Astra's household-map finding: London Fire Brigade says not to leave phones charging overnight. No claim held the old line. https://www.london-fire.gov.uk/safety/the-home/bedtime-checks/",
+      "scope": "Family guidance on where a phone or device is overnight, as at 28 December 2026.",
+      "owner": "Content: overnight charging fix",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source or its advice changes."
+    },
+    {
+      "id": "CLM-433-023",
+      "wording": "Homework in a shared room rather than behind a closed bedroom door, and keeping the device outside the bedroom overnight, do more than most settings.",
+      "sources": [
+        "content/platforms/school-devices.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/school-devices"
+      ],
+      "kind": "boundary",
+      "evidence": "Reworded 28 Dec 2026 after Astra's household-map finding: London Fire Brigade says not to leave phones charging overnight. No claim held the old line. https://www.london-fire.gov.uk/safety/the-home/bedtime-checks/",
+      "scope": "Family guidance on where a phone or device is overnight, as at 28 December 2026.",
+      "owner": "Content: overnight charging fix",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source or its advice changes."
+    },
+    {
+      "id": "CLM-433-024",
+      "wording": "Consider keeping the phone outside the bedroom overnight if it is not needed for calls, alarms or accessibility.",
+      "sources": [
+        "content/playbooks/screen-time-sleep.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/screen-time-sleep"
+      ],
+      "kind": "boundary",
+      "evidence": "Reworded 28 Dec 2026 after Astra's household-map finding: London Fire Brigade says not to leave phones charging overnight. No claim held the old line. https://www.london-fire.gov.uk/safety/the-home/bedtime-checks/",
+      "scope": "Family guidance on where a phone or device is overnight, as at 28 December 2026.",
+      "owner": "Content: overnight charging fix",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source or its advice changes."
+    },
+    {
+      "id": "CLM-433-025",
+      "wording": "Can we agree where phones stay overnight, somewhere that isn't your bed?",
+      "sources": [
+        "content/conversations.mdx"
+      ],
+      "surfaces": [
+        "/library/conversations"
+      ],
+      "kind": "boundary",
+      "evidence": "Reworded 28 Dec 2026 after Astra's household-map finding: London Fire Brigade says not to leave phones charging overnight. No claim held the old line. https://www.london-fire.gov.uk/safety/the-home/bedtime-checks/",
+      "scope": "Family guidance on where a phone or device is overnight, as at 28 December 2026.",
+      "owner": "Content: overnight charging fix",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source or its advice changes."
+    },
+    {
+      "id": "CLM-433-026",
+      "wording": "Keep phones outside the bedroom overnight.",
+      "sources": [
+        "lib/quiz-result.ts"
+      ],
+      "surfaces": [
+        "/quiz"
+      ],
+      "kind": "boundary",
+      "evidence": "Reworded 28 Dec 2026 after Astra's household-map finding: London Fire Brigade says not to leave phones charging overnight. No claim held the old line. https://www.london-fire.gov.uk/safety/the-home/bedtime-checks/",
+      "scope": "Family guidance on where a phone or device is overnight, as at 28 December 2026.",
+      "owner": "Content: overnight charging fix",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source or its advice changes."
+    },
+    {
+      "id": "CLM-433-027",
+      "wording": "Agree where the phone stays overnight and how to stop at bedtime.",
+      "sources": [
+        "app/checklist/page.tsx"
+      ],
+      "surfaces": [
+        "/checklist"
+      ],
+      "kind": "boundary",
+      "evidence": "Reworded 28 Dec 2026 after Astra's household-map finding: London Fire Brigade says not to leave phones charging overnight. No claim held the old line. https://www.london-fire.gov.uk/safety/the-home/bedtime-checks/",
+      "scope": "Family guidance on where a phone or device is overnight, as at 28 December 2026.",
+      "owner": "Content: overnight charging fix",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source or its advice changes."
+    },
+    {
+      "id": "CLM-433-028",
+      "wording": "For example, agree where the phone stays overnight and how an adult will respond when something feels uncomfortable.",
+      "sources": [
+        "lib/member/data/courses.json"
+      ],
+      "surfaces": [
+        "/library/courses"
+      ],
+      "kind": "boundary",
+      "evidence": "Reworded 28 Dec 2026 after Astra's household-map finding: London Fire Brigade says not to leave phones charging overnight. No claim held the old line. https://www.london-fire.gov.uk/safety/the-home/bedtime-checks/",
+      "scope": "Family guidance on where a phone or device is overnight, as at 28 December 2026.",
+      "owner": "Content: overnight charging fix",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source or its advice changes."
+    },
+    {
+      "id": "CLM-433-029",
+      "wording": "Pick an opener, where the phone stays overnight and one promise each.",
+      "sources": [
+        "lib/member/data/courses.json"
+      ],
+      "surfaces": [
+        "/library/courses"
+      ],
+      "kind": "boundary",
+      "evidence": "Reworded 28 Dec 2026 after Astra's household-map finding: London Fire Brigade says not to leave phones charging overnight. No claim held the old line. https://www.london-fire.gov.uk/safety/the-home/bedtime-checks/",
+      "scope": "Family guidance on where a phone or device is overnight, as at 28 December 2026.",
+      "owner": "Content: overnight charging fix",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source or its advice changes."
     }
   ]
 }

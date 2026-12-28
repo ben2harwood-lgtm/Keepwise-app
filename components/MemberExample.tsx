@@ -14,12 +14,12 @@ export function MemberExample() {
       <div className="two-card-grid">
         <section className="card">
           <h2>Free task</h2>
-          <p>Agree where the phone charges and how to stop at bedtime. Pick a time and a spot outside the bedrooms that work for adults too.</p>
+          <p>Agree where the phone stays overnight and how to stop at bedtime. Pick a time and a spot outside the bedrooms that work for adults too.</p>
         </section>
         <section className="card">
           <h2>Fictional member example</h2>
           <p><strong>Completed by the made-up Willow household</strong></p>
-          <p>Last night we put all three phones on the kitchen shelf to charge at 9 pm. On Sunday we’ll check together how the first week went.</p>
+          <p>Last night we put all three phones on the kitchen shelf at 9 pm. On Sunday we’ll check together how the first week went.</p>
         </section>
       </div>
       {allTerms && <section data-kw-buy="">
