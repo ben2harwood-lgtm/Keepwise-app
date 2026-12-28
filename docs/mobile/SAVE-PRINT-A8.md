@@ -7,11 +7,18 @@ Save and print also check who is asking. On iPhone, `FileCallGate` looks at each
 and accepts save and print only from the main frame of the KeepWise site (`WKFrameInfo.isMainFrame` and its origin).
 On Android, Capacitor's WebMessageListener bridge drops messages from sub-frames and checks the sender's origin;
 the plugin doesn't get the origin itself, so save and print are refused when the WebView lacks WebMessageListener
-support or the legacy bridge is configured. Known gap: if Capacitor's call to add the listener fails at start, it
-falls back to the older JavascriptInterface bridge (reachable from every frame) and the plugin can't tell.
+support or the legacy bridge is configured. If Capacitor's call to add the listener fails at start, it falls back to
+the older JavascriptInterface bridge (reachable from every frame) without saying so; so when the plugin loads it
+repeats the same registration, with the same origin rules, and refuses all three calls unless that succeeds.
+Capacitor is 9.2.1 or later on both platforms (advisory GHSA-7h4g-wwcm-g79w; on Android, the KeepWise site gets the
+plugin interface after navigating from the bundled Home).
 Both refuse save and print (reject "unavailable") while the app is covered, the lock screen is up or on its way, an
 unlock prompt is open, or a page the household lock protects is on screen and locked. Saving from other pages still
-works while the lock is set.
+works while the lock is set. A save or print belongs to the page and unlocked session that started it: on Android the
+place chosen in the picker is written to only after the return to the app has checked the lock, and only if the
+session hasn't re-locked and the same page is on screen (otherwise "unavailable", nothing written). On iPhone a
+re-lock closes an open share sheet or print preview (answered "cancelled"); while the app is away the open sheet is
+covered too. A file a destination already took, or a job already sent, is not affected.
 
 | Call | Answer |
 |---|---|
@@ -72,5 +79,9 @@ Use a signed-in member on the KeepWise site, with the web side's save and print 
    `saveFile()` and `print()` all reject, and the web side shows no save or print controls.
 9a. **Household lock.** With the lock on, open a protected page while it is locked: save and print are refused.
    Lock the phone, or switch away, with a save sheet about to open: refused. Save from an unprotected page while the
-   lock is set: works.
+   lock is set: works. Unlock, start a save from a protected page, leave the picker or sheet open for over five
+   minutes away from the app, then return: Android writes nothing ("unavailable"); iPhone's sheet or print preview
+   is closed. The app switcher never shows an open sheet.
+9b. **Android after Home.** Open the bundled Home, go on to the KeepWise site, and check that save and print are
+   offered (`Capacitor.Plugins.StoreRules.fileSupport()` answers).
 10. **Offline.** With no connection, a save or print from an already-open page still works (nothing is fetched).
