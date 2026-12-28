@@ -105,7 +105,8 @@ describe("in the apps", () => {
     const native = vi.fn(async (_file: { name: string; type: string; base64: string }) => ({ outcome: "shared" }));
     const { link } = setup({ app: true, bridge: { fileSupport: async () => ({ save: true, print: true }), saveFile: native } });
     await expect(saveFile({ name: "card.txt", type: "text/plain", data: "Hello £" })).resolves.toBe("shared");
-    expect(native).toHaveBeenCalledWith({ name: "card.txt", type: "text/plain", base64: "SGVsbG8gwqM=" }); // padded
+    expect(native).toHaveBeenCalledWith({ name: "card.txt", type: "text/plain", base64: "SGVsbG8gwqM=", // padded
+      page: "https://keepwise.uk/plan", since: expect.any(Number) });
     await saveFile({ name: "backup.2026.JSON", type: "application/json", data: "{}" });
     expect(native).toHaveBeenLastCalledWith(expect.objectContaining({ name: "backup-2026.json" }));
     expect(link.click).not.toHaveBeenCalled();
@@ -216,6 +217,28 @@ describe("in the apps", () => {
     native.mockRejectedValueOnce(new Error("unavailable"));
     await expect(click()).resolves.toBe("unavailable");
     expect(status()?.textContent).toBe(SAVE_FAILED_MESSAGE);
+  });
+});
+
+describe("a slow file belongs to the page that asked (Astra Q03 J01-12)", () => {
+  it("tells the app which page asked and when, and drops the file if the page changed meanwhile", async () => {
+    const native = vi.fn(async () => ({ outcome: "shared" }));
+    setup({ app: true, bridge: { fileSupport: async () => ({ save: true, print: true }), saveFile: native } });
+    const location = (window as unknown as { location: { href: string } }).location;
+    let answer!: (value: unknown) => void;
+    vi.stubGlobal("fetch", vi.fn(() => new Promise((resolve) => { answer = resolve; })));
+    vi.setSystemTime(1_000);
+    const pending = appSaveClick({ preventDefault: vi.fn(), currentTarget: { getAttribute: () => "/api/account/export" } },
+      "account.json", "application/json");
+    await vi.advanceTimersByTimeAsync(0);
+    location.href = "https://keepwise.uk/plan/emergency"; // the family moved on before the export arrived
+    answer({ ok: true, redirected: false, headers: { get: () => "application/json" }, blob: async () => new Blob(["{}"], { type: "application/json" }) });
+    await expect(pending).resolves.toBe("cancelled");
+    expect(native).not.toHaveBeenCalled();
+    location.href = "https://keepwise.uk/plan";
+    vi.setSystemTime(5_000);
+    await expect(saveFile({ name: "a.txt", type: "text/plain", data: "x" }, { page: "https://keepwise.uk/plan", since: 4_000 })).resolves.toBe("shared");
+    expect(native).toHaveBeenLastCalledWith(expect.objectContaining({ page: "https://keepwise.uk/plan", since: 4_000 }));
   });
 });
 

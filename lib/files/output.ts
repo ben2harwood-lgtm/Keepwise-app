@@ -10,6 +10,8 @@
  * "shared" means the file was handed over: Android's save-to-file picker wrote it, or the iPhone share sheet
  * completed (shared or saved). "saved" is accepted too. "opened" means the print sheet completed. Only those may be followed by a "saved" or "prepared" line.
  * The native side rejects with "busy", "unavailable" or "failed" as the error message; anything else counts as "failed".
+ * Each save tells the app which page asked and when (page, since); the app refuses it if that page is no longer on
+ * screen or the household lock has come back on since (it rejects "unavailable").
  */
 
 /** "busy": the app already has a save or print sheet open, so this tap did nothing. */
@@ -20,7 +22,7 @@ export type FileSupport = { save: boolean; print: boolean };
 type Reply = { outcome?: unknown } | undefined;
 type FileBridge = {
   fileSupport?: () => Promise<{ save?: unknown; print?: unknown } | undefined>;
-  saveFile?: (file: { name: string; type: string; base64: string }) => Promise<Reply>;
+  saveFile?: (file: { name: string; type: string; base64: string; page: string; since: number }) => Promise<Reply>;
   print?: () => Promise<Reply>;
 };
 
@@ -112,8 +114,19 @@ async function toBase64(blob: Blob): Promise<string> {
   return btoa(binary);
 }
 
+/**
+ * Which page asked, and when (Astra Q03 J01-12). Taken at the tap, so a file prepared slowly can't be saved for a
+ * different page: the helper drops it if the page has changed, and the apps refuse it if the household lock came
+ * back on since then.
+ */
+export type SaveOrigin = { page: string; since: number };
+export function saveOrigin(): SaveOrigin {
+  return { page: typeof window === "undefined" ? "" : window.location.href, since: Date.now() };
+}
+
 /** Saves one file: a browser download, or the app's share or save sheet. Call from a tap or click. */
-export async function saveFile(file: { name: string; type: string; data: string | Blob }): Promise<SaveOutcome> {
+export async function saveFile(file: { name: string; type: string; data: string | Blob },
+  origin: SaveOrigin = saveOrigin()): Promise<SaveOutcome> {
   const blob = typeof file.data === "string" ? new Blob([file.data], { type: file.type }) : file.data;
   if (!inStoreApp()) {
     try { browserDownload(file.name, blob); return "started"; } catch { return "failed"; }
@@ -122,7 +135,10 @@ export async function saveFile(file: { name: string; type: string; data: string 
   if (!(await fileSupport()).save || typeof native?.saveFile !== "function") return "unavailable";
   if (blob.size > MAX_APP_FILE_BYTES) return "failed";
   try {
-    const reply = await native.saveFile({ name: appFileName(file.name), type: file.type, base64: await toBase64(blob) });
+    const base64 = await toBase64(blob);
+    // The family moved to another page while the file was being prepared: drop it quietly.
+    if (window.location.href !== origin.page) return "cancelled";
+    const reply = await native.saveFile({ name: appFileName(file.name), type: file.type, base64, ...origin });
     const outcome = reply?.outcome;
     return outcome === "saved" || outcome === "shared" || outcome === "cancelled" || outcome === "busy" ? outcome : "failed";
   } catch (error) {
@@ -138,7 +154,8 @@ const baseType = (type: string | null | undefined) => (type ?? "").split(";")[0]
  * account export). A redirect, or a reply of another type (a sign-in page instead of a backup, say), is refused,
  * and JSON must parse, so a wrong file is never saved under a right-looking name.
  */
-export async function saveFromUrl(file: { name: string; type: string; url: string }): Promise<SaveOutcome> {
+export async function saveFromUrl(file: { name: string; type: string; url: string },
+  origin: SaveOrigin = saveOrigin()): Promise<SaveOutcome> {
   try {
     const url = new URL(file.url, window.location.href);
     const local = url.protocol === "data:" || url.protocol === "blob:";
@@ -152,7 +169,7 @@ export async function saveFromUrl(file: { name: string; type: string; url: strin
     if (sent && sent !== expected && !(expected === "audio/wav" && sent === "audio/x-wav")) return "failed";
     if (!sent && !local) return "failed";
     if (expected === "application/json") JSON.parse(await blob.text());
-    return await saveFile({ name: file.name, type: file.type, data: blob });
+    return await saveFile({ name: file.name, type: file.type, data: blob }, origin);
   } catch {
     return "failed";
   }
@@ -186,9 +203,10 @@ export function appSaveClick(event: { preventDefault(): void; currentTarget: { g
   name: string, type: string): Promise<SaveOutcome> | undefined {
   if (!inStoreApp()) return undefined;
   event.preventDefault();
+  const origin = saveOrigin();
   announce("");
   const url = event.currentTarget.getAttribute("href");
-  return (url ? saveFromUrl({ name, type, url }) : Promise.resolve<SaveOutcome>("failed")).then((outcome) => {
+  return (url ? saveFromUrl({ name, type, url }, origin) : Promise.resolve<SaveOutcome>("failed")).then((outcome) => {
     if (outcome === "failed" || outcome === "unavailable") announce(SAVE_FAILED_MESSAGE);
     return outcome;
   });
