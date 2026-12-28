@@ -160065,7 +160065,7 @@
         "/privacy"
       ],
       "kind": "privacy",
-      "evidence": "accountChanged() in KeepWiseBridge.swift and StoreRulesPlugin.java (local/apps-launch, fa6860c78) runs when the sign-in cookies change or end. It clears the lock-off choice, the course number, the saved-plan mark and, on Android, the save folder. It leaves the reminders. signInMark, a salted SHA-256 of the account's id, and signInSalt are kept between runs, so an end while the app is closed is noticed at the next start (1ff5cc40f). The app reads the site's cookie names, kw_adult_session-<id> (lib/auth/renewal.ts), from 0ade9f896. Not true of an older app build.",
+      "evidence": "accountChanged() in KeepWiseBridge.swift and StoreRulesPlugin.java (local/apps-launch, fa6860c78) runs when the sign-in cookies change or end. It clears the lock-off choice, the course number, the saved-plan mark and, on Android, the save folder. It leaves the reminders. signInMark, a salted SHA-256 of the account's id, and signInSalt are kept between runs, so an end while the app is closed is noticed at the next start (1ff5cc40f). The app reads the site's cookie names, kw_adult_session-<id> (lib/auth/renewal.ts), from b60e317c9. Not true of an older app build.",
       "scope": "Privacy notice, hidden until approved (lib/privacy-app-words.ts). From the outside check roll-46 Q06. Renumber to the real pull request.",
       "owner": "Project review",
       "status": "pending-ben",
