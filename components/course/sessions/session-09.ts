@@ -52,7 +52,7 @@ const WEEK_LATER: Step[] = [
       hmm("“Ask them to send a picture of the light.”", "A picture won’t tell you who is behind the message, and it keeps the chat going.",
         ["A light photo arrives with no name.", "Leave it and ask someone you know."]),
       no("“Sign in to get one.”", "Signing in on a page from a message could give away a login.",
-        ["A login could go to the sender.", "Close it. Typed in your parent’s login? Tell your parent and a grown-up you trust now."], LOGIN_YOUNG),
+        ["A login could go to the sender.", "Close it. Typed in your parent’s login? Tell a grown-up you trust now. If you can, tell your parent straight away too so they can secure their account."], LOGIN_YOUNG),
       ok("“Hold on, let’s ask someone together.”", "You can’t tell, and you don’t need to work it out alone. Your grown-up leaves the message unanswered.",
         ["Your grown-up pauses too.", "You can decide together who to ask."]),
     ],

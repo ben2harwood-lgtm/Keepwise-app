@@ -213,7 +213,7 @@ export const EXEMPLAR_STEPS: Readonly<Record<number, Partial<Record<Route["id"],
         hmm("Request another email to check the first", "What would another email prove?", ["A second email arrives.", "Look at the box you opened."]),
         ok("Use the box in the game app", "Use that box only. Ignore the email link. If you didn’t start it or someone asks for the code, stop and get help.", ["The code stays in the pretend app.", "No link was needed."]),
       ],
-      followUp: `Second card. You were playing and hadn’t asked for a reset. What changes? Leave the code unused. If you shared it, tell a trusted adult now. ${ACCOUNT_STEPS}`,
+      followUp: `Second card. You were playing and hadn’t asked for a reset. What changes? If anyone is in immediate danger or someone is threatening violence, call 999 now. Leave the code unused. If you shared it, tell a trusted adult now. ${ACCOUNT_STEPS.replace("If anyone is in immediate danger or someone is threatening violence, call 999 now. ", "")}`,
     }],
   },
   9: {

@@ -109,5 +109,4 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-060 approved for course 12-14, adults: Someone’s whereabouts could spread.
 - CLM-349-060 approved for course 12-14, adults: Yes. Leave the photo and the person’s whereabouts out of the chat. We don’t know who took it, and you don’t need to find or contact anyone.
 - CLM-349-060 approved for course 12-14, adults: A reply won’t tell us where it came from. Leave the sighting out of the chat. You don’t need to find or contact anyone.
-- CLM-349-062 approved for course 15-18, adults: Example: "I check which rules apply to this task and whether AI is allowed. Where JCQ rules apply, the work I hand in is my own. For permitted AI use, I name the tool and the date it produced the material, keep a fixed copy of my prompts and its answers, explain how I used them, and include any original it changed. I check and cite sources. For Qualifications Scotland, I check my subject rules with my teacher."
 - CLM-349-062 approved for course 15-18, adults: Esme lines up the camera original and your copy of the same take.

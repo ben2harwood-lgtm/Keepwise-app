@@ -377,7 +377,7 @@ export const ROUTES: readonly Route[] = [
         kind: "say",
         title: "Last time",
         prompt: "Last time you had coursework. What would you do before using AI and afterwards? Why?",
-        example: ["Example: \"I check which rules apply to this task and whether AI is allowed. Where JCQ rules apply, the work I hand in is my own. For permitted AI use, I name the tool and the date it produced the material, keep a fixed copy of my prompts and its answers, explain how I used them, and include any original it changed. I check and cite sources. For Qualifications Scotland, I check my subject rules with my teacher.\""],
+        example: ["Example: \"I check which rules apply to this task and whether AI is allowed. The work I hand in is my own. Where JCQ rules apply, I name the specific AI tool and the date it produced the material. I keep a fixed copy of my prompts and its answers and hand it in with my coursework, with a short explanation of how I used AI and any original work it changed. I declare my AI use before signing. I check and cite reliable sources. For Qualifications Scotland, I check my subject rules with my teacher before using AI and explain in my submission which tool I used and what it did.\""],
       },
       {
         kind: "choice",

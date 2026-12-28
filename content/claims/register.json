@@ -7588,7 +7588,7 @@
         "Other people’s plans could travel. Stick to a greeting.",
         "The plan stays the same. You choose when to reply.",
         "A light photo arrives with no name. Leave it and ask someone you know.",
-        "A login could go to the sender. Close it. Typed in your parent’s login? Tell your parent and a grown-up you trust now.",
+        "A login could go to the sender. Close it. Typed in your parent’s login? Tell a grown-up you trust now. If you can, tell your parent straight away too so they can secure their account.",
         "Your grown-up pauses too. You can decide together who to ask.",
         "Sal makes time to listen. You can leave the offer unanswered.",
         "The same offer comes back. Leave it unanswered and ask someone outside it.",
@@ -48672,7 +48672,8 @@
         "If I can't tell if a picture is real, then I don't share it. I ask a grown-up I trust to help check who shared it first.",
         "Shared an ordinary group picture without agreement? Take down your copy. Ask the organiser, or someone else you trust if the organiser is involved, to help report other copies and ask recipients not to pass it on. Copies may remain.",
         "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use the prepared practice cards only. Explain what the picture can show. If you can’t verify it, leave it unshared. Try a different made-up case before looking at the answer.",
-        "Trail"
+        "Trail",
+        "Example: \"I check which rules apply to this task and whether AI is allowed. The work I hand in is my own. Where JCQ rules apply, I name the specific AI tool and the date it produced the material. I keep a fixed copy of my prompts and its answers and hand it in with my coursework, with a short explanation of how I used AI and any original work it changed. I declare my AI use before signing. I check and cite reliable sources. For Qualifications Scotland, I check my subject rules with my teacher before using AI and explain in my submission which tool I used and what it did.\""
       ],
       "audienceReviews": [
         {
@@ -48723,6 +48724,19 @@
             "adults"
           ],
           "review": "docs/reviews/course-fix-y-2026-12-28-k.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-28"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "8-11",
+            "12-14",
+            "15-18",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-28-m.md",
           "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
           "author": "Claude writer (course thread)",
           "on": "2026-12-28"
@@ -49199,7 +49213,7 @@
       "owner": "Team 8 Content",
       "status": "pending-ben",
       "withdrawWhen": "The wording, the source page or its advice changes.",
-      "wording": "Entered bank details on a payroll message? Call your bank now on the number on your card or statement. Then call payroll on the usual work number and ask where your wages are going. If the destination changed without your agreement, ask payroll to stop the payment or contact its bank immediately if it has gone. Cash handed over? Tell the manager now and keep any receipt. If you live in Scotland or it happened there, call Police Scotland on 101. Elsewhere, follow ‘Report it’ in Help now. In Northern Ireland, if it happened in the last 24 hours, call 101 now (028 9065 0222 on Tesco Mobile or giffgaff). In England or Wales, call 101 if the suspect is known or easy to identify, or the victim may be vulnerable. For other cases, use Report Fraud unless Help now directs you to the police. Item posted? Ask the delivery company now whether it can stop the parcel.",
+      "wording": "Entered bank details on a payroll message? Call your bank now on the number on your card or statement. Then call payroll on the usual work number and ask where your wages are going. If the destination changed without your agreement, ask payroll to stop the payment or contact its bank immediately if it has gone. Cash handed over? If the collector is still there or nearby, or anyone is in danger, call 999 now. If it happened at work, tell a manager you trust. Keep any receipt. If you live in Scotland or it happened there, call Police Scotland on 101 from Scotland or 0300 426 0101 from elsewhere in the UK. In Northern Ireland, call police directly if the fraud is still happening, it happened in the last 24 hours, you know who did it and they live in Northern Ireland, the person targeted is vulnerable, or police could preserve evidence or prevent a loss. Call 101, or 028 9065 0222 from Tesco Mobile or giffgaff in Northern Ireland. For other cases, use Report Fraud. Item posted? Ask the delivery company now whether it can stop the parcel.",
       "lines": [
         "· session 8 of 10",
         "Session 8 of 10 · paper version",
@@ -49261,7 +49275,7 @@
         "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use a pretend sign-in card. If a person asks for the code, share nothing and get help. Try a different made-up case before looking at the answer.",
         "What if you’d already tapped it or paid? If anyone is in immediate danger or someone is threatening violence, call 999 now. Could someone who hurts or controls you be watching this device or your accounts? If you’re afraid of them, don’t change anything yet. Use a device they can’t check and get domestic abuse advice first. Can someone see or control your screen, or did you install an app they told you to? Disconnect that device from the internet now. Turn off Wi-Fi and mobile data and unplug any network cable. Then use a different phone if you can. Tell an adult you trust now. Still on a suspicious call? Hang up. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. If you can call the bank yourself, do it now. Don’t wait for an adult. If the bank needs the adult who manages the account to report it, ask them to do that now. If you’re unsure, can’t reach them or are afraid to ask them, get help from another adult you trust straight away. Don’t wait for a scan. School or work login? Tell their IT team now. Another account? If someone may have access to your email, secure that first. Use another device you trust. Open the app or website yourself. If you can sign in, change the password. If you can’t, use its account recovery, even if you see no alert. Remove forwarding rules and filters you didn’t set. Change any reused passwords, using different ones. Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity. Already opened a download, or installed something someone asked you to? Stop using it. Keep that device offline if you can do that without risk, and don’t bank on it until it’s checked. Get help from someone you trust, not from the sender. On a work or school device, tell IT now.",
         "What if you’d already typed your password into the message? If anyone is in immediate danger or someone is threatening violence, call 999 now. Could someone who hurts or controls you be watching this device or your accounts? If you’re afraid of them, don’t change anything yet. Use a device they can’t check and get domestic abuse advice first. Can someone see or control your screen, or did you install an app they told you to? Disconnect that device from the internet now. Turn off Wi-Fi and mobile data and unplug any network cable. Then use a different phone if you can. Tell an adult you trust now. Still on a suspicious call? Hang up. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. If you can call the bank yourself, do it now. Don’t wait for an adult. If the bank needs the adult who manages the account to report it, ask them to do that now. If you’re unsure, can’t reach them or are afraid to ask them, get help from another adult you trust straight away. Don’t wait for a scan. School or work login? Tell their IT team now. Another account? If someone may have access to your email, secure that first. Use another device you trust. Open the app or website yourself. If you can sign in, change the password. If you can’t, use its account recovery, even if you see no alert. Remove forwarding rules and filters you didn’t set. Change any reused passwords, using different ones. Sign out other sessions and turn on two-step verification. Check purchases and bank activity, and tell your bank about anything unfamiliar. Warn contacts another way. Gift card photo or code sent? Contact the shop or service that sold the gift card straight away, and the card brand if it’s different. Ask whether the card can be stopped. Tell a trusted adult. Keep the card and receipt. Don’t save or forward private pictures or videos.",
-        "Second card. You were playing and hadn’t asked for a reset. What changes? Leave the code unused. If you shared it, tell a trusted adult now. If anyone is in immediate danger or someone is threatening violence, call 999 now. Could someone who hurts or controls you be watching this device or your accounts? If you’re afraid of them, don’t change anything yet. Use a device they can’t check and get domestic abuse advice first. Can someone see or control your screen, or did you install an app they told you to? Disconnect that device from the internet now. Turn off Wi-Fi and mobile data and unplug any network cable. Then use a different phone if you can. Tell an adult you trust now. Still on a suspicious call? Hang up. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. If you can call the bank yourself, do it now. Don’t wait for an adult. If the bank needs the adult who manages the account to report it, ask them to do that now. If you’re unsure, can’t reach them or are afraid to ask them, get help from another adult you trust straight away. Don’t wait for a scan. School or work login? Tell their IT team now. Another account? If someone may have access to your email, secure that first. Use another device you trust. Open the app or website yourself. If you can sign in, change the password. If you can’t, use its account recovery, even if you see no alert. Remove forwarding rules and filters you didn’t set. Change any reused passwords, using different ones. Sign out other sessions and turn on two-step verification. Check purchases and bank activity, and tell your bank about anything unfamiliar. Warn contacts another way. Gift card photo or code sent? Contact the shop or service that sold the gift card straight away, and the card brand if it’s different. Ask whether the card can be stopped. Tell a trusted adult. Keep the card and receipt. Don’t save or forward private pictures or videos."
+        "Second card. You were playing and hadn’t asked for a reset. What changes? If anyone is in immediate danger or someone is threatening violence, call 999 now. Leave the code unused. If you shared it, tell a trusted adult now. Could someone who hurts or controls you be watching this device or your accounts? If you’re afraid of them, don’t change anything yet. Use a device they can’t check and get domestic abuse advice first. Can someone see or control your screen, or did you install an app they told you to? Disconnect that device from the internet now. Turn off Wi-Fi and mobile data and unplug any network cable. Then use a different phone if you can. Tell an adult you trust now. Still on a suspicious call? Hang up. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. If you can call the bank yourself, do it now. Don’t wait for an adult. If the bank needs the adult who manages the account to report it, ask them to do that now. If you’re unsure, can’t reach them or are afraid to ask them, get help from another adult you trust straight away. Don’t wait for a scan. School or work login? Tell their IT team now. Another account? If someone may have access to your email, secure that first. Use another device you trust. Open the app or website yourself. If you can sign in, change the password. If you can’t, use its account recovery, even if you see no alert. Remove forwarding rules and filters you didn’t set. Change any reused passwords, using different ones. Sign out other sessions and turn on two-step verification. Check purchases and bank activity, and tell your bank about anything unfamiliar. Warn contacts another way. Gift card photo or code sent? Contact the shop or service that sold the gift card straight away, and the card brand if it’s different. Ask whether the card can be stopped. Tell a trusted adult. Keep the card and receipt. Don’t save or forward private pictures or videos."
       ],
       "audienceReviews": [
         {
@@ -49299,6 +49313,19 @@
             "adults"
           ],
           "review": "docs/reviews/course-fix-y-2026-12-28-k.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-28"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "8-11",
+            "12-14",
+            "15-18",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-28-m.md",
           "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
           "author": "Claude writer (course thread)",
           "on": "2026-12-28"
@@ -55269,7 +55296,6 @@
       "wording": "Esme plays the camera original alongside your copy. The music and movement match at normal speed throughout. Ask the teacher or organiser to check you can submit this recording, and make sure everyone shown agrees.",
       "lines": [
         "Last time you had coursework. What would you do before using AI and afterwards? Why?",
-        "Example: \"I check which rules apply to this task and whether AI is allowed. Where JCQ rules apply, the work I hand in is my own. For permitted AI use, I name the tool and the date it produced the material, keep a fixed copy of my prompts and its answers, explain how I used them, and include any original it changed. I check and cite sources. For Qualifications Scotland, I check my subject rules with my teacher.\"",
         "The jacket listing",
         "You’re selling your old jacket. A friend sends back a brighter version of your listing photo. The frayed cuff looks new. What do you post?",
         "Photo from Bryn",
@@ -57250,6 +57276,7 @@
         "Show your teacher or group leader. Stay with them. They use the contact details they hold. Only leave when staff confirm who can collect you. If nobody answers, stay with staff while they follow the collection plan.",
         "A player you don’t know in a game says: keep our chats a secret.",
         "Don’t reply, and don’t go to meet them. Tell an adult you trust now, even if you already replied or sent something. Together, use Report, then Block. If they can’t help, tell another adult.",
+        "Close it. Typed in your parent’s login? Tell a grown-up you trust now. If you can, tell your parent straight away too so they can secure their account.",
         "In a week, think privately about who else could help if your first choice was unavailable."
       ],
       "audienceReviews": [
@@ -57288,6 +57315,19 @@
             "adults"
           ],
           "review": "docs/reviews/course-fix-y-2026-12-28-k.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-28"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "8-11",
+            "12-14",
+            "15-18",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-28-m.md",
           "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
           "author": "Claude writer (course thread)",
           "on": "2026-12-28"
@@ -57527,7 +57567,6 @@
         "“Sign in to get one.”",
         "Let’s try that choice again. Signing in on a page from a message could give away a login.",
         "A login could go to the sender.",
-        "Close it. Typed in your parent’s login? Tell your parent and a grown-up you trust now.",
         "“Hold on, let’s ask someone together.”",
         "You can’t tell, and you don’t need to work it out alone. Your grown-up leaves the message unanswered.",
         "Your grown-up pauses too.",
