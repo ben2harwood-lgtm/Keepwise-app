@@ -108,7 +108,7 @@ export default function CleanUp({ today, initialFound = [], initialSent = "" }: 
       <label htmlFor={`${group}-sent`}>When did they get your request?</label>
       <input id={`${group}-sent`} type="date" max={today} value={sent} style={memberInput} onChange={(event) => setSent(event.target.value)} />
     </div>
-    <div role="status">{due && <p className={styles.summary}>Check for an answer on <time dateTime={due}>{formatDay(due)}</time>. If that’s a weekend or a bank holiday, they have until the next working day. If they’ve told you they need longer, use their date instead. Only send the reminder above once the right date has passed.</p>}</div>
+    <div role="status">{due && <p className={styles.summary}>Check for an answer on <time dateTime={due}>{formatDay(due)}</time>. If that’s a weekend or a bank holiday, they have until the next working day. If they need longer, check they’ve explained why by then. Complex or multiple requests can take up to two extra months. Only send the reminder above once the right date has passed.</p>}</div>
     {due && due > today && <CalendarReminderButton date={due} kind="recheck" className="button button-primary" style={memberButton} />}
   </div>;
 }

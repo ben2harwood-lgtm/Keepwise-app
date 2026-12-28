@@ -53532,7 +53532,8 @@
         "This page doesn’t save the date.",
         "When did they get your request?",
         "If that’s a weekend or a bank holiday, they have until the next working day.",
-        "If they’ve told you they need longer, use their date instead."
+        "If they need longer, check they’ve explained why by then.",
+        "Complex or multiple requests can take up to two extra months."
       ],
       "sources": ["features/clean-up-whats-public/ui/steps.tsx"],
       "surfaces": ["/library/x/clean-up-whats-public"],
