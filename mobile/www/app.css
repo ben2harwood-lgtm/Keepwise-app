@@ -338,6 +338,24 @@ details p:last-child { margin-bottom: 0; }
 .lock-screen .help { font-size: .875rem; font-weight: 700; }
 
 /*
+ * iPad and other wide screens: the pages use the width instead of a phone-width column. Measured in rem, so the column
+ * grows with Dynamic Type and fills the screen at the largest sizes. Layout only: the order of everything is unchanged
+ * (on the emergency page 999 stays above the routes, in the same order). Narrower than 760px, every iPhone included,
+ * nothing changes.
+ */
+@media (min-width: 760px) {
+  body { max-width: 52rem; }
+  .tabs { max-width: 40rem; }
+  .lock-screen { max-width: 34rem; }
+  /*
+   * The emergency page widens only while its large-text arrangement can't change: at every text size where the old
+   * 640px column put 999 on its own line above the words (narrower than 14em, below), the column stays 640px; at
+   * smaller sizes it widens up to 52rem. So 999, the band and the routes keep their places at every size.
+   */
+  body:has(.band) { max-width: max(640px, min(52rem, calc(1028px - 8.5rem))); }
+}
+
+/*
  * Largest text sizes (iPhone Accessibility sizes, Android's biggest font): the page is narrower than about 22 lines
  * of body text wide. The tab bar stops floating over the page and sits at its end, its labels keep whole words, and
  * nothing is hidden behind it. Container query units follow the body's own text size, so this tracks Dynamic Type.
