@@ -1,10 +1,9 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { longDay } from "../logic/days";
-import { SWITCHES } from "../switches";
-import { bankDate, canComplain, checkInDate, lastBankDate, nextAction, ombudsmanDate, stepAnswered, stepDone, STEPS } from "../logic/path";
-import { changed, CONTACTS, emptyRecord, KEEP, OUTCOMES, parseRecord, PAYMENTS, SECURE, type PathRecord } from "../logic/record";
+import { bankDate, canComplain, checkInDate, lastBankDate, nextAction, ombudsmanDate, refundDate, stepAnswered, stepDone, STEPS } from "../logic/path";
+import { bankSaid, changed, CONTACTS, emptyRecord, KEEP, OUTCOMES, parseRecord, PAYMENTS, SECURE, type PathRecord } from "../logic/record";
 import { CHECK_INS, NATIONS, PEOPLE, toggled } from "../logic/shared";
 import {
   APPROVED, CONTACT_WORDS, NATION_WORDS, NEW, NEXT_WORDS, OUTCOME_WORDS, PAYMENT_WORDS, PEOPLE_WORDS, SOURCES, STEP_WORDS, SUPPORT,
@@ -82,11 +81,15 @@ function Report(part: MoneyPart) {
 }
 
 function Chase(part: MoneyPart) {
-  const { record, change, today } = part;
+  const { record, change, today, another } = part;
   const { contacts, payment, outcome } = record;
   const claim = contacts.bank;
   const due = bankDate(record);
-  const warned = !outcome && due?.from === "rules";
+  const arrives = outcome === "agreed" ? refundDate(record) : null;
+  const warned = (!outcome && due?.from === "rules") || arrives?.from === "rules";
+  /** How it was paid, changed after the bank has said something. It may be a correction, or a payment of its own. */
+  const [wanted, setWanted] = useState<PathRecord["payment"]>(null);
+  const paid = (next: PathRecord["payment"]) => { setWanted(null); change({ payment: next }); };
   if (record.noBank) return <>
     <P>{NEW.noBankChase}</P>
     <P className={styles.warning}>{APPROVED.second}</P>
@@ -95,7 +98,14 @@ function Chase(part: MoneyPart) {
     <P>{APPROVED.refund}</P>
     <P className={styles.warning}>{APPROVED.second}</P>
     <Choice legend="How was the money paid?" options={PAYMENTS} words={PAYMENT_WORDS} value={payment}
-      onChange={(next) => change({ payment: next })} />
+      onChange={(next) => { if (payment && next !== payment && bankSaid(record)) setWanted(next); else paid(next); }} />
+    {wanted && <div className={`${styles.warning} ${styles.ask}`} role="status">
+      <P>{NEW.whichPayment}</P>
+      <button type="button" className="button button-primary" onClick={() => paid(wanted)}>{NEW.samePayment}</button>
+      {another ? <button type="button" className="button button-secondary" onClick={() => { setWanted(null); another({ who: record.who, payment: wanted }); }}>{NEW.newPayment}</button>
+        : <P>{NEW.noRoom}</P>}
+      <button type="button" className="button button-secondary" onClick={() => setWanted(null)}>{NEW.cancel}</button>
+    </div>}
     {payment === "transfer" && <>
       <P>{NEW.transfer} {NEW.pause}</P>
       <P>{NEW.covers}</P>
@@ -109,17 +119,19 @@ function Chase(part: MoneyPart) {
     {payment && claim && <>
       {outcome !== "agreed" && <DateField label="When did the bank say it would answer your claim? Leave this blank if it didn’t say." value={record.promisedOn} min={claim.on}
         onChange={(promisedOn) => change({ promisedOn })} />}
-      {SWITCHES.dates && payment === "transfer" && !outcome && record.promisedOn && due?.from === "rules" && <P>{NEW.lateDay}</P>}
-      {SWITCHES.dates && payment === "transfer" && !outcome && <Tick checked={record.paused} onChange={() => change({ paused: !record.paused })}>{NEW.paused}</Tick>}
+      {payment === "transfer" && !outcome && record.promisedOn && due?.from === "rules" && <P>{NEW.lateDay}</P>}
+      {payment === "transfer" && !outcome && <Tick checked={record.paused} onChange={() => change({ paused: !record.paused })}>{NEW.paused}</Tick>}
       <Due label={due?.from === "bank" ? "The bank said you’d hear by" : "You should hear by"} on={outcome ? null : due?.on ?? null} context="Bank’s answer" />
-      {warned && <P>{NEW.holidays}</P>}
       {payment === "transfer" && !outcome && <Due label="A decision is due no later than" on={lastBankDate(record)} context="Bank’s last date" />}
       <Choice legend="Has the bank decided whether to refund you?" options={["none", ...OUTCOMES] as const} words={OUTCOME_WORDS} value={outcome ?? "none"}
         onChange={(next) => change({ outcome: next === "none" ? null : next })} />
+      {!outcome && warned && <P>{NEW.holidays}</P>}
       {outcome === "agreed" && <><P>{NEW.agreed}</P>
         <DateField label="When did the bank say the money would arrive? Leave this blank if it didn’t say." value={record.arrivesOn} min={claim.on}
           onChange={(arrivesOn) => change({ arrivesOn })} />
-        <Due label="The bank said the money would arrive by" on={record.arrivesOn} context="Bank’s payment" />
+        <Due label={arrives?.from === "rules" ? "The money should arrive by" : "The bank said the money would arrive by"} on={arrives?.on ?? null} context="Bank’s payment" />
+        {arrives?.from === "rules" && record.arrivesOn && <P>{NEW.lateRefund}</P>}
+        {warned && <P>{NEW.holidays}</P>}
       </>}
     </>}
     {canComplain(record, today) && <>
@@ -158,7 +170,7 @@ function After(part: MoneyPart) {
     <P>{APPROVED.low}</P>
     <P>{APPROVED.crisis}</P>
     <Choice legend="Who did it happen to?" options={PEOPLE} words={PEOPLE_WORDS} value={who} onChange={(next) => change({ who: next })} />
-    <OtherPerson record={record} empty={emptyRecord} part={part} />
+    <OtherPerson asking={part.asking} />
     {who && who !== "me" && <P className={styles.warning}><strong>{APPROVED.lifeAtRisk}</strong></P>}
     {who && <CheckIns ids={CHECK_INS} words={CHECK_IN_WORDS[who]} dateFor={(id) => checkInDate(record, id)} ticked={record.checkIns} today={today }
       onToggle={(id) => change({ checkIns: toggled(record.checkIns, id) })} />}
@@ -171,6 +183,7 @@ function After(part: MoneyPart) {
 function rows(record: PathRecord, today: string): Row[] {
   const { contacts, payment, outcome, who } = record;
   const bank = bankDate(record);
+  const arrives = outcome === "agreed" && !record.settled ? refundDate(record) : null;
   const challenging = outcome !== "refunded" && contacts.complaint !== undefined && !record.settled;
   return [
     ["Who it happened to", who && PEOPLE_WORDS[who]],
@@ -179,6 +192,7 @@ function rows(record: PathRecord, today: string): Row[] {
     [bank?.from === "bank" ? "The bank said you’d hear by" : "You should hear by", bank && !outcome && !record.settled ? longDay(bank.on) : null],
     ["A decision is due no later than", payment === "transfer" && !outcome ? dated(lastBankDate(record)) : null],
     ["What the bank said", outcome && OUTCOME_WORDS[outcome]],
+    [arrives?.from === "rules" ? "The money should arrive by" : "The bank said the money would arrive by", dated(arrives?.on)],
     ["The bank said it would answer your complaint by", challenging && !record.finalOn ? dated(record.replyOn) : null],
     ["Date on the bank’s final response", dated(record.finalOn)],
     ["Send your complaint to the ombudsman by", challenging && !contacts.ombudsman ? dated(ombudsmanDate(record)) : null],
@@ -191,7 +205,7 @@ export const money: Plan<PathRecord, (typeof STEPS)[number], keyof typeof NEXT_W
   begin: (startedOn) => ({ startedOn }),
   steps: STEPS, stepWords: STEP_WORDS, done: stepDone, answered: stepAnswered, next: nextAction, nextWords: NEXT_WORDS,
   actions: { bank: callBank },
-  person: { step: "after", words: PEOPLE_WORDS }, bodies: { bank: Bank, secure: Secure, keep: Keep, report: Report, chase: Chase, after: After },
+  person: { words: PEOPLE_WORDS }, bodies: { bank: Bank, secure: Secure, keep: Keep, report: Report, chase: Chase, after: After },
   contactSteps: { bank: "bank", report: "report", complaint: "chase", ombudsman: "chase" },
   rows, sources: SOURCES,
   sourceNote: <>Last checked 22 December 2026. The steps come from our <a href="/first-hour">first hour guide</a>. The dates come from:</>,

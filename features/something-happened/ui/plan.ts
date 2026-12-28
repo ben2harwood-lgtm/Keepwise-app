@@ -16,8 +16,8 @@ export type Plan<R, Step extends string, Id extends string> = Slot<R> & {
   begin?: (today: string) => Partial<R>;
   /** Read before anything else, straight after the 999 line. It stays on show however far the adult has got. */
   first?: ReactElement;
-  /** The step that asks who it happened to, and what each answer is called. Each person has a plan of their own. */
-  person?: { step: Step; words: Record<Person, string> };
+  /** What each answer to who it happened to is called, for the paths that ask. */
+  person?: { words: Record<Person, string> };
   /** The lines that send an adult with a more urgent problem to the emergency page. */
   notThis: ReactNode;
   /** Anything more to know before keeping this kind of record. */
@@ -30,7 +30,7 @@ export type Plan<R, Step extends string, Id extends string> = Slot<R> & {
   done: (record: R, step: Step) => boolean;
   /** Done by answering questions alone, so it never says the adult marked it. */
   answered?: (record: R, step: Step) => boolean;
-  /** Still asking for an answer that is never kept, so what was kept can't be called finished or unfinished. */
+  /** Still asking for an answer that is never kept, so it can't be called finished or unfinished from what is left. */
   asking?: (record: R) => boolean;
   next: (record: R, today: string) => Next<Id | "finished", Step>;
   nextWords: Record<Id | "finished", Words>;

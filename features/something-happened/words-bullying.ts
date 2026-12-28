@@ -114,7 +114,7 @@ export const BULLYING_STEP_WORDS: Record<BullyingStep, { title: string; done: st
 };
 
 export const BULLYING_NEXT: Record<BullyingNextId, { title: string; text: string }> = {
-  listen: { title: "Listen first", text: "If anyone is in immediate danger or someone is threatening violence, call 999 now. Call 999 now too if a crime is happening or a serious crime is about to happen or has just happened. Stay with your child. If it isn't an emergency, take a few minutes to listen." },
+  listen: { title: "Listen first", text: "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. Stay with your child. If it isn't an emergency, take a few minutes to listen." },
   keep: { title: "Keep what you'll need", text: "Do this before blocking anyone, if you can do it without risk." },
   crime: { title: "Check whether to tell the police", text: "One question. Most bullying doesn't need the police, but some does." },
   police: { title: "Tell the police", text: "Do this now. Don't wait for the school." },

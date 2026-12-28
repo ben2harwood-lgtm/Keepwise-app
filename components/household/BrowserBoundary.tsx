@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { SignOutState, StillSignedIn, saysStillSignedIn, type SignOut } from "./ClearSavedChoices";
 import { CheckedAdult } from "./AdultPage";
 import { answersPress, ASK_MS, beginLeaving, CHECK_MS, beginSignOut, beginSignOutEverywhere, inTime, lockBrowser, openBrowser, OWNER_KEY, PENDING_KEY, PENDING_MS, pressRefused, signedOutHere, signOutClears, type CheckSession, type Choice } from "../../lib/household/browser-privacy";
-import { serverTimeKnown, trustServerTime } from "../../lib/household/server-day";
+import { trustServerTime } from "../../lib/household/server-day";
 import { watchSession } from "../../lib/household/session-watch";
 import type { GateWords } from "../../lib/household/gate-words";
 
@@ -25,14 +25,14 @@ type Props = { children: React.ReactNode; checkAction: CheckSession; words?: Gat
 
 /**
  * Kept records of what happened are deleted on time even if their own page is never opened again. Runs after the account
- * check, which gives the server's date. Signed out there is no such date, and a wrong clock would delete a good record, so
- * it waits for the next sign-in.
+ * check, which gives the server's date. Without one, such as when signed out, sweepRecords does nothing: a wrong clock
+ * would delete a good record, so it waits for the next visit.
  */
 async function dropOldRecord() {
   try {
     // Loaded for everyone, because asking for it only when a record exists would show our server that one does.
     const { exclusive, sweepRecords } = await import("../../features/something-happened/browser");
-    if (serverTimeKnown()) exclusive(() => sweepRecords(), () => undefined);
+    exclusive(() => sweepRecords(), () => undefined);
   } catch { /* The next visit tries again. */ }
 }
 
@@ -227,8 +227,8 @@ export function BrowserGate({ children, checkAction, words }: Props) {
       const { pathname, search } = window.location;
       const params = new URLSearchParams(search);
       const asking: CheckSession = inTime(async () => {
-        const asked = Date.now();
-        const account = await check.current();
+        const asked = performance.now();
+        const account = await check.current().catch((error: unknown) => { trustServerTime(undefined, asked); throw error; });
         trustServerTime(account?.now, asked);
         return account;
       });

@@ -4,14 +4,12 @@ import React, { Children, cloneElement, isValidElement, useEffect, useId, useRef
 import { validDay } from "../../../contracts/primitives";
 import { CalendarReminderButton } from "../../calendar-reminders/ui/button";
 import { longDay } from "../logic/days";
-import { bringBack, makeContact, MAX_REF, refProblem, type CheckIn, type Contact } from "../logic/shared";
+import { makeContact, MAX_REF, refProblem, type CheckIn, type Contact } from "../logic/shared";
 import { BULLYING_HELP } from "../../../lib/safety/picture-help";
 import { APPROVED, CHECK_IN_TITLES, NEW, REF_WORDS } from "../words";
 import { BULLYING } from "../words-bullying";
 import { PICTURE } from "../words-picture";
-import { OPENING } from "../words-opening";
 import { HOME_LINES, SHARED } from "../words-shared";
-import { SWITCHES } from "../switches";
 import styles from "./path.module.css";
 
 /** What a step is given. It starts again from scratch whenever another copy of the record replaces what the page shows. */
@@ -20,7 +18,15 @@ export type Part<R> = {
   /** What is half-typed in each contact form, so an answer that hides the form never loses it. */
   drafts: Map<string, Draft>;
   /** A different person has been chosen, and the adult hasn't said yet what that means for this plan. */
-  asking?: { fresh: () => void; same: () => void; cancel: () => void } | null;
+  asking?: {
+    same: () => void; cancel: () => void;
+    /** Null when there is no room for another plan. */
+    fresh: (() => void) | null;
+    /** Plans already here for the kind of person just chosen. */
+    theirs: { name: string; open: () => void }[];
+  } | null;
+  /** Starts another plan with these answers in it. Null when there is no room for one. */
+  another?: ((first: Partial<R>) => void) | null;
 };
 export type Draft = { on: string | null; ref: string; editing: boolean };
 
@@ -72,8 +78,8 @@ export function Tick({ checked, disabled, onChange, children }: {
 
 /** A date and, where someone gives one, a reference. Saved values can be changed, so a mistyped one never sticks. */
 export function ContactForm<C extends string>({ id, words, reference = true, min, max: latest, draft = id, part }: {
-  /** Names what is half-typed here. Null forgets it whenever the form goes. */
-  draft?: string | null;
+  /** Names what is half-typed here, so it is still there if the form goes and comes back. */
+  draft?: string;
   id: C; words: { save: string; saved: string }; reference?: boolean;
   /** The day of the contact this one follows, so its dates can't run backwards. */
   min?: string;
@@ -82,7 +88,7 @@ export function ContactForm<C extends string>({ id, words, reference = true, min
 }) {
   const { record, change, today, typing, drafts } = part;
   const saved: Contact | undefined = record.contacts[id];
-  const [before] = useState(() => draft === null ? undefined : drafts.get(draft));
+  const [before] = useState(() => drafts.get(draft));
   const [editing, setEditing] = useState(before?.editing ?? false);
   // Today is only known in the browser, so the field follows it until the adult picks a date.
   const [picked, setOn] = useState<string | null>(before ? before.on : saved?.on ?? null);
@@ -106,7 +112,6 @@ export function ContactForm<C extends string>({ id, words, reference = true, min
   }, [id, unsaved, typing]);
 
   useEffect(() => {
-    if (draft === null) return;
     if (unsaved) drafts.set(draft, { on: picked, ref, editing }); else drafts.delete(draft);
   }, [draft, drafts, unsaved, picked, ref, editing]);
 
@@ -203,8 +208,6 @@ export function CheckIns<T extends CheckIn>({ ids, words, dateFor, ticked, today
   const days = ids.map((id) => {
     const on = dateFor(id);
     const later = id !== "today";
-    // No day is worked out, so there is nothing to tick yet: only what to do then.
-    if (later && !SWITCHES.dates) return <P key={id}><strong>{CHECK_IN_TITLES[id]}</strong><br />{words[id]}</P>;
     const done = ticked.includes(id);
     return <div key={id} className={styles.checkIn}>
       <Tick checked={done} disabled={later && (!on || today < on) && !done} onChange={() => onToggle(id)}>
@@ -238,26 +241,22 @@ export function DontPay({ line }: { line: string }) {
 }
 
 /** Beside the question about who it happened to, once another person has been chosen. */
-export function OtherPerson<R extends Parameters<typeof bringBack>[0]>({ record, empty, part: { change, asking } }: { record: R; empty: R; part: Part<R> }) {
-  if (asking) return <div className={`${styles.warning} ${styles.ask}`} role="status">
-    <P>{OPENING.otherPerson}</P>
-    <button type="button" className="button button-primary" onClick={asking.fresh}>{OPENING.newPlan}</button>
-    <button type="button" className="button button-secondary" onClick={asking.same}>{OPENING.samePerson}</button>
-    <button type="button" className="button button-secondary" onClick={asking.cancel}>{OPENING.cancel}</button>
-  </div>;
-  if (!record.before.length) return null;
-  const back = bringBack(record, empty);
-  return <div className={styles.warning}>
-    <P role="status">{NEW.otherPerson}</P>
-    {back && <button type="button" className="button button-secondary" onClick={() => change(back)}>{NEW.wrongPerson}</button>}
+export function OtherPerson({ asking }: Pick<Part<unknown>, "asking">) {
+  if (!asking) return null;
+  return <div className={`${styles.warning} ${styles.ask}`} role="status">
+    <P>{NEW.otherPerson}</P>
+    {asking.theirs.map(({ name, open }) => <button key={name} type="button" className="button button-secondary" onClick={open}>Open {name}</button>)}
+    {asking.fresh ? <button type="button" className="button button-primary" onClick={asking.fresh}>{NEW.newPlan}</button> : <P>{NEW.noRoom}</P>}
+    <button type="button" className="button button-secondary" onClick={asking.same}>{NEW.samePerson}</button>
+    <button type="button" className="button button-secondary" onClick={asking.cancel}>{NEW.cancel}</button>
   </div>;
 }
 
 /** Calls made before something new was reported. A wrong tap can move one here, so the newest can be put back. */
-export function Earlier({ calls, onSame }: { calls: readonly Contact[]; onSame: (() => void) | false }) {
+export function Earlier({ calls, onSame, bank = false }: { calls: readonly Contact[]; onSame: (() => void) | false; bank?: boolean }) {
   if (!calls.length) return null;
   return <>
-    {calls.map((call, index) => <P key={index}>You also called the police on {longDay(call.on)}.{call.ref && <> Reference: <span className={styles.ref}>{call.ref}</span></>}</P>)}
+    {calls.map((call, index) => <P key={index}>You also called the {bank ? "bank" : "police"} on {longDay(call.on)}.{call.ref && <> Reference: <span className={styles.ref}>{call.ref}</span></>}</P>)}
     {onSame && <>
       <P>Tell them about anything new.</P>
       <P><button type="button" className="button button-secondary" onClick={onSame}>My last call already covered this</button></P>

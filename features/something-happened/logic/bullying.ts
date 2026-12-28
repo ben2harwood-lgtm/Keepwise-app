@@ -1,7 +1,6 @@
 import { boolean, nullable, oneOf, readRecord, uniqueTextList, validDay } from "../../../contracts/primitives";
 import { addDays } from "./days";
-import { SWITCHES } from "../switches";
-import { CHECK_INS, checkInOn, dueNow, toTick, FOUR_NATIONS, policeChanged, validContact, validEarlier, YES_NO, type CheckIn, type Contact, type Covered, type Next } from "./shared";
+import { callChanged, CHECK_INS, checkInOn, dueNow, FOUR_NATIONS, validContact, validEarlier, YES_NO, type CheckIn, type Contact, type Covered, type Next } from "./shared";
 
 /**
  * A child is being bullied online. Like the scam path, this keeps dates, fixed choices and reference numbers only:
@@ -61,12 +60,13 @@ function settle(record: BullyingRecord): BullyingRecord {
   return next;
 }
 
-/** A new reason to call the police, or the bullying starting again after it had stopped. */
+/** A new reason to call the police, or the adult saying it hasn't stopped after any other answer, "I'm not sure" included. */
 const worse = (record: BullyingRecord, merged: BullyingRecord) =>
-  (merged.crime === "yes" && record.crime !== "yes") || (merged.stopped === "no" && record.stopped === "yes");
+  (merged.crime === "yes" && record.crime !== "yes") || (merged.stopped === "no" && record.stopped !== "no");
 
 export function changedBullying(record: BullyingRecord, next: Partial<BullyingRecord>): BullyingRecord {
-  const merged = policeChanged(record, { ...record, ...next }, worse);
+  const now = { ...record, ...next };
+  const merged = callChanged(record, now, { contact: "police", covered: "covered", earlier: "earlierPolice", worse: worse(record, now) });
   const { complaint, further } = merged.contacts, before = record.contacts;
   // A new complaint means it isn't over.
   if ((complaint && !before.complaint) || (further && !before.further)) merged.ended = null;
@@ -104,7 +104,7 @@ const REVIEW_DAYS = 7;
 export function reviewDate(record: BullyingRecord): { on: string; from: "school" | "us" } | null {
   const { school } = record.contacts;
   if (!school) return null;
-  return record.reviewOn ? { on: record.reviewOn, from: "school" } : !SWITCHES.dates ? null : { on: addDays(school.on, REVIEW_DAYS), from: "us" };
+  return record.reviewOn ? { on: record.reviewOn, from: "school" } : { on: addDays(school.on, REVIEW_DAYS), from: "us" };
 }
 
 /** It can stop while a complaint is still open. The complaint is over only when the adult says so. */
@@ -154,11 +154,11 @@ export function nextBullying(record: BullyingRecord, today: string): BullyingNex
   if (record.app.length < APP.length) return at("app", "app");
   if (record.school === null && !over(record)) return at("school-who", "school");
 
-  const checkIn = toTick(CHECK_INS).find((id) => !record.checkIns.includes(id));
+  const checkIn = CHECK_INS.find((id) => !record.checkIns.includes(id));
   const on = checkIn ? checkInOn(record.startedOn, checkIn) : null;
   const check: BullyingNext | null = checkIn ? { id: "check-in", step: "after", on } : null;
   const checkDue = check !== null && (on === null || dueNow(on, today));
-  const early = follow?.id === "review-home" && (follow.on === null ? !SWITCHES.dates : today < follow.on);
+  const early = follow?.id === "review-home" && follow.on !== null && today < follow.on;
   // A check-in that's due is shown beside something the adult has to do, and ahead of something they're waiting for.
   if (follow && !WAITING.includes(follow.id) && !early) return checkDue ? { ...follow, then: [check] } : follow;
   if (check && (checkDue || !follow || (on !== null && follow.on !== null && on < follow.on))) return check;
@@ -172,7 +172,7 @@ export function bullyingDone(record: BullyingRecord, step: BullyingStep): boolea
     case "crime": return record.crime === "no" || (record.crime === "yes" && record.contacts.police !== undefined && record.covered !== null);
     case "app": return record.app.length === APP.length;
     case "school": return over(record);
-    case "after": return toTick(CHECK_INS).every((id) => record.checkIns.includes(id));
+    case "after": return CHECK_INS.every((id) => record.checkIns.includes(id));
   }
 }
 

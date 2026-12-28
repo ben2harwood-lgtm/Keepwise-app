@@ -1,16 +1,14 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { openProblem } from "../../features/something-happened/open";
-import { SWITCHES } from "../../features/something-happened/switches";
 import { changedAccount, emptyAccount, nextAccount, type AccountRecord } from "../../features/something-happened/logic/account";
 import { changedBullying, emptyBullying, nextBullying, type BullyingRecord } from "../../features/something-happened/logic/bullying";
-import { nextAction, bankDate, lastBankDate, ombudsmanDate } from "../../features/something-happened/logic/path";
+import { nextAction } from "../../features/something-happened/logic/path";
 import { changedPhone, emptyPhone, nextPhone, type PhoneRecord } from "../../features/something-happened/logic/phone";
-import { changedPicture, emptyPicture, nextPicture, type PictureRecord } from "../../features/something-happened/logic/picture";
+import { changedPicture, emptyPicture, nextPicture, sameSchool, type PictureRecord } from "../../features/something-happened/logic/picture";
 import { changed, emptyRecord, type PathRecord } from "../../features/something-happened/logic/record";
 import { refProblem, type Next } from "../../features/something-happened/logic/shared";
-import { emptySpending, nextSpending, type SpendingRecord } from "../../features/something-happened/logic/spending";
+import { changedSpending, emptySpending, newRequest } from "../../features/something-happened/logic/spending";
 import { Path } from "../../features/something-happened/ui/frame";
 import { account } from "../../features/something-happened/ui/account";
 import { bullying } from "../../features/something-happened/ui/bullying";
@@ -21,8 +19,8 @@ import { spending } from "../../features/something-happened/ui/spending";
 import { ACCOUNT } from "../../features/something-happened/words-account";
 import { BULLYING, COMPLAIN } from "../../features/something-happened/words-bullying";
 import { SHARED } from "../../features/something-happened/words-shared";
+import { START } from "../../features/something-happened/words";
 
-/** The version members get first: nothing kept, one plan at a time, no day worked out (switches.ts). */
 const today = "2027-01-11", call = { on: "2027-01-05", ref: "" };
 const ids = (step: Next<string, string>) => [step.id, ...(step.then ?? []).map(({ id }) => id)];
 const shown = (plan: unknown, record: object = {}) => renderToStaticMarkup(createElement(Path as never, { plan, day: today, initial: { ...(plan as { empty: object }).empty, ...record } } as never));
@@ -36,75 +34,6 @@ const lost: PhoneRecord = { ...emptyPhone, startedOn: call.on, who: "me" };
 const shared: PictureRecord = { ...emptyPicture, startedOn: call.on, talk: ["listened", "told"], kind: "sexual", pressure: "no", advice: "yes", covered: "yes", school: "yes", schoolKnows: "yes", contacts: { police: { on: call.on, ref: "CAD 1" }, school: call } };
 const bullied: BullyingRecord = { ...emptyBullying, startedOn: call.on, talk: ["listened", "together"], keep: ["written", "messages"], app: ["reply", "report", "block"], crime: "yes", covered: "yes", school: "yes", nation: "wales", contacts: { police: { on: call.on, ref: "CAD 2" }, school: call } };
 
-describe("the opening version", () => {
-  it("has all three switches off", () => expect(SWITCHES).toEqual({ keep: false, people: false, dates: false }));
-
-  it("never puts anything on the dashboard, whatever is stored", () => expect(openProblem(today)).toBeNull());
-
-  it("shows no day except one the adult was given or gave", () => {
-    const pages: [unknown, object][] = [
-      [money, paid], [money, { ...paid, outcome: "refused", contacts: { ...paid.contacts, complaint: call }, finalOn: call.on }], [money, { ...paid, noBank: true, contacts: {} }],
-      [phone, { ...lost, kind: "stolen" }], [account, hacked], [picture, { ...shared, contacts: { ...shared.contacts, removal: call } }], [bullying, bullied], [bullying, { ...bullied, school: "no" }],
-      [spending, { startedOn: call.on, shop: "apple", askedShop: "apple", contacts: { refund: call } }],
-    ];
-    for (const [plan, record] of pages) {
-      const html = shown(plan, record);
-      const days = [...html.matchAll(/<time dateTime="([^"]*)"|\b(\d{1,2} (?:January|February|March|July) 2027)/g)].map((found) => found[1] ?? found[2]);
-      expect([...new Set(days)].filter((day) => !["2027-01-05", "5 January 2027", "11 January 2027"].includes(day))).toEqual([]);
-      // Later check-ins are words to read, never a box that can't be ticked.
-      expect(html).not.toMatch(/type="checkbox"[^>]*disabled/);
-      expect(text(html)).not.toMatch(/We suggest(ed)? three days|we've suggested a week|We estimate/);
-    }
-    expect([bankDate(paid), lastBankDate(paid), ombudsmanDate({ ...paid, finalOn: call.on })]).toEqual([null, null, null]);
-  });
-  it("gives each rule in words instead", () => {
-    const bank = text(shown(money, paid));
-    expect(bank).toContain("within 5 working days of your claim");
-    expect(bank).toContain("within 35 working days");
-    expect(text(shown(money, { ...paid, outcome: "refused", contacts: { ...paid.contacts, complaint: call }, finalOn: call.on }))).toContain("Send your complaint within 6 months of the date on the bank's final response.");
-    expect(text(shown(money, { ...paid, checkIns: ["today"], promisedOn: "2027-03-15" }))).toContain("the rules may mean it has to be sooner");
-    expect(text(shown(money, { ...paid, checkIns: ["today"], outcome: "agreed", arrivesOn: "2027-03-15" }))).toContain("the rules may mean it has to be sooner");
-  });
-  it("shows the day the adult was given, and chases it once it has passed", () => {
-    expect(nextAction({ ...paid, checkIns: ["today"], promisedOn: "2027-01-12" }, today)).toMatchObject({ id: "wait-bank", on: "2027-01-12" });
-    expect(nextAction({ ...paid, promisedOn: "2027-01-08" }, today)).toMatchObject({ id: "chase-bank", on: "2027-01-08" });
-    expect(nextAction({ ...paid, checkIns: ["today"] }, today).id).toBe("ask-date");
-    expect(nextBullying({ ...bullied, reviewOn: "2027-01-11" }, today).id).toBe("review-school");
-    expect(nextBullying(bullied, today).id).toBe("ask-school");
-    expect(nextPicture({ ...shared, reviewOn: "2027-01-11", contacts: { ...shared.contacts, removal: call }, down: "yes" }, today).id).toBe("review-school");
-  });
-  it("reaches an end in one sitting, and says what comes later", () => {
-    const ends: [unknown, object, Next<string, string>][] = [
-      [money, { ...paid, outcome: "refunded", checkIns: ["today"] }, nextAction({ ...paid, outcome: "refunded", checkIns: ["today"] }, today)],
-      [spending, { ...emptySpending, startedOn: call.on, stop: ["card", "approval"], talk: ["listened", "agreed"], outcome: "all", contacts: { refund: call } }, nextSpending({ ...emptySpending, startedOn: call.on, stop: ["card", "approval"], talk: ["listened", "agreed"], outcome: "all", contacts: { refund: call } } as SpendingRecord, today)],
-      [account, { ...hacked, access: "back", lock: ["password", "signout"], noReport: true }, nextAccount({ ...hacked, access: "back", lock: ["password", "signout"], noReport: true }, today)],
-    ];
-    for (const [plan, record, next] of ends) {
-      expect(next.id).toBe("finished");
-      const page = text(shown(plan, record));
-      expect(page).toContain("That's everything for now");
-      expect(page).not.toContain("Nothing left to do");
-    }
-    expect(text(shown(picture, { ...shared, advice: "no", contacts: { removal: call }, down: "yes", school: "no", checkIns: ["today"] }))).toContain("That's everything for now");
-    // Nothing later is ever marked done from the start.
-    for (const plan of [phone, account, spending]) expect(text(shown(plan))).not.toContain("Marked complete by you");
-  });
-  it("starts blank for a different person", () => {
-    const { who: _, startedOn: __, ...rest } = changed(paid, { who: "child" });
-    expect(rest).toEqual((({ who: _w, startedOn: _s, ...empty }) => empty)(emptyRecord));
-    expect(changedPhone({ ...lost, kind: "stolen" }, { who: "child" })).toEqual({ ...emptyPhone, who: "child" });
-    expect(changedAccount(hacked, { who: "child" })).toEqual({ ...emptyAccount, who: "child" });
-  });
-  it("says nothing here is kept, and offers no way to keep it", () => {
-    for (const plan of [money, phone, account, bullying, picture, spending]) {
-      const page = text(shown(plan, { startedOn: call.on }));
-      expect(page).toContain("This page clears if you close, reload or leave it");
-      expect(page).not.toMatch(/Keep this on this device|Open the kept record|unless you choose to keep it|Delete this record/);
-      expect(page).toContain("Clear everything on this page");
-    }
-  });
-});
-
 describe("a new danger asks again", () => {
   it("about a picture, even when the police already knew about something else", () => {
     const next = changedPicture(shared, { pressure: "yes" });
@@ -113,7 +42,7 @@ describe("a new danger asks again", () => {
     // The old reference stays until the adult answers, and then moves to the earlier calls.
     expect(next.contacts.police?.ref).toBe("CAD 1");
     expect(changedPicture(next, { covered: "no" }).earlierPolice).toEqual([{ on: call.on, ref: "CAD 1" }]);
-    expect(changedPicture(next, { schoolKnows: "no" }).earlierSchool).toEqual([call]);
+    expect(changedPicture(next, { schoolKnows: "no" }).earlierSchool).toEqual([{ ...call, reviewOn: null }]);
     expect(nextPicture(changedPicture(next, { covered: "yes" }), today)).toMatchObject({ then: expect.arrayContaining([expect.objectContaining({ id: "school-knows" })]) });
   });
   it("about a picture that turns out to be sexual, or comes back", () => {
@@ -126,10 +55,76 @@ describe("a new danger asks again", () => {
     expect(nextBullying(again, today).id).toBe("police-again");
     expect(changedBullying(bullied, { stopped: "yes" }).covered).toBe("yes");
   });
+  it("whatever is answered in between", () => {
+    const unsure = changedPicture({ ...shared, down: "yes" }, { down: null });
+    expect(changedPicture(unsure, { down: "no" })).toMatchObject({ covered: null, schoolKnows: null });
+    expect(changedBullying(changedBullying({ ...bullied, stopped: "yes" }, { stopped: null }), { stopped: "no" }).covered).toBeNull();
+    const left: PictureRecord = { ...shared, left: true, contacts: { ...shared.contacts, removal: call } };
+    expect(changedPicture(left, { left: false, down: "no" })).toMatchObject({ covered: null, schoolKnows: null, contacts: { police: { ref: "CAD 1" } } });
+  });
+  it("about a phone, when a card, a way in or a theft comes up after the bank was called", () => {
+    const told: PhoneRecord = changedPhone({ ...lost, locked: "yes", kind: "lost", open: "no", card: "yes", apps: "no" }, { contacts: { bank: { ...call, ref: "BANK 1" }, network: call } });
+    expect(told.bankKnows).toBe("yes");
+    for (const next of [{ open: "yes" }, { apps: "yes" }, { kind: "stolen" }, { found: true, used: "yes" }] as Partial<PhoneRecord>[]) {
+      const now = changedPhone(told, next);
+      expect(nextPhone(now, today).id).toBe("bank-again");
+      expect(nextPhone(changedPhone(now, { bankKnows: "yes" }), today).id).not.toMatch(/^bank/);
+      const again = changedPhone(now, { bankKnows: "no" });
+      expect(again.earlierBank).toEqual([{ ...call, ref: "BANK 1" }]);
+      expect(nextPhone(again, today).id).toBe("bank");
+    }
+  });
+  it("keeps the day agreed with the school with the talk it belongs to, and gives it back", () => {
+    const agreed: PictureRecord = { ...shared, reviewOn: "2027-01-20", schoolKnows: null };
+    const no = changedPicture(agreed, { schoolKnows: "no" });
+    expect(no).toMatchObject({ reviewOn: null, earlierSchool: [{ ...call, reviewOn: "2027-01-20" }] });
+    expect(changedPicture(no, sameSchool(no))).toMatchObject({ reviewOn: "2027-01-20", earlierSchool: [], schoolKnows: "yes", contacts: { school: call } });
+  });
   it("never drops an earlier reference", () => {
     const calls = Array.from({ length: 12 }, (_, index) => ({ on: call.on, ref: `CAD ${index}` }));
     expect(changedPicture({ ...shared, covered: null, earlierPolice: calls }, { covered: "no" }).earlierPolice).toHaveLength(13);
   });
+});
+
+describe("a bank transfer refund, claimed on 5 January", () => {
+  const over: PathRecord = { ...paid, checkIns: ["today", "week", "month"] };
+  const complained: PathRecord = { ...over, contacts: { ...over.contacts, complaint: { on: "2027-01-15", ref: "" } } };
+  it("is due by the rules' own day, whatever later day the bank gives for paying it (roll-31 Q03 J01-6)", () => {
+    const agreed: PathRecord = { ...over, outcome: "agreed", arrivesOn: "2027-03-15" };
+    expect(nextAction(agreed, "2027-01-12")).toMatchObject({ id: "wait-refund", on: "2027-01-12" });
+    expect(nextAction(agreed, "2027-02-24")).toMatchObject({ id: "chase-refund", on: "2027-01-12" });
+    expect(nextAction({ ...agreed, paused: true }, "2027-02-22")).toMatchObject({ id: "wait-refund", on: "2027-02-23" });
+    expect(nextAction({ ...agreed, arrivesOn: "2027-01-08" }, "2027-01-09")).toMatchObject({ id: "chase-refund", on: "2027-01-08" });
+    // No day from the bank: ask for one, with the rules' day beside it.
+    expect(nextAction({ ...agreed, arrivesOn: null }, today)).toMatchObject({ id: "ask-refund", then: [{ id: "wait-refund", on: "2027-01-12" }] });
+    // Card refunds have no such rule.
+    expect(nextAction({ ...agreed, payment: "card" }, "2027-02-24")).toMatchObject({ id: "wait-refund", on: "2027-03-15" });
+  });
+  it("keeps its usual day after a complaint, unless the bank paused it (roll-31 Q03 J01-6)", () => {
+    expect(ids(nextAction(complained, "2027-01-20"))).toEqual(["chase-bank", "ask-complaint"]);
+    expect(nextAction(complained, "2027-01-20").on).toBe("2027-01-12");
+    expect(nextAction({ ...complained, paused: true }, "2027-01-20")).toMatchObject({ then: expect.arrayContaining([expect.objectContaining({ id: "wait-claim", on: "2027-02-23" })]) });
+    expect(ids(nextAction({ ...complained, paused: true }, "2027-01-20"))).toContain("ask-date");
+    expect(nextAction(complained, "2027-02-24")).toMatchObject({ id: "claim-late", on: "2027-02-23" });
+  });
+  it("never hides an earlier day behind the ombudsman's (roll-31 Q03 J01-7)", () => {
+    for (const day of ["2027-01-12", "2027-02-22", "2027-02-23", "2027-02-24"]) {
+      const next = nextAction({ ...complained, finalOn: "2027-01-15" }, day);
+      const days = [next, ...(next.then ?? [])].map(({ on }) => on);
+      expect(days).toContain(day === "2027-02-24" ? "2027-02-23" : "2027-01-12");
+      expect(days).toContain("2027-07-15");
+    }
+  });
+  it("keeps what the bank said when how it was paid is only corrected", () => {
+    expect(changed({ ...over, payment: "card", promisedOn: "2027-01-20" }, { payment: "transfer" }).promisedOn).toBe("2027-01-20");
+  });
+});
+
+it("keeps the shop's day when the company is only corrected", () => {
+  const asked = changedSpending({ ...emptySpending, shop: "apple" }, { contacts: { refund: call } });
+  const wrong = changedSpending({ ...asked, answerOn: "2027-01-15" }, { shop: "google" });
+  expect(changedSpending(wrong, { askedShop: "google" }).answerOn).toBe("2027-01-15");
+  expect(changedSpending(wrong, newRequest)).toMatchObject({ answerOn: null, contacts: {} });
 });
 
 describe("what must stay on show", () => {
@@ -146,9 +141,12 @@ describe("what must stay on show", () => {
     expect(nextPhone({ ...lost, found: true }, today).id).toBe("back");
   });
   it("the insurer, for a phone that someone else used", () => {
-    const back: PhoneRecord = { ...lost, found: true, used: "yes", kind: "lost", open: "no", card: "no", apps: "no", insured: "yes", contacts: { bank: call, network: call }, accounts: ["email", "device", "banking", "warn", "messages"] };
+    const back: PhoneRecord = { ...lost, found: true, used: "yes", kind: "lost", open: "no", card: "no", apps: "no", insured: "yes", bankKnows: "yes", contacts: { bank: call, network: call }, accounts: ["email", "device", "banking", "warn", "messages"] };
     expect(nextPhone(back, today).id).toBe("insurer");
     expect(nextPhone({ ...back, used: "no" }, today).id).toBe("tell-back");
+  });
+  it("a safe order on the first question, which leaves locking and the bank to the page behind it (roll-31 Q04 J01-1)", () => {
+    for (const { text: words } of [START.money, START.phone, START.account]) expect(words).not.toMatch(/\block (it|the phone|this)|bank/i);
   });
   it("urgent warnings before whatever they are about", () => {
     const report = text(step(shown(picture, { ...shared }), "picture-remove"));

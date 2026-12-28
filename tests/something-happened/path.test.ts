@@ -1,4 +1,3 @@
-import "./full-version";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { createElement, type ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -9,7 +8,7 @@ import { manifest } from "../../features/something-happened/manifest";
 import { capabilityVisible } from "../../features/_shell/catalogue";
 import { addMonths, addWorkingDays } from "../../features/something-happened/logic/days";
 import { bankDate, canComplain, checkInDate, lastBankDate, nextAction, ombudsmanDate, stepDone } from "../../features/something-happened/logic/path";
-import { changed, emptyRecord, parseRecord, type PathRecord } from "../../features/something-happened/logic/record";
+import { changed, bankSaid, emptyRecord, parseRecord, type PathRecord } from "../../features/something-happened/logic/record";
 import { account } from "../../features/something-happened/ui/account";
 import { bullying } from "../../features/something-happened/ui/bullying";
 import { money } from "../../features/something-happened/ui/money";
@@ -17,7 +16,8 @@ import { phone } from "../../features/something-happened/ui/phone";
 import { picture } from "../../features/something-happened/ui/picture";
 import { spending } from "../../features/something-happened/ui/spending";
 import { Path } from "../../features/something-happened/ui/frame";
-import { bringBack, makeContact, refProblem } from "../../features/something-happened/logic/shared";
+import { opened } from "../../features/something-happened/logic/book";
+import { makeContact, refProblem } from "../../features/something-happened/logic/shared";
 import { HELP_PAGE_LINES } from "../../lib/safety/help-page-lines";
 import { BULLYING_HELP, PICTURE_HELP, pictureHelpHeld } from "../../lib/safety/picture-help";
 import { APPROVED } from "../../features/something-happened/words";
@@ -120,10 +120,10 @@ describe("what to do next", () => {
   it("waits for money the bank has agreed to pay back", () => {
     const agreed: PathRecord = { ...waiting, outcome: "agreed", checkIns: ["today", "week", "month"] };
     // Agreed isn't arrived, and with no day there is one to ask for.
-    expect(id(agreed, "2027-01-20")).toBe("ask-refund");
-    expect(canComplain(agreed, "2027-01-20")).toBe(true);
-    expect(nextAction({ ...agreed, arrivesOn: "2027-01-22" }, "2027-01-22")).toMatchObject({ id: "wait-refund", on: "2027-01-22" });
-    expect(id({ ...agreed, arrivesOn: "2027-01-22" }, "2027-01-23")).toBe("chase-refund");
+    expect(id(agreed, "2027-01-18")).toBe("ask-refund");
+    expect(canComplain(agreed, "2027-01-18")).toBe(true);
+    expect(nextAction({ ...agreed, arrivesOn: "2027-01-15" }, "2027-01-15")).toMatchObject({ id: "wait-refund", on: "2027-01-15" });
+    expect(id({ ...agreed, arrivesOn: "2027-01-15" }, "2027-01-16")).toBe("chase-refund");
     // A wrong tap on "agreed", taken back, loses no date.
     const promised: PathRecord = { ...waiting, promisedOn: "2027-01-15" };
     expect(changed(changed(promised, { outcome: "agreed" }), { outcome: null })).toEqual(promised);
@@ -171,8 +171,8 @@ describe("what to do next", () => {
     expect(canComplain({ ...quiet, payment: "card" }, "2027-01-12")).toBe(true);
     expect(canComplain({ ...quiet, payment: null }, "2027-01-12")).toBe(false);
     const complained = changed(quiet, { contacts: { ...quiet.contacts, complaint: { on: "2027-01-20", ref: "" } } });
-    expect(nextAction(complained, "2027-01-21")).toMatchObject({ id: "ask-complaint", then: [{ id: "wait-claim", on: "2027-03-01" }] });
-    expect(nextAction({ ...complained, contacts: { ...complained.contacts, ombudsman: called } }, "2027-02-11")).toMatchObject({ id: "wait-claim", then: [{ id: "wait-ombudsman" }] });
+    expect(nextAction(complained, "2027-01-21")).toMatchObject({ id: "chase-bank", on: "2027-01-18", then: [{ id: "ask-complaint" }] });
+    expect(nextAction({ ...complained, contacts: { ...complained.contacts, ombudsman: called } }, "2027-02-11")).toMatchObject({ id: "chase-bank" });
     // They can end it without an answer too, with or without a complaint, and take that back.
     const left = changed(quiet, { settled: true });
     expect(id(left, "2027-06-14")).toBe("finished");
@@ -185,7 +185,7 @@ describe("what to do next", () => {
   it("still chases the first claim's last day once a delay complaint is made", () => {
     const quiet: PathRecord = { ...waiting, checkIns: ["today", "week", "month"], replyOn: "2027-03-15", contacts: { ...waiting.contacts, complaint: { on: "2027-02-22", ref: "" } } };
     // The nearer day is shown first, before it has passed and while it still helps.
-    expect(nextAction(quiet, "2027-03-01")).toMatchObject({ id: "wait-claim", on: "2027-03-01", then: [{ id: "wait-complaint", on: "2027-03-15" }] });
+    expect(nextAction(quiet, "2027-03-01")).toMatchObject({ id: "chase-bank", on: "2027-01-18", then: [{ id: "wait-complaint", on: "2027-03-15" }] });
     expect(nextAction(quiet, "2027-03-02")).toMatchObject({ id: "claim-late", on: "2027-03-01", then: [{ id: "wait-complaint" }] });
     expect(nextAction(quiet, "2027-03-20")).toMatchObject({ id: "claim-late", then: [{ id: "chase-complaint" }] });
     expect(nextAction({ ...quiet, secure: [] }, "2027-03-02")).toMatchObject({ id: "secure", then: [{ id: "claim-late" }, { id: "wait-complaint" }] });
@@ -193,8 +193,9 @@ describe("what to do next", () => {
   });
   it("still chases an agreed refund that hasn't come once there is a complaint", () => {
     const agreed: PathRecord = { ...waiting, outcome: "agreed", arrivesOn: "2027-02-12", replyOn: "2027-02-22", checkIns: ["today", "week", "month"], contacts: { ...waiting.contacts, complaint: { on: "2027-02-01", ref: "" } } };
-    expect(id(agreed, "2027-02-12")).toBe("wait-refund");
-    expect(nextAction(agreed, "2027-02-20")).toMatchObject({ id: "chase-refund", on: "2027-02-12", then: [{ id: "wait-complaint" }] });
+    // The bank's later day never replaces the rules' own.
+    expect(nextAction(agreed, "2027-02-12")).toMatchObject({ id: "chase-refund", on: "2027-01-18", then: [{ id: "wait-complaint" }] });
+    expect(id({ ...agreed, paused: true }, "2027-02-12")).toBe("wait-refund");
     expect(id({ ...agreed, settled: true }, "2027-02-20")).toBe("finished");
   });
   it("never waits without a date when it holds no holidays for that year", () => {
@@ -207,28 +208,11 @@ describe("what to do next", () => {
     const cash: PathRecord = { ...waiting, noBank: true, payment: "other", contacts: { report: called } };
     expect(changed(cash, { payment: "transfer" }).noBank).toBe(false);
     const back: PathRecord = { ...waiting, outcome: "refunded", settled: true, paused: true, promisedOn: "2027-01-15" };
-    expect(changed(back, { payment: "card" })).toMatchObject({ outcome: null, settled: false, paused: false, promisedOn: null, contacts: back.contacts });
+    // Correcting how it was paid keeps what the bank said, and a different payment gets a plan of its own. The page asks which it is.
+    expect(changed(back, { payment: "card" })).toMatchObject({ outcome: "refunded", settled: true, paused: false, promisedOn: "2027-01-15", contacts: back.contacts });
+    expect([bankSaid(waiting), bankSaid(back), bankSaid({ ...waiting, contacts: { ...waiting.contacts, complaint: called } }), bankSaid({ ...waiting, finalOn: "2027-01-15" })]).toEqual([false, true, true, true]);
     // The same rules hold for a copy that was kept before.
     expect(parseRecord({ ...cash, payment: "transfer" })?.noBank).toBe(false);
-  });
-  it("starts a plan of its own for a different person, and loses nothing of the first", () => {
-    const theirs = changed(waiting, { who: "me" });
-    expect(theirs).toEqual({ ...emptyRecord, who: "me", before: [waiting] });
-    expect(id(theirs, "2027-01-11")).toBe("bank");
-    expect(parseRecord(JSON.parse(JSON.stringify(theirs)))).toEqual(theirs);
-    // Going back finds each one as it was left.
-    const mine = changed(theirs, { contacts: { bank: { on: "2027-01-12", ref: "ME 1" } } });
-    const back = changed(mine, { who: "child" });
-    expect(back).toMatchObject({ ...waiting, before: [{ who: "me", contacts: { bank: { ref: "ME 1" } } }] });
-    expect(changed(back, { who: "me" }).contacts.bank?.ref).toBe("ME 1");
-    // A wrong tap at the start can be put right, but never over calls already made for this one.
-    expect(changed(theirs, bringBack(theirs, emptyRecord)!)).toEqual({ ...waiting, who: "me" });
-    expect(bringBack(mine, emptyRecord)).toBeNull();
-    expect(bringBack({ ...theirs, secure: ["code"] }, emptyRecord)).toBeNull();
-    // Nothing is set aside when there is nothing to set aside.
-    expect(changed({ ...emptyRecord, startedOn: "2027-01-11", who: "me" }, { who: "child" }).before).toEqual([]);
-    expect(parseRecord({ ...waiting, before: [{ ...waiting, before: [waiting] }] })).toBeNull();
-    expect(parseRecord({ ...waiting, before: ["x"] })).toBeNull();
   });
   it("never hides the question that sets the bank's deadline, or a check-in, behind ordinary steps", () => {
     const fresh: PathRecord = { ...emptyRecord, contacts: { bank: called } };
@@ -408,7 +392,7 @@ describe("wording", () => {
     const over: PathRecord = { ...firstDay, who: "child", payment: "transfer", outcome: "refunded", checkIns: ["today", "week", "month"] };
     const refused: PathRecord = { ...firstDay, who: "me", payment: "transfer", outcome: "refused", contacts: { ...firstDay.contacts, complaint: called }, finalOn: "2027-01-11" };
     expect(text(shown(money, over))).toContain("Nothing left to do");
-    const both = text(shown(money, { ...over, before: [refused] }));
+    const both = text(renderToStaticMarkup(createElement(Path as never, { plan: money, day: "2027-01-11", initial: opened([{ id: "a", done: true, record: over }, { id: "b", done: false, record: { ...emptyRecord, ...refused } }], "a") } as never)));
     expect(both).not.toContain("Nothing left to do");
     inOrder(both, "This plan is finished", "Me", "Decide whether to go to the ombudsman");
     expect(both).toContain("Send your complaint to the ombudsman by");

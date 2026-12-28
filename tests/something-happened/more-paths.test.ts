@@ -1,4 +1,3 @@
-import "./full-version";
 import { describe, expect, it } from "vitest";
 import {
   accountDone, changedAccount, emptyAccount, nextAccount, parseAccount, sameRequest, type AccountRecord,

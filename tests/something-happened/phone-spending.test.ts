@@ -1,4 +1,3 @@
-import "./full-version";
 import { describe, expect, it } from "vitest";
 import { changedPhone, emptyPhone, nextPhone, parsePhone, phoneAnswered, phoneDone, type PhoneRecord } from "../../features/something-happened/logic/phone";
 import {
@@ -11,7 +10,7 @@ const today = "2027-01-11";
 describe("a lost or stolen phone", () => {
   const id = (record: PhoneRecord, day = today) => nextPhone(record, day).id;
   const safe: PhoneRecord = {
-    ...emptyPhone, startedOn: today, locked: "yes", open: "no", kind: "lost", card: "no", apps: "no", contacts: { network: on(today) }, accounts: ["email", "device", "banking", "warn", "messages"],
+    ...emptyPhone, startedOn: today, locked: "yes", open: "no", kind: "lost", card: "no", apps: "no", contacts: { network: on(today) }, bankKnows: "yes", accounts: ["email", "device", "banking", "warn", "messages"],
     insured: "no",
   };
   it("locks it, asks if anyone could get in, then calls the network", () => {
@@ -98,12 +97,6 @@ describe("a lost or stolen phone", () => {
     // Locking is quick, so apps alone don't jump ahead of it.
     expect(id({ ...emptyPhone, apps: "yes" })).toBe("lock");
   });
-  it("starts the check-ins again when it's about someone else's phone", () => {
-    const mine: PhoneRecord = { ...safe, who: "me", checkIns: ["week"] };
-    const theirs = changedPhone(mine, { who: "child" });
-    expect(theirs).toEqual({ ...emptyPhone, who: "child", before: [mine] });
-    expect(changedPhone(theirs, { who: "me" })).toEqual(mine);
-  });
   it("never lets a SIM that hasn't come hold up the police, the insurer or a check-in", () => {
     const noSim: PhoneRecord = { ...safe, kind: "stolen", insured: null, accounts: ["email", "device", "banking", "warn"], contacts: { network: on(today), bank: on(today) } };
     expect(id(noSim)).toBe("police");
@@ -122,7 +115,7 @@ describe("a lost or stolen phone", () => {
     expect(id({ ...told, insured: "no", found: true, used: "yes", told: true })).toBe("sim");
   });
   it("still asks for the bank and accounts when a stolen or open phone comes back", () => {
-    const back: PhoneRecord = { ...emptyPhone, open: "yes", kind: "stolen", found: true, used: "yes", insured: "no" };
+    const back: PhoneRecord = { ...emptyPhone, open: "yes", kind: "stolen", found: true, used: "yes", insured: "no", bankKnows: "yes" };
     expect(id(back)).toBe("bank");
     expect(phoneDone(back, "after")).toBe(false);
     expect(id({ ...back, contacts: { bank: on(today) } })).toBe("network");
@@ -173,7 +166,7 @@ describe("a child has spent money without asking", () => {
     const picked = changedSpending(first, { shop: "google" });
     expect(picked).toEqual({ ...first, shop: "google" });
     // The wrong company was picked, but it's the same request.
-    expect(changedSpending(picked, { askedShop: "google" })).toMatchObject({ contacts: first.contacts, outcome: "refused", answerOn: null });
+    expect(changedSpending(picked, { askedShop: "google" })).toMatchObject({ contacts: first.contacts, outcome: "refused", answerOn: "2027-01-20" });
     // A new request to the other company starts again.
     const fresh = changedSpending({ ...picked, settled: true }, newRequest);
     expect(fresh).toMatchObject({ shop: "google", askedShop: null, contacts: {}, outcome: null, answerOn: null, arrivesOn: null, settled: false });

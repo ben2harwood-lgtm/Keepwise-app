@@ -1,5 +1,5 @@
 import { boolean, nullable, oneOf, readRecord, uniqueTextList, validDay } from "../../../contracts/primitives";
-import { addEarlier, CHECK_INS, checkInOn, dueNow, forPerson, NATIONS, toTick, PEOPLE, validBefore, validContact, validEarlier, YES_NO, type CheckIn, type Contact, type Next } from "./shared";
+import { CHECK_INS, checkInOn, dueNow, NATIONS, PEOPLE, validContact, validEarlier, YES_NO, type CheckIn, type Contact, type Next } from "./shared";
 
 /** Someone else has got into an account. Never keeps which account, a username, an email address or a password. */
 export const ACCESS = ["in", "out", "back", "lost", "untried"] as const;
@@ -32,13 +32,11 @@ export type AccountRecord = {
   answerOn: string | null;
   noReport: boolean;
   checkIns: CheckIn[];
-  /** Plans set aside for anyone else it happened to. */
-  before: AccountRecord[];
 };
 
 export const emptyAccount: AccountRecord = {
   startedOn: null, who: null, money: null, email: null, moved: false, access: null, lock: [], others: [], warned: false, nation: null, contacts: {}, earlier: [], answerOn: null,
-  noReport: false, checkIns: [], before: [],
+  noReport: false, checkIns: [],
 };
 
 function settle(record: AccountRecord): AccountRecord {
@@ -50,9 +48,6 @@ function settle(record: AccountRecord): AccountRecord {
 }
 
 export function changedAccount(record: AccountRecord, next: Partial<AccountRecord>): AccountRecord {
-  if (next.before) return { ...record, ...next };
-  const theirs = forPerson(record, next.who ?? null, emptyAccount);
-  if (theirs) return theirs;
   const merged = { ...record, ...next };
   // Checks ticked as "doesn't apply" while locked out have to be made once they're back in, and the other way round.
   if (record.access && merged.access && merged.access !== record.access) {
@@ -63,7 +58,7 @@ export function changedAccount(record: AccountRecord, next: Partial<AccountRecor
     // Locked out again: the old request and its day belong to the last time.
     if (merged.access === "out" && !wasShut && merged.contacts.recovery) {
       const { recovery, ...contacts } = merged.contacts;
-      Object.assign(merged, { contacts, earlier: addEarlier(merged.earlier, { ...recovery, answerOn: merged.answerOn }), answerOn: null });
+      Object.assign(merged, { contacts, earlier: [...merged.earlier, { ...recovery, answerOn: merged.answerOn }], answerOn: null });
     }
   }
   return settle(merged);
@@ -92,7 +87,6 @@ export function parseAccount(value: unknown): AccountRecord | null {
       bank: validContact, recovery: validContact, report: validContact,
     }, CONTACTS) !== null,
     earlier: (earlier) => validEarlier(earlier, validRequest), answerOn: nullable(validDay), noReport: boolean, checkIns: uniqueTextList(oneOf(CHECK_INS), CHECK_INS.length),
-    before: (before) => validBefore(before, parseAccount),
   });
   return record && settle(record);
 }
@@ -136,7 +130,7 @@ function nextStep(record: AccountRecord, today: string): AccountNext {
   if (chase) return beside(chase, email);
   if (!contacts.report && !record.noReport) return beside(at("report", "report"), email);
   const wait = access !== "out" ? null : record.answerOn ? at("wait-service", "access", record.answerOn) : at("ask-service", "access");
-  const checkIn = toTick(LOOK_BACK).find((id) => !record.checkIns.includes(id));
+  const checkIn = LOOK_BACK.find((id) => !record.checkIns.includes(id));
   const check = checkIn ? at("check-in", "after", checkInOn(record.startedOn, checkIn)) : null;
   const checkDue = check !== null && dueNow(check.on, today);
   if (email) return beside(email, checkDue ? check : null, wait);
@@ -151,7 +145,7 @@ export function accountDone(record: AccountRecord, step: AccountStep): boolean {
       && (record.access === "lost" || ((record.access === "in" || record.access === "back") && record.lock.length === LOCK.length));
     case "others": return record.others.length === OTHERS.length;
     case "report": return record.warned && (record.noReport || record.contacts.report !== undefined);
-    case "after": return toTick(LOOK_BACK).length > 0 && LOOK_BACK.every((id) => record.checkIns.includes(id));
+    case "after": return LOOK_BACK.every((id) => record.checkIns.includes(id));
   }
 }
 

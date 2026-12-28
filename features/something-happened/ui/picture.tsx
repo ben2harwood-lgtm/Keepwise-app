@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { PICTURE_HELP } from "../../../lib/safety/picture-help";
 import {
-  assessed, callsPolice, changedPicture, CONTACTS, emptyPicture, keepablePicture, KINDS, nextPicture, parsePicture, pictureAnswered, pictureDone, PICTURE_STEPS, removalDate, SCHOOL, schoolDate, TALK,
+  assessed, callsPolice, changedPicture, CONTACTS, emptyPicture, keepablePicture, KINDS, nextPicture, parsePicture, pictureAnswered, pictureDone, PICTURE_STEPS, removalDate, sameSchool, SCHOOL, schoolDate, TALK,
   type PictureNextId, type PictureRecord, type PictureStep,
 } from "../logic/picture";
 import { CHECK_INS, checkInOn, FOUR_NATIONS, toggled, YES_NO } from "../logic/shared";
@@ -14,9 +14,7 @@ import {
   ADVICE, DOWN_WORDS, KIND_WORDS, PICTURE, PICTURE_CHECK_INS, PICTURE_CONTACT_WORDS as CONTACT_WORDS, PICTURE_COPIED as COPIED, PICTURE_NEXT,
   PICTURE_SCHOOL_WORDS, PICTURE_SOURCES, PICTURE_STEP_WORDS, PRESSURE_WORDS, PRESSURES, TALK_WORDS,
 } from "../words-picture";
-import { OPENING } from "../words-opening";
 import { SHARED } from "../words-shared";
-import { SWITCHES } from "../switches";
 import { longDay } from "../logic/days";
 import { CheckIns, Choice, ContactForm, DateField, DontPay, Due, Earlier, Harmful, Hurting, Outside, P, Police, SchoolHelp, Threats, Tick, type Part } from "./parts";
 import { checkInRow, contactRows, earlierRow, dated, type Plan, type Row } from "./plan";
@@ -126,7 +124,7 @@ function Remove(part: PicturePart) {
     {contacts.removal && !record.left && <>
       {kind === "sexual" && down === null && <P>{PICTURE.time}</P>}
       <Due label="Suggested day to check" on={removalDate(record)} context="Check again" />
-      {down === null && <P>{SWITCHES.dates ? PICTURE.suggested : OPENING.removal}</P>}
+      {down === null && <P>{PICTURE.suggested}</P>}
       <Choice legend="Is it down?" options={["none", ...YES_NO] as const} words={DOWN_WORDS} value={down ?? "none"}
         onChange={(next) => change({ down: next === "none" ? null : next })} />
       {down === "no" && <P>{PICTURE.again}{kind === "sexual" && ` ${PICTURE.againRemove}`}</P>}
@@ -153,7 +151,9 @@ function School(part: PicturePart) {
       <h4>What to ask</h4>
       <P>{COPIED.schoolAsk}</P>
       {record.earlierSchool.map((call, index) => <P key={index}>You also told the school on {longDay(call.on)}. Tell them about anything new.</P>)}
-      <ContactForm id="school" draft={`school-${record.earlierSchool.length}`} words={CONTACT_WORDS.school} reference={false} part={part} />
+      {record.earlierSchool.length > 0 && !contacts.school && <P><button type="button" className="button button-secondary"
+        onClick={() => change(sameSchool(record))}>{PICTURE.sameTalk}</button></P>}
+      <ContactForm key={`school-${record.earlierSchool.length}`} id="school" draft={`school-${record.earlierSchool.length}`} words={CONTACT_WORDS.school} reference={false} part={part} />
       {contacts.school && callsPolice(record) && <Choice legend="Does the school know about everything that’s happening now?" options={YES_NO} words={KNOWN_WORDS} value={record.schoolKnows}
         onChange={(schoolKnows) => change({ schoolKnows })} />}
       {contacts.school && !record.schoolDone && <>

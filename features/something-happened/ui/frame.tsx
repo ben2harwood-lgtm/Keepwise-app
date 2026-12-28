@@ -1,131 +1,155 @@
 "use client";
 
-import React, { useCallback, useEffect, useReducer, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { WatchedDevice } from "../../../components/safety/WatchedDevice";
-import { trustedToday } from "../../../lib/household/server-day";
+import { shownDay } from "../../../lib/household/server-day";
+import { another, answered, describe, MAX_PLANS, newBook, onShow, opened, redacted, turnTo, untouched, type Book, type Entry } from "../logic/book";
 import { longDay } from "../logic/days";
-import { planOf, plansBefore, untouched, type Person } from "../logic/shared";
-import { SWITCHES } from "../switches";
+import type { Person } from "../logic/shared";
 import { NEW, START } from "../words";
-import { OPENING_NEXT } from "../words-opening";
 import { SHARED } from "../words-shared";
 import { KeepPanel, useCanPrint, useKept } from "./keep";
 import { P, type Draft, type Part } from "./parts";
-import type { Plan, Words } from "./plan";
+import type { Plan } from "./plan";
 import styles from "./path.module.css";
 
 /** Where a fresh page starts: whatever has to be asked or done first. */
 const firstStep = <R, Step extends string, Id extends string>(plan: Plan<R, Step, Id>) => plan.next(plan.empty, "").step;
 
-/** What the top card says. While no day is worked out, some lines have to say it another way. */
-const wordsFor = <R, Step extends string, Id extends string>(plan: Plan<R, Step, Id>, id: Id | "finished"): Words =>
-  (SWITCHES.dates ? undefined : OPENING_NEXT[plan.problem][id]) ?? plan.nextWords[id];
-
-const deviceToday = () => {
-  const now = new Date(), two = (n: number) => String(n).padStart(2, "0");
-  return `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
+/** What the question at the start needs to know about a page that is already open. */
+export type Handle = {
+  /** There is something on it. */
+  touched: () => boolean;
+  /** Everything on it is kept, or there is nothing on it, so it can be put away. */
+  settled: () => boolean;
+  /** Starts a plan for someone else, beside the ones already there. */
+  another: () => void;
 };
 
 /** One kind of problem from start to finish: what to do now, the steps, keeping it, and a copy to print. */
-export function Path<R extends object, Step extends string, Id extends string>({ plan, initial, day, headingRef, shown = true, resume = 0, settled }: {
-  plan: Plan<R, Step, Id>; initial?: R; day?: string; headingRef?: React.RefObject<HTMLHeadingElement>;
+export function Path<R extends object, Step extends string, Id extends string>({ plan, initial, day, headingRef, shown = true, resume = false, took, handle }: {
+  plan: Plan<R, Step, Id>; initial?: R | Book<R>; day?: string; headingRef?: React.RefObject<HTMLHeadingElement>;
   /** False while the adult is choosing a different problem. */
   shown?: boolean;
-  /** Counts the times the adult has asked for the saved record. */
-  resume?: number;
-  /** Set to a function that says whether this page can be put away: everything on it is kept, or there is nothing on it. */
-  settled?: (ask: (() => boolean) | null) => void;
+  /** The adult has just asked for the saved record. `took` is called once that has been dealt with. */
+  resume?: boolean; took?: () => void;
+  handle?: (now: Handle | null) => void;
 }) {
   const { problem, steps, empty } = plan;
   const [today, setToday] = useState(day ?? "");
-  const [record, update] = useReducer((last: R, next: R | null | ((last: R) => R)) =>
-    typeof next === "function" ? next(last) : next ?? empty, initial ?? empty);
-  // A plan counts from its own first answer, and choosing a different person starts another one.
-  const apply = (next: Partial<R>) => update((last) => {
-    const now = plan.changed(last, next);
-    return (now as { startedOn?: string | null }).startedOn === null ? { ...now, ...plan.begin?.(today) } : now;
-  });
+  const [book, setBook] = useState<Book<R>>(() => initial && "plans" in initial ? initial : newBook(initial as R | undefined ?? empty));
+  const { id: planId, record } = onShow(book);
   const [unsaved, setUnsaved] = useState<readonly string[]>([]);
-  /** The different person just chosen, until the adult says whether to start again for them. */
+  /** The different person just chosen, until the adult says whether that means another plan. */
   const [wanted, setWanted] = useState<Person | null>(null);
-  function change(next: Partial<R>) {
-    const now = (record as { who?: Person | null }).who, who = (next as { who?: Person | null }).who;
-    const nothing = !unsaved.length && untouched(record as unknown as Parameters<typeof untouched>[0], empty as unknown as Parameters<typeof untouched>[0]);
-    if (SWITCHES.people || !now || !who || who === now || nothing) { setWanted(null); apply(next); } else setWanted(who);
-  }
   const [open, setOpen] = useState<Step | null>(() => firstStep(plan));
   const [clears, setClears] = useState(0);
-  /** Half-typed forms, for each person's plan. */
+  /** Half-typed forms, for each plan. */
   const drafts = useRef(new Map<string, Map<string, Draft>>());
+  if (!drafts.current.has(planId)) drafts.current.set(planId, new Map());
+  const typedIn = (id: string) => (drafts.current.get(id)?.size ?? 0) > 0;
+  const typed = unsaved.length > 0 || typedIn(planId);
   const ownHeading = useRef<HTMLHeadingElement>(null);
   const heading = headingRef ?? ownHeading;
   const sections = useRef<Partial<Record<Step, HTMLElement | null>>>({});
 
-  // The adult's own date, never the server's. Checked again when a page left open overnight is looked at.
+  const apply = (next: Partial<R>) => setBook((last) => answered(plan, last, next, today));
+  /** One person's answers never count for another, so a different person is asked about before anything changes. */
+  function change(next: Partial<R>) {
+    const now = describe(record).who, { who } = describe(next);
+    if (now && who && who !== now && (typed || !untouched(record, empty))) { setWanted(who); return; }
+    setWanted(null);
+    apply(next);
+  }
+
+  // The adult's own date. Checked again when a page left open overnight is looked at.
   useEffect(() => {
     if (day) return;
-    const read = () => setToday(SWITCHES.keep ? trustedToday() : deviceToday());
+    const read = () => setToday(shownDay());
     read();
     document.addEventListener("visibilitychange", read);
     return () => document.removeEventListener("visibilitychange", read);
   }, [day]);
 
-  // The step that asks who it is about stays as it is, so the reader keeps their place in it.
-  const person = plan.person ? planOf(record as unknown as Parameters<typeof planOf>[0]) : "";
   const next = plan.next(record, today);
-  // What is left for anyone else. The record is finished only once every plan in it is.
-  const others = plansBefore(record).map((theirs) => ({ who: (theirs as { who: Person }).who, next: plan.next(theirs, today) }));
-  const othersOpen = others.some((other) => other.next.id !== "finished");
-  const ended = next.id === "finished", finished = ended && !othersOpen;
-  const started = record !== empty;
+  /** Every other plan here, so nothing left to do for anyone is out of sight. */
+  const others = book.plans.filter(({ id }) => id !== planId);
+  const othersOpen = others.some(({ done }) => !done);
+  const ended = next.id === "finished";
+  const started = book.plans.some((each) => each.record !== empty);
   /** Anything here that clearing would lose. */
-  const touched = started || unsaved.length > 0;
+  const touched = started || typed || others.some(({ id }) => typedIn(id));
   const kept = useKept(plan, {
-    record, finished: plan.asking?.(record) ? null : finished, dirty: unsaved.length > 0, started,
-    // Without a day it never looks at what is stored, or writes to it.
-    today: SWITCHES.keep ? today : "", resume,
-    adopt(found) {
-      update(found);
+    plans: book.plans, blank: (each) => each === empty, dirty: typed || others.some(({ id }) => typedIn(id)), started, ready: today !== "",
+    resume, took: took ?? (() => undefined),
+    adopt(found, joined) {
+      // A plan with something half-typed in it, and nothing else yet, stays on the page beside what has just been kept.
+      const typing = (last: Book<R>) => joined ? last.plans.filter(({ id }) => typedIn(id) && !found?.some((each) => each.id === id)) : [];
+      setBook((last) => found ? opened([...found, ...typing(last)], last.current) : newBook(empty));
+      if (joined) return;
       // Every form starts again from the new copy. What was typed for another one never joins it.
       blank();
       if (!found) setOpen(firstStep(plan));
     },
   });
+  /** What the page shows may not be what is kept, so it can't say that anything is finished. */
+  const held = kept.stale || kept.unsure;
   const prints = useCanPrint();
   function blank() { drafts.current = new Map(); setClears((count) => count + 1); setWanted(null); }
-  function startAgain(who: Person | null) {
-    update(who ? { ...empty, who, ...plan.begin?.(today) } as R : null);
+  function toTop() {
+    heading.current?.focus({ preventScroll: true });
+    heading.current?.scrollIntoView?.({ block: "start" });
+  }
+  function clear() {
+    setBook(newBook(empty));
     blank();
     setOpen(firstStep(plan));
     kept.forget();
-    heading.current?.focus();
-    heading.current?.scrollIntoView?.({ block: "start" });
+    toTop();
   }
-  const owner = SWITCHES.people ? (record as { who?: Person | null }).who ?? "" : "";
-  if (!drafts.current.has(owner)) drafts.current.set(owner, new Map());
+  const room = book.plans.length < MAX_PLANS;
+  function start(first: Partial<R> | null) {
+    setBook((last) => another(plan, last, first ? { ...empty, ...first, ...plan.begin?.(today) } : empty, typed));
+    setWanted(null);
+    setOpen(firstStep(plan));
+    toTop();
+  }
+  function turn(id: string) {
+    setBook((last) => turnTo(plan, last, id, typed));
+    setWanted(null);
+    toTop();
+  }
+  /** "Plan 2: A child, started Monday 11 January 2027". No name is ever asked for. */
+  function name(each: Entry<R>) {
+    const { who, startedOn } = describe(each.record);
+    const about = [who && plan.person?.words[who], startedOn && `started ${longDay(startedOn)}`].filter(Boolean).join(", ");
+    return `Plan ${book.plans.findIndex(({ id }) => id === each.id) + 1}${about && `: ${about}`}`;
+  }
   const asking = wanted && {
-    fresh: () => startAgain(wanted),
     // Only the answer about who it is was wrong, so everything else on the page stands.
-    same: () => { update((last) => ({ ...last, who: wanted })); setWanted(null); },
+    same: () => { apply({ who: wanted } as unknown as Partial<R>); setWanted(null); },
+    fresh: room ? () => start({ who: wanted } as unknown as Partial<R>) : null,
     cancel: () => setWanted(null),
+    theirs: others.filter((each) => describe(each.record).who === wanted).map((each) => ({ name: name(each), open: () => turn(each.id) })),
   };
 
   useEffect(() => {
-    settled?.(SWITCHES.keep ? kept.settled : () => !touched);
-    return () => settled?.(null);
+    handle?.({ touched: () => touched, settled: () => !touched || kept.settled(), another: () => { if (room) start(null); } });
+    return () => handle?.(null);
   });
 
   // Answers that are never kept don't wait on the page either, once the adult looks at a different problem.
   useEffect(() => {
-    if (!shown && plan.keepable) update((last) => last === empty ? last : plan.keepable!(last));
+    const { keepable } = plan;
+    if (!shown && keepable) setBook((last) => redacted(last, (each) => each === empty ? each : keepable(each)));
   }, [shown, plan, empty]);
 
   const typing = useCallback((id: string, now: boolean) => setUnsaved((ids) =>
     ids.includes(id) === now ? ids : now ? [...ids, id] : ids.filter((other) => other !== id)), []);
   const waiting = steps.flatMap((step, index) =>
     unsaved.some((id) => plan.contactSteps[id] === step) ? [{ step, number: index + 1 }] : []);
-  const keepTitle = SWITCHES.keep ? prints ? "Keep, print or clear this" : "Keep or clear this" : prints ? "Print or clear this" : "Clear this";
-  const words = ended && othersOpen ? { title: NEW.planFinished, text: NEW.planOpen } : wordsFor(plan, next.id);
+  const keepTitle = prints ? "Keep, print or clear this" : "Keep or clear this";
+  const words = !ended ? plan.nextWords[next.id] : held ? NEW.checkFirst : othersOpen ? { title: NEW.planFinished, text: NEW.planOpen } : plan.nextWords.finished;
 
   function go(step: Step) {
     setOpen(step);
@@ -153,6 +177,12 @@ export function Path<R extends object, Step extends string, Id extends string>({
     <WatchedDevice />
     {plan.first}
     <P>{plan.notThis}</P>
+    {others.length > 0 && <P><strong>{name(onShow(book))}</strong></P>}
+    {/* Above what to do next, because that may come from an older copy. */}
+    {held && <div className={`${styles.warning} ${styles.ask}`} role="status">
+      <P>{kept.stale ? NEW.oldCopy : NEW.unsure}</P>
+      {kept.stale ? toKeep("button button-secondary", keepTitle) : <button type="button" className="button button-secondary" onClick={kept.recheck}>Check again</button>}
+    </div>}
 
     <section className={`card ${styles.next}`} aria-labelledby={`next-${problem}`}>
       <P className={styles.kicker}>Do this next</P>
@@ -164,21 +194,30 @@ export function Path<R extends object, Step extends string, Id extends string>({
         Open step {steps.indexOf(next.step) + 1}
       </button>}
       {next.then?.map((other) => <div key={other.id + other.on} className={styles.also}>
-        <P><strong>Then: {wordsFor(plan, other.id).title}</strong>{other.on && <> · <time dateTime={other.on}>{longDay(other.on)}</time></>}</P>
+        <P><strong>Then: {plan.nextWords[other.id].title}</strong>{other.on && <> · <time dateTime={other.on}>{longDay(other.on)}</time></>}</P>
         {open !== other.step && <button type="button" className="button button-secondary" onClick={() => go(other.step)}>
           Open step {steps.indexOf(other.step) + 1}<span className="visually-hidden"> · {plan.nextWords[other.id].title}</span>
         </button>}
       </div>)}
-      {others.map(({ who, next: theirs }) => <div key={who} className={styles.also}>
-        <P><strong>{NEW.otherPlan} {plan.person!.words[who]}</strong><br />{theirs.id === "finished" ? NEW.planFinished : plan.nextWords[theirs.id].title}{theirs.on && <> · <time dateTime={theirs.on}>{longDay(theirs.on)}</time></>}</P>
-        <button type="button" className="button button-secondary" onClick={() => {
-          change({ who } as unknown as Partial<R>);
-          heading.current?.focus();
-        }}>Open this plan<span className="visually-hidden"> · {plan.person!.words[who]}</span></button>
-      </div>)}
+      {others.map((each) => {
+        const theirs = plan.next(each.record, today);
+        return <div key={each.id} className={styles.also}>
+          <P><strong>{name(each)}</strong>{!(held && each.done) && <><br />{each.done ? NEW.planFinished : plan.nextWords[theirs.id].title}{!each.done && theirs.on && <> · <time dateTime={theirs.on}>{longDay(theirs.on)}</time></>}</>}
+            {typedIn(each.id) && <><br />{NEW.typedThere}</>}</P>
+          <button type="button" className="button button-secondary" onClick={() => turn(each.id)}>Open this plan<span className="visually-hidden"> · {name(each)}</span></button>
+        </div>;
+      })}
     </section>
 
-    {kept.state === "on" && <P className={styles.privacy}>
+    {/* Two children are both "a child", so a plan for someone else is always one press away. */}
+    <div className={`${styles.ask} ${styles.privacy}`}>
+      <P>{NEW.onePlan}</P>
+      {(touched || others.length > 0) && (room
+        ? <button type="button" className="button button-secondary" disabled={!touched || (!typed && record === empty)} onClick={() => start(null)}>{NEW.startOther}</button>
+        : <P>{NEW.noRoom}</P>)}
+    </div>
+
+    {kept.state === "on" && !kept.unsure && <P className={styles.privacy}>
       {kept.behind ? <strong>{NEW.notKept}</strong> : START.kept} {toKeep(undefined, keepTitle)}
     </P>}
     {(kept.state === "elsewhere" || kept.state === "unreadable") && <P>{toKeep(undefined, keepTitle)}</P>}
@@ -188,7 +227,7 @@ export function Path<R extends object, Step extends string, Id extends string>({
     <ol className={styles.steps}>
       {steps.map((id, index) => {
         const Body: React.FunctionComponent<Part<R>> = plan.bodies[id];
-        const done = plan.done(record, id);
+        const done = !held && plan.done(record, id);
         const isOpen = open === id;
         return <li key={id} ref={(node) => { sections.current[id] = node; }} className={styles.step} data-done={done || undefined}>
           <h3>
@@ -200,7 +239,7 @@ export function Path<R extends object, Step extends string, Id extends string>({
           </h3>
           {/* Every step stays mounted, so a half-typed reference is still there after looking at another step. */}
           <div id={`${problem}-${id}`} className={styles.body} hidden={!isOpen}>
-            <Body key={`${clears}${id === plan.person?.step ? "" : person}`} record={record} change={change} today={today} typing={typing} drafts={drafts.current.get(owner)!} asking={asking} />
+            <Body key={`${clears}-${planId}`} record={record} change={change} today={today} typing={typing} drafts={drafts.current.get(planId)!} asking={asking} another={room ? start : null} />
             {/* Beside whatever is being typed, so it never pushes the first step down. */}
             {isOpen && kept.state !== "on" && <P className={styles.privacy}>{kept.state === "unavailable" ? NEW.notSaved : NEW.notKeptYet}</P>}
           </div>
@@ -208,8 +247,15 @@ export function Path<R extends object, Step extends string, Id extends string>({
       })}
     </ol>
 
-    <KeepPanel problem={problem} keepNote={plan.keepNote} kept={kept} started={started} touched={touched} finished={finished} prints={prints} title={keepTitle} waiting={waiting} onOpen={go} onClear={() => startAgain(null)} />
-    {started && !kept.stale && <PrintedCopy plan={plan} record={record} today={today} />}
+    <KeepPanel problem={problem} keepNote={plan.keepNote} kept={kept} started={started} touched={touched} finished={!othersOpen && onShow(book).done} prints={prints} title={keepTitle} waiting={waiting} onOpen={go} onClear={clear} />
+    {started && !held && <section className={styles.copy}>
+      <h2>Dates and references</h2>
+      <P>Printed {today && longDay(today)}. {NEW.printKeep}</P>
+      {book.plans.filter((each) => each.record !== empty).map((each) => <React.Fragment key={each.id}>
+        {others.length > 0 && <h3>{name(each)}</h3>}
+        <PrintedRows plan={plan} entry={each} today={today} one={!others.length} />
+      </React.Fragment>)}
+    </section>}
 
     <details className={styles.sources}>
       <summary>Where this comes from</summary>
@@ -220,27 +266,15 @@ export function Path<R extends object, Step extends string, Id extends string>({
 }
 
 /** Only on paper: the facts to have ready when ringing someone. The steps themselves stay on the screen. */
-function PrintedCopy<R, Step extends string, Id extends string>({ plan, record, today }: { plan: Plan<R, Step, Id>; record: R; today: string }) {
-  return <section className={styles.copy}>
-    <h2>Dates and references</h2>
-    <P>Printed {today && longDay(today)}. {NEW.printKeep}</P>
-    <PrintedRows plan={plan} record={record} today={today} one={!plansBefore(record).length} />
-    {plansBefore(record).map((theirs, index) => <React.Fragment key={index}>
-      <h3>{NEW.otherPlan} {plan.person?.words[(theirs as { who: Person }).who]}</h3>
-      <PrintedRows plan={plan} record={theirs} today={today} one={false} />
-    </React.Fragment>)}
-  </section>;
-}
-
-function PrintedRows<R, Step extends string, Id extends string>({ plan, record, today, one }: {
-  plan: Plan<R, Step, Id>; record: R; today: string;
+function PrintedRows<R, Step extends string, Id extends string>({ plan, entry: { record, done }, today, one }: {
+  plan: Plan<R, Step, Id>; entry: Entry<R>; today: string;
   /** The only plan on the paper. */
   one: boolean;
 }) {
   const next = plan.next(record, today);
   const rows = [
-    ["Do this next", (next.id === "finished" && !one ? NEW.planFinished : wordsFor(plan, next.id).title) + (next.on ? `, ${longDay(next.on)}${next.on < today ? " (this date has passed)" : ""}` : "")],
-    ["Then", next.then?.map((other) => wordsFor(plan, other.id).title + (other.on ? `, ${longDay(other.on)}` : "")).join("; ")],
+    ["Do this next", (done && !one ? NEW.planFinished : plan.nextWords[next.id].title) + (!done && next.on ? `, ${longDay(next.on)}${next.on < today ? " (this date has passed)" : ""}` : "")],
+    ["Then", next.then?.map((other) => plan.nextWords[other.id].title + (other.on ? `, ${longDay(other.on)}` : "")).join("; ")],
     ...plan.rows(record, today),
     ["Steps done", plan.steps.filter((id) => plan.done(record, id)).map((id) => plan.stepWords[id].title + (plan.answered?.(record, id) ? ` (${NEW.answered.toLowerCase()})` : "")).join("; ")],
   ];

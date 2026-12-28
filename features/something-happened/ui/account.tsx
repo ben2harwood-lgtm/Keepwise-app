@@ -6,7 +6,7 @@ import {
   type AccountNextId, type AccountRecord, type AccountStep,
 } from "../logic/account";
 import { longDay } from "../logic/days";
-import { checkInOn, NATIONS, PEOPLE, planOf, toggled, YES_NO } from "../logic/shared";
+import { checkInOn, NATIONS, PEOPLE, toggled, YES_NO } from "../logic/shared";
 import { APPROVED, NATION_WORDS, NEW } from "../words";
 import {
   ACCESS_WORDS, ACCOUNT, ACCOUNT_CHECK_INS, ACCOUNT_CONTACT_WORDS as CONTACT_WORDS, ACCOUNT_COPIED as COPIED, ACCOUNT_MONEY_WORDS, ACCOUNT_NEXT,
@@ -36,7 +36,7 @@ function Money(part: AccountPart) {
   const { record, change } = part;
   return <>
     <Choice legend="Whose account is it?" options={PEOPLE} words={ACCOUNT_PEOPLE} value={record.who} onChange={(who) => change({ who })} />
-    <OtherPerson record={record} empty={emptyAccount} part={part} />
+    <OtherPerson asking={part.asking} />
     {(record.who === "child" || record.who === "shared") && <><P>{ACCOUNT.child}</P><P>{NEW.childTalk}</P></>}
     <P>{ACCOUNT.moneyAsk}</P>
     <Choice legend="Could the person who got into the account have taken money, or seen bank or card details?" options={YES_NO} words={ACCOUNT_MONEY_WORDS} value={record.money}
@@ -44,7 +44,7 @@ function Money(part: AccountPart) {
     {record.money === "yes" && <>
       {callBank}
       <P>{APPROVED.about159}</P>
-      <ContactForm key={planOf(record)} id="bank" words={CONTACT_WORDS.bank} part={part} />
+      <ContactForm id="bank" words={CONTACT_WORDS.bank} part={part} />
       <P>{ACCOUNT.tricked}</P>
     </>}
     {record.money && <P>{ACCOUNT.money}</P>}
@@ -139,7 +139,7 @@ export const account: Plan<AccountRecord, AccountStep, AccountNextId> = {
   begin: (startedOn) => ({ startedOn }),
   steps: ACCOUNT_STEPS, stepWords: ACCOUNT_STEP_WORDS, done: accountDone, answered: accountAnswered, next: nextAccount, nextWords: ACCOUNT_NEXT,
   actions: { bank: callBank },
-  person: { step: "money", words: ACCOUNT_PEOPLE }, bodies: { money: Money, access: Access, others: Others, report: Report, after: After },
+  person: { words: ACCOUNT_PEOPLE }, bodies: { money: Money, access: Access, others: Others, report: Report, after: After },
   contactSteps: { bank: "money", recovery: "access", report: "report" },
   rows, sources: ACCOUNT_SOURCES,
   sourceNote: <>Last checked 22 December 2026. Some lines come from our <a href="/first-hour">first hour guide</a>. The rest comes from:</>,
