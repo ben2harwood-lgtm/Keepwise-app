@@ -40,11 +40,16 @@ part of the shared plan.
 
 What's stored is the only copy: the page never holds a tick to save later.
 
-- **Which check-in.** The day of the one before, or the day the plan was made and that there was none. Finishing always changes
-  this, so finished ticks are refused even if the browser wouldn't delete them. A second check-in can't be opened or finished on the day of the last.
+- **Which check-in.** The plan's own random tag (the `k` of the adult who made it, given in `startMap`), and the day of the check-in before,
+  or the day the plan was made and that there was none. Finishing always changes this, and so does making another plan, so old ticks
+  are refused even if the browser wouldn't delete them. Plans made before 28 December 2026 have no tag: they work without one, and keep their ticks when sharing gives them one. A second
+  check-in can't be opened or finished on the day of the last.
 - **30 days** from the first tick. After that they're ignored, and deleted the next time the household page opens, as damaged and
   finished ones are. If a delete fails, for any reason, the page says so and offers to try again. So does the Sharing page when
   "Stop sharing" was asked to remove the plan too.
+- **Dated ahead.** Ticks first made later than the device's day aren't shown, changed or deleted by the page, because one of the dates is wrong. The
+  card says so and offers no ticks until they agree. The adult can still use "Clear my ticks", finish the check-in or sign out.
+- **Every write has a new random code** (`rev`), so a delete tried again never takes a later record that says the same.
 - **A tick the browser won't save** isn't kept. The box goes back to what's stored, with a warning beside it, and the adult ticks it again.
 - **Several windows.** Saves and deletes take turns (Web Locks) and start from what's stored at that moment. A window showing an
   older check-in saves nothing and says so. "Clear my ticks" deletes only the record on screen when it was pressed, so newer ticks stay.

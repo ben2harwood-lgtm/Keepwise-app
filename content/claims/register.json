@@ -45420,6 +45420,40 @@
       "fixedParts": []
     },
     {
+      "id": "CLM-437-017",
+      "wording": "This browser also keeps two random codes with your ticks: one for your plan and one for your last change. They help it tell old ticks from new ones.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "components/household/CheckIn.tsx, lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts, features/calendar-reminders/logic.ts, tests/household/yearly-check-in.test.tsx and tests/household/yearly-browser.mjs.",
+      "scope": "Privacy notice, library section. Shown only when every row in the yearly-check-in group is approved.",
+      "owner": "KW-352/yearly-check-in",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": []
+    },
+    {
+      "id": "CLM-437-018",
+      "wording": "Your saved ticks are dated later than today, so we’ve left them alone. Check your device’s date and time. If they’re right, you can clear these ticks.",
+      "sources": [
+        "lib/household/yearly-copy.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/CheckIn.tsx, lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts, features/calendar-reminders/logic.ts, tests/household/yearly-check-in.test.tsx and tests/household/yearly-browser.mjs.",
+      "scope": "Member dashboard and household page. Fixed words and local plan dates only.",
+      "owner": "KW-352/yearly-check-in",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": []
+    },
+    {
       "id": "CLM-417-001",
       "wording": "Add the apps your child uses. If we have a guide, it will appear here at the top.",
       "sources": [

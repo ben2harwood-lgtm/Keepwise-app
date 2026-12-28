@@ -69,7 +69,8 @@ export type Person = {
   /**
    * A random tag given when someone is added after the map was made, so two browsers that each add someone with
    * the same first free id can tell different people apart (and the same person apart from an edited copy) when
-   * the shared plan is merged. Not shown, not personal; people from the first questions have none.
+   * the shared plan is merged. Not shown, not personal; people from the first questions have none,
+   * except the adult who made the plan: theirs is made with it, so it also tells one plan from another (check-in-ticks.ts).
    */
   k?: string;
 };
@@ -359,7 +360,7 @@ export function firstMap(who: FirstPerson, devices: DeviceId[], confirmed: Retur
 
 /** "You" is always first. */
 export function startMap(draft: Draft, today: string): HouseholdMap {
-  const people: Person[] = [blank("p1", "you")];
+  const people: Person[] = [{ ...blank("p1", "you"), k: personTag() }];
   const add = (person: Omit<Person, "id">) => {
     if (people.length < MAX_PEOPLE) people.push({ ...person, id: `p${people.length + 1}` as PersonId });
   };
@@ -387,7 +388,7 @@ export function nextPersonId(map: HouseholdMap): PersonId | null {
   return null;
 }
 
-/** Everyone gets a tag (people from the first questions have none), so a shared plan never has untagged people. */
+/** Everyone gets a tag (most people from the first questions have none), so a shared plan never has untagged people. */
 export function tagEveryone(map: StoredMap): StoredMap {
   return map.people.every((person) => person.k !== undefined) ? map
     : { ...map, people: map.people.map((person) => (person.k === undefined ? { ...person, k: personTag() } : person)) };

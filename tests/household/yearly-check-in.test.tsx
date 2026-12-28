@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CheckIn } from "../../components/household/CheckIn";
 import { MapHome } from "../../components/household/MapHome";
 import { Glance } from "../../components/household/HouseholdGlance";
-import { clearFinished, clearTicks, clearWithPlan, kidsChanged, phoneKids, readTicks, saveAside, saveTick, settled, startTicks, tidyTicks, STEPS, TICKS_KEY } from "../../lib/household/check-in-ticks";
+import { clearFinished, clearTicks, clearWithPlan, kidsChanged, loadTicks, phoneKids, readTicks, saveAside, saveTick, settled, startTicks, tidyTicks, STEPS, TICKS_KEY } from "../../lib/household/check-in-ticks";
 import { anniversary, buildPlan, checkInState, yearlyCheckIn } from "../../lib/household/plan";
 import { MARKS_SLICE, SLICE, addDays, addPerson, confirmBand, finishCheckIn, joinHousehold, markDone, readHouseholdMap, readHouseholdMarks, setLater, startMap, tagEveryone, updatePerson, type HouseholdMap } from "../../lib/household/state";
 import { stillStored, storeHousehold } from "../../lib/household/store";
@@ -184,22 +184,20 @@ describe("ticks", () => {
   const map = family();
   const ticks = { ...startTicks(map, "2027-04-04"), done: ["changed" as const] };
   it("come back for the same check-in, for 30 days", () => {
-    expect(readTicks(ticks, map, "2027-04-04")).toEqual(ticks);
-    expect(readTicks(ticks, map, "2027-05-03")).toEqual(ticks);
-    expect(readTicks(ticks, map, "2027-05-04")).toBeNull();
-    // A tab past midnight and one still on the day before share them; a day the device got wrong is never trusted.
-    expect(readTicks(ticks, map, "2027-04-03")).toEqual(ticks);
-    expect(readTicks(ticks, map, "2027-04-02")).toBeNull();
+    for (const day of ["2027-04-04", "2027-05-03"]) expect(readTicks(ticks, map, day)).toEqual({ kind: "ticks", ticks });
+    expect(readTicks(ticks, map, "2027-05-04").kind).toBe("useless");
+    // Dated later than this device's day: one of the two is wrong, so they're left alone.
+    for (const day of ["2027-04-03", "2027-01-03"]) expect(readTicks(ticks, map, day).kind).toBe("ahead");
   });
   it("are dropped once any adult finishes the check-in", () => {
-    expect(readTicks(ticks, finishCheckIn(map, "2027-04-05"), "2027-04-05")).toBeNull();
+    expect(readTicks(ticks, finishCheckIn(map, "2027-04-05"), "2027-04-05").kind).toBe("useless");
     // Even one finished on the day the plan was made, whose date is the same as the plan's.
     const first = { ...startTicks(map, made), done: ["changed" as const] };
-    expect(readTicks(first, map, made)).toEqual(first);
-    expect(readTicks(first, finishCheckIn(map, made), made)).toBeNull();
+    expect(readTicks(first, map, made)).toEqual({ kind: "ticks", ticks: first });
+    expect(readTicks(first, finishCheckIn(map, made), made).kind).toBe("useless");
   });
-  it.each([null, 3, "x", {}, { ...ticks, name: "Ellie" }, { ...ticks, done: ["other"] }, { ...ticks, done: ["ai", "ai"] }, { ...ticks, v: 1 }, { ...ticks, kids: [1] }, { ...ticks, day: "soon" }])("ignore a damaged record: %j", (bad) => {
-    expect(readTicks(bad, map, "2027-04-04")).toBeNull();
+  it.each([null, 3, "x", {}, { ...ticks, name: "Ellie" }, { ...ticks, done: ["other"] }, { ...ticks, done: ["ai", "ai"] }, { ...ticks, v: 2 }, { ...ticks, rev: "" }, { ...ticks, plan: 3 }, { ...ticks, kids: [1] }, { ...ticks, day: "soon" }])("ignore a damaged record: %j", (bad) => {
+    expect(readTicks(bad, map, "2027-04-04").kind).toBe("useless");
   });
   it("are described in the privacy notice as soon as they can be saved, and not before", () => {
     const page = readFileSync("app/privacy/page.tsx", "utf8");
@@ -234,14 +232,14 @@ describe("ticks", () => {
       return turn;
     };
     vi.stubGlobal("navigator", locks ? { locks: { request } } : {});
-    return { can, drop: () => kept.delete("member:slices:v2"), raw: () => kept.get(TICKS_KEY) ?? null, record: () => JSON.parse(kept.get(TICKS_KEY) ?? "null") };
+    return { can, put, drop: () => kept.delete("member:slices:v2"), raw: () => kept.get(TICKS_KEY) ?? null, record: () => JSON.parse(kept.get(TICKS_KEY) ?? "null") };
   }
 
   it("save one step at a time on top of what's stored, whichever window it came from", async () => {
     const at = browser(map, { ...ticks, done: ["ai"] });
     const today = "2027-04-06";
     expect(await Promise.all([saveTick(map, "changed", true, today), saveTick(map, "practice", true, today)])).toEqual(["saved", "saved"]);
-    expect(at.record()).toEqual({ ...ticks, done: ["changed", "practice", "ai"] });
+    expect(at.record()).toEqual({ ...ticks, rev: expect.not.stringMatching(ticks.rev), done: ["changed", "practice", "ai"] });
     await saveTick(map, "ai", false, today);
     expect(at.record().done).toEqual(["changed", "practice"]);
     // Nothing left ticked, nothing left stored.
@@ -271,6 +269,68 @@ describe("ticks", () => {
       await saveAside(map, "2027-04-05");
       expect(at.record()).toEqual(record ?? null);
     }
+  });
+  it("dated later than this device's day are never shown, changed or deleted", async () => {
+    const at = browser(map, { ...ticks, day: "2027-04-06" });
+    const before = at.raw();
+    for (const today of ["2027-04-05", "2027-04-04", "2027-02-01"]) {
+      expect(await tidyTicks(map, today)).toBe("changed");
+      expect(await saveTick(map, "ai", true, today)).toBe("ahead");
+      await saveAside(map, today);
+      expect(loadTicks(map, today)).toEqual({ raw: before, ticks: null, ahead: true });
+    }
+    expect(at.raw()).toBe(before);
+    expect(await saveTick(map, "ai", true, "2027-04-06")).toBe("saved");
+  });
+  it("of one plan are never another's, even one made the same day", async () => {
+    const next = family();
+    expect(next.madeOn).toBe(map.madeOn);
+    const at = browser(map);
+    await saveTick(map, "ai", true, made);
+    at.can.remove = false;
+    at.drop();
+    expect(await clearWithPlan()).toBe(false);
+    at.put(next);
+    expect(loadTicks(next, made).ticks).toBeNull();
+    // Trying again still means the old plan's ticks: it isn't done because there's a plan once more.
+    expect(await clearWithPlan()).toBe(false);
+    at.can.remove = true;
+    expect(await saveTick(next, "changed", true, made)).toBe("saved");
+    const mine = at.raw();
+    // Neither a retry nor the old plan's own clean-up touches the new plan's.
+    expect(await clearWithPlan()).toBe(true);
+    expect(await clearFinished(map)).toBe("changed");
+    expect(at.raw()).toBe(mine);
+    expect(at.record().done).toEqual(["changed"]);
+  });
+  it("still work for a plan made before plans had a tag", async () => {
+    const untagged = { ...map, people: map.people.map(p => { const { k: _, ...rest } = p; return rest; }) } as HouseholdMap;
+    const at = browser(untagged);
+    expect(await saveTick(untagged, "ai", true, made)).toBe("saved");
+    expect(at.record().plan).toBe("");
+    expect(loadTicks(untagged, made).ticks?.done).toEqual(["ai"]);
+    // Sharing gives everyone a tag. It's still the same plan, in this window and in one that hasn't heard.
+    const tagged = tagEveryone(untagged) as HouseholdMap;
+    at.put(tagged);
+    expect(loadTicks(tagged, made).ticks?.done).toEqual(["ai"]);
+    expect(await tidyTicks(tagged, made)).toBe("changed");
+    expect(await clearWithPlan()).toBe(true);
+    expect(await saveTick(untagged, "changed", true, made)).toBe("saved");
+    expect(loadTicks(tagged, made).ticks?.done).toEqual(["changed", "ai"]);
+    expect(await clearFinished(tagged)).toBe("cleared");
+  });
+  it("made again the same are kept when an earlier clear is tried again", async () => {
+    const at = browser(map);
+    await saveTick(map, "ai", true, made);
+    const seen = at.raw();
+    at.can.remove = false;
+    expect(await clearTicks(seen)).toBe("failed");
+    at.can.remove = true;
+    await saveTick(map, "ai", false, made);
+    await saveTick(map, "ai", true, made);
+    expect({ ...at.record(), rev: "" }).toEqual({ ...JSON.parse(seen!), rev: "" });
+    expect(await clearTicks(seen)).toBe("changed");
+    expect(at.raw()).not.toBeNull();
   });
   it("aren't offered or stored where windows can't take turns", async () => {
     const at = browser(map, undefined, false);
@@ -344,7 +404,7 @@ describe("ticks", () => {
     ["damaged", "{oops", map, map, "2027-04-04", true],
     ["from a finished check-in", ticks, finishCheckIn(map, "2027-04-05"), finishCheckIn(map, "2027-04-05"), "2027-04-05", true],
     ["from a newer check-in in another tab", startTicks(finishCheckIn(map, "2027-04-04"), "2027-04-04"), map, finishCheckIn(map, "2027-04-04"), "2027-04-04", false],
-    ["from a later day, in a tab whose date has moved on", { ...ticks, day: "2027-04-05" }, map, map, "2027-04-04", false],
+    ["from a later day than this device's", { ...ticks, day: "2027-04-05" }, map, map, "2027-04-04", false],
     ["still in use", ticks, map, map, "2027-04-04", false],
   ] as const)("are deleted from the browser when they're of no more use: %s", async (_, record, shown, stored, day, gone) => {
     const at = browser(stored, record);

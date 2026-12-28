@@ -11,7 +11,7 @@ import { MEMBER_CHANGE_EVENT, useMember } from "../../lib/member/browser";
 import type { MemberSchema } from "../../lib/member/types";
 import { OUTSIDE_VIEWER, SLICE, isPersonId, type HouseholdMap, type Person, type PersonId } from "../../lib/household/state";
 import { RELATIONS } from "../../lib/household/catalogue";
-import { TICKS_KEY, clearTicks, clearWithPlan, rawTicks } from "../../lib/household/check-in-ticks";
+import { clearWithPlan } from "../../lib/household/check-in-ticks";
 import { approved } from "../../lib/household/copy";
 import { stillStored, storeHousehold } from "../../lib/household/store";
 import { YEARLY } from "../../lib/household/yearly-copy";
@@ -68,21 +68,11 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
   // Check-in ticks go with the map, however it was removed (here, "Clear everything" below, or the Sharing page).
   const noMap = member.ready && !member.readError && !(member.state.version === 2 && member.state.slices[SLICE] !== undefined);
   const [ticksLeft, setTicksLeft] = useState(false);
-  // Ticks that wouldn't go with their plan. A plan made next, even the same day, must not pick them up.
-  const oldTicks = useRef<string | null>(null);
-  const [clearings, setClearings] = useState(0);
-  useEffect(() => {
-    if (!noMap && oldTicks.current === null) return setTicksLeft(false);
-    let gone = false;
-    void (noMap ? clearWithPlan() : clearTicks(oldTicks.current).then(result => result !== "failed")).then(ok => {
-      if (gone) return;
-      oldTicks.current = ok ? null : oldTicks.current ?? rawTicks();
-      setTicksLeft(!ok);
-      // The check-in card reads the ticks when it opens, which can be before this.
-      if (!noMap) window.dispatchEvent(new StorageEvent("storage", { key: TICKS_KEY }));
-    });
-    return () => { gone = true; };
-  }, [noMap, clearings]);
+  const planGone = useRef(noMap);
+  useEffect(() => { planGone.current = noMap; }, [noMap]);
+  const clearOldTicks = () => { void clearWithPlan().then(gone => setTicksLeft(!gone && planGone.current)); };
+  // Once there's a plan again, its check-in card deletes any ticks that aren't its own, and says so if it can't.
+  useEffect(() => { if (noMap) clearOldTicks(); else setTicksLeft(false); }, [noMap]);
   const [cleared, setCleared] = useState<string | null>(null);
   // A browser that stopped sharing but couldn't tell the household (offline): its id, to try again.
   const [unlisted, setUnlisted] = useState<string | null>(null);
@@ -225,7 +215,7 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
         : message)}
     </p>
     {ticksLeft && approved("yearly-check-in") && <p role="alert" className={styles.small}>{YEARLY.notCleared}{" "}
-      <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => setClearings(n => n + 1)}>{YEARLY.clear}</button></p>}
+      <button type="button" className={`button button-secondary ${styles.button}`} onClick={clearOldTicks}>{YEARLY.clear}</button></p>}
     {unlisted && <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => { void retry(); }}>Try again to take this browser off the list</button>}
   </div>;
 }
