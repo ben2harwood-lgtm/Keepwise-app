@@ -15,6 +15,7 @@ import { clearWithPlan } from "../../lib/household/check-in-ticks";
 import { approved } from "../../lib/household/copy";
 import { stillStored, storeHousehold } from "../../lib/household/store";
 import { YEARLY } from "../../lib/household/yearly-copy";
+import { currentAccount } from "../../lib/household/browser-privacy";
 import { markClearedHere, recheckSharing, retryLeave, setViewer, sharingHint, stopSharing, type StopResult } from "../../lib/sync/client";
 import { useSharingHere } from "../../lib/sync/viewer";
 import { FirstPhoneStart } from "./FirstPhoneStart";
@@ -92,7 +93,7 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
       stale = false;
       if (member.version !== 2) return member;
       // Another tab or adult has changed the plan since this page last read it: show the latest one instead.
-      if (display.view === "map" && next && !stillStored(member.slices, display.map)) {
+      if (display.view === "map" && !stillStored(member.slices, display.map)) {
         stale = true;
         // Before the save fails, as reading the plan again takes away the message that it did.
         window.dispatchEvent(new Event(MEMBER_CHANGE_EVENT));
@@ -125,11 +126,15 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
       return;
     }
     if (!shared && !pausedHere && !clearedHere) {
+      const adult = currentAccount();
       // Recorded in any old sharing record first (also with sharing switched off), so a refill is never merged later.
       if (await markClearedHere().catch(() => "unknown" as const) === "unknown") {
         setCleared("Couldn’t check whether this browser shares the plan, so nothing was cleared. Try again, or open the Sharing page.");
         return;
       }
+      // Another adult may have signed in while this waited. save() checks, once it is its turn, that the map is still this one
+      // (Astra roll-44 Q06 J01-3).
+      if (currentAccount() !== adult) return;
       await save(null); return;
     }
     const result = await stopSharing(schema, false, clearPlan);

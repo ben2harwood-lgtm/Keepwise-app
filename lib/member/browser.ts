@@ -1,11 +1,12 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { SLICE, portableMap, readHouseholdMap } from "../household/state";
+import { MARKS_SLICE, SLICE, portableMap, readHouseholdMap } from "../household/state";
 import { checkMember, currentAccount } from "../household/browser-privacy";
 import { HOUSEHOLD_LOCK, withHouseholdLock } from "../household/lock";
 import { belongsToAccount, sealBackup } from "../household/backup";
 import { answersToBackUp, restoreTemporaryAnswers, storedAnswers } from "../first-phone/browser";
 import { STORAGE_KEY } from "../first-phone/choices";
+import { inTurn } from "../first-phone/lock";
 import { KEEP_ANSWERS } from "../first-phone/keep-switch";
 import { PROGRESS_KEY, openRecord, sealRecord, todayLocal } from "../first-phone/progress";
 import type { Saving } from "./saving";
@@ -57,6 +58,10 @@ function backupFor(member: MemberState, schema: MemberSchema): MemberBackup {
 export function readBackup(schema: MemberSchema): MemberBackup {
   return backupFor(readMember(schema), schema);
 }
+/** The same, read while no other tab is writing, so a download never holds parts of two plans (Astra roll-44 Q06 J01-4). */
+export async function readBackupInTurn(schema: MemberSchema): Promise<MemberBackup> {
+  return withHouseholdLock(() => inTurn(() => readBackup(schema)));
+}
 const UNREADABLE = "unreadable";
 /**
  * What is saved in this browser right now, as one string to compare (Astra A08 J06-2). It holds each record exactly as
@@ -71,10 +76,6 @@ export function savedState(schema: MemberSchema): string {
 }
 /** Whether savedState found something it couldn't read. */
 export const isUnreadable = (state: string): boolean => state.startsWith(UNREADABLE);
-/** There are no choices here, so a restore replaces nothing. Records that can't be read count as choices. */
-export function nothingSaved(schema: MemberSchema): boolean {
-  try { return JSON.stringify(readBackup(schema)) === JSON.stringify(emptyBackup(schema)); } catch { return false; }
-}
 type StorageEntry = readonly [key: string, value: string | null];
 function memberEntries(member: MemberState): StorageEntry[] {
   const { lessons, tools, practice } = member;
@@ -168,6 +169,8 @@ function clearedSince(seen: MemberState, now: MemberState): boolean {
 }
 /** The household map alone is saved whole, made from the one on show. Every other change is made to what is stored now. */
 const mapOf = (member: MemberState): string | undefined => member.version === 2 ? JSON.stringify(member.slices[SLICE]) : undefined;
+/** The map and its done marks: a mark made on one map means nothing on another. */
+const householdOf = (member: MemberState): string => member.version === 2 ? JSON.stringify([member.slices[SLICE], member.slices[MARKS_SLICE]]) : "";
 /**
  * Reads, changes and writes in one step, in the household lock, so a save never overlaps a clear or restore in another
  * tab (Astra Q18 J01-13). `seen` is what the page was showing when the adult chose: if part of it has been cleared since,
@@ -182,7 +185,7 @@ export function updateMemberHeld(schema: MemberSchema, change: (current: MemberS
   const current = readMember(schema);
   if (seen && clearedSince(seen, current)) throw new MemberCleared();
   const candidate = change(current);
-  if (seen && mapOf(candidate) !== mapOf(current) && mapOf(seen) !== mapOf(current)) throw new MemberCleared();
+  if (seen && householdOf(candidate) !== householdOf(current) && mapOf(seen) !== mapOf(current)) throw new MemberCleared();
   const next = candidate.version === current.version ? parseMember(candidate, schema) : null;
   if (!next) throw new Error("Invalid choice");
   // An opted-in update must also leave a backup that fits the file import limit.

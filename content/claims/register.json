@@ -53131,11 +53131,11 @@
     },
     {
       "id": "CLM-400-107",
-      "wording": "Nothing was replaced. This browser is too old to do that safely. Update it, or restore your file in a newer browser.",
+      "wording": "Nothing was replaced. We can’t safely replace saved choices in this browser. Try updating it or restoring your file in another browser you trust.",
       "sources": ["components/MemberHousehold.tsx"],
       "surfaces": ["/library/household"],
       "kind": "boundary",
-      "evidence": "components/MemberHousehold.tsx applyBackup: a browser without Web Locks can't hold back a save in another tab, so a file never replaces saved choices there. A browser with no choices still takes it. Astra Q17 J01-1 (28 Dec). Group restore-old-browser; closed, the existing line shows. tests/household/member-household.test.tsx.",
+      "evidence": "components/MemberHousehold.tsx applyBackup: a browser without Web Locks can't hold back a save in another tab, so no file is restored there, even into an empty browser. Astra Q17 J01-1 and roll-44 Q06 J01-2 (28 Dec). Group restore-old-browser; closed, the existing line shows. tests/household/member-household.test.tsx.",
       "scope": "Member household page, restore result.",
       "owner": "KW-352/restore-old-browser",
       "status": "pending-ben",
@@ -53143,7 +53143,7 @@
     },
     {
       "id": "CLM-400-108",
-      "wording": "Nothing was cleared, because something was saved here after you opened this. Download a new copy if you want to keep it, then confirm again.",
+      "wording": "Nothing was cleared. What’s saved here may have changed. Check the list again. The download leaves out course progress and Something’s happened records. If you still need anything listed, cancel until you’ve kept it safely. Otherwise, confirm again.",
       "sources": ["components/MemberHousehold.tsx"],
       "surfaces": ["/library/household"],
       "kind": "privacy",

@@ -639,21 +639,21 @@ describe("requested erasure (migration 32)", () => {
   });
 
   it("holds a larger or a later failed refund afresh after a small one is closed", async () => {
-    const payment = "pi_" + randomUUID().replace(/-/g, "");
+    const payment = "pi_" + randomUUID().replace(/-/g, ""); const [small, other, full] = [id("re"), id("re"), id("re")];
     const hold = (refund: string, amount: number) => rows("select kws_hold_refund($1,$2,$3,true)", [payment, refund, amount]);
     const held = async () => (await rows<{ held: string }>(
       "select concat_ws(' ', refund_id, amount_pence, case_ref) as held from kws_refund_holds where payment_id=$1", [payment]))[0].held;
-    await hold("re_small", 1000);
+    await hold(small, 1000);
     await rows("select kws_close_refund($1,'case-1')", [payment]);
-    await hold("re_small", 1000);
-    expect(await held()).toBe("re_small 1000 case-1"); // The same message again.
-    await hold("re_other", 1000);
-    expect(await held()).toBe("re_other 1000");
+    await hold(small, 1000);
+    expect(await held()).toBe(`${small} 1000 case-1`); // The same message again.
+    await hold(other, 1000);
+    expect(await held()).toBe(`${other} 1000`);
     await rows("select kws_close_refund($1,'case-2')", [payment]);
-    await hold("re_full", 9900);
-    expect(await held()).toBe("re_full 9900");
-    await hold("re_small", 1000);
-    expect(await held()).toBe("re_full 9900");
+    await hold(full, 9900);
+    expect(await held()).toBe(`${full} 9900`);
+    await hold(small, 1000);
+    expect(await held()).toBe(`${full} 9900`);
   });
 
   it("counts each failed refund of one payment, up to the whole of it, and settles them together", async () => {

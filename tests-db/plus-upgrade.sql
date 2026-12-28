@@ -164,6 +164,10 @@ begin
         and a.family_end = stops and a.ended_on = changed and not a.later_payments) then
       raise exception 'wrong upgrade refund record before the refund';
     end if;
+    -- The first record goes out now, so it can only say what depends on the refund.
+    insert into notice_sends(user_id, kind, key, state, claimed_at, first_claimed_at, basis_at, sent_at, provider_id)
+      values (adult, 'acknowledgement', cancel_key, 'sent', now(), now(), now(), now(), 'em_' || cancel_key);
+    if exists(select 1 from kwn_due_acks(now(), null) a where starts_with(a.key, cancel_key)) then raise exception 'second refund record before the refund'; end if;
     refund := jsonb_build_object('version',1,'id','evt_refund' || plus,'kind','invoice_refunded','subscription',s.provider_subscription,
       'invoice',plus,'paymentId','pi_' || plus,'occurredAt',refunded,
       'family',jsonb_build_object('invoice',family,'cancelInfoAt',starts,'restore',restore));
@@ -183,12 +187,21 @@ begin
         and (not restore or c.membership_until = stops)) then
       raise exception 'Plus refund confirmation lost the Family outcome';
     end if;
-    if not exists(select 1 from kwn_due_acks(now(), cancel_key) a where a.upgrade and a.family_kept = restore
-        and a.family_end = stops and a.ended_on = changed) then
+    -- The second says which way it went, with its own day to go out in. Not sent when the first already knew, or once it has gone.
+    if (select count(*) from kwn_due_acks(now(), null) a where starts_with(a.key, cancel_key)) <> 1
+      or not exists(select 1 from kwn_due_acks(now(), cancel_key || ':outcome') a where a.upgrade and a.family_kept = restore
+        and a.family_end = stops and a.ended_on = changed and a.channel = 'account' and a.notified_at > now() - interval '1 minute') then
       raise exception 'wrong upgrade refund record after the refund';
     end if;
+    update notice_sends set basis_at = now() + interval '1 minute' where key = cancel_key;
+    if exists(select 1 from kwn_due_acks(now(), null) a where starts_with(a.key, cancel_key)) then raise exception 'second refund record not needed'; end if;
+    update notice_sends set basis_at = now() where key = cancel_key;
+    insert into notice_sends(user_id, kind, key, state, claimed_at, first_claimed_at, basis_at, sent_at, delivered_at, provider_id)
+      values (adult, 'acknowledgement', cancel_key || ':outcome', 'sent', now(), now(), now(), now(), now(), 'em_o' || cancel_key);
+    if exists(select 1 from kwn_due_acks(now(), null) a where starts_with(a.key, cancel_key)) then raise exception 'second refund record sent twice'; end if;
     reset role;
     delete from notice_acknowledgements where key = cancel_key;
+    delete from notice_sends where key in (cancel_key, cancel_key || ':outcome');
     set local role service_role;
     if restore then
       if not exists(select 1 from kwn_purchase_copy(adult, family) c

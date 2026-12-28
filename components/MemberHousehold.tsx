@@ -20,7 +20,7 @@ import { copyIsOlder } from "../lib/member/copy-date";
 import { formatDay } from "../lib/first-phone/assemble";
 import { keptOnDevice, mayRemove } from "../lib/first-phone/browser";
 import { KEEP_ANSWERS } from "../lib/first-phone/keep-switch";
-import { MEMBER_CHANGE_EVENT, NotPutBack, SavedChoicesChanged, downloadBackup, isUnreadable, nothingSaved, readBackup, restoreBackup, savedState, updateMemberHeld, withHouseholdLock } from "../lib/member/browser";
+import { MEMBER_CHANGE_EVENT, NotPutBack, SavedChoicesChanged, downloadBackup, isUnreadable, readBackup, readBackupInTurn, restoreBackup, savedState, updateMemberHeld, withHouseholdLock } from "../lib/member/browser";
 import { inTurn } from "../lib/first-phone/lock";
 import { answersBelong } from "../lib/member/first-phone";
 import { recordBackup } from "../lib/household/storage-keep";
@@ -120,11 +120,11 @@ function clearRevision(schema: MemberSchema, scope: ClearScope): string {
 }
 /** Something was saved after the dialog opened (CLM-400-108). Until it is approved, the shorter line already in use. */
 const changedSinceAsked = () => (approved("clear-changed")
-  ? "Nothing was cleared, because something was saved here after you opened this. Download a new copy if you want to keep it, then confirm again."
+  ? "Nothing was cleared. What’s saved here may have changed. Check the list again. The download leaves out course progress and Something’s happened records. If you still need anything listed, cancel until you’ve kept it safely. Otherwise, confirm again."
   : "Nothing was changed.");
 /** This browser can't hold back a save in another tab (CLM-400-107). Until it is approved, the line already in use. */
-const tooOldToReplace = () => (approved("restore-old-browser")
-  ? "Nothing was replaced. This browser is too old to do that safely. Update it, or restore your file in a newer browser."
+const cannotReplace = () => (approved("restore-old-browser")
+  ? "Nothing was replaced. We can’t safely replace saved choices in this browser. Try updating it or restoring your file in another browser you trust."
   : "Could not restore the file. Check that browser storage is available.");
 const SHARING_UNSURE = "Couldn’t check whether this browser shares the household plan, so nothing was replaced. Try again, or open the Sharing page.";
 
@@ -315,12 +315,12 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
     // undone by this restore (Astra R38 J01-2). The checks and the write stay one synchronous step inside both.
     const written = await withHouseholdLock(() => inTurn((alone) => {
       if (!still()) return false;
-      // Without the lock, a save in another tab could be lost: only an empty browser takes the file (Astra Q17 J01-1).
-      if (!(alone && canHoldHouseholdLock()) && !nothingSaved(schema)) return "too-old" as const;
+      // Without the lock, a save in another tab could be lost, even in a browser that looks empty (Astra Q17 J01-1, roll-44 Q06 J01-2).
+      if (!(alone && canHoldHouseholdLock())) return "no-lock" as const;
       restoreBackup(incoming, schema, { expected });
       return true;
     }));
-    if (written === "too-old") { setMessage(tooOldToReplace()); return true; }
+    if (written === "no-lock") { setMessage(cannotReplace()); return true; }
     if (!written) return false;
     // A second press still waiting on its sharing check (a double click) must not report on this finished restore.
     dropPreview();
@@ -345,7 +345,7 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
     // Cleared or restored meanwhile, or the adult has left: nothing about this download shows (Astra B03 J03-3, R40 J01-4).
     const current_ = () => attempt === selection.current && sameAdult(adult);
     try {
-      const outcome = await downloadBackup(readBackup(schema), schema);
+      const outcome = await downloadBackup(await readBackupInTurn(schema), schema);
       if (!current_()) return;
       if (outcome === "cancelled" || outcome === "busy") return;
       if (!fileDone(outcome)) { setMessage("Could not download valid saved choices. Nothing was changed."); return; }
@@ -385,7 +385,7 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
       if (mark !== "private" && mark !== "marked") { setMessage(unsure); return; }
       // The writes hold the household lock, so a restore or clear in another tab waits; the adult is checked again once
       // it is held (Astra R40 J01-1, J01-2). Clearing also takes its turn with ticks being saved (Astra R38), inside the
-      // household lock, and with Something's happened records being saved. Without Web Locks this runs at once, as before.
+      // household lock, and with Something's happened records being saved. Without Web Locks this runs at once, as one step: a person must always be able to remove what is saved here.
       const cleared = await withHouseholdLock(() => inTurn((alone) => inIncidentTurn(() => {
         mayRemove(alone);
         if (!sameAdult(adult)) return null;
