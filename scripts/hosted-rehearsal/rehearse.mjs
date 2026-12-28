@@ -90,7 +90,7 @@ async function membershipAction(request, appUrl, form, result) {
   const response = await request.post(`${appUrl}/api/account/membership`, {
     headers: { Origin: appUrl }, form, maxRedirects: 0,
   });
-  check(response.status() === 303 && response.headers().location === `/account?result=${result}`,
+  check(response.status() === 303 && response.headers().location === `/account?result=${result}${form.action === "refund" ? `&invoice=${encodeURIComponent(form.invoice)}` : ""}`,
     "the account did not accept the membership request");
 }
 

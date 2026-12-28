@@ -81,7 +81,8 @@ function Membership({ sub, state, progress, canUpgrade, queued, storeApp, paymen
     {payable && !payments && claimSignedOff("CLM-400-081") &&
       <p>You can’t make a payment on this page right now. Stripe may still try to take the renewal payment again. You can still cancel your membership.</p>}
     {(state.kind === "past_due" || collecting) && <>
-      <p>{state.kind === "past_due" && `${state.message} `}Choose “End now” to end your membership straight away and cancel the unpaid renewal.</p>
+      {state.kind === "past_due" && state.paused ? <>{state.message && <p>{state.message}</p>}</>
+        : <p>{state.kind === "past_due" && `${state.message} `}Choose “End now” to end your membership straight away and cancel the unpaid renewal.</p>}
       <form action="/api/account/membership" method="post"><input type="hidden" name="action" value="end-now" />{named}
         <button className="button button-secondary" type="submit">End now</button></form>
       {state.kind === "past_due" && state.control && <p>{state.control.value === "resume" ? "You have stopped future renewals." : "“Cancel renewal” only stops future renewals."} We may still take the payment already due.</p>}
@@ -89,7 +90,8 @@ function Membership({ sub, state, progress, canUpgrade, queued, storeApp, paymen
     {renews && <p data-kw-commitment>{state.message} {plans[sub.plan].interval === "month" ? MONTHLY_REMINDERS : YEARLY_REMINDERS}</p>}
     {renews && sub.plan === "family-month" && <p>{MONTHLY_BILLING}</p>}
     {renews && canUpgrade && !storeApp && payments && <Upgrade sub={sub} now={now} />}
-    {!queued && state.control && ((!storeApp && payments) || state.control.value === "cancel") && <form action="/api/account/membership" method="post">
+    {/* A deletion on its way has asked for renewal to stop, but until Stripe confirms it the adult can still stop it here. */}
+    {state.control && (state.control.value === "cancel" || (!queued && !storeApp && payments)) && <form action="/api/account/membership" method="post">
       <input type="hidden" name="action" value={state.control.value} />{named}
       <button className="button button-secondary" type="submit">{state.control.label}</button>
     </form>}
@@ -155,7 +157,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
       if (config) progress = await endNowProgress(db, config, membership);
     } else if (membership && searchParams?.result) {
       const config = stripeConfig();
-      if (config) membership = await settledAtStripe(config, membership, searchParams.result).catch(() => { settled = false; return membership; });
+      if (config) membership = await settledAtStripe(config, membership, searchParams.result, fetch, searchParams.invoice).catch(() => { settled = false; return membership; });
     }
   }
   catch { unavailable = true; }
@@ -188,7 +190,8 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     (result === "left" && browsers === 0) ||
     (result === "cancelled" && renewable?.cancelAtPeriodEnd === true) ||
     (result === "resumed" && renewable?.cancelAtPeriodEnd === false) ||
-    (result === "refunded" && own.source === "automatic" && own.kind === "refunded")
+    (result === "refunded" && own.source === "automatic" && own.kind === "refunded" &&
+      !!membership?.payments.some(p => p.refunded && p.invoice === searchParams?.invoice))
   );
   const messages: Record<string, string> = {
     cancelled: own.kind === "cancelling" && !storeApp && payments
@@ -252,7 +255,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     {!unavailable && state.kind === "unpaid" && !membership && !purchases.some(p => p.tier === "gift" && p.paid_at) && <p>{unpaidMessage()}
       {purchases.length === 0 && sales && <span data-kw-buy> <Link prefetch={false} href="/checkout/system">See the membership</Link>.</span>}</p>}
     {await Promise.all(purchases.map(async purchase => {
-      if (purchase.tier === "gift") return <article className="card" key={purchase.id} data-kw-buy={purchase.paid_at ? undefined : true}>
+      if (purchase.tier === "gift") return <article className="card" key={purchase.id}>
         <h2>Gift membership</h2>
         <p>{!storeApp && <>{gbp(purchase.amount_pence / 100)} · </>}{purchase.refunded ? "Refunded" : purchase.paid_at ? "Paid" : "Payment not confirmed"}</p>
         {purchase.paid_at && <p><Link prefetch={false} href={`/account/receipt?purchase=${purchase.id}`}>View and print receipt</Link></p>}
@@ -268,7 +271,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
         <h2>{purchase.tier === "system" ? "Household membership" : "Renewal"}</h2>
         {!storeApp && <p data-kw-buy={purchase.paid_at ? undefined : true}>{gbp(purchase.amount_pence / 100)} {purchase.currency}</p>}
         <p>Purchase reference: {purchase.id}</p>
-        {purchase.paid_at ? <><p><Link prefetch={false} href={`/account/receipt?purchase=${purchase.id}`}>View and print receipt</Link></p><p>Paid: {ukDay(purchase.paid_at)}. Stored paid-through date: {ukDay(purchase.period_end)}.</p>
+        {purchase.paid_at ? <><p><Link prefetch={false} href={`/account/receipt?purchase=${purchase.id}`}>View and print receipt</Link></p><p>Paid: {ukDay(purchase.paid_at)}.{!purchase.plan && ` Stored paid-through date: ${ukDay(purchase.period_end)}.`}</p>
           {!purchase.refunded && !membership && <p>{refundMessage(purchase.paid_at)}</p>}
           {purchase.refunded && <p>Refund confirmed. This purchase no longer grants membership access.</p>}
           {status === "pending" && <p role="status">Your refund request has been submitted and is pending. Membership closes when the refund is confirmed.</p>}

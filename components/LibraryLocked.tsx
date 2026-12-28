@@ -14,6 +14,7 @@ import { RefreshWhileConfirming } from "./RefreshWhileConfirming";
 import { endDateWords } from "../lib/membership";
 import { RENEWAL_PATH } from "../lib/launch";
 import { salesOpen } from "../lib/sales-open";
+import { stripePriceId } from "../lib/billing/fulfilment";
 import { confirmationWaitingFor, latestPurchaseCopyFor } from "../lib/notices/waiting";
 import { ConfirmationDownload, ConfirmationGate } from "./notices/ConfirmationGate";
 
@@ -47,9 +48,11 @@ export async function LibraryLocked({ returned = false }: { returned?: boolean }
   const record = user && standing === "refunded" ? await latestPurchaseCopyFor(user.id) : null;
   // "waiting" here means the payment is known but its confirmation isn't stored yet: Stripe sends the two separately.
   const confirming = user && (standing === "confirming" || standing === "waiting" || (standing === "none" && returned));
+  // A one-off renewal has a price of its own. Without one there is nothing to offer.
+  const sales = await salesOpen() && (standing !== "ended" || stripePriceId("stay-current") !== null);
   return own(<>
     {confirming && <RefreshWhileConfirming />}
-    <LibraryLockedView sales={await salesOpen()} record={record?.invoice ?? null} email={user?.email ?? null} returned={returned} {...details} />
+    <LibraryLockedView sales={sales} record={record?.invoice ?? null} email={user?.email ?? null} returned={returned} {...details} />
   </>);
 }
 
@@ -67,6 +70,9 @@ export function LibraryLockedView({ email, sales, returned = false, standing = "
   const signedOff = ["CLM-400-003", "CLM-400-007", "CLM-400-008", "CLM-400-009"].every(id => claimSignedOff(id));
   // An ended membership may have just been bought again, and that payment may not have reached us yet.
   const unproved = back || (Boolean(email) && (standing === "closed" || standing === "ended") && returned);
+  // Someone whose earlier payment we did confirm is never told we haven’t confirmed one.
+  const unprovedHeading = back ? "We haven’t confirmed a payment for this account."
+    : claimSignedOff("CLM-400-191") ? "We haven’t confirmed a new payment for this account." : "This is part of the household membership.";
   const shown: Standing = !email ? "none" : standing;
   const paying = shown === "confirming" || shown === "pending" || shown === "waiting";
   // r0m (members, no checkout) and the quiet opening: nothing here may offer a purchase. Invitees are pointed to their Founding Families code instead.
@@ -76,7 +82,7 @@ export function LibraryLockedView({ email, sales, returned = false, standing = "
         <div className="container narrow">
           <p className="eyebrow">{paying || unproved ? "Your membership" : "Members only"}</p>
           <h1 className="page-title">{shown === "waiting" && claimSignedOff("CLM-400-004") ? "We are confirming your membership."
-            : paying && shown !== "waiting" && signedOff ? "We are confirming your payment." : unproved && signedOff ? "We haven’t confirmed a payment for this account." : "This is part of the household membership."}</h1>
+            : paying && shown !== "waiting" && signedOff ? "We are confirming your payment." : unproved && signedOff ? unprovedHeading : "This is part of the household membership."}</h1>
           {shown === "none" && !unproved && sales && <p className="page-lede">{offer.whatItIs}</p>}
           {!email ? (
             <p>Already a member? <Link prefetch={false} href="/sign-in?next=/library">Sign in with your email</Link>.</p>

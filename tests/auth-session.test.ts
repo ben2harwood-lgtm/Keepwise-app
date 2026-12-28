@@ -16,6 +16,8 @@ const HERE = cookiesOf("adult");
 
 const NOW = Date.parse("2026-10-31T09:00:00Z");
 const adult = { id: "app-adult", auth_subject: "provider-adult", email: "adult@example.test", is_admin: false };
+/** A database in which this adult has bought nothing. */
+const nothingBought = { from: () => ({ select: () => ({ eq: () => ({ data: [], error: null, eq: async () => ({ data: [], error: null }) }) }) }) } as unknown as SupabaseClient;
 const token = (exp = NOW / 1000 + 3600, extra = {}) =>
   `header.${Buffer.from(JSON.stringify({ exp, ...extra })).toString("base64url")}.untrusted-signature`;
 function io(): SessionIo {
@@ -289,6 +291,12 @@ describe("auth request policy", () => {
     expect(safeReturnPath("/founding")).toBe("/founding");
     expect(safeReturnPath("/founding?code=private#token")).toBe("/founding");
     expect(safeReturnPath("/founding/extra")).toBe("/library");
+    // One receipt by its reference, and nothing else after it.
+    const receipt = "/account/receipt?purchase=12345678-1234-4234-8234-123456789abc";
+    expect(safeReturnPath(receipt)).toBe(receipt);
+    for (const wrong of ["/account/receipt?purchase=other", `${receipt}&next=x`, `${receipt}#x`, `//evil.test${receipt}`, `${receipt}\n`, "/account/receipt"]) {
+      expect(safeReturnPath(wrong), wrong).toBe("/library");
+    }
   });
   it.each(["https://evil.test", "//evil.test", "/\\evil.test", "/%2f%2fevil.test", "/admin/blocks", "/auth/callback?token_hash=x",
     "/checkout/stay-current", "/plan/other", "/planning"])(
@@ -342,7 +350,7 @@ describe("KW-S2 auto-renewing membership access", () => {
     expect(user).toMatchObject({ hasPaidPurchase: false, isCurrent: true, viaHousehold: true, accessEndsAt: "2027-10-01T00:00:00.000Z" });
     expect(hasLibraryAccess(user)).toBe(true);
     const { purchaseStanding } = await import("../lib/billing/standing");
-    expect(await purchaseStanding(user, null)).toBe("none");
+    expect(await purchaseStanding(user, nothingBought)).toBe("none");
   });
   it("an open household window covers an adult whose own membership ended; an open own window always wins", async () => {
     const { hasLibraryAccess } = await import("../lib/access");
@@ -357,7 +365,7 @@ describe("KW-S2 auto-renewing membership access", () => {
     expect(hasLibraryAccess(covered)).toBe(true);
     // Their own billing standing reads their own ended membership, never the partner's later end date.
     const { purchaseStanding } = await import("../lib/billing/standing");
-    expect(await purchaseStanding(covered, null)).toBe("ended");
+    expect(await purchaseStanding(covered, nothingBought)).toBe("ended");
     const { ownEndsAt } = await import("../lib/access");
     expect(ownEndsAt(covered)).toBe("2026-10-30T00:00:00.000Z");
     // A paid membership that has not started yet (founding) while a partner's is open: still a member.

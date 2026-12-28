@@ -1,6 +1,8 @@
 import { GIFT_SALES_READY, SUBSCRIPTION_BILLING_READY } from "./account-release.mjs";
 import { appOrigin } from "./auth/policy";
-import { configuredHost, LIVE_HOST, siteHost } from "./holding";
+import { configuredHost, isLiveHost, siteHost } from "./holding";
+import { adultTag } from "./household/adult-tag";
+import { claimSignedOff } from "./trust/claims";
 import { MONTHLY_REMINDERS, yearlyReminderTiming } from "./notices/schedule";
 import { gbpPence, isOfferedPlan, isPlan, offer, plans, type Plan } from "./pricing";
 import { MONTHLY_BILLING } from "./offer";
@@ -157,7 +159,6 @@ export function databaseCheckoutIo(db: SupabaseClient, adult: AccessUser,
 
 /** Live sales stay closed pending the 8 January readiness review (lib/account-release.mjs). */
 export { GIFT_SALES_READY, SUBSCRIPTION_BILLING_READY };
-const isLiveHost = (host: string) => host === LIVE_HOST || host === `www.${LIVE_HOST}`;
 /**
  * Test keys never sell on the real address: a public test card would open a real membership. Rehearse on another one.
  * Both the address this site is set up for and the one asked for must be known not to be it. A caller without a request
@@ -201,14 +202,27 @@ export function keyInfo(now = new Date(), plan: Plan = "family-year"): string[] 
     `Refunds: you can cancel within 14 days of paying, by the end of the 14th day after the day you pay (or of the next working day, if that day is a weekend or a bank holiday anywhere in the UK), and get the whole payment back, whether or not you have used it. We promise the same after every ${interval}ly renewal. This is on top of your rights under UK consumer law.`,
     // Contracts made from 1 January 2027 have the statutory renewal cooling-off period (DMCC Act 2024 s265; the
     // 2026 Regulations): stated for them (Schedule 23), and never claimed for a December contract.
+    // The first cancellation right is every plan's, and comes before the one after each renewal.
+    ...(ukDate(now) >= DMCC_SUBSCRIPTIONS_START && claimSignedOff("CLM-400-190") ? [FIRST_COOLING_OFF_LINE] : []),
     ...(yearly && ukDate(now) >= DMCC_SUBSCRIPTIONS_START ? [RENEWAL_COOLING_OFF_LINE] : []),
-    "Household: one membership covers your household. Each adult keeps their own sign-in private, and children use the material with an adult.",
   ];
 }
+/** Useful, but not one of the things the law lists, so it stays out of the key information (Schedule 23). */
+export const HOUSEHOLD_LINE = "Household: one membership covers your household. Each adult keeps their own sign-in private, and children use the material with an adult.";
 
 /** The day the DMCC subscription contract rules start for new contracts (UK calendar). */
 export { DMCC_SUBSCRIPTIONS_START };
+export const FIRST_COOLING_OFF_LINE = "Your legal right to cancel: you can cancel within 14 days of joining (to the end of the 14th day after the day you join) without giving a reason. Under that right a refund can be reduced for the days you have used, but our promise above means you get the whole payment back.";
 export const RENEWAL_COOLING_OFF_LINE = "Your legal right after each renewal: you can also cancel within 14 days after each yearly renewal (to the end of the 14th day after the renewal day) without giving a reason. Under that right a refund can be reduced for the days you have used, but our promise above means you get the whole renewal payment back.";
+
+/**
+ * Whose checkout page this was, and for a renewal which membership it would extend. A form left open is refused once another
+ * adult has signed in, or the membership has changed. The server works it out again from the sign-in and never trusts it.
+ */
+export const BUYER_FIELD = "buyer";
+export function buyerTag(tier: CheckoutTier, adult: AccessUser): string {
+  return adultTag(tier === "stay-current" ? `${adult.id}:${ownEndsAt(adult) ?? ""}` : adult.id, `checkout-${tier}`);
+}
 
 /** The express request to start during the cancellation period (CCR 2013 reg 36), ticked before every checkout. */
 export const START_NOW_FIELD = "start_now";

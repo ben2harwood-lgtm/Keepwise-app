@@ -36,7 +36,7 @@ import { getDb } from "../lib/db";
 import { hasLibraryAccess, type AccessUser } from "../lib/access";
 import { ensureAdultIdentity, getAdultSession, identityStore } from "../lib/auth/session";
 import { EMAIL_COOKIE, FLOW_COOKIE } from "../lib/auth/policy";
-import { checkoutConfig, databaseCheckoutIo, prepareCheckout, startNowWording, type CheckoutIo } from "../lib/checkout";
+import { buyerTag, checkoutConfig, databaseCheckoutIo, prepareCheckout, startNowWording, type CheckoutIo } from "../lib/checkout";
 import { eventHash, parseBillingEvent, persistBillingEvent, nativeTerminalUnpaid, type BillingEvent } from "../lib/billing/fulfilment";
 import { STRIPE_API_VERSION } from "../lib/billing/stripe-api-version.mjs";
 import { firstRenewal } from "../lib/billing/subscription";
@@ -628,7 +628,7 @@ describe("KW-A8B synthetic provider through the app routes and local API", () =>
       throw Error("unexpected synthetic provider request");
     });
     const checkout = () => { stubSender(); return checkoutPost(new Request(`${APP}/api/billing/checkout`, { method: "POST",
-      headers: { origin: APP, "content-type": "application/x-www-form-urlencoded" }, body: `tier=system&start_now=${startNowWording().version}` })); };
+      headers: { origin: APP, "content-type": "application/x-www-form-urlencoded" }, body: `tier=system&start_now=${startNowWording().version}&buyer=${encodeURIComponent(buyerTag("system", adult))}` })); };
     const webhook = (id: string, type: string, object: unknown) => {
       vi.stubEnv("NOTICES_SENDER", ""); // Checkout needs a sender. This test is not about the emails that follow.
       const timestamp = Math.floor(Date.now() / 1000);
@@ -722,7 +722,7 @@ describe("KW-A8C abandoned checkout at today's price through the app route", () 
       return Response.json(session);
     });
     const checkout = () => checkoutPost(new Request(`${APP}/api/billing/checkout`, { method: "POST",
-      headers: { origin: APP, "content-type": "application/x-www-form-urlencoded" }, body: `tier=system&start_now=${startNowWording().version}` }));
+      headers: { origin: APP, "content-type": "application/x-www-form-urlencoded" }, body: `tier=system&start_now=${startNowWording().version}&buyer=${encodeURIComponent(buyerTag("system", adult))}` }));
     const rows = async () => (await stack.sql("select id,session_id,retired_at from billing_intents where user_id=$1 order by created_at", [adult.id])).rows;
     try {
       stubSender(); vi.stubEnv("BILLING_MODE", "test"); vi.stubEnv("STRIPE_SECRET_KEY", "sk_test_fixture");
@@ -841,13 +841,14 @@ describe("KW-A8D membership expiry and renewal on real PostgreSQL", () => {
           currency: "gbp", amount_total: PRICE, amount_subtotal: PRICE, amount_discount: 0, amount_tax: 0 }] });
         return Response.json(found);
       });
-      const checkout = () => checkoutPost(new Request(`${APP}/api/billing/checkout`, { method: "POST",
-        headers: { origin: APP, "content-type": "application/x-www-form-urlencoded" }, body: `tier=stay-current&start_now=${startNowWording().version}` }));
+      const checkout = async () => checkoutPost(new Request(`${APP}/api/billing/checkout`, { method: "POST",
+        headers: { origin: APP, "content-type": "application/x-www-form-urlencoded" }, body: `tier=stay-current&start_now=${startNowWording().version}&buyer=${encodeURIComponent(buyerTag("stay-current", (await adultFor(session))!))}` }));
       const rows = async () => (await stack.sql("select id,session_id,retired_at from billing_intents where user_id=$1 and tier='stay-current' order by created_at", [adult.id])).rows;
       try {
         stubSender(); vi.stubEnv("BILLING_MODE", "test"); vi.stubEnv("STRIPE_SECRET_KEY", "sk_test_fixture");
         vi.stubEnv("STRIPE_WEBHOOK_SECRET", "whsec_" + "f".repeat(40)); vi.stubEnv("STRIPE_PRICE_SYSTEM", price.id);
-        if (days) vi.stubEnv("MEMBERSHIP_ACCESS_DAYS", days); else vi.stubEnv("STRIPE_PRICE_MEMBERSHIP", price.id);
+        if (days) vi.stubEnv("MEMBERSHIP_ACCESS_DAYS", days);
+        vi.stubEnv("STRIPE_PRICE_MEMBERSHIP", price.id);
         vi.stubGlobal("fetch", fetcher);
         browser.session = session;
         const started = await checkout();

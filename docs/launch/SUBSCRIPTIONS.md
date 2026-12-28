@@ -202,9 +202,12 @@ and the s266 notice for contracts from 1 January 2027. Delivery of cancellation 
 
 The support email says how many refunds the card would not take back. It keeps saying so until each one is closed. A payment that was already refunded in part, and is now owed in full, is listed too: Stripe can still return the rest of that one. A stuck refund request also blocks account deletion.
 
-1. Run `select payment_id, refund_id, amount_pence from kws_refund_holds where closed_at is null;` and open each payment in Stripe. If a refund there is pending, wait. If one for that amount has gone through, close the hold (step 2) and stop there.
+1. Run `select payment_id, refund_id, amount_pence, owed from kws_refund_holds where closed_at is null;` and open each payment in Stripe. While `owed` is true the job is still returning the whole payment by itself: leave it unless the support email counts it. If a refund there is pending, wait. If one for that amount has gone through, close the hold (step 2) and stop there.
 2. Close the hold first: `select kws_close_refund('<payment id>', '<case reference>');` in the database. The reference is letters, numbers, `-` or `_`, never a name or email. If it answers `refund_not_open`, send nothing: someone else has closed it.
-3. Then return the money another way: `amount_pence`, less anything Stripe already shows as refunded when that amount is the whole payment. Note it in the support case. If you can't send it, keep the case open, because the support email no longer lists it.
+3. Several refunds of one payment can fail. `select refund_id, amount_pence, failed_at from kws_failed_refunds where payment_id = '<payment id>' and settled_at is null;` lists each one behind the total, up to the whole payment. Check in Stripe whether one was a second try at the same money. Run it before step 2, because closing settles them all.
+4. Then return the money another way: `amount_pence`, less anything Stripe already shows as refunded when that amount is the whole payment. Note it in the support case. If you can't send it, keep the case open, because the support email no longer lists it.
+
+A row with no `refund_id` and no refund in Stripe can also be a renewal paid after its own month had passed. It opened nothing. Agree with the member whether to return it, refund the whole payment in Stripe if so, then close the row.
 
 Once a refund of the whole payment is closed, we never ask Stripe for it again. Closing a smaller one settles only that one. A gift buyer can then delete their account at once. A member can after the next notices run, usually within five minutes.
 

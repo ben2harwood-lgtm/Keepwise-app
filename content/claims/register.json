@@ -52677,7 +52677,7 @@
       "sources": ["lib/billing/membership-state.ts"],
       "surfaces": ["/account", "/library"],
       "kind": "access",
-      "evidence": "Shown when Stripe reports the subscription as unpaid or paused: closed but not over, with End now beside it. Until approved, “Your renewal payment failed.” shows. See tests/account-view.test.ts.",
+      "evidence": "Shown when Stripe reports the subscription as unpaid (a paused one has CLM-400-192): closed but not over, with End now beside it. Until approved, “Your renewal payment failed.” shows. See tests/account-view.test.ts.",
       "scope": "Household membership.",
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
@@ -53054,6 +53054,54 @@
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
       "withdrawWhen": "The emails we send change."
+    },
+    {
+      "id": "CLM-400-190",
+      "wording": "Your legal right to cancel: you can cancel within 14 days of joining (to the end of the 14th day after the day you join) without giving a reason. Under that right a refund can be reduced for the days you have used, but our promise above means you get the whole payment back.",
+      "sources": ["lib/checkout.ts"],
+      "surfaces": ["/checkout/system"],
+      "kind": "access",
+      "evidence": "Digital Markets, Competition and Consumers Act 2024, Schedule 23: the first cancellation right belongs in the key information for contracts from 1 January 2027. Not shown until approved. See keyInfo and tests/membership-offer.test.tsx.",
+      "scope": "Family yearly, Family monthly and Family Plus bought from 1 January 2027.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The 14-day refund promise or the law on first cancellation changes."
+    },
+    {
+      "id": "CLM-400-191",
+      "wording": "We haven’t confirmed a new payment for this account.",
+      "sources": ["components/LibraryLocked.tsx"],
+      "surfaces": ["/library"],
+      "kind": "access",
+      "evidence": "Shown to someone whose earlier membership ended and who comes back from the payment page before a new payment is known. Until approved, the ordinary heading shows. See tests/purchase-standing.test.tsx.",
+      "scope": "Returning buyers whose earlier payment was confirmed.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The return page can tell whether a new payment arrived."
+    },
+    {
+      "id": "CLM-400-192",
+      "wording": "Your membership is paused. You can still end your subscription.",
+      "sources": ["lib/billing/membership-state.ts"],
+      "surfaces": ["/account", "/library"],
+      "kind": "access",
+      "evidence": "Shown when Stripe reports the subscription as paused, which can follow a trial with no card and proves no failed payment. Until approved, no line shows and End now stays. See tests/account-view.test.ts.",
+      "scope": "Household membership.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "A paused subscription can no longer be ended from the account."
+    },
+    {
+      "id": "CLM-400-194",
+      "wording": "The confirmation file has downloaded and I can open it.",
+      "sources": ["components/notices/ConfirmationGate.tsx"],
+      "surfaces": ["/library"],
+      "kind": "access",
+      "evidence": "A required tick beside the button that opens the membership after a saved confirmation. The server also needs a download it sent (lib/notices/waiting.ts). Until approved the form is as before. See tests/notices/notices.test.ts.",
+      "scope": "Buyers who save the confirmation on screen before the email arrives.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The save form no longer asks the buyer to say the file arrived."
     },
     {
       "id": "CLM-415-002",

@@ -130,7 +130,7 @@ The email must link to that address with two things added, exactly:
 | `STRIPE_PRICE_SYSTEM` | `price_…` ID of the recurring annual Family price. |
 | `STRIPE_PRICE_MONTH` | Recurring monthly Family price ID. |
 | `STRIPE_PRICE_PLUS_YEAR` | Recurring annual Family Plus price ID. |
-| `STRIPE_PRICE_MEMBERSHIP` | Dormant July renewal price; leave unset for launch. While it is unset and `MEMBERSHIP_ACCESS_DAYS` is set, a renewal uses `STRIPE_PRICE_SYSTEM`. |
+| `STRIPE_PRICE_MEMBERSHIP` | One-off renewal price, for old one-off memberships only; leave unset for launch. It must be a one-time Stripe price of its own, never `STRIPE_PRICE_SYSTEM`, which repeats. While it is unset no renewal is offered. |
 | `MEMBERSHIP_ACCESS_DAYS` | KW-A8D. Unset (the default): membership access never ends and there is nothing to renew. A whole number from 1 to 9999: access ends that many days after payment, the end date shows to members, and from 30 days before the end a member can renew with one more one-off payment that runs on from the later of the payment day or the current end. Any other value counts as unset. Applies to existing purchases from their payment time. **Launch value: `365`** (Ben, 15 Nov: a year). Set it before the build, as the page filter reads it. |
 | `PLAN_GENERATION_PAUSED`, `ADMIN_LOCAL` | July admin and plan tools, not on the launch list. Leave unset. |
 

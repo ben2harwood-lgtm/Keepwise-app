@@ -35,6 +35,8 @@ export function safeReturnPath(value: unknown): string {
     const url = new URL(value, "https://keepwise.invalid");
     const path = url.pathname;
     if (value === "/account" || value === "/account/delete" || value === "/checkout/system?plan=family-month" || value === "/checkout/system?plan=plus-year") return value;
+    // One receipt, by its reference alone. The page checks again whose it is.
+    if (/^\/account\/receipt\?purchase=[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(value)) return value;
     if (url.origin !== "https://keepwise.invalid" || !/^\/[a-zA-Z0-9/_-]*$/.test(path)) return "/library";
     return path === "/library" || path.startsWith("/library/") || path === "/start" ||
       path === "/plan" || path === "/gift" || path === "/founding" || path === "/checkout/system" ? path : "/library";

@@ -8,7 +8,7 @@ import { GIFT_TERMS } from "./gift";
 import { isPreviewSite } from "../preview";
 import { expectedPence, gbpPence, isPlan, plans, type Plan } from "../pricing";
 import { STRIPE_API_VERSION } from "./stripe-api-version.mjs";
-import { isSubscriptionEventType, subscriptionProjection, subscriptionRefundProjection, subscriptionEventDigest, endRefundedSubscription, settleRenewalAfterRefund, voidOpenInvoices, returnLateRenewal, lateRenewalRefunded, retryFailedRefund, keepOverduePayment, refundAlreadyMade, settleEnded,
+import { fetchInvoice, invoiceSubscription, isSubscriptionEventType, subscriptionProjection, subscriptionRefundProjection, subscriptionEventDigest, endRefundedSubscription, settleRenewalAfterRefund, voidOpenInvoices, returnLateRenewal, lateRenewalRefunded, retryFailedRefund, keepOverduePayment, refundAlreadyMade, settleEnded,
   persistSubscriptionEvent, completeSubscriptionCheckout } from "./subscription-events";
 export const BILLING_KINDS = ["paid", "refunded", "failed", "abandoned", "canceled", "reactivated"] as const;
 export interface BillingEvent {
@@ -287,6 +287,33 @@ export function nativeCheckoutSession(config: StripeConfig, origin: string, fetc
       amountPence: intent.amountPence, currency: intent.currency };
   };
 }
+/**
+ * What became of a completed checkout Stripe does not call paid. The pages and a fresh attempt both ask this, so neither says
+ * the way is clear while the other refuses. "over" only once nothing can still be taken: the subscription's first bill is void,
+ * or a one-off payment is cancelled with nothing received. A payment that could still be put right is never over.
+ */
+export async function unpaidCheckout(session: Record<string, unknown>, amountPence: number | null, config: StripeConfig,
+  fetcher: typeof fetch): Promise<"paid" | "processing" | "over" | "unclear"> {
+  if (session.status !== "complete" || session.payment_status !== "unpaid") return "unclear";
+  const subscription = session.mode === "subscription";
+  let paymentId = session.payment_intent;
+  if (subscription) {
+    // Stripe leaves payment_intent empty here. The payment belongs to the subscription's first bill.
+    const invoice = await fetchInvoice(providerId(session.invoice, "in"), config, fetcher);
+    if (invoiceSubscription(invoice) !== session.subscription || invoice.billing_reason !== "subscription_create" ||
+        invoice.currency !== "gbp" || (amountPence !== null && invoice.amount_due !== amountPence)) return "unclear";
+    if (invoice.status === "paid") return "paid";
+    if (invoice.status === "void") return invoice.amount_paid === 0 ? "over" : "unclear";
+    const payments = list(invoice.payments);
+    if (payments.length !== 1) return "unclear";
+    paymentId = object(payments[0].payment).payment_intent;
+  }
+  const id = providerId(paymentId, "pi");
+  const payment = modeObject(await stripeRequest(config, `/v1/payment_intents/${id}`, undefined, undefined, fetcher), "payment_intent", config);
+  if (payment.id !== id || payment.currency !== "gbp" || (amountPence !== null && payment.amount !== amountPence)) return "unclear";
+  if (payment.status === "processing") return "processing";
+  return !subscription && payment.status === "canceled" && payment.amount_received === 0 ? "over" : "unclear";
+}
 /** Read-only unless a buyer explicitly switches from one subscription plan to another. */
 export function nativeTerminalUnpaid(config: StripeConfig, origin: string, fetcher: typeof fetch = fetch) {
   return async (intent: CheckoutIntent, replacement?: Plan): Promise<string> => {
@@ -304,6 +331,8 @@ export function nativeTerminalUnpaid(config: StripeConfig, origin: string, fetch
     }
     // Expired and unpaid, or complete with a delayed payment that failed (KW-A9). Never paid or still processing.
     const expired = session.status === "expired";
+    if (session.mode === "subscription" && session.status === "complete" &&
+        await unpaidCheckout(session, intent.amountPence, config, fetcher) === "over") return String(session.id);
     if (session.payment_status !== "unpaid" || !(expired || session.status === "complete" && session.payment_intent !== null)) {
       throw new Error("intent_recovery_required");
     }

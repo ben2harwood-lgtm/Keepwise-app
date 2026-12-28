@@ -19,7 +19,7 @@ export type MembershipState = { message: string } & (
   | { kind: "active" | "expired"; source: "manual"; control: null; canRenew: boolean }
   | { kind: "active" | "expired"; source: "covered"; control: null }
   | { kind: "cancelling"; source: "automatic"; control: typeof resume }
-  | { kind: "past_due"; source: "automatic"; control: Control | null }
+  | { kind: "past_due"; source: "automatic"; control: Control | null; paused?: true }
   | { kind: "ended"; source: "automatic"; control: null; endedAt: string | null }
   | { kind: "expired"; source: "automatic"; control: Control | null }
   | { kind: "refunded"; source: "automatic" | "manual"; control: null }
@@ -39,6 +39,7 @@ export const membershipMessages = {
   ended: "Your membership has ended.",
   past_due: "Your renewal payment failed.",
   paused: "Your membership is paused because a payment is outstanding. You can still end your subscription.",
+  stopped: "Your membership is paused. You can still end your subscription.",
   collecting: "Your renewal payment is being taken.",
   collectingOpen: "Your membership stays open while we wait for it.",
   unconfirmed: "We have not been able to confirm your renewal payment, so this membership is paused. It opens again when the payment goes through.",
@@ -135,7 +136,11 @@ export function membershipState(adult: AccessUser, sub: MemberSubscription | nul
   if (intent?.refunded || sub.payments.some(p => p.refunded)) return {
     kind: "refunded", source: "automatic", control: null, message: ended };
   // Stripe has stopped asking for the payment but the subscription is still there. It is closed, not over, and can be ended.
-  if (!facts.endedNow && !sub.endedAt && ["unpaid", "paused"].includes(sub.status)) return {
+  // "paused" can follow a trial with no card on file. It proves no failed payment and no debt, so it never says so.
+  if (!facts.endedNow && !sub.endedAt && sub.status === "paused") return {
+    kind: "past_due", source: "automatic", control: null, paused: true,
+    message: claimSignedOff("CLM-400-192") ? membershipMessages.stopped : "" };
+  if (!facts.endedNow && !sub.endedAt && sub.status === "unpaid") return {
     kind: "past_due", source: "automatic", control: null,
     message: claimSignedOff("CLM-400-103") ? membershipMessages.paused : membershipMessages.past_due };
   if (facts.endedNow || sub.endedAt || !["active", "trialing", "past_due", "incomplete"].includes(sub.status)) return {
@@ -235,7 +240,7 @@ export function receiptMembership(adult: AccessUser, purchase: AccountPurchase, 
     plan: mine?.checkoutPlan ?? mine?.plan,
     amountPence: first?.amountPence ?? purchase.amount_pence,
     paidAt: first?.paidAt ?? purchase.paid_at!,
-    paidThrough: first?.periodEnd ?? (mine || sub === undefined || !purchase.paid_at ? null : purchase.period_end),
+    paidThrough: first?.periodEnd ?? (mine || purchase.plan || sub === undefined || !purchase.paid_at ? null : purchase.period_end),
     refunded: purchase.refunded || first?.refunded === true,
     refund: purchase.refunded ? null : first ? refundMessage(first)
       : sub === null && purchase.paid_at ? refundMessage(purchase.paid_at) : null,

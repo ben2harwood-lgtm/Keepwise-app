@@ -4,14 +4,14 @@ import { isPreviewSite } from "./preview";
 
 /**
  * The quiet opening. keepwise.uk answers a visitor with one "opening soon" page while invited families, the store apps
- * and store reviewers use the real site. It is on for keepwise.uk unless the Worker setting KEEPWISE_HOLDING is exactly
+ * and store reviewers use the real site. It is on for keepwise.uk (and www) unless the Worker setting KEEPWISE_HOLDING is exactly
  * "off", so a missing, mistyped or rolled-back setting keeps the site closed. The setting is read on each request, so
  * opening needs no rebuild. "1" turns it on for any address, for testing. It hides pages, it does not protect them:
  * members' pages still check the sign-in themselves. While it is on nobody can start or restart a charge.
  */
 export function holdingOn(host: string | null | undefined, value: string | undefined = process.env.KEEPWISE_HOLDING): boolean {
   if (siteOpened(value)) return false;
-  return value?.trim() === "1" || (siteHost(host) || configuredHost()) === LIVE_HOST;
+  return value?.trim() === "1" || isLiveHost(siteHost(host) || configuredHost());
 }
 /** Opened for everyone, whatever address is asked for. */
 export function siteOpened(value: string | undefined = process.env.KEEPWISE_HOLDING): boolean {
@@ -22,7 +22,7 @@ export function siteOpened(value: string | undefined = process.env.KEEPWISE_HOLD
  * membership nobody can buy. The quiet opening stays up instead. Open the free site with r0 or r0m.
  */
 function salesTooEarly(): boolean {
-  return process.env.KEEPWISE_RELEASE?.trim().toLowerCase() === "r1" && !SUBSCRIPTION_BILLING_READY && configuredHost() === LIVE_HOST;
+  return process.env.KEEPWISE_RELEASE?.trim().toLowerCase() === "r1" && !SUBSCRIPTION_BILLING_READY && isLiveHost(configuredHost());
 }
 /** A request that arrives without its host is judged by the address this Worker is set up for, so it stays closed too. */
 export function configuredHost(): string {
@@ -31,6 +31,8 @@ export function configuredHost(): string {
 }
 
 export const LIVE_HOST = "keepwise.uk";
+/** Both names of the real site, for a host already passed through siteHost. */
+export const isLiveHost = (host: string) => host === LIVE_HOST || host === `www.${LIVE_HOST}`;
 export const siteHost = (host: string | null | undefined) => host?.trim().toLowerCase().replace(/:\d+$/, "").replace(/\.$/, "") ?? "";
 
 export const HOLDING_ROBOTS = "noindex, nofollow, noarchive";

@@ -20,6 +20,8 @@ import { LAUNCH_PATHS, isLaunchPath, shouldServe } from "../lib/launch";
 
 // Seller details (KW-D2P canSell) are a separate gate, covered in tests/launch-legal.test.tsx; these checkout tests
 // exercise the payment configuration with seller details present.
+// Pages read an empty database here: no earlier checkout is open.
+vi.mock("../lib/db", async () => { const { emptyDb } = await import("./helpers/empty-db"); return { getDb: () => emptyDb() }; });
 vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
 vi.mock("../lib/legal", async importOriginal => ({ ...(await importOriginal<typeof import("../lib/legal")>()), canSell: () => true }));
 vi.mock("../lib/auth/session", () => ({ getAdultSession: vi.fn(async () => ({ status: "authenticated", user: { id: "adult" } })) }));
@@ -380,7 +382,9 @@ describe("KW-A8B checkout page", () => {
         const key = text(html.match(/<section[^>]*data-key-info[^>]*>.*?<\/section>/s)?.[0] ?? "");
         expect(key).toContain(`Today: you pay ${amount} for your first ${interval}${equivalent}.`);
         expect(key).toContain("Minimum commitment is the first paid period, subject to your cancellation and refund rights.");
-        expect(key).toContain("Household: one membership covers your household. Each adult keeps their own sign-in private");
+        // Not on the law's list of key information, so it is said beside it instead (Schedule 23).
+        expect(key).not.toContain("Household:");
+        expect(text(html)).toContain("Household: one membership covers your household. Each adult keeps their own sign-in private");
         if (interval === "month") {
           expect(text(html)).toContain("at least once every six months");
           expect(text(html)).not.toContain("after each yearly renewal");
@@ -444,7 +448,7 @@ describe("KW-A8B checkout page", () => {
 });
 
 describe("membership key information (Ben, 11 Dec: charge on the day access starts)", () => {
-  it("shows the whole bargain: today's total, start today, first renewal date and price, reminders, cancel, refunds, household", async () => {
+  it("shows the whole bargain: today's total, start today, first renewal date and price, reminders, cancel, refunds", async () => {
     const { keyInfo, RENEWAL_REMINDER_LINE } = await import("../lib/checkout");
     const december = keyInfo(new Date("2026-12-18T10:00:00Z")).join(" ");
     expect(december).toContain("you pay £99 for your first year (about £8.25 a month)");
@@ -461,12 +465,21 @@ describe("membership key information (Ben, 11 Dec: charge on the day access star
     expect(december).toContain("If we ever change the renewal price, we tell you before your next renewal");
     expect(december).not.toContain("at that price");
     expect(december).toContain("on top of your rights under UK consumer law");
-    expect(december).toContain("Each adult keeps their own sign-in private");
+    expect(december).not.toContain("Household:"); // beside the key information, never in it
+    const { FIRST_COOLING_OFF_LINE } = await import("../lib/checkout");
+    expect(december).not.toContain(FIRST_COOLING_OFF_LINE);
     expect(december).not.toMatch(/January 2027|opens on|refund window starts today/);
     // After the DMCC subscription rules start (1 Jan 2027): the same bargain, dated from that day.
     const february = keyInfo(new Date("2027-02-01T10:00:00Z")).join(" ");
     expect(february).toContain("First renewal: 1 February 2028 if you pay before midnight tonight");
     expect(february).toContain("Starts: today.");
+    // The first cancellation right is every plan's, once its line is approved.
+    const signedOff = vi.spyOn(await import("../lib/trust/claims"), "claimSignedOff");
+    for (const [approved, plan] of [[false, "family-month"], [true, "family-year"], [true, "family-month"], [true, "plus-year"]] as const) {
+      signedOff.mockReturnValue(approved);
+      expect(keyInfo(new Date("2027-01-01T00:30:00Z"), plan).includes(FIRST_COOLING_OFF_LINE), plan).toBe(approved);
+    }
+    signedOff.mockRestore();
     // A contract from 1 January 2027 has the statutory renewal right: stated (DMCC Sch 23), with our promise kept.
     const { RENEWAL_COOLING_OFF_LINE } = await import("../lib/checkout");
     expect(february).toContain(RENEWAL_COOLING_OFF_LINE);

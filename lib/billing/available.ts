@@ -14,7 +14,7 @@ import { stripeConfig, stripePriceId, type StripeConfig } from "./fulfilment";
  * confirmation email, so it needs a real sender too, and live keys also need the wording the law asks for in our emails.
  */
 export function paymentsAvailable(host: string | null): StripeConfig | null {
-  const config = salesShown() && !holdingOn(host) && canSell() ? stripeConfig() : null;
+  const config = salesShown() && !holdingOn(host) && canSell() && stripePriceId("system") ? stripeConfig() : null;
   if (config?.mode === "live" && !requiredEmailWordingReady()) return null;
   return config?.webhookSecret && liveCheckoutAllowed(config.mode, host) && senderSettings()?.kind === "resend" ? config : null;
 }

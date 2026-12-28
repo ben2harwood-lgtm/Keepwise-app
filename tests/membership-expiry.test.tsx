@@ -1,10 +1,13 @@
 /** KW-A8D: membership expiry and renewal, behind MEMBERSHIP_ACCESS_DAYS. Fakes only, no network, no provider. */
+import { emptyDb } from "./helpers/empty-db";
 import { stubSender } from "./helpers/sender-env";
 import React from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
+// Pages read an empty database here: no earlier checkout is open.
+vi.mock("../lib/db", async () => { const { emptyDb } = await import("./helpers/empty-db"); return { getDb: () => emptyDb() }; });
 vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
 vi.mock("../lib/legal", async importOriginal => ({ ...(await importOriginal<typeof import("../lib/legal")>()), canSell: () => true }));
 const signedIn = vi.hoisted(() => ({ user: null as unknown }));
@@ -77,7 +80,7 @@ describe("KW-A8D the access period setting", () => {
     expect(hasLibraryAccess(old)).toBe(false);
     expect(hasCurrentEntitlement(old)).toBe(false);
     expect(old.isCurrent).toBe(false);
-    expect(await purchaseStanding(old, null)).toBe("ended");
+    expect(await purchaseStanding(old, emptyDb() as unknown as SupabaseClient)).toBe("ended");
     // An unreadable payment time never grants open-ended access while the setting is on.
     expect(membershipEndsAt([null], 365)).toBe(new Date(0).toISOString());
   });
@@ -148,7 +151,7 @@ describe("KW-A8D renewal checkout", () => {
     const user = await sessionWith({ purchases: [], subscriptions: [], membership: gift });
     expect(hasLibraryAccess(user)).toBe(true);
     expect(hasCurrentEntitlement(user)).toBe(true);
-    expect(await purchaseStanding(user, null)).toBe("none");
+    expect(await purchaseStanding(user, emptyDb() as unknown as SupabaseClient)).toBe("none");
     expect(user.hasPaidPurchase).toBe(false);
     expect(ownEndsAt(user)).toBeNull();
     const store = io(user);
@@ -193,12 +196,11 @@ describe("KW-A8D renewal checkout", () => {
 
   it("with the setting on, the renewal intent comes from kwa8d_create_renewal at the membership price", async () => {
     vi.stubEnv("MEMBERSHIP_ACCESS_DAYS", "365"); vi.stubEnv("STRIPE_PRICE_SYSTEM", "price_system");
-    expect(stripePriceId("stay-current")).toBe("price_system");
-    vi.stubEnv("MEMBERSHIP_ACCESS_DAYS", "");
-    expect(stripePriceId("stay-current")).toBeNull(); // setting off: unchanged, the dormant renewal price only
-    vi.stubEnv("MEMBERSHIP_ACCESS_DAYS", "365");
+    expect(stripePriceId("stay-current")).toBeNull(); // The yearly price repeats, so it can never pay for a one-off renewal.
+    vi.stubEnv("STRIPE_PRICE_MEMBERSHIP", "price_once");
+    expect(stripePriceId("stay-current")).toBe("price_once");
     const row = { id: "12345678-1234-4234-8234-123456789abc", user_id: "a1", auth_subject: "subject", tier: "stay-current", amount_pence: 9900,
-      currency: "GBP", price_id: "price_system", session_id: null, created_at: new Date().toISOString(), refunded: false, provider_context: null };
+      currency: "GBP", price_id: "price_once", session_id: null, created_at: new Date().toISOString(), refunded: false, provider_context: null };
     const rpc = vi.fn(async (name: string) => {
       if (name === "kws_note_start_now") return { data: { noted: true }, error: null };
       return { data: name === "kwa8d_create_renewal" ? row : null, error: null };
@@ -207,8 +209,8 @@ describe("KW-A8D renewal checkout", () => {
     const user = { ...member, accessEndsAt: new Date(Date.now() + 10 * DAY).toISOString() };
     const createSession: CheckoutIo["createSession"] = async (intent) => ({ id: "cs_test_fixture", url: "https://checkout.stripe.com/c/pay/cs_test_fixture",
       intentId: intent.id, tier: intent.tier, amountPence: intent.amountPence, currency: intent.currency });
-    await prepareCheckout("stay-current", databaseCheckoutIo(db, user, createSession, "price_system"));
-    expect(rpc).toHaveBeenCalledWith("kwa8d_create_renewal", { context_digest: null, subject: "subject", provider_price: "price_system", amount: 9900 });
+    await prepareCheckout("stay-current", databaseCheckoutIo(db, user, createSession, "price_once"));
+    expect(rpc).toHaveBeenCalledWith("kwa8d_create_renewal", { context_digest: null, subject: "subject", provider_price: "price_once", amount: 9900 });
     expect(rpc).toHaveBeenCalledWith("kw005_bind_session", { intent: row.id, provider_session: "cs_test_fixture" });
   });
 
@@ -236,7 +238,7 @@ describe("KW-A8D page words", () => {
     ["stay-current", "a covered adult with a lapsed subscription", coveredAfterExpiry],
     ["system", "a covered adult with a lapsed subscription", coveredAfterExpiry],
   ] as const)("/checkout/%s sends %s to their account instead of manual renewal", async (tier, _, windows) => {
-    configure(); vi.stubEnv("MEMBERSHIP_ACCESS_DAYS", "365");
+    configure(); vi.stubEnv("MEMBERSHIP_ACCESS_DAYS", "365"); vi.stubEnv("STRIPE_PRICE_MEMBERSHIP", "price_once");
     vi.useFakeTimers({ now: NOW, toFake: ["Date"] });
     signedIn.user = await sessionWith({ purchases: [], subscriptions: [], ...windows });
     await expect(CheckoutPage({ params: Promise.resolve({ tier }) }))
@@ -244,7 +246,7 @@ describe("KW-A8D page words", () => {
   });
 
   it("shows only the system checkout form for a gift-only recipient near expiry", async () => {
-    configure(); vi.stubEnv("MEMBERSHIP_ACCESS_DAYS", "365");
+    configure(); vi.stubEnv("MEMBERSHIP_ACCESS_DAYS", "365"); vi.stubEnv("STRIPE_PRICE_MEMBERSHIP", "price_once");
     vi.useFakeTimers({ now: NOW, toFake: ["Date"] });
     signedIn.user = await sessionWith({ purchases: [], subscriptions: [],
       membership: { access_starts: ago(360), access_ends: ago(-5), via_gift: true } });
@@ -276,7 +278,7 @@ describe("KW-A8D page words", () => {
   });
 
   it("setting on: the renewal page shows the end date, then offers checkout only within 30 days", async () => {
-    configure(); vi.stubEnv("MEMBERSHIP_ACCESS_DAYS", "365");
+    configure(); vi.stubEnv("MEMBERSHIP_ACCESS_DAYS", "365"); vi.stubEnv("STRIPE_PRICE_MEMBERSHIP", "price_once");
     const end = new Date(Date.now() + 90 * DAY).toISOString();
     signedIn.user = { ...member, accessEndsAt: end };
     const closed = text(renderToStaticMarkup(await CheckoutPage({ params: Promise.resolve({ tier: "stay-current" }) })));
@@ -291,7 +293,7 @@ describe("KW-A8D page words", () => {
   });
 
   it("a past member who opens the first-purchase checkout is sent to renewal, not told there is nothing to pay", async () => {
-    configure(); vi.stubEnv("MEMBERSHIP_ACCESS_DAYS", "365");
+    configure(); vi.stubEnv("MEMBERSHIP_ACCESS_DAYS", "365"); vi.stubEnv("STRIPE_PRICE_MEMBERSHIP", "price_once");
     signedIn.user = { ...member, accessEndsAt: new Date(Date.now() - DAY).toISOString() };
     const html = renderToStaticMarkup(await CheckoutPage({ params: Promise.resolve({ tier: "system" }) }));
     expect(text(html)).toContain("This account's membership has ended.");
