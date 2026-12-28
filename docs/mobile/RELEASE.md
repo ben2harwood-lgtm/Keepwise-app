@@ -130,7 +130,7 @@ Keep the checker off. Use no real account data, calls or messages.
 
 Withdrawn 28 Dec (outside review Q06, J01-17): the iPhone and iPad app sells the membership as an Apple
 subscription, so "no sales offers" is no longer true there. Use the Apple and Google reviewer notes in
-[STORE-PACK-V1.md section 3](STORE-PACK-V1.md#3-notes-for-the-reviewers) (pending Ben + Astra, CLM-q06-018 and CLM-q06-019).
+[STORE-PACK-V1.md section 3](STORE-PACK-V1.md#3-notes-for-the-reviewers) (pending Ben + Astra, CLM-9317 and CLM-9318).
 
 ## Checks before each submission
 
@@ -215,7 +215,7 @@ Before store submission (with or without the checker):
 - [ ] Airplane mode: home and emergency pages work, links say "You're offline"
 - [ ] `npm test` green; offline page matches `app/emergency/page.tsx`
 - [ ] Native unit tests green in CI (Android JUnit + Robolectric, iPhone AppTests)
-- [ ] Screenshots: 6.9" iPhone and 13" iPad (iOS); phone + 7"/10" tablet (Play)
+- [ ] Screenshots: 6.9" iPhone and 13" iPad (iOS); phone only (Play). No Play tablet screenshots at launch: the app runs on tablets, but the Play listing doesn't market tablet layouts ([LISTING.md screenshots](LISTING.md#screenshots-the-one-specification-submissionmd-follows-it))
 
 ## Open items from the simulator device test (28 Dec 2026, not fixed yet)
 
