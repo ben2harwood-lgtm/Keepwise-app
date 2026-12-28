@@ -37,6 +37,12 @@ final class ShareHold {
         return clean == null ? null : new ShareHold(Kind.TEXT, clean, ShareLink.isCut(text), sharedAt);
     }
 
+    /** Q03 J01-6: words typed on the bundled Home, already cut there if too long (cut says so); null if none. */
+    static ShareHold typed(String text, boolean cut, long sharedAt) {
+        String clean = ShareLink.clean(text);
+        return clean == null ? null : new ShareHold(Kind.TEXT, clean, cut || ShareLink.isCut(text), sharedAt);
+    }
+
     /** A shrunk picture (base64 JPEG); null if there is none. */
     static ShareHold image(String base64, long sharedAt) {
         return base64 == null || base64.isEmpty() ? null : new ShareHold(Kind.IMAGE, base64, false, sharedAt);

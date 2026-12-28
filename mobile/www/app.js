@@ -58,12 +58,6 @@
     });
   }
 
-  function go(url) {
-    if (!url) return;
-    if (!online()) { updateConnection(); return; }
-    window.location.href = url;
-  }
-
   siteLinks.forEach(function (a) {
     a.addEventListener("click", function (event) {
       if (!online() && !offlineOk(a)) { event.preventDefault(); updateConnection(); window.scrollTo(0, 0); }
@@ -129,14 +123,27 @@
     document.getElementById("check-intro").hidden = false;
   }
 
+  // Q03 J01-6: the words go to the checker through the app, held in memory and handed over once (the same hand-over
+  // as a share), never in the page address. The box is cleared once the app has them (and is never filled back in
+  // by the web view: autocomplete="off"). If the app can't take them (or there is no app), they stay in the box and
+  // nothing opens. Q03 J01-9: sent cleaned (logic.shareText), so a lone surrogate can't break it.
+  var box = document.getElementById("check-text");
+  var storeRules = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.StoreRules;
+  var sending = false;
   document.getElementById("check-form").addEventListener("submit", function (event) {
     event.preventDefault();
     if (!checkerLive) {
-      document.getElementById("check-text").value = "";
+      box.value = "";
       window.location.hash = "#checker-soon";
       return;
     }
-    go(logic.checkUrl(site, document.getElementById("check-text").value));
+    var share = logic.shareText(box.value);
+    if (sending || !share || !storeRules || typeof storeRules.checkText !== "function") return;
+    if (!online()) { updateConnection(); return; }
+    sending = true;
+    Promise.resolve().then(function () { return storeRules.checkText({ text: share.text, cut: share.cut }); })
+      .then(function () { box.value = ""; }, function () {})
+      .then(function () { sending = false; });
   });
 })();
 

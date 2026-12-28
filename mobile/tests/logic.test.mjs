@@ -84,7 +84,21 @@ test("an emoji at the 4,000 cut is dropped whole, never split", () => {
   assert.equal(decodeURIComponent(url.split("#share=")[1].replace(/&cut=1$/, "")), "a".repeat(3999));
   assert.ok(url.endsWith("&cut=1"));
   const lone = logic.checkUrl(SITE, "x\ud83d y");
-  assert.equal(decodeURIComponent(lone.split("#share=")[1]), "x y");
+  // Q03 J01-9: a lone half is shown as U+FFFD rather than dropped silently.
+  assert.equal(decodeURIComponent(lone.split("#share=")[1]), "x\ufffd y");
+});
+
+test("Q03 J01-9: lone surrogates never throw; each becomes U+FFFD and whole emoji are kept", () => {
+  assert.doesNotThrow(() => logic.checkUrl(SITE, "a\udc00\udc00b"));
+  assert.equal(logic.checkUrl(SITE, "a\udc00\udc00b"), `${SITE}/library/check#share=a%EF%BF%BD%EF%BF%BDb`);
+  assert.deepEqual(logic.shareText("a\udc00\udc00b"), { text: "a\ufffd\ufffdb", cut: false });
+  assert.deepEqual(logic.shareText("\ud83d\ud83d\ude00\udc00"), { text: "\ufffd\u{1F600}\ufffd", cut: false });
+  assert.deepEqual(logic.shareText("x\ud83d"), { text: "x\ufffd", cut: false });
+  for (const odd of ["\udc00", "\ud800", "\udc00\ud800", "a\ud800\ud800b", "\ud800".repeat(4001)]) {
+    const share = logic.shareText(odd);
+    assert.doesNotThrow(() => encodeURIComponent(share.text), JSON.stringify(odd));
+  }
+  assert.equal(logic.shareText(" \u0000 "), null);
 });
 
 test("the countdown uses local days, the selected interval and the 6pm cut-off", () => {

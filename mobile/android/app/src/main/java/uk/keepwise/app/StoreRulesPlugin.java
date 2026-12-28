@@ -192,6 +192,18 @@ public class StoreRulesPlugin extends Plugin {
         });
     }
 
+    /** Q03 J01-6: the bundled Home's check box. Only from the bundled Home page; the words never go in an address. */
+    @PluginMethod
+    public void checkText(PluginCall call) {
+        String text = call.getString("text");
+        boolean cut = Boolean.TRUE.equals(call.getBoolean("cut", false));
+        getActivity().runOnUiThread(() -> {
+            if (!home(view().getUrl())) { call.reject("Not available here"); return; }
+            if (!((MainActivity) getActivity()).checkTypedText(text, cut)) { call.reject("unavailable"); return; }
+            call.resolve();
+        });
+    }
+
     @PluginMethod
     public void openCheckIn(PluginCall call) {
         String token = call.getString("token");

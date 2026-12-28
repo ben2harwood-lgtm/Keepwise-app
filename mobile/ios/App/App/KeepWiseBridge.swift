@@ -241,10 +241,10 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     }
 
     /// "Check it": the share goes to the checker, if it is still the newest request's and still in time.
-    private func showHeldShare() {
+    private func showHeldShare(confirmed: Bool = false) {
         guard let held = heldShare, let webView, let site else { return }
         heldShare = nil
-        guard sharesOpen, let newest = ShareRequest.current(), newest.id == held.request else { return }
+        guard confirmed ? checkerLive : sharesOpen, let newest = ShareRequest.current(), newest.id == held.request else { return }
         guard online else { loadHomeNote(webView, "offline-share"); return }
         // J01-12: the clock runs from when the request started, by elapsed time, before the extension read anything.
         let now = ShareClock.now()
@@ -264,6 +264,20 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
             rules.supersedeQueuedLock()
             webView.load(URLRequest(url: url))
         }
+    }
+
+    /// Q03 J01-6: words typed into the bundled Home's check box go to the checker the same way as a share: a new share
+    /// request (which replaces any older share), held in memory and handed over once by share-text-handover.js, never
+    /// in the address. The family typed it themselves, so there is no "Check it" question. False if it can't go.
+    func checkTypedText(_ text: String, cut: Bool) -> Bool {
+        guard checkerLive, let webView, site != nil, let clean = SharedInbox.clean(text) else { return false }
+        cancelWaitingHandOver(webView)
+        let request = ShareRequest.begin()
+        lastShareRequest = request
+        guard ShareRequest.current()?.id == request else { return false }
+        heldShare = (.text(clean, cut: cut || SharedInbox.isCut(text)), request)
+        showHeldShare(confirmed: true)
+        return true
     }
 
     /// Q02 J01-11: the waiting share ends at its deadline on its own timer, not only on page callbacks or a return.
@@ -347,7 +361,7 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         }
         // The extension can replace the request while we encode the picture.
         guard let request, ShareRequest.isCurrent(request) else { return }
-        webView.evaluateJavaScript(script, completionHandler: nil)
+        runHandOver(script, request: request, webView)
     }
 
     /// Q02 J01-8: the same hand-over for shared text (www/share-text-handover.js), never in the address.
@@ -362,7 +376,25 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
             return
         }
         guard let request, ShareRequest.isCurrent(request) else { return }
-        webView.evaluateJavaScript(script, completionHandler: nil)
+        runHandOver(script, request: request, webView)
+    }
+
+    /// Q03 J01-7 (second reading): runs a filled-in hand-over script. The script answers "failed" when the page is not
+    /// the checker on the app's own site (an unexpected path); then the share was not checked, so the home screen's
+    /// existing "couldn't check" note shows, as long as this share is still the current one.
+    private func runHandOver(_ script: String, request: String, _ webView: WKWebView) {
+        webView.evaluateJavaScript(script) { [weak self, weak webView] result, _ in
+            guard let self, let webView, CheckerPage.handOverFailed(result), ShareRequest.isCurrent(request) else { return }
+            self.loadHomeNote(webView, "share-failed")
+        }
+        // The page can also stop being the checker while the script waits for it: looked at once after its last try.
+        DispatchQueue.main.asyncAfter(deadline: .now() + CheckerPage.lostCheckDelay) { [weak self, weak webView] in
+            guard let self, let webView, ShareRequest.isCurrent(request) else { return }
+            webView.evaluateJavaScript(CheckerPage.lostProbe) { [weak self, weak webView] result, _ in
+                guard let self, let webView, CheckerPage.handOverFailed(result), ShareRequest.isCurrent(request) else { return }
+                self.loadHomeNote(webView, "share-failed")
+            }
+        }
     }
 
     /// The app is going into the background (App.swift). A waiting picture is dropped; the note shows on return.
@@ -734,6 +766,16 @@ enum CheckerPage {
     static let path = "/library/check"
     /// A shared picture must reach the checker within this time of being taken from the extension, or it is dropped.
     static let deliveryWindow: TimeInterval = 30
+    /// Q03 J01-7 (second reading): the hand-over scripts answer "failed" when run on an unexpected page.
+    static func handOverFailed(_ result: Any?) -> Bool {
+        (result as? String) == "failed"
+    }
+    /// Q03 J01-7 (second reading): "failed" once if the page stopped being the checker while a hand-over waited.
+    /// Same as ShareImage.LOST_PROBE.
+    static let lostProbe = "(function(){var l=window.__kwShareLost===true;window.__kwShareLost=false;return l?'failed':null;})()"
+    /// After the script's last try (its give-up time here is at most a quarter of a second, tried every 500 ms).
+    static let lostCheckDelay: TimeInterval = 1.5
+
     /// Stops a hand-over still waiting in the page (www/share-handover.js). Same as ShareImage.CANCEL_SCRIPT.
     /// True only when the checker on our site has said it is ready for a picture (contract with Team 5).
     static let readyProbe = "window.__kwShareImageReady === true && location.pathname === '/library/check'"
@@ -877,6 +919,7 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "planSaved", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "courseResume", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "forgetCourse", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "checkText", returnType: CAPPluginReturnPromise),
         // A8: save, share and print, for the KeepWise site only (FileSave.swift).
         CAPPluginMethod(name: "fileSupport", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "fileTicket", returnType: CAPPluginReturnPromise),
@@ -1226,6 +1269,22 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
             prompt = nil
         }
         return nil
+    }
+
+    /// Q03 J01-6: the bundled Home's check box. Only from the bundled Home page; the words never go in an address.
+    @objc func checkText(_ call: CAPPluginCall) {
+        let text = call.getString("text") ?? ""
+        let cut = call.getBool("cut") ?? false
+        DispatchQueue.main.async { [weak self] in
+            guard let self, let page = self.bridge?.webView?.url, let home = self.bridge?.config.appStartServerURL,
+                  page.scheme == home.scheme, page.host == home.host, page.port == home.port,
+                  page.path == "/" || page.path == "/index.html" || page.path.isEmpty,
+                  let controller = self.bridge?.viewController as? KeepWiseBridgeViewController else {
+                return call.reject("Not available here")
+            }
+            guard controller.checkTypedText(text, cut: cut) else { return call.reject("unavailable") }
+            call.resolve()
+        }
     }
 
     @objc func lockStatus(_ call: CAPPluginCall) {

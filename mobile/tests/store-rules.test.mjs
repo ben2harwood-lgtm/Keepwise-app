@@ -192,7 +192,7 @@ test("screenshot sharing: images go to the checker in memory, never in the URL",
   // Opened with this share's own marker (#share-image, or #share-text for text, Q02 J01-8).
   assert.match(pendingJava, /ShareImage\.isCheckerPage\(url, site, marker\)/);
   assert.match(read("android/app/src/main/java/uk/keepwise/app/ShareImage.java"), /return isCheckerPage\(url, site, needFragment \? FRAGMENT : null\);/);
-  assert.match(main, /switch \(pending\.pageFinished\(view\.getUrl\(\), getString\(R\.string\.keepwise_site\), SystemClock\.elapsedRealtime\(\)\)\) \{\s*case DELIVER: view\.evaluateJavascript\(pending\.takeDeliveredScript\(\), null\)/);
+  assert.match(main, /switch \(pending\.pageFinished\(view\.getUrl\(\), getString\(R\.string\.keepwise_site\), SystemClock\.elapsedRealtime\(\)\)\) \{\s*case DELIVER: runHandOver\(view, pending\.takeDeliveredScript\(\)\)/);
   assert.match(bridge, /self\.act\(on: self\.delivery\.pageFinished\(url: webView\.url, site: site, newestRequest: ShareRequest\.current\(\)\?\.id, now: ShareClock\.now\(\)\), webView\)/);
   // Q02 J01-8: and opened with this share's own marker (#share-image or #share-text).
   assert.match(bridge, /guard let owner = request, owner == newestRequest,\s*CheckerPage\.matches\(url, site: site, needFragment: true\),\s*url\.flatMap\(\{ URLComponents\(url: \$0, resolvingAgainstBaseURL: false\)\?\.percentEncodedFragment \}\) == waiting\.marker else \{\s*cancel\(\)\s*return \.dropped\s*\}/);
@@ -203,8 +203,9 @@ test("screenshot sharing: images go to the checker in memory, never in the URL",
   assert.match(bridge, /let now = ShareClock\.now\(\)\s*let deadline = ShareDelivery\.scriptDeadline\(cutoff: cutoff, now: now\)[\s\S]{0,160}guard deadline > now, let site,\s*let script = CheckerPage\.handOverScript\(jpeg, site: site, deadline: Date\(\)\.addingTimeInterval\(deadline\.timeIntervalSince\(now\)\)\)/);
   assert.match(bridge, /min\(cutoff, now\.addingTimeInterval\(0\.25\)\)/);
   // One hand-over each for a picture and for text (Q02 J01-8), both after the request check.
-  assert.equal((bridge.match(/evaluateJavaScript\(script/g) || []).length, 2);
-  assert.equal((bridge.match(/guard let request, ShareRequest\.isCurrent\(request\) else \{ return \}\s*webView\.evaluateJavaScript\(script/g) || []).length, 2);
+  // Q03 J01-7 (second reading): both run through runHandOver, which reads the script's answer.
+  assert.equal((bridge.match(/evaluateJavaScript\(script/g) || []).length, 1);
+  assert.equal((bridge.match(/guard let request, ShareRequest\.isCurrent\(request\) else \{ return \}\s*runHandOver\(script, request: request, webView\)/g) || []).length, 2);
   // A request marker that can't be written removes the old one, so no earlier request stays newest.
   assert.match(inbox, /\} catch \{\s*try\? FileManager\.default\.removeItem\(at: url\)\s*\}\s*\}\s*return id/);
   // An old picture is reported, never swept silently before take().

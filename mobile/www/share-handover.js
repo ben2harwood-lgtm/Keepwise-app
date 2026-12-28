@@ -12,6 +12,9 @@
   var oldNote = document.getElementById("kw-share-failed");
   if (oldNote && oldNote.parentNode) oldNote.parentNode.removeChild(oldNote);
   var giveUpAt = Math.min(deadline, Date.now() + 10000);
+  // Q03 J01-7 (second reading): set if the page stops being the checker while this waits; the app looks for it
+  // after the last try (CheckerPage.lostProbe, ShareImage.LOST_PROBE) and shows its "couldn't check" note.
+  window.__kwShareLost = false;
   function ours() {
     return location.origin === origin && location.pathname === "/library/check";
   }
@@ -29,7 +32,7 @@
   function go() {
     window.__kwShareImageTimer = 0;
     if (!detail) return;
-    if (!ours()) { detail = null; return; }
+    if (!ours()) { detail = null; window.__kwShareLost = true; return; }
     if (Date.now() > giveUpAt) { fail(); return; }
     if (window.__kwShareImageReady === true) {
       var d = detail;
@@ -40,5 +43,9 @@
     window.__kwShareImageTimer = setTimeout(go, 500);
   }
   window.__kwShareImageCancel = function () { detail = null; };
+  // Q03 J01-7 (second reading): the app reads this script's result. Run on any page but the checker on the app's own
+  // site, nothing is handed over and the result is "failed", so the app shows its "couldn't check" note.
+  if (!ours()) { detail = null; return "failed"; }
   go();
+  return "started";
 })("__KW_ORIGIN__", __KW_DEADLINE__, { type: "image/jpeg", dataUrl: "data:image/jpeg;base64,__KW_JPEG__", id: "__KW_ID__" });

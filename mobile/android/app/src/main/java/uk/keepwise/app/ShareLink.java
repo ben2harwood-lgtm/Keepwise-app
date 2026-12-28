@@ -60,7 +60,7 @@ final class ShareLink {
         if (text == null) return null;
         String clean = text.replace("\u0000", "").trim();
         if (clean.length() > MAX_SHARE) clean = clean.substring(0, MAX_SHARE);
-        // Drop lone surrogate halves (an emoji cut in two), as logic.js does.
+        // Drop lone surrogate halves (an emoji cut in two). Typed text from Home arrives with them already as U+FFFD.
         StringBuilder out = new StringBuilder(clean.length());
         for (int i = 0; i < clean.length(); i++) {
             char c = clean.charAt(i);

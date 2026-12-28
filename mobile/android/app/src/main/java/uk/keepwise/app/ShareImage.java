@@ -30,6 +30,15 @@ final class ShareImage {
     static final int MAX_INPUT_BYTES = 40 * 1024 * 1024;
     /** A sharing app that hasn't handed over the whole picture by then is cut off (a cloud photo that never loads). */
     static final long READ_TIMEOUT_MS = 15_000L;
+    /** Q03 J01-7 (second reading): evaluateJavascript's JSON answer when a hand-over script ran on an unexpected page. */
+    static boolean handOverFailed(String value) {
+        return "\"failed\"".equals(value);
+    }
+    /** Q03 J01-7 (second reading): "failed" once if the page stopped being the checker while a hand-over waited. */
+    static final String LOST_PROBE = "(function(){var l=window.__kwShareLost===true;window.__kwShareLost=false;return l?'failed':null;})()";
+    /** After the script's last try: it waits at most 10 seconds, trying every 500 ms. */
+    static final long LOST_CHECK_DELAY_MS = 11_000L;
+
     /** Stops a hand-over still waiting in the page (www/share-handover.js), so an older picture never arrives late. */
     static final String CANCEL_SCRIPT = "if(window.__kwShareImageTimer){clearTimeout(window.__kwShareImageTimer);window.__kwShareImageTimer=0;}"
         + "if(window.__kwShareImageCancel){window.__kwShareImageCancel();window.__kwShareImageCancel=null;}";
