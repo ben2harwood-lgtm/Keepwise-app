@@ -3,6 +3,8 @@
   "network": {
     "supabase <supabaseUrl()> (server) in lib/db.ts": "Server only: our own Supabase project. The address comes only from SUPABASE_URL (lib/supabase-url.ts), and redirects are never followed.",
     "<dynamic url.href> in lib/files/output.ts": "Store apps' save button: re-reads the page's own data: or blob: file, or a path on our own site, and refuses any other address before the call.",
+    "<dynamic HOSTS[world] + path> in lib/billing/apple/store.ts": "Server only, and only with Apple's keys set: asks Apple's App Store Server API (api.storekit.apple.com, or its sandbox) how a subscription stands, by Apple's own purchase number, and gives Apple our opaque account number for a purchase made in the phone's Settings. No name, email, child's detail or record of use is sent.",
+    "<dynamic path> in components/apple/transactions.ts": "The iPhone app posts to our own two routes only: /api/billing/apple/start before Apple's sheet, and /api/billing/apple/transaction with the payment Apple signed.",
     "<dynamic ...args> in lib/notices/request-budget.ts": "Server only: passes the notice run's refund and cancellation calls to Stripe (always api.stripe.com) through unchanged, and counts them. Emails are counted here but sent by lib/notices/provider.ts.",
     "<dynamic new URL(\"/auth/v1/logout?scope=local\", url)> in lib/auth/renewal.ts": "Server only: the same Supabase sign-in service, to end a sign-in whose 30 days are over.",
     "<dynamic target> in lib/auth/renewal.ts": "Server only: our own Supabase sign-in service (SUPABASE_URL, https), to renew a kept sign-in. Sends the renewal token and nothing else.",

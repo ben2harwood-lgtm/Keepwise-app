@@ -1,3 +1,4 @@
+import { appleStore } from "../../lib/billing/apple/store";
 import { OFFLINE_NOTICE } from "../../lib/household/offline-copy";
 import { appOfflineEnabled } from "../../lib/pwa/app-offline";
 import { claims } from "../../lib/trust/claims-slim.generated.json";
@@ -194,6 +195,11 @@ function AccountPrivacy({ checked, running, membership, course, email }: { check
       {membership && checked && <section>
         <h2>What we get from Stripe.</h2>
         <p>When a payment is made or refunded, Stripe tells us the amount, the date and its reference. When your membership changes, for example when renewal is switched off or the membership ends, Stripe tells us the new status and the dates.</p>
+      </section>}
+      {membership && appleStore() !== null && claimSignedOff("CLM-400-238") && <section>
+        <h2>What we get from Apple.</h2>
+        <p>If you subscribe in our iPhone app, Apple tells us your plan, the price and dates of each payment, its references, and whether it was refunded or will renew. Apple doesn’t give us your card details. We give Apple a random account number, so it can tell us whose payment it is.</p>
+        <p>If you delete your account, we delete these records. We keep only a coded form of Apple’s reference, so nobody else can claim your subscription, until 24 months after Apple last tells us about it.</p>
       </section>}
       <section>
         <h2>What stays on your device.</h2>

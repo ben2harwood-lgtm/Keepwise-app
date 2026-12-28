@@ -18,7 +18,7 @@ export interface PurchaseAccessRow { user_id: string; tier: string; status: stri
 export interface RenewalAccessRow { user_id: string; paid_at: string | null; refunded: boolean }
 export interface SubscriptionAccessRow { user_id: string; status: string; current_period_end: string | null }
 interface MembershipWindow {
-  access_starts: string; access_ends: string; via_gift?: boolean; subscription_ends?: string | null;
+  access_starts: string; access_ends: string; via_gift?: boolean; subscription_ends?: string | null; via_apple?: boolean;
 }
 export type AdultSession =
   | { status: "authenticated"; user: AccessUser; expiresAt: number;
@@ -196,6 +196,7 @@ export async function resolveAdultSession(token: string | null | undefined, io: 
         ...(subscriptionEnd ? { hasSubscriptionWindow: true } : {}),
         accessStartsAt: new Date(window.access_starts).toISOString(), accessEndsAt: new Date(window.access_ends).toISOString(),
         ...(viaGift ? { viaGift: true } : {}),
+        ...(own?.via_apple === true ? { viaApple: true } : {}),
         ...(shared ? { viaHousehold: true } : {}),
         ...(paid && (shared || viaGift) ? { ownAccessEndsAt: subscriptionEnd ? new Date(subscriptionEnd).toISOString() : accessEndsAt } : {}),
       } };

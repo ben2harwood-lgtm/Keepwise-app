@@ -8,7 +8,7 @@ import { getAdultSession } from "../../../lib/auth/session";
 import { getDb } from "../../../lib/db";
 import { ERASURE_COOKIE, deletionState, freshForDeletion, readReceipt, receiptHash } from "../../../lib/account-erasure";
 import { canEndNow, memberSubscription, paymentRefund, ukDay } from "../../../lib/billing/membership-account";
-import { membershipState } from "../../../lib/billing/membership-state";
+import { membershipState, subscriptionThatCounts } from "../../../lib/billing/membership-state";
 import { deletionRollback } from "../../../lib/release";
 import { salesOpen } from "../../../lib/sales-open";
 import { offersAllowed } from "../../../lib/billing/offers";
@@ -21,6 +21,7 @@ import { adultTag } from "../../../lib/household/adult-tag";
 import { ScheduledDeletion } from "../ScheduledDeletion";
 import { GIFT_DELETED, GIFT_UNCHECKED, unusedGift } from "../../../lib/billing/gift";
 import { stripeConfig } from "../../../lib/billing/fulfilment";
+import { appleStore } from "../../../lib/billing/apple/store";
 import { claimSignedOff } from "../../../lib/trust/claims";
 
 export const dynamic = "force-dynamic";
@@ -49,8 +50,8 @@ const DELETE_NOW = {
   agree: "I understand. End my membership and permanently delete my account.",
   button: "Delete my account now",
 };
-/** CLM-400-121: only once memberships are sold through Apple. Apple alone can stop those payments. */
-const appleBilling = () => process.env.KEEPWISE_APPLE_IAP === "1" && claimSignedOff("CLM-400-121") && <p>If you pay for KeepWise through Apple, deleting your account does not stop Apple charging you. Cancel your subscription with Apple as well: <a href="https://apps.apple.com/account/subscriptions">open your Apple subscriptions</a>.</p>;
+/** CLM-400-121: only once memberships can be bought through Apple. Apple alone can stop those payments. */
+const appleBilling = () => (process.env.KEEPWISE_APPLE_IAP === "1" || appleStore() !== null) && claimSignedOff("CLM-400-121") && <p>If you pay for KeepWise through Apple, deleting your account does not stop Apple charging you. Cancel your subscription with Apple as well: <a href="https://apps.apple.com/account/subscriptions">open your Apple subscriptions</a>.</p>;
 
 async function membershipOptions(session: Awaited<ReturnType<typeof getAdultSession>>, state?: string) {
   if (session.status !== "authenticated") return confirm(); // Previously accepted receipt only.
@@ -61,7 +62,7 @@ async function membershipOptions(session: Awaited<ReturnType<typeof getAdultSess
     // Only a warning, so a list that can't be read never stops anyone deleting their account.
     claimSignedOff("CLM-400-174") ? unusedGift(db, session.user.id, stripeConfig()?.mode ?? "live") : "no"]);
   const giftPage = gift !== "no" && await salesOpen() && await offersAllowed();
-  const membership = membershipState(session.user, sub, { own: true });
+  const membership = membershipState(session.user, subscriptionThatCounts(session.user, sub), { own: true });
   const immediate = sub && !sub.endedAt && canEndNow(sub.status);
   const running = sub && !sub.endedAt && ["active", "trialing"].includes(sub.status);
   // Its email about the ending names an unpaid renewal until CLM-400-123 is approved, so the two go together.

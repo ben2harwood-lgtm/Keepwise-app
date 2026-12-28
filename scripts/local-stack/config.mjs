@@ -71,4 +71,5 @@ export const SQL_FILES = [
   "supabase/migrations/kws_buying_fixes.sql",
   "supabase/migrations/kwn_sending_fixes.sql",
   "supabase/migrations/kws_gift_fixes.sql",
+  "supabase/migrations/kwa_apple.sql",
 ];

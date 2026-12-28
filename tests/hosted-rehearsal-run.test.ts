@@ -76,6 +76,7 @@ function accountFixture(start: string) {
     if (name === "kwn_request_cancellation") return { data: [{ key: "ack", notified_at: new Date().toISOString() }], error: null };
     if (name === "kwn_complete_cancellation" || name === "kwn_resume") return { data: true, error: null };
     if (name === "kwn_claim_renewal" || name === "kwn_release_renewal") return { data: true, error: null };
+    if (name === "kwa_export") return { data: [], error: null };
     if (name !== "kws_apply_event") throw Error("unexpected RPC");
     if (seen.has(e.id)) return { error: seen.get(e.id) !== digest };
     seen.set(e.id, digest);

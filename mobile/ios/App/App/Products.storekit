@@ -1,0 +1,92 @@
+{
+  "identifier": "A7000000",
+  "nonRenewingSubscriptions": [],
+  "products": [],
+  "settings": {
+    "_applicationInternalID": "",
+    "_developerTeamID": "",
+    "_failTransactionsEnabled": false,
+    "_locale": "en_GB",
+    "_storefront": "GBR",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [
+    {
+      "id": "A7000001",
+      "localizations": [],
+      "name": "KeepWise (TEST ONLY)",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "199.00",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "A7000002",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "TEST ONLY: local StoreKit testing. Planned web price from lib/pricing.ts (plus-year); the Apple price is not yet approved (TODO-BEN).",
+              "displayName": "KeepWise Family Plus",
+              "locale": "en_GB"
+            }
+          ],
+          "productID": "uk.keepwise.familyplus.yearly",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "TEST-ONLY KeepWise Family Plus (P1Y), planned web price",
+          "subscriptionGroupID": "A7000001",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "99.00",
+          "familyShareable": false,
+          "groupNumber": 2,
+          "internalID": "A7000003",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "TEST ONLY: local StoreKit testing. Planned web price from lib/pricing.ts (family-year); the Apple price is not yet approved (TODO-BEN).",
+              "displayName": "KeepWise Family",
+              "locale": "en_GB"
+            }
+          ],
+          "productID": "uk.keepwise.family.yearly",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "TEST-ONLY KeepWise Family (P1Y), planned web price",
+          "subscriptionGroupID": "A7000001",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "11.00",
+          "familyShareable": false,
+          "groupNumber": 3,
+          "internalID": "A7000004",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "TEST ONLY: local StoreKit testing. Planned web price from lib/pricing.ts (family-month); the Apple price is not yet approved (TODO-BEN).",
+              "displayName": "KeepWise Family",
+              "locale": "en_GB"
+            }
+          ],
+          "productID": "uk.keepwise.family.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "TEST-ONLY KeepWise Family (P1M), planned web price",
+          "subscriptionGroupID": "A7000001",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}

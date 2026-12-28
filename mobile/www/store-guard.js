@@ -51,6 +51,16 @@
     return PRICE.test(line);
   }
 
+  // A7-1: the one exemption. Apple's own in-app purchase screen shows StoreKit's price, only at exactly
+  // /app/membership, only in the iPhone app, and only inside the screen's [data-kw-apple-paywall] root.
+  // Links and forms to /pricing, /checkout, /api/billing and Stripe stay hidden there too (CSS above).
+  function applePaywall(element) {
+    var agent = (window.navigator && window.navigator.userAgent) || "";
+    return location.pathname === "/app/membership" && agent.indexOf("KeepWiseApp/") !== -1 &&
+      agent.indexOf("(ios)") !== -1 && typeof element.closest === "function" &&
+      element.closest("[data-kw-apple-paywall]") !== null;
+  }
+
   // Remove only our own marker, never a site's buy marker or inline styles.
   function checkPrice(element) {
     if (!element || element.nodeType !== 1) return;
@@ -61,7 +71,7 @@
       Array.prototype.some.call(element.childNodes, function (child) {
         return child.nodeType === 1 && child.hasAttribute("data-kw-buy");
       });
-    element.toggleAttribute("data-kw-store-price", upsell || (!commitment && hasPrice(element)));
+    element.toggleAttribute("data-kw-store-price", !applePaywall(element) && (upsell || (!commitment && hasPrice(element))));
   }
 
   function scan(node) {

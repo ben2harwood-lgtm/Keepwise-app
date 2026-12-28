@@ -29,6 +29,8 @@ export interface AccessUser {
   accessStartsAt?: string | null;
   /** A redeemed gift supplies this access window. Its expiry is never a billing date. */
   viaGift?: boolean;
+  /** Their own latest membership is a subscription paid through Apple. Our controls and refunds don't apply to it. */
+  viaApple?: boolean;
   /** KW-S2: access comes from another adult's membership in the same approved sync household, not their own. */
   viaHousehold?: boolean;
   /**

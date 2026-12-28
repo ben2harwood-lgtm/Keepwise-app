@@ -39,6 +39,8 @@ export function dueJobs(now) {
   if (hour >= 20 || hour < 8) {
     jobs.push({ name: "renewals", path: "/api/ops/notices", body: { mode: "send", only: "renewals", batch: BATCH } });
   }
+  // What Apple tells us arrives by itself. This finds anything missed, a part each hour (lib/billing/apple/catch-up.ts).
+  if (minute >= 30 && minute < 35) jobs.push({ name: "apple", path: "/api/ops/apple", body: {} });
   // Four times a day, so one failed run never breaks a time limit in the privacy notice (kws_short_retention.sql).
   // Always listed: a timer that lost this key has to say so, not leave deletion out in silence.
   if (hour % 6 === 3 && minute < 5) jobs.push({ name: "retention", path: "/api/ops/retention", body: { mode: "erase" } });
@@ -54,8 +56,8 @@ async function call(env, job) {
       body: JSON.stringify(job.body), signal: AbortSignal.timeout(TIMEOUT_MS),
     }));
     await response.body?.cancel();
-    // Erasing has its own switch (RETENTION_ERASE). Off is a choice, not a fault.
-    if (response.ok || (job.name === "retention" && response.status === 409)) return null;
+    // Erasing has its own switch (RETENTION_ERASE), and Apple its own keys. Off is a choice, not a fault.
+    if (response.ok || ((job.name === "retention" || job.name === "apple") && response.status === 409)) return null;
     const late = job.name === "retention" && response.status === 500 ? Number(response.headers.get("x-overdue")) || 0 : 0;
     return `status ${response.status}${late ? `, ${late} overdue` : ""}`;
   } catch { return "no answer"; }

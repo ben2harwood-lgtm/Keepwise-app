@@ -16,6 +16,8 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     /// The newest share request the app has already acted on (ShareRequest).
     private var lastShareRequest = Date.distantPast
     let rules = StoreRulesPlugin()
+    /// A7-1: StoreKit 2 subscriptions (AppleStore.swift). Unused until the website's KEEPWISE_APPLE_IAP flag is on.
+    let appleStore = AppleStorePlugin()
     private var urlObserver: NSKeyValueObservation?
     private var loadingObserver: NSKeyValueObservation?
     private var readyPoll: Timer?
@@ -28,6 +30,8 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     override func capacitorDidLoad() {
         super.capacitorDidLoad()
         bridge?.registerPluginInstance(rules)
+        // A7-1: only builds configured with --apple-iap (KWAppleIAP in Info.plist) have the StoreKit plugin.
+        if AppleStorePlugin.enabled { bridge?.registerPluginInstance(appleStore) }
     }
 
     /// A6: sign-in that stays. The site's sign-in cookie lives in the persistent default store, so it survives the
@@ -409,6 +413,24 @@ enum StoreRules {
         return isBlockedPath(parts.percentEncodedPath)
     }
 
+    /// A7 (roll-46 J01-5): the one exception. With KWAppleIAP on, the iPhone app may POST to exactly the two Apple
+    /// routes on a KeepWise host, written plainly (no encoding, no query, no trailing slash). Every other method, path
+    /// and spelling under /api/billing stays blocked. Mirrors lib/apple-iap/paths.ts and middleware.ts.
+    /// This sees navigations only. The purchase screen's fetch() POSTs never reach decidePolicyFor, so this exception
+    /// changes almost nothing in practice: it only keeps a navigated POST to those two routes from being stopped. What
+    /// actually lets the POSTs through is the server's middleware (isAppleAppRequest).
+    static let appleAppPosts: Set<String> = ["/api/billing/apple/start", "/api/billing/apple/transaction"]
+
+    static func isBlocked(_ url: URL?, method: String?) -> Bool {
+        if method?.uppercased() == "POST", AppleStorePlugin.enabled, let url,
+           let parts = URLComponents(url: url, resolvingAgainstBaseURL: false), parts.scheme == "https",
+           keepwiseHosts.contains((parts.host ?? "").lowercased()), parts.port == nil, parts.query == nil,
+           parts.fragment == nil, appleAppPosts.contains(parts.percentEncodedPath) {
+            return false
+        }
+        return isBlocked(url)
+    }
+
     static func isBlockedPath(_ rawPath: String) -> Bool {
         guard let decoded = rawPath.removingPercentEncoding else { return true }
         var segments: [String] = []
@@ -624,7 +646,7 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
 
     override func shouldOverrideLoad(_ navigationAction: WKNavigationAction) -> NSNumber? {
         let url = navigationAction.request.url
-        if StoreRules.isBlocked(url) { return true }
+        if StoreRules.isBlocked(url, method: navigationAction.request.httpMethod) { return true }
         if intercept(url) { return true }
         if navigationAction.targetFrame?.isMainFrame == true, !bundled(url, "lock.html") {
             pending = nil

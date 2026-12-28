@@ -83,7 +83,9 @@ export async function accountExport(db: SupabaseClient, adult: AccessUser) {
   if (founding.error || !Array.isArray(founding.data) || founding.data.some(row => row.recipient_id !== adult.id)) {
     throw new Error("account_unavailable");
   }
-  return { purchases, subscriptions, payments, refunds, founding: founding.data.map(row => ({
+  const apple = await db.rpc("kwa_export", { adult: adult.id });
+  if (apple.error || !Array.isArray(apple.data)) throw new Error("account_unavailable");
+  return { purchases, subscriptions, payments, refunds, apple: apple.data as unknown[], founding: founding.data.map(row => ({
     label: row.label, redeemed_at: row.redeemed_at, ends_at: row.ends_at, revoked_at: row.revoked_at })) };
 }
 
