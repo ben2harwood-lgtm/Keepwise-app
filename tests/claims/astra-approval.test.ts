@@ -340,8 +340,9 @@ describe("wording Astra has checked", () => {
     for (const text of ['Call <a href="tel:116000">116 000</a>.', sent]) expect(linked(text, sent), text).toBe("");
     for (const text of ['Call <a href="tel:116">116</a> 000.', 'Call 116 <a href="tel:000">000</a>.', '<a href="tel:116">116</a>-<a href="tel:000">000</a>', "Call [116](tel:116) 000."]) expect(linked(text, sent), text).toContain("hidden or unusual parts");
     expect(linked("Call 116 000.", sent)).toContain("with its links");
-    // Sent as plain words, a link that rings the whole number may stand, and one that rings part of it may not.
-    expect(linked('Call <a href="tel:116000">116 000</a>.', "Call 116 000.")).toBe("");
+    // Sent as plain words, no phone link may stand: Astra never saw what it rings.
+    expect(linked('Call <a href="tel:116000">116 000</a>.', "Call 116 000.")).toContain("with its links");
+    for (const text of ["Call 0800 (free) [1111](tel:1111).", "Call 0800 then [1111](tel:1111).", "Call [116](tel:116) and [000](tel:000)."]) expect(linked(text, text.replace(/\[(\d+)\]\(tel:\d+\)/g, "$1")), text).toContain("with its links");
     for (const text of ['<a href="tel:116">116</a> 000', '<a href="tel:116">116</a>&nbsp;000', '<strong><a href="tel:116">116</a></strong> 000', '<a href="tel:116">116</a><br/>000', '<Tel n="116" />&nbsp;000', '<a href="tel:116">116</a>\u2013000', '<a href="tel:116">116</a> <a href="tel:000">000</a>']) {
       for (const plain of ["Call 116 000.", "Call 116\u2013000."]) expect(linked(`Call ${text}.`, plain), text).toContain("hidden or unusual parts");
     }
@@ -389,7 +390,7 @@ describe("wording Astra has checked", () => {
 
   it("refuses a link that rings another number than it shows", () => {
     const sent = "Call 999. Otherwise call 101.";
-    for (const [text, reason] of [["Call 999. Otherwise call 101.", ""], ['Call <a href="tel:999">999</a>. Otherwise call <a href="tel:101">101</a>.', ""], ['Call <a href="tel:101">999. Otherwise call 101</a>.', "rings another number"], ['Call <a href="tel:101">999</a>. Otherwise call 101.', "rings another number"], ["Call <a href={number}>999</a>. Otherwise call 101.", "can't be read"]]) {
+    for (const [text, reason] of [["Call 999. Otherwise call 101.", ""], ['Call <a href="tel:999">999</a>. Otherwise call <a href="tel:101">101</a>.', "with its links"], ['Call <a href="tel:101">999. Otherwise call 101</a>.', "rings another number"], ['Call <a href="tel:101">999</a>. Otherwise call 101.', "rings another number"], ["Call <a href={number}>999</a>. Otherwise call 101.", "can't be read"]]) {
       put("guide.mdx", text);
       record("one", { pages: [["/guides/tablets", sent]], parts: { passed: "W1.1" }, ...lines(line(text, "W1.1")) });
       const said = check({ ...byBen, wording: text });
@@ -713,7 +714,8 @@ describe("the latest answer", () => {
   it("isn't matched to other words, and tells £9.99 from £999", () => {
     put("guide.mdx", "Pay £9.99.\nStep 2 shows where.");
     two([["/guides/other", "Pay £999.", "Step 2"]], { failed: "W1.1-W1.2" });
-    expect(check({ ...plain, approvedBy: "Ben", approvedOn: "2026-12-22", wording: "Pay £9.99.", lines: ["Step 2 shows where."] })).toBe("");
+    record("one", { pages: [["/guides/tablets", "Pay £9.99.", "Step 2 shows where."]], parts: { passed: "W1.1-W1.2" }, ...lines(line("Pay £9.99.", "W1.1"), line("Step 2 shows where.", "W1.2")) });
+    expect(check({ ...byBen, wording: "Pay £9.99.", lines: ["Step 2 shows where."] })).toBe("");
   });
 
   it("is spotted when the claim holds the number as a link", () => {
@@ -860,7 +862,7 @@ describe("only plain forms (roll-32 Q01)", () => {
   it("refuses everything else", () => {
     for (const text of ["Tap &hyphen; now.", "Tap <b>now</b>.", "Tap `now`.", "Tap *now*.", "Tap **now.", "Tap ~~now~~.", "Tap\\ now.", "Pay ${price}.", "Pay {price}.", "Tap now\u200b.", "Tap n\u043ew.", "Tap \uff11 now.", "# Tap now.", "Tap now ☎.",
       '[the page](/x "Another page")', "[the page](javascript:go)", "[the page](//evil.example)", "[the page](http://example.com)", "[the page](mailto:a@example.com)", "[the page](sms:85258)", "[the page][1]", "[the page] (/x)", "[a [b](/x)](/y)", "![the page](/x)", "[the page]()", '<a href="/x" >the page</a>', "<a href='/x'>the page</a>", '<A href="/x">the page</A>', "<https://example.com>",
-      '[116 000](tel:116 "Missing People")', "[116 000](tel:116)", "[Missing People](tel:116000)", "[116 000](TEL:116000)", "[116 000](tel:116000,1)", "...", "!"]) expect(sent(text), text).toContain("hidden or unusual parts");
+      '[116 000](tel:116 "Missing People")', "[116 000](tel:116)", "[Missing People](tel:116000)", "[116 000](TEL:116000)", "[116 000](tel:116000,1)", "[116 000](tel:116**000**)", "[Go](/a**b**c)", "Terms&notice", "\u00a9 &copy2026", "- [x] Location off", "...", "!"]) expect(sent(text), text).toContain("hidden or unusual parts");
   });
 
   it("refuses a field it doesn't know, at any level of a record or its log (J01-1)", () => {
@@ -875,13 +877,41 @@ describe("only plain forms (roll-32 Q01)", () => {
     }
     expect(failedLater("We never share the words that you type here.", ["It is untrue that we never share the words that you type here, or anywhere."], { failed: "W1.1" })).toContain("Astra failed");
     expect(failedLater("Our app will never share the words that you type.", ["Schools can never share the words that you type in class."], { failed: "W1.1" })).toContain("shares words");
+    expect(failedLater("You can sign-up at any time you like.", ["Yes, you can sign up at any time you like, really."], { failed: "W1.1" })).toContain("Astra failed");
+    expect(failedLater("Your data\u2014all of it\u2014stays here", ["Your data \u2013 all of it \u2013 stays here, always"], { failed: "W1.1" })).toContain("Astra failed");
     expect(failedLater(words, ["Pay by card when you join the plan."], { failed: "W1.1" })).toBe("");
+  });
+
+  it("blocks a line that failed inside the same answer, when the claim holds the whole of it", () => {
+    const words = "Join today and you can cancel at any time.";
+    put("guide.mdx", `${words}\n`);
+    record("one", { pages: [["/guides/tablets", words, "You can cancel at any time."]], parts: { passed: "W1.1", failed: "W1.2" }, ...lines(line(words, "W1.1")) });
+    expect(check({ wording: words })).toContain("Astra failed W1.2");
+    // Six shared words alone don't count there, because Astra passed this line knowing about the other.
+    record("one", { pages: [["/guides/tablets", words, "Then you can cancel at any time by post."]], parts: { passed: "W1.1", failed: "W1.2" }, ...lines(line(words, "W1.1")) });
+    expect(check({ wording: words })).toBe("");
+  });
+
+  it("finds a failed line in a job outside the layout, however it is numbered", () => {
+    for (const row of ["**[W1.1]** You can cancel at any time.", "[W1.1]: You can cancel at any time.", "W1.1 You can cancel at any time.", "1. [W1.1] You can cancel at any time.", "| W1.1 | You can cancel at any time. |", "- [W1.1] You can cancel at any time."]) {
+      const words = "You can cancel at any time.";
+      put("guide.mdx", `${words}\n`);
+      record("one", { pages: [["/guides/tablets", words]], parts: { passed: "W1.1" }, ...lines(line(words, "W1.1")) });
+      record("two", { answeredAt: "2026-12-23T10:00:00Z", sent: `# Run A02: The code\n\n${row}\n`, parts: {}, claims: [] });
+      expect(check({ wording: words }), row).toContain("in docs/astra/two.json");
+    }
+  });
+
+  it("refuses a log with an answer that has no fingerprint, and a list with nothing in it", () => {
+    for (const answer of [false, "", 0, null, undefined]) { record("one", { rows: [{ run: "A09", sent: "a", answer, answeredAt: "2026-12-23T11:00:00Z" }] }); expect(check({}), String(answer)).toContain("no fingerprint"); }
+    for (const wrong of [null, [null]]) { record("one", { claims: [{ id: "CLM-1234", surfaces: base.surfaces, scope: base.scope, lines: wrong }] }); expect(check({}), String(wrong)).toContain("a field this check doesn't know"); }
   });
 
   it("reads all of a claim's texts as one, and sends any number of three digits or more to Ben (J01-2)", () => {
     const where = { ...base, scope: "An ordinary line.", surfaces: ["/guides/tablets"] };
     expect(benReads({ ...where, wording: "We keep location", lines: ["history for 30 days."] })).not.toBeNull();
-    for (const text of ["Ring 0345 / 6000 / 459.", "Ring 0345&hyphen;6000.", "Ring 0 3 4 5.", "Ring 03-45.", "Ring (03) 45.", "Ring 2020 2021.", "Ring 0345 … 6000.", "Ring 2026 5.", "Pay £199."]) expect(benReads({ ...where, wording: text }), text).not.toBeNull();
+    for (const text of ["Ring 0345 / 6000 / 459.", "Ring 0345&hyphen;6000.", "Ring 0 3 4 5.", "Ring 03-45.", "Ring (03) 45.", "Ring 2020 2021.", "Ring 0345 … 6000.", "Ring 2026 5.", "Pay £199.", "Call 1955 any day.", "Text HELP to 2020.", "Message us on [WhatsApp](https://wa.me/447700900123)."]) expect(benReads({ ...where, wording: text }), text).not.toBeNull();
+    for (const [first, second] of [["We never share your child\u2019s:", "location"], ["Do this if your child stops:", "breathing"], ["We keep location.", "History for 30 days."]]) expect(benReads({ ...where, wording: first, lines: [second] }), second).not.toBeNull();
     expect(benReads({ ...where, wording: "Ring 03", lines: ["45 now."] })).toContain("three digits or more");
     expect(benReads({ ...where, wording: "This changed in May 2026." })).toBeNull();
     expect(benReads({ ...where, wording: "It takes 10 minutes." })).toBeNull();
