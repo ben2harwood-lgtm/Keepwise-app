@@ -56506,12 +56506,7 @@
     },
     {
       "id": "CLM-1227-030",
-      "wording": "It uses them to deliver pages and to stop attacks. We can see some security and visit records for a while.",
-      "lines": [
-        "… runs this website for us. It receives details such as your internet address, the page requested, the time and technical information about your browser.",
-        "How long … keeps its own records depends on what they are needed for, security risks and any legal requirements.",
-        "Read Cloudflare’s privacy policy."
-      ],
+      "wording": "Cloudflare runs this website for us. It receives details such as your internet address, the page requested, the time and technical information about your browser. It uses them to deliver pages and to stop attacks. We can see some security and visit records for a while. How long Cloudflare keeps its own records depends on what they are needed for, security risks and any legal requirements. Read <a href=\"https://www.cloudflare.com/privacypolicy/\">Cloudflare’s privacy policy</a>.",
       "sources": [
         "app/privacy/page.tsx"
       ],
@@ -56559,10 +56554,9 @@
     },
     {
       "id": "CLM-1227-033",
-      "wording": "handles information for us, as described above.",
+      "wording": "Cloudflare handles information for us, as described above. So does Zoho, if you email us.",
       "lines": [
-        "… handles information for us, as described above.",
-        "So does Zoho, if you email us."
+        "Cloudflare handles information for us, as described above."
       ],
       "sources": [
         "app/privacy/page.tsx"
@@ -56595,10 +56589,7 @@
     },
     {
       "id": "CLM-1227-035",
-      "wording": "It may keep records of this and may use computers outside the UK.",
-      "lines": [
-        "When you open a page, our website gets the page address, the time and a number your internet connection uses. … helps us send the page and stop attacks. It may keep records of this and may use computers outside the UK."
-      ],
+      "wording": "When you open a page, our website gets the page address, the time and a number your internet connection uses. Cloudflare helps us send the page and stop attacks. It may keep records of this and may use computers outside the UK.",
       "sources": [
         "app/privacy/page.tsx"
       ],
