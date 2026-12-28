@@ -361,6 +361,14 @@ test("A8 (J08-12): the native save and print guards stay in place", () => {
   assert.match(read("ios/App/App/KeepWiseBridge.swift"), /FileCallGate\.install\(on: capacitor, site: site\)/);
   assert.match(ios, /message\.frameInfo/);
   assert.equal((ios.match(/!self\.filesBlocked/g) ?? []).length, 3);
+  // J01-4: the picker's destination waits for onResume's lock check, and must still be the same page and session.
+  const result = android.slice(android.indexOf("private void saveResult("), android.indexOf("private void acceptPickedSave()"));
+  assert.doesNotMatch(result, /FILE_WRITER|writeNewDocument/);
+  assert.match(result, /if \(!away\) acceptPickedSave\(\);/);
+  assert.match(android, /showUnlessLocked\(\);\s*\/\/[^\n]*\n\s*acceptPickedSave\(\);/);
+  assert.match(android, /savingEpoch != lockEpoch \|\| savingPage == null \|\| !savingPage\.equals\(view\(\)\.getUrl\(\)\)/);
+  // J01-6: the write grant must come with this picker result.
+  assert.match(result, /data\.getFlags\(\) & Intent\.FLAG_GRANT_WRITE_URI_PERMISSION\) == 0/);
   // J08-4: a print that never opens is answered at once.
   assert.match(android, /if \(job == null\) \{\s*printing = null;/);
   // J08-5: each print's adapter answers only its own call.

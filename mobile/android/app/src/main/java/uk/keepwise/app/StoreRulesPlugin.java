@@ -78,6 +78,12 @@ public class StoreRulesPlugin extends Plugin {
     private static final AtomicBoolean WRITING = new AtomicBoolean();
     // J01-1: set once, in load(), only if the main-frame-only listener bridge is confirmed (see mainFrameOnlyBridge).
     private boolean listenerBridge;
+    // J01-4: a save belongs to the page and the unlocked session that started it. The picker's destination waits
+    // here until onResume has run the lock check; a re-lock in between (lockEpoch moves on) or another page refuses it.
+    private String savingPage;
+    private int savingEpoch;
+    private int lockEpoch;
+    private Uri picked;
 
     @Override public void load() {
         ((MainActivity) getActivity()).rules = this;
@@ -280,6 +286,7 @@ public class StoreRulesPlugin extends Plugin {
         session.resume(SystemClock.elapsedRealtime());
         // Only a session that has just re-locked can have protected pages in its history. A session that was never
         // unlocked cannot, so its history (Home, the checker, public pages) is kept for Back.
+        if (wasUnlocked && !session.unlocked) lockEpoch++;
         if (wasUnlocked && !session.unlocked && enabled() && view().canGoBack()) view().clearHistory();
         // A locked page being left is about to be replaced by a share: stay covered until the share's page loads
         // (re-locking here would queue a lock screen over the share). Only for a share that has just started: a
@@ -294,10 +301,13 @@ public class StoreRulesPlugin extends Plugin {
                     showUnlessLocked();
                 }
             }, 2_000);
+            acceptPickedSave();
             return;
         }
         shareNavigation = false;
         showUnlessLocked();
+        // J01-4: only now, after the lock check, may a destination chosen while away be written to.
+        acceptPickedSave();
     }
 
     private void showUnlessLocked() {
@@ -468,6 +478,8 @@ public class StoreRulesPlugin extends Plugin {
             // J08-8: claimed before any expensive work. The name, type and base64 (up to about 14 million
             // characters) are checked on the worker, never on the UI thread.
             saving = call;
+            savingPage = view().getUrl();
+            savingEpoch = lockEpoch;
             String name = call.getString("name");
             String requested = call.getString("type");
             String base64 = call.getString("base64");
@@ -511,10 +523,29 @@ public class StoreRulesPlugin extends Plugin {
         Intent data = result.getData();
         Uri target = data == null ? null : data.getData();
         if (result.getResultCode() != Activity.RESULT_OK || target == null) { call.reject("failed"); return; }
-        // A write left running by an earlier, rebuilt activity: never two at once.
-        if (!WRITING.compareAndSet(false, true)) { call.reject("busy"); return; }
-        // The next save waits until this write has finished.
+        // J01-6: the write grant must come with this result, not from an earlier one.
+        if ((data.getFlags() & Intent.FLAG_GRANT_WRITE_URI_PERMISSION) == 0) { call.reject("failed"); return; }
+        // J01-4: Android delivers the result before onResume. Hold the destination (and keep save and print busy)
+        // until resume() has checked the lock; if the app was never left, check now.
         saving = call;
+        picked = target;
+        if (!away) acceptPickedSave();
+    }
+
+    /** J01-4: write to the chosen destination only if the page and unlocked session that asked are still here. */
+    private void acceptPickedSave() {
+        PluginCall call = saving;
+        Uri target = picked;
+        if (call == null || target == null) return;
+        picked = null;
+        if (!filesAllowed() || savingEpoch != lockEpoch || savingPage == null || !savingPage.equals(view().getUrl())) {
+            saving = null;
+            call.reject("unavailable");
+            return;
+        }
+        // A write left running by an earlier, rebuilt activity: never two at once.
+        if (!WRITING.compareAndSet(false, true)) { saving = null; call.reject("busy"); return; }
+        // The next save waits until this write has finished (saving stays set).
         Context context = getContext().getApplicationContext();
         Activity activity = getActivity();
         String base64 = call.getString("base64");
@@ -692,6 +723,7 @@ public class StoreRulesPlugin extends Plugin {
         // A save whose picker is still open dies with the activity: nothing is written later. A write already
         // accepted finishes on the shared worker and keeps every new save and print waiting until it has (J08-9).
         saving = null;
+        picked = null;
         printing = null;
         printJob = null;
         super.handleOnDestroy();
