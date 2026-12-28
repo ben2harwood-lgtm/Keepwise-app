@@ -42,7 +42,9 @@ const copy = Object.fromEntries(Object.entries(APPLE_PAYWALL_COPY).map(([k, v]) 
 const GATED_OFF = Object.fromEntries(Object.keys(APPLE_PAYWALL_GATED_COPY).map(k => [k, null])) as Record<keyof typeof APPLE_PAYWALL_GATED_COPY, string | null>;
 /** Every line approved (by name and date), or still waiting: the two states these tests check. */
 const PAYWALL_SIGNED = Object.values(APPLE_PAYWALL_COPY).every(({ id }) => claims.find((c) => c.id === id)?.status === "approved");
-const GATED_SIGNED = Object.values(APPLE_PAYWALL_GATED_COPY).every(({ id }) => claims.find((c) => c.id === id)?.status === "approved");
+// Family Plus isn't on sale, so its placeholder keeps waiting when every other line has been approved.
+const holdsPlaceNow = (wording: string) => wording.startsWith("PLACEHOLDER, NOT FOR RELEASE: ");
+const GATED_SIGNED = Object.values(APPLE_PAYWALL_GATED_COPY).filter(({ wording }) => !holdsPlaceNow(wording)).every(({ id }) => claims.find((c) => c.id === id)?.status === "approved");
 const GATED_ON = Object.fromEntries(Object.entries(APPLE_PAYWALL_GATED_COPY).map(([k, v]) => [k, v.wording])) as Record<keyof typeof APPLE_PAYWALL_GATED_COPY, string>;
 const PRODUCTS = [
   { id: "uk.keepwise.family.yearly", displayName: "Family yearly", displayPrice: "£12.34 test", monthlyPrice: "£1.03 test", periodUnit: "year", periodValue: 1 },
@@ -765,7 +767,9 @@ it("J01-1, J01-2, J01-3 and the outcome lines: registered pending Ben, slots mar
   for (const { id, wording } of Object.values(APPLE_PAYWALL_GATED_COPY)) {
     const entry = claims.filter(c => c.id === id);
     expect(entry, id).toHaveLength(1);
-    expect(entry[0]).toMatchObject({ wording, status: GATED_SIGNED ? "approved" : "pending-ben", sources: ["lib/apple-iap/copy.ts"] });
+    expect(entry[0]).toMatchObject({ wording, sources: ["lib/apple-iap/copy.ts"] });
+    // The placeholder's own status doesn't matter here: it is never shown (checked below, whatever the register says).
+    if (!holdsPlaceNow(wording)) expect(entry[0].status, id).toBe(GATED_SIGNED ? "approved" : "pending-ben");
     expect(waitingUntouchedOrApproved(entry[0] as never), id).toBe(true);
   }
   // Only Family Plus, which isn't on sale, still waits for its words.
