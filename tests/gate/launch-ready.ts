@@ -18,6 +18,7 @@ import { FRESHNESS_OPEN, GUIDE_CHECK_DATES_OPEN } from "../../lib/launch";
 import { legal, noticesReady } from "../../lib/legal";
 import { GROUPS_AFTER_LAUNCH, launchHolds } from "../../lib/opening-holds";
 import { servedPath } from "../../lib/release";
+import { claimSignedOff } from "../../lib/trust/claims";
 
 describe("the one full launch", () => {
   it("has every correction and every new piece of urgent help switched on", () => expect(launchHolds()).toEqual([]));
@@ -47,6 +48,8 @@ describe("the one full launch", () => {
     if (closed.length) waiting.push(`academy lessons: ${closed.length} of ${ACTIVITY_KEYS.length} closed`);
     expect([...waiting, ...Object.entries(switches).filter(([, on]) => !on).map(([name]) => name)]).toEqual([]);
   });
+
+  it("tells people about the cookie every sign-in sets", () => expect(claimSignedOff("CLM-400-114"), "CLM-400-114 is not approved").toBe(true));
 
   it("shows a finished privacy notice, with the postal address people can complain to", () => {
     // Every version of the complaints line points to the address, so an email alone isn't enough.

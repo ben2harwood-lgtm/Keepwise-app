@@ -11,7 +11,7 @@ import { useMember } from "../../lib/member/browser";
 import { afterSave, type Saving } from "../../lib/member/saving";
 import type { MemberSchema } from "../../lib/member/types";
 import { MARKS_SLICE, SLICE, isPersonId, joinHousehold, personLabel, personPhrase, readHouseholdMap, readHouseholdMarks, type HouseholdMap, type Person, type PersonId } from "../../lib/household/state";
-import { takePersonTarget } from "../../lib/household/concern";
+import { selectionKey, takePersonTarget } from "../../lib/household/concern";
 import { PHASES, PROGRAMMES, PROGRAMME_IDS, fitsPerson, type Phase, type ProgrammeId } from "../../lib/programmes/catalogue";
 import {
   EMPTY, MAX_RUNS, PROGRAMMES_SLICE, finish, forMap, markStep, pruneRuns, readProgrammes, remove, start, viewRun, wouldReplace,
@@ -35,13 +35,14 @@ export function ProgrammesApp({ baseSchema, syncOn = false }: { baseSchema: Memb
   const { viewer, loaded } = useSharingHere(syncOn);
   const schema = useMemo(() => ({ ...baseSchema, sliceReaders }), [baseSchema]);
   const { state, ready: memberReady, message, update } = useMember(schema);
-  const [person, setPerson] = useState<Person["id"] | "unknown" | null>(null);
+  // The linked person, bound to the household map it was taken on (selectionKey, Astra roll-44 Q06 J01-5).
+  const [aim, setAim] = useState<{ person: Person["id"] | "unknown"; on: string } | null>(null);
   // The household map link's person is taken once the saved map can be read, so it is checked against that map.
   const [aimTaken, setAimTaken] = useState(false);
   // Hold person labels until the shared-plan viewer is known, so a partner never briefly sees the maker as "You". Hold
   // the start cards until a linked person is taken too, so nobody else is ever shown as chosen first (Astra Q17 J01-7).
   const ready = memberReady && loaded && aimTaken;
-  const [started, setStarted] = useState<string | null>(null);
+  const [startedOn, setStarted] = useState<{ run: string; on: string } | null>(null);
   const [refused, setRefused] = useState<"full" | "failed" | null>(null);
   const today = todayLocal();
 
@@ -53,12 +54,18 @@ export function ProgrammesApp({ baseSchema, syncOn = false }: { baseSchema: Memb
   // and that household map, never the address: a fragment still shows in history and copied links (Astra R40 J01-6). An
   // older "#person=" address is ignored, and so is a query string. A person aimed at on a map since replaced comes back
   // as "unknown": the adult chooses, and nobody else is picked for them (Astra Q17 J01-7).
+  // Every choice on the page is bound to the map it was made on (Astra roll-44 Q06 J01-5): once another tab saves a
+  // different household map, even one that looks the same, the link's person comes back as "unknown" and the start cards
+  // and run cards start afresh (keyed by `on`), so nobody on the new map inherits a choice made for the old one.
+  const on = selectionKey(map ?? undefined);
   useEffect(() => {
     if (!memberReady || !loaded || aimTaken) return;
     const aimed = takePersonTarget(map ?? undefined);
-    if (aimed === "unknown" || isPersonId(aimed)) setPerson(aimed);
+    if (aimed === "unknown" || isPersonId(aimed)) setAim({ person: aimed, on });
     setAimTaken(true);
   }, [memberReady, loaded, aimTaken]); // eslint-disable-line react-hooks/exhaustive-deps
+  const person = aim === null ? null : aim.on === on ? aim.person : "unknown";
+  const started = startedOn?.on === on ? startedOn.run : null;
   const programmes = (slices[PROGRAMMES_SLICE] === undefined ? null : readProgrammes(slices[PROGRAMMES_SLICE])) ?? EMPTY;
 
   /** Applies a change and stores it. True only once something has changed and been saved. */
@@ -108,19 +115,19 @@ export function ProgrammesApp({ baseSchema, syncOn = false }: { baseSchema: Memb
 
     {running.length > 0 && <section aria-labelledby="running">
       <h2 id="running" className={styles.h2}>Running now</h2>
-      <ul className={styles.list}>{running.map((run) => <li key={`${run.p}/${run.who}/${run.on}`}>
+      <ul className={styles.list}>{running.map((run) => <li key={`${run.p}/${run.who}/${run.on}/${on}`}>
         <RunCard map={map} viewer={viewer} run={run} today={today} save={save} open={started === `${run.p}/${run.who}`} />
       </li>)}</ul>
     </section>}
 
     <section aria-labelledby="start-one">
       <h2 id="start-one" className={styles.h2}>{focus ? `Start a programme for ${personPhrase(map, focus, viewer)}` : "Start a programme"}</h2>
-      <ul className={styles.grid}>{PROGRAMME_IDS.map((id) => <li key={id}>
+      <ul className={styles.grid}>{PROGRAMME_IDS.map((id) => <li key={`${id}/${on}`}>
         <StartCard map={map} viewer={viewer} id={id} runs={running} preselect={link}
           replaces={(who, pick) => wouldReplace(programmes, id, who, pick, today)} onStart={(who, pick, replace) => {
             const full = runs.length >= MAX_RUNS && !runs.some((run) => run.p === id && run.who === who && run.on === today);
             void afterSave(save((current) => start(current, map, id, who, pick, today, replace)), (ok) => {
-              setStarted(ok ? `${id}/${who}` : null);
+              setStarted(ok ? { run: `${id}/${who}`, on } : null);
               setRefused(ok ? null : full ? "full" : "failed");
             });
           }} />
@@ -178,7 +185,7 @@ function StartCard({ map, viewer, id, runs, preselect, replaces, onStart }: {
             {people.map((p) => <option key={p.id} value={p.id}>{personLabel(map, p, viewer)}</option>)}
           </select>
         </label>}
-        {preselect === "unknown" && !chosen && !programme.household && <p className={styles.small} style={{ margin: 0 }}>The person in that link isn’t on your household map now. Choose who this is for.</p>}
+        {preselect === "unknown" && !chosen && !programme.household && <p className={styles.small} style={{ margin: 0 }}>Your household map has changed since you followed that link. Choose who this is for.</p>}
         {wanted && !chosen && <p className={styles.small} style={{ margin: 0 }}>{busy(wanted.id)
           ? "This programme is already running for the person you selected."
           : "This programme doesn’t fit the person you selected. Choose someone else."}</p>}

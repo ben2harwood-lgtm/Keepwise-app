@@ -10,10 +10,11 @@ import { SiteFooter } from "../../../components/SiteFooter";
 import { SiteHeader } from "../../../components/SiteHeader";
 import { canSell, legalReady, libraryRequirements, paymentMethod, sellerDisclosure, supplyLimits } from "../../../lib/legal";
 import { brand } from "../../../lib/brand";
-import { checkoutConfig, checkoutPath, keyInfo, isCheckoutTier, START_NOW_FIELD, startNowWording, checkoutOpenNow } from "../../../lib/checkout";
+import { checkoutConfig, checkoutPath, keyInfo, HOUSEHOLD_LINE, BUYER_FIELD, buyerTag, isCheckoutTier, START_NOW_FIELD, startNowWording, checkoutOpenNow } from "../../../lib/checkout";
 
 import { gbpPence, isOfferedPlan, plans } from "../../../lib/pricing";
 import { localBillingUrl } from "../../../lib/billing/local";
+import { getDb } from "../../../lib/db";
 import { getAdultSession } from "../../../lib/auth/session";
 import { ownEndsAt } from "../../../lib/access";
 import { offer, concernLinks } from "../../../lib/offer";
@@ -21,7 +22,7 @@ import { stripePriceId } from "../../../lib/billing/fulfilment";
 import { paymentsHere } from "../../../lib/billing/available";
 import { familyNote, plannedTerms, renewalNote as oneOffNote } from "../../../lib/billing/checkout-copy";
 import { claimSignedOff } from "../../../lib/trust/claims";
-import { purchaseDetails, standingWords, type StandingDetails } from "../../../lib/billing/standing";
+import { purchaseDetails, renewalUnderway, standingWords, type StandingDetails } from "../../../lib/billing/standing";
 import { RefundedHelp } from "../../../components/StandingNote";
 import { accessOpen, endDateWords, renewalOpen, RENEWAL_WINDOW_DAYS } from "../../../lib/membership";
 import { RENEWAL_PATH } from "../../../lib/launch";
@@ -64,12 +65,14 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
   let renewalNote: string | null = null;
   let endsAt: string | null = null;
   let adult: string | null = null;
+  let buyer: string | null = null;
   if (ready) {
     const session = await getAdultSession();
     if (session.status !== "authenticated") redirect(`/sign-in?next=${encodeURIComponent(checkoutPath(params.tier, plan))}`);
     // Already a member, refunded or a payment under way: no second checkout is offered (KW-A9).
     const user = session.user;
     adult = adultTag(user.id);
+    buyer = buyerTag(params.tier, user);
     if (params.tier === "system") found = await purchaseDetails(user);
     // A saved renewal link or a lapsed purchase must not send subscribers or covered adults to one-off payment.
     if ((params.tier === "stay-current" || found.standing === "ended") && (user.hasSubscriptionWindow || user.viaHousehold)) {
@@ -83,6 +86,10 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
       } else if (!endsAt) renewalNote = "This membership does not end, so there is nothing to renew.";
       else if (!renewalOpen(endsAt)) {
         renewalNote = `Your membership runs until ${endDateWords(endsAt)}. Renewal opens ${RENEWAL_WINDOW_DAYS} days before that date.`;
+      } else {
+        // An earlier renewal may already be paid or on its way: never offer another, or say nothing was charged.
+        const underway = await renewalUnderway(getDb(), user);
+        if (underway !== "none") found = { standing: underway };
       }
     }
   }
@@ -106,7 +113,7 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
   const renewalStart = endsAt && available ? (accessOpen(endsAt)
     ? `Your membership runs until ${endDateWords(endsAt)}. The new period starts on that date.`
     : `Your membership ended on ${endDateWords(endsAt)}. The new period starts when you pay.`) : null;
-  const lede = standing !== "none" ? standingWords({ ...found, standing }, ready)
+  const lede = standing !== "none" ? standingWords({ ...found, standing }, ready && (standing !== "ended" || stripePriceId("stay-current") !== null))
     : renewalNote ? renewalNote
     : paused ? (claimSignedOff("CLM-400-086") ? "Checkout is paused. Please come back after midnight UK time. Nothing has been charged."
       : "Checkout pauses from 11.15pm on 31 December while the new year’s terms start. Please come back after midnight. Nothing has been charged.")
@@ -143,7 +150,7 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
               {standing === "refunded" && <RefundedHelp />}
               <p className={styles.actions}>
                 {standing === "member" ? <Link className="button button-primary" href="/library/first-phone">Go to your set-up steps</Link>
-                  : standing === "ended" ? <Link className="button button-primary" href={RENEWAL_PATH} data-kw-buy>Renew the membership</Link>
+                  : standing === "ended" && stripePriceId("stay-current") ? <Link className="button button-primary" href={RENEWAL_PATH} data-kw-buy>Renew the membership</Link>
                   : <Link className="button button-primary" href="/account">Go to your account</Link>}
                 {" "}<Link className="button button-secondary" href="/">Back to the home page</Link>
               </p>
@@ -184,9 +191,11 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
                 <p>Read the full terms on <Link href="/terms#cancelling">cancelling and refunds</Link> and{" "}
                   <Link href="/terms#consumer-rights">your consumer rights</Link>.</p>
               </section>}
+              {available && params.tier === "system" && <p data-kw-buy>{HOUSEHOLD_LINE}</p>}
               {available && <form action={local ? "/api/billing/local" : "/api/billing/checkout"} method="post" data-kw-buy>
                 <input type="hidden" name={local ? "action" : "tier"} value={local ? "start" : params.tier} />
                 {recurring && <input type="hidden" name="plan" value={plan} />}
+                {!local && buyer && <input type="hidden" name={BUYER_FIELD} value={buyer} />}
                 <p className="start-now">
                   <label><input type="checkbox" name={START_NOW_FIELD} value={startNow.version} required data-start-now />{" "}{startNow.label}</label>
                 </p>

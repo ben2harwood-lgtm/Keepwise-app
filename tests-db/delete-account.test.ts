@@ -1,5 +1,5 @@
 /** Deleting an account asked for by email (`npm run test:db`): scripts/delete-account on real PostgreSQL. Made-up people only. */
-import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { randomUUID } from "node:crypto";
 import { createServer, type AddressInfo } from "node:net";
 import { readFile } from "node:fs/promises";
@@ -76,11 +76,18 @@ const enquiry = async (email: string, ago = "2 days") =>
 const enquiries = async (email: string) => (await one("select count(*)::int as n from enquiries where email = $1", [email])).n;
 const CONTACT = "Never write to the account's inbox, and tell nobody whether there is an account.";
 const referenceIn = (text: string) => /record now: ([a-f0-9-]{29})/.exec(text)![1];
+/** What the proof shows about the account, and about the form records in turn. Both are yes unless a test says otherwise. */
+let proof = { account: "yes", records: [] as string[] };
+afterEach(() => { proof = { account: "yes", records: [] }; });
 /** Answers in order. A function runs first, so something can change while the question waits. */
 async function talk(...answers: Answer[]) {
   const said: string[] = []; const left = [...answers];
   const result = await runDeletion({ say: (line) => { said.push(line); }, ask: async (question) => {
-    said.push(question); const next = left.shift();
+    said.push(question);
+    if (question.startsWith("Does the proof Ben wrote down")) return proof.account;
+    if (question.startsWith("Does the proof show")) return proof.records.shift() ?? "yes";
+    if (question.startsWith("Open Suppressions in Resend")) return "yes";
+    const next = left.shift();
     if (next === undefined) throw new Error(`no answer left for: ${question}`);
     return typeof next === "string" ? next : next();
   }, secret: async () => { throw new Error("no keys here"); } }, db);
@@ -213,8 +220,15 @@ describe("deleting an account asked for by email", () => {
     expect(await everything()).toEqual(before);
   });
   it("reads the time a request arrived as UK time", () => {
-    expect(arrivedAt("2026-07-01 12:00")).toBe(Date.parse("2026-07-01T11:00Z")); expect(arrivedAt("2026-12-01 12:00")).toBe(Date.parse("2026-12-01T12:00Z"));
-    expect(arrivedAt("2026-10-25 01:30")).toBe(Date.parse("2026-10-25T00:30Z")); expect(arrivedAt("2026-03-29 01:30")).toBeUndefined();
+    const means = (typed: string) => { const at = arrivedAt(typed); return at && [new Date(at.from).toISOString(), new Date(at.to).toISOString()]; };
+    expect(means("2026-07-01 12:00")).toEqual(["2026-07-01T11:00:00.000Z", "2026-07-01T11:00:59.999Z"]);
+    expect(means("2026-12-01 12:00:43")).toEqual(["2026-12-01T12:00:43.000Z", "2026-12-01T12:00:43.999Z"]);
+    // The hour that comes twice means either, unless the email's own offset says which. The one that never comes means nothing.
+    expect(means("2026-10-25 01:30")).toEqual(["2026-10-25T00:30:00.000Z", "2026-10-25T01:30:59.999Z"]);
+    expect(means("2026-10-25 01:30:05 +01:00")).toEqual(["2026-10-25T00:30:05.000Z", "2026-10-25T00:30:05.999Z"]);
+    expect(means("2026-10-25 01:30:05 +0000")).toEqual(["2026-10-25T01:30:05.000Z", "2026-10-25T01:30:05.999Z"]);
+    expect(means("2026-12-01 07:00:05 -05:00")).toEqual(["2026-12-01T12:00:05.000Z", "2026-12-01T12:00:05.999Z"]);
+    for (const wrong of ["2026-03-29 01:30", "2026-02-30 10:00", "2026-02-30 10:00:00 +00:00", "2026-12-01 25:00", "2026-12-01 12:00:61", "2026-12-01 12:00 +15:00"]) expect(arrivedAt(wrong), wrong).toBeUndefined();
   });
 
   it("says it stopped when the records can't be read", async () => {
@@ -296,7 +310,7 @@ describe("deleting an account asked for by email", () => {
     const who = await person(); const first = await approved(who.email);
     const during = await remove(who.email, first, ...sure, async () => { expect((await talk("withdraw", "case-1")).text).toContain("Withdrawn."); return who.email; });
     for (const { result, text } of [during, await remove(who.email, first)]) { expect(result).toBe("stopped"); expect(text).toContain("It may have been withdrawn"); }
-    expect((await talk("withdraw", "CASE-1")).text).toContain("No approval was waiting for this case.");
+    expect((await talk("withdraw", "CASE-1")).text).toContain("No approval was waiting for this case. It may already have been used. Check the private record.");
     const second = await approved(who.email); const again = await prepare(who.email); expect(again.text).toContain("It has been withdrawn.");
     expect((await remove(who.email, second)).text).toContain("No approval matches"); await prepare("nobody@example.test");
     expect((await remove(who.email, noteOf(again.text))).text).toContain("No approval matches"); expect(await one("select id from users where id = $1", [who.id])).toBeTruthy();
@@ -345,6 +359,67 @@ describe("deleting an account asked for by email", () => {
     const who = await person(); const note = await approved(who.email); await stack.sql("update users set auth_subject = $2 where id = $1", [who.id, await signIn(`other-${who.email}`)]);
     const before = await everything(); const { result, text } = await remove(who.email, note, ...sure, who.email);
     expect(result).toBe("stopped"); expect(text).toContain("The account isn't the one Ben approved"); expect(await everything()).toEqual(before);
+  });
+
+  // Astra roll-44 Q04 J01-1
+  it("stops when an older account took the address after the request, or nothing shows whose it was", async () => {
+    const who = await person(); proof.account = "no"; const unsure = await prepare(who.email);
+    expect(unsure.result).toBe("stopped"); expect(unsure.text).toContain("It may be someone else's."); expect(unsure.text).not.toContain("Code");
+    proof.account = "yes"; await stack.sql("alter table auth.users add column if not exists email_change_sent_at timestamptz");
+    await stack.sql("update auth.users set email_change_sent_at = now() - interval '1 hour' where id = $1", [who.subject]);
+    const changed = await prepare(who.email); expect(changed.result).toBe("stopped"); expect(changed.text).toContain("address was being changed when the request arrived or after it");
+    await stack.sql("update auth.users set email_change_sent_at = now() - interval '2 days' where id = $1", [who.subject]);
+    expect((await prepare(who.email)).result).toBe("prepared");
+  });
+
+  // Astra roll-44 Q04 J01-2
+  it("keeps a form record that nothing shows the person sent, says so apart from the others, and never deletes it", async () => {
+    const who = await person(); await enquiry(who.email, "50 hours"); const theirs = await enquiry(who.email, "40 hours");
+    proof.records = ["yes", "not sure"]; const made = await prepare(who.email, ["delete"]);
+    expect(made.text).toContain(`${theirs} (not shown to be theirs)`); expect(noteOf(made.text)).toMatchObject({ remove: "1", keep: "1" });
+    const { result, text } = await remove(who.email, noteOf(made.text), ...sure, who.email);
+    expect(result).toBe("deleted"); expect(text).toContain("Kept       1 form record"); expect((await stack.sql("select id from enquiries where email = $1", [who.email])).rows).toEqual([{ id: theirs }]);
+    await expect(stack.sql(`insert into kwe_delete_requests(proof, case_number, arrived_at, records) values ($1, 'bad-1', now(), '[{"keep": false, "theirs": false}]')`, ["9".repeat(64)])).rejects.toThrow("check constraint");
+  });
+
+  // Astra roll-44 Q04 J01-4
+  it("asks about a form record from the same minute as the request, and says it may have come after", async () => {
+    const who = await person(); const minute = Math.floor((Date.now() - 86_400_000) / 60_000) * 60_000;
+    const near = await enquiry(who.email); await stack.sql("update enquiries set created_at = $2 where id = $1", [near, new Date(minute + 30_000)]);
+    const at = (seconds: string) => talk("prepare", "yes", "yes", "CASE-1", who.email, `${uk(minute)}${seconds}`, "delete");
+    const close = await at(""); expect(close.text).toContain("so close to the request that it may have come after it"); expect(noteOf(close.text)).toMatchObject({ remove: "1" });
+    const before = await at(":43"); expect(before.text).not.toContain("so close to the request"); expect(noteOf(before.text)).toMatchObject({ remove: "1" });
+    expect((await talk("prepare", "yes", "yes", "CASE-1", who.email, `${uk(minute)}:21`)).text).toContain("It arrived after the request");
+  });
+
+  // Astra roll-44 Q04 J01-5
+  it("says when a form we kept has been sent again, instead of counting it as the one we kept", async () => {
+    const who = await person(); await stack.sql("insert into plus_interest (email, consent_text, sender_from, consented_at) values ($1, 'yes', 'x', now() - interval '40 hours')", [who.email]);
+    const { result, text } = await run(who.email, ["keep"], ...sure, async () => { await stack.sql("update plus_interest set consented_at = now() where email = $1", [who.email]); return who.email; });
+    expect(result).toBe("unfinished"); expect(text).toContain("Kept       0 form records"); expect(text).toContain("1 form record on the keep list, sent again since");
+  });
+
+  it("removes the address from Resend's list by its id once the account has gone, and leaves the clean-up a job if that fails", async () => {
+    vi.stubEnv("RESEND_SUPPRESSIONS_KEY", "re_madeup_key"); const real = globalThis.fetch; const asked: string[] = []; let answers: [number, object][] = [];
+    const spy = vi.spyOn(globalThis, "fetch").mockImplementation((async (url: RequestInfo | URL, init?: RequestInit) => {
+      if (!String(url).startsWith("https://api.resend.com/")) return real(url, init);
+      asked.push(`${init?.method} ${String(url).slice(22)}`); const [status, body] = answers.shift()!; return Response.json(body, { status });
+    }) as never);
+    try {
+      const waiting = async () => (await stack.sql("select entry from kwe_suppression_removals")).rows.map((r) => r.entry);
+      const entry = "e169aa45-1ecf-4183-9955-b1499d5701d3"; const who = await person(); const note = await approved(who.email);
+      answers = [[500, {}]]; const down = await remove(who.email, note, ...sure, who.email);
+      expect(down.result).toBe("stopped"); expect(down.text).toContain("Resend couldn't say"); expect(await one("select id from users where id = $1", [who.id])).toBeTruthy();
+      answers = [[200, { object: "suppression", id: entry, email: who.email }], [503, {}]]; asked.length = 0;
+      const done = await remove(who.email, note, ...sure, who.email);
+      expect(done.result).toBe("deleted"); expect(done.text).toContain("still on Resend's list"); expect(await waiting()).toEqual([entry]);
+      expect(asked).toEqual([`GET /suppressions/${encodeURIComponent(who.email)}`, `DELETE /suppressions/${entry}`]);
+      expect(await traces(who.email, who.subject, who.id)).toEqual([]);
+      const second = await person({ joined: false }); const other = await approved(second.email);
+      answers = [[200, { object: "suppression", id: "second-entry-1", email: second.email }], [200, { object: "suppression", id: "second-entry-1", deleted: true }]];
+      const gone = await remove(second.email, other, ...sure, second.email);
+      expect(gone.text).toContain("was on Resend's list and has been removed"); expect(await waiting()).toEqual([entry]);
+    } finally { spy.mockRestore(); await stack.sql("delete from kwe_suppression_removals"); }
   });
 
   // J01-6 and J01-14

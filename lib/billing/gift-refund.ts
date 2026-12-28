@@ -14,9 +14,10 @@ export async function refundGift(config: StripeConfig, payment: string, amount: 
   }
 }
 
-export async function requestGiftRefund(db: SupabaseClient, buyer: string, intent: string, config: StripeConfig) {
+export async function requestGiftRefund(db: SupabaseClient, buyer: string, intent: string, config: StripeConfig, askedAt: Date) {
+  // Judged by when the request reached us, not when the database got to it.
   // The database closes the gift and queues its record together (kws_gift_refund.sql).
-  const { data, error } = await db.rpc("kws_refund_gift", { buyer, intent, mode: config.mode });
+  const { data, error } = await db.rpc("kws_refund_gift", { buyer, intent, mode: config.mode, asked_at: askedAt.toISOString() });
   if (error || !data?.payment || !Number.isSafeInteger(data.amount)) throw new Error("gift_unavailable");
   // Before Stripe: the request stands even if this first try fails.
   sendAcknowledgement(db, `gift:${intent}`);

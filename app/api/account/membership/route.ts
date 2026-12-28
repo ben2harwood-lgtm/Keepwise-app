@@ -29,7 +29,7 @@ export async function POST(request: Request): Promise<Response> {
   if (CHARGES.includes(action) && !paymentsAvailable(requestHost(request))) return new Response("Not found", { status: 404, headers: AUTH_HEADERS });
   const keys = [...form.keys()];
   const shapeOk = form.getAll("action").length === 1 && (["cancel", "resume", "end-now", "pay"].includes(action)
-    ? keys.length === 1
+    ? keys.length === 2 && form.getAll("membership").length === 1
     : action === "upgrade" ? keys.length === 3 && form.has("quote") && form.has(START_NOW_FIELD)
     : action === "refund" && keys.length === 2 && form.getAll("invoice").length === 1);
   if (!shapeOk) return new Response("Invalid request", { status: 400, headers: AUTH_HEADERS });
@@ -44,9 +44,11 @@ export async function POST(request: Request): Promise<Response> {
     }
     const db = getDb();
     if (!db) return back("held");
-    // Ownership comes only from our records for this signed-in adult; the form names nothing else.
+    // Ownership comes only from our records for this signed-in adult. The form only says which membership was on screen.
     const sub = await memberSubscription(db, session.user);
     if (!sub) return back("held");
+    // A page left open from an earlier membership must not cancel, restart or pay for the one bought since.
+    if (form.has("membership") && form.get("membership") !== sub.id) return back(action === "pay" ? "pay-held" : "held");
     if (action === "upgrade") {
       const config = stripeConfig();
       if (!config || session.user.viaHousehold || !session.user.isCurrent || !session.user.hasPaidPurchase) return back("held");
@@ -78,7 +80,7 @@ export async function POST(request: Request): Promise<Response> {
     if (completed === null && action === "cancel") return back("cancelled");
     if (completed !== true) return back("held");
     if (action === "refund" && form.get("invoice") === sub.upgradeInvoice) return back("plus-refund", sub.upgradeInvoice);
-    return back(action === "cancel" ? "cancelled" : action === "refund" ? "refunded" : "ended");
+    return action === "refund" ? back("refunded", form.get("invoice")) : back(action === "cancel" ? "cancelled" : "ended");
   } catch (error) {
     // The same button pressed twice at once: the first press holds the claim. The account page checks Stripe either way.
     if (action === "cancel" && error instanceof Error && error.message === "renewal_claim_unavailable") return back("cancelled");

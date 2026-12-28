@@ -57,13 +57,18 @@ it.each([
   expect(removed.mock.invocationCallOrder[0]).toBeLessThan(reload.mock.invocationCallOrder[0]);
 });
 
-it("asks for a fresh page when the server refuses the check, such as after a new release", async () => {
-  watch(async () => { throw new Error("Server Action was not found on the server"); });
-  window.dispatchEvent(new Event("online"));
-  await settle();
-  expect(reload).toHaveBeenCalledTimes(1);
-  expect(removed).not.toHaveBeenCalled();
-});
+// The server was reached but can't say: that is no word that the adult has lost the page (roll-44 Q03 J01-9).
+it.each([["the account service is down", "Something failed", false], ["a new release no longer knows the question", "Server Action was not found on the server", true]])(
+  "hides a plan opened offline, and keeps what is typed, when %s", async (_, message, stale) => {
+    const offer = vi.fn();
+    stop = watchSession({ owner: "a", backup: "", expires: Date.now() + DAY }, async () => { throw new Error(message); }, reload as () => void,
+      { cover: (hidden) => covered.push(hidden), offer });
+    window.dispatchEvent(new Event("online"));
+    await settle();
+    expect(reload).not.toHaveBeenCalled(); expect(removed).not.toHaveBeenCalled();
+    expect(covered).toEqual([true]); expect(offer).toHaveBeenCalledWith(expect.any(Function), !stale);
+    if (stale) { offer.mock.lastCall![0](); expect(reload).toHaveBeenCalledTimes(1); }
+  });
 
 it("tries again within half a minute when the phone says it is online but nothing gets through", async () => {
   let up = false;
@@ -345,4 +350,46 @@ it("offers a way on, and keeps the page hidden, when the browser stops reading w
   stop = watchSession({ owner: "a", backup: "key", expires: Date.now() + HOUR }, async () => later, reload as () => void, { cover: (hidden) => covered.push(hidden), offer });
   await vi.advanceTimersByTimeAsync(HOUR);
   expect(covered.at(-1)).toBe(true); expect(offer).toHaveBeenLastCalledWith(reload, false);
+});
+
+it("never lets the answer from before they came back uncover the page while the newer question waits (roll-44 Q03 J01-4)", async () => {
+  const answers: ((now: ReturnType<typeof answer> | null) => void)[] = [];
+  watch(vi.fn(() => new Promise<ReturnType<typeof answer> | null>((resolve) => answers.push(resolve))), "key", HOUR);
+  back(); await settle();
+  // Asked before a long sleep, answered after it.
+  vi.setSystemTime(Date.now() + HOUR + 1000);
+  back(); await settle();
+  expect(covered).toEqual([true]);
+  answers[0](answer()); await settle();
+  expect(answers).toHaveLength(2); expect(covered).toEqual([true]);
+  answers[1](answer()); await settle();
+  expect(covered).toEqual([true, false]); expect(reload).not.toHaveBeenCalled();
+});
+it("hides a plan opened offline at its end while the reconnected question hangs (roll-44 Q03 J01-8)", async () => {
+  watch(vi.fn(() => new Promise<null>(() => undefined)), "", 60_000);
+  window.dispatchEvent(new Event("online"));
+  await vi.advanceTimersByTimeAsync(59_999);
+  expect(covered).toEqual([]);
+  await vi.advanceTimersByTimeAsync(1);
+  expect(covered).toEqual([true]);
+});
+it("waits between questions when the app may stay open without an answer (roll-44 Q03 J01-10, Q06 J01-8)", async () => {
+  allowed.mockResolvedValue({ ...answer(), backup: "", expires: Date.now() + 5 * HOUR });
+  const check = vi.fn(offline);
+  watch(check, "key", HOUR);
+  await vi.advanceTimersByTimeAsync(HOUR - 1);
+  // From 45 seconds before the end, no sooner than every 15.
+  expect(check.mock.calls.length).toBeGreaterThan(0); expect(check.mock.calls.length).toBeLessThanOrEqual(3);
+  expect(covered).toEqual([]);
+});
+it("says it is the same adult only when the server does, never on the app's leave to stay open offline (roll-44 Q03 J01-5)", async () => {
+  allowed.mockResolvedValue({ ...answer(), backup: "", expires: Date.now() + 5 * HOUR });
+  let up = false;
+  let ask!: () => Promise<boolean>;
+  const confirmed = vi.fn();
+  stop = watchSession({ owner: "a", backup: "key", expires: Date.now() + HOUR }, async () => { if (!up) throw new TypeError("Load failed"); return answer(); }, reload as () => void,
+    { cover: (hidden) => covered.push(hidden), ask: (now) => { ask = now; }, confirmed });
+  expect(await ask()).toBe(false); expect(confirmed).not.toHaveBeenCalled(); expect(covered).toEqual([]);
+  up = true;
+  expect(await ask()).toBe(true); expect(confirmed).toHaveBeenCalledTimes(1);
 });

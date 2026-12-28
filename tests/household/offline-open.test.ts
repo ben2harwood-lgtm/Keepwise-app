@@ -2,7 +2,7 @@
 // passed, until the window from the last online check ends, and never on a clock wound back past the check.
 import { IDBFactory } from "fake-indexeddb";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { beginSignOut, beginSignOutEverywhere, checkMember, openBrowser, LEAVING_KEY, OFFLINE_KEY, OWNER_KEY, PENDING_KEY, pressRefused, verifyAccount } from "../../lib/household/browser-privacy";
+import { beginSignOut, beginSignOutEverywhere, checkMember, openBrowser, LEAVING_KEY, OFFLINE_KEY, outstanding, OWNER_KEY, PENDING_KEY, pressRefused, verifyAccount } from "../../lib/household/browser-privacy";
 import { OFFLINE_KEPT_WINDOW_MS } from "../../lib/household/offline-window";
 import { updateMember } from "../../lib/member/browser";
 import { MEMBER_KEY } from "../../lib/member/state";
@@ -200,7 +200,8 @@ it("allows offline opening again once Sign out everywhere has failed", async () 
   await openBrowser(async () => adult("a"), choose);
   expect(window.localStorage.getItem(OFFLINE_KEY)).not.toBeNull();
   beginSignOutEverywhere();
-  window.localStorage.setItem(PENDING_KEY, JSON.stringify({ ...JSON.parse(window.localStorage.getItem(PENDING_KEY)!), expires: Date.now() - 1 }));
+  const record = PENDING_KEY + outstanding()[0].press;
+  window.localStorage.setItem(record, JSON.stringify({ ...JSON.parse(window.localStorage.getItem(record)!), expires: Date.now() - 1 }));
   await openBrowser(async () => adult("a"), choose);
   expect(window.localStorage.getItem(OFFLINE_KEY)).not.toBeNull();
 });

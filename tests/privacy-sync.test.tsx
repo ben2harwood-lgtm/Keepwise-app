@@ -82,7 +82,7 @@ describe("privacy notice: household sharing", () => {
     expect(retentionRunning("x".repeat(32), "1")).toBe(true);
     for (const [erase, running] of [["", false], ["1", true]] as const) {
       vi.resetModules(); vi.unstubAllEnvs();
-      vi.stubEnv("RETENTION_JOB_SECRET", "x".repeat(32)); vi.stubEnv("RETENTION_ERASE", erase);
+      vi.stubEnv("RETENTION_TIMER_SECRET", "x".repeat(32)); vi.stubEnv("RETENTION_ERASE", erase);
       const { default: Page } = await import("../app/privacy/page");
       const html = renderToStaticMarkup(await Page());
       expect(html.includes("We remove these unused sign-in records automatically"), erase).toBe(running);

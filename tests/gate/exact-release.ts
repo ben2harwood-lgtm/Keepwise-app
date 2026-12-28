@@ -9,7 +9,7 @@ import { isSalesPath } from "../../lib/release";
 import { gbpPence } from "../../lib/pricing";
 import { auditPage, parsePage } from "../../scripts/content/free-launch-link-audit.mjs";
 import { axeViolations, isMemberRoute, layoutProblems } from "../../scripts/gate/browser.mjs";
-import { memberCookie, SESSION_COOKIE } from "../../scripts/gate/member.mjs";
+import { CURRENT, memberCookie, SESSION_COOKIE, sessionHeader } from "../../scripts/gate/member.mjs";
 import { releaseWalk } from "../../scripts/gate/release";
 import { checkPage } from "../../scripts/gate/rendered-claims.mjs";
 import { CONFIG } from "../../scripts/gate/routes.mjs";
@@ -69,9 +69,9 @@ if (release === "r1") it("matches the signed-in account, receipt and export for 
   const cookie = await memberCookie({ server: base, outboxUrl });
   const page = await browser.newPage({ reducedMotion: "reduce" });
   try {
-    await page.context().addCookies([{ name: SESSION_COOKIE, value: cookie, url: base, secure: true }]);
+    await page.context().addCookies([CURRENT, { name: SESSION_COOKIE, value: cookie }].map(c => ({ ...c, url: base, secure: true })));
     const response = await fetch(base + "/api/account/export", {
-      redirect: "manual", headers: { cookie: SESSION_COOKIE + "=" + cookie },
+      redirect: "manual", headers: { cookie: sessionHeader(cookie) },
     });
     expect(response.status).toBe(200);
     const data = await response.json();
@@ -106,7 +106,7 @@ if (release === "r1") it("matches the signed-in account, receipt and export for 
 if (release === "r0m") it("signs in, redeems an invitation and opens the library without offering a sale", async () => {
   const { appUrl, outboxUrl, supabaseUrl } = read("gate-out/member/member.json");
   const page = await browser.newPage({ reducedMotion: "reduce" });
-  const use = (cookie: string) => page.context().addCookies([{ name: SESSION_COOKIE, value: cookie, url: base, secure: true }]);
+  const use = (cookie: string) => page.context().addCookies([CURRENT, { name: SESSION_COOKIE, value: cookie }].map(c => ({ ...c, url: base, secure: true })));
   const visit = async (path: string) => {
     expect((await page.goto(base + path, { waitUntil: "networkidle" }))?.status()).toBe(200);
     expect(page.url()).toBe(base + path);
@@ -129,7 +129,7 @@ if (release === "r0m") it("signs in, redeems an invitation and opens the library
 
     const code = execFileSync(process.execPath, ["scripts/founding-codes.mjs", "create", "1", "gate"],
       { encoding: "utf8", env: { ...process.env, SUPABASE_URL: supabaseUrl } }).trim();
-    const session = SESSION_COOKIE + "=" + cookie;
+    const session = sessionHeader(cookie);
     expect((await post("/api/billing/founding", { code: "0".repeat(32) }, session)).headers.get("location")).toBe("/founding?result=invalid");
     expect((await post("/api/billing/founding", { code }, session)).headers.get("location")).toBe("/library");
     await visit("/library");
@@ -149,9 +149,10 @@ if (release === "r0m") it("signs in, redeems an invitation and opens the library
     const wrong = await post("/auth/code", { code: "0000000000", next: "/library" }, jar);
     expect(wrong.headers.get("location")).toContain("reason=code-invalid");
     const right = await post("/auth/code", { code: process.env.REVIEWER_CODE!, next: "/library" }, jar);
-    const reviewer = right.headers.getSetCookie().map(line => line.split(";")[0]).find(pair => pair.startsWith(SESSION_COOKIE + "="));
-    expect(reviewer).toBeTruthy();
-    await use(reviewer!.slice(SESSION_COOKIE.length + 1));
+    const reviewer = right.headers.getSetCookie().map(line => line.split(";")[0]).filter(pair => /^kw_adult_(session-|current=)./.test(pair) && !pair.endsWith("="));
+    expect(reviewer).toHaveLength(2);
+    await page.context().clearCookies();
+    await page.context().addCookies(reviewer.map(pair => ({ name: pair.slice(0, pair.indexOf("=")), value: pair.slice(pair.indexOf("=") + 1), url: base, secure: true })));
     expect(await visit("/library")).toContain("This account has no membership yet.");
   } finally {
     await page.close();

@@ -30,7 +30,7 @@ const TOKEN = `header.${Buffer.from(JSON.stringify({ exp: NOW / 1000 + 3600 })).
 function post(path: string, body = "", origin: string | null = ORIGIN) {
   return new NextRequest(`${ORIGIN}${path}`, { method: "POST", headers: {
     "content-type": "application/x-www-form-urlencoded", ...(origin ? { origin } : {}),
-    cookie: `${HERE.session}=${TOKEN}`,
+    cookie: `${HERE.current}; ${HERE.session}=${TOKEN}`,
   }, body });
 }
 function link(cookie = NONCE, state = NONCE, extra = "", email: string | null = "adult@example.test") {
@@ -279,6 +279,15 @@ describe("emailed code typed in the browser that asked (cross-device sign-in)", 
   });
 });
 
+it("keeps the waiting browser when the provider says yes but sends no sign-in (roll-44 Q02 J01-3)", async () => {
+  for (const data of [{}, { session: null }, { session: {} }, { session: { access_token: 7 } }]) {
+    mocks.verifyOtp.mockResolvedValue({ data, error: null });
+    for (const response of [await callback(link()), await typeCode(codePost("code=123456"))]) {
+      expect(reasonOf(response)).toBe("unavailable");
+      expect(response.headers.get("set-cookie")).toBeNull();
+    }
+  }
+});
 it("drops the previous adult's erasure receipt on both successful sign-in paths", async () => {
   for (const response of [await callback(link()), await typeCode(codePost("code=123456"))]) {
     expect(setBy(response, "session")?.value).toBe(TOKEN);
@@ -293,7 +302,7 @@ describe("sign out", () => {
   });
   it("clears this browser even if provider revocation fails", async () => {
     mocks.revokeProviderSession.mockRejectedValue(new Error("private provider details"));
-    const carried = `${HERE.session}=${TOKEN}; ${ERASURE_COOKIE}=${"e".repeat(64)}; ${FLOW_COOKIE}=${NONCE}`;
+    const carried = `${HERE.current}; ${HERE.session}=${TOKEN}; ${ERASURE_COOKIE}=${"e".repeat(64)}; ${FLOW_COOKIE}=${NONCE}`;
     const response = await signOut(new NextRequest(`${ORIGIN}/auth/sign-out`, { method: "POST", body: OWNER, headers: { origin: ORIGIN, "content-type": "application/x-www-form-urlencoded", cookie: carried } }));
     expect(response.cookies.get(ERASURE_COOKIE)).toMatchObject({ value: "", maxAge: 0, path: "/" });
     expect(response.status).toBe(303);
@@ -349,9 +358,29 @@ describe("sign out", () => {
     expect(done.headers.get("location")).toBe(`${ORIGIN}/sign-in?signed_out=1`);
     expect(setBy(done, "session")?.value).toBe("");
   });
+  it("shows the second button for a guess even when the choices saved here are the same adult's, and lets it clear them (roll-44 Q03 J01-2)", async () => {
+    const press = "c".repeat(32);
+    const asked = await signOut(post("/auth/sign-out", `${OWNER}&guess=1&press=${press}`));
+    expect(asked.status).toBe(200); expect(asked.headers.get("set-cookie")).toBeNull();
+    // Its own form must carry the site's address, which "no-referrer" would replace with "null" (roll-44 Q03 J01-1).
+    expect(asked.headers.get("referrer-policy")).toBe("same-origin");
+    const page = await asked.text();
+    expect(page).toContain(`name="owner" value="${adultTag("app-adult")}"`); expect(page).toContain(`name="press" value="${press}"`);
+    expect(mocks.revokeProviderSession).not.toHaveBeenCalled();
+    expect((await signOut(post("/auth/sign-out", `${OWNER}&press=${press}`))).headers.get("location")).toContain(`&press=${press}&adult=`);
+    // Another adult's saved choices: the second press signs out and carries nothing that clears them.
+    const other = await (await signOut(post("/auth/sign-out", `owner=${encodeURIComponent(adultTag("app-other"))}&guess=1&press=${press}`))).text();
+    expect(other).toContain(`value="${HERE.id}"`); expect(other).not.toContain(press);
+  });
+  it("never repeats a guessed name as the one who signed out when nobody was signed in (roll-44 Q03 J01-2)", async () => {
+    const press = "c".repeat(32);
+    const nobody = (body: string) => signOut(new NextRequest(`${ORIGIN}/auth/sign-out`, { method: "POST", body, headers: { origin: ORIGIN, "content-type": "application/x-www-form-urlencoded" } }));
+    expect((await nobody(`${OWNER}&guess=1&press=${press}`)).headers.get("location")).toBe(`${ORIGIN}/sign-in?signed_out=1&press=${press}&nobody=1`);
+    expect((await nobody(`owner=${encodeURIComponent('"><script>')}&press=${press}`)).headers.get("location")).toBe(`${ORIGIN}/sign-in?signed_out=1&press=${press}`);
+  });
   describe("after the hour is over, with only the renewal cookie left", () => {
     const FRESH = `header.${Buffer.from(JSON.stringify({ exp: NOW / 1000 + 3600, amr: [{ method: "otp", timestamp: NOW / 1000 - 7200 }] })).toString("base64url")}.signature`;
-    const kept = (path: string) => new NextRequest(`${ORIGIN}${path}`, { method: "POST", body: OWNER, headers: { origin: ORIGIN, "content-type": "application/x-www-form-urlencoded", cookie: `${HERE.renew}=${"0123456789abcdef".repeat(2)}.renew-token; ${HERE.kept}=${"0123456789abcdef".repeat(2)}` } });
+    const kept = (path: string) => new NextRequest(`${ORIGIN}${path}`, { method: "POST", body: OWNER, headers: { origin: ORIGIN, "content-type": "application/x-www-form-urlencoded", cookie: `${HERE.current}; ${HERE.renew}=${"0123456789abcdef".repeat(2)}.renew-token; ${HERE.kept}=${"0123456789abcdef".repeat(2)}` } });
     const provider = (status: number) => vi.stubGlobal("fetch", vi.fn(async () =>
       new Response(JSON.stringify({ access_token: FRESH, refresh_token: "next-renew-token" }), { status })));
     beforeEach(() => { vi.stubEnv("SUPABASE_URL", "https://supabase.example"); vi.stubEnv("SUPABASE_ANON_KEY", "sb_publishable_synthetic"); });

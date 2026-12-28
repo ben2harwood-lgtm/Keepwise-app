@@ -37,7 +37,7 @@ const arrive = (response: NextResponse) => {
 let answerRenewal: () => void;
 let asked: string[];
 beforeEach(() => {
-  jar.clear(); asked = [];
+  jar.clear(); asked = []; jar.set("kw_adult_current", HERE.mark);
   for (const [name, value] of [["APP_URL", APP], ["SUPABASE_URL", "https://supabase.example"], ["SUPABASE_ANON_KEY", "sb_publishable_synthetic"],
     ["SUPABASE_SERVICE_ROLE_KEY", "sb_secret_synthetic"], ["KEEPWISE_RELEASE", "r1"]]) vi.stubEnv(name, value);
   const slow = new Promise<void>(resolve => { answerRenewal = resolve; });
@@ -61,7 +61,7 @@ async function crossSignOut() {
   expect(signedOut.headers.get("location")).toBe(`${APP}/sign-in?signed_out=1`);
   expect(asked.some(url => url.includes("/logout"))).toBe(true);
   arrive(signedOut);
-  expect(jar.size).toBe(0);
+  expect([...jar.keys()]).toEqual(["kw_adult_current"]);
   answerRenewal();
   arrive(await background);
   // The late answer does put a working session back. That is the whole problem.
@@ -75,13 +75,13 @@ it("stays signed out when a background renewal is answered after a sign-out the 
   expect(await browserSession()).toBeNull();
   expect(asked).toEqual([]);
   arrive(await middleware(send("/account")));
-  expect(jar.size).toBe(0); expect(asked).toEqual([]);
+  expect([...jar.keys()]).toEqual(["kw_adult_current"]); expect(asked).toEqual([]);
 });
 it("ends the late sign-in at the provider when the adult signs out again", async () => {
   await crossSignOut();
   asked = [];
   arrive(await signOut(send("/auth/sign-out", "POST")));
-  expect(asked.some(url => url.includes("/logout"))).toBe(true); expect(jar.size).toBe(0);
+  expect(asked.some(url => url.includes("/logout"))).toBe(true); expect([...jar.keys()]).toEqual(["kw_adult_current"]);
 });
 it("still renews and reads a sign-in nobody ended", async () => {
   answerRenewal();
@@ -97,23 +97,23 @@ it.each(["sign-out", "a renewal", "a refused renewal"])("never touches a sign-in
   if (what === "sign-out") {
     jar.set(HERE.session, token(now() + 3600));
     const late = await signOut(send("/auth/sign-out", "POST"));
-    jar.clear(); jar.set(B.session, token(now() + 3600));
+    jar.clear(); jar.set("kw_adult_current", B.mark); jar.set(B.session, token(now() + 3600));
     arrive(late);
   } else {
     if (what === "a refused renewal") vi.stubGlobal("fetch", vi.fn(async () => Response.json({ error_code: "session_not_found" }, { status: 400 })));
     else answerRenewal();
     const late = await middleware(send("/library"));
-    jar.clear(); jar.set(B.session, token(now() + 3600));
+    jar.clear(); jar.set("kw_adult_current", B.mark); jar.set(B.session, token(now() + 3600));
     arrive(late);
   }
   expect(jar.has(B.session)).toBe(true);
   expect(signInHere({ getAll: () => [...jar].map(([name, value]) => ({ name, value })) })?.id).toBe(B.id);
 });
 it("signs nobody out for a page made for someone else, even with the provider down, and asks when the page can't say (Q12 J01-2)", async () => {
-  jar.clear(); jar.set(B.session, token(now() + 3600));
+  jar.clear(); jar.set("kw_adult_current", B.mark); jar.set(B.session, token(now() + 3600));
   const other = await signOut(send("/auth/sign-out", "POST"));
   expect(other.headers.get("location")).toBe(`${APP}/sign-in`);
-  const unnamed = await signOut(new NextRequest(`${APP}/auth/sign-out`, { method: "POST", headers: { origin: APP, cookie: `${B.session}=${jar.get(B.session)}` } }));
+  const unnamed = await signOut(new NextRequest(`${APP}/auth/sign-out`, { method: "POST", headers: { origin: APP, cookie: `${B.current}; ${B.session}=${jar.get(B.session)}` } }));
   expect(unnamed.status).toBe(200); expect(await unnamed.text()).toContain(`name="owner" value="${B.id}"`);
   for (const answer of [other, unnamed]) expect(answer.headers.get("set-cookie")).toBeNull();
   expect(asked).toEqual([]);

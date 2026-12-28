@@ -52,7 +52,7 @@ it("never says from the address alone that every device is signed out (A05 J03-1
 it("never says signed out while a kept sign-in could still open this browser again", async () => {
   session.mockResolvedValue({ status: "absent", user: null });
   const mark = "0123456789abcdef".repeat(2);
-  jar.set(HERE.renew, { value: `${mark}.renew-token` }); jar.set(HERE.kept, { value: mark });
+  jar.set("kw_adult_current", { value: HERE.mark }); jar.set(HERE.renew, { value: `${mark}.renew-token` }); jar.set(HERE.kept, { value: mark });
   const checked = async (signed_out: string) => renderToStaticMarkup(<SignOutState.Provider value={{ checked: true }}>{await SignInPage({ searchParams: Promise.resolve({ signed_out }) })}</SignOutState.Provider>);
   for (const signed_out of ["1", "everywhere"]) expect(await checked(signed_out)).not.toContain("You are signed out");
   jar.delete(HERE.kept); // Signed out here since: the old renewal cookie can do nothing.

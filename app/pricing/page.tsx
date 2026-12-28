@@ -12,7 +12,7 @@ import { BuyBox } from "../../components/BuyBox";
 import { getCurrentUser } from "../../lib/access";
 import { lockedMembership } from "../../lib/billing/standing";
 import { checkoutPath, firstRenewalDate } from "../../lib/checkout";
-import { MONTHLY_REMINDERS, YEARLY_REMINDERS } from "../../lib/notices/schedule";
+import { monthlyReminders, priceLine, yearlyReminders } from "../../lib/notices/schedule";
 import { supplyLimits } from "../../lib/legal";
 import { annualComparison, annualSaving, comparison, offer, paymentTerms, plusBenefits, pricingComparisonEnabled } from "../../lib/offer";
 import { gbpPence, isOfferedPlan, plans, type Plan } from "../../lib/pricing";
@@ -21,7 +21,7 @@ import { gbpPence, isOfferedPlan, plans, type Plan } from "../../lib/pricing";
 export const dynamic = "force-dynamic";
 
 export function generateMetadata(): Metadata {
-  return { title: "Pricing", description: offer.priceLine };
+  return { title: "Pricing", description: priceLine() };
 }
 
 function Membership({ plus = false, development = false, now, canBuy }: {
@@ -50,9 +50,9 @@ function Membership({ plus = false, development = false, now, canBuy }: {
           <p><strong className="block">{comparison.year} {gbpPence(pence)}</strong> {comparison.yearLength}</p>
         </>
       ) : <p><strong>Yearly plan.</strong> {offer.startLine}</p>}
-      <p>If you pay yearly today (UK time), your plan renews automatically on {firstRenewalDate(now)} at {gbpPence(pence)} a year unless you cancel. {YEARLY_REMINDERS}</p>
+      <p>If you pay yearly today (UK time), your plan renews automatically on {firstRenewalDate(now)} at {gbpPence(pence)} a year unless you cancel. {yearlyReminders()}</p>
       {compare && !plus && <p><strong className="block">{comparison.month} {monthPrice}</strong> {comparison.monthLength}</p>}
-      {!plus && <p>If you pay monthly today (UK time), your plan renews automatically on {firstRenewalDate(now, "month")} at {monthPrice} a month unless you cancel. {MONTHLY_REMINDERS}</p>}
+      {!plus && <p>If you pay monthly today (UK time), your plan renews automatically on {firstRenewalDate(now, "month")} at {monthPrice} a month unless you cancel. {monthlyReminders()}</p>}
       <p>{paymentTerms}{compare && ` ${comparison.rights}`}</p>
       <PurchaseNotes surface="/pricing" />
       {canBuy && <BuyBox sales withFree={false} choices={choices} />}

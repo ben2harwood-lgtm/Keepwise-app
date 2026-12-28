@@ -19,11 +19,12 @@ function fakeDb(recheck: { user_id: string; email: string; key: string }[], used
   const calls: { name: string; args: Record<string, unknown> }[] = [];
   let ids = 0;
   const db = {
-    from: () => ({ select: () => ({ gte: () => ({ count: used, error: null }) }) }),
+    from: () => ({ select: () => ({ eq: () => ({ count: used, error: null }) }) }),
     rpc: async (name: string, args: Record<string, unknown>) => {
       calls.push({ name, args });
+      if (name === "kwn_not_ready") return { data: [], error: null };
       if (name === "kwn_due_recheck") return { data: recheck, error: null };
-      if (name === "kwn_claim") return { data: [{ id: `claim-${++ids}`, attempt: 1, basis_at: NOW.toISOString() }], error: null };
+      if (name === "kwn_claim") return { data: [{ id: `claim-${++ids}`, claim: "try-1", basis_at: args.at, words: args.new_words }], error: null };
       if (name === "kwn_finish") return { data: true, error: null };
       if (["kwn_due_confirmations", "kwn_due_gift_confirmations", "kwn_due_acks", "kwn_due_renewals", "kwn_due_cooling_off", "kwn_due_optin", "kwn_renewal_support"].includes(name)) {
         return { data: [], error: null };
@@ -71,10 +72,10 @@ describe("yearly re-check email", () => {
     expect(sent[0].text).toContain(`https://keepwise.uk/emails/unsubscribe?${unsubscribeQuery(USER, "recheck", { NOTICES_TOKEN_SECRET: SECRET })}`);
   });
 
-  it("goes after every other email and counts against the shared daily cap", async () => {
+  it("goes after every other email and counts against the shared daily cap, half of which optional emails leave alone", async () => {
     const { db } = fakeDb([row, { ...row, key: `${USER}:x` }]);
     const { sent, sender } = outbox();
-    const report = await runNotices(db, sender, { origin: "https://keepwise.uk", now: NOW, dryRun: false, env: ON, cap: 1 });
+    const report = await runNotices(db, sender, { origin: "https://keepwise.uk", now: NOW, dryRun: false, env: ON, cap: 2 });
     expect(sent).toHaveLength(1);
     expect(report.backlog.recheck).toBe(1);
     expect(report.skipped.capped).toBe(1);

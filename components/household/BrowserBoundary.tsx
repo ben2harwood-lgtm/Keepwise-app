@@ -2,9 +2,9 @@
 
 import React, { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { SignOutState, StillSignedIn, saysStillSignedIn, type SignOut } from "./ClearSavedChoices";
+import { ClearsField, SignOutState, StillSignedIn, saysStillSignedIn, type SignOut } from "./ClearSavedChoices";
 import { CheckedAdult } from "./AdultPage";
-import { answersPress, ASK_MS, beginLeaving, CHECK_MS, beginSignOut, beginSignOutEverywhere, inTime, lockBrowser, openBrowser, OWNER_KEY, PENDING_KEY, PENDING_MS, pressRefused, signedOutHere, signOutClears, type CheckSession, type Choice } from "../../lib/household/browser-privacy";
+import { answersPress, ASK_MS, beginClear, beginLeaving, CHECK_MS, beginSignOut, beginSignOutEverywhere, inTime, lockBrowser, openBrowser, outstanding, OWNER_KEY, PENDING_KEY, PENDING_MS, pressRefused, signedOutHere, signOutClears, type CheckSession, type Choice } from "../../lib/household/browser-privacy";
 import { trustServerTime } from "../../lib/household/server-day";
 import { watchSession } from "../../lib/household/session-watch";
 import type { GateWords } from "../../lib/household/gate-words";
@@ -79,6 +79,8 @@ export function BrowserGate({ children, checkAction, words }: Props) {
     check.current = checkAction;
     void askNow.current?.();
   }, [checkAction]);
+  // Those waiting to hear that it is still the same adult (AdultPage.tsx).
+  const hearing = useRef(new Set<() => void>());
   // "leaving": sign-out or deletion was pressed here, so nothing private shows while the answer is on its way.
   const [state, setState] = useState<"checking" | "ready" | "blocked" | "expired" | "leaving">("checking");
   const [signOut, setSignOut] = useState<SignOut>({});
@@ -122,7 +124,8 @@ export function BrowserGate({ children, checkAction, words }: Props) {
       if (event.defaultPrevented || !(event.target instanceof HTMLFormElement)) return;
       const action = event.target.getAttribute("action");
       const deleting = action === "/auth/delete-account" && new FormData(event.target, event.submitter).get("confirm") === "delete";
-      const begin = deleting ? beginLeaving : action === "/auth/sign-out" ? beginSignOut : action === "/auth/sign-out-everywhere" ? beginSignOutEverywhere : null;
+      const known = event.target.querySelector<HTMLInputElement>("input[name=owner]")?.value || opened?.owner || page;
+      const begin = deleting ? beginLeaving : action === "/auth/sign-out" ? !known && new FormData(event.target).has("clear") ? beginClear : beginSignOut : action === "/auth/sign-out-everywhere" ? beginSignOutEverywhere : null;
       if (!begin) return;
       // The server compares the adult with whoever is signed in by now, and repeats the press only when it has done what
       // was asked, so only this press is ever taken as confirmed. A page made for an adult carries their name already.
@@ -132,11 +135,11 @@ export function BrowserGate({ children, checkAction, words }: Props) {
         Object.assign(field, { type: "hidden", name, value });
         form.append(field);
       };
-      const known = form.querySelector<HTMLInputElement>("input[name=owner]")?.value || opened?.owner || page;
       const { press, adult } = begin(known);
       send("press", press);
       // Nobody has been named yet, so this is only whose choices are saved here. The adult signed in may be another one.
-      if (adult && !known) send("guess", "1");
+      // Only a plain sign-out is told: the others compare the name with the account themselves (roll-44 Q03 J01-6).
+      if (adult && !known && action === "/auth/sign-out") send("guess", "1");
       if (adult) send("owner", adult);
       leaving = true;
       unwatch?.();
@@ -174,12 +177,31 @@ export function BrowserGate({ children, checkAction, words }: Props) {
     /** Lets the page go, only for the adult it was made for. */
     function show(adult: string | null, signOutState: SignOut) {
       page = madeFor() ?? page;
+      if (!adult) askNow.current = stillNobody;
       if (page !== undefined && page !== (adult ?? "")) return wrong();
       found.current = { ...signOutState, checked: true };
-      setChecked({ adult, first: page, wrong, confirm: () => askNow.current?.() ?? Promise.resolve(true) });
+      setChecked({ adult, first: page, wrong, confirm: () => askNow.current?.() ?? Promise.resolve(false),
+        answered: (heard) => { hearing.current.add(heard); return () => { hearing.current.delete(heard); }; } });
       release();
       setState("ready");
     }
+    /**
+     * A page for nobody has no sign-in to watch, so it asks the server itself when a refresh brings something new. Someone
+     * may have signed in here since (roll-44 Q03 J01-5).
+     */
+    let asking: Promise<boolean> | undefined;
+    const stillNobody = () => asking ??= (async () => {
+      for (const pause of [0, 2_000, 5_000]) {
+        if (pause) await new Promise<void>((resolve) => later(resolve, pause));
+        if (gone || leaving) return false;
+        const now = await inTime(() => check.current())().catch(() => undefined);
+        if (gone || leaving) return false;
+        if (now) { reload(); return false; }
+        if (now === null) return true;
+      }
+      offerAgain("other", { again: () => window.location.reload(), kept: false });
+      return false;
+    })().finally(() => { asking = undefined; });
     /** Another tab is signing out or deleting the account. Hide this page until the server's answer is clear. */
     function wait(started: number) {
       cover("other", true);
@@ -195,10 +217,11 @@ export function BrowserGate({ children, checkAction, words }: Props) {
       const now = await inTime(() => check.current())().catch(() => undefined);
       if (gone || leaving) return;
       const over = Date.now() - started >= PENDING_MS;
-      const refused = window.localStorage.getItem(PENDING_KEY) === null;
+      const pending = outstanding().length > 0;
       if (now === null) return reload();
       if (signedOutHere()) { if (over) reload(); else wait(started); return; }
-      if (!over && !(now && refused)) return wait(started);
+      // Each press lapses by itself, so this ends even if one is never answered.
+      if (pending || (!over && !now)) return wait(started);
       // No answer at all: the page stays hidden, with a way to ask again.
       if (!now) return offerAgain("other", { again: () => ask(started), kept: true });
       // Refused or failed. Only the same adult's page, never locked, comes back, with what was typed here.
@@ -220,7 +243,7 @@ export function BrowserGate({ children, checkAction, words }: Props) {
         lockBrowser();
         if (!waiting) wait(Date.now());
       } else if (event.key === OWNER_KEY || event.key === null) reload();
-      else if (event.key === PENDING_KEY && event.newValue && !waiting) wait(Date.now());
+      else if (event.key.startsWith(PENDING_KEY) && event.newValue && !waiting) wait(Date.now());
     }
     async function enter() {
       if (gone) return;
@@ -238,6 +261,7 @@ export function BrowserGate({ children, checkAction, words }: Props) {
         unwatch = watchSession(account, checkNow, reload, {
           cover: (covered) => cover("time", covered),
           offer: (again, kept = true) => offerAgain("time", again ? { again, kept } : undefined), ending: setEnding, ask: (now) => { askNow.current = now; },
+          confirmed: () => { for (const heard of [...hearing.current]) heard(); },
         });
       };
       if (WITHOUT_STORAGE.includes(pathname) && storageBlocked()) {
@@ -247,7 +271,7 @@ export function BrowserGate({ children, checkAction, words }: Props) {
         return show(account?.owner ?? null, { signedIn: !!account });
       }
       // Where the server sends a browser once it has done what was asked, repeating the press and the adult.
-      const answers = (type: Parameters<typeof answersPress>[0]) => answersPress(type, params.get("press"), params.get("adult"));
+      const answers = (type: Parameters<typeof answersPress>[0]) => answersPress(type, params.get("press"), params.get("adult"), params.get("nobody") === "1");
       const everywhere = pathname === "/sign-in" && params.get("signed_out") === "everywhere" && answers("everywhere");
       const left = everywhere || (pathname === "/sign-in" && params.get("signed_out") === "1" && answers("sign-out")) ||
         (pathname === "/account/delete" && params.get("state") === "done" && answers("delete"));
@@ -341,6 +365,7 @@ export function Blocked({ words = {}, again = () => window.location.reload(), ke
     {words.local && <p>{words.local}</p>}
     <form action="/auth/sign-out" method="post">
       {/* There is no way to download a copy from here, so the button says when signing out clears this browser. */}
+      {signOutClears() && <ClearsField />}
       <button className="button button-secondary" type="submit">{signOutClears() ? "Sign out and clear saved choices" : "Sign out"}</button>
     </form>
     {!failed && <SignOutEverywhere kind="secondary" />}

@@ -136,7 +136,9 @@ const pastDay = (value: string) => /^\d{4}-\d{2}-\d{2}$/.test(value) && new Date
   && new Date(`${value}T00:00:00Z`).toISOString().startsWith(value) && Date.now() - new Date(`${value}T00:00:00Z`).getTime() <= RECHECK_DAYS * 86_400_000;
 const blank = (value: unknown) => value == null || (typeof value === "string" && !value.trim());
 function valid(record: PrivacyVerification, field: string): boolean {
-  const value = read(record, field);
+  const written = read(record, field);
+  // A line break is only a space, so it can't cut a sentence in two (Astra roll-44 Q05 J01-11).
+  const value = typeof written === "string" ? written.replace(/\s+/g, " ") : written;
   if (field.endsWith("Days")) return Number.isSafeInteger(value) && (value as number) > 0 && (FIXED_DAYS[field] ?? value) === value;
   if (/checkedOn$/i.test(field)) return typeof value === "string" && pastDay(value);
   if (typeof value !== "string" || blank(value) || UNFINISHED.test(value)) return false;

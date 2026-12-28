@@ -12,8 +12,8 @@ import { deletionRuns } from "../../lib/billing/retention-run";
 import { companyIntro, legal, noticesReady, libraryRequirements, noticeDetails, paymentMethod, sharingOn, supplyLimits, syncLive } from "../../lib/legal";
 import { CANCEL_NOTICE, firstRenewalDate, MINIMUM_COMMITMENT, PRICE_CHANGES, SUBSCRIPTION_BILLING_READY } from "../../lib/checkout";
 import { foundingDisclosed, foundingTerms } from "../../lib/billing/founding";
-import { GIFT_REFUNDS, GIFT_TERMS } from "../../lib/billing/gift";
-import { MONTHLY_REMINDERS, YEARLY_REMINDERS } from "../../lib/notices/schedule";
+import { giftRefunds, GIFT_TERMS } from "../../lib/billing/gift";
+import { monthlyReminders, yearlyReminders } from "../../lib/notices/schedule";
 import { membershipStart, planPrices, MONTHLY_BILLING } from "../../lib/offer";
 import { isOfferedPlan } from "../../lib/pricing";
 
@@ -147,11 +147,11 @@ function MembershipTerms({ identity, email }: { identity: string; email: string 
         {SUBSCRIPTION_BILLING_READY && <p><strong>Gift membership.</strong> {GIFT_TERMS}</p>}
         <p>{SUBSCRIPTION_BILLING_READY && <strong>Family and Family Plus. </strong>}{membershipStart} Your membership then renews automatically for another year or month on your chosen plan, and the renewal price is taken on the renewal date, unless you cancel before then.</p>
         <p>For example, if you pay yearly on 18 December 2026, your first renewal is on {firstRenewalDate(new Date("2026-12-18T12:00:00Z"))}. If you pay on 8 January 2027, it is on {firstRenewalDate(new Date("2027-01-08T12:00:00Z"))}.</p>
-        <p>{YEARLY_REMINDERS} On the monthly plan, {MONTHLY_REMINDERS.replace("We", "we")} You can cancel at any time from your account page in one step. Your membership then runs to the end of the period you have paid for and is not renewed.</p>
+        <p>{yearlyReminders()} On the monthly plan, {monthlyReminders().replace("We", "we")} You can cancel at any time from your account page in one step. Your membership then runs to the end of the period you have paid for and is not renewed.</p>
       </section>
       <section id="cancelling">
         <h2>6. Cancelling and refunds.</h2>
-        {SUBSCRIPTION_BILLING_READY && <p><strong>Gift refunds.</strong> {GIFT_REFUNDS}</p>}
+        {SUBSCRIPTION_BILLING_READY && <p><strong>Gift refunds.</strong> {giftRefunds()}</p>}
         <p>{SUBSCRIPTION_BILLING_READY && <strong>Family and Family Plus. </strong>}You can cancel within 14 days without giving any reason. The 14 days end at the end of the 14th day after the day you pay, UK time, or at the end of the next working day if that day is a weekend or a bank holiday anywhere in the UK: if you pay on 3 December 2026, you can cancel until the end of 17 December; if you pay on 11 December 2026, until the end of 29 December; if you pay on 18 December 2026, until the end of 5 January 2027. At checkout you ask us to start your membership straight away, so it opens during those 14 days. If you buy before 1 January 2027, you also acknowledge that once the library and downloads open, the law&apos;s right to cancel does not apply to that digital content. If you buy on or after 1 January 2027, you keep your legal right to cancel within the 14 days for the whole membership. Either way, our own promise applies: if you cancel in time, we refund the whole payment, with nothing taken off for the days you have used it, and your membership ends straight away. To cancel, choose &quot;Refund this payment&quot; next to the payment on your account page, or tell us clearly that you want to cancel{contact && `, ${contact}`}. You can use the model cancellation form below, but you don&apos;t have to. You only need to send your message before the 14 days end. We promise the same for every monthly or yearly renewal payment: cancel by the end of the 14th day after the day it is taken and we refund that renewal in full, and your membership ends. If you bought your membership on or after 1 January 2027, the law also gives you a right to cancel within 14 days after each yearly renewal (to the end of the 14th day after the renewal day) without giving a reason; under that right a refund can be reduced for the days you have used, but our promise gives you the whole renewal payment back. If we are late sending you the cancellation details for a payment, you have longer to cancel it, as the law says. These are on top of your legal rights in section 13.</p>
         <p id="cancellation-form">Model cancellation form. To {[identity, email].filter(Boolean).join(", ") || "______"}: I hereby give notice that I cancel my contract for the supply of the following service: {brand.name} membership. Ordered on: ______. Name: ______. Address: ______. Signature (only if you send this form on paper): ______. Date: ______.</p>
       </section>

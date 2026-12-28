@@ -90,7 +90,7 @@ async function membershipAction(request, appUrl, form, result) {
   const response = await request.post(`${appUrl}/api/account/membership`, {
     headers: { Origin: appUrl }, form, maxRedirects: 0,
   });
-  check(response.status() === 303 && response.headers().location === `/account?result=${result}`,
+  check(response.status() === 303 && response.headers().location === `/account?result=${result}${form.action === "refund" ? `&invoice=${encodeURIComponent(form.invoice)}` : ""}`,
     "the account did not accept the membership request");
 }
 
@@ -293,7 +293,7 @@ async function clockJourney(page, request, settings, cohort) {
     isRunningSubscriptionStatus(provider.status) && provider.cancel_at_period_end === false &&
     provider.items?.data?.[0]?.current_period_end === due, "membership does not match the test-clock ledger");
   const advance = await bindClock(page, settings, provider, start.getTime() / 1000);
-  const action = (action, result) => membershipAction(request, settings.appUrl, { action }, result);
+  const action = (action, result) => membershipAction(request, settings.appUrl, { action, membership: sub.id }, result);
   async function access(open) {
     const url = `${settings.appUrl}/library`;
     const response = await page.goto(url + "/first-phone");

@@ -24,7 +24,7 @@ import { POST as buy } from "../app/api/billing/checkout/route";
 import { POST as manage } from "../app/api/account/membership/route";
 import { paymentsAvailable } from "../lib/billing/available";
 import { unsubscribeQuery, type OptInKind } from "../lib/notices/tokens";
-import { checkoutOpenNow, startNowWording } from "../lib/checkout";
+import { buyerTag, checkoutOpenNow, startNowWording } from "../lib/checkout";
 
 // These tests are about sales. tests/opening-holds.test.ts covers corrections that still wait.
 vi.mock("../lib/opening-holds", async original => ({ ...(await original<object>()), correctionsHeld: () => [], codeWordWaits: () => false }));
@@ -56,6 +56,7 @@ describe("test keys", () => {
     ["the www address is asked for", {}, "www.keepwise.uk"],
     ["the address is unknown", { APP_URL: "", NEXT_PUBLIC_APP_URL: "https://keepwise.test" }, "keepwise.test"],
     ["the address is not a plain origin", { APP_URL: "https://keepwise.test/shop" }, "keepwise.test"],
+    ["there is no price to sell at", { STRIPE_PRICE_SYSTEM: "" }, "keepwise.test"],
     ["the sender is missing", { NOTICES_SENDER: "" }, "keepwise.test"],
   ])("take nothing when %s", async (_, env, host) => {
     for (const [key, value] of Object.entries(env)) vi.stubEnv(key, value);
@@ -63,7 +64,7 @@ describe("test keys", () => {
     expect(paymentsAvailable(host)).toBeNull();
     const html = await checkout();
     expect(html).toContain(CLOSED); expect(html).not.toContain("<form");
-    const bought = await post(buy, "/api/billing/checkout", { tier: "system", plan: "family-year", interval: "year", start_now: startNowWording().version }, host ?? undefined);
+    const bought = await post(buy, "/api/billing/checkout", { tier: "system", plan: "family-year", interval: "year", start_now: startNowWording().version, buyer: buyerTag("system", { id: "adult", email: "a@example.test", hasPaidPurchase: false, isCurrent: false, isAdmin: false }) }, host ?? undefined);
     expect([403, 303]).toContain(bought.status);
     if (bought.status === 303) expect(bought.headers.get("location")).toBe("/checkout/system?refused=1");
     for (const action of ["pay", "upgrade", "resume"]) expect([403, 404]).toContain((await post(manage, "/api/account/membership", { action }, host ?? undefined)).status);
@@ -86,6 +87,9 @@ describe("pay, resume and upgrade share one rule in every release", () => {
     vi.stubEnv("KEEPWISE_RELEASE", release); vi.stubEnv("KEEPWISE_HOLDING", holding ? "1" : "off"); vi.stubEnv("KEEPWISE_READY", "1"); vi.stubEnv("BILLING_MODE", mode);
     if (mode === "live") for (const [key, value] of Object.entries({ APP_URL: "https://keepwise.uk", STRIPE_SECRET_KEY: "sk_live_fixture" })) vi.stubEnv(key, value);
     f.ready = ready; f.host = mode === "live" ? "keepwise.uk" : "keepwise.test";
+    // Real money also waits for the wording the law asks for in our emails.
+    if (mode === "live") expect(paymentsAvailable(f.host)).toBeNull();
+    f.approved = true;
     const open = release === "r1" && !holding && (mode === "test" || ready);
     expect(!!paymentsAvailable(f.host)).toBe(open);
     const send = async (action: string) => (await post(manage, "/api/account/membership", { action, quote: "q", start_now: "1" }, f.host!)).status;

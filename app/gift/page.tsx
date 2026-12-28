@@ -5,23 +5,26 @@ import { redirect } from "next/navigation";
 import { SiteFooter } from "../../components/SiteFooter";
 import { SiteHeader } from "../../components/SiteHeader";
 import { getAdultSession } from "../../lib/auth/session";
-import { stripeConfig, stripePriceId } from "../../lib/billing/fulfilment";
-import { buyerGifts, GIFT_REFUNDS, GIFT_TERMS, giftWording, type Gift } from "../../lib/billing/gift";
-import { checkoutConfig, checkoutOpenNow, START_NOW_DECEMBER, START_NOW_FIELD, startNowWording, SUBSCRIPTION_BILLING_READY } from "../../lib/checkout";
+import { giftSalesHere } from "../../lib/billing/available";
+import { stripeConfig } from "../../lib/billing/fulfilment";
+import { buyerGifts, GIFT_DELIVERY, GIFT_OFFER, GIFT_TERMS, giftCopyDay, giftCopyDays, giftRefunds, giftWording, type Gift } from "../../lib/billing/gift";
+import { checkoutConfig, checkoutOpenNow, START_NOW_FIELD, startNowWording, SUBSCRIPTION_BILLING_READY } from "../../lib/checkout";
 import { getDb } from "../../lib/db";
-import { canSell, legal } from "../../lib/legal";
+import { giftContract, legal, paymentMethod, supplyLimits } from "../../lib/legal";
 import { gbpPence } from "../../lib/pricing";
+import { giftWordingReady } from "../../lib/notices/wording";
 import { ukDay } from "../../lib/billing/membership-account";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Gift membership", robots: { index: false } };
+const HELD = "We could not finish that request. Check your gifts below before trying again or contact us for help.";
 const endpoint = "/api/billing/gift";
 const messages = new Map([
   ["returned", "Your gift appears below once payment is confirmed. If it is missing, refresh in a moment. Please do not pay again."],
   ["changed", "Please read the current wording and tick the box again."],
   ["invalid", "We could not use this code. Check the letters and numbers and ask the buyer if it has been replaced or refunded."],
   ["refund", "We sent your refund request. It can take a little while for the payment provider to confirm."],
-  ["held", "We could not finish that request. Check your gifts below before trying again or contact us for help."],
+  ["held", HELD],
 ]);
 
 function BoughtGift({ gift }: { gift: Gift }) {
@@ -34,6 +37,14 @@ function BoughtGift({ gift }: { gift: Gift }) {
         {gift.pending || gift.refunded ? "Save cancellation record" : "Save gift confirmation"}
       </button>
     </form>
+    {!gift.refund_until && !gift.pending && !gift.refunded && !gift.redeemed && <form method="post" action={endpoint} data-kw-buy>
+      <input type="hidden" name="intent" value={gift.intent} />
+      {giftWordingReady() && <p>Once the file has arrived, choose “I have my gift confirmation”. The gift stays locked until you do. If the download fails, choose “Save gift confirmation” again to retrieve your copy.</p>}
+      {giftWordingReady() && <p>Choose the button with the same date as “Confirmation saved on” in your file.</p>}
+      <input type="hidden" name="action" value="saved" />
+      {giftCopyDays(gift).map(day => <button className="button button-secondary" key={day} name="day" value={day}>
+        {giftWordingReady() ? "I have my gift confirmation" : "Continue"} ({giftCopyDay(day)})</button>)}
+    </form>}
     {gift.refunded ? <p>Refunded</p> : gift.redeemed ? <p>Code used</p> : <form method="post" action={endpoint} data-kw-buy>
       <input type="hidden" name="intent" value={gift.intent} />
       {gift.pending ? <p>Refund awaiting confirmation. Your gift is closed. You can retry this same request.</p> :
@@ -41,6 +52,7 @@ function BoughtGift({ gift }: { gift: Gift }) {
         <p>Gift locked. You can download and use the code from {new Date(gift.refund_until).toLocaleString("en-GB", { dateStyle: "long", timeStyle: "short", timeZone: "Europe/London" })} UK time.</p> : <>
         <p>Download the code and send the file privately to the recipient. We cannot show it again.
           Refresh this page after downloading if you need a replacement. Replacing a code cancels the old one.</p>
+        <input type="hidden" name="version" value={gift.code_version ?? 0} />
         <button className="button button-secondary" name="action" value={gift.issued ? "replace" : "issue"}>
           {gift.issued ? "Replace and download a new code" : "Download gift code"}
         </button>
@@ -73,8 +85,11 @@ export default async function GiftPage({ searchParams }: { searchParams: Promise
   const now = new Date();
   const { version } = startNowWording(now);
   const offer = checkoutConfig("gift");
-  const acknowledgeContent = version === START_NOW_DECEMBER.version;
-  const message = messages.get((await searchParams).result ?? "");
+  const selling = await giftSalesHere();
+  const acknowledgeContent = version.startsWith("2026-");
+  const result = (await searchParams).result ?? "";
+  const message = result === "nofile" ? (giftWordingReady() ? "We have no confirmation file saved on that day. Save your gift confirmation, then choose the button with the date in the new file." : HELD)
+    : messages.get(result);
   return <>
     <SiteHeader descriptor="Gift membership" />
     <main className={`kw-backdrop ${styles.screen}`}>
@@ -98,11 +113,13 @@ export default async function GiftPage({ searchParams }: { searchParams: Promise
               <p className="start-now"><label><input type="checkbox" required name={START_NOW_FIELD} value={version} /> {giftWording("redeem", acknowledgeContent)}</label></p>
               <button className="button button-primary" name="action" value="redeem">Start my gift membership</button>
             </form>
-            {canSell() && stripePriceId("gift") && <form className="kw-glass" method="post" action={endpoint} data-kw-buy>
+            {selling && <form className="kw-glass" method="post" action={endpoint} data-kw-buy>
               <h2>Give a year for {offer.price}</h2>
+              {giftWordingReady() ? <p><strong>{GIFT_OFFER}</strong></p> : giftContract().service.split("\n\n").map(p => <p key={p}>{p}</p>)}
               <p><strong>{GIFT_TERMS}</strong></p>
-              <p>{GIFT_REFUNDS}</p>
+              <p>{giftRefunds()}</p>
               <p>Once the gift unlocks, download the code here and send it privately to an adult parent or carer.</p>
+              {giftWordingReady() && <p><strong>{paymentMethod}</strong> {GIFT_DELIVERY} {supplyLimits}</p>}
               <p className="start-now"><label><input type="checkbox" required name={START_NOW_FIELD} value={version} /> {giftWording("buy", acknowledgeContent)}</label></p>
               <button className="button button-secondary" name="action" value="buy">Continue to checkout for {offer.price}</button>
             </form>}

@@ -159,7 +159,8 @@ describe("first-phone answers kept for this visit only", () => {
     expect(renderToStaticMarkup(view.tree)).toContain("Your set-up and conversation steps");
     vi.stubGlobal("document", { createElement: () => ({ click: vi.fn() }) });
     const url = vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:fixture");
-    view.click("Download household JSON");
+    await view.click("Download household JSON");
+    await vi.waitFor(() => expect(url).toHaveBeenCalled());
     const blob = url.mock.calls[0][0];
     if (!(blob instanceof Blob)) throw new Error("Expected a JSON download");
     expect(JSON.parse(await blob.text()).choices).toEqual(answers);
@@ -257,7 +258,7 @@ describe("household clear controls", () => {
     vi.stubGlobal("document", { createElement: () => ({ click }) });
     const url = vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:fixture");
     screen().click(all);
-    screen().click("Download first");
+    await screen().click("Download first");
     expect(click).toHaveBeenCalledOnce();
     expect(readBackup(schema)).toEqual(before);
     const blob = url.mock.calls[0][0];
@@ -575,7 +576,7 @@ describe("Astra Q17 (28 Dec): nothing saved or shared meanwhile is replaced or c
     expect(bytes).toEqual(before);
   });
 
-  it("J01-1: a browser without Web Locks replaces nothing, but can still fill an empty one", async () => {
+  it("J01-1: a browser without Web Locks takes no file, even when it looks empty, and can still clear", async () => {
     const saved = readBackup(schema);
     vi.stubGlobal("navigator", {});
     const before = new Map(bytes);
@@ -586,14 +587,14 @@ describe("Astra Q17 (28 Dec): nothing saved or shared meanwhile is replaced or c
     vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "restore-old-browser");
     await screen().click("Replace saved choices");
     vi.unstubAllEnvs();
-    expect(screen().status).toContain("This browser is too old to do that safely.");
-    // Clearing on purpose still works, and then there is nothing to lose.
+    expect(screen().status).toContain("We can’t safely replace saved choices in this browser.");
+    // Clearing on purpose always works. Another tab could still save while a file is taken, so an empty browser takes none.
     await screen().click("Cancel restore");
     screen().click(all);
     await screen().click("Confirm clear everything");
     await screen().restore(fileOf(saved));
     await screen().click("Replace saved choices");
-    expect(readBackup(schema).member).toEqual(saved.member);
+    expect(readBackup(schema).member).toEqual(emptyBackup(schema).member);
   });
 
   it("J01-2: a restore or clear stops when sharing starts while it waits", async () => {

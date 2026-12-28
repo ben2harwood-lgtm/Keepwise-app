@@ -33,8 +33,12 @@ function fakes(allowed: unknown, session: Record<string, unknown> | null = null)
   const db = { rpc: vi.fn(async () => ({ data: allowed, error: allowed === null ? {} : null })),
     from: () => ({ select: () => ({ eq: () => ({ eq: async () => ({ data, error: null }) }) }) }) };
   const fetcher = vi.fn(async (input: string | URL | Request) => Response.json(String(input).includes("/payment_intents/")
-    ? { object: "payment_intent", id: "pi_next", livemode: false, status: "processing" }
-    : { object: "checkout.session", id: "cs_test_next", livemode: false, client_reference_id: NEXT, status: "complete", payment_intent: "pi_next", ...session }));
+    ? { object: "payment_intent", id: "pi_next", livemode: false, status: "processing", currency: "gbp", amount: 1100, amount_received: 0 }
+    : String(input).includes("/invoices/") ? { object: "invoice", id: "in_next", livemode: false, status: "open", billing_reason: "subscription_create", currency: "gbp", amount_due: 1100, amount_paid: 0,
+      parent: { type: "subscription_details", subscription_details: { subscription: "sub_next" } },
+      payments: { object: "list", has_more: false, data: [{ status: "open", payment: { type: "payment_intent", payment_intent: "pi_next" } }] } }
+    : { object: "checkout.session", id: "cs_test_next", livemode: false, client_reference_id: NEXT, status: "complete", mode: "subscription",
+      payment_intent: null, subscription: "sub_next", invoice: "in_next", ...session }));
   return { db: db as unknown as SupabaseClient, rpc: db.rpc, fetcher };
 }
 

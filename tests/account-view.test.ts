@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import * as legalChecks from "../lib/legal";
 import { stubSender } from "./helpers/sender-env";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -37,7 +37,7 @@ import { gbpPence, offer } from "../lib/pricing";
 import PlanPage from "../app/plan/page";
 import PricingPage from "../app/pricing/page";
 import LibraryHubPage from "../app/library/page";
-import { confirmationFor, DEFAULT_WINDOWS } from "../lib/notices/job";
+import { confirmationFor } from "../lib/notices/job";
 import { claimSignedOff } from "../lib/trust/claims";
 import * as trust from "../lib/trust/claims";
 import AccountPage from "../app/account/page";
@@ -73,6 +73,12 @@ beforeEach(() => {
 });
 beforeEach(() => { vi.mocked(foundingEnds).mockResolvedValue(null); });
 afterEach(() => { database.now = {}; vi.resetAllMocks(); vi.useRealTimers(); vi.unstubAllEnvs(); });
+
+/** No earlier renewal is open, and a one-off renewal has its own price. */
+function renewalsOnSale() {
+  vi.stubEnv("STRIPE_PRICE_MEMBERSHIP", "price_once");
+  database.now = { from: () => ({ select: () => ({ eq: () => ({ eq: async () => ({ data: [], error: null }) }) }) }) };
+}
 
 async function account() {
   return renderToStaticMarkup(await AccountPage({}));
@@ -125,14 +131,15 @@ it("hides the unconfirmed amount but keeps the payment status available", async 
   expect(html).toContain("Payment has not been confirmed.");
 });
 
-it("keeps paid gift receipts outside store buy markers and unpaid amounts inside them", async () => {
+it("keeps every gift record outside the store buy markers", async () => {
   vi.mocked(accountPurchases).mockResolvedValue([{ ...purchase, tier: "gift" },
     { ...purchase, id: "pending", tier: "gift", paid_at: null }]);
   const gifts = (await account()).match(/<article[^>]*><h2>Gift membership<\/h2>.*?<\/article>/g)!;
   expect(gifts).toHaveLength(2);
   expect(gifts[0].split("View and print receipt")[0]).not.toContain("data-kw-buy");
   expect(gifts[0]).toContain('href="/account/receipt?purchase=intent"');
-  expect(gifts[1]).toMatch(/^<article[^>]*data-kw-buy/);
+  // The record of an unfinished gift stays; only the way to buy or manage one is marked.
+  expect(gifts[1]).not.toMatch(/^<article[^>]*data-kw-buy/);
   expect(gifts[1]).not.toContain("View and print receipt");
 });
 
@@ -247,9 +254,30 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
       expect(await account()).toContain("It renews on 31 May 2029 at £199 a year unless you cancel.");
     });
 
+    it("says a cancellation inside the legal period refunds the later payments too", async () => {
+      vi.setSystemTime(new Date("2027-06-02T12:00:00Z"));
+      const legal = { ...first, contractMade: "2027-05-28", paidAt: "2027-05-28", cancelInfoAt: "2027-05-28", periodEnd: "2028-05-28" };
+      const both = { ...plus, accessStarts: legal.paidAt, payments: [upgrade, legal] };
+      vi.mocked(memberSubscription).mockResolvedValue(both);
+      const html = await account();
+      expect(html).not.toContain("It does not refund your Family Plus payment");
+      expect(html).not.toContain("This refunds your Family payment only");
+      expect(html).toContain(claimSignedOff("CLM-400-101") ? "We also refund every payment for it made since this one." : "A refund ends your membership straight away.");
+      vi.mocked(memberSubscription).mockResolvedValue({ ...both, status: "canceled", endedAt: "2027-06-01T12:00:00Z" });
+      const spy = vi.spyOn(trust, "claimSignedOff"); onTestFinished(() => spy.mockRestore());
+      for (const approved of [false, true]) {
+        spy.mockReturnValue(approved);
+        const ended = await account();
+        expect(ended).toContain("Refund this payment");
+        expect(ended).not.toMatch(/This refunds your Family payment only|membership straight away/);
+        expect(ended.includes("We also refund every payment for it made since this one.")).toBe(approved);
+      }
+    });
+
     it("explains the Family refund while Plus is live, and drops the Plus words once the upgrade is refunded", async () => {
       vi.setSystemTime(new Date("2027-06-02T12:00:00Z"));
-      const recent = { ...family, paidAt: "2027-05-28", periodEnd: "2028-05-28" };
+      // Agreed before 2027, so a renewal carries our own refund promise and no legal cancellation right.
+      const recent = { ...family, contractMade: "2026-01-18", paidAt: "2027-05-28", periodEnd: "2028-05-28" };
       vi.mocked(memberSubscription).mockResolvedValue({ ...plus, payments: [upgrade, recent, first] });
       expect(await account()).toContain("including Family Plus. It does not refund your Family Plus payment");
       vi.mocked(memberSubscription).mockResolvedValue({ ...plus, plan: "family-year", status: "canceled", endedAt: recent.periodEnd,
@@ -295,7 +323,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     vi.stubEnv("FOUNDING_FAMILIES", "");
     vi.mocked(foundingEnds).mockResolvedValue("2027-06-03T13:00:00+01:00");
     vi.mocked(accountPurchases).mockResolvedValue([]);
-    signIn({ ...member, hasPaidPurchase: false, viaGift: true, accessEndsAt });
+    signIn({ ...member, hasPaidPurchase: false, viaGift: true, accessStartsAt: "2027-04-30T00:00:00Z", accessEndsAt });
     const html = await account();
     expect(html).toContain(message);
     for (const page of [html, ...await memberPages()]) {
@@ -315,7 +343,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
   });
 
   it("offers a first purchase instead of renewal near the end of gift-only cover", async () => {
-    signIn({ ...member, hasPaidPurchase: false, viaGift: true, accessEndsAt: "2027-06-06T12:00:00Z" });
+    signIn({ ...member, hasPaidPurchase: false, viaGift: true, accessStartsAt: "2027-04-30T00:00:00Z", accessEndsAt: "2027-06-06T12:00:00Z" });
     vi.mocked(accountPurchases).mockResolvedValue([]);
     for (const html of [await account(), ...await memberPages()]) {
       expect(html).toContain("Your gift covers library access until 6 June 2027.");
@@ -454,7 +482,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
   });
 
   it("recovers only the buyer's confirmation despite expired household cover, even on a billing read failure", async () => {
-    const adult = { ...member, viaHousehold: true, hasPaidPurchase: false, isCurrent: false, accessEndsAt: "2027-05-01" };
+    const adult = { ...member, viaHousehold: true, accessStartsAt: "2027-04-30T00:00:00Z", hasPaidPurchase: false, isCurrent: false, accessEndsAt: "2027-05-01" };
     signIn(adult);
     vi.mocked(memberSubscription).mockResolvedValue(sub());
     expect(hasLibraryAccess(adult)).toBe(false);
@@ -536,9 +564,35 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     expect(await account()).toContain('data-membership-state="active"');
   });
 
+  it("offers another membership on the account page only when no new payment is under way", async () => {
+    openTestPayments();
+    vi.mocked(memberSubscription).mockResolvedValue(sub({ status: "canceled", endedAt: "2027-05-20T12:00:00Z" }));
+    signIn({ ...member, isCurrent: false, accessEndsAt: "2027-05-20T12:00:00Z" });
+    const next = "12345678-1234-4234-8234-123456789abc";
+    const invoice = { object: "invoice", id: "in_next", livemode: false, status: "open",
+      parent: { type: "subscription_details", subscription_details: { subscription: "sub_next" } },
+      payments: { object: "list", has_more: false, data: [{ payment: { type: "payment_intent", payment_intent: "pi_next" } }] } };
+    const session = { object: "checkout.session", id: "cs_test_next", livemode: false, client_reference_id: next, status: "complete",
+      payment_status: "unpaid", mode: "subscription", payment_intent: null, subscription: "sub_next", invoice: "in_next" };
+    const show = async (rows: unknown[] | null) => {
+      database.now = { rpc: async () => ({ data: true, error: null }),
+        from: () => ({ select: () => ({ eq: () => ({ eq: async () => ({ data: rows, error: rows ? null : {} }) }) }) }) };
+      return (await account()).includes('href="/checkout/system"');
+    };
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => String(url).includes("/subscriptions/") ? Response.json({ object: "subscription", id: "sub_x", livemode: false, status: "canceled" })
+      : Response.json(String(url).includes("/payment_intents/") ? { object: "payment_intent", id: "pi_next", livemode: false, status: "processing" }
+        : String(url).includes("/invoices/") ? invoice : session)));
+    try {
+      expect(await show([])).toBe(true);
+      expect(await show([{ id: next, session_id: "cs_test_next", refunded: false, retired_at: null, paid_at: null }])).toBe(false);
+      expect(await show(null)).toBe(false);
+    } finally { vi.unstubAllGlobals(); }
+  });
+
   it("dates an unpaid account without inventing a refund period or a receipt", async () => {
     signIn({ ...member, hasPaidPurchase: false, isCurrent: false });
     vi.mocked(accountPurchases).mockResolvedValue([]);
+    database.now = { from: () => ({ select: () => ({ eq: () => ({ eq: async () => ({ data: [], error: null }) }) }) }) };
     vi.setSystemTime(new Date("2027-06-01T23:30:00Z"));
     const locked = (await memberPages())[1];
     for (const page of [locked, await account()]) {
@@ -626,7 +680,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
   });
 
   it("shows the same pending annual payment when gift access already opens the plan and dashboard", async () => {
-    signIn({ ...member, viaGift: true, hasPaidPurchase: false, accessEndsAt: "2027-07-01" });
+    signIn({ ...member, viaGift: true, accessStartsAt: "2027-04-30T00:00:00Z", hasPaidPurchase: false, accessEndsAt: "2027-07-01" });
     vi.mocked(memberSubscription).mockResolvedValue(sub({ plan: "family-year", status: "incomplete", payments: [] }));
     for (const page of [...await memberPages(), await account(), await receiptForPurchase()]) {
       expect(page).toContain('data-membership-state="waiting"');
@@ -693,7 +747,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
   });
 
   it("dates expired household access without borrowing the payer's refund details", async () => {
-    const adult = { ...member, viaHousehold: true, hasPaidPurchase: false, isCurrent: false, accessEndsAt: "2027-05-30T23:30:00Z" };
+    const adult = { ...member, viaHousehold: true, accessStartsAt: "2027-04-30T00:00:00Z", hasPaidPurchase: false, isCurrent: false, accessEndsAt: "2027-05-30T23:30:00Z" };
     signIn(adult);
     vi.mocked(accountPurchases).mockResolvedValue([]);
     for (const page of [await account(), ...await lockedPages(adult)]) {
@@ -727,7 +781,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
   });
 
   it("sends members to their account from pricing, including while they wait and when another adult covers access", async () => {
-    for (const user of [member, { ...member, hasPaidPurchase: false, viaHousehold: true, accessEndsAt: "2027-07-01" },
+    for (const user of [member, { ...member, hasPaidPurchase: false, viaHousehold: true, accessStartsAt: "2027-04-30T00:00:00Z", accessEndsAt: "2027-07-01" },
       { ...member, hasPaidPurchase: false, isCurrent: false }]) {
       signIn(user);
       vi.mocked(memberSubscription).mockResolvedValue(sub());
@@ -832,7 +886,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
   });
 
   it("a covered adult keeps their own closed billing history separate from the household's access", async () => {
-    const adult = { ...member, viaHousehold: true, accessEndsAt: "2027-07-01", ownAccessEndsAt: "2027-05-30" };
+    const adult = { ...member, viaHousehold: true, accessStartsAt: "2027-04-30T00:00:00Z", accessEndsAt: "2027-07-01", ownAccessEndsAt: "2027-05-30" };
     const closed = sub({ status: "canceled", endedAt: adult.ownAccessEndsAt });
     signIn(adult);
     vi.mocked(memberSubscription).mockResolvedValue(closed);
@@ -846,7 +900,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
   });
 
   it("shows household cover on both member pages but only the adult's own expired manual term on their receipt", async () => {
-    signIn({ ...member, viaHousehold: true, accessEndsAt: "2027-07-01", ownAccessEndsAt: "2027-05-31" });
+    signIn({ ...member, viaHousehold: true, accessStartsAt: "2027-04-30T00:00:00Z", accessEndsAt: "2027-07-01", ownAccessEndsAt: "2027-05-31" });
     for (const page of await memberPages()) {
       expect(page).toContain('data-membership-state="active"');
       expect(page).toContain("Another adult in your household covers your library access until 1 July 2027");
@@ -868,6 +922,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
   });
 
   it("a manual membership expires at its exact end and only offers renewal in its own window", async () => {
+    renewalsOnSale();
     const adult = { ...member, accessEndsAt: new Date(now + 1).toISOString() };
     signIn(adult);
     expect(membershipState(adult, null)).toMatchObject({ kind: "active", source: "manual", canRenew: true, control: null });
@@ -930,13 +985,34 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
   });
 
   it("identifies the adult covering the household by role without offering billing actions", async () => {
-    signIn({ ...member, hasPaidPurchase: false, viaHousehold: true, accessEndsAt: "2027-06-11T12:00:00Z" });
+    signIn({ ...member, hasPaidPurchase: false, viaHousehold: true, accessStartsAt: "2027-04-30T00:00:00Z", accessEndsAt: "2027-06-11T12:00:00Z" });
     vi.mocked(accountPurchases).mockResolvedValue([]);
     for (const html of [await account(), ...await memberPages()]) {
       expect(html).toContain("Another adult in your household");
       expect(html).toContain("11 June 2027");
       expect(html).not.toMatch(/Cancel renewal|Keep my membership|End now|Renew the membership|\/api\/account\/membership|\/checkout\/|\/account\/receipt/);
     }
+  });
+
+  it("reads the membership a receipt's own purchase began, not only the latest", async () => {
+    vi.mocked(memberSubscription).mockImplementation(async (_db, _adult, which) =>
+      sub(typeof which === "object" ? {} : { id: "newer", intentId: "newer", payments: [] }));
+    expect(await receiptForPurchase()).toContain("Paid until: 18 January 2028");
+    expect(vi.mocked(memberSubscription).mock.calls[0][2]).toEqual({ intent: purchase.id });
+  });
+  it("never prints the estimated end of a subscription purchase that has no invoice on record", async () => {
+    vi.mocked(memberSubscription).mockResolvedValue(null);
+    vi.mocked(accountPurchases).mockResolvedValue([{ ...purchase, plan: "family-year" }]);
+    const receipt = await receiptForPurchase();
+    expect(receipt).toContain("Paid-until date: shown once the payment is confirmed");
+    expect(receipt).not.toContain("1 May 2028"); expect(await account()).not.toContain("Stored paid-through date");
+  });
+  it("signs a reader in and brings them back to the same receipt", async () => {
+    vi.mocked(getAdultSession).mockResolvedValue({ status: "anonymous" } as never);
+    const id = "12345678-1234-4234-8234-123456789abc";
+    const visit = (value: string) => ReceiptPage({ searchParams: Promise.resolve({ purchase: value }) });
+    await expect(visit(id)).rejects.toMatchObject({ digest: expect.stringContaining(`/sign-in?next=${encodeURIComponent(`/account/receipt?purchase=${id}`)};`) });
+    await expect(visit("other&next=x")).rejects.toMatchObject({ digest: expect.stringContaining("/sign-in?next=%2Faccount;") });
   });
 
   it("keeps another purchase's receipt separate from the current subscription", async () => {
@@ -956,6 +1032,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
   });
 
   it("keeps the legacy checkout only for a confirmed one-off purchase", async () => {
+    renewalsOnSale();
     signIn({ ...member, accessEndsAt: "2027-06-11T12:00:00Z" });
     expect((await memberPages())[1]).toContain("/checkout/stay-current");
     vi.mocked(memberSubscription).mockRejectedValue(new Error("unavailable"));
@@ -978,6 +1055,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
   });
 
   it("offers one manual renewal on both member pages from the 30-day boundary", async () => {
+    renewalsOnSale();
     const end = now + 30 * 86_400_000;
     signIn({ ...member, accessEndsAt: new Date(end + 1).toISOString() });
     for (const html of await memberPages()) expect(html).not.toContain("/checkout/stay-current");
@@ -997,7 +1075,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
       payments: [{ ...sub().payments[0], paidAt: start, cancelInfoAt: start, periodEnd: end }] }));
     const html = await account();
     expect(html).toContain(`It renews on ${date} at £99 a year unless you cancel.`);
-    expect(html).toContain(`between ${DEFAULT_WINDOWS.earlyDays} and ${DEFAULT_WINDOWS.lateDays + 1} days before each yearly renewal, and again in the ${DEFAULT_WINDOWS.lateDays} days before it`);
+    expect(html).toContain(`between 30 and 8 days before each yearly renewal, and again in the 7 days before it`);
   });
   it("states no legal cancellation date while there is no record the details arrived", async () => {
     vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ payments: [{ ...sub().payments[0], cancelInfoAt: null }] }));
@@ -1025,7 +1103,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
   it("never promises the two yearly emails to a monthly member", async () => {
     vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ plan: "family-month" }));
     const html = await account();
-    expect(html).toContain(`in the ${DEFAULT_WINDOWS.lateDays} days before a renewal`);
+    expect(html).toContain("in the 7 days before a renewal");
     expect(html).not.toContain("each yearly renewal");
   });
   it("shows the renewal date and price with a one-step cancel, and hides the duplicate one-off card", async () => {
@@ -1038,6 +1116,47 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     expect(html).not.toContain("Purchase reference: intent");
     expect(html).toContain("You can cancel and get this payment back in full until the end of 8 June 2027 (UK time).");
     expect(html).toContain(">Refund this payment</button>");
+  });
+  it("names the membership on screen in every form that acts on one", async () => {
+    openTestPayments();
+    for (const state of [{}, { status: "past_due" }, { cancelAtPeriodEnd: true }]) {
+      vi.mocked(memberSubscription).mockResolvedValue(sub(state));
+      const forms = (await account()).split('action="/api/account/membership"').slice(1).map(part => part.split("</form>")[0])
+        .filter(form => /value="(cancel|resume|end-now|pay)"/.test(form));
+      expect(forms.length).toBeGreaterThan(0);
+      for (const form of forms) expect(form).toContain('name="membership" value="s"');
+    }
+  });
+  it.each(["unpaid", "paused"])("keeps a %s membership closed, never calls it ended, and lets it be ended", async status => {
+    openTestPayments();
+    vi.mocked(memberSubscription).mockResolvedValue(sub({ status }));
+    const html = await account();
+    expect(html).not.toContain("Your membership has ended");
+    expect(html).toContain('name="action" value="end-now"');
+    // Stripe takes no card and no renewal change for one in this state.
+    expect(html).not.toMatch(/value="(pay|cancel|resume)"/);
+    expect(html).not.toContain("Cancel renewal");
+    // A pause can follow a trial with no card on file, so it never says a payment failed or is owed.
+    if (status === "paused") {
+      expect(html).not.toMatch(/renewal payment|unpaid renewal|payment goes through/);
+      expect(html.includes("Your membership is paused.")).toBe(claimSignedOff("CLM-400-192"));
+    } else expect(html).toContain(claimSignedOff("CLM-400-103") ? "You can still end your subscription." : "Your renewal payment failed.");
+  });
+  it("still lets an adult stop renewal while their account waits to be deleted", async () => {
+    openTestPayments(); vi.stubEnv("KEEPWISE_RELEASE", "r1");
+    database.now = { rpc: async () => ({ data: { due: "2027-06-20T00:00:00Z", pending: true }, error: null }) };
+    vi.mocked(memberSubscription).mockResolvedValue(sub());
+    expect(await account()).toContain('name="action" value="cancel"');
+    vi.mocked(memberSubscription).mockResolvedValue(sub({ cancelAtPeriodEnd: true }));
+    expect(await account()).not.toContain('name="action" value="resume"');
+  });
+  it("offers End now while a renewal is still being paid for, and not once it was stopped in time", async () => {
+    const over = { ...sub().payments[0], paidAt: "2027-05-01T12:00:00Z", periodEnd: "2027-06-01T11:00:00Z" };
+    vi.mocked(memberSubscription).mockResolvedValue(sub({ currentPeriodEnd: "2027-07-01T11:00:00Z", payments: [over] }));
+    const html = await account();
+    expect(html).toContain('name="action" value="end-now"'); expect(html).not.toContain("Your renewal payment failed.");
+    vi.mocked(memberSubscription).mockResolvedValue(sub({ cancelAtPeriodEnd: true, currentPeriodEnd: over.periodEnd, payments: [over] }));
+    expect(await account()).not.toContain('value="end-now"');
   });
   it.each([false, true])("offers End now after a failed renewal, including when cancellation is scheduled (%s)", async (cancelAtPeriodEnd) => {
     expect(membershipState(member, sub({ status: "past_due", cancelAtPeriodEnd, payments: [] })))

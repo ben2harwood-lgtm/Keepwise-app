@@ -24,12 +24,17 @@ export const OFFLINE_KEY = "keepwise:member-offline:v1";
 const CLEARING = "clearing:";
 /**
  * One sign-out or deletion: what was pressed, for which adult, a random value for that press and when it lapses. Any of
- * them can fail, so on its own it never clears anything (Astra A06 J01-4, R73 J01-3 and J01-6).
+ * them can fail, so on its own it never clears anything (Astra A06 J01-4, R73 J01-3 and J01-6). "clear" is a sign-out
+ * button that says it clears the saved choices, pressed where nobody can be named: whoever uses this browser has asked
+ * for that, so it needs only the server's word that nobody is signed in here (roll-44 Q03 J01-2).
  */
-export type OperationType = "sign-out" | "everywhere" | "delete";
+export type OperationType = "sign-out" | "everywhere" | "delete" | "clear";
 type Operation = { type: OperationType; adult: string; press: string; expires: number };
-/** The operation as every tab sees it: they hide, and a new tab waits, until the server's answer is clear. */
-export const PENDING_KEY = "keepwise:sign-out-pending:v1";
+/**
+ * The operation as every tab sees it: they hide, and a new tab waits, until the server's answer is clear. The press ends
+ * the name, so each press has a record of its own and one that is refused never ends another's wait (roll-44 Q03 J01-7).
+ */
+export const PENDING_KEY = "keepwise:sign-out-pending:v1:";
 /** Longer than the server can take to answer. */
 export const PENDING_MS = 30_000;
 /** Asked again this often while a sign-out or deletion is on its way. */
@@ -151,11 +156,15 @@ function read(storage: Storage, key: string, longest: number): Operation | null 
   try { operation = JSON.parse(storage.getItem(key) ?? "null") as Operation | null; } catch { /* Damaged counts as lapsed. */ }
   return live(operation, longest) ? operation : null;
 }
-/** The operation this browser still waits for. One that has lapsed failed, or was abandoned, and is removed. */
-function outstanding(): Operation | null {
-  const operation = read(window.localStorage, PENDING_KEY, PENDING_MS);
-  if (!operation) window.localStorage.removeItem(PENDING_KEY);
-  return operation;
+/** The operations this browser still waits for. One that has lapsed failed, or was abandoned, and is removed. */
+export function outstanding(): Operation[] {
+  const storage = window.localStorage;
+  const keys = Array.from({ length: storage.length }, (_, i) => storage.key(i)).filter((key) => key?.startsWith(PENDING_KEY)) as string[];
+  return keys.flatMap((key) => {
+    const operation = read(storage, key, PENDING_MS);
+    if (!operation) storage.removeItem(key);
+    return operation ?? [];
+  });
 }
 function leaving(): Operation | null {
   try { return read(window.sessionStorage, LEAVING_KEY, LEAVING_MS); } catch { return null; }
@@ -168,21 +177,25 @@ function begin(type: OperationType, adult?: string): { press: string; adult: str
   try { here = ownerName(owner()); } catch { /* Signing out or deleting at the server must still work. */ }
   const press = Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) => byte.toString(16).padStart(2, "0")).join("");
   const operation = { type, adult: adult || here || "", press };
-  try { if (here && here === operation.adult) window.localStorage.setItem(PENDING_KEY, JSON.stringify({ ...operation, expires: Date.now() + PENDING_MS })); } catch { /* Other tabs find out at their next check. */ }
+  try { if (here && here === operation.adult) window.localStorage.setItem(PENDING_KEY + press, JSON.stringify({ ...operation, expires: Date.now() + PENDING_MS })); } catch { /* Other tabs find out at their next check. */ }
   try { window.sessionStorage.setItem(LEAVING_KEY, JSON.stringify({ ...operation, expires: Date.now() + LEAVING_MS })); } catch { /* As above. */ }
   return { press, adult: operation.adult };
 }
 export const beginLeaving = (adult?: string) => begin("delete", adult);
 export const beginSignOut = (adult?: string) => begin("sign-out", adult);
+export const beginClear = (adult?: string) => begin("clear", adult);
 export const beginSignOutEverywhere = (adult?: string) => begin("everywhere", adult);
 /**
  * Whether this address says yes to what was pressed in this tab, not an old, copied or shared one, nor another kind. The
  * server names the adult too. When it can't, such as a deletion whose account row had already gone, the plans stay
  * hidden until someone clears them (Astra Q12 J01-6).
  */
-export function answersPress(type: OperationType, press: string | null, adult: string | null): boolean {
+export function answersPress(type: OperationType, press: string | null, adult: string | null, nobody = false): boolean {
   const mine = leaving();
-  return !!mine && !!mine.adult && mine.type === type && mine.press === press && adult === mine.adult;
+  if (!mine || !mine.adult || mine.press !== press) return false;
+  // Nobody was named, so only a button that says it clears the choices may.
+  if (mine.type === "clear" && type === "sign-out") return nobody || adult === mine.adult;
+  return mine.type === type && adult === mine.adult;
 }
 /** The server's answer to this tab's own press. Any other address, or another tab's press, changes nothing (Q12 J01-3). */
 export function pressRefused(press: string | null, unsure = false) {
@@ -204,7 +217,7 @@ export function signOutClears(): boolean {
 }
 /** This press has its answer, so no tab need wait for it any longer. Another press is left to its own answer. */
 function settled(press: string | undefined) {
-  try { if (press && read(window.localStorage, PENDING_KEY, PENDING_MS)?.press === press) window.localStorage.removeItem(PENDING_KEY); } catch { /* It lapses by itself. */ }
+  try { if (press) window.localStorage.removeItem(PENDING_KEY + press); } catch { /* It lapses by itself. */ }
 }
 
 function checkBrowser() {
@@ -227,7 +240,7 @@ export function checkMember() {
 export function extendOpened(now: Account, asked: number): boolean {
   if (locked || !active || active.owner !== now.owner || active.member !== now.member || owner() !== now.owner) return false;
   Object.assign(active, now);
-  rememberOffline(window.localStorage.getItem(PENDING_KEY) === null ? now : null, asked);
+  rememberOffline(outstanding().length ? null : now, asked);
   return true;
 }
 /** The same for a plan opened offline, which needs library access to stay open. */
@@ -353,7 +366,6 @@ export async function openBrowser(check: CheckSession, choose: () => Promise<Cho
   let account: Account | null;
   let checked = true;
   let asked: number;
-  let pressed: Operation | null;
   for (;;) {
     asked = Date.now();
     try {
@@ -364,9 +376,9 @@ export async function openBrowser(check: CheckSession, choose: () => Promise<Cho
       checked = false;
     }
     moved();
-    pressed = outstanding();
+    const pressed = outstanding();
     // This adult's sign-out or deletion is still on its way, perhaps from another tab. Nothing opens until it is settled.
-    if (left || !pressed || !account || account.owner !== pressed.adult || previous !== pressed.adult) break;
+    if (left || !account || account.owner !== previous || !pressed.some(({ adult }) => adult === previous)) break;
     await new Promise((resolve) => setTimeout(resolve, ASK_MS));
     moved();
   }
@@ -398,7 +410,7 @@ export async function openBrowser(check: CheckSession, choose: () => Promise<Cho
     moved();
     wanted();
     // Another tab pressed sign out while this one waited its turn. Start again, outside the lock.
-    if (!left && next && previous === next && outstanding()?.adult === next) return "again" as const;
+    if (!left && next && previous === next && outstanding().some(({ adult }) => adult === next)) return "again" as const;
     if (previous !== next) {
       const mark = CLEARING + (previous ?? "");
       if (previous !== null) window.localStorage.setItem(OWNER_KEY, mark);
@@ -412,8 +424,7 @@ export async function openBrowser(check: CheckSession, choose: () => Promise<Cho
     else window.localStorage.removeItem(OWNER_KEY);
     // Still signed in, or already cleared: it was refused, or it is done. It must not clear anything later. Another
     // tab's press is left to its own answer, unless its plans have just gone.
-    const pending = outstanding();
-    if (pending && pending.adult !== next) window.localStorage.removeItem(PENDING_KEY);
+    for (const { adult, press } of outstanding()) if (adult !== next) settled(press);
     settled(leaving()?.press);
     stopLeaving();
     active = account;

@@ -169,7 +169,7 @@ function clockFixture(account: ReturnType<typeof accountFixture>, options: Fixtu
     parent: { type: "subscription_details", subscription_details: { subscription } },
     lines: { object: "list", has_more: false, data: [subscriptionLine("price_test", price, due, next)] },
     payments: { object: "list", has_more: false, data: [{ object: "invoice_payment", invoice: "in_Next", status: "paid",
-      amount_paid: price, currency: "gbp", payment: { type: "payment_intent", payment_intent: "pi_Next" } }] } };
+      amount_paid: price, currency: "gbp", status_transitions: { paid_at: due + 3600 }, payment: { type: "payment_intent", payment_intent: "pi_Next" } }] } };
   async function deliver(id: string, type: string, created = clock.frozen_time) {
     const now = Math.floor(Date.now() / 1000);
     const object = type.startsWith("invoice.") ? renewal : provider;
@@ -230,7 +230,7 @@ function clockFixture(account: ReturnType<typeof accountFixture>, options: Fixtu
     if (path === "/v1/payment_intents/pi_Next") return Response.json({ object: "payment_intent", id: "pi_Next",
       livemode: false, currency: "gbp", status: "succeeded", amount: price, amount_received: price, latest_charge: "ch_Next" });
     if (path === "/v1/charges/ch_Next") return Response.json({ object: "charge", id: "ch_Next", payment_intent: "pi_Next",
-      livemode: false, currency: "gbp", status: "succeeded", paid: true, captured: true, refunded: false, amount_refunded: 0,
+      livemode: false, currency: "gbp", status: "succeeded", paid: true, captured: true, refunded: false, amount_refunded: 0, created: due + 3600,
       amount: price, amount_captured: price, balance_transaction: { object: "balance_transaction", source: "ch_Next",
         type: "charge", currency: "gbp", amount: price, created: due + 3600 } });
   }
@@ -426,7 +426,7 @@ function setup(options: Fixture = {}) {
         object: "invoice", id: invoice, livemode: false, status: "paid", amount_paid: amount,
         parent: { type: "subscription_details", subscription_details: { subscription } },
         payments: { object: "list", has_more: false, data: [
-          { status: "paid", payment: { type: "payment_intent", payment_intent: payment } },
+          { status: "paid", status_transitions: { paid_at: Date.parse(row.paid_at) / 1000 }, payment: { type: "payment_intent", payment_intent: payment } },
         ] },
       }] });
     }
@@ -435,7 +435,7 @@ function setup(options: Fixture = {}) {
     }
     if (refunded && url.pathname === "/v1/charges/" + refund.charge && url.searchParams.get("expand[]") === "balance_transaction") {
       return Response.json({ object: "charge", id: refund.charge, livemode: false, payment_intent: payment, amount, currency: "gbp",
-        status: "succeeded", paid: true, captured: true, amount_captured: amount, refunded, amount_refunded: amount,
+        status: "succeeded", paid: true, captured: true, amount_captured: amount, refunded, amount_refunded: amount, created: Date.parse(row.paid_at) / 1000,
         balance_transaction: { object: "balance_transaction", source: refund.charge, type: "charge", amount, currency: "gbp",
           created: Date.parse(row.paid_at) / 1000 } });
     }

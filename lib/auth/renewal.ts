@@ -15,6 +15,13 @@ export const RENEW_COOKIE = "kw_adult_renew";
  * are refused.
  */
 export const KEPT_COOKIE = "kw_adult_kept";
+/**
+ * Which sign-in this browser uses: the last one whose answer reached it. Every sign-in replaces it, and nothing removes
+ * it, not even a sign-out. When two sign-ins cross, both leave their cookies here. The one this doesn't name is over for
+ * good, so it can't come back when the other one ends (Astra roll-44 Q02 J01-1, Q03 J01-3). It holds only a time and a
+ * random number, never whose sign-in it is, and lasts as long as any sign-in can.
+ */
+export const CURRENT_COOKIE = "kw_adult_current";
 /** Remembers the tick from the email request until the link or code is used (path /auth, ten minutes). */
 export const KEEP_COOKIE = "kw_auth_keep";
 export const KEEP_SECONDS = 30 * 24 * 60 * 60;
@@ -129,8 +136,8 @@ export async function renewSession(renew: string, env = process.env, now = Date.
     // before the current one at any time, so the next page asks again. The cookie's own date still ends it at 30 days,
     // the adult has no session until an answer is right, and signing in with a new code replaces it at once.
     if (proved === null || proved > now / 1000 + EARLY_SECONDS) return { status: "unavailable" };
+    if (sessionSeconds <= 0) return { status: "unavailable" };
     const keepSeconds = keepSecondsLeft(body.access_token, now);
-    if (keepSeconds > 0 && sessionSeconds <= 0) return { status: "unavailable" };
     if (keepSeconds <= 0) {
       // The provider has just renewed a sign-in that is over here, so end it there too.
       await fetch(new URL("/auth/v1/logout?scope=local", url), {
@@ -161,10 +168,12 @@ const NAMED = /^kw_adult_(session|renew|kept)-([a-f0-9]{36})$/;
 const whose = (tag: string) => { try { return hex(Uint8Array.from(atob(tag).slice(0, 8), c => c.charCodeAt(0))); } catch { return ""; } };
 /** When it began, then something random, then whose it is. Ids sort by time. */
 export const newSignInId = (tag: string, now = Date.now()) => now.toString(16).padStart(12, "0") + random(4) + whose(tag);
+/** What CURRENT_COOKIE holds for it: the id without whose it is. */
+export const currentMark = (id: string) => id.slice(0, 20);
 /** Whether this sign-in is that adult's, read from its name. The server put it there once it had checked them. */
 export const belongsTo = (signIn: SignIn, tag: string) => tag.length === 44 && signIn.id.slice(20) === whose(tag);
 
-/** Every sign-in whose cookies are here, newest first. More than one only after answers crossed. */
+/** Every sign-in whose cookies are here, newest first. More than one only after answers crossed, and signInHere picks one. */
 export function signIns(cookies: RequestCookies): SignIn[] {
   const found = new Map<string, SignIn>();
   for (const { name, value } of cookies.getAll()) {
@@ -181,9 +190,13 @@ function readRenewCookie(value: string | undefined): { mark: string; token: stri
 /** True when a renewal cookie is here without the mark it came with: this browser has signed out since. */
 export const signedOutSince = (signIn: SignIn): boolean =>
   !!signIn.renew && readRenewCookie(signIn.renew)?.mark !== (signIn.kept ?? "");
-/** The sign-in this browser uses now. Never one that a late renewal put back after a sign-out. */
+/** True when this sign-in can never be used here again: this browser has signed out since, or another sign-in replaced it. */
+export function overHere(cookies: RequestCookies, signIn: SignIn): boolean {
+  return cookies.getAll().find(({ name }) => name === CURRENT_COOKIE)?.value !== currentMark(signIn.id) || signedOutSince(signIn);
+}
+/** The sign-in this browser uses now. Never an older one, nor one that a late renewal put back after a sign-out. */
 export const signInHere = (cookies: RequestCookies): SignIn | null =>
-  signIns(cookies).find(signIn => (signIn.session || signIn.renew) && !signedOutSince(signIn)) ?? null;
+  signIns(cookies).find(signIn => (signIn.session || signIn.renew) && !overHere(cookies, signIn)) ?? null;
 /** What middleware.ts may renew. Null when the adult did not ask to stay signed in, or has signed out since. */
 export const keptSignIn = (signIn: SignIn | null): { mark: string; token: string } | null =>
   signIn && !signedOutSince(signIn) ? readRenewCookie(signIn.renew) : null;

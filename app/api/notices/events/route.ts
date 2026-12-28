@@ -23,6 +23,11 @@ export async function POST(request: Request) {
   if (!event) return Response.json({ ok: true }, { headers: AUTH_HEADERS });
   const db = getDb();
   if (!db) return Response.json({ error: "unavailable" }, { status: 503, headers: AUTH_HEADERS });
+  // Any of these events means the provider accepted the email. Record that first, in case the run that sent it could not.
+  if (event.request) {
+    const accepted = await db.rpc("kwn_accepted", { send: event.request.send, basis_ms: event.request.basis, provider: event.providerId, at: event.at.toISOString() });
+    if (accepted.error || typeof accepted.data !== "boolean") return Response.json({ error: "unavailable" }, { status: 503, headers: AUTH_HEADERS });
+  }
   const result = await db.rpc("kwn_delivery_event", { provider: event.providerId, event: event.event, at: event.at.toISOString() });
   // A failure asks the provider to try again later. An id not recorded yet waits for its send (kwn_finish).
   if (result.error || typeof result.data !== "boolean") {

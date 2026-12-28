@@ -77,11 +77,16 @@ grant execute on function kws_hold_refund(text,text,integer,boolean), kws_releas
 
 -- Only durable billing work, not historical notices or mail delivery alone. A gift refund asked for and not yet confirmed
 -- by Stripe counts too, unless support has closed it. gift_only marks the case where that is all there is, so it never stands in the way of a membership.
+-- ending is true only while a stored request to end a membership now is being carried out, or in the hour after Stripe did it
+-- while the membership here still shows as running. The page never takes a web address as proof of that (Astra roll-46 Q04 J01-2).
 create function kwe_deletion_state(adult uuid) returns jsonb
 language sql stable set search_path = public, pg_temp as $$
   select jsonb_build_object(
     'due', (select q.due from kwe_deletion_queue q where q.user_id = adult),
-    'pending', w.membership or w.gift, 'gift_only', w.gift and not w.membership)
+    'pending', w.membership or w.gift, 'gift_only', w.gift and not w.membership,
+    'ending', exists(select from notice_acknowledgements a join billing_subscriptions s on s.id = a.subscription_id
+      where a.user_id = adult and a.action = 'end-now' and a.resumed_at is null and s.ended_at is null
+        and (a.completed_at is null or a.completed_at > now() - interval '1 hour')))
   from (select exists(select from notice_acknowledgements a where a.user_id = adult
       and a.subscription_id is not null and a.completed_at is null and a.resumed_at is null) as membership,
     exists(select from billing_intents i join kws_gifts g on g.intent_id = i.id where i.user_id = adult
@@ -111,6 +116,34 @@ begin
   return true;
 end $$;
 
+-- Delete now, for a membership that is paid up and running (Astra roll-46 Q04 J01-1). One step stores the request to end it
+-- now and a deletion that is due at once, so a crash or a closed page can't leave either half behind. The account handler asks
+-- Stripe straight away and the notices job finishes what is left. The deletion still waits for Stripe's own word that the
+-- membership has ended, as every other one does (kwe_requested_due). It replaces a deletion set for the end of the period.
+create function kwe_delete_now(adult uuid, sub uuid, period_end timestamptz, sent_at timestamptz)
+returns table (key text, notified_at timestamptz)
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare s billing_subscriptions;
+begin
+  if sent_at is null or not isfinite(sent_at) or sent_at > clock_timestamp() + interval '1 minute' then raise exception 'cancellation_unavailable'; end if;
+  select * into s from billing_subscriptions b where b.id = sub and b.user_id = adult
+    and (b.renewal_claim is null or b.renewal_claimed_at < clock_timestamp() - interval '5 minutes') for update;
+  if not found or s.ended_at is not null or s.status not in ('active','trialing')
+    or s.current_period_end is distinct from period_end then
+    raise exception 'membership_changed';
+  end if;
+  insert into kwe_deletion_queue(user_id, subscription_id, due) values(adult, sub, sent_at)
+    on conflict (user_id) do update set subscription_id = excluded.subscription_id, due = least(kwe_deletion_queue.due, excluded.due);
+  -- A second press finds the first request, with its own time.
+  return query select a.key, a.notified_at from notice_acknowledgements a where a.subscription_id = sub and a.user_id = adult
+    and a.action = 'end-now' and a.resumed_at is null;
+  if found then return; end if;
+  return query insert into notice_acknowledgements as a
+    (key, user_id, subscription_id, action, channel, notified_at, ends_at, past_due, check_end)
+    values (gen_random_uuid()::text, adult, sub, 'end-now', 'account', sent_at, sent_at, false, false)
+    returning a.key, a.notified_at;
+end $$;
+
 create function kwe_cancel_deletion(adult uuid) returns boolean
 language plpgsql set search_path = public, pg_temp as $$
 begin
@@ -119,8 +152,10 @@ begin
 end $$;
 
 revoke all on function kwe_deletion_state(uuid), kwe_queue_deletion(uuid,uuid,timestamptz,timestamptz),
+  kwe_delete_now(uuid,uuid,timestamptz,timestamptz),
   kwe_cancel_deletion(uuid) from public, anon, authenticated;
 grant execute on function kwe_deletion_state(uuid), kwe_queue_deletion(uuid,uuid,timestamptz,timestamptz),
+  kwe_delete_now(uuid,uuid,timestamptz,timestamptz),
   kwe_cancel_deletion(uuid) to service_role;
 
 -- Keep the original notice validation, deduplication and refund cutoff. Only expand

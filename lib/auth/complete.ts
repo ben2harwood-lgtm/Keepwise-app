@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { ensureAdultIdentity, identityStore, verifyProviderIdentity } from "./session";
 import { AUTH_HEADERS, clearFlow, clearSession, cookieOptions, dropSignIns, SESSION_COOKIE, SESSION_MAX_AGE, tokenExpiry } from "./policy";
-import { keepSecondsLeft, KEPT_COOKIE, newKeptMark, newSignInId, RENEW_COOKIE, renewCookieValue } from "./renewal";
+import { CURRENT_COOKIE, currentMark, KEEP_SECONDS, keepSecondsLeft, KEPT_COOKIE, newKeptMark, newSignInId, RENEW_COOKIE, renewCookieValue } from "./renewal";
 import { adultTag } from "../household/adult-tag";
 import { ERASURE_COOKIE, erasureReceipt, receiptHash } from "../account-erasure";
 
@@ -34,8 +34,9 @@ export async function completeSignIn(
     // Bind the pending job to a freshly issued receipt for this verified subject, so a lost cookie or a
     // rotated server key never strands the deletion behind a receipt nobody holds.
     const receipt = erasureReceipt(verified.id);
-    const rebound = await db.from("kwe_erasure_jobs").update({ receipt_hash: receiptHash(receipt) }).eq("subject", verified.id);
-    if (rebound.error) throw error;
+    const rebound = await db.from("kwe_erasure_jobs").update({ receipt_hash: receiptHash(receipt) }).eq("subject", verified.id).select("subject,receipt_hash");
+    // An update that matched no job reports no error, and the receipt would then open nothing.
+    if (rebound.error || rebound.data?.length !== 1 || rebound.data[0].subject !== verified.id || rebound.data[0].receipt_hash !== receiptHash(receipt)) throw error;
     const retry = NextResponse.redirect(new URL("/account/delete?state=retry", destination.origin), { status: 303, headers: AUTH_HEADERS });
     retry.cookies.set(ERASURE_COOKIE, receipt, cookieOptions(3600));
     clearSession(retry, request.cookies);
@@ -46,6 +47,8 @@ export async function completeSignIn(
   // An earlier sign-in here, or another adult's, must not outlive this one.
   dropSignIns(response, request.cookies);
   const id = newSignInId(adultTag(adult.id));
+  // Another sign-in may be finishing at the same time, and its cookies aren't in this request. Only the one named here counts.
+  response.cookies.set(CURRENT_COOKIE, currentMark(id), cookieOptions(KEEP_SECONDS));
   response.cookies.set(`${SESSION_COOKIE}-${id}`, token, cookieOptions(Math.min(remaining, SESSION_MAX_AGE)));
   const keep = renewToken ? keepSecondsLeft(token) : 0;
   if (keep) {

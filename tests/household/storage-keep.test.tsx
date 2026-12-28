@@ -136,7 +136,7 @@ describe("the plan-kept cookie", () => {
     expect(value).toBe(planKeptTag("adult-a"));
     expect(value).not.toContain("adult-a");
     expect(set.mock.calls[0][2]).toMatchObject({ httpOnly: true, sameSite: "lax", maxAge: 365 * 24 * 60 * 60 });
-    jar.set(HERE.session, "h.e30.s");
+    jar.set("kw_adult_current", HERE.mark); jar.set(HERE.session, "h.e30.s");
     expect(await browserSession()).toMatchObject({ kept: true });
     jar.set(PLAN_KEPT_COOKIE, planKeptTag("adult-b"));
     expect(await browserSession()).toMatchObject({ kept: false });

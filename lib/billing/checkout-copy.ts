@@ -1,6 +1,6 @@
 /** What the checkout page says about the membership. New words stay hidden until the claims register has them approved. */
 import { membershipAccessDays } from "../membership";
-import { MONTHLY_REMINDERS, yearlyReminderTiming } from "../notices/schedule";
+import { monthlyReminders, yearlyReminderTiming } from "../notices/schedule";
 import { purchaseCopy } from "../offer";
 import { gbpPence, plans, type Plan } from "../pricing";
 import { claimSignedOff } from "../trust/claims";
@@ -9,7 +9,7 @@ import { claimSignedOff } from "../trust/claims";
 export function familyNote(plan: Plan) {
   const { pence, interval } = plans[plan];
   const price = gbpPence(pence);
-  const reminders = interval === "month" ? MONTHLY_REMINDERS : `We email you ${yearlyReminderTiming("each renewal")}.`;
+  const reminders = interval === "month" ? monthlyReminders() : `We email you ${yearlyReminderTiming("each renewal")}.`;
   const note = claimSignedOff("CLM-400-083") && claimSignedOff("CLM-400-084")
     ? `One membership will cover your household. Your paid period will start on the day you pay. The library will open when your confirmation email arrives or you save the confirmation on screen. It will renew automatically at ${price} a ${interval} unless you cancel.`
     : claimSignedOff("CLM-871") ? purchaseCopy.renewal : "";

@@ -1,7 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { randomUUID } from "node:crypto";
 import { stripeConfig, type StripeConfig } from "../billing/fulfilment";
-import { canEndNow, endNow, paymentRefund, refundAndEnd, setRenewal, type MemberSubscription } from "../billing/membership-account";
+import { canEndNow, endNow, paymentRefund, refundAndEnd, renewalOwed, setRenewal, type MemberSubscription } from "../billing/membership-account";
 import { refundPaymentsSince } from "../billing/subscription-events";
 import { sendAcknowledgement } from "./quick-send";
 
@@ -30,29 +30,29 @@ export async function withRenewalClaim<T>(db: SupabaseClient, sub: string, chang
 
 /** The same provider operations for the initial attempt and scheduled recovery. */
 export async function processCancellation(db: SupabaseClient, sub: MemberSubscription, request: Cancellation,
-  attempt: "initial" | "recovery" = "initial") {
+  attempt: "initial" | "recovery" = "initial", fetcher: typeof fetch = fetch) {
   const config = stripeConfig();
   if (!config) throw new Error("billing_unavailable");
-  const apply = () => applyCancellation(db, sub, request, attempt, config);
+  const apply = () => applyCancellation(db, sub, request, attempt, config, fetcher);
   return request.action === "cancel" ? withRenewalClaim(db, sub.id, { request_key: request.key }, apply) : apply();
 }
 
 async function applyCancellation(db: SupabaseClient, sub: MemberSubscription, request: Cancellation,
-  attempt: "initial" | "recovery", config: StripeConfig) {
+  attempt: "initial" | "recovery", config: StripeConfig, fetcher: typeof fetch) {
   const original = new Date(request.notified_at);
   let renewal;
   if (request.action === "cancel") {
-    renewal = await setRenewal(config, sub, true, fetch, attempt);
+    renewal = await setRenewal(config, sub, true, fetcher, attempt);
     // A webhook can advance the local period after notification, even before the first billing read.
-    if (!await refundPaymentsSince(sub.providerSubscription, original, config, db, fetch, "new-renewals")) return false;
+    if (!await refundPaymentsSince(sub.providerSubscription, original, config, db, fetcher, "new-renewals")) return false;
   } else if (request.action === "end-now") {
-    await endNow(db, config, sub, original, fetch, attempt);
+    await endNow(db, config, sub, original, fetcher, attempt);
   } else {
     const payment = sub.payments.find(p => p.invoice === request.invoice_id);
     if (!payment) throw new Error("payment_unknown");
     // A pending refund stays on the work list until success or a verified refund webhook.
-    if (!payment.refunded && !await refundAndEnd(db, config, sub, payment, original)) return false;
-    if (!await refundPaymentsSince(sub.providerSubscription, original, config, db, fetch)) return false;
+    if (!payment.refunded && !await refundAndEnd(db, config, sub, payment, original, fetcher)) return false;
+    if (!await refundPaymentsSince(sub.providerSubscription, original, config, db, fetcher)) return false;
   }
   const { error, data } = await db.rpc("kwn_complete_cancellation", {
     request_key: request.key, live_end: renewal?.endsAt ?? null, unpaid: renewal?.pastDue ?? false,
@@ -66,7 +66,8 @@ export async function requestCancellation(db: SupabaseClient, adult: string, sub
   action: Cancellation["action"], invoice: string | null, notifiedAt: Date) {
   const payment = sub.payments.find(p => p.invoice === invoice);
   if (action === "refund" && !payment) throw new Error("payment_unknown");
-  if (action === "end-now" && !canEndNow(sub.status) && sub.status !== "canceled") throw new Error("membership_not_past_due");
+  // A renewal still being paid for can be ended as an unpaid one can. The database checks the same rule.
+  if (action === "end-now" && !canEndNow(sub.status) && !renewalOwed(sub, notifiedAt) && sub.status !== "canceled") throw new Error("membership_not_past_due");
   const { data, error } = await db.rpc("kwn_request_cancellation", {
     adult, sub: sub.id, kind: action, channel: "account", sent_at: notifiedAt.toISOString(), invoice, evidence: null,
     allow_new: !payment || !!paymentRefund(payment, notifiedAt).right,

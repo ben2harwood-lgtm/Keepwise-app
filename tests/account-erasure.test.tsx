@@ -74,7 +74,7 @@ describe("adult account erasure", () => {
     expect((await POST(request())).status).toBe(401); expect(rpc).not.toHaveBeenCalled();
   });
   it("takes identity from the server, deletes provider user, signs out and repeats harmlessly", async () => {
-    const response = await POST(request("confirm=delete", APP, `${HERE.session}=made-up`));
+    const response = await POST(request("confirm=delete", APP, `${HERE.current}; ${HERE.session}=made-up`));
     expect(rpc).toHaveBeenCalledWith("kwe_erase_account", { subject: SUBJECT, receipt_hash: receiptHash(erasureReceipt(SUBJECT)), terminal_proofs: [] });
     expect(provider).toHaveBeenCalledWith(SUBJECT);
     expect(response.headers.get("location")).toContain("state=done");
@@ -159,34 +159,34 @@ describe("adult account erasure", () => {
   });
   it("recovers a lost first response using the still-verified provider session", async () => {
     mocks.session.mockResolvedValue({ status: "unlinked", user: null });
-    const response = await POST(request("confirm=delete", APP, `${HERE.session}=old-provider-token`));
+    const response = await POST(request("confirm=delete", APP, `${HERE.current}; ${HERE.session}=old-provider-token`));
     expect(mocks.verify).toHaveBeenCalledWith(mocks.client(), "old-provider-token");
     expect(response.headers.get("location")).toContain("state=done");
     expect(rpc).not.toHaveBeenCalled(); expect(provider).toHaveBeenCalledWith(SUBJECT);
   });
   it("does not retry another adult's receipt over a verified unlinked session", async () => {
     mocks.session.mockResolvedValue({ status: "unlinked", user: null });
-    const response = await POST(request("confirm=delete", APP, `${HERE.session}=old-provider-token; ${ERASURE_COOKIE}=${receipt}`));
+    const response = await POST(request("confirm=delete", APP, `${HERE.current}; ${HERE.session}=old-provider-token; ${ERASURE_COOKIE}=${receipt}`));
     expect(response.status).toBe(401);
     expect(provider).not.toHaveBeenCalled();
     expect(rpc).not.toHaveBeenCalled();
   });
-  it("never turns a conflicting retry into a fresh deletion of the signed-in adult", async () => {
+  it("a receipt left here by someone else's deletion never stops this adult, and is replaced by their own", async () => {
     const response = await POST(request("confirm=delete", APP, `${ERASURE_COOKIE}=${receipt}`));
-    expect(response.status).toBe(401);
-    expect(rpc).not.toHaveBeenCalled();
-    expect(provider).not.toHaveBeenCalled();
+    expect(response.headers.get("location")).toContain("state=done");
+    expect(rpc).toHaveBeenCalledWith("kwe_erase_account", expect.objectContaining({ subject: SUBJECT, receipt_hash: receiptHash(erasureReceipt(SUBJECT)) }));
+    expect(response.cookies.get(ERASURE_COOKIE)?.value).toContain(erasureReceipt(SUBJECT));
   });
   it("allows a retry when the receipt and still-verified unlinked session agree", async () => {
     mocks.session.mockResolvedValue({ status: "unlinked", user: null });
-    const response = await POST(request("confirm=delete", APP, `${HERE.session}=old-provider-token; ${ERASURE_COOKIE}=${erasureReceipt(SUBJECT)}`));
+    const response = await POST(request("confirm=delete", APP, `${HERE.current}; ${HERE.session}=old-provider-token; ${ERASURE_COOKIE}=${erasureReceipt(SUBJECT)}`));
     expect(response.headers.get("location")).toContain("state=done");
     expect(provider).toHaveBeenCalledWith(SUBJECT);
     expect(rpc).not.toHaveBeenCalled();
   });
   it("does not use a receipt over a session that cannot be checked", async () => {
     mocks.session.mockResolvedValue({ status: "unavailable", user: null });
-    const response = await POST(request("confirm=delete", APP, `${HERE.session}=unknown; ${ERASURE_COOKIE}=${receipt}`));
+    const response = await POST(request("confirm=delete", APP, `${HERE.current}; ${HERE.session}=unknown; ${ERASURE_COOKIE}=${receipt}`));
     expect(response.headers.get("location")).toContain("state=retry");
     expect(provider).not.toHaveBeenCalled();
   });
@@ -195,6 +195,33 @@ describe("adult account erasure", () => {
     const response = await POST(request());
     expect(response.headers.get("location")).toContain("state=retry");
     expect(job?.subject).toBe(SUBJECT);
+  });
+  describe("the address on Resend's list", () => {
+    const entry = "e169aa45-1ecf-4183-9955-b1499d5701d3", email = "parent@example.test";
+    const resend = (...answers: [number, object][]) => { const asked: string[] = []; vi.stubEnv("RESEND_SUPPRESSIONS_KEY", "re_madeup_key");
+      vi.stubGlobal("fetch", async (url: string, init: RequestInit) => { asked.push(`${init.method} ${url.split("/suppressions/")[1]}`); const [status, body] = answers.shift()!; return Response.json(body, { status }); });
+      return asked; };
+    const erase = () => eraseAccount(db, "server-adult", SUBJECT, receipt, undefined, email);
+    afterEach(() => vi.unstubAllGlobals());
+    it("is looked up first, stored by its id with the deletion, and removed after it", async () => {
+      const asked = resend([200, { object: "suppression", id: entry, email }], [200, { object: "suppression", id: entry, deleted: true }]);
+      await erase(); expect(asked).toEqual(["GET parent%40example.test", `DELETE ${entry}`]);
+      expect(rpc.mock.calls.map(c => c[0])).toEqual(["kwe_erase_noted", "kwe_suppressions_removed"]);
+      expect(rpc.mock.calls[0][1]).toMatchObject({ subject: SUBJECT, at: null, entry }); expect(JSON.stringify(rpc.mock.calls)).not.toContain(email);
+    });
+    it("deletes nothing while Resend can't be reached, and goes on when our key is the problem", async () => {
+      resend([503, {}]); await expect(erase()).rejects.toThrow("suppression_unknown"); expect(rpc).not.toHaveBeenCalled();
+      const said = vi.spyOn(console, "error").mockImplementation(() => {});
+      resend([401, { name: "restricted_api_key" }]); await erase(); expect(rpc).toHaveBeenCalledWith("kwe_erase_account", expect.anything());
+      expect(said).toHaveBeenCalledWith("suppression_lookup_refused"); said.mockRestore();
+    });
+    it("removes nothing at Resend when the database refuses the deletion", async () => {
+      const asked = resend([200, { object: "suppression", id: entry, email }]); rpc.mockResolvedValue({ error: { code: "P0001", message: "subscription_live" } });
+      await expect(erase()).rejects.toThrow("subscription_live"); expect(asked).toHaveLength(1);
+    });
+  });
+  it("never tells anyone to clear the site's data without saying what else goes with it (Astra roll-44 Q04 J01-6)", () => {
+    for (const line of [DELETED_COPIES, DELETION_COPIES]) expect(line).not.toMatch(/site-data settings|[Cc]lear this site/);
   });
   it("does not take an unclear database answer for a refusal", async () => {
     rpc.mockResolvedValue({ error: { code: "", message: "lost after subscription_live" } });

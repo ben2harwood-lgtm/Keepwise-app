@@ -5,7 +5,7 @@ import { isPreviewSite } from "./preview";
 
 /**
  * The quiet opening. keepwise.uk answers a visitor with one "opening soon" page while invited families, the store apps
- * and store reviewers use the real site. It is on for keepwise.uk unless the Worker setting KEEPWISE_HOLDING is exactly
+ * and store reviewers use the real site. It is on for keepwise.uk (and www) unless the Worker setting KEEPWISE_HOLDING is exactly
  * "off", so a missing, mistyped or rolled-back setting keeps the site closed. The setting is read on each request, so
  * opening needs no rebuild. "1" turns it on for any address, for testing. It hides pages, it does not protect them:
  * members' pages still check the sign-in themselves. While it is on nobody can start or restart a charge.
@@ -21,9 +21,8 @@ export function siteOpened(value: string | undefined = process.env.KEEPWISE_HOLD
   // A preview shows unchecked pages, so it never opens the real address, even if it is deployed there by mistake.
   return (isPreviewSite() && !maybeLive(host)) || (opening(value) && !salesTooEarly(host) && !notReady(host));
 }
-const isLive = (host: string) => host === LIVE_HOST || host.endsWith(`.${LIVE_HOST}`);
 /** Either address may be the real one: the one asked for, which Cloudflare always sends, or the one this Worker is set up for. */
-const maybeLive = (host?: string | null) => isLive(siteHost(host)) || isLive(configuredHost());
+const maybeLive = (host?: string | null) => isLiveHost(siteHost(host)) || isLiveHost(configuredHost());
 /**
  * The sales release (r1) can't open keepwise.uk while live buying is still shut in code: every page would offer a
  * membership nobody can buy. The quiet opening stays up instead. Open the free site with r0 or r0m.
@@ -46,6 +45,8 @@ export function configuredHost(): string {
 }
 
 export const LIVE_HOST = "keepwise.uk";
+/** Every name of the real site, www included, for a host already passed through siteHost. */
+export const isLiveHost = (host: string) => host === LIVE_HOST || host.endsWith(`.${LIVE_HOST}`);
 export const siteHost = (host: string | null | undefined) => host?.trim().toLowerCase().replace(/:\d+$/, "").replace(/\.$/, "") ?? "";
 
 export const HOLDING_ROBOTS = "noindex, nofollow, noarchive";

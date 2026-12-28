@@ -1,7 +1,7 @@
 import { createRequire } from "node:module";
 import { IDBFactory } from "fake-indexeddb";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { answersPress, beginLeaving, beginSignOut, beginSignOutEverywhere, CHECK_MS, inTime, LEAVING_KEY, openBrowser, OWNER_KEY, PENDING_KEY, pressRefused } from "../../lib/household/browser-privacy";
+import { answersPress, beginLeaving, beginSignOut, beginSignOutEverywhere, CHECK_MS, inTime, LEAVING_KEY, openBrowser, outstanding, OWNER_KEY, PENDING_KEY, pressRefused } from "../../lib/household/browser-privacy";
 import { openBackup, sealBackup } from "../../lib/household/backup";
 import { downloadBackup, readBackup, restoreBackup, updateMember } from "../../lib/member/browser";
 import { emptyBackup, MEMBER_KEY, MEMBER_SLICES_KEY } from "../../lib/member/state";
@@ -16,8 +16,8 @@ const refuse = (unsure = false) => pressRefused(JSON.parse(window.sessionStorage
 
 const session = vi.hoisted(() => vi.fn());
 vi.mock("../../lib/auth/session", () => ({ getAdultSession: session }));
-vi.mock("next/headers", () => ({ cookies: async () => ({ has: () => true, get: () => undefined, getAll: () => [["session", "made-up"], ["renew", `${"a".repeat(32)}.made-up`], ["kept", "a".repeat(32)]]
-  .map(([part, value]) => ({ name: `kw_adult_${part}-${"0".repeat(36)}`, value })) }) }));
+vi.mock("next/headers", () => ({ cookies: async () => ({ has: () => true, get: () => undefined, getAll: () => [{ name: "kw_adult_current", value: "0".repeat(20) }, ...[["session", "made-up"], ["renew", `${"a".repeat(32)}.made-up`], ["kept", "a".repeat(32)]]
+  .map(([part, value]) => ({ name: `kw_adult_${part}-${"0".repeat(36)}`, value }))] }) }));
 
 const schema = { lessonKeys: ["one"], practice: [], tools: [], phoneStepKeys: [], sliceReaders: {} };
 const adult = (owner: string) => ({ owner, backup: btoa(owner.repeat(32)), expires: Date.now() + 60_000 });
@@ -285,7 +285,8 @@ describe("sign out everywhere", () => {
     const mine = JSON.parse(window.sessionStorage.getItem(LEAVING_KEY)!).press as string;
     expect([null, "", "f".repeat(32), mine].map(press => answersPress("everywhere", press, "a"))).toEqual([false, false, false, true]);
     expect(await openBrowser(async () => null, choose, true)).toBeNull();
-    for (const key of [MEMBER_KEY, OWNER_KEY, PENDING_KEY]) expect(window.localStorage.getItem(key)).toBeNull();
+    for (const key of [MEMBER_KEY, OWNER_KEY]) expect(window.localStorage.getItem(key)).toBeNull();
+    expect(outstanding()).toEqual([]);
     expect(answersPress("everywhere", mine, "a")).toBe(false);
   });
   it("forgets the press when the server says it failed, so an old address can't clear anything (A05 J03-6)", async () => {
@@ -298,9 +299,10 @@ describe("sign out everywhere", () => {
   it("keeps plans while still signed in, and forgets the press once it must have failed", async () => {
     await press();
     // Until then a new tab waits: one-operation.test.ts.
-    window.localStorage.setItem(PENDING_KEY, JSON.stringify({ ...JSON.parse(window.localStorage.getItem(PENDING_KEY)!), expires: Date.now() - 1 }));
+    const record = PENDING_KEY + outstanding()[0].press;
+    window.localStorage.setItem(record, JSON.stringify({ ...JSON.parse(window.localStorage.getItem(record)!), expires: Date.now() - 1 }));
     await visit("a");
-    expect(window.localStorage.getItem(PENDING_KEY)).toBeNull();
+    expect(outstanding()).toEqual([]);
     // Weeks later the hour simply ran out. That is not a sign-out.
     expect(await visit(null)).toBe("expired");
     expect(window.localStorage.getItem(MEMBER_KEY)).not.toBeNull();

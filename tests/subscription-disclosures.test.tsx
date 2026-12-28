@@ -7,7 +7,7 @@ vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
 vi.mock("../lib/auth/session", () => ({
   getAdultSession: async () => ({ status: "authenticated", user: { id: "adult" } }),
 }));
-vi.mock("../lib/db", () => ({ getDb: () => null }));
+vi.mock("../lib/db", async () => { const { emptyDb } = await import("./helpers/empty-db"); return { getDb: () => emptyDb() }; });
 
 beforeEach(() => {
   configureTestSales();
@@ -87,7 +87,8 @@ describe.each(["2026-12-18", "2027-01-08"])("G1 contract made on %s", day => {
     for (const copy of [checkout, mail.text, mail.html, record.text, record.html]) {
       expect(copy).toContain(tick.label);
       expect(copy.includes("does not apply to that digital content")).toBe(!january);
-      expect(copy.includes("within 14 days after each yearly renewal")).toBe(january && interval === "year");
+      const right = copy === checkout ? "within 14 days after each yearly renewal" : "the law also gives you a right to cancel each yearly renewal";
+      expect(copy.includes(right)).toBe(january && interval === "year");
     }
   });
 });

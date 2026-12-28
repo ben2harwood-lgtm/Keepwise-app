@@ -82,7 +82,7 @@ function fixture(opts: { paidAt?: string; renewal?: boolean; otherAdult?: boolea
       if (query.get("status") === "paid" && query.get("expand[]") === "data.payments") {
         return Response.json({ object: "list", has_more: false, data: invoices.filter((i) => i.status === "paid").map((i) => ({
           ...i, amount_paid: 9900, payments: { object: "list", has_more: false, data: [
-            { status: "paid", payment: { type: "payment_intent", payment_intent: i.id === "in_older" ? "pi_older" : "pi_renew" } },
+            { status: "paid", status_transitions: { paid_at: capture?.at }, payment: { type: "payment_intent", payment_intent: i.id === "in_older" ? "pi_older" : "pi_renew" } },
           ] },
         })) });
       }
@@ -147,11 +147,13 @@ function pastDue(capture?: RenewalCapture) {
   f.subRow.status = f.provider.status = "past_due";
   return f;
 }
-const post = (body: string, origin = APP) => POST(new Request(`${APP}/api/account/membership`, { method: "POST", body,
+/** The account page puts the membership on screen in these forms, so a posted body carries it too. */
+const onScreen = (body: string) => /^action=(cancel|resume|end-now|pay)\b/.test(body) && !body.includes("membership=") ? `${body}&membership=row1` : body;
+const post = (body: string, origin = APP) => POST(new Request(`${APP}/api/account/membership`, { method: "POST", body: onScreen(body),
   headers: { origin, "content-type": "application/x-www-form-urlencoded", "user-agent": requestHeaders.get("user-agent")! } }));
 async function follow(response: Response) {
-  const result = new URL(response.headers.get("location")!, APP).searchParams.get("result")!;
-  return renderToStaticMarkup(await AccountPage({ searchParams: Promise.resolve({ result }) }));
+  const asked = Object.fromEntries(new URL(response.headers.get("location")!, APP).searchParams);
+  return renderToStaticMarkup(await AccountPage({ searchParams: Promise.resolve(asked) }));
 }
 
 async function renewalInstructions(paidAt: Date | null) {
@@ -233,7 +235,7 @@ describe("KW-S2 account membership actions", () => {
     expect(html).not.toContain('value="resume"');
     const response = await post(`action=${action}${fields}`);
     expect(response.status).toBe(303);
-    expect(response.headers.get("location")).toBe(`/account?result=${result}`);
+    expect(response.headers.get("location")).toBe(`/account?result=${result}${fields}`);
   });
 
   it("does not act on ambiguous acknowledgement records", async () => {
@@ -276,7 +278,7 @@ describe("KW-S2 account membership actions", () => {
   it.each(["cancelled", "resumed", "refunded"])("confirms %s only when the adult's membership agrees", async result => {
     const f = fixture();
     f.subRow.cancel_at_period_end = f.provider.cancel_at_period_end = result === "resumed";
-    const render = async () => renderToStaticMarkup(await AccountPage({ searchParams: Promise.resolve({ result }) }));
+    const render = async () => renderToStaticMarkup(await AccountPage({ searchParams: Promise.resolve({ result, ...(result === "refunded" ? { invoice: "in_first" } : {}) }) }));
     const stale = await render();
     expect(stale).not.toContain("Done. Your");
     expect(stale).toContain("data-unconfirmed");
@@ -285,6 +287,10 @@ describe("KW-S2 account membership actions", () => {
     const confirmed = await render();
     expect(confirmed).toContain("Done. Your");
     expect(confirmed).not.toContain("data-unconfirmed");
+    // Another payment's refund says nothing about the one asked for.
+    if (result === "refunded") for (const invoice of [undefined, "in_other"]) {
+      expect(renderToStaticMarkup(await AccountPage({ searchParams: Promise.resolve({ result, invoice }) }))).toContain("data-unconfirmed");
+    }
   });
   it("believes Stripe over our own record when a cancel and an undo cross, and confirms nothing while Stripe is down", async () => {
     const f = fixture();
@@ -336,7 +342,7 @@ describe("KW-S2 account membership actions", () => {
   it("confirms a refund from Stripe's own record before the webhook arrives, and never from a partial one", async () => {
     const f = fixture();
     const response = await post("action=refund&invoice=in_first");
-    expect(response.headers.get("location")).toBe("/account?result=refunded");
+    expect(response.headers.get("location")).toBe("/account?result=refunded&invoice=in_first");
     const refund = { object: "refund", id: "re_1", payment_intent: "pi_first", amount: 4900, currency: "gbp", status: "succeeded" };
     const answer = f.fetcher.getMockImplementation()!;
     f.fetcher.mockImplementation(async (input, init) => String(input).includes("/v1/refunds?payment_intent=pi_first")
@@ -422,7 +428,7 @@ describe("KW-S2 account membership actions", () => {
     }));
     expect(after).toHaveBeenCalledOnce();
     f.rpc.mockResolvedValueOnce({ data: [{ key: "ack1", user_id: "adult", email: "adult@example.test",
-      action: "refund", ends_at: new Date(now).toISOString(), amount_pence: 7900, past_due: false }] })
+      action: "refund", ends_at: new Date(now).toISOString(), ended_on: new Date(now).toISOString(), amount_pence: 7900, past_due: false }] }).mockResolvedValueOnce({ data: [] })
       .mockResolvedValueOnce({ data: [{ id: "claim", basis_at: new Date(now).toISOString() }] });
     const callback = vi.mocked(after).mock.calls[0][0] as () => Promise<void>;
     await callback();
@@ -465,7 +471,7 @@ describe("KW-S2 account membership actions", () => {
     expect(f.provider.status).toBe("canceled");
     expect(f.calls.filter(c => c.path === "/v1/refunds")).toHaveLength(1);
     expect(f.rpc.mock.calls.at(-1)?.[0]).toBe("kwn_complete_cancellation");
-    expect((await post("action=refund&invoice=in_first")).headers.get("location")).toBe("/account?result=refunded");
+    expect((await post("action=refund&invoice=in_first")).headers.get("location")).toBe("/account?result=refunded&invoice=in_first");
     expect(f.calls.filter(c => c.path === "/v1/refunds").map(c => c.key)).toEqual(Array(2).fill("kws-refund-pi_first"));
   });
   it("does not let a failed resume record leave an old cancellation able to run after undo", async () => {
@@ -493,7 +499,7 @@ describe("KW-S2 account membership actions", () => {
     expect(send).not.toHaveBeenCalled();
     expect(after).toHaveBeenCalledOnce();
     f.rpc.mockResolvedValueOnce({ data: [{ key: "ack1", user_id: "adult", email: "adult@example.test",
-      action: "cancel", ends_at: f.subRow.current_period_end, past_due: false }], error: null })
+      action: "cancel", ends_at: f.subRow.current_period_end, past_due: false }], error: null }).mockResolvedValueOnce({ data: [], error: null })
       .mockResolvedValueOnce({ data: [{ id: "claim", basis_at: new Date(now).toISOString() }], error: null });
     const callback = vi.mocked(after).mock.calls[0][0] as () => Promise<void>;
     await callback();
@@ -534,7 +540,7 @@ describe("KW-S2 account membership actions", () => {
   });
   it("refunds a payment within 14 days in full and ends the membership first", async () => {
     const f = fixture();
-    expect((await post("action=refund&invoice=in_first")).headers.get("location")).toBe("/account?result=refunded");
+    expect((await post("action=refund&invoice=in_first")).headers.get("location")).toBe("/account?result=refunded&invoice=in_first");
     const order = f.calls.filter((c) => c.method !== "GET").map((c) => `${c.method} ${c.path}`);
     expect(order).toEqual(["DELETE /v1/subscriptions/sub_mine", "POST /v1/refunds"]);
     const refund = f.calls.find((c) => c.path === "/v1/refunds")!;
@@ -550,7 +556,7 @@ describe("KW-S2 account membership actions", () => {
     expect((await post("action=refund&invoice=in_first")).headers.get("location")).toBe("/account?result=held");
     expect(f.provider.cancellation_details.comment).toBe("kws-refund:pi_first");
     vi.setSystemTime(Date.parse("2027-02-03T12:00:00Z")); // the 14 days have passed
-    expect((await post("action=refund&invoice=in_first")).headers.get("location")).toBe("/account?result=refunded");
+    expect((await post("action=refund&invoice=in_first")).headers.get("location")).toBe("/account?result=refunded&invoice=in_first");
     expect(f.calls.filter((c) => c.method === "DELETE")).toHaveLength(1);
   });
   it("a subscription ended for another reason does not reopen a closed refund window", async () => {
@@ -623,7 +629,7 @@ describe("KW-S2 account membership actions", () => {
   it("directs an already-paid renewal to its account refund button, which ends and refunds in full", async () => {
     const f = fixture({ renewal: true, paidAt: new Date(now).toISOString() });
     expect(await renewalInstructions(new Date(f.payRow.paid_at))).toContain('choose "Refund this payment" next to this renewal');
-    expect((await post("action=refund&invoice=in_first")).headers.get("location")).toBe("/account?result=refunded");
+    expect((await post("action=refund&invoice=in_first")).headers.get("location")).toBe("/account?result=refunded&invoice=in_first");
     expect(f.provider.status).toBe("canceled");
     const refund = f.calls.find((c) => c.path === "/v1/refunds")!;
     expect(Object.fromEntries(refund.body)).toMatchObject({ payment_intent: f.payRow.payment_id, amount: "9900" });
@@ -635,6 +641,67 @@ describe("KW-S2 account membership actions", () => {
     f.subRow.status = "past_due";
     expect((await post("action=end-now")).headers.get("location")).toBe("/account?result=held");
     expect(f.calls.map((c) => c.method)).toEqual(["GET"]);
+  });
+  it.each(["cancel", "resume", "end-now", "pay"])("refuses %s from a page showing an earlier membership, and changes nothing", async action => {
+    const f = action === "end-now" || action === "pay" ? pastDue() : fixture();
+    const held = `/account?result=${action === "pay" ? "pay-held" : "held"}`;
+    expect((await post(`action=${action}&membership=row0`)).headers.get("location")).toBe(held);
+    expect(f.calls.filter(c => c.method !== "GET")).toHaveLength(0);
+    expect(f.rpc.mock.calls.some(([name]) => name === "kwn_request_cancellation" || name === "kwn_resume")).toBe(false);
+  });
+  it.each([
+    ["still being taken", "active", null, ["void", "void"], []],
+    ["taken a moment before we were told", "active", -30, ["paid", "void"], ["kws-refund-pi_renew"]],
+    ["failed while the page was open", "past_due", null, ["void", "void"], []],
+  ] as const)("ends a renewal whose payment is %s, and gives back anything taken for it", async (_name, provider, taken, invoices, refunds) => {
+    const f = fixture(taken === null ? {} : { capture: { at: now / 1000 + taken } });
+    f.provider.status = provider;
+    f.payRow.period_end = new Date(now - 3600_000).toISOString();
+    const response = await post("action=end-now");
+    expect(response.headers.get("location")).toBe("/account?result=ended");
+    expect(f.rpc).toHaveBeenCalledWith("kwn_request_cancellation", expect.objectContaining({ kind: "end-now", sent_at: new Date(now).toISOString() }));
+    expect(f.provider.status).toBe("canceled");
+    expect(f.invoices.map(i => i.status)).toEqual(invoices);
+    expect(f.calls.filter(c => c.path === "/v1/refunds").map(c => c.key)).toEqual(refunds);
+    expect(await follow(response)).toContain("Nothing more will be taken for this membership.");
+  });
+  it("cancelling the contract inside its legal period refunds every payment made under it", async () => {
+    const f = fixture();
+    f.extraPay.push({ ...f.payRow, invoice_id: "in_up", payment_id: "pi_up", amount_pence: 13607, renewal: true, paid_at: "2027-01-27T12:00:00Z" });
+    Object.assign(f.subRow, { plan: "plus-year", checkout_plan: "family-year", upgrade_invoice: "in_up" });
+    expect((await post("action=refund&invoice=in_first")).headers.get("location")).toBe("/account?result=refunded&invoice=in_first");
+    // The payment asked for goes last: once it is recorded as refunded, a retry has nothing left to look at.
+    expect(f.calls.filter(c => c.path === "/v1/refunds").map(c => [c.body.get("payment_intent"), c.body.get("amount")])).toEqual([["pi_up", "13607"], ["pi_first", "9900"]]);
+  });
+  it("refunding the Plus upgrade alone, or a Family payment past its legal period, touches no other payment", async () => {
+    for (const [invoice, contract] of [["in_up", "2027-01-25T12:00:00Z"], ["in_first", "2026-02-01T12:00:00Z"]]) {
+      const f = fixture({ renewal: invoice === "in_first" });
+      Object.assign(f.payRow, { contract_made: contract, dispatched_at: f.payRow.paid_at });
+      f.extraPay.push({ ...f.payRow, invoice_id: "in_up", payment_id: "pi_up", amount_pence: 13607, renewal: true, paid_at: "2027-01-27T12:00:00Z" });
+      Object.assign(f.subRow, { plan: "plus-year", checkout_plan: "family-year", upgrade_invoice: "in_up" });
+      await post(`action=refund&invoice=${invoice}`);
+      expect(f.calls.filter(c => c.path === "/v1/refunds").map(c => c.body.get("payment_intent"))).toEqual([invoice === "in_up" ? "pi_up" : "pi_first"]);
+    }
+  });
+  it("a second refund the card refuses goes to support and doesn't hold up the one asked for", async () => {
+    const f = fixture();
+    f.extraPay.push({ ...f.payRow, invoice_id: "in_later", payment_id: "pi_later", renewal: true, paid_at: "2027-01-27T12:00:00Z" });
+    const real = f.fetcher.getMockImplementation()!;
+    f.fetcher.mockImplementation(async (input, init) => String(init?.body ?? "").includes("payment_intent=pi_later") ? new Response("{}", { status: 400 }) : real(input, init));
+    expect((await post("action=refund&invoice=in_first")).headers.get("location")).toBe("/account?result=held");
+    expect(f.rpc).toHaveBeenCalledWith("kws_hold_refund", expect.objectContaining({ payment: "pi_later", gave_up: true }));
+    expect(f.calls.filter(c => c.path === "/v1/refunds").map(c => c.body.get("payment_intent"))).toEqual(["pi_first"]);
+  });
+  it("a later payment already refunded in part goes to support and doesn't hold up the one asked for", async () => {
+    const f = fixture();
+    f.extraPay.push({ ...f.payRow, invoice_id: "in_later", payment_id: "pi_later", renewal: true, paid_at: "2027-01-27T12:00:00Z" });
+    const real = f.fetcher.getMockImplementation()!;
+    f.fetcher.mockImplementation(async (input, init) => init?.method !== "POST" && String(input).includes("/v1/refunds?payment_intent=pi_later")
+      ? Response.json({ object: "list", has_more: false, data: [{ id: "re_part", object: "refund", payment_intent: "pi_later", currency: "gbp", amount: 1000, status: "succeeded" }] }) : real(input, init));
+    expect((await post("action=refund&invoice=in_first")).headers.get("location")).toBe("/account?result=held");
+    // The whole payment is owed, so the hold is for all of it. Support takes off what has gone back already.
+    expect(f.rpc).toHaveBeenCalledWith("kws_hold_refund", { payment: "pi_later", refund: null, amount: 9900, gave_up: true, whole: 9900 });
+    expect(f.calls.filter(c => c.path === "/v1/refunds").map(c => c.body.get("payment_intent"))).toEqual(["pi_first"]);
   });
   it.each(["unpaid", "paused", "incomplete"])("ends %s with the same cutoff and invoice reconciliation", async status => {
     const f = fixture();
@@ -954,6 +1021,15 @@ describe("scheduled cancellation recovery", () => {
     expect(f.calls.filter(c => c.path === "/v1/refunds").map(c => c.key)).toEqual(["kws-refund-pi_renew"]);
     expect(f.rpc).toHaveBeenCalledWith("kwn_complete_cancellation", expect.objectContaining({ request_key: "ack1" }));
   });
+  it("finishes a queued end-now for a renewal taken before the request", async () => {
+    const f = fixture({ capture: { at: now / 1000 - 30 } });
+    f.payRow.period_end = new Date(now - 3600_000).toISOString();
+    vi.mocked(senderFromEnv).mockReturnValue({ name: "outbox", send: vi.fn().mockResolvedValue({ id: "alert" }) });
+    f.rpc.mockImplementation(async name => ({ data: name === "kwn_cancellation_work" ? [{ ...work, key: "ack1", channel: "account", action: "end-now",
+      invoice_id: null, notified_at: new Date(now).toISOString(), ack_state: "delivered" }] : ["kwn_due_acks", "kws_gift_refund_work"].includes(name) ? [] : true }));
+    expect(await (await scheduled()).json()).toMatchObject({ recovered: 1 });
+    expect(f.calls.filter(c => c.path === "/v1/refunds").map(c => c.key)).toEqual(["kws-refund-pi_renew"]);
+  });
   it("refunds the requested invoice and a renewal captured between notification and recovery", async () => {
     const f = await queuedDuringOutage("refund", { at: now / 1000 + 1 });
     expect(await (await scheduled()).json()).toMatchObject({ recovered: 1, needsSupport: 0 });
@@ -1035,6 +1111,7 @@ describe("scheduled cancellation recovery", () => {
       requested_at: new Date(now - 60_000).toISOString(), refund_due: true, ack_state: "delivered", retry_unconfirmed: false }] : [] }));
     expect(await (await scheduled()).json()).toMatchObject({ outstanding: 1, needsSupport: down ? 1 : 0 });
     expect(f.calls.map(c => [c.path, c.key, c.body.get("amount")])).toEqual([["/v1/refunds", "kws-gift-refund-pi_gift", "9900"]]);
+    expect(f.rpc).toHaveBeenCalledWith("kws_gift_refund_work", expect.objectContaining({ mode: "test" }));
     if (down) expect(send.mock.calls[0][0].text).toContain("gift:gift-1");
   });
   it("tells support how many failed refunds are open on every run until each is closed", async () => {
@@ -1067,7 +1144,7 @@ describe("scheduled cancellation recovery", () => {
     expect(posts).toEqual(["kws-gift-refund-pi_gift-1"]);
     shown = 3; await scheduled();
     expect(posts).toHaveLength(1);
-    expect(f.rpc).toHaveBeenCalledWith("kws_hold_refund", { payment: "pi_gift", refund: "re_1", amount: 9900, gave_up: true });
+    expect(f.rpc).toHaveBeenCalledWith("kws_hold_refund", { payment: "pi_gift", refund: "re_1", amount: 9900, gave_up: true, whole: 9900 });
   });
   it("finishes a refund request support has returned another way, without asking Stripe again", async () => {
     const f = fixture({ paidAt: "2027-01-15T00:00:00Z" });
