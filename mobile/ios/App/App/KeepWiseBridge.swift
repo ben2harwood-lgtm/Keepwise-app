@@ -16,7 +16,12 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     /// A screenshot waiting for the checker page to finish loading, in memory only (ShareDelivery, unit-tested).
     private var delivery = ShareDelivery()
     /// The newest share request the app has already acted on (ShareRequest).
-    private var lastShareRequest = Date.distantPast
+    private var lastShareRequest: String?
+    /// Q02 J01-8: a share taken from the extension, in memory only, while the family is asked whether to show it.
+    private var heldShare: (payload: ShareDelivery.Payload, request: String)?
+    private weak var shareQuestion: UIAlertController?
+    /// Q02 J01-11: ends a waiting share at its deadline even if no page callback, poll answer or return ever comes.
+    private var shareExpiry: Timer?
     let rules = StoreRulesPlugin()
     private var urlObserver: NSKeyValueObservation?
     /// N6: sits in front of Capacitor's navigation delegate to see failed or stalled loads of the site.
@@ -33,6 +38,8 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     private var site: String? { Bundle.main.object(forInfoDictionaryKey: "KWSite") as? String }
     /// Written by scripts/configure.mjs: true only once /library/check is live on the release site.
     var checkerLive: Bool { (Bundle.main.object(forInfoDictionaryKey: "KWCheckerLive") as? Bool) ?? false }
+    /// Q02 J01-8: a waiting share is shown only after the family says so, and that question's words need approval.
+    private var sharesOpen: Bool { checkerLive && ShareConfirm.approved }
 
     /// The share extension's wake-up: only the exact link, and only while the checker is live (KeepWiseLink).
     func allowsWake(_ url: URL) -> Bool { KeepWiseLink.route(url, checkerLive: checkerLive) == .wake }
@@ -148,7 +155,7 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
             if webView.isLoading { self?.rules.moved() }
             guard let self, !webView.isLoading, let site = self.site else { return }
             self.rules.checkVisiblePage(webView, finished: true)
-            self.act(on: self.delivery.pageFinished(url: webView.url, site: site, newestRequest: ShareRequest.current()?.id, now: Date()), webView)
+            self.act(on: self.delivery.pageFinished(url: webView.url, site: site, newestRequest: ShareRequest.current()?.id, now: ShareClock.now()), webView)
         }
     }
 
@@ -166,24 +173,27 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
 
     /// A picture or text waiting from the "Check with KeepWise" share extension, if any. Read once, then removed.
     /// Waits until the web view exists, so a share is never read and then lost. Called on every return to the
-    /// app, so it only changes anything when a new share is actually waiting.
+    /// app, so it only changes anything when a new share is actually waiting. Q02 J01-8: nothing is shown until the
+    /// family answers "Check it" (askBeforeShowing); the share stays in memory meanwhile.
     func openPendingShare() {
         SharedInbox.dropIfStale()
         // Back from the background: a picture that missed its deadline is dropped, never delivered late.
-        guard ready, let webView, let site else { return }
-        if delivery.resumed(now: Date()) == .failed { stopPolling(); loadHomeNote(webView, "share-failed") }
+        guard ready, let webView, site != nil else { return }
+        if delivery.resumed(now: ShareClock.now()) == .failed { stopPolling(); loadHomeNote(webView, "share-failed") }
         if failedWhileAway {
             failedWhileAway = false
             cancelWaitingHandOver(webView)
             loadHomeNote(webView, "share-failed")
         }
-        // A newer share request started (even one that failed): nothing older may be delivered.
-        if let started = ShareRequest.startedAt(), started > lastShareRequest {
-            lastShareRequest = started
+        // A newer share request started (even one that failed): nothing older may be delivered or asked about.
+        let newest = ShareRequest.current()
+        if let id = newest?.id, id != lastShareRequest {
+            lastShareRequest = id
             cancelWaitingHandOver(webView)
         }
         // The newest request isn't this picture's (or couldn't be recorded at all): it is never delivered.
-        if delivery.isWaiting, ShareRequest.current()?.id != delivery.request { cancelWaitingHandOver(webView) }
+        if delivery.isWaiting, newest?.id != delivery.request { cancelWaitingHandOver(webView) }
+        if let held = heldShare, newest?.id != held.request { cancelWaitingHandOver(webView) }
         // An old picture is reported (.unusable), never removed silently; afterwards only crash leftovers are swept.
         let image = SharedImageInbox.take()
         SharedImageInbox.dropIfStale()
@@ -195,25 +205,10 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         case .fresh(let jpeg, let request)?:
             cancelWaitingHandOver(webView)
             // Until the checker is live on the release site, say so instead of opening a page that isn't there.
-            guard checkerLive else { loadHomeNote(webView, "checker-soon"); return }
-            // Only the newest request's picture; the clock runs from when that request started, before the
-            // extension read anything.
+            guard sharesOpen else { loadHomeNote(webView, "checker-soon"); return }
+            // Only the newest request's picture.
             guard let newest = ShareRequest.current(), newest.id == request else { return }
-            guard online else { loadHomeNote(webView, "offline-share"); return }
-            let expires = ShareDelivery.deadline(requestStarted: newest.at, now: Date())
-            guard Date() < expires, let url = URL(string: site + "/library/check#share-image") else {
-                loadHomeNote(webView, "share-failed")
-                return
-            }
-            // The picture stays here, in memory, until the checker page says it is ready (ShareDelivery).
-            delivery.wait(jpeg: jpeg, expires: expires, request: request)
-            // Already on the checker: changing only the #fragment wouldn't reload the page, so start asking it now.
-            if !webView.isLoading, CheckerPage.matches(webView.url, site: site, needFragment: false) {
-                act(on: delivery.checkerAlreadyOpen(newestRequest: ShareRequest.current()?.id, now: Date()), webView)
-            } else {
-                rules.supersedeQueuedLock()
-                webView.load(URLRequest(url: url))
-            }
+            askBeforeShowing(.image(jpeg), request: request)
             return
         case nil:
             break
@@ -221,25 +216,85 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         guard let shared = SharedInbox.take() else { return }
         cancelWaitingHandOver(webView)
         guard ShareRequest.current()?.id == shared.request else { return }
-        guard checkerLive else { loadHomeNote(webView, "checker-soon"); return }
-        guard let url = ShareLink.checkURL(site: site, text: shared.text, cut: shared.cut) else { return }
-        if online {
+        guard sharesOpen else { loadHomeNote(webView, "checker-soon"); return }
+        askBeforeShowing(.text(shared.text, cut: shared.cut), request: shared.request)
+    }
+
+    /// Q02 J01-8: on a shared phone, whoever opens KeepWise next mustn't see the last person's message or screenshot
+    /// straight away. The share waits in memory until "Check it"; "Not now", leaving the app, an account change or a
+    /// newer share drops it.
+    private func askBeforeShowing(_ payload: ShareDelivery.Payload, request: String) {
+        heldShare = (payload, request)
+        let question = UIAlertController(title: ShareConfirm.title, message: nil, preferredStyle: .alert)
+        question.addAction(UIAlertAction(title: ShareConfirm.notNow, style: .cancel) { [weak self] _ in
+            self?.heldShare = nil
+        })
+        question.addAction(UIAlertAction(title: ShareConfirm.check, style: .default) { [weak self] _ in
+            self?.showHeldShare()
+        })
+        var top: UIViewController = self
+        while let presented = top.presentedViewController { top = presented }
+        shareQuestion = question
+        top.present(question, animated: true)
+    }
+
+    /// "Check it": the share goes to the checker, if it is still the newest request's and still in time.
+    private func showHeldShare() {
+        guard let held = heldShare, let webView, let site else { return }
+        heldShare = nil
+        guard sharesOpen, let newest = ShareRequest.current(), newest.id == held.request else { return }
+        guard online else { loadHomeNote(webView, "offline-share"); return }
+        // J01-12: the clock runs from when the request started, by elapsed time, before the extension read anything.
+        let now = ShareClock.now()
+        let expires = ShareDelivery.deadline(requestStarted: now.addingTimeInterval(-newest.elapsed), now: now,
+                                             maxAge: held.payload.maxAge)
+        guard now < expires, let url = URL(string: site + CheckerPage.path + "#" + held.payload.marker) else {
+            loadHomeNote(webView, "share-failed")
+            return
+        }
+        // The share stays here, in memory, until the checker page says it is ready (ShareDelivery).
+        delivery.wait(held.payload, expires: expires, request: held.request)
+        startExpiry(expires, webView)
+        // Already on the checker: changing only the #fragment wouldn't reload the page, so start asking it now.
+        if !webView.isLoading, CheckerPage.matches(webView.url, site: site, needFragment: false) {
+            act(on: delivery.checkerAlreadyOpen(newestRequest: ShareRequest.current()?.id, now: ShareClock.now()), webView)
+        } else {
             rules.supersedeQueuedLock()
             webView.load(URLRequest(url: url))
-        } else {
-            loadHomeNote(webView, "offline-share")
         }
     }
 
-    /// Q02 J01-1: the account changed, so a picture waiting for the checker (here or in the page) is dropped.
+    /// Q02 J01-11: the waiting share ends at its deadline on its own timer, not only on page callbacks or a return.
+    private func startExpiry(_ expires: Date, _ webView: WKWebView) {
+        shareExpiry?.invalidate()
+        let wait = max(0, expires.timeIntervalSince(ShareClock.now())) + 0.05
+        shareExpiry = Timer.scheduledTimer(withTimeInterval: wait, repeats: false) { [weak self, weak webView] _ in
+            guard let self, let webView else { return }
+            self.act(on: self.delivery.resumed(now: ShareClock.now()), webView)
+        }
+    }
+
+    /// Q02 J01-1 and J01-8: the account changed (or someone signed out). Every share goes: one waiting in the
+    /// extension's folder, one held for the question (and the question), one waiting for the checker (here or in the
+    /// page), and a checker page on screen that may be showing one.
     func dropWaitingShare() {
+        SharedInbox.discard()
+        SharedImageInbox.discard()
         guard let webView else { return }
         cancelWaitingHandOver(webView)
+        if let site, CheckerPage.matches(webView.url, site: site, needFragment: false),
+           let home = bridge?.config.appStartServerURL {
+            rules.supersedeQueuedLock()
+            webView.load(URLRequest(url: home.appendingPathComponent("index.html")))
+        }
     }
 
     /// A new share replaces any picture still waiting, in the app or already in the page.
     private func cancelWaitingHandOver(_ webView: WKWebView) {
         delivery.cancel()
+        heldShare = nil
+        shareQuestion?.dismiss(animated: false)
+        shareQuestion = nil
         stopPolling()
         webView.evaluateJavaScript(CheckerPage.cancelScript, completionHandler: nil)
     }
@@ -248,6 +303,7 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         switch outcome {
         case .poll: startPolling(webView)
         case .deliver(let jpeg, let cutoff): handOver(jpeg, cutoff: cutoff, request: request, webView)
+        case .deliverText(let text, let cut, let cutoff): handOver(text: text, cut: cut, cutoff: cutoff, request: request, webView)
         // Too late: say the picture wasn't checked rather than dropping it silently.
         case .failed: stopPolling(); loadHomeNote(webView, "share-failed")
         case .dropped: stopPolling()
@@ -264,7 +320,7 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
             webView.evaluateJavaScript(CheckerPage.readyProbe) { [weak self, weak webView] result, _ in
                 guard let self, let webView, let site = self.site, self.delivery.request == request else { return }
                 self.act(on: self.delivery.tick(pageReady: (result as? Bool) == true, url: webView.url, site: site,
-                                                newestRequest: ShareRequest.current()?.id, now: Date()), webView, request: request)
+                                                newestRequest: ShareRequest.current()?.id, now: ShareClock.now()), webView, request: request)
             }
         }
     }
@@ -272,6 +328,8 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     private func stopPolling() {
         readyPoll?.invalidate()
         readyPoll = nil
+        shareExpiry?.invalidate()
+        shareExpiry = nil
     }
 
     /// The page said it was ready a moment ago and every check passed: hand the picture over now. The script's own
@@ -279,8 +337,11 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     /// in-page "couldn't check" note) instead of holding the picture.
     private func handOver(_ jpeg: Data, cutoff: Date, request: String?, _ webView: WKWebView) {
         stopPolling()
-        let deadline = ShareDelivery.scriptDeadline(cutoff: cutoff, now: Date())
-        guard deadline > Date(), let site, let script = CheckerPage.handOverScript(jpeg, site: site, deadline: deadline) else {
+        let now = ShareClock.now()
+        let deadline = ShareDelivery.scriptDeadline(cutoff: cutoff, now: now)
+        // J01-12: the page's own give-up time, moved from the elapsed-time clock onto the page's clock.
+        guard deadline > now, let site,
+              let script = CheckerPage.handOverScript(jpeg, site: site, deadline: Date().addingTimeInterval(deadline.timeIntervalSince(now))) else {
             loadHomeNote(webView, "share-failed")
             return
         }
@@ -289,9 +350,26 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         webView.evaluateJavaScript(script, completionHandler: nil)
     }
 
+    /// Q02 J01-8: the same hand-over for shared text (www/share-text-handover.js), never in the address.
+    private func handOver(text: String, cut: Bool, cutoff: Date, request: String?, _ webView: WKWebView) {
+        stopPolling()
+        let now = ShareClock.now()
+        let deadline = ShareDelivery.scriptDeadline(cutoff: cutoff, now: now)
+        guard deadline > now, let site,
+              let script = CheckerPage.textHandOverScript(text, cut: cut, site: site,
+                                                          deadline: Date().addingTimeInterval(deadline.timeIntervalSince(now))) else {
+            loadHomeNote(webView, "share-failed")
+            return
+        }
+        guard let request, ShareRequest.isCurrent(request) else { return }
+        webView.evaluateJavaScript(script, completionHandler: nil)
+    }
+
     /// The app is going into the background (App.swift). A waiting picture is dropped; the note shows on return.
     func appLeft() {
         rules.leave()
+        // J01-8: a share still waiting for "Check it" goes too; it is never asked about again.
+        if heldShare != nil, let webView { cancelWaitingHandOver(webView) }
         guard delivery.leftApp() == .failed else { return }
         stopPolling()
         failedWhileAway = true
@@ -482,9 +560,33 @@ final class KeyActivity: NSObject, WKScriptMessageHandler {
 /// it is ready; at that moment the app checks once more that the picture's share request is still the newest and
 /// that the deadline hasn't passed, and only then hands it over. Used once or dropped.
 struct ShareDelivery {
+    /// Q02 J01-8: a picture, or text, both handed over in memory, never in the address.
+    enum Payload: Equatable {
+        case image(Data)
+        case text(String, cut: Bool)
+
+        /// The checker page's marker: /library/check#share-image or #share-text (no content in it).
+        var marker: String {
+            switch self {
+            case .image: return "share-image"
+            case .text: return "share-text"
+            }
+        }
+
+        /// How long after its share request started it may still be handed over.
+        var maxAge: TimeInterval {
+            switch self {
+            case .image: return SharedImageInbox.maxAge
+            case .text: return SharedInbox.maxAge
+            }
+        }
+    }
+
     enum Outcome: Equatable {
         /// Hand this picture over now (it is no longer waiting), and never after this cutoff.
         case deliver(Data, cutoff: Date)
+        /// Hand this text over now (it is no longer waiting), and never after this cutoff.
+        case deliverText(String, cut: Bool, cutoff: Date)
         /// The checker page is open: ask it whether it is ready, again and again, calling tick() with the answer.
         case poll
         /// It missed its deadline: tell the person it wasn't checked.
@@ -497,29 +599,37 @@ struct ShareDelivery {
     /// How long the checker page may take to get ready once it has loaded.
     static let readyWindow: TimeInterval = 10
 
-    private(set) var jpeg: Data?
+    private(set) var payload: Payload?
+    var jpeg: Data? {
+        if case .image(let data)? = payload { return data }
+        return nil
+    }
     private(set) var expires = Date.distantPast
     private(set) var request: String?
     /// Set once the checker page has loaded: the picture is waiting for the page to say it is ready.
     private(set) var onPageUntil: Date?
 
-    var isWaiting: Bool { jpeg != nil }
+    var isWaiting: Bool { payload != nil }
 
-    /// 30 seconds from now, and never more than 2 minutes after the share request started (before the extension
-    /// read anything).
-    static func deadline(requestStarted: Date, now: Date) -> Date {
-        min(now.addingTimeInterval(CheckerPage.deliveryWindow), requestStarted.addingTimeInterval(SharedImageInbox.maxAge))
+    /// 30 seconds from now, and never more than 2 minutes (a picture) or 10 minutes (text) after the share request
+    /// started (before the extension read anything). Both dates are on the elapsed-time clock (ShareClock, J01-12).
+    static func deadline(requestStarted: Date, now: Date, maxAge: TimeInterval = SharedImageInbox.maxAge) -> Date {
+        min(now.addingTimeInterval(CheckerPage.deliveryWindow), requestStarted.addingTimeInterval(maxAge))
     }
 
     mutating func wait(jpeg: Data, expires: Date, request: String) {
-        self.jpeg = jpeg
+        wait(.image(jpeg), expires: expires, request: request)
+    }
+
+    mutating func wait(_ payload: Payload, expires: Date, request: String) {
+        self.payload = payload
         self.expires = expires
         self.request = request
         onPageUntil = nil
     }
 
     mutating func cancel() {
-        jpeg = nil
+        payload = nil
         expires = .distantPast
         request = nil
         onPageUntil = nil
@@ -528,7 +638,7 @@ struct ShareDelivery {
     /// A page finished loading (or the app found the checker already open). Anything other than the checker page,
     /// opened for this picture while its request is still the newest and before its deadline, ends the wait.
     mutating func pageFinished(url: URL?, site: String, newestRequest: String?, now: Date) -> Outcome {
-        guard jpeg != nil else { return .nothing }
+        guard let waiting = payload else { return .nothing }
         if onPageUntil != nil {
             // Navigated again after the checker had loaded: the picture never follows.
             cancel()
@@ -536,7 +646,11 @@ struct ShareDelivery {
         }
         if now > expires { cancel(); return .failed }
         guard let owner = request, owner == newestRequest,
-              CheckerPage.matches(url, site: site, needFragment: true) else { cancel(); return .dropped }
+              CheckerPage.matches(url, site: site, needFragment: true),
+              url.flatMap({ URLComponents(url: $0, resolvingAgainstBaseURL: false)?.percentEncodedFragment }) == waiting.marker else {
+            cancel()
+            return .dropped
+        }
         onPageUntil = min(expires, now.addingTimeInterval(Self.readyWindow))
         return .poll
     }
@@ -546,7 +660,7 @@ struct ShareDelivery {
     /// failed, drops it) and the deadline hasn't passed.
     /// The checker was already open when the picture arrived (changing only the #fragment wouldn't reload it).
     mutating func checkerAlreadyOpen(newestRequest: String?, now: Date) -> Outcome {
-        guard jpeg != nil, onPageUntil == nil else { return .nothing }
+        guard payload != nil, onPageUntil == nil else { return .nothing }
         if now > expires { cancel(); return .failed }
         guard let owner = request, owner == newestRequest else { cancel(); return .dropped }
         onPageUntil = min(expires, now.addingTimeInterval(Self.readyWindow))
@@ -554,18 +668,21 @@ struct ShareDelivery {
     }
 
     mutating func tick(pageReady: Bool, url: URL?, site: String, newestRequest: String?, now: Date) -> Outcome {
-        guard let waiting = jpeg, let until = onPageUntil else { return .nothing }
+        guard let waiting = payload, let until = onPageUntil else { return .nothing }
         guard let owner = request, owner == newestRequest,
               CheckerPage.matches(url, site: site, needFragment: false) else { cancel(); return .dropped }
         if now > until { cancel(); return .failed }
         guard pageReady else { return .poll }
         cancel()
-        return .deliver(waiting, cutoff: until)
+        switch waiting {
+        case .image(let jpeg): return .deliver(jpeg, cutoff: until)
+        case .text(let text, let cut): return .deliverText(text, cut: cut, cutoff: until)
+        }
     }
 
     /// Backgrounding drops the waiting picture independently of the foreground request checks.
     mutating func leftApp() -> Outcome {
-        guard jpeg != nil else { return .nothing }
+        guard payload != nil else { return .nothing }
         cancel()
         return .failed
     }
@@ -577,7 +694,7 @@ struct ShareDelivery {
 
     /// Back in the foreground: a picture past its deadline is dropped and reported, never delivered late.
     mutating func resumed(now: Date) -> Outcome {
-        guard jpeg != nil, now > (onPageUntil ?? expires) else { return .nothing }
+        guard payload != nil, now > (onPageUntil ?? expires) else { return .nothing }
         cancel()
         return .failed
     }
@@ -609,7 +726,28 @@ enum CheckerPage {
               let host = url.host?.lowercased(), "https://" + host == expected,
               let parts = URLComponents(url: url, resolvingAgainstBaseURL: false),
               parts.percentEncodedPath == path else { return false }
-        return !needFragment || parts.percentEncodedFragment == "share-image"
+        return !needFragment || parts.percentEncodedFragment == "share-image" || parts.percentEncodedFragment == "share-text"
+    }
+
+    /// Q02 J01-8: the script that hands shared text to the checker (www/share-text-handover.js): in memory, once,
+    /// only to the checker on our own site and before the deadline, never in the address. Nil if anything is off.
+    static func textHandOverScript(_ text: String, cut: Bool, site: String, deadline: Date) -> String? {
+        let deadlineMs = Int64((deadline.timeIntervalSince1970 * 1000).rounded())
+        guard let clean = SharedInbox.clean(text), deadlineMs > 0, let origin = origin(site),
+              let file = Bundle.main.url(forResource: "share-text-handover", withExtension: "js", subdirectory: "public"),
+              let template = try? String(contentsOf: file, encoding: .utf8),
+              template.contains("__KW_ORIGIN__"), template.contains("__KW_TEXT__"), template.contains("__KW_DEADLINE__"),
+              template.contains("__KW_ID__"), template.contains("__KW_CUT__"),
+              // A JSON string is a safe JavaScript string literal (quotes, backslashes and line breaks escaped).
+              let encoded = try? JSONSerialization.data(withJSONObject: [clean], options: [.withoutEscapingSlashes]),
+              let array = String(data: encoded, encoding: .utf8), array.hasPrefix("["), array.hasSuffix("]") else { return nil }
+        let literal = String(array.dropFirst().dropLast())
+        // Filled last, so nothing in the shared text can be mistaken for another placeholder.
+        return template.replacingOccurrences(of: "__KW_ORIGIN__", with: origin)
+            .replacingOccurrences(of: "__KW_DEADLINE__", with: String(deadlineMs))
+            .replacingOccurrences(of: "__KW_ID__", with: UUID().uuidString)
+            .replacingOccurrences(of: "__KW_CUT__", with: cut || SharedInbox.isCut(text) ? "true" : "false")
+            .replacingOccurrences(of: "\"__KW_TEXT__\"", with: literal)
     }
 
     static func handOverScript(_ jpeg: Data, site: String, deadline: Date) -> String? {
@@ -630,19 +768,14 @@ enum CheckerPage {
     }
 }
 
-/// Builds the scam checker link for shared text. Mirrors www/logic.js checkUrl().
-enum ShareLink {
-    /// A share longer than 4,000 units is cut (in the extension, before it is saved), and the link says so
-    /// ("&cut=1", agreed with Team 5) so the checker never reads a cut message as "nothing matched".
-    static func checkURL(site: String, text: String, cut: Bool = false) -> URL? {
-        let cut = cut || SharedInbox.isCut(text)
-        guard let clean = SharedInbox.clean(text) else { return nil }
-        // Same characters left alone as JavaScript's encodeURIComponent.
-        var allowed = CharacterSet(charactersIn: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789")
-        allowed.insert(charactersIn: "-_.!~*'()")
-        guard let encoded = clean.addingPercentEncoding(withAllowedCharacters: allowed) else { return nil }
-        return URL(string: site + "/library/check#share=" + encoded + (cut ? "&cut=1" : ""))
-    }
+/// Q02 J01-8: the words of the step before a waiting share is shown (new wording, pending approval: CLM-418-003 to
+/// CLM-418-005). Until approved, a waiting share is never shown: the app says checking opens soon, as with the
+/// checker off.
+enum ShareConfirm {
+    static let approved = false
+    static let title = "Check what was shared with KeepWise?"
+    static let check = "Check it"
+    static let notNow = "Not now"
 }
 
 /// No buying inside the app (App Store rule 3.1.1; Apple doesn't yet allow UK apps to link to web payment).

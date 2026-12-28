@@ -58,8 +58,28 @@ export function shareImageKey(detail: unknown): string | null {
   return `data:${dataUrl.length}:${(hash >>> 0).toString(16)}`;
 }
 
-/** Removes the "#share-image" marker, keeping the query string and the router's history state. */
+/**
+ * Text shared from the iPhone app (Q02 J01-8): handed over in memory on a "kw:share-text" event, like a screenshot,
+ * never in the address. Each delivery carries a one-use id.
+ */
+export const SHARE_TEXT_EVENT = "kw:share-text";
+const SHARE_TEXT_LIMIT = 4_000;
+
+/**
+ * The shared text, cut to the agreed limit (and marked cut if it was, or the app says so), with its one-use key.
+ * Null unless it has a one-use id, a non-empty string and a true/false cut flag.
+ */
+export function sharedTextDetail(detail: unknown): { text: string; cut: boolean; key: string } | null {
+  if (!detail || typeof detail !== "object") return null;
+  const { text, cut, id } = detail as { text?: unknown; cut?: unknown; id?: unknown };
+  if (typeof text !== "string" || typeof cut !== "boolean" || typeof id !== "string" || !/^[A-Za-z0-9_-]{8,128}$/.test(id)) return null;
+  const clean = text.slice(0, SHARE_TEXT_LIMIT);
+  if (!clean.trim()) return null;
+  return { text: clean, cut: cut || text.length > SHARE_TEXT_LIMIT, key: `id:${id}` };
+}
+
+/** Removes the "#share-image" or "#share-text" marker, keeping the query string and the router's history state. */
 export function clearShareMarker(win: Pick<Window, "location" | "history">): void {
-  if (win.location.hash !== "#share-image") return;
+  if (win.location.hash !== "#share-image" && win.location.hash !== "#share-text") return;
   win.history.replaceState(win.history.state, "", `${win.location.pathname}${win.location.search}`);
 }

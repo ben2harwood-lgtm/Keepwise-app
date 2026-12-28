@@ -7,6 +7,12 @@ final class ShareViewController: UIViewController {
     private let label = UILabel()
     private let done = UIButton(type: .system)
     private var started = false
+    /// Q02 J01-11: reading what was shared, cancelled by Done or by the deadline; a late result is never saved.
+    private var reading: Task<Void, Never>?
+    private var readDeadline: Timer?
+    private var closed = false
+    /// How long the sharing app may take to hand over the picture or text.
+    static let readTimeout: TimeInterval = 20
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -19,8 +25,8 @@ final class ShareViewController: UIViewController {
         done.setTitle("Done", for: .normal)
         done.titleLabel?.font = .preferredFont(forTextStyle: .headline)
         done.titleLabel?.adjustsFontForContentSizeCategory = true
-        done.isHidden = true
-        // The stack collapses its hidden button to zero height until a result is ready.
+        // J01-11: Done is always there, so the family can always leave, even while a picture is still being read.
+        done.addTarget(self, action: #selector(dismissResult), for: .touchUpInside)
         let targetHeight = done.heightAnchor.constraint(greaterThanOrEqualToConstant: 48)
         targetHeight.priority = .defaultHigh
         targetHeight.isActive = true
@@ -48,34 +54,49 @@ final class ShareViewController: UIViewController {
         ])
     }
 
-    private func prepareResult(_ message: String, action: Selector) {
+    private func showResult(_ message: String) {
+        readDeadline?.invalidate()
         label.text = message
-        done.addTarget(self, action: action, for: .touchUpInside)
         UIAccessibility.post(notification: .layoutChanged, argument: label)
     }
 
-    private func showResult(_ message: String) {
-        prepareResult(message, action: #selector(dismissResult))
-        done.isHidden = false
-    }
-
+    /// Done: closes, and stops any reading still going (its result is dropped).
     @objc private func dismissResult() {
         extensionContext?.completeRequest(returningItems: nil)
+        closed = true
+        reading?.cancel()
+        readDeadline?.invalidate()
+    }
+
+    /// J01-9: the result wasn't saved. A newer share took over: close quietly. Otherwise say it couldn't be saved.
+    @MainActor
+    private func notSaved(_ request: String) async {
+        if ShareRequest.isCurrent(request) { await finish(saved: false) } else { dismissResult() }
     }
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         guard !started else { return }
         started = true
-        Task { await handOver() }
+        reading = Task { await handOver() }
     }
+
+    /// J01-11: the sharing app didn't hand over in time. Stop reading, save nothing, and say so.
+    @MainActor
+    private func readTimedOut() {
+        guard !closed, reading?.isCancelled == false else { return }
+        reading?.cancel()
+        showResult("KeepWise couldn't save that for checking. Please try again.")
+    }
+
+    /// True while this share is still wanted: not cancelled by Done or the deadline.
+    private var stillWanted: Bool { !closed && !Task.isCancelled }
 
     @MainActor
     private func handOver() async {
         // A new share replaces whatever an earlier one left waiting, even if this one then fails, so the app can
         // never open someone's earlier screenshot or text by mistake. Only this request's result is saved.
-        SharedImageInbox.discard()
-        SharedInbox.discard()
+        // J01-9: begin() clears both and takes ownership under the share lock.
         let request = ShareRequest.begin()
         // Until the checker is live, nothing is read or saved: say so straight away.
         guard (Bundle.main.object(forInfoDictionaryKey: "KWCheckerLive") as? Bool) == true else {
@@ -86,18 +107,29 @@ final class ShareViewController: UIViewController {
             await finish(saved: false)
             return
         }
+        // J01-11: a sharing app that never hands over can't keep the family waiting.
+        readDeadline = Timer.scheduledTimer(withTimeInterval: Self.readTimeout, repeats: false) { [weak self] _ in
+            Task { @MainActor in self?.readTimedOut() }
+        }
         let offeredImage = hasImage()
         if offeredImage, let jpeg = await sharedImage() {
-            // A newer share started while this one was reading: it wins, and this result is dropped.
-            guard ShareRequest.isCurrent(request) else { extensionContext?.completeRequest(returningItems: nil); return }
-            await finish(saved: SharedImageInbox.put(jpeg, request: request))
+            guard stillWanted else { return }
+            // A newer share started while this one was reading: it wins, and this result is dropped (J01-9: checked
+            // and saved under the share lock).
+            guard ShareRequest.publish(request, { SharedImageInbox.put(jpeg, request: request) }) else {
+                return await notSaved(request)
+            }
+            await finish(saved: true)
             return
         }
         // No picture, or one we couldn't read: fall back to any text or link that came with it.
         let text = await sharedText()
+        guard stillWanted else { return }
         if let text, !text.isEmpty {
-            guard ShareRequest.isCurrent(request) else { extensionContext?.completeRequest(returningItems: nil); return }
-            await finish(saved: SharedInbox.put(text, request: request))
+            guard ShareRequest.publish(request, { SharedInbox.put(text, request: request) }) else {
+                return await notSaved(request)
+            }
+            await finish(saved: true)
             return
         }
         showResult(offeredImage
@@ -108,10 +140,10 @@ final class ShareViewController: UIViewController {
     @MainActor
     private func finish(saved: Bool) async {
         if saved {
+            readDeadline?.invalidate()
             label.text = "Open KeepWise to continue."
             if await extensionContext?.open(SharedInbox.wakeURL) != true {
-                prepareResult("Tap Done, then open KeepWise.", action: #selector(dismissShare))
-                done.isHidden = false
+                showResult("Tap Done, then open KeepWise.")
                 return
             }
             dismissShare()
@@ -120,9 +152,7 @@ final class ShareViewController: UIViewController {
         }
     }
 
-    @objc private func dismissShare() {
-        extensionContext?.completeRequest(returningItems: nil)
-    }
+    private func dismissShare() { dismissResult() }
 
     private func hasImage() -> Bool {
         let items = (extensionContext?.inputItems as? [NSExtensionItem]) ?? []
@@ -137,6 +167,7 @@ final class ShareViewController: UIViewController {
         let items = (extensionContext?.inputItems as? [NSExtensionItem]) ?? []
         for item in items {
             for provider in item.attachments ?? [] where provider.hasItemConformingToTypeIdentifier(UTType.image.identifier) {
+                guard !Task.isCancelled else { return nil }
                 if let jpeg = await shrinkFileRepresentation(provider) { return jpeg }
                 guard let loaded = try? await provider.loadItem(forTypeIdentifier: UTType.image.identifier) else { continue }
                 if let url = loaded as? URL, url.isFileURL {
@@ -163,27 +194,28 @@ final class ShareViewController: UIViewController {
         }
     }
 
-    /// Plain text first, then a web link.
+    /// J01-10: message text and web links, each collected from every item and attachment (a provider offering both
+    /// gives both), then combined once each (ShareText.combine).
     private func sharedText() async -> String? {
         let items = (extensionContext?.inputItems as? [NSExtensionItem]) ?? []
-        var parts: [String] = []
+        var texts: [String] = []
+        var links: [String] = []
         for item in items {
+            if let text = item.attributedContentText?.string { texts.append(text) }
             for provider in item.attachments ?? [] {
+                guard !Task.isCancelled else { return nil }
                 if provider.hasItemConformingToTypeIdentifier(UTType.url.identifier),
                    let url = try? await provider.loadItem(forTypeIdentifier: UTType.url.identifier) as? URL,
                    let scheme = url.scheme?.lowercased(), scheme == "http" || scheme == "https" {
                     // Web links only: never a file:// path from the sharing app.
-                    parts.append(url.absoluteString)
-                } else if provider.hasItemConformingToTypeIdentifier(UTType.plainText.identifier),
-                          let text = try? await provider.loadItem(forTypeIdentifier: UTType.plainText.identifier) as? String {
-                    parts.append(text)
+                    links.append(url.absoluteString)
+                }
+                if provider.hasItemConformingToTypeIdentifier(UTType.plainText.identifier),
+                   let text = try? await provider.loadItem(forTypeIdentifier: UTType.plainText.identifier) as? String {
+                    texts.append(text)
                 }
             }
-            if parts.isEmpty, let text = item.attributedContentText?.string { parts.append(text) }
         }
-        // Some apps send the message and its link as two items: keep both, once each.
-        var seen = Set<String>()
-        let joined = parts.filter { seen.insert($0).inserted }.joined(separator: "\n")
-        return joined.trimmingCharacters(in: .whitespacesAndNewlines)
+        return ShareText.combine(texts: texts, links: links)
     }
 }

@@ -9,7 +9,7 @@ import type { SignalId } from "@/features/check-anything/logic/signals";
 import { checkMode, checkModel, checkReader, checkRelease } from "@/features/check-anything/release";
 import { CALL_NEXT_STEP, MESSAGE_NEXT_STEP } from "@/features/check-anything/ui/next-step";
 import { readScreenshot, type ScreenshotRead } from "@/features/check-anything/ui/read-screenshot";
-import { clearShareMarker, SHARE_IMAGE_EVENT, shareImageKey, sharedImage } from "@/features/check-anything/ui/share-image";
+import { clearShareMarker, SHARE_IMAGE_EVENT, SHARE_TEXT_EVENT, shareImageKey, sharedImage, sharedTextDetail } from "@/features/check-anything/ui/share-image";
 import styles from "./check-anything.module.css";
 
 /**
@@ -229,6 +229,20 @@ export function CheckAnything() {
   const [offeredShare, setOfferedShare] = useState<File | null>(null);
   const handledShares = useRef(new Set<string>());
   useEffect(() => {
+    // Text shared from the iPhone app (Q02 J01-8): in memory, never in the address, each delivery once. The app has
+    // already asked the family before handing it over. Fills the box without running the check, as "#share=" does.
+    const receiveText = (event: Event) => {
+      const shared = sharedTextDetail((event as CustomEvent).detail);
+      if (!shared || handledShares.current.has(shared.key)) return;
+      handledShares.current.add(shared.key);
+      clearShareMarker(window);
+      clearAll();
+      setOfferedShare(null);
+      setMode("message");
+      setText(shared.text);
+      setSharedCut(shared.cut);
+      setEditorKey((key) => key + 1);
+    };
     const receive = (event: Event) => {
       const detail = (event as CustomEvent).detail;
       const key = shareImageKey(detail);
@@ -241,15 +255,17 @@ export function CheckAnything() {
     };
     // Leaving the page (or it going into the back-forward cache) stops any reading in progress.
     const leave = () => { readRun.current.cancelled = true; setOfferedShare(null); };
+    window.addEventListener(SHARE_TEXT_EVENT, receiveText);
     window.addEventListener(SHARE_IMAGE_EVENT, receive);
     window.addEventListener("pagehide", leave);
     (window as { __kwShareImageReady?: boolean }).__kwShareImageReady = true;
     return () => {
       (window as { __kwShareImageReady?: boolean }).__kwShareImageReady = false;
+      window.removeEventListener(SHARE_TEXT_EVENT, receiveText);
       window.removeEventListener(SHARE_IMAGE_EVENT, receive);
       window.removeEventListener("pagehide", leave);
     };
-  }, []);
+  }, [clearAll]);
 
   function readOfferedShare() {
     if (!offeredShare) return;
