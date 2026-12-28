@@ -153,10 +153,9 @@ function valid(record: PrivacyVerification, field: string): boolean {
   // The notice says "in London", so the evidence has to. Automatic deletion that is switched off removes nobody.
   if (field === "transfers.databaseAndSignIn" && !/\bLondon\b/i.test(value)) return false;
   if (field === "accountRetention" && /\b(?:off|disabled|inactive|stopped|paused|dry[- ]?run|fail(?:s|ed|ing)?|no|not|never|absent|missing|without|n['’]t|(?:erased|removed|deleted|found) (?:no|none|nothing|zero|0))\b|n['’]t\b/i.test(value)) return false;
-  // One whole sentence of it says the one thing that proves it and names the project that was checked, so a run on
-  // another project never counts, even beside the right reference.
-  if (field === "accountRetention" && !(record.databaseProject &&
-    value.split(/[.\n]/).some(sentence => sentence.trim() === runSentence(record.databaseProject!)))) return false;
+  // It is the one sentence that proves it, naming the project that was checked, and nothing else: words before or after it,
+  // on the same line or another, could turn it into a hope or a test on a copy (Astra roll-44 Q05 J01-11).
+  if (field === "accountRetention" && !(record.databaseProject && value.trim().replace(/\.$/, "") === runSentence(record.databaseProject))) return false;
   return saysSomething(value) && (!company || value.toLowerCase().includes(COMPANY[company].toLowerCase()));
 }
 const partComplete = (record: PrivacyVerification, part: NoticeScope) => SCOPE_FIELDS[part].every(field => valid(record, field));
