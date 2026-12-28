@@ -30,28 +30,35 @@ function CompanyFacts({ surface }: { surface: string }) {
   );
 }
 
-function SourceDate({ show }: { show: boolean }) {
-  // Locked until the approval record unlocks dates (lib/launch.ts). A page can turn it off: a guide whose own check
-  // is overdue or unconfirmed, so the site-wide date can't read as covering that guide.
-  if (!show || !GUIDE_CHECK_DATES_OPEN || !trustClaim(sources, "footer")) return null;
+/**
+ * Which check the footer's date stands for: "site" for the newest current check of any guide; a guide page passes its
+ * own current check, so the date can't be another guide's; null for none (a guide whose own check is overdue or
+ * unconfirmed).
+ */
+export type FooterCheck = "site" | { on: string; dueOn: string } | null;
+
+function SourceDate({ check }: { check: FooterCheck }) {
+  // Locked until the approval record unlocks dates (lib/launch.ts).
+  if (!check || !GUIDE_CHECK_DATES_OPEN || !trustClaim(sources, "footer")) return null;
   const today = new Date().toISOString().slice(0, 10);
-  // The newest check that is current by the rule (lib/trust/check-rule.ts); the reader's browser checks it again.
-  const latest = getGuides().map(g => shownCheck(g, today)).flatMap(c => (c.state === "current" ? [c] : []))
-    .sort((a, b) => a.on.localeCompare(b.on)).at(-1);
+  // The page's own check, or the newest check that is current by the rule (lib/trust/check-rule.ts); the reader's
+  // browser checks it again.
+  const latest = check !== "site" ? check : getGuides().map(g => shownCheck(g, today))
+    .flatMap(c => (c.state === "current" ? [c] : [])).sort((a, b) => a.on.localeCompare(b.on)).at(-1);
   if (!latest || !freshnessListAvailable()) return null;
   return <FooterCheckDate on={latest.on} dueOn={latest.dueOn} label={checkedLabel(latest.on)} />;
 }
 
 export type CompanySurface = "/about" | "/checkout/[tier]" | "/terms";
 
-export function TrustFooter({ surface, showCheckDate = true }: { surface?: CompanySurface; showCheckDate?: boolean }) {
+export function TrustFooter({ surface, checkDate = "site" }: { surface?: CompanySurface; checkDate?: FooterCheck }) {
   const about = servedPath("/about");
   if (!about) return null;
   return (
     <div className="container mt-4 break-words">
       <p>
         <Link href={about}>Who is behind KeepWise</Link>
-        <SourceDate show={showCheckDate} />
+        <SourceDate check={checkDate} />
         {trustClaim(corrections, "footer") && <> · <Link href="/trust/corrections">{corrections}</Link></>}
       </p>
       <CompanyFacts surface={surface ?? "footer"} />

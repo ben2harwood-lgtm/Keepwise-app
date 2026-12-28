@@ -26,7 +26,7 @@ vi.mock("next/server", () => ({ connection: vi.fn() }));
 // The footer date is drawn in the browser; this stand-in shows in the built page whether the footer offers it at all.
 vi.mock("../../components/trust/FooterCheckDate", async (load) => ({
   ...(await load<typeof import("../../components/trust/FooterCheckDate")>()),
-  FooterCheckDate: ({ on }: { on: string }) => <span data-footer-check={on} />,
+  FooterCheckDate: ({ on, dueOn }: { on: string; dueOn: string }) => <span data-footer-check={on} data-footer-due={dueOn} />,
 }));
 vi.mock("../../lib/trust/guide-check-dates-approval.mjs", async (load) => ({
   ...(await load<typeof import("../../lib/trust/guide-check-dates-approval.mjs")>()),
@@ -103,7 +103,14 @@ it("guide route: rendered when asked for while dates are unlocked", async () => 
 it("footer: offered with the newest current check, but not on a guide whose own check is overdue or unconfirmed", () => {
   vi.spyOn(release, "servedPath").mockImplementation((href) => href); // the footer's trust line needs /about served
   expect(render(<SiteFooter />)).toContain('data-footer-check="2027-01-15"');
-  expect(render(<GuidePage guide={current} today={TODAY} />)).toContain('data-footer-check="2027-01-15"');
+  expect(render(<GuidePage guide={current} today={TODAY} />)).toContain('data-footer-check="2027-01-15" data-footer-due="2027-04-15"');
+  // On a guide page it is that guide's own check, even when another guide was checked more recently.
+  const newer = { ...base, slug: "newer-guide", title: "Newer guide", sourcesCheckedOn: "2027-01-25" };
+  vi.mocked(guides.getGuides).mockReturnValue([current, newer, overdue, none]);
+  expect(render(<SiteFooter />)).toContain('data-footer-check="2027-01-25"');
+  const own = render(<GuidePage guide={current} today={TODAY} />);
+  expect(own).toContain('data-footer-check="2027-01-15" data-footer-due="2027-04-15"');
+  expect(own).not.toContain('data-footer-check="2027-01-25"');
   expect(render(<GuidePage guide={overdue} today={TODAY} />)).not.toContain("data-footer-check");
   expect(render(<GuidePage guide={none} today={TODAY} />)).not.toContain("data-footer-check");
 });

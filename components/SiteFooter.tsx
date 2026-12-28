@@ -1,5 +1,5 @@
 import React from "react";
-import { TrustFooter, type CompanySurface } from "./trust/TrustFooter";
+import { TrustFooter, type CompanySurface, type FooterCheck } from "./trust/TrustFooter";
 import Link from "next/link";
 import { brand } from "../lib/brand";
 import { servedPath } from "../lib/release";
@@ -9,12 +9,12 @@ import { servedPath } from "../lib/release";
  * here on every page, alongside privacy + terms. `note` lets a page override the
  * left-hand line; the default carries the "not a substitute for…" disclaimer.
  */
-export function SiteFooter({ note, companySurface, trustLink = true, showCheckDate = true }: {
+export function SiteFooter({ note, companySurface, trustLink = true, checkDate = "site" }: {
   note?: React.ReactNode;
   companySurface?: CompanySurface;
   trustLink?: boolean;
-  /** False on a guide whose own check isn't current, so the site-wide check date can't read as covering it. */
-  showCheckDate?: boolean;
+  /** On a guide page, that guide's own current check, or null when it has none, so the date is never another guide's. */
+  checkDate?: FooterCheck;
 }) {
   return (
     <footer className="footer">
@@ -42,7 +42,7 @@ export function SiteFooter({ note, companySurface, trustLink = true, showCheckDa
           <Link href="/terms">Terms</Link>
         </p>
       </div>
-      <TrustFooter surface={companySurface} showCheckDate={showCheckDate} />
+      <TrustFooter surface={companySurface} checkDate={checkDate} />
     </footer>
   );
 }

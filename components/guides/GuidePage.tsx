@@ -137,8 +137,9 @@ export function GuidePage({ guide, showFreshness, today = ruleToday() }: { guide
           <WhatNext page="guide" guide={guide} />
         </div>
       </main>
-      {/* The footer's site-wide check date shows only on a guide whose own check is current (lib/trust/check-rule.ts). */}
-      <SiteFooter showCheckDate={check.state === "current"} />
+      {/* On a guide page the footer's check date is this guide's own current check, never another guide's, and none
+          when its check is overdue or unconfirmed (lib/trust/check-rule.ts). */}
+      <SiteFooter checkDate={check.state === "current" ? { on: check.on, dueOn: check.dueOn } : null} />
     </>
   );
 }
