@@ -43,10 +43,10 @@ html[data-app="1"] :is([data-member-box]:has(> [data-kw-buy]), .hero-actions:has
    * Card links in a grid keep no 44px minimum height of their own: WebKit keeps a grid's old row heights after the
    * window narrows (Split View, Stage Manager) when its items are flex or grid links with a minimum height, and the
    * home hero then hides text. These cards are always far taller than 44px from their own padding and content (home
-   * doors 54px of padding, the course card 36px plus its rows, a Learn row 24px plus a 30px number), so their tap
-   * size is unchanged. Every other link, button and label keeps the 44px minimum.
+   * doors 54px of padding, a Learn row 24px plus a 30px number), so their tap
+   * size is unchanged. Learn's course card isn't listed: it is a plain box whose title link covers it. Every other link, button and label keeps the 44px minimum.
    */
-  html[data-app="1"] :is(a.kw-b-door, .app-learn a.learn-course, .app-learn a.learn-row) {
+  html[data-app="1"] :is(a.kw-b-door, .app-learn a.learn-row) {
     min-height: auto;
   }
 }

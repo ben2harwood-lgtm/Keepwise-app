@@ -65,10 +65,13 @@ it("keeps 44px tap targets in the app, and lifts the minimum only from card link
   // Only these card links lose it (WebKit keeps stale grid rows after the window narrows when grid items that are
   // flex or grid links have a minimum height). Each is far taller than 44px from its own padding and content.
   const lifted = [...css.matchAll(/([^{}]+)\{\s*min-height: auto;\s*\}/g)].map((m) => m[1].replace(/\/\*[\s\S]*?\*\//g, "").trim());
-  expect(lifted).toEqual(['html[data-app="1"] :is(a.kw-b-door, .app-learn a.learn-course, .app-learn a.learn-row)']);
+  expect(lifted).toEqual(['html[data-app="1"] :is(a.kw-b-door, .app-learn a.learn-row)']);
   const learn = readFileSync("app/app/learn/learn.css", "utf8");
   expect(learn).toMatch(/\.app-learn \.learn-row \{\s*min-height: 56px;\s*padding: 12px 14px;/);
-  expect(learn).toMatch(/\.app-learn \.learn-course \{\s*display: grid;\s*gap: 10px;\s*padding: 18px;/);
+  // The course card is a plain box, and its title link covers all of it, so the box has no link of its own to lift.
+  expect(learn).toMatch(/\.app-learn \.learn-course \{\s*position: relative;\s*display: grid;\s*gap: 10px;\s*padding: 18px;/);
+  expect(learn).toMatch(/\.learn-course h2 a::after \{\s*content: "";\s*position: absolute;\s*inset: 0;/);
+  expect(readFileSync("app/app/learn/Learn.tsx", "utf8")).toContain('<div className="learn-course">');
   expect(readFileSync("app/glass.css", "utf8")).toMatch(/\.kw-b-door \{[^}]*padding: 28px 28px 26px;/);
   const tools = readFileSync("components/free-tools/FreeTools.module.css", "utf8");
   expect(tools).toMatch(/:global\(html\[data-app="1"\]\) \.choice,\s*:global\(html\[data-app="1"\]\) \.field \{\s*min-height: auto;\s*\}/);
