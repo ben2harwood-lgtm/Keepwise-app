@@ -54,6 +54,17 @@ test("the blackmail card's 999 threshold covers anyone, not only children", () =
   assert.match(card.slice(0, 600), /If anyone is in immediate danger, call <a href="tel:999">999<\/a> now/);
 });
 
+test("release blocker: while the Shout card (CLM-8502) waits for Ben's re-approval, RELEASE.md holds the release", () => {
+  // The mobile tests have no release mode; like the other named holds, the gate is the HOLD line in RELEASE.md, which
+  // must stay until Ben has re-approved the card's changed link himself.
+  const { claims } = JSON.parse(readFileSync(new URL("../../content/claims/register.json", import.meta.url), "utf8"));
+  const card = claims.find(c => c.id === "CLM-8502");
+  assert.ok(card, "CLM-8502 is in the register");
+  const release = readFileSync(new URL("../../docs/mobile/RELEASE.md", import.meta.url), "utf8");
+  const held = /\*\*HOLD CLM-8502 \(release blocker\):\*\*[\s\S]{0,600}node scripts\/approved-wording\.mjs CLM-8502/.test(release);
+  if (card.status !== "approved") assert.ok(held, "CLM-8502 is not approved: keep its release blocker in docs/mobile/RELEASE.md");
+});
+
 test("every bundled contact card has its exact wording in the claims register", () => {
   const { claims } = JSON.parse(readFileSync(new URL("../../content/claims/register.json", import.meta.url), "utf8"));
   const entries = claims.filter(c => c.sources.includes("mobile/www/emergency.html") && c.status !== "withdrawn");

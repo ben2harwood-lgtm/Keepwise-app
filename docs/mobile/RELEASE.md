@@ -134,6 +134,11 @@ subscription, so "no sales offers" is no longer true there. Use the Apple and Go
 
 ## Checks before each submission
 
+- [ ] **HOLD CLM-8502 (release blocker):** the Shout line on the bundled emergency page (`mobile/www/emergency.html`,
+      "Your child is distressed, or at risk of self-harm") changed its link in 16a7a8645 (a blank text to 85258, the
+      visible words unchanged), so its approval lapsed and CLM-8502 is `pending-ben`. Ben must re-approve it himself
+      (`node scripts/approved-wording.mjs CLM-8502`) before this reaches the website branch or any store build. Only
+      Ben runs that command. `mobile/tests/emergency.test.mjs` keeps this line here while the claim is pending.
 - [ ] For the OFF release, confirm there is no share entry on either platform, no Android SEND alias, no
       `CheckThis.appex` or wake-up scheme in the iOS archive, and no checker prompt on the home screen.
       Check the app privacy manifest. Keep share-to-check out of the listing.
