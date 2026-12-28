@@ -1,5 +1,6 @@
 import type { Simulation } from "../../contracts/simulation";
 import { createSimulationPlayer } from "../academy/sim/logic/player";
+import { GROOMING_LEAD } from "../../lib/safety/tool-lines";
 
 const correctEnd = {
   id: "boundary", prompt: "The person has chosen a boundary.", choices: [], assetIds: [],
@@ -82,7 +83,7 @@ export const adultNotes = [
 /** Leads for the shared help lines (lib/safety/tool-lines.ts). The lines themselves are never retyped here. */
 export const helpLeads = {
   heading: "If something real comes up",
-  grooming: "Worried that someone is grooming a child through an app or a chat?",
+  grooming: GROOMING_LEAD,
   selfHarm: "Has a chat turned to self-harm or suicide?",
 } as const;
 export const urgentHelpLink = "Open urgent help for 101, CEOP, Childline, Samaritans and other routes";

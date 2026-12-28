@@ -1,0 +1,28 @@
+{
+  "id": "g3-govuk-report-rape",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "serious-crime-just-happened-999"
+  ],
+  "url": "https://www.gov.uk/report-rape-sexual-assault",
+  "supportingSection": "Call 999 to report a rape or attempted sexual assault, as soon as possible after the crime.",
+  "consulted": "2026-12-28",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-03-28",
+  "review": null,
+  "contentHash": "aa3a9509491ce2ce36df523ae72ddb063d92ad961e29a7c752c78eff239283dc",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

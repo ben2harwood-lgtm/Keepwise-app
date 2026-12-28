@@ -16,9 +16,11 @@ export function PackBuilder({ items, day }: { items: ReturnType<typeof currentPa
       return;
     }
     const outcome = await saveFile({ name: "household-offline-pack.txt", type: "text/plain", data: pack.document });
-    // Not "in your downloads": the app saves or shares the file in other ways.
-    setMessage(fileMessage(outcome, "The text pack was saved. Open it once to check it works before you need it.",
-      "The text pack couldn’t be saved. Nothing was changed. Try again."));
+    // Only what is known: a browser download has started, the app saved the file, or the app shared it.
+    setMessage(outcome === "started" ? "The text file is ready in your browser’s downloads."
+      : outcome === "saved" ? "The text pack was saved. Open it once to check it works before you need it."
+      : outcome === "shared" ? "The text pack was shared."
+      : fileMessage(outcome, "", "The text pack couldn’t be saved. Nothing was changed. Try again."));
   }
 
   return <section className={styles.builder} aria-labelledby="offline-pack">

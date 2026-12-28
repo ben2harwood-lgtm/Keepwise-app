@@ -62,6 +62,10 @@ export default function AICompanionBoundaries() {
       <div id="companion-feedback">
         {state?.stage === "feedback" && <p>{state.feedback}</p>}
         {state?.stage === "exit" && <p>{state.feedback}</p>}
+        {/* shared-words.md item 11, beside the secrecy story's feedback, so "don't delete a worrying chat" (CLM-3557)
+            never reads as keeping a sexual image of a child. */}
+        {situation.id === "secrecy" && (state?.stage === "feedback" || state?.stage === "exit") &&
+          <p><strong>{TOOL_SAFETY_LINES.IMAGE_WARNING}</strong></p>}
       </div>
       <p className={styles.actions}>{state?.stage === "feedback" && <button type="button" className={`button button-primary ${styles.button}`}
         onClick={() => change({ ...active, state: practicePlayers[active.index].transition(state,

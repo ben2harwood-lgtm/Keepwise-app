@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { parseCapabilityManifest } from "../../../contracts/capability";
 import { parseSourceRecord } from "../../../contracts/source";
-import { CHILDLINE_UNDER_19, TOOL_SAFETY_LINES } from "../../../lib/safety/tool-lines";
+import { CHILDLINE_UNDER_19, GROOMING_LEAD, TOOL_SAFETY_LINES } from "../../../lib/safety/tool-lines";
 import { manifest as companion } from "../../../features/ai-companion-boundaries/manifest";
 import CompanionBoundaries from "../../../features/ai-companion-boundaries/ui";
 import { manifest as pack } from "../../../features/offline-household-pack/manifest";
@@ -74,6 +74,8 @@ describe("offline household pack", () => {
     for (const line of Object.values(SHARED).filter((line) => line !== SHARED.NI_101)) expect(built.document).toContain(line);
     expect(built.document).not.toContain(SHARED.NI_101);
     expect(built.bytes).toBeLessThan(MAX_PACK_BYTES);
+    // Item 13 never stands alone: "the abuse" and "them" need the lead.
+    expect(built.document).toContain(`${GROOMING_LEAD} ${SHARED.GROOMING_NOW}`);
   });
 
   it("drops a card once its next check is overdue", () => {
@@ -93,6 +95,10 @@ describe("AI companion boundaries", () => {
     const html = renderToStaticMarkup(<CompanionBoundaries />);
     for (const line of [SHARED.POLICE, SHARED.NI_101, SHARED.GROOMING_NOW, SHARED.SELF_HARM]) expect(html).toContain(escape(line));
     expect(html).not.toContain("call 999 now if anyone is in immediate danger.");
+    expect(html).toContain(`<strong>${escape(GROOMING_LEAD)}</strong> ${escape(SHARED.GROOMING_NOW)}`);
+    // Item 11 sits beside the secrecy story's feedback (CLM-3557), which only shows after a choice.
+    const ui = readFileSync("features/ai-companion-boundaries/ui/index.tsx", "utf8");
+    expect(ui).toMatch(/situation\.id === "secrecy"[\s\S]{0,120}TOOL_SAFETY_LINES\.IMAGE_WARNING/);
     expect(html).not.toContain("style=");
   });
 });

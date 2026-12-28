@@ -79963,10 +79963,11 @@
         "/guides/cyberbullying",
         "/guides/ai-photo-apps",
         "/guides/picture-help",
-        "/guides/ai-companions"
+        "/guides/ai-companions",
+        "/library/x/ai-companion-boundaries"
       ],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held, so it shows on no page. Asked for by Astra's check of the children's privacy assessment on 27 December 2026 (R09 J01-1, answer 3). Childline's number and hours: childline.org.uk/get-support/talking-childline-counsellor.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held, so it shows on no page. Asked for by Astra's check of the children's privacy assessment on 27 December 2026 (R09 J01-1, answer 3). Childline's number and hours: childline.org.uk/get-support/talking-childline-counsellor. Also placed at the top of /library/x/ai-companion-boundaries (features/ai-companion-boundaries/ui/index.tsx, components/safety/WatchedDevice.tsx), where it stays hidden while watchedDeviceHeld() is true (full launch, tools group 3, 28 Dec 2026).",
       "scope": "Held safety warning beside sensitive help.",
       "owner": "Team 6 Free tools",
       "status": "pending-ben",
@@ -158203,13 +158204,14 @@
       "id": "CLM-422-722",
       "wording": "Worried that someone is grooming a child through an app or a chat?",
       "sources": [
-        "features/ai-companion-boundaries/practice.ts"
+        "lib/safety/tool-lines.ts"
       ],
       "surfaces": [
-        "/library/x/ai-companion-boundaries"
+        "/library/x/ai-companion-boundaries",
+        "/library/x/offline-household-pack"
       ],
       "kind": "boundary",
-      "evidence": "features/ai-companion-boundaries (practice.ts, ui/index.tsx). Adult practice with fictional apps; nothing is stored. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/h16/practice.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "evidence": "KeepWise's lead before shared-words.md item 13 (grooming's first line), so \"the abuse\" and \"them\" refer to something. lib/safety/tool-lines.ts GROOMING_LEAD; shown in bold before item 13 under If something real comes up on /library/x/ai-companion-boundaries (practice.ts helpLeads.grooming) and printed before item 13 on the offline pack's help card Help card: police, and a child in danger (features/offline-household-pack/public-items.ts). Tests: tests/ult/tools-g3/g3-tools.test.tsx. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
       "scope": "Member tool ai-companion-boundaries (dark, draft). Adult-held.",
       "owner": "KW-tools/ai-companion-boundaries",
       "status": "pending-ben",
@@ -158241,7 +158243,7 @@
         "/library/x/ai-companion-boundaries"
       ],
       "kind": "boundary",
-      "evidence": "shared-words.md item 0 (the 11:40 sentence with the suspect still at the scene), word for word, imported from lib/safety/tool-lines.ts (TOOL_SAFETY_LINES / CHILDLINE_UNDER_19 in lib/safety/tool-lines.ts), never retyped. Sources: content/sources/tools-g3/g3-police-contact.json (police.uk contact us, read 28 Dec 2026). Emergency or child-safety line: needs Astra and Ben's signature before the tool opens. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "evidence": "shared-words.md item 0 (the 11:40 sentence with the suspect still at the scene), word for word, imported from lib/safety/tool-lines.ts (TOOL_SAFETY_LINES / CHILDLINE_UNDER_19 in lib/safety/tool-lines.ts), never retyped. Emergency or child-safety line: needs Astra and Ben's signature before the tool opens. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it. Item 0's own sources (shared-words.md, read 28 Dec): police.uk/pu/contact-us (content/sources/tools-g3/g3-police-contact.json: immediate danger, violence used or threatened, a crime happening now), Police Scotland's contact page (g3-police-scotland-contact.json: someone in danger, a serious incident happening or about to happen), and gov.uk/report-rape-sexual-assault (g3-govuk-report-rape.json: call 999 as soon as possible after the crime, which supports a serious crime that has just happened). None of these pages uses the words \"the suspect is still at the scene\": that part is Astra's wording (roll-13 Q01, roll-31 Q01), copied as shared-words.md item 0 gives it.",
       "scope": "Member tool ai-companion-boundaries (dark, draft). Adult-held.",
       "owner": "KW-tools/ai-companion-boundaries",
       "status": "pending-ben",
@@ -158565,7 +158567,7 @@
         "/library/x/offline-household-pack"
       ],
       "kind": "boundary",
-      "evidence": "shared-words.md item 0 (the 11:40 sentence with the suspect still at the scene), word for word, imported from lib/safety/tool-lines.ts (TOOL_SAFETY_LINES / CHILDLINE_UNDER_19 in lib/safety/tool-lines.ts), never retyped. Sources: content/sources/tools-g3/g3-police-contact.json (police.uk contact us, read 28 Dec 2026). Emergency or child-safety line: needs Astra and Ben's signature before the tool opens. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "evidence": "shared-words.md item 0 (the 11:40 sentence with the suspect still at the scene), word for word, imported from lib/safety/tool-lines.ts (TOOL_SAFETY_LINES / CHILDLINE_UNDER_19 in lib/safety/tool-lines.ts), never retyped. Emergency or child-safety line: needs Astra and Ben's signature before the tool opens. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it. Item 0's own sources (shared-words.md, read 28 Dec): police.uk/pu/contact-us (content/sources/tools-g3/g3-police-contact.json: immediate danger, violence used or threatened, a crime happening now), Police Scotland's contact page (g3-police-scotland-contact.json: someone in danger, a serious incident happening or about to happen), and gov.uk/report-rape-sexual-assault (g3-govuk-report-rape.json: call 999 as soon as possible after the crime, which supports a serious crime that has just happened). None of these pages uses the words \"the suspect is still at the scene\": that part is Astra's wording (roll-13 Q01, roll-31 Q01), copied as shared-words.md item 0 gives it.",
       "scope": "Member tool offline-household-pack (dark, draft). Adult-held.",
       "owner": "KW-tools/offline-household-pack",
       "status": "pending-ben",
@@ -158597,7 +158599,7 @@
         "/library/x/offline-household-pack"
       ],
       "kind": "boundary",
-      "evidence": "shared-words.md item 13, word for word, imported from lib/safety/help-page-lines.ts (TOOL_SAFETY_LINES / CHILDLINE_UNDER_19 in lib/safety/tool-lines.ts), never retyped. Sources: shared-words.md item 13; 999 per content/sources/tools-g3/g3-police-contact.json. Emergency or child-safety line: needs Astra and Ben's signature before the tool opens. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "evidence": "shared-words.md item 13, word for word, imported from lib/safety/help-page-lines.ts (TOOL_SAFETY_LINES / CHILDLINE_UNDER_19 in lib/safety/tool-lines.ts), never retyped. Sources: shared-words.md item 13; 999 per content/sources/tools-g3/g3-police-contact.json. Emergency or child-safety line: needs Astra and Ben's signature before the tool opens. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it. On the card it is printed straight after the lead CLM-422-722, so it has something to refer to.",
       "scope": "Member tool offline-household-pack (dark, draft). Adult-held.",
       "owner": "KW-tools/offline-household-pack",
       "status": "pending-ben",
@@ -159768,6 +159770,41 @@
       "scope": "Member tool creator-studio (dark, draft). Adult-held.",
       "owner": "KW-tools/creator-studio",
       "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-810",
+      "wording": "Never open, screenshot, record, save or share a nude or sexual image or video of anyone who may have been under 18 when it was taken, even as evidence. That includes fakes.",
+      "sources": [
+        "lib/safety/help-page-lines.ts"
+      ],
+      "surfaces": [
+        "/library/x/ai-companion-boundaries"
+      ],
+      "kind": "boundary",
+      "evidence": "shared-words.md item 11, word for word, imported from lib/safety/help-page-lines.ts (FIRST_HOUR_LINES.IMAGE_WARNING via TOOL_SAFETY_LINES in lib/safety/tool-lines.ts), never retyped. Already-passed wording reused. Shown in bold beside the feedback of the story A prompt to keep the chat private (features/ai-companion-boundaries/ui/index.tsx), so CLM-3557 (Don't delete a worrying chat before checking whether it needs reporting) never reads as keeping a sexual image of a child. Emergency or child-safety line: needs Astra and Ben's signature before the tool opens. Tests: tests/ult/tools-g3/g3-tools.test.tsx. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool ai-companion-boundaries (dark, draft). Adult-held.",
+      "owner": "KW-tools/ai-companion-boundaries",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the shared wording it copies changes."
+    },
+    {
+      "id": "CLM-422-811",
+      "wording": "The text file is ready in your browser’s downloads.",
+      "sources": [
+        "features/offline-household-pack/ui/pack-builder.tsx"
+      ],
+      "surfaces": [
+        "/library/x/offline-household-pack"
+      ],
+      "kind": "boundary",
+      "evidence": "features/offline-household-pack/ui/pack-builder.tsx download(): the status line follows saveFile's real outcome (lib/files/output.ts): started is a browser download, so the file is in its downloads; saved is the app's own save (CLM-422-734); shared is the app's share sheet; cancelled or busy shows nothing; anything else is the failure line. Tests: tests/ult/tools-g3/g3-tools.test.tsx. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool offline-household-pack (dark, draft). Adult-held.",
+      "owner": "KW-tools/offline-household-pack",
+      "status": "pending-ben",
+      "fixedParts": [
+        "The text pack was shared."
+      ],
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     }
   ]

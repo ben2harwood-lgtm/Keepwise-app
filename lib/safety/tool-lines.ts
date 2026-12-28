@@ -5,7 +5,7 @@
  * anywhere else, and don't change one here without changing shared-words.md first.
  *
  * The tools that show them stay draft and dark (features/_shell/catalogue.ts) until Astra is clean and Ben has signed
- * each line. tests/ult/tools-g3/g3-safety-lines.test.ts checks them against the shared wording.
+ * each line. tests/ult/tools-g3/g3-tools.test.tsx checks them against the shared wording.
  */
 import { EMERGENCY_LINES, FIRST_HOUR_LINES } from "./help-page-lines";
 
@@ -27,6 +27,12 @@ export const TOOL_SAFETY_LINES = {
   /** Item 20, self-harm or suicide, for a page that isn't the emergency page. New: Astra, then Ben. */
   SELF_HARM: "Call 999 now for a serious injury or possible overdose, even if the person seems well. Call 999 if you can't keep yourself or someone else safe. For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000. To talk to someone, any time: call Samaritans on 116 123, or text SHOUT to 85258. Under 19? Call Childline free on 0800 1111.",
 } as const;
+
+/**
+ * KeepWise's own lead before item 13 wherever the grooming line isn't under a grooming heading, so "the abuse" and "them"
+ * refer to something (fresh reader of 5b8ceb7ef). Registered as CLM-422-722.
+ */
+export const GROOMING_LEAD = "Worried that someone is grooming a child through an app or a chat?";
 
 /** Item 1's Childline sentence on its own, for a list that already names the adult helplines. */
 export const CHILDLINE_UNDER_19 = "If you're under 19: Childline, 0800 1111.";

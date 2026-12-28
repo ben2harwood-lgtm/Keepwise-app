@@ -1,4 +1,4 @@
-import { TOOL_SAFETY_LINES } from "../../lib/safety/tool-lines";
+import { GROOMING_LEAD, TOOL_SAFETY_LINES } from "../../lib/safety/tool-lines";
 
 /**
  * Public-only offline allowlist. Every item is a help card made only of the emergency thread's shared lines
@@ -30,7 +30,7 @@ export const publicItems: readonly unknown[] = [
     printText: [
       TOOL_SAFETY_LINES.POLICE,
       TOOL_SAFETY_LINES.NI_101_PAPER,
-      TOOL_SAFETY_LINES.GROOMING_NOW,
+      `${GROOMING_LEAD} ${TOOL_SAFETY_LINES.GROOMING_NOW}`,
       TOOL_SAFETY_LINES.IMAGE_WARNING,
     ].join("\n\n"),
   },
