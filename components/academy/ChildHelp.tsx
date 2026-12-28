@@ -14,7 +14,7 @@ export function ChildHelp({ younger = false, script = true }: { younger?: boolea
     {younger
       ? <>
         <p style={{ margin: "var(--kw-space-3) 0 0" }}>Is someone badly hurt, or might someone hurt you or another person now? You can ring 999 yourself.</p>
-        <p style={{ margin: "var(--kw-space-3) 0 0" }}>Has something happened to you, or does something worry you? Stop here and tell a grown-up you trust now. If they don’t help, tell a different one, like a teacher. Are you afraid of the grown-up with you, or of someone else? Don’t tell that person. Tell a different grown-up you trust.</p>
+        <p style={{ margin: "var(--kw-space-3) 0 0" }}>You don’t have to answer out loud. If something has happened or you’re worried, stop here. Don’t tell anyone you’re afraid of, even if they’re with you. Tell a grown-up you trust as soon as it’s safe, like a teacher. If they don’t help, tell a different one.</p>
       </>
       : <p style={{ margin: "var(--kw-space-3) 0 0" }}>Has something happened to you, or does something worry you? You can stop here and tell an adult you trust now. If they don’t help, or you’re afraid of someone at home or school, tell a different adult you trust. Don’t tell the person you’re afraid of.</p>}
     <p style={{ margin: "var(--kw-space-3) 0 0" }}>If you’re under 19, you can call Childline free, any time, on 0800 1111, or chat at childline.org.uk.</p>
@@ -26,8 +26,8 @@ export function ChildHelp({ younger = false, script = true }: { younger?: boolea
     <details className={styles.help} data-print-open>
       <summary>Already paid, sent a code or lost a phone?</summary>
       <p>Don’t wait until the end of this page. Tell an adult you trust now. It’s always right to ask for help.</p>
-      <p>Are you afraid of someone who may be watching the account or phone? Don’t change anything yet. Tell a different adult you trust, or call Childline free on 0800 1111, from a phone that person can’t check.</p>
-      <p>Otherwise, if money or bank details may be at risk, whoever the account belongs to should call the bank now, using the number on their card. <a href="/first-hour">See the first steps after a scam</a></p>
+      <p>If you’re afraid of someone who might be watching the account or phone, don’t change anything yet. Tell a different adult you trust when it’s safe, or call Childline free on 0800 1111 from a phone that person can’t check.</p>
+      <p>Otherwise, if money or bank details may be at risk, whoever the account belongs to should call the bank now. If a scammer rang, hang up first. Use another phone if you can. If the landline they rang is your only phone, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes. Then use the number on the card. <a href="/first-hour">See the first steps after a scam</a></p>
       <p>If someone may be in your account, or a phone is missing, <a href="/guides/hacked-account-or-lost-phone">see what to do about a hacked account or lost phone</a>.</p>
     </details>
     <details className={styles.help} data-print-open>

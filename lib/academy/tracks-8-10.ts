@@ -21,7 +21,7 @@ export const AGES_8_10: Activity[] = [{
       hmm("Press the first little X you can see", "You don’t want what’s in the box, and that’s fine. But it’s easy to press the wrong thing. If you’re not sure, leave the box alone and ask a grown-up you trust. What could you do before you press anything?"),
     ] },
     { kind: "read", title: "What you just did", body: [
-      "You stopped before you tapped. A timer can make you feel rushed, but you can take your time.",
+      "The box had a timer. A timer can make you feel rushed, but you can stop before you tap.",
       "The rule: stop, say what the box wants, then ask a grown-up you trust to check it with you.",
       "Some boxes want money. Some want a tap. Some are fine. Checking is how you find out.",
       "If you’ve already tapped or bought something, tell a grown-up you trust now. If they don’t help, tell a different one, like a teacher.",
@@ -128,13 +128,13 @@ export const AGES_8_10: Activity[] = [{
     end("work out what to do if you can’t get in to a made-up account.", ["Without scrolling up, can you say what you do if someone asks for your password?", "Come back in a week and try the silly voice again. Your practice answers aren’t saved."]),
   ],
   mission: { title: "What to do if you can’t get in", steps: [
-    "Does someone else know one of your real passwords? Tell a grown-up you trust now. Don’t wait for this mission. They can help you change it. Telling is the right thing to do.",
+    "You don’t have to say anything here. If you’ve shared a password or think someone has found it out, tell a grown-up you trust now. A teacher is fine too. Don’t wait for this mission. They can help you change it. Telling is the right thing to do.",
     "Pick a grown-up you trust, and pick a day this week.",
     "On that day, make up an account for a game about ducks. You’ve forgotten the password. What could you do? One good answer: ask a grown-up you trust, and look at the game’s own help page together.",
     "You don’t need to open a real account, make a list or say a password. If someone keeps asking for yours, tell a different grown-up you trust, like a teacher.",
     "Agree one if-then: “If anyone asks for my password, then I say no and tell a grown-up I trust.”",
   ] },
-  talk: ["What makes it hard to say no to a friend?", "What could you say if a friend keeps asking?", "Grown-up: if they would tell a friend, say “You want to be kind. How could you help without the password?” If they have shared one, say “Thank you for telling me. You did the right thing.” Stop the lesson. If someone you’re afraid of may be watching the account, get advice first, from a device they can’t check. Otherwise, help them change the password now, in the game’s own app or website. Change it anywhere else they use the same one. They don’t need to say it out loud."],
+  talk: ["What makes it hard to say no to a friend?", "What could you say if a friend keeps asking?", "Grown-up: if they would tell a friend, say “You can be kind and still say no. What could you say to Jo without giving away your password?” If they have shared one, say “Thank you for telling me. You did the right thing.” Stop the lesson. If someone you or the child are afraid of might be watching a device or account, don’t change anything yet. Get advice first, from a device they can’t check. Otherwise, help them change the password now, in the game’s own app or website. Change it anywhere else they use the same one. They don’t need to say it out loud."],
 }, {
   id: "when-the-video-wont-stop", title: "When the video won’t stop", pillar: "grow", minutes: 10,
   summary: "After this, you can pick a point to stop before you watch. You can stop when you get there, even if a new video starts.",
@@ -186,7 +186,7 @@ export const AGES_8_10: Activity[] = [{
       ok("Stop replying, and tell a grown-up you trust", "Yes. That’s two good moves. The words were not your fault, and you don’t have to fix it alone. If the first grown-up doesn’t help, tell a different one, like a teacher."),
     ] },
     { kind: "read", title: "What you just did", body: [
-      "You did two things. You stopped replying, and you told a grown-up you trust.",
+      "Two things can help. Stop replying and tell a grown-up you trust.",
       "The rule: if chat turns unkind, stop replying and tell a grown-up you trust. You don’t have to save anything. Just say what happened.",
       "Is this happening to you now? Tell a grown-up you trust now. You don’t have to finish the lesson.",
       "If that grown-up doesn’t help, or you’re afraid of them, tell a different one you trust, like a teacher.",

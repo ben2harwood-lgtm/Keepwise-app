@@ -41,7 +41,7 @@ export function AdultHelp({ child, young = false }: { child?: "script" | "link";
     <details className={styles.help} data-print-open>
       <summary>Already paid, shared bank details or a code, or let someone into your device?</summary>
       <p>If you’re afraid of someone who may be watching your accounts, open the first question above before you call.</p>
-      <p>Can someone see or control your screen? Disconnect that device from the internet now: turn off its Wi-Fi and mobile data, or unplug its network cable. Then use a different phone if you can.</p>
+      <p>If you’re afraid of someone close to you who may be watching, get domestic abuse advice first, from a device they can’t check. Otherwise, if someone can see or control your screen, disconnect that device from the internet now. Turn off Wi-Fi and mobile data and unplug any network cable. Then use a different phone if you can.</p>
       <p>If money or bank details may be at risk, call your bank now. Did a scammer ring you? Hang up. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then use the number on your card.</p>
       <p><a href="/first-hour">See the first steps after a scam</a></p>
     </details>
