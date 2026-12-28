@@ -7,6 +7,7 @@ import register from "../../content/claims/register.json";
 import { appCardsCopy } from "../../lib/appcards/copy";
 import { appCardsEnabled } from "../../lib/appcards/flag";
 import { isLaunchPath } from "../../lib/launch";
+import { waitingUntouchedOrApproved } from "../helpers/switch-state";
 
 const ROOT = join(__dirname, "..", "..");
 const read = (p: string) => readFileSync(join(ROOT, p), "utf8");
@@ -59,8 +60,9 @@ describe("app cards claims", () => {
       appCardsCopy.lastChecked, appCardsCopy.recheckDue, appCardsCopy.withdrawn];
     for (const line of lines) expect(ours.map((c) => c.wording), line).toContain(line);
     for (const c of ours) {
-      expect(c.status).toBe("pending-ben");
-      expect(c).not.toHaveProperty("approvedBy");
+      // Waiting for Ben with no approval recorded, or approved by a named approver on a real date; the whole range moves together.
+      expect(waitingUntouchedOrApproved(c as never), c.id).toBe(true);
+      expect(c.status, c.id).toBe(ours[0].status);
       expect(c.sources).toEqual(["lib/appcards/copy.ts"]);
     }
   });

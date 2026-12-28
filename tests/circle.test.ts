@@ -6,6 +6,7 @@ import { preparePlan, readPlan } from "../lib/circle/plan";
 import { circleAction } from "../app/circle/action";
 import { tokenHash } from "../lib/sync/server";
 import Page, { metadata } from "../app/circle/page";
+import { COURSE_OPEN } from "./helpers/switch-state";
 
 const mocks = vi.hoisted(() => ({ session: vi.fn(), rpc: vi.fn(), origin: vi.fn() }));
 vi.mock("../lib/auth/session", () => ({ getAdultSession: mocks.session }));
@@ -34,7 +35,8 @@ it("lets only the exact Circle route through middleware for local testing withou
   vi.stubEnv("CIRCLE_TEST_ADULTS", adult.email);
   expect(status("/circle")).toBe(200);
   for (const path of ["/circle/other", "/circle-other", "/api/circle", "/course", "/admin"]) {
-    expect(status(path), path).toBe(404);
+    // /course is off the list until its LAUNCH_PENDING line opens it; then it is served like any launch page.
+    expect(status(path), path).toBe(path === "/course" && COURSE_OPEN ? 200 : 404);
   }
   vi.stubEnv("KEEPWISE_RELEASE", "r0");
   expect(status("/circle")).toBe(404);

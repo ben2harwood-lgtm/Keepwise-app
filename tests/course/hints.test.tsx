@@ -7,6 +7,7 @@ import { PaperSession } from "../../components/course/PaperSession";
 import { ROUTES } from "../../components/course/session-01";
 import { SAMPLE } from "../../components/course/sample";
 import { SESSION_ROUTES } from "../../components/course/sessions";
+import { COURSE_OPEN, courseLineState } from "../helpers/switch-state";
 
 vi.hoisted(() => vi.stubEnv("NEXT_PUBLIC_COURSE_HINTS", "1"));
 
@@ -20,7 +21,9 @@ describe("authored course hints", () => {
         for (const line of [step.hints![0], step.answerReason]) {
           expect(line).toBeTruthy();
           expect(stepSpeech(step, false)).not.toContain(line);
-          expect(claims.find(c => c.wording === line)?.status, line).toBe("pending-ben");
+          // Waiting while the course is closed; approved, named and dated once it is open (courseLineState).
+          expect(claims.find(c => c.wording === line)?.status, line).toBe(COURSE_OPEN ? "approved" : "pending-ben");
+          expect(courseLineState(claims.find(c => c.wording === line)), line).toBe(true);
         }
       }
     }

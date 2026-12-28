@@ -1,4 +1,5 @@
 import { claimSignedOff } from "../lib/trust/claims";
+import { SUBSCRIPTION_BILLING_READY } from "../lib/account-release.mjs";
 import { REMINDERS_APPROVED } from "./helpers/switch-state";
 import { createHash } from "node:crypto";
 import { stubSender } from "./helpers/sender-env";
@@ -354,10 +355,26 @@ describe("native test-mode checkout route and REST adapter (no network)", () => 
 
 describe("live checkout waits for subscription billing", () => {
   it("a complete live configuration is refused before any intent or provider call", async () => {
-    nativeEnv(); const f = nativeFixture(); vi.stubGlobal("fetch", f.fetcher);
-    vi.stubEnv("NODE_ENV", "production"); vi.stubEnv("BILLING_MODE", "live"); vi.stubEnv("STRIPE_SECRET_KEY", "sk_live_fixture");
+    nativeEnv(); vi.stubEnv("NODE_ENV", "production"); vi.stubEnv("BILLING_MODE", "live"); vi.stubEnv("STRIPE_SECRET_KEY", "sk_live_fixture");
+    // The fixture is made after the live settings, so its intent carries the live provider context (checkoutContext).
+    const f = nativeFixture(); vi.stubGlobal("fetch", f.fetcher);
     vi.mocked(getDb).mockReturnValue(f.db);
     expect(stripeConfig()?.mode).toBe("live");
+    if (SUBSCRIPTION_BILLING_READY) {
+      // Live keys answer with live objects (the product refuses a mode mismatch, lib/billing/fulfilment.ts), on a live session id.
+      Object.assign(f.price, { livemode: true });
+      Object.assign(f.session, { livemode: true, id: "cs_live_fixture", url: "https://checkout.stripe.com/c/pay/cs_live_fixture#fixture" });
+      // Ready: the same full outcome as a configured test-mode checkout. The start-now request is noted before Stripe is
+      // reached, the session is bound last, and the buyer goes to Stripe's own page.
+      const response = await POST(nativePost());
+      expect(response.status).toBe(303);
+      expect(response.headers.get("location")).toBe(f.session.url);
+      expect(f.actions[0]).toBe("kws_create_intent");
+      expect(f.actions.indexOf("kws_note_start_now")).toBeGreaterThan(-1);
+      expect(f.actions.indexOf("kws_note_start_now")).toBeLessThan(f.actions.indexOf("create-provider-session"));
+      expect(f.actions[f.actions.length - 1]).toBe("kw005_bind_session");
+      return;
+    }
     expectRefused(await POST(nativePost()));
     expect(vi.mocked(f.db.rpc)).not.toHaveBeenCalled();
     expect(f.fetcher).not.toHaveBeenCalled();

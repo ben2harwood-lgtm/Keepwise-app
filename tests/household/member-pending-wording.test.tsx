@@ -330,7 +330,17 @@ describe("member pages with today's open groups", () => {
     vi.spyOn(member, "useMember").mockReturnValue(stateFor(homes.family) as unknown as ReturnType<typeof member.useMember>);
     const older = await olderElements();
     // Each older line's element, as its source renders it, is the element the pages show.
-    for (const { older: { line }, elements } of older) expect(markup, line).toContain(elements[0]);
+    for (const { older: { line }, elements } of older) {
+      // With 22 December's groups every older line still comes from its source and shows. With the register's own groups
+      // an open group can replace it (its source moved on, or the pages show the new list instead): then the older line is
+      // gone from the pages too, never shown loose.
+      if (groups !== OPEN && (elements.length === 0 || !markup.includes(elements[0]))) {
+        expect(normalise(markup), line).not.toContain(line);
+        continue;
+      }
+      expect(elements, line).toHaveLength(1);
+      expect(markup, line).toContain(elements[0]);
+    }
     expect(shown(markup, older)).toEqual([]);
   });
 

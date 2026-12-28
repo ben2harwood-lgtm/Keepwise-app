@@ -9,6 +9,16 @@ import { SearchView } from "../../../features/library-search/ui/search";
 import { isLaunchPath } from "../../../lib/launch";
 import { claims } from "../../../content/claims/register.json";
 import { dashboardApprovals } from "../../../lib/household/approval.mjs";
+import { academyOpens } from "../../../lib/academy/open.mjs";
+import { claimSignedOff } from "../../../lib/trust/claims";
+import { COURSE_OPEN, pendingOpen } from "../../helpers/switch-state";
+
+/**
+ * The two menu pages search lists as lessons (menuPages: familycourse, academy), each only while its page is served:
+ * the family course once /course is on the launch list, the academy front page once it opens (lib/academy/open.mjs).
+ */
+const MENU_LESSONS: readonly string[] = [...(COURSE_OPEN ? ["/course"] : []), ...(academyOpens("/library/academy") ? ["/library/academy"] : [])];
+const menuLesson = (href: string) => MENU_LESSONS.includes(href);
 
 const release = parseCapabilityManifest({
   ...manifest, id: "KW017", slug: "public-tool", title: "Public tool",
@@ -56,7 +66,9 @@ describe("released local library index", () => {
     expect(result.every(({ href }) => isLaunchPath(href.split("#", 1)[0]))).toBe(true);
     // Courses are listed at course level (PLAN.md: the 15 parent courses are kept), never lesson by lesson.
     const lessons = result.filter(({ kind }) => kind === "lesson");
-    expect(lessons.every(({ href }) => /^\/library\/courses\/[a-z\d-]+$/.test(href))).toBe(true);
+    // The only other lessons are the open menu pages (MENU_LESSONS), each listed exactly once.
+    expect(lessons.every(({ href }) => /^\/library\/courses\/[a-z\d-]+$/.test(href) || menuLesson(href))).toBe(true);
+    expect(lessons.filter(({ href }) => menuLesson(href)).map(({ href }) => href).sort()).toEqual([...MENU_LESSONS].sort());
     expect(JSON.stringify(result)).not.toMatch(/recognising-pressure-and-manipulation|Name the behaviour|\/library\/x\//i);
     expect(searchLibrary(result, "Apple Screen Time", "guide")[0]?.href).toBe("/library/platforms/apple-screen-time");
   });
@@ -114,7 +126,9 @@ describe("Something's happened is listed only when it's open", () => {
   it("leaves it out while its manifest is dark or its route is closed", () => {
     const dark = { ...happenedManifest, reviewStatus: "draft" as const, release: "dark" as const };
     expect(buildSearchIndex({ manifest: [dark], guides: [], courses: [], tools: [] }, () => true)).toEqual([]);
-    expect(buildSearchIndex({ manifest: [happenedManifest], guides: [], courses: [], tools: [] }, isLaunchPath)).toEqual([]);
+    // Its route opens with its LAUNCH_PENDING line: closed, nothing is listed; open, exactly the one result.
+    expect(buildSearchIndex({ manifest: [happenedManifest], guides: [], courses: [], tools: [] }, isLaunchPath))
+      .toEqual(pendingOpen(SOMETHING_HAPPENED) ? happened : []);
     expect(happened.map(({ href }) => href)).toEqual([SOMETHING_HAPPENED]);
     expect(JSON.stringify(index)).not.toContain(SOMETHING_HAPPENED);
   });
@@ -309,7 +323,9 @@ describe("only what's open on 3 January", () => {
     /^\/library\/household(#(routines|carer-brief|keep-a-copy|check-in))?$/, /^\/library\/(whats-changing|courses|programmes|platforms)$/,
     // The pages kept from before (PLAN.md, "Older pages that already work"), without the screen routine (Phone times does its job).
     /^\/library\/tools\/(new-app-decision|first-device-decision|caregiver-sheet|gaming-spending|ai-homework-agreement|independence-review)$/,
-    /^\/(plan|account|library\/first-phone|library\/emails)$/];
+    /^\/(plan|account|library\/first-phone|library\/emails)$/,
+    // The menu's course and academy pages, only once each is served (MENU_LESSONS).
+    ...MENU_LESSONS.map((href) => new RegExp(`^${href.replace(/\//g, "\\/")}$`))];
   // Names and search words of every feature that is off at launch (dashboard/placement/place.js).
   const OFF = ["Add another adult", "partner husband wife share invite grandparent nan grandad login two phones who does what",
     "Spending rules", "robux v-bucks in-app purchase refund subscription cancel", "Under-16 social media plan", "ban banned under 16 social media law age 26 may",
@@ -526,7 +542,12 @@ describe("search shows only words its own group, or a group it needs, covers", (
     const noMenu = dashboardApprovals(pend((c) => c.id === "CLM-3957"), "2026-12-11").split(",");
     expect(noMenu).not.toContain("menu");
     expect(noMenu).not.toContain("search");
-    expect(dashboardApprovals().split(",")).not.toContain("search");
+    // The real register: search opens only with every one of its own lines and the search lines it borrows (EXTERNAL),
+    // and never ahead of the menu and dashboard groups it needs. While CLM-3981 or CLM-3957 waits it stays closed.
+    const real = dashboardApprovals().split(",");
+    const searchSigned = ["CLM-3976", "CLM-3981", "CLM-3983", "CLM-3770", "CLM-6050", "CLM-6051", "CLM-6052"].every((id) => claimSignedOff(id));
+    if (!claimSignedOff("CLM-3981") || !claimSignedOff("CLM-3957")) expect(real).not.toContain("search");
+    expect(real.includes("search")).toBe(searchSigned && real.includes("menu") && real.includes("dashboard"));
   });
 });
 
@@ -549,7 +570,9 @@ describe("what the search index may hold (dashboard/placement/PLAN.md, 23 Dec)",
     /^\/library\/whats-changing$/, /^\/library\/household(#(routines|carer-brief|keep-a-copy|check-in))?$/,
     /^\/library\/tools\/(gaming-spending|ai-homework-agreement|independence-review|new-app-decision|first-device-decision|caregiver-sheet)$/,
     /^\/guides\/(cyberbullying|hacked-account-or-lost-phone|ai-photo-apps|picture-help|ai-chatbots|smartwatches|smart-speakers|mac-screen-time|hi-mum-texts|parcel-texts)$/,
-    /^\/library\/x\/(something-happened|ai-apps-compared|monitoring-apps|clean-up-whats-public)$/];
+    /^\/library\/x\/(something-happened|ai-apps-compared|monitoring-apps|clean-up-whats-public)$/,
+    // The menu's course and academy pages, only once each is served (MENU_LESSONS).
+    ...MENU_LESSONS.map((href) => new RegExp(`^${href.replace(/\//g, "\\/")}$`))];
 
   it("lists only open launch features, kept pages and help pages", () => {
     const index = all();

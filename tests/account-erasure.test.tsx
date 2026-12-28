@@ -15,6 +15,7 @@ import Page from "../app/account/delete/page";
 import { deleteProviderUser, eraseAccount, erasureReceipt, ERASURE_COOKIE, finishErasure, receiptHash } from "../lib/account-erasure";
 import { DELETED_COPIES, DELETION_COPIES, SHARED_COPIES } from "../lib/deletion-copies";
 import { isLaunchPath } from "../lib/launch";
+import { claimSignedOff } from "../lib/trust/claims";
 import { cookiesOf, setBy } from "./helpers/sign-in-cookies";
 const HERE = cookiesOf("adult");
 const APP = "https://example.test";
@@ -221,7 +222,15 @@ describe("adult account erasure", () => {
     });
   });
   it("never tells anyone to clear the site's data without saying what else goes with it (Astra roll-44 Q04 J01-6)", () => {
-    for (const line of [DELETED_COPIES, DELETION_COPIES]) expect(line).not.toMatch(/site-data settings|[Cc]lear this site/);
+    expect(DELETION_COPIES).not.toMatch(/site-data settings|[Cc]lear this site/);
+    if (!claimSignedOff("CLM-400-109")) expect(DELETED_COPIES).not.toMatch(/site-data settings|[Cc]lear this site/);
+    else {
+      // Approved (CLM-400-109): the line that says to clear this site's data goes on, at once, to say what else that removes
+      // and to save a copy first.
+      expect(DELETED_COPIES.match(/[Cc]lear this site/g)).toHaveLength(1);
+      const after = DELETED_COPIES.slice(DELETED_COPIES.search(/[Cc]lear this site/));
+      expect(after).toMatch(/^clear this site’s data in your browser settings\. That removes everything KeepWise has saved in this browser profile, including anything saved before signing in or by someone else who uses it\. Save a copy of anything you or they still need first\./);
+    }
   });
   it("does not take an unclear database answer for a refusal", async () => {
     rpc.mockResolvedValue({ error: { code: "", message: "lost after subscription_live" } });
@@ -242,7 +251,8 @@ describe("adult account erasure", () => {
     await expect(deleteProviderUser(db, SUBJECT)).rejects.toThrow();
   });
   it("has a plain confirmation page, switched off until its release, with no fixed width or account identifier input", async () => {
-    rpc.mockResolvedValue({ data: { pending: false, due: null }, error: null });
+    // No deletion queued, and (once CLM-400-174 lets the page ask) no unused gift: kws_gifts_for answers an empty list.
+    rpc.mockImplementation(async (name: string) => name === "kws_gifts_for" ? { data: [], error: null } : { data: { pending: false, due: null }, error: null });
     const html = renderToStaticMarkup(await Page({}));
     expect(html).toContain('action="/auth/delete-account"'); expect(html).toContain('type="checkbox"');
     // Google Play checks that this page names the app, including before sign-in.

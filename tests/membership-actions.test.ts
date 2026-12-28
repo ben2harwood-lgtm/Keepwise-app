@@ -25,6 +25,7 @@ import { POST as runJob } from "../app/api/ops/notices/route";
 import AccountPage from "../app/account/page";
 import { upgradeQuote } from "../lib/billing/upgrade";
 import { paymentRefund, type MemberSubscription } from "../lib/billing/membership-account";
+import { syncDisclosed } from "../lib/sync/switch";
 
 const now = Date.parse("2027-02-01T12:00:00.000Z");
 const APP = "https://keepwise.test";
@@ -1347,9 +1348,12 @@ describe("Family to Family Plus", () => {
     f.subRow.status = "active"; f.provider.status = "past_due"; await post(form);
     f.provider.status = "active"; f.price.unit_amount++; await post(form);
     f.price.unit_amount--; f.charge.amount_refunded = 1; await post(form);
-    expect(f.rpc).not.toHaveBeenCalled();
+    // The account page counts the household browsers once sharing is disclosed (syncDisclosed); nothing else reaches the database.
+    const browsers = syncDisclosed() ? 1 : 0;
+    expect(f.rpc.mock.calls.map(([name]) => name)).toEqual(Array(browsers).fill("kws_household_browsers"));
     f.charge.amount_refunded = 0; f.rpc.mockResolvedValue({ data: false }); await post(form);
-    expect(f.rpc).toHaveBeenCalledTimes(1);
+    expect(f.rpc).toHaveBeenCalledTimes(browsers + 1);
+    expect(f.rpc.mock.calls.at(-1)![0]).not.toBe("kws_household_browsers");
     expect(f.write).not.toHaveBeenCalled();
   });
 
