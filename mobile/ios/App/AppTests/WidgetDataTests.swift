@@ -110,4 +110,12 @@ final class WidgetDataTests: XCTestCase {
         XCTAssertEqual(WidgetData.checkInTitle, "Next family check-in")
         XCTAssertEqual(WidgetData.codeWordTitle, "Your family code word card")
     }
+
+    func testAnAccountChangeKeepsOnlyEmergencyHelp() {
+        XCTAssertEqual(WidgetData.keptOnAccountChange("emergency.html"), "emergency.html")
+        XCTAssertNil(WidgetData.keptOnAccountChange("check-in.html"))
+        XCTAssertNil(WidgetData.keptOnAccountChange("lock.html#card"))
+        XCTAssertNil(WidgetData.keptOnAccountChange(nil))
+        XCTAssertEqual(WidgetData.keptOnAccountChange(WidgetData.page(WidgetData.contact)), "emergency.html")
+    }
 }

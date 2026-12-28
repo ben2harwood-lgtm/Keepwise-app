@@ -134,4 +134,16 @@ public class WidgetDataTest {
         org.junit.Assert.assertFalse(WidgetData.countSafe(36, 411, -1));
         org.junit.Assert.assertFalse(WidgetData.countSafe(36, 411, 0));
     }
+
+    @Test
+    public void anAccountChangeKeepsOnlyEmergencyHelp() {
+        String local = "https://localhost";
+        assertTrue(WidgetData.keptOnAccountChange(local, local + "/emergency.html"));
+        assertFalse(WidgetData.keptOnAccountChange(local, local + "/check-in.html"));
+        assertFalse(WidgetData.keptOnAccountChange(local, local + "/lock.html#card"));
+        assertFalse(WidgetData.keptOnAccountChange(local, "https://keepwise.uk/emergency.html"));
+        assertFalse(WidgetData.keptOnAccountChange(local, local + "/emergency.html#x"));
+        assertFalse(WidgetData.keptOnAccountChange(local, null));
+        assertFalse(WidgetData.keptOnAccountChange(null, "/emergency.html"));
+    }
 }

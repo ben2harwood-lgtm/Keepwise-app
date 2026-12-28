@@ -113,6 +113,14 @@ final class WidgetData {
     /** J01-1: Who to contact. WidgetTapActivity opens it in its own screen (EmergencyActivity), not the main web view. */
     static final String CONTACT_PAGE = "emergency.html";
 
+    /**
+     * Q02 J01-1: whether a widget page still on its way (the app's own address, local + "/" + page) is kept on an
+     * account change: only Who to contact (emergency help). The code word and check-in pages are dropped.
+     */
+    static boolean keptOnAccountChange(String local, String target) {
+        return local != null && target != null && target.equals(local + "/" + CONTACT_PAGE);
+    }
+
     /** The bundled page each widget opens. Fixed here; nothing in the intent chooses a page. Unknown: null. */
     static String page(String widget) {
         if (CONTACT.equals(widget)) return CONTACT_PAGE;

@@ -363,4 +363,18 @@ final class HouseholdLockTests: XCTestCase {
         pages.record([])
         XCTAssertFalse(pages.holds(account))
     }
+
+    func testSigningOutFromAProtectedPageRecordsItSoBackGoesHome() {
+        // Adult A on /account signs out: a POST, then a redirect to Home. The account change runs while /account is
+        // still the current entry; Home then pushes it into Back. accountChanged records back + current + forward.
+        var pages = LastAccountPages<Page> { [$0.url] }
+        let home = Page("https://keepwise.uk/")
+        let account = Page("https://keepwise.uk/account")
+        let back: [Page] = [home]
+        let current: Page? = account
+        pages.record(back + [current].compactMap { $0 } + [])
+        // Back from the new Home lands on /account's entry: it is held, so the app goes to Home instead.
+        XCTAssertTrue(pages.holds(account))
+        XCTAssertTrue(pages.holds(url: URL(string: "https://keepwise.uk/account")))
+    }
 }

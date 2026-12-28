@@ -59,9 +59,10 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         return true
     }
 
-    /// Q02 J01-1: the account changed, so a widget tap still waiting for the web view is dropped.
+    /// Q02 J01-1: the account changed, so a code word or check-in widget tap still waiting for the web view is
+    /// dropped. Emergency help is kept: an expiring session counts as a change, and the page holds no account data.
     static func dropWaitingWidget() {
-        pendingWidgetPage = nil
+        pendingWidgetPage = WidgetData.keptOnAccountChange(pendingWidgetPage)
     }
 
     private func openPendingWidget() {
@@ -864,7 +865,9 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
         // WKWebView history can't be cleared: every page in Back and Forward is recorded instead and never shown
         // again (shouldOverrideLoad, checkVisiblePage), and swiping stays off while any is left.
         let history = view.backForwardList
-        lastAccountPages.record(history.backList + history.forwardList)
+        // The page on screen too: on the usual sign-out (A on /account, a POST, a redirect to /) this runs while it is
+        // still the current entry, and it then sits in Back.
+        lastAccountPages.record(history.backList + [history.currentItem].compactMap { $0 } + history.forwardList)
         view.allowsBackForwardNavigationGestures = false
         if HouseholdLock.requiresUnlock(view.url) {
             supersedeQueuedLock()

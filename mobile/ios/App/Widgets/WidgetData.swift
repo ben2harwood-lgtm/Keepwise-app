@@ -28,6 +28,11 @@ enum WidgetData {
     /// The widget kinds WidgetKit knows them by.
     static let checkInKind = "uk.keepwise.app.widget.checkin"
 
+    /// Q02 J01-1: what a widget tap still waiting keeps on an account change: only Who to contact (emergency help).
+    static func keptOnAccountChange(_ page: String?) -> String? {
+        page == Self.page(contact) ? page : nil
+    }
+
     /// The bundled page each widget opens. Fixed here; nothing in the tap chooses a page. Unknown: nil.
     /// Who to contact opens the app's own offline emergency screen; numbers there open the phone's dialer to confirm,
     /// so nothing is ever dialled from the widget. The code word card shows only after the device unlock (A3).

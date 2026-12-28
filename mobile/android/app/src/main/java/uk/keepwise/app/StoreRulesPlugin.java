@@ -695,17 +695,26 @@ public class StoreRulesPlugin extends Plugin {
         moved();
         MainActivity activity = (MainActivity) getActivity();
         activity.dropWaitingShare();
-        // A widget's page still on its way: its retries and pending load stop, and its cover comes off below.
-        widgetTap++;
-        widgetPage = null;
-        widgetFrom = null;
+        // A code word or check-in widget page still on its way: its retries and pending load stop, and only its own
+        // cover comes off below. Emergency help is never dropped: an expiring session counts as a change, and the
+        // page holds no account data (Who to contact normally opens EmergencyActivity, untouched here).
+        boolean hadWidget = widgetPage != null && !WidgetData.keptOnAccountChange(getBridge().getLocalUrl(), widgetPage);
+        if (hadWidget) {
+            widgetTap++;
+            widgetPage = null;
+            widgetFrom = null;
+        }
         prefs().edit().remove(PLAN_SAVED).remove(COURSE).apply();
         // The folder the last adult chose for saves: the next adult picks their own.
         String folder = prefs().getString(SAVE_FOLDER, null);
         if (folder != null) forgetFolder(getContext(), Uri.parse(folder));
         activity.getPreferences(Context.MODE_PRIVATE).edit().remove("lockDisabled").apply();
         WebView web = view();
-        if (HouseholdLock.requiresUnlock(web.getUrl())) {
+        if (widgetPage != null) {
+            // Emergency help is on its way under its own cover and replaces the page; a protected page in Back meets
+            // the lock, since the household is locked again.
+            supersedeQueuedLock();
+        } else if (HouseholdLock.requiresUnlock(web.getUrl())) {
             freshHome = true;
             web.setVisibility(View.INVISIBLE);
             supersedeQueuedLock();
@@ -713,10 +722,10 @@ public class StoreRulesPlugin extends Plugin {
             // this can run inside a navigation decision (shouldOverrideLoad).
             web.post(this::openSafeHome);
         } else {
-            coveredUntilDrawn = false;
-            drawWait++;
             web.post(web::clearHistory);
-            if (!away) showUnlessLocked();
+            // Only the widget's own cover is lifted: never while a buying page is being left (or is on screen), and
+            // never another cover (a page replacing a locked one, the safe Home).
+            if (hadWidget && !leavingBlocked && !StoreRules.isBlocked(web.getUrl()) && !away) showUnlessLocked();
         }
     }
 

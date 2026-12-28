@@ -387,7 +387,7 @@ test("A8 (J08-12): the native save and print guards stay in place", () => {
   // J01-14: and right before the picker is launched.
   assert.match(android, /if \(!filesAllowed\(\) \|\| !tickets\.current\(savingGeneration\)\) \{\s*saving = null;\s*call\.reject\("unavailable"\);\s*return;\s*\}[\s\S]{0,400}pickerOpen = true;\s*savePicker\.launch\(intent\);/);
   // The generation moves on every page load, every same-document change, a re-lock, the lock screen and leaving.
-  assert.match(android, /void pageStarted\(String url\) \{[^}]*?pages\+\+;\s*moved\(\);/);
+  assert.match(android, /void pageStarted\(String url\) \{\s*(\/\/[^\n]*\n\s*)*if \(!StoreRules\.isSite\(url\)\) siteWait\+\+;\s*drawnDocument = null;\s*pages\+\+;\s*moved\(\);/);
   assert.match(android, /void checkHistory\(String url\) \{\s*\/\/[^\n]*\n\s*moved\(\);/);
   assert.match(android, /if \(wasUnlocked && !session\.unlocked\) moved\(\);/);
   assert.match(android, /if \(session\.unlocked\) moved\(\);/);
@@ -509,7 +509,7 @@ test("Q02 J01-1: an account change locks everything, natively, and an idle app r
   const lock = read("ios/App/App/HouseholdLock.swift");
   // Read natively: CookieManager on page start, page finish and return; the cookie store observer on iPhone.
   assert.match(android, /CookieManager\.getInstance\(\)\.getCookie\(getContext\(\)\.getString\(R\.string\.keepwise_site\)\)/);
-  assert.match(android, /void pageStarted\(String url\) \{[^}]*?pages\+\+;\s*moved\(\);\s*checkAccount\(\);/);
+  assert.match(android, /void pageStarted\(String url\) \{\s*(\/\/[^\n]*\n\s*)*if \(!StoreRules\.isSite\(url\)\) siteWait\+\+;\s*drawnDocument = null;\s*pages\+\+;\s*moved\(\);\s*checkAccount\(\);/);
   assert.match(android, /void pageLoaded\(WebView web\) \{\s*checkAccount\(\);/);
   assert.match(android, /checkAccount\(\);\s*watchIdle\(\);/);
   assert.match(bridge, /cookies\.add\(rules\)\s*rules\.readSignIn\(cookies\)/);
@@ -563,7 +563,8 @@ test("PR 414 review: a late render fails, old-account pages stay unreachable, co
   assert.match(android, /boolean kept = written && tickets\.current\(generation\);\s*if \(answered\.compareAndSet\(false, true\)\) pdfDone\(activity, call, document, kept, null\);/);
   // BLOCKER 2: every Back and Forward page is recorded at the change, swiping goes off, and none is shown again.
   const changed = bridge.slice(bridge.indexOf("func accountChanged()"), bridge.indexOf("func mayShow("));
-  assert.match(changed, /lastAccountPages\.record\(history\.backList \+ history\.forwardList\)\s*view\.allowsBackForwardNavigationGestures = false/);
+  // The page on screen is recorded too (the sign-out from /account leaves it in Back).
+  assert.match(changed, /lastAccountPages\.record\(history\.backList \+ \[history\.currentItem\]\.compactMap \{ \$0 \} \+ history\.forwardList\)\s*view\.allowsBackForwardNavigationGestures = false/);
   assert.match(bridge, /navigationAction\.navigationType == \.backForward[\s\S]{0,120}lastAccountPages\.holds\(url: url\)[\s\S]{0,140}leaveLastAccountPage\(view\)[\s\S]{0,20}return true/);
   assert.match(bridge, /if lastAccountPages\.holds\(view\.backForwardList\.currentItem\) \{ return leaveLastAccountPage\(view\) \}/);
   assert.match(bridge, /allowsBackForwardNavigationGestures = (!onFreshHome && )?!lastAccountPages\.anyIn\(around\) &&/);
@@ -589,8 +590,15 @@ test("Q02 J01-1 with the widgets: an account change drops a widget tap and its c
   const android = read("android/app/src/main/java/uk/keepwise/app/StoreRulesPlugin.java");
   const bridge = read("ios/App/App/KeepWiseBridge.swift");
   const changed = android.slice(android.indexOf("private void accountChanged()"), android.indexOf("void touched()"));
-  assert.match(changed, /widgetTap\+\+;\s*widgetPage = null;\s*widgetFrom = null;/);
-  assert.match(changed, /if \(HouseholdLock\.requiresUnlock\(web\.getUrl\(\)\)\) \{\s*freshHome = true;\s*web\.setVisibility\(View\.INVISIBLE\);\s*supersedeQueuedLock\(\);\s*(\/\/[^\n]*\n\s*)*web\.post\(this::openSafeHome\);\s*\} else \{\s*coveredUntilDrawn = false;\s*drawWait\+\+;/);
+  assert.match(changed, /boolean hadWidget = widgetPage != null && !WidgetData\.keptOnAccountChange\(getBridge\(\)\.getLocalUrl\(\), widgetPage\);\s*if \(hadWidget\) \{\s*widgetTap\+\+;\s*widgetPage = null;\s*widgetFrom = null;\s*\}/);
+  // Only the widget's own cover is lifted, never while leaving a buying page, and no other cover is touched.
+  assert.match(changed, /\} else \{\s*web\.post\(web::clearHistory\);\s*(\/\/[^\n]*\n\s*)*if \(hadWidget && !leavingBlocked && !StoreRules\.isBlocked\(web\.getUrl\(\)\) && !away\) showUnlessLocked\(\);\s*\}/);
+  assert.doesNotMatch(changed, /coveredUntilDrawn = false|safeScreen = null/);
+  assert.match(read("android/app/src/main/java/uk/keepwise/app/WidgetData.java"), /static boolean keptOnAccountChange\(String local, String target\) \{\s*return local != null && target != null && target\.equals\(local \+ "\/" \+ CONTACT_PAGE\);/);
+  // The emergency screen itself is untouched by the account change.
+  assert.doesNotMatch(changed, /EmergencyActivity\.\w+\(|EmergencyCalls/);
+  // Emergency help still on its way is left to replace the page (openSafeHome would drop it).
+  assert.match(changed, /if \(widgetPage != null\) \{\s*(\/\/[^\n]*\n\s*)*supersedeQueuedLock\(\);\s*\} else if \(HouseholdLock\.requiresUnlock\(web\.getUrl\(\)\)\) \{\s*freshHome = true;\s*web\.setVisibility\(View\.INVISIBLE\);\s*supersedeQueuedLock\(\);\s*(\/\/[^\n]*\n\s*)*web\.post\(this::openSafeHome\);\s*\} else \{/);
   assert.match(android, /void openFromWidget\(String page\) \{\s*(\/\/[^\n]*\n\s*)*moved\(\);/);
   // Every file check goes through filesAllowed() -> filesBlocked(), which counts each cover as covered.
   assert.match(android, /private boolean filesBlocked\(\) \{\s*return away \|\| awaitingLockPage \|\| prompt != null \|\| view\(\)\.getVisibility\(\) != View\.VISIBLE \|\| lockedHere\(\) \|\|\s*(\/\/[^\n]*\n\s*)*widgetPage != null \|\| coveredUntilDrawn \|\| safeScreen != null;/);
@@ -605,7 +613,11 @@ test("Q02 J01-1 with the widgets: an account change drops a widget tap and its c
   }
   // iPhone: the widget route moves the generation, and an account change drops a widget tap still waiting.
   assert.match(bridge, /guard let url = target\?\.url else \{ return \}\s*(\/\/[^\n]*\n\s*)*moved\(\)\s*supersedeQueuedLock\(\)/);
-  assert.match(bridge, /static func dropWaitingWidget\(\) \{\s*pendingWidgetPage = nil/);
+  assert.match(bridge, /static func dropWaitingWidget\(\) \{\s*pendingWidgetPage = WidgetData\.keptOnAccountChange\(pendingWidgetPage\)/);
+  assert.match(read("ios/App/Widgets/WidgetData.swift"), /static func keptOnAccountChange\(_ page: String\?\) -> String\? \{\s*page == Self\.page\(contact\) \? page : nil/);
+  // A widget tap reaches the drop and the generation move through KeepWiseLink.
+  assert.match(bridge, /guard case \.widget\(let widget\)\? = KeepWiseLink\.route\(url, checkerLive: false\), let page = WidgetData\.page\(widget\)[\s\S]{0,80}pendingWidgetPage = page/);
+  assert.match(bridge, /Self\.pendingWidgetPage = nil\s*rules\.openBundledPage\(page\)/);
   const ios = bridge.slice(bridge.indexOf("func accountChanged()"), bridge.indexOf("func touched()"));
   assert.match(ios, /KeepWiseBridgeViewController\.dropWaitingWidget\(\)/);
 });

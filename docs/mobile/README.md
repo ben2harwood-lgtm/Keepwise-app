@@ -46,12 +46,14 @@ Turning the setting off or back on requires device authentication.
   course resume, the lock-off choice (the lock goes back on) and on Android the chosen save folder are cleared, and
   a protected page on screen is covered and replaced by Home (Android clears Back history once Home loads; iPhone
   can't clear it, so every Back and Forward page from before the change is recorded: a move to one, including a
-  back-forward cache restore or the site's own Back link, goes to Home, and swipes stay off while any is left).
+  back-forward cache restore or the site's own Back link, goes to Home, and swipes stay off while any is left,
+  in practice for the rest of the session). The page on screen at the change is recorded too.
   iOS: WKHTTPCookieStoreObserver, reading only HttpOnly cookies with path "/" on the configured site host; a site
   page is shown only after the cookies its response set have been read (so a sign-in that redirects to a protected
   page meets the lock), and again on return to the app. Android: CookieManager, read on each page start, page
   finish, in-page address change, navigation decision and return to the app (it can't see cookie flags).
-  A widget tap still on its way is dropped too, with its cover (Android
+  A code word or check-in widget tap still on its way is dropped too (emergency help is always kept: an expiring
+  session counts as a change, and that page holds no account data), with only its own cover (Android
   widgetPage; iPhone the widget page waiting for the web view), and every widget tap moves the file generation.
   On Android the widget cover, a cover waiting for a page to draw and the safe Home screen all count as covered for
   every file ticket, save, Save as PDF and print check.
