@@ -94,6 +94,8 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
       // Another tab or adult has changed the plan since this page last read it: show the latest one instead.
       if (display.view === "map" && next && !stillStored(member.slices, display.map)) {
         stale = true;
+        // Before the save fails, as reading the plan again takes away the message that it did.
+        window.dispatchEvent(new Event(MEMBER_CHANGE_EVENT));
         throw new Error("Household changed elsewhere");
       }
       // Another tab may have created the map since the first-run preview was shown.
@@ -103,10 +105,7 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
     }, early);
     // The change may have to wait for another tab, so what it found is known only afterwards.
     return afterSave(saving, (saved) => {
-      if (stale) {
-        window.dispatchEvent(new Event(MEMBER_CHANGE_EVENT));
-        if (approved("yearly-check-in")) setCleared(YEARLY.changedElsewhere);
-      }
+      if (stale && approved("yearly-check-in")) setCleared(YEARLY.changedElsewhere);
       // The page can show the plan gone before it is, and its ticks can't be deleted until then.
       if (saved && !next) clearOldTicks();
       return saved;

@@ -467,6 +467,17 @@ try {
     await card.getByRole("button", { name: "Not now" }).click();
     await card.getByRole("button", { name: "Start one now" }).waitFor();
     assert.equal(await card.getByText("Four steps.").count(), 0);
+    // Another tab changes the plan while this one waits to save: the change is refused, and the page still says so.
+    await card.getByRole("button", { name: "Start one now" }).click();
+    await hold();
+    await card.getByRole("button", { name: /done our check-in/ }).click();
+    await page.evaluate(() => {
+      const slices = JSON.parse(localStorage.getItem("member:slices:v2"));
+      slices["household-map"].people.at(-1).k = "another2";
+      localStorage.setItem("member:slices:v2", JSON.stringify(slices));
+      window.letGo();
+    });
+    await page.getByText("Could not save this choice. Your saved choices were not replaced.").waitFor();
     assert.deepEqual(errors, []);
     await context.close();
     console.log(`yearly check-in ok at ${width} ${colorScheme}`);
