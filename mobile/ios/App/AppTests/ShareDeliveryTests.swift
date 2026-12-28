@@ -487,6 +487,99 @@ final class HouseholdLockTests: XCTestCase {
         XCTAssertNil(SignInWatch.pick([real], host: nil).session)
     }
 
+    // The joined website's cookies (lib/auth/renewal.ts): one set per sign-in, named by its 36-hex id (12 hex of time,
+    // 8 random, 16 of whose it is), and kw_adult_current with the id's first 20. Made-up values.
+    private let older = "018bcfe56800a1b2c3d40123456789abcdef"
+    private let newer = "018bcfe9a2f0e5f60718fedcba9876543210"
+    private let kept = String(repeating: "7", count: 32)
+
+    private func signIn(_ id: String, session: String? = nil, renewToken: String? = nil, renewMark: String? = nil,
+                        kept: String?) -> [HTTPCookie] {
+        var cookies: [HTTPCookie] = []
+        if let session { cookies.append(cookie("kw_adult_session-\(id)", session)) }
+        if let renewToken { cookies.append(cookie("kw_adult_renew-\(id)", "\(renewMark ?? self.kept).\(renewToken)")) }
+        if let kept { cookies.append(cookie("kw_adult_kept-\(id)", kept)) }
+        return cookies
+    }
+
+    private func current(_ id: String) -> HTTPCookie { cookie(SignInWatch.current, String(id.prefix(20))) }
+
+    private func picked(_ cookies: [HTTPCookie]) -> (session: String?, renew: String?) {
+        SignInWatch.pick(cookies, host: "keepwise.uk")
+    }
+
+    func testTheJoinedSitesSignInIsTheOneItsCurrentCookieNames() {
+        let a = token("adult-a", 1), b = token("adult-b", 2)
+        // One sign-in, kept.
+        let one = picked(signIn(older, session: a, renewToken: "r1", kept: kept) + [current(older)])
+        XCTAssertEqual(one.session, a)
+        XCTAssertEqual(one.renew, "\(kept).r1")
+        // Two sign-ins after answers crossed: kw_adult_current picks one, even the older id.
+        let both = signIn(older, session: a, kept: nil) + signIn(newer, session: b, kept: nil)
+        XCTAssertEqual(picked(both + [current(older)]).session, a)
+        XCTAssertEqual(picked(both + [current(newer)]).session, b)
+        // It names the id's first 20 characters, no more and no fewer.
+        XCTAssertNil(picked(both + [cookie(SignInWatch.current, older)]).session)
+        XCTAssertNil(picked(both + [cookie(SignInWatch.current, String(older.prefix(19)))]).session)
+        XCTAssertNil(picked(both).session, "with no kw_adult_current, no sign-in is in use")
+        // Signed out: the sign-in's cookies went, kw_adult_current stayed. On its own it never means signed in.
+        let out = picked([current(older)])
+        XCTAssertNil(out.session)
+        XCTAssertNil(out.renew)
+        XCTAssertNotNil(SignInWatch.account(session: out.session, renew: out.renew), "told: signed out")
+        // Only the HttpOnly cookies the site set count, for the named ones too.
+        XCTAssertNil(picked([cookie("kw_adult_session-\(older)", a, httpOnly: false), current(older)]).session)
+        // Ids are 36 lowercase hex: anything else isn't a sign-in.
+        XCTAssertNil(picked([cookie("kw_adult_session-\(older.uppercased())", a), cookie(SignInWatch.current, String(older.uppercased().prefix(20)))]).session)
+    }
+
+    func testARenewalCookieCountsOnlyWithTheMarkItCameWith() {
+        // Renewal only, with its kept mark: the session ran out and the next page renews it. Nothing can be told.
+        let waiting = picked(signIn(older, renewToken: "r1", kept: kept) + [current(older)])
+        XCTAssertNil(waiting.session)
+        XCTAssertEqual(waiting.renew, "\(kept).r1")
+        XCTAssertNil(SignInWatch.account(session: waiting.session, renew: waiting.renew))
+        // Kept missing or different: signed out since (a late renewal put it back). Signed out, session or not.
+        for stale in [signIn(older, renewToken: "r1", kept: nil), signIn(older, renewToken: "r1", kept: String(repeating: "8", count: 32)),
+                      signIn(older, session: token("adult-a", 1), renewToken: "r1", kept: nil),
+                      signIn(older, renewToken: "r1", renewMark: "not-a-mark", kept: "not-a-mark")] {
+            let out = picked(stale + [current(older)])
+            XCTAssertNil(out.session)
+            XCTAssertNil(out.renew)
+        }
+        // A session alone (not kept) is signed in.
+        XCTAssertEqual(picked(signIn(older, session: token("adult-a", 1), kept: nil) + [current(older)]).session, token("adult-a", 1))
+    }
+
+    func testTheJoinedSitesRenewalAndSignInsAreSeenByTheWatch() {
+        var watch = SignInWatch()
+        func look(_ cookies: [HTTPCookie]) -> Bool {
+            let (session, renew) = picked(cookies)
+            return watch.changed(session: session, renew: renew)
+        }
+        XCTAssertFalse(look([current(older)]), "the first look, signed out, is the starting point")
+        XCTAssertTrue(look(signIn(older, session: token("adult-a", 1), renewToken: "r1", kept: kept) + [current(older)]), "signed in")
+        // The hourly renewal rewrites the same id's cookies with new values: not a change.
+        XCTAssertFalse(look(signIn(older, session: token("adult-a", 3601), renewToken: "r2", kept: kept) + [current(older)]))
+        XCTAssertFalse(look(signIn(older, renewToken: "r2", kept: kept) + [current(older)]), "renewal only: can't tell")
+        // Another adult signs in: a new id, and kw_adult_current moves to it.
+        XCTAssertTrue(look(signIn(older, session: token("adult-a", 3601), kept: nil) + signIn(newer, session: token("adult-b", 9), kept: nil) + [current(newer)]))
+        XCTAssertTrue(look([current(newer)]), "signed out")
+    }
+
+    func testTheOlderFixedNamesCountOnlyWithNoNamedCookie() {
+        let a = token("adult-a", 1)
+        XCTAssertEqual(picked([cookie(SignInWatch.session, a), cookie(SignInWatch.renew, "r")]).session, a, "today's preview site")
+        // Any named sign-in cookie here: the website's rule alone decides, and the old names are ignored.
+        XCTAssertNil(picked([cookie(SignInWatch.session, a), cookie("kw_adult_kept-\(older)", kept)]).session)
+        XCTAssertNil(picked([cookie(SignInWatch.session, a), cookie("kw_adult_session-\(older)", token("adult-b", 2))]).session,
+                     "not named by kw_adult_current")
+        XCTAssertEqual(picked([cookie(SignInWatch.session, a), cookie("kw_adult_session-\(older)", token("adult-b", 2)), current(older)]).session,
+                       token("adult-b", 2))
+        // kw_adult_current alone isn't a named sign-in cookie: the old names still count beside it.
+        XCTAssertEqual(picked([cookie(SignInWatch.session, a), current(older)]).session, a)
+    }
+
     private final class Page {
         let url: URL
         init(_ address: String) { url = URL(string: address)! }

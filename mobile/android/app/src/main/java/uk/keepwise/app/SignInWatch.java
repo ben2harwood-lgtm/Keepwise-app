@@ -5,6 +5,10 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
 import java.util.Base64;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.TreeMap;
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -25,8 +29,11 @@ import org.json.JSONObject;
  * A change is acted on first, and the mark updated after (commit()), so a stop in between means clearing again.
  */
 final class SignInWatch {
+    /** The older site's fixed names, read only while no named sign-in cookie is present (choose). */
     static final String SESSION = "kw_adult_session";
     static final String RENEW = "kw_adult_renew";
+    /** Which sign-in the site uses: the first 20 characters of its id. A sign-out leaves it behind. */
+    static final String CURRENT = "kw_adult_current";
     /** The stored items (the privacy notice names them): a salted SHA-256 of the account's `sub`, and its salt. */
     static final String MARK = "signInMark";
     static final String SALT = "signInSalt";
@@ -52,8 +59,9 @@ final class SignInWatch {
      * the first look of a run, from the stored mark). After acting on a change, call commit().
      */
     boolean changed(String cookies) {
-        String session = cookieValue(cookies, SESSION);
-        String now = account(session, cookieValue(cookies, RENEW));
+        String[] signIn = choose(cookies);
+        String session = signIn[0];
+        String now = account(session, signIn[1]);
         if (now == null) return false;
         String sub = session != null && !session.isEmpty() ? subject(session) : null;
         boolean signedOut = session == null || session.isEmpty();
@@ -155,6 +163,72 @@ final class SignInWatch {
         } catch (IllegalArgumentException | JSONException e) {
             return null;
         }
+    }
+
+    /**
+     * The session and renewal values of the sign-in the site uses now, by the website's own rule (lib/auth/renewal.ts,
+     * signInHere). Each sign-in has its own cookies, kw_adult_{session,renew,kept}-<36 hex id>. The one in use is the
+     * newest id with a session or renewal cookie that kw_adult_current names (its first 20 characters) and that hasn't
+     * signed out since. None: signed out (kw_adult_current alone never means signed in). Only while no named cookie is
+     * here at all, the older fixed names count instead. Mirrors SignInWatch.choose in HouseholdLock.swift.
+     */
+    static String[] choose(String cookies) {
+        Map<String, Map<String, String>> found = new TreeMap<>(Collections.reverseOrder());
+        if (cookies != null) {
+            for (String part : cookies.split(";")) {
+                String pair = part.trim();
+                int equals = pair.indexOf('=');
+                if (equals <= 0 || equals == pair.length() - 1) continue;
+                String[] named = named(pair.substring(0, equals));
+                if (named == null) continue;
+                Map<String, String> signIn = found.get(named[1]);
+                if (signIn == null) found.put(named[1], signIn = new HashMap<>());
+                signIn.put(named[0], pair.substring(equals + 1));
+            }
+        }
+        if (found.isEmpty()) return new String[] { cookieValue(cookies, SESSION), cookieValue(cookies, RENEW) };
+        String inUse = cookieValue(cookies, CURRENT);
+        for (Map.Entry<String, Map<String, String>> entry : found.entrySet()) {
+            Map<String, String> signIn = entry.getValue();
+            String session = signIn.get("session");
+            String renew = signIn.get("renew");
+            if ((session == null && renew == null) || !currentMark(entry.getKey()).equals(inUse) ||
+                signedOutSince(renew, signIn.get("kept"))) continue;
+            return new String[] { session, renew };
+        }
+        return new String[] { null, null };
+    }
+
+    /** kw_adult_(session|renew|kept)-([a-f0-9]{36}): { part, id }, or null. */
+    static String[] named(String name) {
+        for (String part : new String[] { "session", "renew", "kept" }) {
+            String prefix = "kw_adult_" + part + "-";
+            if (!name.startsWith(prefix)) continue;
+            String id = name.substring(prefix.length());
+            return isHex(id, 36) ? new String[] { part, id } : null;
+        }
+        return null;
+    }
+
+    /** What kw_adult_current holds for a sign-in: its id without whose it is. */
+    static String currentMark(String id) {
+        return id.substring(0, Math.min(20, id.length()));
+    }
+
+    /** A renewal cookie here without the mark it came with (32 hex, then "."): this browser signed out since. */
+    static boolean signedOutSince(String renew, String kept) {
+        if (renew == null) return false;
+        boolean readable = renew.length() > 32 && renew.charAt(32) == '.' && isHex(renew.substring(0, 32), 32);
+        return !readable || !renew.substring(0, 32).equals(kept == null ? "" : kept);
+    }
+
+    private static boolean isHex(String value, int length) {
+        if (value.length() != length) return false;
+        for (int i = 0; i < length; i++) {
+            char c = value.charAt(i);
+            if (!((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f'))) return false;
+        }
+        return true;
     }
 
     /** One cookie's value from a Cookie header, or null. */

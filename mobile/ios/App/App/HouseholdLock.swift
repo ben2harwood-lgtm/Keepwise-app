@@ -80,8 +80,11 @@ struct HouseholdLock {
 ///  - signed out with a mark stored (the sign-in ran out or was ended while closed): a change, and the mark goes.
 /// A change is acted on first, and the mark updated after (commit()), so a stop in between means clearing again.
 struct SignInWatch {
+    /// The older site's fixed names, read only while no named sign-in cookie is present (pick).
     static let session = "kw_adult_session"
     static let renew = "kw_adult_renew"
+    /// Which sign-in the site uses: the first 20 characters of its id. A sign-out leaves it behind.
+    static let current = "kw_adult_current"
     /// The stored items (the privacy notice names them): a salted SHA-256 of the account's `sub`, and its salt.
     static let markKey = "signInMark"
     static let saltKey = "signInSalt"
@@ -187,7 +190,8 @@ struct SignInWatch {
     }
 
     /// The sign-in cookies the site itself set: HttpOnly, path "/", on the configured site's host only. A cookie a
-    /// page script could write (not HttpOnly), or one for another host or path, is ignored.
+    /// page script could write (not HttpOnly), or one for another host or path, is ignored. Of those, the session and
+    /// renewal values of the sign-in the site uses now (choose).
     static func pick(_ cookies: [HTTPCookie], host: String?) -> (session: String?, renew: String?) {
         guard let host = host?.lowercased() else { return (nil, nil) }
         let ours = cookies.filter { cookie in
@@ -195,7 +199,55 @@ struct SignInWatch {
             if domain.hasPrefix(".") { domain.removeFirst() }
             return cookie.isHTTPOnly && cookie.path == "/" && domain == host
         }
-        return (ours.first { $0.name == session }?.value, ours.first { $0.name == renew }?.value)
+        return choose(ours.map { (name: $0.name, value: $0.value) })
+    }
+
+    /// The website's own rule (lib/auth/renewal.ts, signInHere). Each sign-in has its own cookies,
+    /// kw_adult_{session,renew,kept}-<36 hex id>. The one in use is the newest id with a session or renewal cookie
+    /// that kw_adult_current names (its first 20 characters) and that hasn't signed out since. None: signed out
+    /// (kw_adult_current alone never means signed in). Only while no named cookie is here at all, the older fixed
+    /// names count instead. Mirrors SignInWatch.choose in SignInWatch.java.
+    static func choose(_ cookies: [(name: String, value: String)]) -> (session: String?, renew: String?) {
+        var found: [String: [String: String]] = [:]
+        for cookie in cookies where !cookie.value.isEmpty {
+            guard let (part, id) = named(cookie.name) else { continue }
+            found[id, default: [:]][part] = cookie.value
+        }
+        if found.isEmpty {
+            return (cookies.first { $0.name == session }?.value, cookies.first { $0.name == renew }?.value)
+        }
+        let inUse = cookies.first { $0.name == current }?.value
+        for id in found.keys.sorted(by: >) {
+            let signIn = found[id] ?? [:]
+            guard signIn["session"] != nil || signIn["renew"] != nil, inUse == currentMark(id),
+                  !signedOutSince(renew: signIn["renew"], kept: signIn["kept"]) else { continue }
+            return (signIn["session"], signIn["renew"])
+        }
+        return (nil, nil)
+    }
+
+    /// kw_adult_(session|renew|kept)-([a-f0-9]{36}): its part and id, or nil.
+    static func named(_ name: String) -> (part: String, id: String)? {
+        for part in ["session", "renew", "kept"] {
+            let prefix = "kw_adult_\(part)-"
+            guard name.hasPrefix(prefix) else { continue }
+            let id = String(name.dropFirst(prefix.count))
+            guard id.count == 36, id.allSatisfy({ ("0"..."9").contains($0) || ("a"..."f").contains($0) }) else { return nil }
+            return (part, id)
+        }
+        return nil
+    }
+
+    /// What kw_adult_current holds for a sign-in: its id without whose it is.
+    static func currentMark(_ id: String) -> String { String(id.prefix(20)) }
+
+    /// A renewal cookie here without the mark it came with (32 hex, then "."): this browser signed out since.
+    static func signedOutSince(renew: String?, kept: String?) -> Bool {
+        guard let renew else { return false }
+        let mark = String(renew.prefix(32))
+        let readable = renew.count > 32 && renew[renew.index(renew.startIndex, offsetBy: 32)] == "." &&
+            mark.allSatisfy { ("0"..."9").contains($0) || ("a"..."f").contains($0) }
+        return !readable || mark != (kept ?? "")
     }
 }
 
