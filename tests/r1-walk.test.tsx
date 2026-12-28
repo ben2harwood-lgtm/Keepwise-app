@@ -88,8 +88,8 @@ function profile() {
 
 async function householdReturns(visit: ReturnType<typeof sessions>["visit"]) {
   const schema = { ...getMemberSchema(), sliceReaders };
-  function save(map: HouseholdMap) {
-    updateMember(schema, member => {
+  async function save(map: HouseholdMap) {
+    await updateMember(schema, member => {
       if (member.version !== 2) throw new Error("Missing household slices");
       return { ...member, slices: storeHousehold(member.slices, map) };
     });
@@ -118,7 +118,7 @@ async function householdReturns(visit: ReturnType<typeof sessions>["visit"]) {
     status: "open", link: { href: "/library/first-phone" },
   });
   const family = addPerson(child, "older", day, "grandparent");
-  save(markDone(markDone(family, "bedtime:p2", 1, day), "practised:p3", 1, day));
+  await save(markDone(markDone(family, "bedtime:p2", 1, day), "practised:p3", 1, day));
 
   vi.stubGlobal("window", profile());
   expect(hasLibraryAccess(await visit("b"))).toBe(true);
@@ -129,14 +129,14 @@ async function householdReturns(visit: ReturnType<typeof sessions>["visit"]) {
   const tomorrow = "2026-12-17";
   const saved = reload()!;
   expect(buildPlan(saved, tomorrow).done).toBe(2);
-  save(replacePhone(saved, "p2", "android-phone", tomorrow));
+  await save(replacePhone(saved, "p2", "android-phone", tomorrow));
   const replaced = reload()!;
   expect(replaced.people[1]).toMatchObject({ away: "20:30", charge: "kitchen" });
   expect(buildPlan(replaced, tomorrow).actions.find(a => a.key === "bedtime:p2")).toMatchObject({
     status: "updated", swapped: tomorrow, link: { href: "/library/platforms/google-family-link" },
   });
   const second = updatePerson(addPerson(replaced, "child", tomorrow, "13-14"), "p4", { devices: ["android-phone"] });
-  save(second);
+  await save(second);
   const returned = reload()!;
   expect(returned.marks).toEqual(replaced.marks);
   expect(buildPlan(returned, tomorrow).actions.find(a => a.key === "bedtime:p4")?.status).toBe("open");

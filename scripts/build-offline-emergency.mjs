@@ -67,14 +67,15 @@ export async function offlineEmergencyPage() {
        Every card is open, because older phones can't open a folded one from a link.
        Routing only: no advice beyond the website's page, nothing to sell. -->
   <header class="top">
+    <!-- 999 comes first in the page so VoiceOver reads it first; app.css keeps the toolbar above it on screen. -->
+    <p class="band"><a href="tel:999" aria-label="${threshold} Emergency services">${threshold}</a></p>
     <div class="toolbar">
-      <a class="back" href="index.html">‹ KeepWise</a>
+      <a class="back" href="index.html" aria-label="KeepWise">‹ KeepWise</a>
       <span class="offline-chip">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2l20 20M3 11a14 14 0 0 1 4-2m5-1a14 14 0 0 1 9 3M7 15a8 8 0 0 1 8-1M12 19v.1"/></svg>
         Works offline
       </span>
     </div>
-    <p class="band"><a href="tel:999" aria-label="${threshold} Emergency services">${threshold}</a></p>
     <h1>${title}</h1>
 ${lines(top, "    ")}
   </header>
