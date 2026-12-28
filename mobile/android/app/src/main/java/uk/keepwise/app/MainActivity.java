@@ -116,6 +116,19 @@ public class MainActivity extends BridgeActivity {
         openShared(getIntent());
     }
 
+    /** Q02: the idle re-lock counts touches anywhere in the app. */
+    @Override
+    public boolean dispatchTouchEvent(android.view.MotionEvent event) {
+        if (rules != null) rules.touched();
+        return super.dispatchTouchEvent(event);
+    }
+
+    /** Q02 J01-1: the account changed, so a shared picture waiting for the checker (here or in the page) is dropped. */
+    void dropWaitingShare() {
+        pending.cancel();
+        reads.replace(bridge == null ? null : bridge.getWebView());
+    }
+
     @Override
     public void onResume() {
         super.onResume();

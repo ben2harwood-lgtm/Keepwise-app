@@ -495,3 +495,49 @@ test("A8: Save as PDF and the folder line are registered, and stay off until Ben
   assert.match(writer, /if \(!ended\.compareAndSet\(false, true\)\) return;/);
   assert.equal((writer.match(/catch \(RuntimeException e\)/g) ?? []).length, 3);
 });
+
+test("Q02 J01-1: an account change locks everything, natively, and an idle app re-locks", () => {
+  const android = read("android/app/src/main/java/uk/keepwise/app/StoreRulesPlugin.java");
+  const main = read("android/app/src/main/java/uk/keepwise/app/MainActivity.java");
+  const watch = read("android/app/src/main/java/uk/keepwise/app/SignInWatch.java");
+  const bridge = read("ios/App/App/KeepWiseBridge.swift");
+  const lock = read("ios/App/App/HouseholdLock.swift");
+  // Read natively: CookieManager on page start, page finish and return; the cookie store observer on iPhone.
+  assert.match(android, /CookieManager\.getInstance\(\)\.getCookie\(getContext\(\)\.getString\(R\.string\.keepwise_site\)\)/);
+  assert.match(android, /void pageStarted\(String url\) \{\s*pages\+\+;\s*moved\(\);\s*checkAccount\(\);/);
+  assert.match(android, /void pageLoaded\(WebView web\) \{\s*checkAccount\(\);/);
+  assert.match(android, /checkAccount\(\);\s*watchIdle\(\);/);
+  assert.match(bridge, /cookies\.add\(rules\)\s*rules\.readSignIn\(cookies\)/);
+  assert.match(lock, /extension StoreRulesPlugin: WKHTTPCookieStoreObserver \{[\s\S]*func cookiesDidChange\(in cookieStore: WKHTTPCookieStore\) \{\s*readSignIn\(cookieStore\)/);
+  // Read only: the app never sets, changes, deletes or extends a cookie (as course-resume.test.mjs checks for the bridge).
+  assert.doesNotMatch(lock, /nonPersistent|expiresDate|setCookie|\.delete\(|HTTPCookie\(/);
+  assert.doesNotMatch(android + watch, /setCookie|removeAllCookies|removeSessionCookies|setAcceptCookie/);
+  // Only a SHA-256 of the account, in memory: no storage of it anywhere.
+  for (const [name, text] of [["android", watch], ["ios", lock]]) {
+    assert.match(text, /SHA-?256/, name);
+    assert.doesNotMatch(text, /SharedPreferences|UserDefaults|putString|\.set\(/, name);
+  }
+  // What a change does, on both platforms.
+  const changed = android.slice(android.indexOf("private void accountChanged()"), android.indexOf("void touched()"));
+  for (const step of [/session\.unlocked = false;/, /if \(prompt != null\) cancelPrompt\(\);/, /moved\(\);/, /activity\.dropWaitingShare\(\);/,
+    /prefs\(\)\.edit\(\)\.remove\(PLAN_SAVED\)\.remove\(COURSE\)\.apply\(\);/, /remove\("lockDisabled"\)/,
+    /if \(HouseholdLock\.requiresUnlock\(web\.getUrl\(\)\)\) \{\s*web\.setVisibility\(View\.INVISIBLE\);[\s\S]{0,120}freshHome = true;\s*web\.post\(\(\) -> web\.loadUrl\(local\("index\.html"\)\)\);/]) {
+    assert.match(changed, step);
+  }
+  assert.match(android, /if \(freshHome && home\(web\.getUrl\(\)\)\) \{\s*freshHome = false;\s*web\.clearHistory\(\);/);
+  assert.match(main, /void dropWaitingShare\(\) \{\s*pending\.cancel\(\);\s*reads\.replace\(/);
+  const ios = bridge.slice(bridge.indexOf("func accountChanged()"), bridge.indexOf("func touched()"));
+  for (const step of [/session\.unlocked = false/, /prompt\?\.invalidate\(\)/, /moved\(\)/, /FileSheets\.shared\.closeForLock\?\(\)/,
+    /dropWaitingShare\(\)/, /removeObject\(forKey: "kw\.planSaved"\)/, /CourseResume\.save\(0\)/, /removeObject\(forKey: preference\)/,
+    /if HouseholdLock\.requiresUnlock\(view\.url\) \{[\s\S]{0,80}view\.isHidden = true\s*view\.load\(URLRequest\(url: bridge\.config\.appStartServerURL\.appendingPathComponent\("index\.html"\)\)\)/]) {
+    assert.match(ios, step);
+  }
+  // Five minutes in front with no touch, while unlocked.
+  assert.match(main, /public boolean dispatchTouchEvent\(android\.view\.MotionEvent event\) \{\s*if \(rules != null\) rules\.touched\(\);/);
+  assert.match(android, /if \(!away && session\.idle\(SystemClock\.elapsedRealtime\(\)\)\) \{\s*moved\(\);/);
+  assert.match(read("android/app/src/main/java/uk/keepwise/app/HouseholdLock.java"), /if \(now - lastTouch < 300_000\) return false;\s*unlocked = false;/);
+  assert.match(lock, /guard lastTouch\.duration\(to: now\) >= \.seconds\(300\) else \{ return false \}\s*unlocked = false/);
+  assert.match(bridge, /guard !covered, session\.idle\(\.now\) else \{ return \}/);
+  assert.match(bridge, /window\.addGestureRecognizer\(watcher\)/);
+});
+

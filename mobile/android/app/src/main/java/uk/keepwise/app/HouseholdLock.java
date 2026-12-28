@@ -21,6 +21,25 @@ final class HouseholdLock {
     void resume(long now) {
         if (away >= 0 && now - away >= 300_000) unlocked = false;
         away = -1;
+        // Time away is counted above; idle time starts again from the return.
+        lastTouch = now;
+    }
+
+    // Q02: when the screen was last touched while the app was in front.
+    private long lastTouch = -1;
+
+    void touched(long now) { lastTouch = now; }
+
+    /** Q02: five minutes in front with no touch while unlocked re-locks. True if this call re-locked. */
+    boolean idle(long now) {
+        if (!unlocked) return false;
+        if (lastTouch < 0) {
+            lastTouch = now;
+            return false;
+        }
+        if (now - lastTouch < 300_000) return false;
+        unlocked = false;
+        return true;
     }
 
     static boolean requiresUnlock(String url) {

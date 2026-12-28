@@ -20,6 +20,7 @@ import android.print.PrintJobInfo;
 import android.print.PrintManager;
 import android.os.SystemClock;
 import android.view.View;
+import android.webkit.CookieManager;
 import android.webkit.WebView;
 import androidx.activity.result.ActivityResult;
 import androidx.activity.result.ActivityResultLauncher;
@@ -104,6 +105,14 @@ public class StoreRulesPlugin extends Plugin {
     static final boolean FOLDER_LINE_APPROVED = false;
     static final String FOLDER_LINE = "Choose a folder for your KeepWise files. Next time they’ll save there.";
     private Uri picked;
+
+    // Q02 J01-1: who is signed in (a SHA-256 only, in memory), read from the site's sign-in cookies.
+    private final SignInWatch signIn = new SignInWatch();
+    // After an account change on a protected page: drop Back history once Home has loaded.
+    private boolean freshHome;
+    // Q02: the five-minute idle re-lock while the app is in front, checked every 30 seconds while unlocked.
+    private static final long IDLE_CHECK_MS = 30_000;
+    private final Runnable idleCheck = this::checkIdle;
 
     // J01-1: counts main-frame page loads (pageStarted). A call that was sent from one page and is handled after
     // another has started belongs to a page that has gone, so it is refused.
@@ -280,6 +289,7 @@ public class StoreRulesPlugin extends Plugin {
     void pageStarted(String url) {
         pages++;
         moved();
+        checkAccount();
         if (prompt != null) cancelPrompt();
         if (shareNavigation && !local("lock.html").equals(url)) shareNavigation = false;
         if (awaitingLockPage) return;
@@ -299,6 +309,11 @@ public class StoreRulesPlugin extends Plugin {
     }
 
     void pageLoaded(WebView web) {
+        checkAccount();
+        if (freshHome && home(web.getUrl())) {
+            freshHome = false;
+            web.clearHistory();
+        }
         if (afterUnlock != null && !local("lock.html").equals(web.getUrl()) && !local("lock.html#card").equals(web.getUrl())) {
             afterUnlock = null;
             web.clearHistory();
@@ -333,6 +348,8 @@ public class StoreRulesPlugin extends Plugin {
         // unlocked cannot, so its history (Home, the checker, public pages) is kept for Back.
         if (wasUnlocked && !session.unlocked) moved();
         if (wasUnlocked && !session.unlocked && enabled() && view().canGoBack()) view().clearHistory();
+        checkAccount();
+        watchIdle();
         // A locked page being left is about to be replaced by a share: stay covered until the share's page loads
         // (re-locking here would queue a lock screen over the share). Only for a share that has just started: a
         // flag left over from an earlier share never keeps the view hidden. Any other page (Home, the checker)
@@ -353,6 +370,65 @@ public class StoreRulesPlugin extends Plugin {
         showUnlessLocked();
         // J01-4: only now, after the lock check, may a destination chosen while away be written to.
         acceptPickedSave();
+    }
+
+    /** Q02 J01-1: reads the sign-in cookies (natively; they are HttpOnly) and acts if the account has changed. */
+    private void checkAccount() {
+        String cookies;
+        try {
+            cookies = CookieManager.getInstance().getCookie(getContext().getString(R.string.keepwise_site));
+        } catch (RuntimeException e) {
+            return;
+        }
+        if (signIn.changed(cookies)) accountChanged();
+    }
+
+    /**
+     * Q02 J01-1: someone signed in, signed out or another adult signed in. Everything that belonged to the last one
+     * stops at once: the household re-locks, an unlock prompt is cancelled, file tickets and print drawing are
+     * dropped, a share waiting for the checker is dropped, the account's preferences are cleared (plan saved, course
+     * resume, and the lock-off choice goes back to on), and a protected page on screen is covered and replaced by
+     * Home with no Back history.
+     */
+    private void accountChanged() {
+        session.unlocked = false;
+        if (prompt != null) cancelPrompt();
+        moved();
+        MainActivity activity = (MainActivity) getActivity();
+        activity.dropWaitingShare();
+        prefs().edit().remove(PLAN_SAVED).remove(COURSE).apply();
+        activity.getPreferences(Context.MODE_PRIVATE).edit().remove("lockDisabled").apply();
+        WebView web = view();
+        if (HouseholdLock.requiresUnlock(web.getUrl())) {
+            web.setVisibility(View.INVISIBLE);
+            supersedeQueuedLock();
+            freshHome = true;
+            web.post(() -> web.loadUrl(local("index.html")));
+        } else {
+            web.post(web::clearHistory);
+        }
+    }
+
+    /** Q02: a touch anywhere in the app while it is in front (MainActivity.dispatchTouchEvent). */
+    void touched() {
+        session.touched(SystemClock.elapsedRealtime());
+    }
+
+    private void watchIdle() {
+        view().removeCallbacks(idleCheck);
+        if (session.unlocked) view().postDelayed(idleCheck, IDLE_CHECK_MS);
+    }
+
+    /** Q02: five minutes in front with no touch while unlocked re-locks, as five minutes away does. */
+    private void checkIdle() {
+        if (!session.unlocked) return;
+        if (!away && session.idle(SystemClock.elapsedRealtime())) {
+            moved();
+            if (enabled() && view().canGoBack()) view().clearHistory();
+            showUnlessLocked();
+            return;
+        }
+        view().postDelayed(idleCheck, IDLE_CHECK_MS);
     }
 
     private void showUnlessLocked() {
@@ -454,6 +530,8 @@ public class StoreRulesPlugin extends Plugin {
             if (success) {
                 // Also forgets time spent in the system credential screen (API 26-29), so onResume() can't re-lock.
                 session.unlock();
+                session.touched(SystemClock.elapsedRealtime());
+                watchIdle();
                 afterUnlock = pending;
                 view().loadUrl(pending);
                 pending = null;

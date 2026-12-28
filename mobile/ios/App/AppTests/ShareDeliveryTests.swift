@@ -231,4 +231,49 @@ final class HouseholdLockTests: XCTestCase {
         lock.resume(now.advanced(by: .seconds(300)))
         XCTAssertFalse(lock.unlocked)
     }
+
+    func testFiveMinutesInFrontWithNoTouchReLocks() {
+        var lock = HouseholdLock()
+        let now = ContinuousClock.now
+        XCTAssertFalse(lock.idle(now.advanced(by: .seconds(1000))), "locked: nothing to re-lock")
+        lock.unlock()
+        lock.touched(now)
+        XCTAssertFalse(lock.idle(now.advanced(by: .seconds(299))))
+        lock.touched(now.advanced(by: .seconds(200)))
+        XCTAssertFalse(lock.idle(now.advanced(by: .seconds(499))), "a touch starts the five minutes again")
+        XCTAssertTrue(lock.idle(now.advanced(by: .seconds(500))))
+        XCTAssertFalse(lock.unlocked)
+        // Time away is not idle time in front: it starts again on return.
+        var away = HouseholdLock()
+        away.unlock()
+        away.touched(now)
+        away.leave(now.advanced(by: .seconds(200)))
+        away.resume(now.advanced(by: .seconds(400)))
+        XCTAssertTrue(away.unlocked)
+        XCTAssertFalse(away.idle(now.advanced(by: .seconds(699))))
+        XCTAssertTrue(away.idle(now.advanced(by: .seconds(700))))
+    }
+
+    private func token(_ sub: String, _ iat: Int) -> String {
+        func url(_ text: String) -> String {
+            Data(text.utf8).base64EncodedString().replacingOccurrences(of: "+", with: "-")
+                .replacingOccurrences(of: "/", with: "_").replacingOccurrences(of: "=", with: "")
+        }
+        return url("{}") + "." + url("{\"sub\":\"\(sub)\",\"iat\":\(iat)}") + ".sig\(iat)"
+    }
+
+    func testAccountChangesAreNoticedAndRenewalsAreNot() {
+        var watch = SignInWatch()
+        XCTAssertFalse(watch.changed(session: nil, renew: nil), "the first look is the starting point")
+        XCTAssertTrue(watch.changed(session: token("adult-a", 1), renew: nil), "signed in")
+        XCTAssertFalse(watch.changed(session: token("adult-a", 3601), renew: "renew-2"), "an hourly renewal")
+        XCTAssertFalse(watch.changed(session: nil, renew: "renew-2"), "only the renewal cookie: nothing can be told")
+        XCTAssertTrue(watch.changed(session: token("adult-b", 2), renew: nil), "another adult")
+        XCTAssertTrue(watch.changed(session: nil, renew: nil), "signed out")
+        let hash = SignInWatch.account(session: token("adult-a", 1), renew: nil)
+        XCTAssertEqual(hash?.count, 64)
+        XCTAssertFalse(hash?.contains("adult-a") ?? true)
+        XCTAssertEqual(SignInWatch.subject(token("adult-a", 1)), "adult-a")
+        XCTAssertNil(SignInWatch.subject("not-a-token"))
+    }
 }

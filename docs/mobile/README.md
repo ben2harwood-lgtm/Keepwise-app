@@ -34,7 +34,18 @@ Turning the setting off or back on requires device authentication.
   because the platform cannot enforce that combination. No new SDK or external plugin.
 - With a device credential the plan lock defaults on. Without one the setting is off and the card is
   unavailable. The app stores only the preference in UserDefaults (CA92.1) or private SharedPreferences.
-  The OS verifies the user. A session ends on cold start or after five minutes in the background.
+  The OS verifies the user. A session ends on cold start, after five minutes in the background, or after
+  five minutes in front with no touch while unlocked.
+- Account change (Astra Q02 J01-1): the app watches the site's sign-in cookies natively (`kw_adult_session`,
+  `kw_adult_renew`; HttpOnly, so a page can't fake them), keeping only a SHA-256 of the signed-in account (the
+  session token's `sub`) in memory, so the hourly renewal is not a change. On sign-in, sign-out or another adult:
+  the household re-locks, a Face ID or credential prompt is cancelled, file tickets and print are dropped (and on
+  iPhone an open share sheet or print preview closes), a picture waiting for the checker is dropped, plan-saved,
+  course resume and the lock-off choice are cleared (the lock goes back on), and a protected page on screen is
+  covered and replaced by Home (Android clears Back history once Home loads; on iPhone Back onto a protected page
+  meets the lock and swipes stay off). iOS: WKHTTPCookieStoreObserver. Android: CookieManager, read on each page
+  start, page finish and return to the app. Widgets aren't on this branch; their hand-overs need the same drop
+  when they merge.
 - The bundled family card requires a fresh unlock, even with the plan lock off. It shows the callback
   rule from `components/free-tools/CallbackCard.tsx` and links online to the existing tool. The family
   chooses its word aloud. There is no saved word in the household record or the website tool.

@@ -41,4 +41,27 @@ public class HouseholdLockTest {
         lock.resume(800000);
         assertFalse(lock.unlocked);
     }
+
+    @Test public void fiveMinutesInFrontWithNoTouchReLocks() {
+        HouseholdLock lock = new HouseholdLock();
+        assertFalse("locked: nothing to re-lock", lock.idle(1_000_000));
+        lock.unlock();
+        lock.touched(0);
+        assertFalse(lock.idle(299_999));
+        lock.touched(200_000);
+        assertFalse("a touch starts the five minutes again", lock.idle(499_999));
+        assertTrue(lock.idle(500_000));
+        assertFalse(lock.unlocked);
+    }
+
+    @Test public void idleTimeStartsAgainOnReturn() {
+        HouseholdLock lock = new HouseholdLock();
+        lock.unlock();
+        lock.touched(0);
+        lock.leave(200_000);
+        lock.resume(400_000); // four minutes before leaving and away: not idle in front
+        assertTrue(lock.unlocked);
+        assertFalse(lock.idle(699_999));
+        assertTrue(lock.idle(700_000));
+    }
 }
