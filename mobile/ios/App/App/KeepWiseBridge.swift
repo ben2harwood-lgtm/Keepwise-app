@@ -413,6 +413,21 @@ enum StoreRules {
         return isBlockedPath(parts.percentEncodedPath)
     }
 
+    /// A7 (roll-46 J01-5): the one exception. With KWAppleIAP on, the iPhone app may POST to exactly the two Apple
+    /// routes on a KeepWise host, written plainly (no encoding, no query, no trailing slash). Every other method, path
+    /// and spelling under /api/billing stays blocked. Mirrors lib/apple-iap/paths.ts and middleware.ts.
+    static let appleAppPosts: Set<String> = ["/api/billing/apple/start", "/api/billing/apple/transaction"]
+
+    static func isBlocked(_ url: URL?, method: String?) -> Bool {
+        if method?.uppercased() == "POST", AppleStorePlugin.enabled, let url,
+           let parts = URLComponents(url: url, resolvingAgainstBaseURL: false), parts.scheme == "https",
+           keepwiseHosts.contains((parts.host ?? "").lowercased()), parts.port == nil, parts.query == nil,
+           parts.fragment == nil, appleAppPosts.contains(parts.percentEncodedPath) {
+            return false
+        }
+        return isBlocked(url)
+    }
+
     static func isBlockedPath(_ rawPath: String) -> Bool {
         guard let decoded = rawPath.removingPercentEncoding else { return true }
         var segments: [String] = []
@@ -628,7 +643,7 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
 
     override func shouldOverrideLoad(_ navigationAction: WKNavigationAction) -> NSNumber? {
         let url = navigationAction.request.url
-        if StoreRules.isBlocked(url) { return true }
+        if StoreRules.isBlocked(url, method: navigationAction.request.httpMethod) { return true }
         if intercept(url) { return true }
         if navigationAction.targetFrame?.isMainFrame == true, !bundled(url, "lock.html") {
             pending = nil

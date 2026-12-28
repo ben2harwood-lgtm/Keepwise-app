@@ -104,6 +104,10 @@ final class AppleStoreTests: XCTestCase {
         return await call("purchase", options) { $0.purchase($1) }
     }
     func restore() async -> Outcome { await call("restore") { $0.restore($1) } }
+    func unfinished() async -> Outcome { await call("unfinished") { $0.unfinished($1) } }
+    func finish(_ signed: String?) async -> Outcome {
+        await call("finish", signed.map { ["signedTransaction": $0] } ?? [:]) { $0.finish($1) }
+    }
 
     func entitled() async -> [Transaction] {
         var found: [Transaction] = []
@@ -138,6 +142,8 @@ final class AppleStoreTests: XCTestCase {
         let p = await products([Self.family]); XCTAssertEqual(p.message, "Unavailable")
         let b = await purchase(Self.family, token: account); XCTAssertEqual(b.message, "Unavailable")
         let r = await restore(); XCTAssertEqual(r.message, "Unavailable")
+        let u = await unfinished(); XCTAssertEqual(u.message, "Unavailable")
+        let f = await finish("jws"); XCTAssertEqual(f.message, "Unavailable")
         let m = await call("manageSubscriptions") { $0.manageSubscriptions($1) }; XCTAssertEqual(m.message, "Unavailable")
         let held = await entitled()
         XCTAssertTrue(held.isEmpty)
@@ -167,7 +173,7 @@ final class AppleStoreTests: XCTestCase {
         try requireStoreKit()
         let outcome = await purchase(Self.family, token: account)
         let data = try XCTUnwrap(outcome.data, "purchase rejected: \(outcome.message ?? "")")
-        XCTAssertEqual(data["status"] as? String, "verified")
+        XCTAssertEqual(data["status"] as? String, "purchased-verified")
         let jws = try XCTUnwrap(data["signedTransaction"] as? String)
         let claims = try payload(jws)
         XCTAssertEqual(claims["productId"] as? String, Self.family)
@@ -205,6 +211,79 @@ final class AppleStoreTests: XCTestCase {
         XCTAssertTrue(held.isEmpty)
     }
 
+    /// J01-6: Apple took the payment but the transaction failed verification on the phone. Never "failed".
+    func testPurchaseThatFailsVerificationIsPurchasedUnverified() async throws {
+        try requireStoreKit()
+        guard #available(iOS 17.0, *) else { throw XCTSkip("simulated StoreKit errors need iOS 17") }
+        try await session.setSimulatedError(.verification(.invalidSignature), forAPI: .verification)
+        let outcome = await purchase(Self.family, token: account)
+        try await session.setSimulatedError(nil, forAPI: .verification)
+        let data = try XCTUnwrap(outcome.data, "purchase rejected: \(outcome.message ?? "")")
+        XCTAssertEqual(data["status"] as? String, "purchased-unverified")
+        XCTAssertNil(data["signedTransaction"], "an unverified transaction is never sent to the server")
+    }
+
+    /// J01-6: StoreKit throws, so nothing was bought: the only outcome the website shows as a failure.
+    func testPurchaseErrorIsFailedAndBuysNothing() async throws {
+        try requireStoreKit()
+        guard #available(iOS 17.0, *) else { throw XCTSkip("simulated StoreKit errors need iOS 17") }
+        try await session.setSimulatedError(.purchase(.purchaseNotAllowed), forAPI: .purchase)
+        let outcome = await purchase(Self.family, token: account)
+        try await session.setSimulatedError(nil, forAPI: .purchase)
+        XCTAssertEqual(outcome.data?["status"] as? String, "failed")
+        XCTAssertNil(outcome.message, "a failure resolves with a status, it is not a rejection")
+        let held = await entitled()
+        XCTAssertTrue(held.isEmpty)
+    }
+
+    // MARK: Unfinished (J01-7)
+
+    func testUnfinishedListsTheUnacceptedPurchaseAndLeavesItUnfinished() async throws {
+        try requireStoreKit()
+        let bought = await purchase(Self.family, token: account)
+        XCTAssertEqual(bought.data?["status"] as? String, "purchased-verified")
+        _ = await entitled { !$0.isEmpty }
+        let outcome = await unfinished()
+        let signed = try XCTUnwrap(outcome.data?["signedTransactions"] as? [String], "unfinished rejected: \(outcome.message ?? "")")
+        XCTAssertEqual(signed.count, 1)
+        XCTAssertEqual(try payload(signed[0])["productId"] as? String, Self.family)
+        XCTAssertEqual((try payload(signed[0])["appAccountToken"] as? String)?.lowercased(), account)
+        XCTAssertEqual(outcome.data?["unverified"] as? Int, 0)
+        // Asking again finds it again: listing never finishes it.
+        let again = await unfinished()
+        XCTAssertEqual((again.data?["signedTransactions"] as? [String])?.count, 1)
+    }
+
+    /// Finished only when the website names it (after the server recorded it), and only that transaction.
+    func testFinishFinishesOnlyTheNamedTransaction() async throws {
+        try requireStoreKit()
+        let bought = await purchase(Self.family, token: account)
+        let signed = try XCTUnwrap(bought.data?["signedTransaction"] as? String)
+        _ = await entitled { !$0.isEmpty }
+        let missing = await finish(nil)
+        XCTAssertEqual(missing.message, "No transaction")
+        let garbled = await finish("not.a.transaction")
+        XCTAssertEqual(garbled.message, "No transaction")
+        let otherPayload = Data(#"{"transactionId":"999999999"}"#.utf8).base64EncodedString()
+        let other = await finish("h.\(otherPayload).s")
+        XCTAssertEqual(other.data?["finished"] as? Bool, false)
+        let before = await unfinished()
+        XCTAssertEqual((before.data?["signedTransactions"] as? [String])?.count, 1)
+        let done = await finish(signed)
+        XCTAssertEqual(done.data?["finished"] as? Bool, true)
+        let after = await unfinished()
+        XCTAssertEqual((after.data?["signedTransactions"] as? [String])?.count, 0)
+        let held = await entitled()
+        XCTAssertEqual(held.map(\.productID), [Self.family], "finishing keeps the entitlement")
+    }
+
+    func testUnfinishedWithNothingBoughtIsEmpty() async throws {
+        try requireStoreKit()
+        let outcome = await unfinished()
+        XCTAssertEqual((outcome.data?["signedTransactions"] as? [String])?.count, 0)
+        XCTAssertEqual(outcome.data?["unverified"] as? Int, 0)
+    }
+
     // MARK: Restore
 
     func testRestoreReturnsASubscriptionBoughtElsewhere() async throws {
@@ -233,7 +312,7 @@ final class AppleStoreTests: XCTestCase {
     func testRefundEndsAccess() async throws {
         try requireStoreKit()
         let bought = await purchase(Self.family, token: account)
-        XCTAssertEqual(bought.data?["status"] as? String, "verified")
+        XCTAssertEqual(bought.data?["status"] as? String, "purchased-verified")
         let current = await entitled { !$0.isEmpty }
         let transaction = try XCTUnwrap(current.first)
         try session.refundTransaction(identifier: UInt(transaction.id))
@@ -252,7 +331,7 @@ final class AppleStoreTests: XCTestCase {
     func testExpiryEndsAccess() async throws {
         try requireStoreKit()
         let bought = await purchase(Self.monthly, token: account)
-        XCTAssertEqual(bought.data?["status"] as? String, "verified")
+        XCTAssertEqual(bought.data?["status"] as? String, "purchased-verified")
         let before = await entitled { !$0.isEmpty }
         XCTAssertEqual(before.map(\.productID), [Self.monthly])
 
