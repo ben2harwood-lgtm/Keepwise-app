@@ -38,6 +38,12 @@ describe("slim claims register", () => {
     expect(ok.complete).toBe(true);
   });
 
+  it("leaves out the academy's lesson lines, which no page reads from here, and keeps everyone else's", () => {
+    const claim = { id: "X", wording: "w", lines: ["one"], status: "approved" };
+    const slimmed = slimClaims({ claims: [{ ...claim, owner: "KW-EDU-ACADEMY" }, { ...claim, owner: "Research hub (evidence library)" }] });
+    expect(slimmed.map((c: { lines: string[] }) => c.lines)).toEqual([[], ["one"]]);
+  });
+
   it("leaves the evidence notes out", () => {
     for (const c of slim.claims) expect(c).not.toHaveProperty("evidence");
   });

@@ -12,8 +12,8 @@
       "MIS-12-B.make-a-private-practice-card"
     ],
     "behaviours": [
-      "Create a printable card with a checking routine, a backup route and a chosen date to revisit it.",
-      "Tell a named person an if-then plan at a set time."
+      "Make a card or a spoken plan: what to check, where to turn if your usual helper is away, and when to look at it again.",
+      "Make an if-then plan, which can stay private."
     ],
     "prerequisites": [],
     "expectedTime": null,
@@ -30,8 +30,8 @@
           "For adults aged 18 and over.",
           "Fictional practice for adults. Real payments, accounts and personal records stay outside the exercise.",
           "Voluntary support between adults. Formal authority, care decisions and account access are outside this exercise.",
-          "Adult or facilitator note: if someone gets stuck, say 'Many people find this step hard. What would you look at next?' Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.",
-          "Talk questions: What is the first line on the card? Who is the backup person, and when will you reread it?"
+          "Adult or facilitator note: Take your time. Ask “What would I look at next?” You can use paper, talk it through or stop. Stop if it feels like a real situation, or if anyone is upset.",
+          "Talk questions: What is the first line on the card? Without naming anyone, which backup would you try first?"
         ],
         "region": "GB"
       }
@@ -113,7 +113,7 @@
         "url": "https://www.ncsc.gov.uk/section/respond-recover/hacked-accounts",
         "locale": "en-GB",
         "checkedDate": "2026-11-27",
-        "conditions": "For unusual activity or lost access, go directly to the provider's official recovery process.",
+        "conditions": "If someone may be watching your account, get advice from a device they can’t check before you change anything. A change can alert them. NCSC guidance on what to do if an account is hacked or you can’t get in.",
         "free": true
       }
     ]
@@ -127,13 +127,13 @@
     },
     {
       "id": "agree-habit",
-      "instruction": "Under Pause, write ‘Stop before replying or paying’. Under Check, write ‘Find the provider separately’. Add one adult commitment, such as ‘I will ask before looking at your screen’.",
-      "alternative": "Say each line and invite the other adult to choose their preferred wording."
+      "instruction": "Under Pause, write ‘Stop before replying or paying’. Under Check, write ‘Use the company’s usual app, or a number on a bill I already have’. If you help someone else with their phone, you can add a promise, such as ‘I’ll ask before looking at your screen’.",
+      "alternative": "Say or think each line. If you’re making the card with another adult, let them choose their own words."
     },
     {
       "id": "choose-fallback",
-      "instruction": "Under the fallback heading, write broad routes such as ‘agreed backup person’ and ‘provider's official help’. Imagine the usual phone is missing and say how you would still find one of them.",
-      "alternative": "Use the card as a spoken cue and point to the first fallback you would try."
+      "instruction": "Under If the usual helper is away, write ‘The company’s own help’. If you have someone else you trust, add ‘someone else I trust’, without their name. Now imagine your usual phone is missing. Which could you still use?",
+      "alternative": "Point to the one you’d try first, or just think of it."
     },
     {
       "id": "keep-secrets-off",
@@ -142,17 +142,17 @@
     },
     {
       "id": "revisit",
-      "instruction": "Choose a later date to read the card back together. On that date, the adult can change the wording, keep it or discard it.",
+      "instruction": "Choose a later date to read the card again. You can do that alone or with someone else. You can change the words, keep the card or throw it away.",
       "alternative": "Skip the written date and agree a general occasion when the card might be useful again."
     },
     {
       "id": "if-then-plan",
-      "instruction": "Make a real plan. Pick one person: the family member who would use the card with you. Say their name aloud; do not write it down. Pick one time: on the revisit date you pick, within a month. Tell them your plan: “If our usual helper is away, then we use the card and the provider's own help.” Then ask them to say it back to you.",
-      "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
+      "instruction": "Make a plan for yourself: “If my usual helper is away, then I use the card and the company’s own help”. Say it, write it or keep it in your head. You don’t have to tell anyone.",
+      "alternative": null
     }
   ],
-  "expectedOutput": "A one-page or spoken card with a checking habit, independent backup route, adult commitment and revisit cue. One if-then plan told to a named person at a set time.",
-  "safeStop": "Stop whenever either adult wants to. If the example resembles a real account access issue, use the relevant provider's official help.",
+  "expectedOutput": "A one-page card, or a plan you can say: what to check first, what to do if your usual helper is away, and when to look again. And a plan you can keep to yourself.",
+  "safeStop": "Stop whenever anyone wants to. If someone may be watching your account, get advice from a device they can’t check before you change anything. A change can alert them. If this is about a real account you can’t get into, use that company’s official help.",
   "evidence": "adult-confirmed",
   "checkId": null,
   "privacyBoundary": "The card stays on paper or in the spoken rehearsal. Put no account information, personal contact details or actual shared phrase on it."

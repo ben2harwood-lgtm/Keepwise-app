@@ -29,9 +29,9 @@
         "limits": [
           "Creating and earning online. For UK adults aged 18 or over.",
           "Read or have the fictional material read aloud. Pause, skip or leave without entering personal details.",
-          "Aim: after this, you can state how a proposal changes and choose an independent check or a trusted person while declining the changed payment request.",
-          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
-          "Talk questions: How did the proposal change each day? Who would you ask for a second view? Say your plan aloud to someone."
+          "Aim: after this, you can spot when a job offer changes, and refuse to move money for anyone.",
+          "Adult or facilitator note: if a choice goes wrong, say 'That's a tempting one. What would you look at next?' Keep it light and short. Nobody has to read aloud. Stop if it feels like a real situation or someone is upset, and use the help near the top of this page.",
+          "Talk questions: How did the proposal change each day? Who would you ask for a second view? How would you put your plan in your own words, aloud or in your head?"
         ]
       }
     ],
@@ -108,8 +108,32 @@
         "id": "help-13-report-fraud",
         "url": "https://www.reportfraud.police.uk/recruitment-scams/",
         "locale": "en-GB",
+        "checkedDate": "2026-12-26",
+        "conditions": "Already paid, shared bank details, or had money come in or go out? Call your bank now on the number on your card. Don't send any of the money on. Then report it.",
+        "free": true
+      },
+      {
+        "id": "asked-to-move-money",
+        "url": "https://www.nationalcrimeagency.gov.uk/moneymuling",
+        "locale": "en-GB",
+        "checkedDate": "2026-12-26",
+        "conditions": "Is someone trying to get you to move money through your account? You can tell the police on 101, even if no money has moved. Call 999 in an emergency.",
+        "free": true
+      },
+      {
+        "id": "report-fraud",
+        "url": "https://www.reportfraud.police.uk/reporting-a-fraud/",
+        "locale": "en-GB",
+        "checkedDate": "2026-12-26",
+        "conditions": "For fraud in England, Wales or Northern Ireland, contact Report Fraud online or on 0300 123 2040. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss.",
+        "free": true
+      },
+      {
+        "id": "police-scotland",
+        "url": "https://www.mygov.scot/online-safety/report-online-crime-to-police",
+        "locale": "en-GB",
         "checkedDate": "2026-11-27",
-        "conditions": "Official UK police recruitment-fraud guidance. If money has already moved, contact the bank promptly through an independently known number.",
+        "conditions": "For a Scottish non-emergency fraud report, call Police Scotland on 101.",
         "free": true
       }
     ]
@@ -118,12 +142,12 @@
   "nodes": [
     {
       "id": "start",
-      "prompt": "Recall first: what changed between day one and day three of the job? Day one. An advert describes editing product photos, with a written brief and payment for finished images. Day two. The contact asks for a registration fee to unlock the first brief. What do you do?",
+      "prompt": "Recall first: what would make you stop and check a job offer? Day one. An advert describes editing product photos, with a written brief and payment for finished images. Day two. The contact asks for a registration fee to unlock the first brief. What do you do?",
       "choices": [
         {
           "id": "continue",
           "text": "Continue and pay the fee",
-          "feedback": "Pause the practice before payment. A fee before work starts changes the proposal. You can still step back and check.",
+          "feedback": "Don't pay to unlock a job. Stop and check with the employer, using contact details you find yourself. If you've really paid, call your bank now on the number on your card.",
           "nextNodeId": "later",
           "rationale": "A small amount can still be an inappropriate request.",
           "kind": "repair"
@@ -164,7 +188,7 @@
         {
           "id": "ask",
           "text": "Decline and ask a trusted person for help",
-          "feedback": "You can stop the exchange and ask for support. If money has moved in a real case, promptly contact your bank through an independently known route.",
+          "feedback": "Yes, say no. If you'd like support, choose someone who has nothing to do with the job. Never move money through your account for someone else. If you've really shared bank details, or money has come in or gone out, call your bank now on the number on your card. Leave any money where it is. Then report it. The end of this page says where.",
           "nextNodeId": "help-exit",
           "rationale": "Getting help is useful even when you are unsure what to call the offer.",
           "kind": "alternative"
@@ -172,7 +196,7 @@
         {
           "id": "unresolved",
           "text": "Leave the original vacancy unconfirmed and refuse the money request",
-          "feedback": "That separates two judgments. The job could remain unconfirmed while the forwarding request is declined.",
+          "feedback": "You don't have to prove the job is fake before you refuse to move money. If money has really come in, leave it where it is and call your bank now.",
           "nextNodeId": "unclear",
           "rationale": "The right next action does not require certainty about the sender.",
           "kind": "uncertain"
@@ -180,7 +204,7 @@
         {
           "id": "stop",
           "text": "Decline any use of my account and stop",
-          "feedback": "The addition of training language does not change the action. Keep control of your account and decline the request.",
+          "feedback": "Calling it training doesn't change what it is. Keep your account out of it and say no. If money has really come in, leave it where it is and call your bank now.",
           "nextNodeId": "done",
           "rationale": "Account lending or forwarding money for others creates a distinct risk.",
           "kind": "preferred"
@@ -195,7 +219,7 @@
       "prompt": "Practice complete",
       "choices": [],
       "outcome": "completed",
-      "feedback": "You paused or corrected course, identified the changed payment request and declined it. Your plan: If a job asks me to pay a fee or move money, then I stop and check with a trusted person. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "You refused to move the money. Your plan: If a job asks me to pay a fee, then I stop and check it myself. If anyone asks me to move money through my account, I refuse. If money arrives, I leave it where it is and call my bank.",
       "assetIds": []
     },
     {
@@ -203,7 +227,7 @@
       "prompt": "Stop and choose support",
       "choices": [],
       "outcome": "stop-and-seek-help",
-      "feedback": "You stopped and chose support without providing account details. Your plan: If a job asks me to pay a fee or move money, then I stop and check with a trusted person. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "You refused to move the money and chose to get support. If you've really shared bank details, or money has come in or gone out, call your bank first. Your plan: If a job asks me to pay a fee, then I stop and check it myself. If anyone asks me to move money through my account, I refuse. If money arrives, I leave it where it is and call my bank.",
       "assetIds": []
     },
     {
@@ -211,7 +235,7 @@
       "prompt": "Question still open",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "You still do not know whether the vacancy was real. You have a clear reason to refuse the changed request. Your plan: If a job asks me to pay a fee or move money, then I stop and check with a trusted person. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "You still don't know whether the job was real. You don't need to know that to refuse to move the money. Your plan: If a job asks me to pay a fee, then I stop and check it myself. If anyone asks me to move money through my account, I refuse. If money arrives, I leave it where it is and call my bank.",
       "assetIds": []
     }
   ],
@@ -222,5 +246,5 @@
   ],
   "maxDepth": 2,
   "replay": "allowed",
-  "notice": "This is a fictional text exercise. Options stay inside the practice. You can pause, skip or stop at any time."
+  "notice": "This is a made-up story. You can pause or stop at any time. If you've really paid, shared bank details, or had money come in or go out, call your bank now on the number on your card. Don't move any of the money on."
 }

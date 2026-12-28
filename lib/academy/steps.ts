@@ -7,7 +7,10 @@ export { hmm, ok };
 export const no = (label: string, feedback: string): Option => ({ label, outcome: "retry", feedback });
 
 export const end = (mission: string, extra: string[] = []): Step => ({
-  kind: "end", title: "Now do it for real",
-  body: [...extra, `Your mission: ${mission} The steps are below this practice round.`],
+  kind: "end", title: "What to do next",
+  body: [...extra, `Your mission: ${mission} Find the steps under “Mission” on this page.`],
   links: [{ label: "See the mission", href: "#mission" }],
 });
+
+/** On paper the practice round comes last on the page, so a line that sends the reader "below" it would be wrong there. */
+export const onPaper = (line: string) => line.replace(/ ?Your family action is below this practice round\.$/, "");

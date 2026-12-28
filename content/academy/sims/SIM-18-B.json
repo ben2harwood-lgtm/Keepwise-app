@@ -29,8 +29,8 @@
         "limits": [
           "Fictional family agreement about an already permitted activity.",
           "Aim: after this, you can agree a bounded independent task, chosen supports, adult responsibilities and a review point.",
-          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
-          "Talk questions: What support did the learner pick? When would you review the trial together? Say your plan aloud to someone."
+          "Adult or facilitator note: if a choice goes wrong, say 'That's a tempting one. What would you look at next?' Keep it light and short. Nobody has to read aloud. Stop if it feels like a real situation or someone is upset, and use the help near the top of this page.",
+          "Talk questions: What help would they like, if any? When would you review the trial together? How would you put your plan in your own words, aloud or in your head?"
         ]
       }
     ],
@@ -126,7 +126,7 @@
         {
           "id": "choose-plan",
           "text": "The learner chooses a one-step card. The adult will help on request. Review after two tries and pause if a new permission appears.",
-          "feedback": "Each person knows their role. For a confusing message, return to the shared routine and ask. Use the card for the finish button.",
+          "feedback": "If a message is confusing or asks for permission, they stop. They don't reply, tap or agree. They ask an adult they trust. If that adult isn't there, or they don't feel able to tell them, they ask a different adult they trust. The card shows them how to finish.",
           "nextNodeId": "done",
           "rationale": "Two concrete fallback responses and a review make the trial reversible.",
           "kind": "preferred"
@@ -157,7 +157,7 @@
       "prompt": "Trial agreement ready to discuss",
       "choices": [],
       "outcome": "completed",
-      "feedback": "Use the review to choose whether to keep, adjust or pause the trial. The exercise grants no access. Your plan: If someone tries a new online activity alone, then we agree who helps, what support they choose and when we look again. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "Use the review to choose whether to keep, adjust or pause the trial. The exercise grants no access. Your plan: If someone tries a new online activity alone, then we agree what to do, when to stop, which adults they can ask and when we look again. They can stop sooner if anything worries them.",
       "assetIds": []
     },
     {
@@ -165,7 +165,7 @@
       "prompt": "Agreement still open",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "Choose a smaller shared task or return to the existing routine until there is an agreed plan. Your plan: If someone tries a new online activity alone, then we agree who helps, what support they choose and when we look again. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "Choose a smaller shared task or return to the existing routine until there is an agreed plan. Your plan: If someone tries a new online activity alone, then we agree what to do, when to stop, which adults they can ask and when we look again. They can stop sooner if anything worries them.",
       "assetIds": []
     }
   ],

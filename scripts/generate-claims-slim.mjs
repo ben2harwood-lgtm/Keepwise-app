@@ -19,8 +19,9 @@ export function slimClaim(c) {
     complete: [c.evidence, c.scope, c.owner, c.withdrawWhen].every(filled),
     sources: c.sources ?? [],
     surfaces: c.surfaces ?? [],
-    // Read by lib/research/library.ts, lib/research/briefs.ts and lib/changes/published.ts.
-    lines: c.lines ?? [],
+    // Read by lib/research/library.ts, lib/research/briefs.ts and lib/changes/published.ts. The academy's claims list
+    // every line of a lesson, which the page already holds, so a second copy would only make the server package bigger.
+    lines: c.owner === "KW-EDU-ACADEMY" ? [] : c.lines ?? [],
   };
   if (c.approvedBy !== undefined) slim.approvedBy = c.approvedBy;
   if (c.approvedOn !== undefined) slim.approvedOn = c.approvedOn;

@@ -394,7 +394,7 @@ export function SessionPlayer({
       <section className={styles.panel} aria-labelledby="choose-route">
         {controls}
         <h2 id="choose-route" ref={heading} tabIndex={-1} className={styles.stepTitle}>
-          {changing ? "Restart this session?" : preferred ? "Ready to start?" : question}
+          {changing ? "Restart this session?" : preferred || !course ? "Ready to start?" : question}
         </h2>
         {changing && route ? (
           <>
@@ -413,7 +413,7 @@ export function SessionPlayer({
           }}>
             Choose a different age route
           </button>
-        ) : !offersSample && (
+        ) : course && !offersSample && (
           <p className={styles.text}>Pick the route that fits the youngest person taking part. You can switch routes. Switching starts this session again and clears this round’s answers. Finished sessions stay marked.</p>
         )}
         {!showAgesFirst && guidance}
@@ -422,7 +422,7 @@ export function SessionPlayer({
           {(preferred ? [preferred] : routes).map((option) => (
             <li key={option.id}>
               <button type="button" className={styles.routeButton} onClick={() => chooseRoute(loadRoute(dataId, option.id))}>
-                <span className={styles.routeName}>{changing ? "Restart on " : preferred ? "Start " : ""}{option.name}</span>
+                <span className={styles.routeName}>{!course ? "Start" : changing ? "Restart on " : preferred ? "Start " : ""}{course && option.name}</span>
                 <span className={styles.routeAges}>{option.ages}</span>
                 <span className={styles.routeHow}>{option.how}</span>
               </button>
@@ -442,33 +442,35 @@ export function SessionPlayer({
             <p>Let the youngest player choose first, then talk it through together. You can switch routes, but switching starts this session again.</p>
           )}
           <p>
-            <strong>Before you start:</strong> any of you can skip a step or stop at any time. Every message is made up. If they get stuck, ask what changed. Offer to show one example, take a break or stop.
+            <strong>Before you start:</strong> any of you can skip a step or stop at any time. Every message is made up.{course && " If they get stuck, ask what changed. Offer to show one example, take a break or stop."}
           </p>
-          <Disclosure numberClass={styles.nowrap} />
-          <HelpStrip className={styles.help} brief onHear={reading.available ? (text, index) => { setHelpSection(index); reading.play(text, true); } : undefined}
-            activeSection={reading.active ? helpSection : undefined}
-            controls={<>
-              {" "}
-              <button type="button" className={styles.textButton} onClick={reading.togglePause}>{reading.paused ? "Resume" : "Pause"}</button>{" "}
-              <button type="button" className={styles.textButton} onClick={reading.stop}>Stop</button>
-            </>} />
-          {reading.available && (
-            <p role="group" aria-label="Read Help now with this device">
-              <button type="button" ref={reading.button} className={styles.textButton} onClick={() => reading.play(helpSpeech(), true)}>
-                Read Help now
-              </button>
-              {reading.active && (
-                <>
-                  {" "}
-                  <button type="button" className={styles.textButton} onClick={reading.togglePause}>
-                    {reading.paused ? "Resume" : "Pause"}
-                  </button>{" "}
-                  <button type="button" className={styles.textButton} onClick={reading.stop}>Stop</button>
-                </>
-              )}
-            </p>
-          )}
-          {reading.failed && <p role="status">Voice unavailable. You can keep reading on screen.</p>}
+          {course && <>
+            <Disclosure numberClass={styles.nowrap} />
+            <HelpStrip className={styles.help} brief onHear={reading.available ? (text, index) => { setHelpSection(index); reading.play(text, true); } : undefined}
+              activeSection={reading.active ? helpSection : undefined}
+              controls={<>
+                {" "}
+                <button type="button" className={styles.textButton} onClick={reading.togglePause}>{reading.paused ? "Resume" : "Pause"}</button>{" "}
+                <button type="button" className={styles.textButton} onClick={reading.stop}>Stop</button>
+              </>} />
+            {reading.available && (
+              <p role="group" aria-label="Read Help now with this device">
+                <button type="button" ref={reading.button} className={styles.textButton} onClick={() => reading.play(helpSpeech(), true)}>
+                  Read Help now
+                </button>
+                {reading.active && (
+                  <>
+                    {" "}
+                    <button type="button" className={styles.textButton} onClick={reading.togglePause}>
+                      {reading.paused ? "Resume" : "Pause"}
+                    </button>{" "}
+                    <button type="button" className={styles.textButton} onClick={reading.stop}>Stop</button>
+                  </>
+                )}
+              </p>
+            )}
+            {reading.failed && <p role="status">Voice unavailable. You can keep reading on screen.</p>}
+          </>}
           <p>
             <strong>Read together</strong> on screen. <strong>Listen</strong> {reading.available
               ? "by choosing Read aloud on each step to hear this device read it"
@@ -542,11 +544,7 @@ export function SessionPlayer({
               Skip this step
             </button>
           )}
-          {routes.length === 1 ? (
-            <button type="button" className={styles.textButton} onClick={() => chooseRoute(null)}>
-              Change route
-            </button>
-          ) : !sample && !practice && step.kind !== "end" && (
+          {course && !sample && !practice && step.kind !== "end" && (
             <button type="button" className={styles.textButton} onClick={() => setChanging(true)}>
               Change route or restart
             </button>
@@ -567,6 +565,7 @@ export function SessionPlayer({
       {!inPhone && reminders.map((message) => <MessageCard key={message.from} message={message} />)}
 
       <StepBody
+        course={course}
         nextLabel={session ? "Next" : "Continue"}
         step={step}
         phone={inPhone ? { reminder: reminders[0] } : undefined}
@@ -612,11 +611,11 @@ export function SessionPlayer({
           )}
           <div className={styles.actions}>
             <button type="button" className={styles.textButton} onClick={() => chooseRoute(route)}>
-              {sample || practice ? "Play again" : "Play this route again"}
+              {sample || practice || !course ? "Play again" : "Play this route again"}
             </button>
-            <button type="button" className={styles.textButton} onClick={() => chooseRoute(null)}>
+            {course && <button type="button" className={styles.textButton} onClick={() => chooseRoute(null)}>
               {sample || practice ? "Choose a full session route" : "Try another route"}
-            </button>
+            </button>}
           </div>
           {!sample && !practice && <TrackSession sessionId={sessionId} />}
           {practiceOffer}
@@ -627,6 +626,7 @@ export function SessionPlayer({
 }
 
 export function StepBody({
+  course = true,
   step,
   phone,
   picked,
@@ -643,6 +643,8 @@ export function StepBody({
   nextLabel = "Continue",
 }: {
   nextLabel?: string;
+  /** The academy plays one lesson with this player and shows an example first. */
+  course?: boolean;
   step: Step;
   phone?: { reminder?: Message };
   picked: Picked;
@@ -658,7 +660,6 @@ export function StepBody({
   onNext: () => void;
 }) {
   const group = useRef<HTMLDivElement>(null);
-
   useEffect(() => {
     // After a choice or a reveal, bring the buttons row under the reply into view: on a phone it often sat below the screen.
     if (picked || feedback !== undefined || revealed) bringIntoView(typeof document === "undefined" ? null : document.querySelector?.("[data-reply-row]"), "nearest");
@@ -685,7 +686,7 @@ export function StepBody({
     );
   }
 
-  if (step.kind === "say") return sayStep({ step, revealed, clued, onClue, onReveal, onNext, nextLabel });
+  if (step.kind === "say") return sayStep({ course, step, revealed, clued, onClue, onReveal, onNext, nextLabel });
   if (step.kind === "plan") return <PlanStep nextLabel={nextLabel} step={step} revealed={revealed} onReveal={onReveal} onNext={onNext} />;
 
   if (step.kind === "order" || step.kind === "sort") {
@@ -876,8 +877,8 @@ function Tells() {
 }
 
 /** Recall first, then an optional clue, then the answer: never the answer with the question (Astra round 7, finding 14). */
-function sayStep({ step, revealed, clued, onClue, onReveal, onNext, nextLabel = "Continue" }: {
-  step: Extract<Step, { kind: "say" }>; revealed: boolean; clued: boolean; onClue: () => void; onReveal: () => void; onNext: () => void; nextLabel?: string;
+function sayStep({ course, step, revealed, clued, onClue, onReveal, onNext, nextLabel = "Continue" }: {
+  step: Extract<Step, { kind: "say" }>; revealed: boolean; clued: boolean; onClue: () => void; onReveal: () => void; onNext: () => void; nextLabel?: string; course: boolean;
 }) {
     return (
       <>
@@ -904,12 +905,12 @@ function sayStep({ step, revealed, clued, onClue, onReveal, onNext, nextLabel = 
                   Show a clue
                 </button>
               )}
-              <button type="button" className="button button-secondary" onClick={onReveal}>
+              <button type="button" className={`button ${course ? "button-secondary" : "button-primary"}`} onClick={onReveal}>
                 Show an example
               </button>
-              <button type="button" className="button button-primary" onClick={onNext}>
+              {course && <button type="button" className="button button-primary" onClick={onNext}>
                 Continue without an example
-              </button>
+              </button>}
             </>
           )}
         </div>

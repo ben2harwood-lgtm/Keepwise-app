@@ -12,14 +12,14 @@ import type { PlannedAction } from "../household/plan";
 import type { HouseholdMap, Person } from "../household/state";
 import type { ProgrammeId } from "../programmes/catalogue";
 import type { AcademyProgress } from "./progress";
-import { TRACKS, type Activity, type Track } from "./tracks";
+import type { TrackSummary } from "./tracks";
 
 /** Why this one, as a fixed choice: the dashboard turns it into one approved sentence. */
 export type LessonReason = "programme" | "device" | "started" | "band" | "adults";
 
 export interface LessonPick {
-  track: Track;
-  activity: Activity;
+  track: TrackSummary;
+  activity: TrackSummary["activities"][number];
   href: string;
   reason: LessonReason;
 }
@@ -66,16 +66,17 @@ const STILL_TO_DO = new Set<PlannedAction["status"]>(["open", "recheck", "update
 
 /**
  * The one activity to suggest, or null when nothing fits or everything that fits is done.
+ * `tracks` comes from the server (lib/academy/course-titles.ts), so the lessons themselves never sit in a client script.
  * `served` says whether an academy page is switched on in this release; the dashboard passes servedPath.
  */
 export function nextLesson(map: HouseholdMap, actions: readonly PlannedAction[], progress: AcademyProgress,
-  served: (href: string) => boolean = () => true): LessonPick | null {
+  tracks: readonly TrackSummary[], served: (href: string) => boolean = () => true): LessonPick | null {
   const children = map.people.filter((p) => p.role === "child");
   const roles = new Set(map.people.map((p) => p.role));
   const open = actions.filter((a) => STILL_TO_DO.has(a.status) && a.programme);
   let best: (LessonPick & { score: number }) | null = null;
 
-  for (const track of TRACKS) {
+  for (const track of tracks) {
     // A child's track needs a child in that band; the adults' track is always there for whoever holds the map.
     const people = track.band ? children.filter((p) => p.ageBand === track.band) : map.people;
     if (track.band && people.length === 0) continue;

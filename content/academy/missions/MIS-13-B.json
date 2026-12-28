@@ -12,8 +12,8 @@
       "compose-independent-opportunity-plan"
     ],
     "behaviours": [
-      "Build an independent checking plan and identify what would stop or leave a fictional opportunity pending.",
-      "Tell a named person an if-then plan at a set time."
+      "Plan how you’d check a job offer, and decide what would make you stop.",
+      "Make an if-then plan, which can stay private."
     ],
     "prerequisites": [
       {
@@ -35,8 +35,8 @@
         "limits": [
           "Creating and earning online. For UK adults aged 18 or over.",
           "Read or have the fictional material read aloud. Pause, skip or leave without entering personal details.",
-          "Adult or facilitator note: if someone gets stuck, say 'Many people find this step hard. What would you look at next?' Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.",
-          "Talk questions: What changed between the first ask and the second? Who will you tell?"
+          "Adult or facilitator note: Take your time. Ask “What would I look at next?” You can use paper, talk it through or stop. If this is happening to you for real, stop practising and go to “When to stop” below.",
+          "Talk questions: What did they want first, and what did they ask for later? Where could someone get help if this happened to them?"
         ]
       }
     ],
@@ -113,7 +113,7 @@
         "url": "https://www.reportfraud.police.uk/recruitment-scams/",
         "locale": "en-GB",
         "checkedDate": "2026-11-27",
-        "conditions": "Official UK police recruitment-fraud guidance. If money has already moved, contact the bank promptly through an independently known number.",
+        "conditions": "Report Fraud’s guidance on job scams. In immediate danger, call 999 first. If you’ve shared bank details, or money has gone out or come in, call your bank now on the number on your card. Don’t send any of the money on. Then report it: “When to stop” above says where, for each part of the UK.",
         "free": true
       }
     ]
@@ -122,33 +122,33 @@
   "steps": [
     {
       "id": "step-1",
-      "instruction": "Use this example: a catalogue-editing job asks for two sample captions and later introduces a fee. State the first ask and the changed ask.",
-      "alternative": "Read aloud: “They asked for editing, then asked me to pay.”"
+      "instruction": "Use this made-up offer: a job editing a catalogue. First they ask for two sample captions. Later they ask you to pay a fee. What did they want first? What did they want later?",
+      "alternative": "Say it or think it: “They asked for editing, then asked me to pay.”"
     },
     {
       "id": "step-2",
-      "instruction": "Name the source you would find separately. Write two questions: does the organisation know the recruiter, and does the exact role and fee appear in terms it issued?",
-      "alternative": "Use the supplied labels “company jobs page” and “published switchboard”. No live search is necessary."
+      "instruction": "Find the employer yourself, without using a link or number in the message. Plan two questions to ask them: do you know this recruiter, and is this job real? Even if the answers sound right, don’t pay to get the job.",
+      "alternative": "Use these made-up labels: ‘company’s own jobs page’ and ‘company’s main phone number’. You don’t need to search for anything."
     },
     {
       "id": "step-3",
-      "instruction": "Add a decline for any request to use your account, handle other people’s funds or pay an unexpected fee. Name a trusted person by role, such as friend or trusted adult.",
-      "alternative": "Say “I will leave it pending until I can check the source. I will not use my account to move their money.”"
+      "instruction": "Choose what would make you stop. Stop if they ask you to pay a fee, buy something first, cash a cheque, pass on money or let anyone use your bank account. You don’t have to reply or explain. You can ask someone you trust for help. You don’t need to say who.",
+      "alternative": "Say it or think it: “I’ll stop until I’ve checked the employer myself. I won’t pay, and I won’t move money for anyone.”"
     },
     {
       "id": "step-4",
-      "instruction": "Label the exercise status as “plan prepared”. If the separate source cannot confirm the offer, leave it pending or decline it.",
+      "instruction": "Your plan is ready when you know how you’d check and what would make you stop. If you can’t confirm the offer, don’t go ahead. One check that looks fine doesn’t prove the job is real.",
       "alternative": "Read back one source and one condition that would stop the process."
     },
     {
       "id": "if-then-plan",
-      "instruction": "Make a real plan. Pick one person: a friend or a trusted adult by role. Say their name aloud; do not write it down. Pick one time: the next time you get an offer or an advert. Tell them your plan: “If an offer asks me for money or my account, then I stop and check the organisation myself.” Then ask them to say it back to you.",
-      "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
+      "instruction": "Make a plan for yourself: “If a job asks me for money or the use of my bank account, then I stop, and I don’t pay or move any money”. Say it, write it or keep it in your head. You don’t have to tell anyone.",
+      "alternative": null
     }
   ],
-  "expectedOutput": "A fictional first-opportunity plan with a separate source, two questions, a stop condition and an unresolved status if evidence is missing. One if-then plan told to a named person at a set time.",
-  "safeStop": "Stop before entering real banking or application details, replying, paying or forwarding money. In a real case where money has moved, use your bank’s own contact route promptly.",
+  "expectedOutput": "A plan for checking a job offer: where you’d look, two questions to ask and what would make you stop. And a plan you can keep to yourself.",
+  "safeStop": "Is this happening to you for real? If anyone is in immediate danger or someone is threatening violence, call 999 now. Stop replying to whoever offered the job. Don’t pay, and don’t send any money on. If you’re afraid of someone who may be watching your accounts, open the help at the top of this page first. Otherwise, if you’ve shared bank details, or money has gone out or come in, call your bank now on the number on your card. If you shared a password or ID, use the official help from that account, or from whoever issued the ID. Then report it to Report Fraud on 0300 123 2040. In Scotland, call the police on 101 instead. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss.",
   "evidence": "read-reflect",
   "checkId": null,
-  "privacyBoundary": "Keep only choices from the supplied example or a locally held paper card. The mission collects no messages, screenshots, account details or identities."
+  "privacyBoundary": "Use only the made-up offer. Leave out real messages, screenshots, bank details and job application details. Keep any paper notes where other people can’t see them."
 }

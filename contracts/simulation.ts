@@ -58,7 +58,7 @@ export function parseSimulation(value: unknown): Simulation | null {
     exitNodeIds: uniqueTextList(id, 30, 1),
     maxDepth: integer(1, 40),
     replay: oneOf(["allowed", "use-unseen-variant-first"]),
-    notice: nullable(text(500)),
+    notice: nullable(text(1000)),
   });
   if (!simulation) return null;
   const nodes = new Map(simulation.nodes.map((node) => [node.id, node]));
