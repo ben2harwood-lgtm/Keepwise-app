@@ -103,7 +103,8 @@ export function FamilyChanges({ children, guidesOpen, ...props }: Props & Screen
     if (!before || (before.home === home && (home !== null || !before.checking))) return;
     // Focus too, or the next Tab press would carry on from the notice that was being read.
     if (document.activeElement === document.body) heading.current?.focus({ preventScroll: true });
-    if (heading.current && heading.current.getBoundingClientRect().top < 0) heading.current.scrollIntoView({ behavior: "instant" });
+    // On a zoomed-in phone the visible part can start below the top of the page's own window.
+    if (heading.current && heading.current.getBoundingClientRect().top < (window.visualViewport?.offsetTop ?? 0)) heading.current.scrollIntoView({ behavior: "instant" });
   }, [settled, home]);
   // The key makes React start again for anyone else, so nothing the list remembers can pass from one to the other.
   return <ChangesScreen key={confirmed.current ?? "unconfirmed"} page={page} home={home} heading={heading} guidesOpen={guidesOpen}>{children}</ChangesScreen>;
