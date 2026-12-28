@@ -49853,7 +49853,7 @@
     },
     {
       "id": "CLM-366-287",
-      "wording": "Once linked, use Family Center to manage sensitive-content filters, friend requests, server messages and the available data and privacy controls.",
+      "wording": "Once linked, use Family Center to manage sensitive-content filters, friend requests, direct messages from server members and the available data and privacy controls.",
       "sources": [
         "content/platforms/discord.mdx"
       ],
@@ -49861,7 +49861,7 @@
         "/library/platforms/discord"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 27 Dec 2026: Astra's 26 Dec answer on PR 429 at 83f0c51f: B54 J03-21, source https://support.discord.com/hc/en-us/articles/14155043715735-Family-Center-for-Parents-and-Guardians. Astra's replacement wording, adjusted only to fit the page. Factual fix, 27 Dec 2026. Ben has not read this wording.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 27 Dec 2026: Astra's 26 Dec answer on PR 429 at 83f0c51f: B54 J03-21, source https://support.discord.com/hc/en-us/articles/14155043715735-Family-Center-for-Parents-and-Guardians. Astra's replacement wording, adjusted only to fit the page. Factual fix, 27 Dec 2026. Ben has not read this wording. Reworded to Astra's words, run-28-dec R51 J01-1 (28 Dec 2026); Astra passed the new words. Ben has not checked it yet.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: members' app guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
@@ -57245,7 +57245,7 @@
     },
     {
       "id": "CLM-429-123",
-      "wording": "Add trusted emergency contacts separately.",
+      "wording": "Add trusted emergency contacts to your child’s approved contacts in Family Link, even if they’re already saved as emergency contacts on their phone.",
       "sources": [
         "content/platforms/google-family-link.mdx"
       ],
@@ -57253,7 +57253,7 @@
         "/library/platforms/google-family-link"
       ],
       "kind": "sources",
-      "evidence": "Astra's 26 Dec answer on PR 429 at 83f0c51f: B52 J01-18, source https://support.google.com/families/answer/15843584?hl=en-GB. Astra's replacement wording, adjusted only to fit the page. Factual fix, 27 Dec 2026. Ben has not read this wording.",
+      "evidence": "Astra's 26 Dec answer on PR 429 at 83f0c51f: B52 J01-18, source https://support.google.com/families/answer/15843584?hl=en-GB. Astra's replacement wording, adjusted only to fit the page. Factual fix, 27 Dec 2026. Ben has not read this wording. Reworded to Astra's words, run-28-dec R52 J01-1 (28 Dec 2026); Astra passed the new words. Ben has not checked it yet.",
       "scope": "Guide copy describing a third-party app's settings or age rules as at 27 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: members' app guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
@@ -58385,7 +58385,7 @@
     },
     {
       "id": "CLM-429-200",
-      "wording": "People your teen follows or subscribes to, their moderators and editors can still message them.",
+      "wording": "People your teen follows or subscribes to can still message them. So can moderators and editors on your teen's own channel.",
       "sources": [
         "content/platforms/twitch.mdx"
       ],
@@ -58393,7 +58393,7 @@
         "/library/platforms/twitch"
       ],
       "kind": "sources",
-      "evidence": "Astra's 26 Dec answer on PR 429 at 83f0c51f: B54 J03-15, source https://help.twitch.tv/articles/en_US/Knowledge/how-to-use-whispers. Astra's replacement wording, adjusted only to fit the page. Factual fix, 27 Dec 2026. Ben has not read this wording.",
+      "evidence": "Astra's 26 Dec answer on PR 429 at 83f0c51f: B54 J03-15, source https://help.twitch.tv/articles/en_US/Knowledge/how-to-use-whispers. Astra's replacement wording, adjusted only to fit the page. Factual fix, 27 Dec 2026. Ben has not read this wording. Reworded to Astra's words, run-28-dec R53 J01-3 (28 Dec 2026); Astra passed the new words. Ben has not checked it yet.",
       "scope": "Guide copy describing a third-party app's settings or age rules as at 27 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: members' app guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
@@ -58705,7 +58705,11 @@
     },
     {
       "id": "CLM-429-220",
-      "wording": "**Groups** — set Groups to My Contacts.",
+      "wording": "**Groups** — if Groups is set to Everyone, change it to My Contacts. Keep any existing exclusions under My Contacts Except…",
+      "lines": [
+        "**Groups** — if Groups is set to Everyone, change it to My Contacts.",
+        "Keep any existing exclusions under My Contacts Except…"
+      ],
       "sources": [
         "content/platforms/whatsapp.mdx"
       ],
@@ -58713,7 +58717,7 @@
         "/library/platforms/whatsapp"
       ],
       "kind": "sources",
-      "evidence": "Astra's 26 Dec answer on PR 429 at 83f0c51f: B55 J04-8, source https://blog.whatsapp.com/new-privacy-settings-for-groups/?lang=en. Astra's replacement wording, adjusted only to fit the page. Factual fix, 27 Dec 2026. Ben has not read this wording.",
+      "evidence": "Astra's 26 Dec answer on PR 429 at 83f0c51f: B55 J04-8, source https://blog.whatsapp.com/new-privacy-settings-for-groups/?lang=en. Astra's replacement wording, adjusted only to fit the page. Factual fix, 27 Dec 2026. Ben has not read this wording. Reworded to Astra's words, run-28-dec R53 J01-4 (28 Dec 2026); Astra passed the new words. Ben has not checked it yet.",
       "scope": "Guide copy describing a third-party app's settings or age rules as at 27 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: members' app guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
@@ -59393,7 +59397,7 @@
     },
     {
       "id": "CLM-429-263",
-      "wording": "**Two-factor authentication** — sign in on a computer and open Settings → Account authorization → Two-factor authentication.",
+      "wording": "**Two-factor authentication** — if you sign in with a Reddit password, use a computer and open Settings → Account authorization → Two-factor authentication. If you sign in with Google or Apple, set up two-factor authentication with that provider.",
       "sources": [
         "content/platforms/reddit.mdx"
       ],
@@ -59401,7 +59405,7 @@
         "/library/platforms/reddit"
       ],
       "kind": "sources",
-      "evidence": "Astra's 26 Dec answer on PR 429 at 83f0c51f: B55 J04-30, source https://support.reddithelp.com/hc/en-us/articles/360043470591-Can-I-opt-out-of-chat. Astra's replacement wording, adjusted only to fit the page. Factual fix, 27 Dec 2026. Ben has not read this wording.",
+      "evidence": "Astra's 26 Dec answer on PR 429 at 83f0c51f: B55 J04-30, source https://support.reddithelp.com/hc/en-us/articles/360043470591-Can-I-opt-out-of-chat. Astra's replacement wording, adjusted only to fit the page. Factual fix, 27 Dec 2026. Ben has not read this wording. Reworded to Astra's words, run-28-dec R53 J01-1 (28 Dec 2026); Astra passed the new words. Ben has not checked it yet.",
       "scope": "Guide copy describing a third-party app's settings or age rules as at 27 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: members' app guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
@@ -59569,7 +59573,7 @@
     },
     {
       "id": "CLM-429-274",
-      "wording": "If you can't open the profile, use Reddit's web Privacy settings → Block accounts and enter the username.",
+      "wording": "If you can't open the profile, use Reddit's web Privacy settings → Block accounts, enter the username, select the add icon (+), then select Save.",
       "sources": [
         "content/platforms/reddit.mdx"
       ],
@@ -59577,7 +59581,7 @@
         "/library/platforms/reddit"
       ],
       "kind": "sources",
-      "evidence": "Astra's 26 Dec answer on PR 429 at 83f0c51f: B55 J04-33, source https://support.reddithelp.com/hc/en-us/articles/214548323-How-do-I-block-someone. Astra's replacement wording, adjusted only to fit the page. Factual fix, 27 Dec 2026. Ben has not read this wording.",
+      "evidence": "Astra's 26 Dec answer on PR 429 at 83f0c51f: B55 J04-33, source https://support.reddithelp.com/hc/en-us/articles/214548323-How-do-I-block-someone. Astra's replacement wording, adjusted only to fit the page. Factual fix, 27 Dec 2026. Ben has not read this wording. Reworded to Astra's words, run-28-dec R53 J01-2 (28 Dec 2026); Astra passed the new words. Ben has not checked it yet.",
       "scope": "Guide copy describing a third-party app's settings or age rules as at 27 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: members' app guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
@@ -59714,7 +59718,7 @@
     },
     {
       "id": "CLM-429-011",
-      "wording": "Family Link helps you manage screen time, apps and content on supported Android devices and Chromebooks. Location sharing is available on compatible Android and Fitbit devices.",
+      "wording": "Family Link helps you manage screen time, apps and content on supported Android devices and Chromebooks. Location sharing is available on compatible Android devices.",
       "sources": [
         "content/platforms/google-family-link.mdx"
       ],
@@ -59723,7 +59727,7 @@
         "/library/platforms/google-family-link"
       ],
       "kind": "sources",
-      "evidence": "Replaces line C6.3 after Astra's B13 check of the /apps pages (26 Dec 2026), which failed the old summary. Source: https://support.google.com/families/answer/7103413?hl=en-GB. Ben has not read this wording.",
+      "evidence": "Replaces line C6.3 after Astra's B13 check of the /apps pages (26 Dec 2026), which failed the old summary. Source: https://support.google.com/families/answer/7103413?hl=en-GB. Ben has not read this wording. Reworded to Astra's words, run-28-dec R53 J01-5 (28 Dec 2026); Astra passed the new words. Ben has not checked it yet.",
       "scope": "Summary describing a third-party app's settings or age rules as at 26 December 2026. Menus and rules change; not legal advice.",
       "owner": "Store apps thread: Astra B13 fixes for /apps pages",
       "status": "pending-ben",
