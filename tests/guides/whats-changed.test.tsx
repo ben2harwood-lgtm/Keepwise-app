@@ -13,10 +13,12 @@ import * as member from "../../lib/member/browser";
 import { emptyMember } from "../../lib/member/state";
 import { isFreeSitePath } from "../../lib/release";
 import * as sharing from "../../lib/sync/viewer";
+import { syncDisclosed } from "../../lib/sync/switch";
 import * as corrections from "../../lib/trust/corrections";
 import * as trustClaims from "../../lib/trust/claims";
 import * as freshnessPage from "../../lib/trust/freshness-page";
 import { checkRenderedClaims } from "../../scripts/gate/rendered-claims.mjs";
+import { waitingUntouchedOrApproved } from "../helpers/switch-state";
 
 // These tests describe the page with guide check dates on, whatever the build holds (lib/launch.ts). Locked, no check shows at all:
 // tests/trust/guide-check-dates-off.test.tsx.
@@ -55,6 +57,29 @@ function signOff(ids = MEMBER_LINES) {
   return signed as typeof claims;
 }
 
+/** The lines as the real register has them: all still waiting for Ben (clean), or all approved (switched on). */
+const MEMBER_CLAIMS = MEMBER_LINES.map((id) => claims.find((c) => c.id === id)!);
+const REAL_PENDING = MEMBER_CLAIMS.every((c) => c.status === "pending-ben");
+/**
+ * The pending page. The real gate answers for each line against the real register on every surface it lists: closed
+ * while the line waits, open once it is approved by name and date (from that date on). While they wait, the page renders through the real
+ * gate. Once the register approves them (switched on), the pending page is still checked, with the lines held back.
+ */
+function pendingGate() {
+  expect(REAL_PENDING || MEMBER_CLAIMS.every((c) => c.status === "approved")).toBe(true);
+  for (const c of MEMBER_CLAIMS) {
+    expect(waitingUntouchedOrApproved(c as never), c.id).toBe(true);
+    for (const surface of c.surfaces!) {
+      const real = c.sources.includes("lib/trust/check-rule.ts")
+        ? trustClaims.checkRuleClaim(c.id, c.wording, surface) : trustClaims.templateClaim(c.wording, c.sources[0], surface);
+      // Approved lines show from their approval day on (lib/trust/claims.ts signedOff), never before it.
+      const today = new Date().toISOString().slice(0, 10);
+      expect(real, `${c.id} on ${surface}`).toBe(!REAL_PENDING && (c as { approvedOn?: string }).approvedOn! <= today);
+    }
+  }
+  if (!REAL_PENDING) signOff([]);
+}
+
 afterEach(() => {
   entries.length = 0;
   vi.useRealTimers();
@@ -73,6 +98,17 @@ describe("the dashboard’s What’s changed destination", () => {
     vi.spyOn(member, "useMember").mockReturnValue({
       state: { ...emptyMember(), version: 2, slices: storeHousehold({}, map) }, ready: true, readError: false, message, update,
     });
+    // With household sharing on (syncDisclosed: /api/sync served), the page first asks whether this browser shares a
+    // household. Unanswered, it offers only the plan link and no task. These households are this browser's own, not
+    // shared: answer that, unless the test has answered it already.
+    if (syncDisclosed() && !vi.isMockFunction(sharing.useSharingHere)) {
+      const asking = renderToStaticMarkup(await WhatsChangingPage());
+      // (A correction fixed by today takes the task's place, so the plan link, the task section's, shows only without one.)
+      const fixed = entries.some((entry) => entry.fixedOn <= today);
+      expect(asking.includes('href="/library/household">Open your household plan</a>')).toBe(!fixed);
+      expect(asking).not.toMatch(/Next household task|Make your household map/);
+      vi.spyOn(sharing, "useSharingHere").mockReturnValue({ loaded: true, shared: false, viewer: null });
+    }
     const html = renderToStaticMarkup(await WhatsChangingPage());
     expect(update).not.toHaveBeenCalled();
     expect(html).toContain("Source consultations for your saved choices");
@@ -183,7 +219,7 @@ describe("member guide changes", () => {
     vi.spyOn(guides, "getGuides").mockReturnValue(catalogue);
 
     // Pending: no date, no check line and no link that promises checks.
-    signOff([]);
+    pendingGate();
     const pending = await renderChanges();
     expect(pending).toContain("haven’t corrected or withdrawn");
     expect(pending).not.toMatch(/Our check was due on|Recent guide checks|An AI model checked|href="\/guides\/|href="\/trust\/freshness"/);
@@ -271,7 +307,7 @@ describe("member guide changes", () => {
     vi.spyOn(guides, "getGuides").mockReturnValue([
       { ...guide, sourcesCheckedOn: undefined, updatedAt: "2026-12-01" }, { ...guide, sourcesCheckedOn: "2999-01-01" },
     ]);
-    signOff([]);
+    pendingGate();
     const pending = await renderChanges();
     expect(pending).not.toMatch(/No full source checks|<time/);
     const html = await renderChanges(signOff());
