@@ -18,6 +18,8 @@ function check(path, expected, ...manifests) {
   return result.stdout + result.stderr;
 }
 
+// Checker-on fixture for the iPhone: the share extension's own Info.plist, as it ships.
+const shareInfo = readFileSync(join(root, "ios/App/CheckThis/Info.plist"), "utf8");
 const offManifest = readFileSync(join(root, "android/app/src/main/AndroidManifest.xml"), "utf8");
 const onManifest = offManifest.replace("<!-- send-alias -->", readFileSync(join(root, "scripts/send-alias.xml"), "utf8"));
 
@@ -82,6 +84,7 @@ test("guard compares the archived switch, bundled settings, wake scheme and actu
   settings(true);
   assert.match(check(app, 1), /CheckThis.appex/);
   mkdirSync(extension, { recursive: true });
+  writeFileSync(join(extension, "Info.plist"), shareInfo);
   check(app, 0);
   writeFileSync(join(app, "public/site.js"), "window.KW_CHECKER_LIVE = false;\n");
   assert.match(check(app, 1), /site.js/);
@@ -171,4 +174,67 @@ test("signed releases inspect the actual packages before export or upload", () =
   assert.doesNotMatch(workflow, /check-package\.py "\$aab" .*merged_manifest/);
   assert.match(workflow, /xcodebuild archive[\s\S]*python3 ..\/..\/scripts\/check-package\.py "\$RUNNER_TEMP\/App.xcarchive\/Products\/Applications\/App.app"[\s\S]*xcodebuild -exportArchive/);
   assert.doesNotMatch(workflow, /test -d .*CheckThis\.appex/);
+});
+
+test("Q03 J01-8: each Android SEND filter needs DEFAULT, the alias must be on, and no other share route may exist", (t) => {
+  const dir = directory(t);
+  const aab = join(dir, "app-release.aab");
+  const fails = (live, manifest, pattern) => { bundle(aab, live, manifest); assert.match(check(aab, 1), pattern); };
+  // Checker on, as shipped: passes. Checker off, as shipped: passes.
+  bundle(aab, true, onManifest);
+  assert.match(check(aab, 0), /KW_CHECKER_LIVE=True/);
+  bundle(aab, false, offManifest);
+  assert.match(check(aab, 0), /KW_CHECKER_LIVE=False/);
+  // A SEND filter without the DEFAULT category, or with another one beside it.
+  const noDefault = onManifest.replace('<category android:name="android.intent.category.DEFAULT" />', "");
+  fails(true, noDefault, /DEFAULT/);
+  fails(true, onManifest.replace('<category android:name="android.intent.category.DEFAULT" />',
+    '<category android:name="android.intent.category.DEFAULT" /><category android:name="android.intent.category.BROWSABLE" />'), /DEFAULT/);
+  // A second action in a SEND filter.
+  fails(true, onManifest.replace('<action android:name="android.intent.action.SEND" />',
+    '<action android:name="android.intent.action.SEND" /><action android:name="android.intent.action.VIEW" />'), /SEND filter/);
+  // The alias, or the activity it opens, switched off while the checker is on.
+  fails(true, onManifest.replace('android:exported="true">', 'android:exported="true" android:enabled="false">'), /disabled/);
+  fails(true, onManifest.replace('android:name=".MainActivity"', 'android:name=".MainActivity" android:enabled="false"'), /disabled/);
+  // Other ways in, checker on or off.
+  for (const route of ["SEND_MULTIPLE", "SENDTO", "PROCESS_TEXT"]) {
+    const extra = `<intent-filter><action android:name="android.intent.action.${route}" /><category android:name="android.intent.category.DEFAULT" /><data android:mimeType="text/plain" /></intent-filter>`;
+    fails(true, onManifest.replace("</activity-alias>", extra + "</activity-alias>"), new RegExp(route));
+    fails(false, offManifest.replace('<action android:name="android.intent.action.MAIN" />',
+      '<action android:name="android.intent.action.MAIN" /></intent-filter>' + extra + "<intent-filter>"), new RegExp(route));
+  }
+});
+
+test("Q03 J01-8: with the checker on, the iPhone share extension accepts text, one link and one picture only", (t) => {
+  const app = join(directory(t), "App.app");
+  const extension = join(app, "PlugIns/CheckThis.appex");
+  mkdirSync(join(app, "public"), { recursive: true });
+  mkdirSync(extension, { recursive: true });
+  writeFileSync(join(app, "public/site.js"), "window.KW_CHECKER_LIVE = true;\n");
+  writeFileSync(join(app, "Info.plist"), '<plist version="1.0"><dict><key>KWCheckerLive</key><true/><key>CFBundleURLTypes</key><array><dict><key>CFBundleURLSchemes</key><array><string>keepwise</string></array></dict></array></dict></plist>');
+  const rule = (body) => shareInfo.replace(/<key>NSExtensionActivationRule<\/key>\s*<dict>[\s\S]*?<\/dict>/, `<key>NSExtensionActivationRule</key><dict>${body}</dict>`);
+  const write = (text) => writeFileSync(join(extension, "Info.plist"), text);
+  write(shareInfo);
+  assert.match(check(app, 0), /KWCheckerLive=True/);
+  const text = "<key>NSExtensionActivationSupportsText</key><true/>";
+  const link = (n) => `<key>NSExtensionActivationSupportsWebURLWithMaxCount</key><integer>${n}</integer>`;
+  const image = (n) => `<key>NSExtensionActivationSupportsImageWithMaxCount</key><integer>${n}</integer>`;
+  write(rule(text + link(1) + image(1)));
+  check(app, 0);
+  for (const wrong of [text + link(1) + image(5), text + link(2) + image(1), link(1) + image(1),
+    text + link(1) + image(1) + "<key>NSExtensionActivationSupportsFileWithMaxCount</key><integer>1</integer>",
+    text + link(1) + "<key>NSExtensionActivationSupportsImageWithMaxCount</key><true/>",
+    text + link(1) + image(1) + "<key>NSExtensionActivationSupportsMovieWithMaxCount</key><integer>1</integer>"]) {
+    write(rule(wrong));
+    assert.match(check(app, 1), /NSExtensionActivationRule/, wrong);
+  }
+  write(shareInfo.replace(/<key>NSExtensionActivationRule<\/key>\s*<dict>[\s\S]*?<\/dict>/,
+    "<key>NSExtensionActivationRule</key><string>SUBQUERY (extensionItems, $e, ANY $e.attachments.registeredTypeIdentifiers UTI-CONFORMS-TO \"public.data\").@count >= 1</string>"));
+  assert.match(check(app, 1), /NSExtensionActivationRule/);
+  write(shareInfo.replace("com.apple.share-services", "com.apple.ui-services"));
+  assert.match(check(app, 1), /not a share extension/);
+  rmSync(join(extension, "Info.plist"));
+  assert.match(check(app, 1), /Info.plist/);
+  // The shipped extension's own Info.plist is the rule the check expects.
+  assert.match(shareInfo, /<key>NSExtensionActivationSupportsText<\/key>\s*<true\/>\s*<key>NSExtensionActivationSupportsWebURLWithMaxCount<\/key>\s*<integer>1<\/integer>\s*<key>NSExtensionActivationSupportsImageWithMaxCount<\/key>\s*<integer>1<\/integer>/);
 });
