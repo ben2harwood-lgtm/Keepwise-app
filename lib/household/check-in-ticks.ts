@@ -6,9 +6,10 @@
  * random tag) the phone step covered. The "member:" start matters: sign-out and a change of adult clear those keys
  * (lib/household/browser-privacy.ts).
  *
- * Several windows can be open, and any of them may show an older plan. So every write and delete waits its turn
- * (Web Locks, where the browser has them), looks at what is stored at that moment, and does nothing if this window's
- * check-in isn't the stored plan's.
+ * What's stored is the only copy. A tick that can't be saved at once isn't kept anywhere to try later: the box goes back
+ * to what's stored and says so. Several windows can be open, and any of them may show an older plan, so every save and
+ * delete takes its turn (Web Locks), looks at what is stored at that moment, and does nothing if it no longer fits.
+ * A browser without Web Locks can't take turns, so it offers no ticks and stores none.
  */
 import { boolean, list, oneOf, readRecord, text, uniqueTextList, validDay } from "../../contracts/primitives";
 import { MEMBER_SLICES_KEY } from "../member/state";
@@ -61,32 +62,32 @@ export function settled(ticks: Ticks | null, kids: string[]): Ticks | null {
   return ticks && kidsChanged(ticks, kids) ? { ...ticks, done: ticks.done.filter(step => step !== "phones") } : ticks;
 }
 
-/** Changes not saved yet: true ticks a step, false unticks it. `day` is the first of them and never moves. */
-export type Changes = Partial<Record<Step, boolean>>;
-export interface Pending { day: string; changes: Changes; kids: string[] }
-export function withPending(ticks: Ticks | null, pending: Pending | null, map: Home, today: string): Ticks | null {
-  if (!pending || over(pending.day, today)) return ticks;
-  const base = settled(ticks, phoneKids(map)) ?? startTicks(map, pending.day);
-  const { phones } = pending.changes;
-  // A phone tick waiting since before the children changed isn't a review of the ones there now.
-  const covers = pending.kids.join() === phoneKids(map).join();
-  const changes = phones && !covers ? { ...pending.changes, phones: false } : pending.changes;
-  return { ...base, day: pending.day < base.day ? pending.day : base.day,
-    done: STEPS.filter(step => changes[step] ?? base.done.includes(step)),
-    kids: phones ? pending.kids : phones === false ? [] : base.kids };
+/** Ticks are offered only where windows can take turns to save them. */
+export const canTick = () => typeof navigator !== "undefined" && !!navigator.locks;
+/** Longer than any save or delete takes. After this the page says it didn't work. */
+const TURN_MS = 5_000;
+async function inTurn<T>(work: () => T): Promise<T> {
+  // Nothing is ever saved without Web Locks, so a delete there has no other window's save to run into.
+  if (!canTick()) return work();
+  const waiting = new AbortController();
+  const timer = setTimeout(() => waiting.abort(), TURN_MS);
+  // Once its turn comes the work can't be stopped part of the way: a late abort does nothing.
+  try { return await navigator.locks.request(TICKS_KEY, { signal: waiting.signal }, () => work()) as T; }
+  finally { clearTimeout(timer); }
 }
 
-const inTurn = async <T>(work: () => T): Promise<T> =>
-  typeof navigator !== "undefined" && navigator.locks ? await navigator.locks.request(TICKS_KEY, () => work()) as T : work();
-
-/** Is the check-in this window shows still the one in the stored plan? */
-function upToDate(map: When): boolean {
+/** The household plan in this browser now, or null if there is none. */
+type Plan = NonNullable<ReturnType<typeof readHouseholdMap>>;
+function storedPlan(): Plan | null {
   const slices = JSON.parse(window.localStorage.getItem(MEMBER_SLICES_KEY) ?? "null") as Record<string, unknown> | null;
-  const stored = readHouseholdMap(slices?.[SLICE]);
-  return !!stored && stored.madeOn === map.madeOn && same(mine(stored), mine(map));
+  const map = slices?.[SLICE];
+  return map === undefined ? null : readHouseholdMap(map);
 }
+/** Is the check-in this window shows still the one in the stored plan? */
+const current = (plan: Plan | null, map: When): plan is Plan =>
+  !!plan && plan.madeOn === map.madeOn && same(mine(plan), mine(map));
 
-/** What's stored now. `raw` is kept so a later clear can tell whether another window has changed it. */
+/** What's stored now. `raw` is kept so a clear can tell whether another window has changed it since. */
 export function loadTicks(map: When, today: string): { ticks: Ticks | null; raw: string | null } {
   try {
     checkMember();
@@ -95,102 +96,95 @@ export function loadTicks(map: When, today: string): { ticks: Ticks | null; raw:
   } catch { return { raw: null, ticks: null }; }
 }
 
-/** Delete ticks nothing can use again: too old, damaged or from another check-in. Returns the record if it wouldn't go. */
-export async function tidyTicks(map: When, today: string): Promise<string | null> {
-  let raw: string | null = null;
-  try {
-    return await inTurn(() => {
-      checkMember();
-      const found = window.localStorage.getItem(TICKS_KEY);
-      if (found === null || !upToDate(map) || readTicks(shapeOf(found), map, today)) return null;
-      raw = found;
-      window.localStorage.removeItem(TICKS_KEY);
-      return null;
-    });
-  } catch { return raw; }
+/** The record as it's stored, or null if there is none or it can't be read. */
+export function rawTicks(): string | null {
+  try { checkMember(); return window.localStorage.getItem(TICKS_KEY); } catch { return null; }
 }
 
-export type Cleared = "cleared" | "changed" | "failed";
-/** Delete this exact record, and never one another window has saved since. */
-export async function clearTicks(expected: string | null): Promise<Cleared> {
+/** "older": this window shows an older check-in. "children": the children with phones aren't the ones it shows. */
+export type Saved = "saved" | "failed" | "older" | "children";
+let latest: Promise<unknown> = Promise.resolve();
+/** Settles once the saves this page has started are over, however they went. */
+export const saving = () => latest;
+/** Tick or untick one step in what's stored now, or change nothing. */
+export function saveTick(map: Home, step: Step, on: boolean, today: string): Promise<Saved> {
+  const save = saveStep(map, step, on, today);
+  latest = Promise.all([latest, save]);
+  return save;
+}
+async function saveStep(map: Home, step: Step, on: boolean, today: string): Promise<Saved> {
+  if (!canTick()) return "failed";
   try {
-    return await inTurn(() => {
+    return await inTurn((): Saved => {
       checkMember();
+      const plan = storedPlan();
+      if (!current(plan, map)) return "older";
+      const covered = phoneKids(map);
+      if (step === "phones" && phoneKids(plan).join() !== covered.join()) return "children";
       const raw = window.localStorage.getItem(TICKS_KEY);
-      if (raw === null) return "cleared";
-      if (raw !== expected) return "changed";
-      window.localStorage.removeItem(TICKS_KEY);
-      return "cleared";
+      const now = (raw === null ? null : readTicks(shapeOf(raw), map, today)) ?? startTicks(map, today);
+      const next: Ticks = { ...now, open: true, done: STEPS.filter(s => s === step ? on : now.done.includes(s)),
+        kids: step === "phones" ? (on ? covered : []) : now.kids };
+      if (next.done.length) window.localStorage.setItem(TICKS_KEY, JSON.stringify(next));
+      else window.localStorage.removeItem(TICKS_KEY);
+      return "saved";
     });
   } catch { return "failed"; }
 }
 
-/** Delete the ticks of a check-in that has just been finished. Returns the record if it wouldn't go. */
-export async function clearFinished(finished: When): Promise<string | null> {
-  let raw: string | null = null;
+/** Remember that the steps were set aside, if there are ticks to remember it with. */
+export async function saveAside(map: When, today: string): Promise<void> {
+  if (!canTick()) return;
   try {
-    return await inTurn(() => {
+    await inTurn(() => {
       checkMember();
-      const found = window.localStorage.getItem(TICKS_KEY);
-      const ticks = found === null ? null : shapeOf(found);
-      if (!ticks || !same(ticks, mine(finished))) return null;
-      raw = found;
-      window.localStorage.removeItem(TICKS_KEY);
-      return null;
+      const raw = window.localStorage.getItem(TICKS_KEY);
+      const now = raw === null || !current(storedPlan(), map) ? null : readTicks(shapeOf(raw), map, today);
+      if (now) window.localStorage.setItem(TICKS_KEY, JSON.stringify({ ...now, open: false }));
     });
-  } catch { return raw; }
+  } catch { /* The steps open again next time. No tick is lost. */ }
 }
 
-/** Ticks go with the plan. Does nothing while a plan is stored, such as one another window has just made. */
-export async function clearWithPlan(): Promise<boolean> {
+/** "changed": what's stored isn't what was to be deleted, so it was left. "failed" covers every other reason it may still be there. */
+export type Cleared = "cleared" | "changed" | "failed";
+async function remove(meant: (raw: string) => boolean): Promise<Cleared> {
   try {
-    return await inTurn(() => {
+    checkMember();
+    if (window.localStorage.getItem(TICKS_KEY) === null) return "cleared";
+    return await inTurn((): Cleared => {
       checkMember();
-      if (window.localStorage.getItem(TICKS_KEY) === null) return true;
-      const slices = JSON.parse(window.localStorage.getItem(MEMBER_SLICES_KEY) ?? "null") as Record<string, unknown> | null;
-      if (slices?.[SLICE] === undefined) window.localStorage.removeItem(TICKS_KEY);
-      return true;
+      const raw = window.localStorage.getItem(TICKS_KEY);
+      if (raw === null) return "cleared";
+      if (!meant(raw)) return "changed";
+      window.localStorage.removeItem(TICKS_KEY);
+      return window.localStorage.getItem(TICKS_KEY) === null ? "cleared" : "failed";
     });
-  } catch { return false; }
+  } catch { return "failed"; }
+}
+/** Delete this exact record, and never one another window has saved since. */
+export const clearTicks = (expected: string | null) => remove(raw => raw === expected);
+/** Delete ticks nothing can use again: too old, damaged or from another check-in. */
+export const tidyTicks = (map: When, today: string) => remove(raw => current(storedPlan(), map) && !readTicks(shapeOf(raw), map, today));
+/** Delete the ticks of a check-in that has just been finished. */
+export const clearFinished = (finished: When) => remove(raw => { const ticks = shapeOf(raw); return !!ticks && same(ticks, mine(finished)); });
+/** Ticks go with the plan. Does nothing to them while a plan is stored, such as one another window has just made. */
+export async function clearWithPlan(): Promise<boolean> {
+  openHere = null;
+  return await remove(() => {
+    const slices = JSON.parse(window.localStorage.getItem(MEMBER_SLICES_KEY) ?? "null") as Record<string, unknown> | null;
+    return slices?.[SLICE] === undefined;
+  }) !== "failed";
 }
 
 /**
- * What this page still holds: changes not saved yet, and whether the steps are open. The card is taken off the page and
- * put back whenever the adult returns to the tab (sharing is checked again), so it can't hold these itself. In memory
- * only, for one adult and one check-in.
+ * Whether the steps are open on this page. The card is taken off the page and put back whenever the adult returns to the
+ * tab (sharing is checked again), so it can't hold this itself. In memory only, for one adult and one check-in. No ticks.
  */
-export interface Held { pending: Pending | null; failed: boolean; open: boolean | null }
-let held: { by: string; value: Held } | null = null;
-export function heldFor(map: When, today: string): Held {
-  let by = "";
-  try { by = `${checkMember()?.owner ?? ""} ${map.madeOn} ${JSON.stringify(mine(map))}`; } catch { /* Nothing is kept for a page that is closing. */ }
-  if (held?.by !== by) held = { by, value: { pending: null, failed: false, open: null } };
-  const { value } = held;
-  if (value.pending && over(value.pending.day, today)) Object.assign(value, { pending: null, failed: false });
-  return value;
+let openHere: { by: string; open: boolean } | null = null;
+const by = (map: When) => `${checkMember()?.owner ?? ""} ${map.madeOn} ${JSON.stringify(mine(map))}`;
+export function keepOpen(map: When, open: boolean): void {
+  try { openHere = { by: by(map), open }; } catch { /* Nothing is kept for a page that is closing. */ }
 }
-
-export type Saved = { result: "saved"; ticks: Ticks; raw: string } | { result: "failed" | "newer" };
-/** Save the changes this page holds on top of what's stored now: another window may have ticked something since. */
-export async function saveHeld(map: Home, today: string): Promise<Saved> {
-  const mineNow = heldFor(map, today);
-  try {
-    return await inTurn((): Saved => {
-      checkMember();
-      if (!upToDate(map)) return { result: "newer" };
-      const { pending } = mineNow;
-      const raw = window.localStorage.getItem(TICKS_KEY);
-      const stored = raw === null ? null : readTicks(shapeOf(raw), map, today);
-      const ticks = withPending(stored, pending, map, today);
-      if (!ticks) return { result: "failed" };
-      const next = { ...ticks, open: mineNow.open ?? ticks.open };
-      const text = JSON.stringify(next);
-      window.localStorage.setItem(TICKS_KEY, text);
-      Object.assign(mineNow, { pending: null, failed: false });
-      return { result: "saved", ticks: next, raw: text };
-    });
-  } catch {
-    mineNow.failed = mineNow.pending !== null;
-    return { result: "failed" };
-  }
+export function openFor(map: When): boolean | null {
+  try { return openHere?.by === by(map) ? openHere.open : null; } catch { return null; }
 }

@@ -38,15 +38,18 @@ Every check-in then has a tick on each step, so a parent can open a link and com
 first tick, which check-in they belong to, and which children (by plan number or random tag) the phone step covered. They are not
 part of the shared plan.
 
+What's stored is the only copy: the page never holds a tick to save later.
+
 - **Which check-in.** The day of the one before, or the day the plan was made and that there was none. Finishing always changes
-  this, so finished ticks are refused even if the browser wouldn't delete them. A second check-in can't be started on the day of the last.
-- **30 days** from the first tick, including a tick that couldn't be saved at first. After that they're ignored, and deleted the next
-  time the household page opens, as damaged and finished ones are. If a delete fails, the page says so and offers to try again.
-- **Several windows.** Saves and deletes take turns (Web Locks, or straight away in a browser without them) and start from what's
-  stored at that moment. A window showing an older check-in saves nothing and says so. "Clear my ticks" deletes only the record
-  that window last read, so newer ticks stay.
-- **A tick the browser won't save** stays on the page, with a warning beside it, until a save works.
-- **Other children.** If the children with phones change, the phone step is asked again.
+  this, so finished ticks are refused even if the browser wouldn't delete them. A second check-in can't be opened or finished on the day of the last.
+- **30 days** from the first tick. After that they're ignored, and deleted the next time the household page opens, as damaged and
+  finished ones are. If a delete fails, for any reason, the page says so and offers to try again. So does the Sharing page when
+  "Stop sharing" was asked to remove the plan too.
+- **A tick the browser won't save** isn't kept. The box goes back to what's stored, with a warning beside it, and the adult ticks it again.
+- **Several windows.** Saves and deletes take turns (Web Locks) and start from what's stored at that moment. A window showing an
+  older check-in saves nothing and says so. "Clear my ticks" deletes only the record on screen when it was pressed, so newer ticks stay.
+- **No Web Locks** (Safari before 15.4): the steps have no ticks and nothing is stored, because windows couldn't take turns.
+- **Other children.** If the children with phones change, the phone step is asked again. A tick for the children before is never saved.
 - They go when the adult signs out, and once there is no map in this browser.
 
 "Finish check-in" refuses, and changes nothing, when the last check-in is dated later than the device's day.

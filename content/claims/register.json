@@ -45008,7 +45008,7 @@
     },
     {
       "id": "CLM-416-004",
-      "wording": "You can tick each step once you’ve looked at it. This browser can remember your ticks for up to 30 days from your first tick. Anyone using your signed-in browser could see them. Your browser may clear them sooner.",
+      "wording": "You can tick each step once you’ve looked at it. We use your ticks for up to 30 days from your first tick. They may stay in this browser longer. Anyone using your signed-in browser could see them. Your browser may clear them sooner.",
       "sources": [
         "lib/household/yearly-copy.ts"
       ],
@@ -45042,9 +45042,7 @@
       "owner": "KW-352/yearly-check-in",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
-      "fixedParts": [
-        "Try saving again"
-      ]
+      "fixedParts": []
     },
     {
       "id": "CLM-416-006",

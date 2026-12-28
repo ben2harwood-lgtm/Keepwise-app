@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CheckIn } from "../../components/household/CheckIn";
 import { MapHome } from "../../components/household/MapHome";
 import { Glance } from "../../components/household/HouseholdGlance";
-import { clearFinished, clearTicks, heldFor, kidsChanged, phoneKids, readTicks, saveHeld, settled, startTicks, tidyTicks, withPending, STEPS, TICKS_KEY } from "../../lib/household/check-in-ticks";
+import { clearFinished, clearTicks, clearWithPlan, kidsChanged, phoneKids, readTicks, saveAside, saveTick, settled, startTicks, tidyTicks, STEPS, TICKS_KEY } from "../../lib/household/check-in-ticks";
 import { anniversary, buildPlan, checkInState, yearlyCheckIn } from "../../lib/household/plan";
 import { MARKS_SLICE, SLICE, addDays, addPerson, confirmBand, finishCheckIn, joinHousehold, markDone, readHouseholdMap, readHouseholdMarks, setLater, startMap, tagEveryone, updatePerson, type HouseholdMap } from "../../lib/household/state";
 import { stillStored, storeHousehold } from "../../lib/household/store";
@@ -31,7 +31,7 @@ function onTime(map: HouseholdMap, day: string) {
   return { map, yearly };
 }
 
-beforeEach(() => { vi.stubEnv("KEEPWISE_RELEASE", "r1"); vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,yearly-check-in"); });
+beforeEach(() => { vi.stubEnv("KEEPWISE_RELEASE", "r1"); vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,yearly-check-in"); vi.stubGlobal("navigator", { locks: {} }); });
 afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
 describe("which check-in is the yearly one", () => {
@@ -215,77 +215,81 @@ describe("ticks", () => {
   /** One browser's storage, with the plan its windows have saved. */
   function browser(plan: HouseholdMap, record?: unknown, locks = true) {
     const kept = new Map<string, string>();
-    const can = { save: true, remove: true };
+    const can = { save: true, remove: true, read: true, lock: true };
     const put = (next: HouseholdMap) => kept.set("member:slices:v2", JSON.stringify(storeHousehold({}, next)));
     put(plan);
     if (record !== undefined) kept.set(TICKS_KEY, typeof record === "string" ? record : JSON.stringify(record));
     vi.stubGlobal("window", { localStorage: {
-      getItem: (k: string) => kept.get(k) ?? null,
+      getItem: (k: string) => { if (!can.read && k === TICKS_KEY) throw new Error("unreadable"); return kept.get(k) ?? null; },
       setItem: (k: string, v: string) => { if (!can.save) throw new Error("full"); kept.set(k, v); },
       removeItem: (k: string) => { if (!can.remove) throw new Error("stuck"); kept.delete(k); },
     } });
     // Newer versions of Node have locks of their own, which don't settle here. These run one at a time, as a browser's do.
     let last: Promise<unknown> = Promise.resolve();
-    const request = (name: string, work: () => unknown) => {
+    const request = (name: string, _: object, work: () => unknown) => {
       expect(name).toBe(TICKS_KEY);
+      if (!can.lock) return Promise.reject(new Error("no turn"));
       const turn = last.then(work);
       last = turn.catch(() => {});
       return turn;
     };
     vi.stubGlobal("navigator", locks ? { locks: { request } } : {});
-    return { can, put, raw: () => kept.get(TICKS_KEY) ?? null, record: () => JSON.parse(kept.get(TICKS_KEY) ?? "null") };
+    return { can, drop: () => kept.delete("member:slices:v2"), raw: () => kept.get(TICKS_KEY) ?? null, record: () => JSON.parse(kept.get(TICKS_KEY) ?? "null") };
   }
-  const hold = (plan: HouseholdMap, day: string, changes: object) => { heldFor(plan, day).pending = { day, changes, kids: phoneKids(plan) }; };
 
-  it("keep every change that couldn't be saved, on top of what was", () => {
-    const saved = { ...ticks, done: ["changed" as const, "ai" as const] };
-    expect(withPending(saved, { day: "2027-04-04", changes: { again: true, practice: true, ai: false }, kids: [] }, map, "2027-04-04")!.done).toEqual(["changed", "again", "practice"]);
-  });
-  it("count the 30 days from the first tick, even one that was saved later", async () => {
-    const at = browser(map);
-    at.can.save = false;
-    hold(map, "2027-04-04", { changed: true });
-    expect((await saveHeld(map, "2027-04-04")).result).toBe("failed");
-    at.can.save = true;
-    expect((await saveHeld(map, "2027-04-05")).result).toBe("saved");
-    expect(at.record().day).toBe("2027-04-04");
-    // One that's never saved runs out as well.
-    hold(map, "2027-04-04", { ai: true });
-    expect(heldFor(map, "2027-05-03").pending).not.toBeNull();
-    expect(heldFor(map, "2027-05-04").pending).toBeNull();
-  });
-  it("add to another window's ticks for the same check-in", async () => {
+  it("save one step at a time on top of what's stored, whichever window it came from", async () => {
     const at = browser(map, { ...ticks, done: ["ai"] });
-    hold(map, "2027-04-04", { changed: true });
-    await saveHeld(map, "2027-04-04");
-    expect(at.record().done).toEqual(["changed", "ai"]);
+    const today = "2027-04-06";
+    expect(await Promise.all([saveTick(map, "changed", true, today), saveTick(map, "practice", true, today)])).toEqual(["saved", "saved"]);
+    expect(at.record()).toEqual({ ...ticks, done: ["changed", "practice", "ai"] });
+    await saveTick(map, "ai", false, today);
+    expect(at.record().done).toEqual(["changed", "practice"]);
+    // Nothing left ticked, nothing left stored.
+    await saveTick(map, "changed", false, today);
+    await saveTick(map, "practice", false, today);
+    expect(at.raw()).toBeNull();
   });
-  it("are saved and cleared in a browser without Web Locks too", async () => {
-    const at = browser(map, { ...ticks, done: ["ai"] }, false);
-    hold(map, "2027-04-04", { changed: true });
-    expect((await saveHeld(map, "2027-04-04")).result).toBe("saved");
-    expect(at.record().done).toEqual(["changed", "ai"]);
-    expect(await clearTicks(at.raw())).toBe("cleared");
+  it("that couldn't be saved are kept nowhere, so nothing outlives the 30 days", async () => {
+    const at = browser(map, { ...ticks, day: "2027-04-04" });
+    at.can.save = false;
+    expect(await saveTick(map, "ai", true, "2027-05-02")).toBe("failed");
+    at.can.save = true;
+    expect(at.record().done).toEqual(["changed"]);
+    // The first ticks have run out. A new one starts on its own, with nothing from before.
+    expect(await saveTick(map, "practice", true, "2027-05-04")).toBe("saved");
+    expect(at.record()).toMatchObject({ day: "2027-05-04", done: ["practice"] });
+    at.can.lock = false;
+    expect(await saveTick(map, "ai", true, "2027-05-04")).toBe("failed");
+    expect(at.record().done).toEqual(["practice"]);
   });
   it("are never written over a newer check-in's by a window showing the older one", async () => {
     const later = finishCheckIn(map, "2027-04-04");
     const newer = { ...startTicks(later, "2027-04-05"), done: ["ai" as const] };
     for (const record of [newer, undefined]) {
       const at = browser(later, record);
-      hold(map, "2027-04-05", { changed: true });
-      expect((await saveHeld(map, "2027-04-05")).result).toBe("newer");
+      expect(await saveTick(map, "changed", true, "2027-04-05")).toBe("older");
+      await saveAside(map, "2027-04-05");
       expect(at.record()).toEqual(record ?? null);
     }
   });
-  it("are cleared only if they're the ones this window last saw", async () => {
+  it("aren't offered or stored where windows can't take turns", async () => {
+    const at = browser(map, undefined, false);
+    expect(await saveTick(map, "changed", true, "2027-04-04")).toBe("failed");
+    expect(at.raw()).toBeNull();
+    const html = show(map, "2027-06-04");
+    expect(html).toContain("Finish check-in");
+    expect(html).not.toContain("checkbox");
+    expect(text(html)).not.toContain(words(YEARLY.ticks));
+  });
+  it("are cleared only if they're the ones on screen when it was pressed", async () => {
     const at = browser(map, ticks);
     const seen = at.raw();
     at.can.remove = false;
     expect(await clearTicks(seen)).toBe("failed");
     at.can.remove = true;
-    hold(map, "2027-04-04", { ai: true });
-    await saveHeld(map, "2027-04-04");
-    expect(await clearTicks(seen)).toBe("changed");
+    // Another window's tick gets its turn first.
+    const [, result] = await Promise.all([saveTick(map, "ai", true, "2027-04-04"), clearTicks(seen)]);
+    expect(result).toBe("changed");
     expect(at.record().done).toEqual(["changed", "ai"]);
     expect(await clearTicks(at.raw())).toBe("cleared");
     expect(at.raw()).toBeNull();
@@ -293,27 +297,47 @@ describe("ticks", () => {
   });
   it("of a finished check-in go without touching a newer one's", async () => {
     const at = browser(map, ticks);
-    at.can.remove = false;
-    expect(await clearFinished(map)).toBe(at.raw());
-    at.can.remove = true;
-    expect(await clearFinished(map)).toBeNull();
+    expect(await clearFinished(map)).toBe("cleared");
     expect(at.raw()).toBeNull();
     const later = finishCheckIn(map, "2027-04-04");
     const next = browser(later, startTicks(later, "2027-04-05"));
-    await clearFinished(map);
+    expect(await clearFinished(map)).toBe("changed");
     expect(next.raw()).not.toBeNull();
   });
-  it("ask for the phone step again when the children with phones change", () => {
+  it("go with the plan, and stay while there is one", async () => {
+    const at = browser(map, ticks);
+    expect(await clearWithPlan()).toBe(true);
+    expect(at.raw()).not.toBeNull();
+    at.drop();
+    expect(await clearWithPlan()).toBe(true);
+    expect(at.raw()).toBeNull();
+  });
+  it("that won't go are always reported, whatever stopped it", async () => {
+    for (const stop of ["remove", "lock", "read"] as const) {
+      const at = browser(finishCheckIn(map, "2027-04-05"), ticks);
+      at.can[stop] = false;
+      expect(await tidyTicks(finishCheckIn(map, "2027-04-05"), "2027-04-05"), stop).toBe("failed");
+      expect(await clearFinished(map), stop).toBe("failed");
+      at.drop();
+      expect(await clearWithPlan(), stop).toBe(false);
+    }
+  });
+  it("ask for the phone step again when the children with phones change", async () => {
     const covered = phoneKids(map);
-    const reviewed = withPending(null, { day: made, changes: { phones: true, ai: true }, kids: covered }, map, made)!;
-    expect(settled(reviewed, covered)!.done).toContain("phones");
     const other = updatePerson(addPerson({ ...map, people: map.people.filter(p => p.role !== "child") }, "child", made, "11-12"), "p2", { devices: ["iphone"] });
     expect(phoneKids(other)).toHaveLength(1);
+    const reviewed = { ...startTicks(map, made), done: ["ai" as const, "phones" as const], kids: covered };
+    expect(settled(reviewed, covered)!.done).toContain("phones");
     expect(kidsChanged(reviewed, phoneKids(other))).toBe(true);
     expect(settled(reviewed, phoneKids(other))!.done).toEqual(["ai"]);
-    // A tick still waiting to be saved doesn't cover the new child either, and other steps don't bring it back.
-    expect(withPending(null, { day: made, changes: { phones: true }, kids: covered }, other, made)!.done).toEqual([]);
-    expect(withPending(reviewed, { day: made, changes: { again: true }, kids: phoneKids(other) }, other, made)!.done).toEqual(["again", "ai"]);
+    // Another window has reviewed the new child's phone. One still showing the child before changes nothing.
+    const at = browser(other);
+    expect(await saveTick(other, "phones", true, made)).toBe("saved");
+    const review = at.raw();
+    for (const on of [true, false]) expect(await saveTick(map, "phones", on, made)).toBe("children");
+    expect(at.raw()).toBe(review);
+    await saveTick(map, "ai", true, made);
+    expect(settled(at.record(), phoneKids(other))!.done).toEqual(["ai", "phones"]);
   });
   it.each([
     ["too old", ticks, map, map, "2027-05-04", true],
@@ -324,13 +348,8 @@ describe("ticks", () => {
     ["still in use", ticks, map, map, "2027-04-04", false],
   ] as const)("are deleted from the browser when they're of no more use: %s", async (_, record, shown, stored, day, gone) => {
     const at = browser(stored, record);
-    expect(await tidyTicks(shown, day)).toBeNull();
+    expect(await tidyTicks(shown, day)).toBe(gone ? "cleared" : "changed");
     expect(at.raw() === null).toBe(gone);
-    if (!gone) return;
-    // A delete the browser refuses is reported, not swallowed.
-    const stuck = browser(stored, record);
-    stuck.can.remove = false;
-    expect(await tidyTicks(shown, day)).toBe(stuck.raw());
   });
 });
 
