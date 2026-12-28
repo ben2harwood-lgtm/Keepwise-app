@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { memberButton } from "../../../lib/member/ui";
 import { sliceTextSpan } from "../../_kit/text-span";
 import styles from "./prompt.module.css";
-import { WatchedDevice } from "../../../components/safety/WatchedDevice";
+import { watchedDeviceHeld } from "../../../lib/safety/watched-device";
 import { checkPrompt, MAX_PROMPT_LENGTH, NEXT_STEP, REPLACEMENTS, replaceFinding, type PromptCheck } from "../logic/check";
 
 const example = "Help me write a polite note to the club. My contact is organiser@example.test. Login code: 123456.";
@@ -17,6 +17,9 @@ const cannotSpot = [
 ];
 const before = "Robin Example is 11 and goes to Pretend Primary School. He has ADHD. We live at 14 Pretend Road, ZZ99 9ZZ. Help me plan a homework routine.";
 const after = "My 11-year-old has ADHD. Help me plan a homework routine that works after school.";
+
+/** shared-words.md item 20, word for word. Emergency wording: Astra, then Ben. */
+const SELF_HARM_HELP = "Call 999 now for a serious injury or possible overdose, even if the person seems well. Call 999 if you can't keep yourself or someone else safe. For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000. To talk to someone, any time: call Samaritans on 116 123, or text SHOUT to 85258. Under 19? Call Childline free on 0800 1111.";
 
 const statusCopy = {
   empty: "Add some text before checking.",
@@ -70,8 +73,8 @@ export default function PromptPrivacyScreen() {
       : "No supported pattern was found. That does not mean it is fine to share. Read through the whole extract for other private details."
     : result ? statusCopy[result.status] : message;
 
-  // Text about self-harm or suicide gets the shared 999 and Childline line (shared-words.md item 14), word for word, through
-  // its shared component. It stays hidden until Ben signs it (lib/safety/watched-device.ts).
+  // Text about self-harm or suicide gets the shared self-harm and suicide line (shared-words.md item 20), word for word,
+  // in that order. Held with the shared safety warning: hidden until Ben signs it (lib/safety/watched-device.ts). CLM-422-522.
   const crisis = result?.status === "complete"
     && result.findings.some((finding) => /self[- ]?harm|suicid/i.test(sliceTextSpan(text, finding) ?? ""));
 
@@ -106,7 +109,7 @@ export default function PromptPrivacyScreen() {
       }}>Clear text and results</button>
     </div>
     <p role="status">{summary}</p>
-    {crisis && <WatchedDevice />}
+    {crisis && !watchedDeviceHeld() && <p className="no-print">{SELF_HARM_HELP}</p>}
     {result?.status === "complete" && <section className={`kw-glass ${styles.findings} ${styles.gap}`} aria-labelledby="prompt-privacy-cannot">
       <h2 id="prompt-privacy-cannot">What this check can’t spot</h2>
       <ul className={styles.list}>{cannotSpot.map((line) => <li key={line}>{line}</li>)}</ul>

@@ -37847,6 +37847,22 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
+      "id": "CLM-422-522",
+      "wording": "Call 999 now for a serious injury or possible overdose, even if the person seems well. Call 999 if you can't keep yourself or someone else safe. For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000. To talk to someone, any time: call Samaritans on 116 123, or text SHOUT to 85258. Under 19? Call Childline free on 0800 1111.",
+      "sources": [
+        "features/prompt-privacy/ui/index.tsx"
+      ],
+      "surfaces": [
+        "/library/x/prompt-privacy"
+      ],
+      "kind": "boundary",
+      "evidence": "Shared self-harm and suicide line, word for word from astra-batches/rolling/shared-words.md item 20 (28 Dec 2026, 12:10), in its order. Shown under the status line of the prompt privacy check only when a completed check finds text about self-harm or suicide (features/prompt-privacy/ui/index.tsx PromptPrivacyScreen, crisis). Held with the shared safety warning: watchedDeviceHeld() in lib/safety/watched-device.ts is true, so it shows nowhere until Ben signs it. Emergency and child safety wording: flagged for Ben's page. Replaces the item 14 line (CLM-423-162) in this tool.",
+      "scope": "Member tool prompt-privacy. Adult-held. Fixed words only.",
+      "owner": "KW-tools/prompt-privacy",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the shared words change."
+    },
+    {
       "id": "CLM-6450",
       "wording": "Make an edited copy of a photo and look for identifying details before sharing.",
       "sources": [
@@ -71292,11 +71308,10 @@
         "/guides/cyberbullying",
         "/guides/ai-photo-apps",
         "/guides/picture-help",
-        "/guides/ai-companions",
-        "/library/x/prompt-privacy"
+        "/guides/ai-companions"
       ],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held, so it shows on no page. Asked for by Astra's check of the children's privacy assessment on 27 December 2026 (R09 J01-1, answer 3). Childline's number and hours: childline.org.uk/get-support/talking-childline-counsellor. Also shown, held like everywhere else, in the prompt privacy check when the checked text mentions self-harm or suicide (features/prompt-privacy/ui/index.tsx, crisis).",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held, so it shows on no page. Asked for by Astra's check of the children's privacy assessment on 27 December 2026 (R09 J01-1, answer 3). Childline's number and hours: childline.org.uk/get-support/talking-childline-counsellor.",
       "scope": "Held safety warning beside sensitive help.",
       "owner": "Team 6 Free tools",
       "status": "pending-ben",
