@@ -72,9 +72,9 @@ The apps show the same site to an adult who has signed in. On top of the above:
 | --- | --- | --- | --- |
 | Opening a plan with no connection | A copy of up to three plan pages, a note that a plan is saved, a scrambled account reference, and when it was last checked and opened | Only someone who gets past the device's own lock | Seven days after the last check, or an hour without "Keep me signed in". Signing out in the app stops it at once |
 | Reminders on the device | A plain sentence that doesn't say what the worry is | Whoever sees the lock screen | Until it is dismissed or switched off |
-| Household lock in the app | The phone checks a face, fingerprint or passcode and tells the app only whether it worked | Only the phone | The lock setting stays until the app is deleted |
+| Household lock in the app | The phone checks a face, fingerprint or passcode and tells the app only whether it worked | Only the phone | The lock goes back on when the sign-in in the app ends |
 | Check-in reminder choice in the app | Monthly, quarterly or off, and the date of the last reminder | Whoever sees the notifications or the widget | Until switched off or the app is deleted. Signing out doesn't change it |
-| Which course session to go back to in the app | A session number from 1 to 10. No answers and no name | Anyone using the app on that phone | Until course progress is forgotten or the app is deleted. Signing out doesn't clear it |
+| Which course session to go back to in the app | A session number from 1 to 10. No answers and no name | Anyone using the app on that phone | Until course progress is forgotten, the sign-in in the app ends or the app is deleted |
 | Widget, and the emergency screen | Links and numbers, with no family details | Whoever sees the screen | Nothing is recorded by us. A call shows in the call log |
 | The app stores | Apple or Google know that the account holder installed the app | Apple or Google | Under their own rules |
 

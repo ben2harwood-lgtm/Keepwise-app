@@ -9,7 +9,7 @@ export const NOTICE_ADDITIONS = {
     id: "CLM-1227-043",
     lines: [
       "If you use the KeepWise app.",
-      "The KeepWise app on iPhone and Android shows this website and a few pages of its own, so everything in this notice applies there too. The app also keeps a few things on your phone: your reminder and lock choices, which family course session to go back to, and whether a household plan is saved for use without a connection. On Android it also keeps a random code that shows a reminder really came from the app. It doesn’t send these to us.",
+      "The KeepWise app on iPhone and Android shows this website and a few pages of its own, so everything in this notice applies there too. The app also keeps a few things on your phone: your reminder and lock choices, which family course session to go back to, and whether a household plan is saved for use without a connection. On Android it also keeps the folder you chose for saved files and a random code that shows a reminder really came from the app. It doesn’t send these to us.",
     ],
   },
   appReminders: {
@@ -26,7 +26,7 @@ export const NOTICE_ADDITIONS = {
   },
   appAccount: {
     id: "CLM-1227-058",
-    lines: ["Signing out or deleting your account doesn’t switch off the app’s reminders, change its lock setting or clear the course session it remembers. To stop reminders, turn them off in the app or delete the app. Deleting the app doesn’t delete your KeepWise account."],
+    lines: ["When you sign out in the app, or your sign-in there ends, the app’s lock goes back on. The app also forgets which course session to go back to, whether a plan is saved and any folder you chose. Your reminders stay until you turn them off in the app or delete the app, even if you delete your account. Deleting the app doesn’t delete your KeepWise account."],
   },
   applePays: {
     id: "CLM-1227-047",

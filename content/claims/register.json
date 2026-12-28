@@ -159664,7 +159664,7 @@
     },
     {
       "id": "CLM-1227-043",
-      "wording": "The KeepWise app on iPhone and Android shows this website and a few pages of its own, so everything in this notice applies there too. The app also keeps a few things on your phone: your reminder and lock choices, which family course session to go back to, and whether a household plan is saved for use without a connection. On Android it also keeps a random code that shows a reminder really came from the app. It doesn’t send these to us.",
+      "wording": "The KeepWise app on iPhone and Android shows this website and a few pages of its own, so everything in this notice applies there too. The app also keeps a few things on your phone: your reminder and lock choices, which family course session to go back to, and whether a household plan is saved for use without a connection. On Android it also keeps the folder you chose for saved files and a random code that shows a reminder really came from the app. It doesn’t send these to us.",
       "lines": [
         "If you use the KeepWise app."
       ],
@@ -159675,7 +159675,7 @@
         "/privacy"
       ],
       "kind": "privacy",
-      "evidence": "The apps' own code at PR 418 (73a22cc6d): mobile/www/app.js keeps the reminder choice in the app's own storage, the lock and widget choices sit in UserDefaults or SharedPreferences, and nothing sends them. PrivacyInfo.xcprivacy lists no collected data. It also keeps the course session number (KeepWiseBridge.swift, StoreRulesPlugin.java), whether a plan is saved, and on Android a random reminder code (ReminderToken.java).",
+      "evidence": "The apps' own code (local/apps-launch, fa6860c78): the reminder choice is in the app's own storage (Capacitor Preferences), the lock and widget choices sit in UserDefaults or SharedPreferences, and nothing sends them. PrivacyInfo.xcprivacy lists no collected data. It also keeps the course session number (KeepWiseBridge.swift, StoreRulesPlugin.java), whether a plan is saved, and on Android a random reminder code (ReminderToken.java).",
       "scope": "Privacy notice, hidden until approved (lib/privacy-app-words.ts). From the outside check roll-46 Q06. Renumber to the real pull request.",
       "owner": "Project review",
       "status": "pending-ben",
@@ -159691,7 +159691,7 @@
         "/privacy"
       ],
       "kind": "privacy",
-      "evidence": "The apps' own code at PR 418 (73a22cc6d): mobile/www/app.js reminder() sends only \"Family check-in\" and one general question. WidgetData holds the reminder choice and the last scheduled date, and shows the days left.",
+      "evidence": "The apps' own code (local/apps-launch, fa6860c78): mobile/www/app.js reminder() sends only \"Family check-in\" and one general question. WidgetData holds the reminder choice and the last scheduled date, and shows the days left.",
       "scope": "Privacy notice, hidden until approved (lib/privacy-app-words.ts). From the outside check roll-46 Q06. Renumber to the real pull request.",
       "owner": "Project review",
       "status": "pending-ben",
@@ -159707,7 +159707,7 @@
         "/privacy"
       ],
       "kind": "privacy",
-      "evidence": "The apps' own code at PR 418 (73a22cc6d): KeepWiseBridge.swift uses LAContext with the device owner policy; HouseholdLock.java and StoreRulesPlugin.java use the phone's own prompt. Both return only a result.",
+      "evidence": "The apps' own code (local/apps-launch, fa6860c78): KeepWiseBridge.swift uses LAContext with the device owner policy; HouseholdLock.java and StoreRulesPlugin.java use the phone's own prompt. Both return only a result.",
       "scope": "Privacy notice, hidden until approved (lib/privacy-app-words.ts). From the outside check roll-46 Q06. Renumber to the real pull request.",
       "owner": "Project review",
       "status": "pending-ben",
@@ -159731,7 +159731,7 @@
     },
     {
       "id": "CLM-1227-058",
-      "wording": "Signing out or deleting your account doesn’t switch off the app’s reminders, change its lock setting or clear the course session it remembers. To stop reminders, turn them off in the app or delete the app. Deleting the app doesn’t delete your KeepWise account.",
+      "wording": "When you sign out in the app, or your sign-in there ends, the app’s lock goes back on. The app also forgets which course session to go back to, whether a plan is saved and any folder you chose. Your reminders stay until you turn them off in the app or delete the app, even if you delete your account. Deleting the app doesn’t delete your KeepWise account.",
       "sources": [
         "lib/privacy-app-words.ts"
       ],
@@ -159739,7 +159739,7 @@
         "/privacy"
       ],
       "kind": "privacy",
-      "evidence": "lib/household/browser-privacy.ts clears the site's own storage only. Nothing on sign-out or deletion changes mobile/www/app.js's reminders, the lock setting or the native course number (PR 418, 73a22cc6d).",
+      "evidence": "accountChanged() in KeepWiseBridge.swift and StoreRulesPlugin.java (local/apps-launch, fa6860c78) runs when the sign-in cookies change or end. It clears the lock-off choice, the course number, the saved-plan mark and, on Android, the save folder. It leaves the reminders.",
       "scope": "Privacy notice, hidden until approved (lib/privacy-app-words.ts). From the outside check roll-46 Q06. Renumber to the real pull request.",
       "owner": "Project review",
       "status": "pending-ben",
