@@ -11,8 +11,7 @@ import { isLaunchPath } from "@/lib/launch";
 
 /** Drafts with no sources yet. They can't open like this, so none of them may be on the launch list. */
 const NO_SOURCES_YET = [
-  "academy-missions", "academy-roles", "first-session", "household-maintenance", "library-search", "my-way",
-  "offline-household-pack", "recovery-map", "request-check",
+  "academy-missions", "academy-roles", "first-session", "household-maintenance", "library-search", "my-way", "request-check",
 ];
 
 const root = join(process.cwd(), "features");
