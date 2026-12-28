@@ -6,6 +6,7 @@ import { toolDefaults, toolPrint, validField } from "../lib/member/state";
 import type { MemberSchema, Tool, ToolField } from "../lib/member/types";
 import { memberInput, memberButton } from "../lib/member/ui";
 import { printPage } from "../lib/files/output";
+import { approved } from "../lib/household/copy";
 
 /** True while the box shows an amount that is not the saved one: typed but not used, invalid, or not saved. */
 export function amountPending(draft: string | null, saved: string): boolean {
@@ -54,7 +55,8 @@ export function MemberTool({ tool, schema }: { tool: Tool; schema: MemberSchema 
     {ready && !readError && unapplied && <p role="alert">Press “Use this amount” before printing. The amount in the box isn’t saved yet.</p>}
     {!ready && <p>Loading your saved choices.</p>}
     {printable && <section aria-label="Your printable sheet"><h2>Your household sheet</h2>
-      <p>Draft wording based on the choices shown above. Come back to it together.</p>
+      {/* Held: the new line shows only once Ben signs CLM-424-187 (group tool-sheet, lib/household/approval.mjs). Closed: as before. */}
+      <p>{approved("tool-sheet") ? "Your wording, based on the choices shown above. Come back to it together." : "Draft wording based on the choices shown above. Come back to it together."}</p>
       {sections.map(([title, text]) => <div key={title}><h3>{title}</h3><p>{text}</p></div>)}
     </section>}
     <p className="no-print"><button type="button" style={memberButton} className="button button-primary" disabled={!printable} data-kw-print onClick={() => void printPage()}>Print or save as PDF</button></p>

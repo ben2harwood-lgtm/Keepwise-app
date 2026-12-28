@@ -164480,6 +164480,28 @@
       "withdrawWhen": "The sharing screens or what sharing does change."
     },
     {
+      "id": "CLM-424-187",
+      "wording": "Your wording, based on the choices shown above. Come back to it together.",
+      "sources": [
+        "components/MemberTool.tsx"
+      ],
+      "surfaces": [
+        "/library/tools/screen-routine",
+        "/library/tools/new-app-decision",
+        "/library/tools/first-device-decision",
+        "/library/tools/ai-homework-agreement",
+        "/library/tools/independence-review",
+        "/library/tools/gaming-spending",
+        "/library/tools/caregiver-sheet"
+      ],
+      "kind": "boundary",
+      "evidence": "components/MemberTool.tsx builds the sheet from the choices made on the same page (toolPrint in lib/member/state.ts). Rehearsal 2, B3 item 3: the earlier line, Draft wording based on the choices shown above, read as unfinished. That line had no register row, so none is withdrawn; it stays only while this one waits.",
+      "scope": "The intro line of Your household sheet on the seven worksheet tools under /library/tools. Shows only once approved (approval group tool-sheet, lib/household/approval.mjs); until then each tool keeps its earlier line.",
+      "owner": "KW-352/tool-sheet",
+      "status": "pending-ben",
+      "withdrawWhen": "The sheet stops being built from the choices on the page, or the tools change."
+    },
+    {
       "id": "CLM-423-330",
       "wording": "Can't speak or hear? See other ways to reach 999.",
       "sources": [

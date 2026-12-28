@@ -86,8 +86,10 @@ describe("Keep a copy and Clear everything", () => {
     expect(out).toContain(">Keep a copy of your saved plan</h2>");
     expect(out).toContain(">Clear everything saved in this browser</h2>");
     expect(out.indexOf('id="keep-a-copy"')).toBeLessThan(out.indexOf('id="clear-everything"'));
-    // The download and restore block is wrapped whole, its own heading and status inside.
-    expect(out).toMatch(/<details id="keep-a-copy"[\s\S]*?<h2>Download and restore<\/h2>[\s\S]*?type="file"[\s\S]*?<\/details>/);
+    // The download and restore block is wrapped whole, its status inside. The fold's own heading names it, so there is
+    // no second heading under it (rehearsal 2, B3 item 5), and the fold isn't printed: everything in it is for the screen.
+    expect(out).toMatch(/<details id="keep-a-copy"[^>]*class="[^"]*no-print[\s\S]*?type="file"[\s\S]*?<\/details>/);
+    expect(out).not.toContain("<h2>Download and restore</h2>");
     // Clear everything opens the same confirmation as before.
     expect(out).toMatch(/<details id="clear-everything"[\s\S]*?aria-haspopup="dialog"[^>]*>Clear everything saved in this browser<\/button>/);
   });
@@ -110,7 +112,10 @@ describe("links to Keep a copy (testers, 23 Dec)", () => {
       vi.stubEnv("KEEPWISE_DASHBOARD_COPY", copy);
       const out = saved();
       expect(out.match(/id="keep-a-copy"/g), copy).toHaveLength(1);
-      expect(out, copy).toMatch(/id="keep-a-copy"[^>]*>(<summary[\s\S]*?)?[\s\S]*?<h2>Download and restore<\/h2>/);
+      // Unfolded, the section keeps its own heading; folded, the fold's heading names it.
+      expect(out, copy).toMatch(copy.includes("household-page")
+        ? /id="keep-a-copy"[^>]*><summary[\s\S]*?>Keep a copy of your saved plan<\/h2>/
+        : /id="keep-a-copy"[^>]*>(<summary[\s\S]*?)?[\s\S]*?<h2>Download and restore<\/h2>/);
     }
   });
 
