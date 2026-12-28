@@ -46,15 +46,25 @@
   list-style: none;
 }
 
-.checklist label {
+.checklist label,
+.choices label {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--kw-space-2);
   min-block-size: var(--kw-tap);
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: normal;
+  text-transform: none;
   padding: var(--kw-space-3);
   border: 1px solid var(--kw-color-border);
   border-radius: var(--kw-radius-sm);
   cursor: pointer;
 }
 
-.checklist label:has(:checked) {
+.checklist label:has(:checked),
+.choices label:has(:checked) {
   border-color: var(--kw-color-accent);
   background: var(--kw-color-accent-soft);
 }

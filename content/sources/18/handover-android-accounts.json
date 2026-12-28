@@ -1,0 +1,31 @@
+{
+  "id": "handover-android-accounts",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "android-account-removal"
+  ],
+  "url": "https://support.google.com/android/answer/7664951?hl=en-GB",
+  "supportingSection": "Add or remove an account on Android → Remove a Google or other account from your device. The page notes that removing an account deletes its email, contacts and settings from the device.",
+  "consulted": "2026-12-28",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "android",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Removing an account from an Android device. Steps vary by device maker and Android version."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-28",
+  "review": null,
+  "contentHash": "fd5a62cd2ab59a37e6edacb1fb3b6532f19462fefad4bf49d4b8560b7afc13a6",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Provider documentation. Original paraphrase only."
+}
