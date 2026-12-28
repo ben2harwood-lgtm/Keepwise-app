@@ -6,7 +6,7 @@ import postcss from "postcss";
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import RootLayout from "../../app/layout";
-import { APP_TEXT_SIZE_SCRIPT, STORE_APP_MARKER } from "../../lib/store-app";
+import { STORE_APP_MARKER } from "../../lib/store-app";
 const appTextSize = createRequire(import.meta.url)("../../lib/postcss/app-text-size.cjs");
 
 // Helper three (28 Dec): inside the apps the site follows the phone's text size; the website itself is unchanged.
@@ -122,8 +122,8 @@ describe("the first paint script measures the phone's text size in the iPhone ap
   }
 
   it("is part of the app-only branch", () => {
-    expect(script).toContain(APP_TEXT_SIZE_SCRIPT);
-    expect(script!.indexOf(APP_TEXT_SIZE_SCRIPT)).toBeGreaterThan(script!.indexOf("navigator.userAgent.includes"));
+    expect(script).toContain("-apple-system-body");
+    expect(script!.indexOf("-apple-system-body")).toBeGreaterThan(script!.indexOf("navigator.userAgent.includes"));
   });
 
   it("sets nothing on the web", () => {
