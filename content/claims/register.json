@@ -159630,7 +159630,7 @@
     },
     {
       "id": "CLM-1227-043",
-      "wording": "The KeepWise app on iPhone and Android shows this website and a few pages of its own, so everything in this notice applies there too. The app also keeps a few things on your phone, listed here. It doesn’t send them to us.",
+      "wording": "The KeepWise app on iPhone and Android shows this website and a few pages of its own, so everything in this notice applies there too. The app also keeps a few things on your phone: your reminder and lock choices, which family course session to go back to, and whether a household plan is saved for use without a connection. On Android it also keeps a random code that shows a reminder really came from the app. It doesn’t send these to us.",
       "lines": [
         "If you use the KeepWise app."
       ],
@@ -159641,7 +159641,7 @@
         "/privacy"
       ],
       "kind": "privacy",
-      "evidence": "The apps' own code at PR 418 (73a22cc6d): mobile/www/app.js keeps the reminder choice in the app's own storage, the lock and widget choices sit in UserDefaults or SharedPreferences, and nothing sends them. PrivacyInfo.xcprivacy lists no collected data.",
+      "evidence": "The apps' own code at PR 418 (73a22cc6d): mobile/www/app.js keeps the reminder choice in the app's own storage, the lock and widget choices sit in UserDefaults or SharedPreferences, and nothing sends them. PrivacyInfo.xcprivacy lists no collected data. It also keeps the course session number (KeepWiseBridge.swift, StoreRulesPlugin.java), whether a plan is saved, and on Android a random reminder code (ReminderToken.java).",
       "scope": "Privacy notice, hidden until approved (lib/privacy-app-words.ts). From the outside check roll-46 Q06. Renumber to the real pull request.",
       "owner": "Project review",
       "status": "pending-ben",
@@ -159649,7 +159649,7 @@
     },
     {
       "id": "CLM-1227-044",
-      "wording": "If you turn on check-in reminders in the app, your phone keeps your choice and the dates, and shows the reminders itself. They don’t say anything about your family or your plan, but anyone who can see your phone’s notifications may see them. A KeepWise widget can show how many days are left until the next one.",
+      "wording": "If you turn on check-in reminders in the app, your phone keeps your choice and the dates, and shows the reminders itself. They don’t say anything about your family or your plan, but anyone who can see your phone’s notifications may see them. A KeepWise widget can show how many days are left until the next one, and anyone who can see your Home Screen can see it.",
       "sources": [
         "lib/privacy-app-words.ts"
       ],
@@ -159681,7 +159681,7 @@
     },
     {
       "id": "CLM-1227-046",
-      "wording": "Signing out doesn’t switch off the app’s reminders or change its lock setting. Deleting the app removes what it keeps on that phone, but your phone’s own backups may hold a copy. Deleting the app doesn’t delete your KeepWise account.",
+      "wording": "Deleting the app removes what it keeps on that phone, but your phone’s own backups may hold a copy.",
       "sources": [
         "lib/privacy-app-words.ts"
       ],
@@ -159689,7 +159689,23 @@
         "/privacy"
       ],
       "kind": "privacy",
-      "evidence": "The apps' own code at PR 418 (73a22cc6d): no sign-out code changes the reminder or lock choice. Android turns app backup off; an iPhone backup includes app settings.",
+      "evidence": "App settings go with the app on both systems. Android turns app backup off (AndroidManifest.xml); an iPhone backup includes app settings.",
+      "scope": "Privacy notice, hidden until approved (lib/privacy-app-words.ts). From the outside check roll-46 Q06. Renumber to the real pull request.",
+      "owner": "Project review",
+      "status": "pending-ben",
+      "withdrawWhen": "What the notice describes changes."
+    },
+    {
+      "id": "CLM-1227-058",
+      "wording": "Signing out or deleting your account doesn’t switch off the app’s reminders, change its lock setting or clear the course session it remembers. To stop reminders, turn them off in the app or delete the app. Deleting the app doesn’t delete your KeepWise account.",
+      "sources": [
+        "lib/privacy-app-words.ts"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/household/browser-privacy.ts clears the site's own storage only. Nothing on sign-out or deletion changes mobile/www/app.js's reminders, the lock setting or the native course number (PR 418, 73a22cc6d).",
       "scope": "Privacy notice, hidden until approved (lib/privacy-app-words.ts). From the outside check roll-46 Q06. Renumber to the real pull request.",
       "owner": "Project review",
       "status": "pending-ben",
@@ -159713,7 +159729,7 @@
     },
     {
       "id": "CLM-1227-048",
-      "wording": "Apple takes payments made in our iPhone app. Apple decides how it uses the information it collects, under its own privacy policy.",
+      "wording": "Apple takes payments made in our iPhone app. Apple decides how it uses the information it collects, under its own privacy policy. It does this for itself, not on our behalf.",
       "sources": [
         "lib/privacy-app-words.ts"
       ],
@@ -159761,7 +159777,7 @@
     },
     {
       "id": "CLM-1227-051",
-      "wording": "That includes adults who join later, even if someone else approves them. They see everything listed here too.",
+      "wording": "Adults approved later, even by someone else, can also see and change everything in the shared plan.",
       "sources": [
         "lib/privacy-app-words.ts"
       ],
@@ -159809,7 +159825,7 @@
     },
     {
       "id": "CLM-1227-054",
-      "wording": "If your membership is still running, you can end it and delete your account straight away, or choose to have your account deleted when the time you’ve paid for ends.",
+      "wording": "If you pay us through Stripe, you can end a running membership and then confirm that you want your account deleted. You lose any time you have left, and the deletion page tells you about refunds first. Or you can have your account deleted when the time you’ve paid for ends. In other cases, including if you pay through Apple or have a gift or a free year, we delete your account as soon as you confirm.",
       "sources": [
         "lib/privacy-app-words.ts"
       ],
@@ -159817,7 +159833,7 @@
         "/privacy"
       ],
       "kind": "privacy",
-      "evidence": "app/account/delete/page.tsx, DELETE_NOW (CLM-400-120) and scheduled deletion.",
+      "evidence": "app/account/delete/page.tsx, DELETE_NOW (CLM-400-120) and scheduled deletion. Only a running Stripe subscription gets the later date; Apple, gift and free-year members get immediate deletion.",
       "scope": "Privacy notice, hidden until approved (lib/privacy-app-words.ts). From the outside check roll-46 Q06. Renumber to the real pull request.",
       "owner": "Project review",
       "status": "pending-ben",
@@ -159857,7 +159873,7 @@
     },
     {
       "id": "CLM-1227-057",
-      "wording": "Each record in Something’s happened also holds two random codes that tell one version from another.",
+      "wording": "Each record in Something’s happened also holds random codes: one for the record, one for its latest change and one for each plan in it. They say nothing about who it is about.",
       "sources": [
         "lib/privacy-app-words.ts"
       ],
@@ -159865,8 +159881,24 @@
         "/privacy"
       ],
       "kind": "privacy",
-      "evidence": "features/something-happened keeps two random codes with each record so an older open tab can't overwrite a newer one.",
+      "evidence": "features/something-happened/browser.ts keeps an id for the record and a new one at each change; logic/book.ts gives each plan its own id. All are random.",
       "scope": "Privacy notice, hidden until approved (lib/privacy-app-words.ts). From the outside check roll-46 Q06. Renumber to the real pull request.",
+      "owner": "Project review",
+      "status": "pending-ben",
+      "withdrawWhen": "What the notice describes changes."
+    },
+    {
+      "id": "CLM-1227-059",
+      "wording": "If you pay through Apple, Apple takes your payments, renews your membership and sends its own messages about it. We don’t send renewal reminders for those payments. Cancel in your Apple subscriptions settings, and ask Apple for any refund. The payment, renewal, cancelling and refund steps below are for memberships bought on keepwise.uk. None of this takes away your legal rights.",
+      "sources": [
+        "lib/privacy-app-words.ts"
+      ],
+      "surfaces": [
+        "/terms"
+      ],
+      "kind": "privacy",
+      "evidence": "docs/launch/APPLE-SUBSCRIPTIONS.md; Apple alone bills, cancels and refunds App Store subscriptions: https://support.apple.com/en-gb/118428 and https://support.apple.com/en-gb/118223. The legal answer on reminders is still open: change this line if it changes.",
+      "scope": "Terms, section 5, only while memberships can be bought through Apple and once approved. From the outside check roll-46 Q06 and a fresh review. Renumber to the real pull request.",
       "owner": "Project review",
       "status": "pending-ben",
       "withdrawWhen": "What the notice describes changes."

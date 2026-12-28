@@ -43,7 +43,7 @@ const Added = ({ line }: { line: keyof typeof NOTICE_ADDITIONS }) => <>{addition
 const applePays = () => appleStore() !== null && claimSignedOff("CLM-400-238");
 
 /** The app shows this website, and keeps a few things of its own. Shown on every release, because the app has no other notice. */
-function AppPrivacy() {
+function AppPrivacy({ accounts }: { accounts: boolean }) {
   const [heading, ...words] = addition("app");
   if (!heading) return null;
   return <section id="app">
@@ -52,6 +52,7 @@ function AppPrivacy() {
     <Added line="appReminders" />
     <Added line="appLock" />
     <Added line="appRemoval" />
+    {accounts && <Added line="appAccount" />}
   </section>;
 }
 
@@ -89,7 +90,7 @@ export default async function PrivacyPage() {
             {accounts
               ? <AccountPrivacy running={running} checked={checked} membership={membership} course={course} email={email} />
               : <FreePrivacy checked={checked} />}
-            <AppPrivacy />
+            <AppPrivacy accounts={accounts} />
             {email && <section>
               <h2>If you contact us</h2>
               <p>We use your email address and message to answer your question and deal with any follow-up or complaint. Please leave out children’s personal details.</p>

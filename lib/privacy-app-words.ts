@@ -9,12 +9,12 @@ export const NOTICE_ADDITIONS = {
     id: "CLM-1227-043",
     lines: [
       "If you use the KeepWise app.",
-      "The KeepWise app on iPhone and Android shows this website and a few pages of its own, so everything in this notice applies there too. The app also keeps a few things on your phone, listed here. It doesn’t send them to us.",
+      "The KeepWise app on iPhone and Android shows this website and a few pages of its own, so everything in this notice applies there too. The app also keeps a few things on your phone: your reminder and lock choices, which family course session to go back to, and whether a household plan is saved for use without a connection. On Android it also keeps a random code that shows a reminder really came from the app. It doesn’t send these to us.",
     ],
   },
   appReminders: {
     id: "CLM-1227-044",
-    lines: ["If you turn on check-in reminders in the app, your phone keeps your choice and the dates, and shows the reminders itself. They don’t say anything about your family or your plan, but anyone who can see your phone’s notifications may see them. A KeepWise widget can show how many days are left until the next one."],
+    lines: ["If you turn on check-in reminders in the app, your phone keeps your choice and the dates, and shows the reminders itself. They don’t say anything about your family or your plan, but anyone who can see your phone’s notifications may see them. A KeepWise widget can show how many days are left until the next one, and anyone who can see your Home Screen can see it."],
   },
   appLock: {
     id: "CLM-1227-045",
@@ -22,7 +22,11 @@ export const NOTICE_ADDITIONS = {
   },
   appRemoval: {
     id: "CLM-1227-046",
-    lines: ["Signing out doesn’t switch off the app’s reminders or change its lock setting. Deleting the app removes what it keeps on that phone, but your phone’s own backups may hold a copy. Deleting the app doesn’t delete your KeepWise account."],
+    lines: ["Deleting the app removes what it keeps on that phone, but your phone’s own backups may hold a copy."],
+  },
+  appAccount: {
+    id: "CLM-1227-058",
+    lines: ["Signing out or deleting your account doesn’t switch off the app’s reminders, change its lock setting or clear the course session it remembers. To stop reminders, turn them off in the app or delete the app. Deleting the app doesn’t delete your KeepWise account."],
   },
   applePays: {
     id: "CLM-1227-047",
@@ -30,7 +34,7 @@ export const NOTICE_ADDITIONS = {
   },
   appleHandles: {
     id: "CLM-1227-048",
-    lines: ["Apple takes payments made in our iPhone app. Apple decides how it uses the information it collects, under its own privacy policy."],
+    lines: ["Apple takes payments made in our iPhone app. Apple decides how it uses the information it collects, under its own privacy policy. It does this for itself, not on our behalf."],
   },
   appleRecords: {
     id: "CLM-1227-049",
@@ -42,7 +46,7 @@ export const NOTICE_ADDITIONS = {
   },
   sharingLater: {
     id: "CLM-1227-051",
-    lines: ["That includes adults who join later, even if someone else approves them. They see everything listed here too."],
+    lines: ["Adults approved later, even by someone else, can also see and change everything in the shared plan."],
   },
   sharingLinks: {
     id: "CLM-1227-052",
@@ -54,7 +58,7 @@ export const NOTICE_ADDITIONS = {
   },
   deleteNow: {
     id: "CLM-1227-054",
-    lines: ["If your membership is still running, you can end it and delete your account straight away, or choose to have your account deleted when the time you’ve paid for ends."],
+    lines: ["If you pay us through Stripe, you can end a running membership and then confirm that you want your account deleted. You lose any time you have left, and the deletion page tells you about refunds first. Or you can have your account deleted when the time you’ve paid for ends. In other cases, including if you pay through Apple or have a gift or a free year, we delete your account as soon as you confirm."],
   },
   deleteApple: {
     id: "CLM-1227-055",
@@ -66,7 +70,12 @@ export const NOTICE_ADDITIONS = {
   },
   happenedCodes: {
     id: "CLM-1227-057",
-    lines: ["Each record in Something’s happened also holds two random codes that tell one version from another."],
+    lines: ["Each record in Something’s happened also holds random codes: one for the record, one for its latest change and one for each plan in it. They say nothing about who it is about."],
+  },
+  /** On /terms, which promises reminder emails before a renewal. */
+  termsApple: {
+    id: "CLM-1227-059",
+    lines: ["If you pay through Apple, Apple takes your payments, renews your membership and sends its own messages about it. We don’t send renewal reminders for those payments. Cancel in your Apple subscriptions settings, and ask Apple for any refund. The payment, renewal, cancelling and refund steps below are for memberships bought on keepwise.uk. None of this takes away your legal rights."],
   },
 } as const;
 
