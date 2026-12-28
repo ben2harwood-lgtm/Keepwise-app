@@ -13,6 +13,7 @@ import * as member from "../../lib/member/browser";
 import { emptyMember } from "../../lib/member/state";
 import { isFreeSitePath } from "../../lib/release";
 import * as sharing from "../../lib/sync/viewer";
+import { syncDisclosed } from "../../lib/sync/switch";
 import * as corrections from "../../lib/trust/corrections";
 import * as trustClaims from "../../lib/trust/claims";
 import * as freshnessPage from "../../lib/trust/freshness-page";
@@ -97,6 +98,17 @@ describe("the dashboard’s What’s changed destination", () => {
     vi.spyOn(member, "useMember").mockReturnValue({
       state: { ...emptyMember(), version: 2, slices: storeHousehold({}, map) }, ready: true, readError: false, message, update,
     });
+    // With household sharing on (syncDisclosed: /api/sync served), the page first asks whether this browser shares a
+    // household. Unanswered, it offers only the plan link and no task. These households are this browser's own, not
+    // shared: answer that, unless the test has answered it already.
+    if (syncDisclosed() && !vi.isMockFunction(sharing.useSharingHere)) {
+      const asking = renderToStaticMarkup(await WhatsChangingPage());
+      // (A correction fixed by today takes the task's place, so the plan link, the task section's, shows only without one.)
+      const fixed = entries.some((entry) => entry.fixedOn <= today);
+      expect(asking.includes('href="/library/household">Open your household plan</a>')).toBe(!fixed);
+      expect(asking).not.toMatch(/Next household task|Make your household map/);
+      vi.spyOn(sharing, "useSharingHere").mockReturnValue({ loaded: true, shared: false, viewer: null });
+    }
     const html = renderToStaticMarkup(await WhatsChangingPage());
     expect(update).not.toHaveBeenCalled();
     expect(html).toContain("Source consultations for your saved choices");
