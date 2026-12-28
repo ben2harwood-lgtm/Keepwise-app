@@ -113,7 +113,7 @@
   "steps": [
     {
       "id": "step-1",
-      "instruction": "Start with the fictional categories primary phone, recovery email and spare device. Privately keep only these categories if you sketch your own model later.",
+      "instruction": "Start with the fictional categories primary phone, recovery email and spare device. In this example, replacing the phone needs a code from the recovery email, and opening that email needs approval on the phone. Nobody has checked the spare device yet. Privately keep only these categories if you sketch your own model later.",
       "alternative": "Use three labels on paper or speak them in order."
     },
     {

@@ -102,7 +102,7 @@
     },
     {
       "id": "record-stage",
-      "instruction": "Use official provider help to identify the route, or leave it uncertain if the billing evidence is missing. Mark the card ‘route found’ only when you can identify it. Any stages beyond that stay open.",
+      "instruction": "Use official provider help to identify the route, or leave it uncertain if the billing evidence is missing. Write ‘route found’ in your own note only when you can identify it. Any stages beyond that stay open.",
       "alternative": null
     },
     {

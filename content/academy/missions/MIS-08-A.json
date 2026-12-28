@@ -119,7 +119,7 @@
     },
     {
       "id": "if-then-plan",
-      "instruction": "Make a real plan. Pick one person: a friend or someone at home who shares pictures. Say their name aloud; do not write it down. Pick one time: before the next time either of you posts a picture. Tell them your plan: “If I share a picture, then I check what the picture and the file details show before I send it.” Then ask them to say it back to you.",
+      "instruction": "Make a real plan. Pick one person: a grown-up at home who shares pictures. Say their name aloud; do not write it down. Pick one time: before the next time either of you shares a picture. Tell them your plan: “If I want to share a picture, then I check what the picture and the file details show. A child asks a grown-up before sending it.” Then ask them to say it back to you.",
       "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
     }
   ],

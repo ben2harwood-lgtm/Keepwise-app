@@ -1,0 +1,428 @@
+Reviewer: Claude Sonnet 5.6 reviewer T
+Author: Codex and Claude writers, Academy thread
+Date: 2026-12-22
+
+- CLM-9167 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What does this toy boat photo give away?
+- CLM-9167 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Look at the picture, then look at what the file carries.
+- CLM-9167 approved for Academy 8-10, 13-14, 15-16, 17-18, adults: Ages 11 to 12, with an adult
+- CLM-9167 approved for Academy 11-12, adults: After this, you can select checks for both the visible image and the file information in a synthetic sample.
+- CLM-9167 approved for Academy 11-12, adults: Sit beside them and read aloud if they prefer. If a choice goes wrong, say ‘Good one to try. What would you look at next?’ Keep it light, praise the pause, and stop if they are upset or if it matches something real.
+- CLM-9167 approved for Academy 11-12, adults: Besides what a picture shows, where else might a file carry details?
+- CLM-9167 approved for Academy 11-12, adults: Synthetic photo described in words. A toy boat sits near a sign saying ‘Fictional Workshop’. A file information panel says ‘Camera location field present’. The task is to show the boat. What would you do?
+- CLM-9167 approved for Academy 11-12, adults: Remove the camera-location field only.
+- CLM-9167 approved for Academy 11-12, adults: That addresses the field if removal succeeds. The sign is still in the image.
+- CLM-9167 approved for Academy 11-12, adults: Crop the sign from the copy.
+- CLM-9167 approved for Academy 11-12, adults: Cropping can remove the sign. Reopen the intended copy and check file information separately.
+- CLM-9167 approved for Academy 11-12, adults: Inspect the visible image and the file panel before preparing a copy.
+- CLM-9167 approved for Academy 11-12, adults: That checks both routes by which someone might learn about the place.
+- CLM-9167 approved for Academy 11-12, adults: Treat the sample as anonymous once any one clue is gone.
+- CLM-9167 approved for Academy 11-12, adults: One absent clue tells you about that clue only. Check whether the other remains.
+- CLM-9167 approved for Academy 11-12, adults: Your example copy shows only the boat. The file-information viewer cannot display location fields. What can you say?
+- CLM-9167 approved for Academy 11-12, adults: Hold the copy and plan to inspect it with a viewer that shows the relevant fields.
+- CLM-9167 approved for Academy 11-12, adults: That is a relevant follow-up. Do not assume a result in advance.
+- CLM-9167 approved for Academy 11-12, adults: The sign is absent in this copy. The metadata check is still open.
+- CLM-9167 approved for Academy 11-12, adults: That records the visible result and preserves the uncertainty.
+- CLM-9167 approved for Academy 11-12, adults: Choose a plain-text description of the boat or keep the image private.
+- CLM-9167 approved for Academy 11-12, adults: This meets the example purpose without using the photo file, or avoids sharing altogether.
+- CLM-9167 approved for Academy 11-12, adults: One check remains open
+- CLM-9167 approved for Academy 11-12, adults: You checked the visible clue. The viewer did not show whether the location field was absent.
+- CLM-9167 approved for Academy 11-12, adults: If I share a picture, then I look at the picture and the file details before I send it.
+- CLM-9167 approved for Academy 11-12, adults: Tell one person your plan this week, and try it again on a new example next time.
+- CLM-9167 approved for Academy 11-12, adults: A bounded option chosen
+- CLM-9167 approved for Academy 11-12, adults: You separated what the picture shows from what the file can carry and chose a way to proceed within that limit.
+- CLM-9167 approved for Academy 11-12, adults: What clues were in the picture and what clues were in the file panel?
+- CLM-9167 approved for Academy 11-12, adults: Who could look at a photo with you before it is posted?
+- CLM-9167 approved for Academy 11-12, adults: Say your plan aloud to someone.
+- CLM-9168 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: A friend posted your picture
+- CLM-9168 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: You wanted it kept private. Choose how to ask.
+- CLM-9168 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: An adult leads, for ages 11 to 18
+- CLM-9168 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: After this, you can choose a private, proportionate response to sharing an ordinary fictional image without agreement.
+- CLM-9168 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: If a choice goes wrong, say ‘Many people pick that first. What would you look at next?’ Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.
+- CLM-9168 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Who can you ask to take down a post about you?
+- CLM-9168 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: A friend posts a fictional photo of a craft project with its maker visible. The maker wanted the image kept private. The picture has no sensitive or identifying detail in this exercise. What could the maker do?
+- CLM-9168 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Post the friend’s picture back.
+- CLM-9168 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: That would make a second sharing problem without changing the first post.
+- CLM-9168 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Ask a trusted adult for help making the request.
+- CLM-9168 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: A trusted adult can help without sending the image to more people.
+- CLM-9168 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Forward the post widely to explain why it upset them.
+- CLM-9168 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Forwarding widens access. You can ask for a change without passing the picture on.
+- CLM-9168 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Ask the friend privately to remove or limit the post.
+- CLM-9168 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: That sends the request to the person who can edit their own post.
+- CLM-9168 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: What is a lower-exposure next step?
+- CLM-9168 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Use a short private request or ask an adult for help.
+- CLM-9168 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: You can ask for removal without forwarding the photo.
+- CLM-9168 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Pause because I am unsure who made the post.
+- CLM-9168 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: It is reasonable to pause and find the right person before asking.
+- CLM-9168 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Comment under the post asking everyone to ignore it.
+- CLM-9168 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: A public comment can draw more eyes to the post. Ask your friend privately, or ask an adult to help you ask.
+- CLM-9168 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Removal request chosen
+- CLM-9168 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: A private request or support route addresses the original post. Other copies can still exist even if the post comes down.
+- CLM-9168 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: If a friend posts a picture I wanted kept private, then I ask them privately or ask an adult to help me ask.
+- CLM-9168 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Tell one person your plan this week, and try it again on a new example next time.
+- CLM-9168 rejected: Poster unknown Reason: Shown as the ending title after 'Comment under the post asking everyone to ignore it' as well as after pausing. The story says a friend posted it, so 'Poster unknown' is wrong for that path.
+- CLM-9168 rejected: You chose to pause and avoided sending the picture to other people. Reason: This ending also follows 'Comment under the post asking everyone to ignore it'. It then tells the child they chose to pause and did not send the picture on, which is false for that choice.
+- CLM-9168 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: How did a private request work for the maker?
+- CLM-9168 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Who would you ask for help with the words?
+- CLM-9168 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Say your plan aloud to someone.
+- CLM-9169 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Why does it want your contacts?
+- CLM-9169 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: A unit converter asks for more than it needs. Decide what to allow.
+- CLM-9169 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: An adult leads, for ages 11 to 18
+- CLM-9169 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: After this, you can explain why a permission is needed for the task or leave optional access off.
+- CLM-9169 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: If a choice goes wrong, say ‘Many people pick that first. What would you look at next?’ Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.
+- CLM-9169 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: What is one question to ask when an app asks for a permission?
+- CLM-9169 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: A fictional converter turns centimetres into inches. It asks for Contacts to suggest sharing. The example contains no device, permission prompt or contact data. What do you try?
+- CLM-9169 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Read what Contacts is used for.
+- CLM-9169 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: The prompt says it helps suggest who to share with. That differs from converting units.
+- CLM-9169 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Accept every permission so it can get started.
+- CLM-9169 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: The conversion and the sharing feature have separate purposes. Check what the converter can do with Contacts off.
+- CLM-9169 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Decline Contacts and do the conversion alone.
+- CLM-9169 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: That matches the stated task, as long as the converter still works.
+- CLM-9169 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Say the app must be malicious because it asked.
+- CLM-9169 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: A broad request is a reason to inspect or decline. The facts given cannot establish anyone’s intent.
+- CLM-9169 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: The fictional app still opens but it is unclear if it can convert without requesting access again. What next?
+- CLM-9169 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Keep Contacts off and use a different converter if needed.
+- CLM-9169 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: That meets the task without needing a contacts list.
+- CLM-9169 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Defer until I can learn what access is needed.
+- CLM-9169 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: A pause is appropriate if the access requirement is unclear.
+- CLM-9169 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Install another converter without reading what it asks for.
+- CLM-9169 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: A new app can ask for its own permissions. Read what each one is for, and say no to any that the task does not need.
+- CLM-9169 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Minimum access chosen
+- CLM-9169 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: You matched access to the task instead of making a judgement about the developer.
+- CLM-9169 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: If an app asks for access it does not need, then I say no and see if it still does the job.
+- CLM-9169 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Tell one person your plan this week, and try it again on a new example next time.
+- CLM-9169 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Permission requirement unclear
+- CLM-9169 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: You left the fictional permission unchanged. No real permission was granted.
+- CLM-9169 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Why did a unit converter not need Contacts?
+- CLM-9169 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Which other apps have you seen ask for a lot?
+- CLM-9169 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Say your plan aloud to someone.
+- CLM-9170 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Just one more round
+- CLM-9170 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Dinner is soon and your friends are ready. Find a good place to stop.
+- CLM-9170 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: An adult leads, for ages 8 to 18
+- CLM-9170 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: After this, you can choose a practical way to pause or plan a gaming session when a new round is offered.
+- CLM-9170 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: If a choice goes wrong, say ‘Many people pick that first. What would you look at next?’ Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.
+- CLM-9170 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: When do you usually decide to stop a game?
+- CLM-9170 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: The group finished a round. The fictional game shows ‘Next match ready’ and a friend wants another. The character plans to help with dinner soon. What could they do?
+- CLM-9170 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Start the new round without looking at the timing.
+- CLM-9170 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: It is easy to join while everyone is ready. A round may run into dinner. Take a moment to choose again.
+- CLM-9170 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Say the player has no self-control.
+- CLM-9170 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: That describes the person and leaves the next choice unclear. Try a specific stopping cue instead.
+- CLM-9170 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Say this was the last match, and agree the last-start time next session.
+- CLM-9170 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: That gives teammates a clear stopping point and keeps the next plan predictable.
+- CLM-9170 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Turn off the next-match prompt in this fictional settings menu.
+- CLM-9170 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: That can remove one prompt. The player can still choose a clear end point for the session.
+- CLM-9170 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: The next start is still optional. Pick a next step.
+- CLM-9170 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Pause to ask how long dinner preparation will take before deciding.
+- CLM-9170 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: You can keep the next round unstarted while you check.
+- CLM-9170 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Say yes and join without checking the time.
+- CLM-9170 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Dinner and the timing are still open. Say out loud what you will do, or ask how long you have.
+- CLM-9170 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Skip the new match and agree a finishing point next time.
+- CLM-9170 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: You kept the plan and gave the group a clear answer.
+- CLM-9170 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Stopping cue chosen
+- CLM-9170 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: You found a way to keep the valued activity and make the stopping point clearer.
+- CLM-9170 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: If a game offers another round near dinner, then I say this is my last one and agree when I stop next time.
+- CLM-9170 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Tell one person your plan this week, and try it again on a new example next time.
+- CLM-9170 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Timing still open
+- CLM-9170 rejected: You left the round unstarted while the timing was uncertain. No need to make a decision on the spot. Reason: This ending also follows 'Say yes and join without checking the time'. It then says the child left the round unstarted, which is the opposite of what they chose.
+- CLM-9170 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: What made it hard to stop?
+- CLM-9170 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: What line could you say to your team?
+- CLM-9170 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Say your plan aloud to someone.
+- CLM-9171 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: The chat that buzzes all evening
+- CLM-9171 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Quiet the noise and keep the calls that matter.
+- CLM-9171 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: An adult leads, for ages 11 to 18
+- CLM-9171 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: After this, you can preserve a needed route to a fictional family member while reducing nonessential interruptions.
+- CLM-9171 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: If a choice goes wrong, say ‘Many people pick that first. What would you look at next?’ Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.
+- CLM-9171 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Who do you most need to be able to reach you in the evening?
+- CLM-9171 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: On an illustrated iPhone settings card, a club chat keeps interrupting an evening quiet period. A relative may need to call about pick-up. No live controls appear here. What would you try?
+- CLM-9171 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Silence every person and app straight away.
+- CLM-9171 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: That may also silence the pick-up call. Keep a way for the relative to reach the household that you have tried together.
+- CLM-9171 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Use a Focus with the needed person or app allowed.
+- CLM-9171 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: That could fit if the phone supports it and the expected call works in a low-stakes rehearsal.
+- CLM-9171 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Quiet only the club chat and keep the usual call route.
+- CLM-9171 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: This is a narrow change and keeps the expected route in the plan.
+- CLM-9171 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Keep the current setup because the needed route is uncertain.
+- CLM-9171 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Maintaining essential contact is a reasonable reason to defer.
+- CLM-9171 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: The adult can arrange an ordinary practice call before the trial. What should happen if the call is missed?
+- CLM-9171 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Restore the earlier setup, then review a smaller change.
+- CLM-9171 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Keep the known route while you decide what else to try.
+- CLM-9171 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Leave the setting unchanged and ask the adult to check it later.
+- CLM-9171 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: That keeps the current contact route and leaves the proposed change open.
+- CLM-9171 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Turn the whole phone off during the quiet period.
+- CLM-9171 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Then the relative could not reach anyone. Try a smaller change and a practice call.
+- CLM-9171 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Contact-first plan chosen
+- CLM-9171 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: You named a practical change, a benign check and what to do if it fails. The exercise did not verify delivery.
+- CLM-9171 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: If an app keeps buzzing in the evening, then I quiet that app and keep the calls from family on.
+- CLM-9171 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Tell one person your plan this week, and try it again on a new example next time.
+- CLM-9171 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Quiet setting deferred
+- CLM-9171 rejected: You kept the ordinary contact route while the proposed change was unresolved. Reason: This ending also follows 'Turn the whole phone off during the quiet period'. It then says the child kept the ordinary contact route, which is false and undoes the reply's warning that the relative could not reach anyone.
+- CLM-9171 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Which contact must stay on?
+- CLM-9171 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: What could you test first before you rely on a new setting?
+- CLM-9171 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Say your plan aloud to someone.
+- CLM-9172 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Why does their room look so perfect?
+- CLM-9172 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Spot the ad and think about what the clips leave out.
+- CLM-9172 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Ages 13 to 18, adult alongside
+- CLM-9172 approved for Academy 13-14, 15-16, 17-18, adults: After this, you can interpret the advertising and selection cues in a fictional feed and choose what to do next.
+- CLM-9172 approved for Academy 13-14, 15-16, 17-18, adults: Sit beside them and read aloud if they prefer. If a choice goes wrong, say ‘Good one to try. What would you look at next?’ Keep it light, praise the pause, and stop if they are upset or if it matches something real.
+- CLM-9172 approved for Academy 13-14, 15-16, 17-18, adults: What does an ‘Ad’ label tell you about a post?
+- CLM-9172 approved for Academy 13-14, 15-16, 17-18, adults: A fictional feed has a clip marked ‘Ad’ showing a tidy workbench, a cut-down studio tour, and an ordinary project update. The character is comparing the feed with their own room. What could they do?
+- CLM-9172 approved for Academy 13-14, 15-16, 17-18, adults: Assume these clips show what every room looks like every day.
+- CLM-9172 approved for Academy 13-14, 15-16, 17-18, adults: Each clip shows a selected moment. Compare what is inside the frame with what it cannot show.
+- CLM-9172 approved for Academy 13-14, 15-16, 17-18, adults: Keep a useful update and skip or mute clips they prefer to see less.
+- CLM-9172 approved for Academy 13-14, 15-16, 17-18, adults: That is a proportionate feed choice and the character can change it later.
+- CLM-9172 approved for Academy 13-14, 15-16, 17-18, adults: Post an angry message to the creator.
+- CLM-9172 approved for Academy 13-14, 15-16, 17-18, adults: A personal attack would leave the comparison unresolved. The character can change what they watch or privately reflect on the context.
+- CLM-9172 approved for Academy 13-14, 15-16, 17-18, adults: Look for the Ad label and ask what the framing leaves out.
+- CLM-9172 approved for Academy 13-14, 15-16, 17-18, adults: That separates the sales cue and visual choices from the character’s own experience.
+- CLM-9172 approved for Academy 13-14, 15-16, 17-18, adults: The Ad label is visible on one post. There is no disclosure on another post. What can the character tell from these clues?
+- CLM-9172 approved for Academy 13-14, 15-16, 17-18, adults: The labelled post signals advertising. The other post’s arrangement remains unclear.
+- CLM-9172 approved for Academy 13-14, 15-16, 17-18, adults: That uses the visible cue without filling in missing information.
+- CLM-9172 approved for Academy 13-14, 15-16, 17-18, adults: Leave the second post unresolved and take a break.
+- CLM-9172 approved for Academy 13-14, 15-16, 17-18, adults: That leaves the uncertainty open and can be a reasonable choice for the character.
+- CLM-9172 approved for Academy 13-14, 15-16, 17-18, adults: Unfollow everyone in the feed.
+- CLM-9172 approved for Academy 13-14, 15-16, 17-18, adults: Unfollowing can help your own feed. Try keeping the people who help you and mute the ones that leave you low.
+- CLM-9172 approved for Academy 13-14, 15-16, 17-18, adults: A feed choice made
+- CLM-9172 approved for Academy 13-14, 15-16, 17-18, adults: You used a visible cue or chose what to give attention to while allowing for a selected view of somebody’s day.
+- CLM-9172 approved for Academy 13-14, 15-16, 17-18, adults: If a post makes me feel I am behind, then I look for the Ad label and remember it shows a chosen moment.
+- CLM-9172 approved for Academy 13-14, 15-16, 17-18, adults: Tell one person your plan this week, and try it again on a new example next time.
+- CLM-9172 approved for Academy 13-14, 15-16, 17-18, adults: Context remains open
+- CLM-9172 approved for Academy 13-14, 15-16, 17-18, adults: You left the unclear context unresolved and gave yourself a chance to step away.
+- CLM-9172 approved for Academy 13-14, 15-16, 17-18, adults: What did the clips leave out?
+- CLM-9172 approved for Academy 13-14, 15-16, 17-18, adults: Who could you talk to if a feed leaves you feeling low?
+- CLM-9172 approved for Academy 13-14, 15-16, 17-18, adults: Say your plan aloud to someone.
+- CLM-9183 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Three posts, one big clue
+- CLM-9183 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Read them together and see what they tell people.
+- CLM-9183 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18: For adults
+- CLM-9183 approved for Academy adults: After this, you can select a proportionate edit to a set of fictional posts and explain which inference changes.
+- CLM-9183 approved for Academy adults: If a choice goes wrong, say ‘Many people pick that first. What would you look at next?’ Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.
+- CLM-9183 approved for Academy adults: Fictional rehearsal using text. You can pause, stop or try another choice. No account, payment or device setting changes.
+- CLM-9183 approved for Academy adults: What three kinds of clue could a set of posts show together?
+- CLM-9183 approved for Academy adults: Three invented posts about the same project say: A, ‘Rehearsal at Lantern Hall’; B, ‘Thursday at 6’; C, ‘Everyone will be away from the usual meeting room during rehearsal’. The group wants to share a picture of its work without advertising when the room is empty. Which edit addresses that purpose?
+- CLM-9183 approved for Academy adults: Remove the rehearsal time and share the picture.
+- CLM-9183 approved for Academy adults: The audience can still learn the room will be empty during rehearsal, but the exact time is missing from this set.
+- CLM-9183 approved for Academy adults: Post the picture and replace the line about the empty room with a caption about the work.
+- CLM-9183 approved for Academy adults: The replacement breaks the absence inference while preserving the update. A time and place can still be visible.
+- CLM-9183 approved for Academy adults: Only remove the photo’s stored location field.
+- CLM-9183 approved for Academy adults: The statements about the hall, time and empty room are still present. Removing one kind of clue leaves clues in other places.
+- CLM-9183 approved for Academy adults: A colleague thinks the posts also reveal where an individual lives. What can the exercise actually support?
+- CLM-9183 approved for Academy adults: Name the clues in the posts and leave the person’s identity and address unknown.
+- CLM-9183 approved for Academy adults: That keeps the inference tied to the material supplied. The exercise contains a room and event details only.
+- CLM-9183 approved for Academy adults: Pause if we cannot tell whether another version includes the detail.
+- CLM-9183 approved for Academy adults: Pausing is reasonable. An unseen version is outside these three posts.
+- CLM-9183 approved for Academy adults: Ask the group to take down all three posts.
+- CLM-9183 approved for Academy adults: Taking posts down is one option. The smaller edit may be just the line about the empty room, so name the clue that matters most.
+- CLM-9183 approved for Academy adults: Review the edited post
+- CLM-9183 approved for Academy adults: Re-read the whole set after the selected edit. State which clue is gone and which details remain.
+- CLM-9183 approved for Academy adults: If I want to post about an event, then I read all my posts together and take out what shows when a place is empty.
+- CLM-9183 approved for Academy adults: Tell one person your plan this week, and try it again on a new example next time.
+- CLM-9183 approved for Academy adults: End with a question
+- CLM-9183 approved for Academy adults: Check the exact version you intend to share before deciding. The three posts only support a bounded comparison.
+- CLM-9183 approved for Academy adults: Which clue mattered most?
+- CLM-9183 approved for Academy adults: Who could read your posts with you before they go up?
+- CLM-9183 approved for Academy adults: Say your plan aloud to someone.
+- CLM-9184 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Anyone with the link
+- CLM-9184 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: An album is about to open up. Work out who could see it.
+- CLM-9184 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18: For adults
+- CLM-9184 approved for Academy adults: After this, you can predict how a switch from named people to anyone with the link affects a forwarded copy of the album link.
+- CLM-9184 approved for Academy adults: If a choice goes wrong, say ‘Many people pick that first. What would you look at next?’ Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.
+- CLM-9184 approved for Academy adults: Fictional rehearsal using text. You can pause, stop or try another choice. No account, payment or device setting changes.
+- CLM-9184 approved for Academy adults: What changes when a link works for anyone who has it?
+- CLM-9184 approved for Academy adults: A fictional album was open to named Viewer A only. The owner previews a switch to anyone with the link. Viewer A would forward it to Viewer B. Both are using the exercise’s access model. What changes?
+- CLM-9184 approved for Academy adults: Only Viewer A can open it because only A is named.
+- CLM-9184 approved for Academy adults: The named list describes the earlier setting. In the preview, Viewer B has the link and can open it.
+- CLM-9184 approved for Academy adults: Every person will receive the album.
+- CLM-9184 approved for Academy adults: The model predicts who can open a link. It gives no evidence that everybody receives it.
+- CLM-9184 approved for Academy adults: Viewer B could open it with the forwarded link in the new mode.
+- CLM-9184 approved for Academy adults: The link now provides a route without an individual invitation. The owner may still intend to reach only Viewer A.
+- CLM-9184 approved for Academy adults: This is a preview. No viewer account has been tried. Which note describes the result?
+- CLM-9184 approved for Academy adults: Viewer B could open it in the new mode. This is a prediction.
+- CLM-9184 approved for Academy adults: The note describes the effect of the stated model and leaves a real viewer result unobserved.
+- CLM-9184 approved for Academy adults: Keep access named-only for one viewer. Leave real access untested.
+- CLM-9184 approved for Academy adults: That meets the intended audience in the exercise and correctly limits the observation.
+- CLM-9184 approved for Academy adults: Pause to check whether the real service has another route in.
+- CLM-9184 approved for Academy adults: That is useful if this rehearsal informs a future decision. Keep the live result unknown.
+- CLM-9184 approved for Academy adults: Audience preview complete
+- CLM-9184 approved for Academy adults: You recorded a prediction from the fictional rule. Any real sharing decision stays with the owner.
+- CLM-9184 approved for Academy adults: If I change who can open an album, then I think about who could forward the link before I switch it.
+- CLM-9184 approved for Academy adults: Tell one person your plan this week, and try it again on a new example next time.
+- CLM-9184 approved for Academy adults: Live access remains unknown
+- CLM-9184 approved for Academy adults: A preview cannot establish who opened an album or what copies already exist.
+- CLM-9184 approved for Academy adults: Who could open the album after the change?
+- CLM-9184 approved for Academy adults: Who decides in your home about shared albums?
+- CLM-9184 approved for Academy adults: Say your plan aloud to someone.
+- CLM-9196 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Check the voice chat setting
+- CLM-9196 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: For an Epic Games account you manage. You’ll need its parental controls PIN.
+- CLM-9196 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: An adult leads, for ages 8 to 18
+- CLM-9196 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Choose one available Epic voice setting and reopen the same account control to confirm the displayed choice.
+- CLM-9196 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: If someone gets stuck, say ‘Many people find this step hard. What would you look at next?’ Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.
+- CLM-9196 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Adult only. Use the official Epic Account Portal in a browser for an account you are authorised to manage and whose Epic Parental Controls PIN is already configured. Start with a voice goal: no Epic voice, or voice with eligible friends.
+- CLM-9196 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: If no eligible account or PIN is available, say aloud which you would choose: no Epic voice, or voice with eligible friends.
+- CLM-9196 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Open Parental Controls, enter the PIN only into Epic’s own account screen, then locate the Epic voice options in Social Permissions. Read the dated Epic source before changing anything.
+- CLM-9196 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: If screens differ, return to Epic’s current guide and leave the step open.
+- CLM-9196 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Select the option offered for the account that fits the agreed goal. Use the screen’s own save control if shown. Leave text, friend requests and other settings alone.
+- CLM-9196 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: If the goal is already selected, keep it and mark the step as checked by you rather than changed.
+- CLM-9196 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Leave and reopen the same page for the same account. Compare the displayed voice option with your choice. If it differs or is unavailable, leave the step open.
+- CLM-9196 rejected: With no account, say what you would look for on the fictional screen. That remains a rehearsal. Reason: The page has no fictional screen. The line sends the reader to something that does not exist.
+- CLM-9196 rejected: In the existing setup checklist or your paper plan, keep only Epic voice, documentation date, and adult-confirmed or open. Pick an account, device or service change as the trigger to check again. Reason: The existing setup checklist is a fixed first-phone list of tick boxes. It has no place to record Epic voice, a document date or an open mark.
+- CLM-9196 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Make a real plan. Pick one person: another adult who shares care of the account, such as a partner or co-parent. Say their name aloud; do not write it down. Pick one time: within the next week. Tell them your plan: “If a setting or the account changes, then we check this voice setting again and tell each other what we see.” Then ask them to say it back to you.
+- CLM-9196 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked.
+- CLM-9196 rejected: One dated setup checklist entry with the scoped choice and an adult-confirmed or open mark. One if-then plan told to a named person at a set time. Reason: Promises a setup checklist entry. The existing checklist cannot take this entry.
+- CLM-9196 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Stop if account authority, PIN, relevant menu or intended choice is unclear. No chat test with strangers, no test purchase and no change to age or account permissions to make the guide fit.
+- CLM-9196 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Keep the category, date and status only. Keep passwords, PINs, identifiers, screenshots and conversation content out of the Academy.
+- CLM-9196 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: What was the goal for voice on the account?
+- CLM-9196 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Who will check it again, and when?
+- CLM-9196 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Official scope and controls for an adult-managed Epic account.
+- CLM-9197 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Choose a new app together
+- CLM-9197 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Decide what it’s for, then try it for a short time or say not yet.
+- CLM-9197 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: An adult leads, for ages 8 to 12
+- CLM-9197 approved for Academy 11-12, adults: Compare two supported ways to watch selected videos and agree to trial or defer with a review date.
+- CLM-9197 approved for Academy 11-12, adults: If someone gets stuck, say ‘Many people find this step hard. What would you look at next?’ Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.
+- CLM-9197 rejected: Use the New-App Decision Builder's purpose prompt. For the fictional family, choose finding a short tutorial, watching a known video, or browsing together. Compare the two options before picking a decision. Reason: The New-App Decision Builder's purpose question offers friends, a hobby, school, or games, audio and video. It does not offer these three choices. 'Compare the two options' also comes before any two options are named.
+- CLM-9197 approved for Academy 11-12, adults: Use the same three choices on paper.
+- CLM-9197 approved for Academy 11-12, adults: Read Google’s current eligibility and location notes. YouTube Kids offers a separate experience with search and content-level controls. Supervised YouTube uses eligible managed accounts and offers YouTube content-level choices. Keep the two modes distinct.
+- CLM-9197 approved for Academy 11-12, adults: Choose a supported mode for a short, reversible, adult-accompanied trial, or decline both for now. In a trial choose a known video or a chosen search setting. Avoid purchases, new permissions and unsupervised changes.
+- CLM-9197 approved for Academy 11-12, adults: If eligibility or controls are unclear, choose defer and return after checking the provider’s help.
+- CLM-9197 approved for Academy 11-12, adults: Set a date to ask whether the mode met the purpose and what was awkward. Stop the trial by returning to the previous routine if the activity or available controls are a poor fit.
+- CLM-9197 approved for Academy 11-12, adults: Keep the purpose category, compared modes, trial or decline choice and review date only. An adult confirms the decision when the family has agreed it.
+- CLM-9197 approved for Academy 11-12, adults: Make a real plan. Pick one person: the other adult or older child who will use the app. Say their name aloud; do not write it down. Pick one time: on the review date you set, at the next family meal or weekend. Tell them your plan: “If the trial does not meet our purpose, then we go back to our old routine and talk about why.” Then ask them to say it back to you.
+- CLM-9197 approved for Academy 11-12, adults: Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked.
+- CLM-9197 approved for Academy 11-12, adults: A family app decision with two compared options, one trial or decline choice and a review date. One if-then plan told to a named person at a set time.
+- CLM-9197 approved for Academy 11-12, adults: Stop at the paper comparison if eligibility, authority or deployment on the intended device is unclear. Use the existing way to meet the purpose where it works.
+- CLM-9197 approved for Academy 11-12, adults: Keep only structured purpose, mode, decision and review date. Do not share names, ages, profiles, watch history or account screenshots.
+- CLM-9197 approved for Academy 11-12, adults: What was the purpose of the app?
+- CLM-9197 approved for Academy 11-12, adults: What would make you stop the trial early?
+- CLM-9197 approved for Academy 11-12, adults: Current YouTube Kids and Supervised YouTube eligibility and controls.
+- CLM-9198 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Take two clues out of a post
+- CLM-9198 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Practise on a made-up post, then check your copy.
+- CLM-9198 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: An adult leads, for ages 8 to 18
+- CLM-9198 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Redact the fictional sample on paper or in a plain-text copy and compare the final copy with the stated sharing purpose.
+- CLM-9198 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: If someone gets stuck, say ‘Many people find this step hard. What would you look at next?’ Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.
+- CLM-9198 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Use this supplied fictional sample on paper or in an offline plain-text editor. Keep its original separate. Caption: We finished the toy boat. Sign in frame: Fictional Workshop C. File panel: Camera location field present.
+- CLM-9198 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Read the three labelled lines aloud and write only the selected words onto a clean sheet.
+- CLM-9198 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: The goal is to show the project. Prepare a new sample copy containing only the caption. Leave out the sign and the file-panel line. Save as a new plain-text file or use a new sheet, with an empty title or a neutral title. Do not cover text with colour or a shape.
+- CLM-9198 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Reopen the actual copy or read the new sheet. Compare it with the sample. Confirm the boat line remains and the sign and file-panel text are absent. For a digital copy, search for ‘Workshop’ and ‘Camera’ to check both strings are absent.
+- CLM-9198 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: For a screen-reader version, read from start to finish and confirm which text remains.
+- CLM-9198 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: State the narrow result out loud: ‘I removed those two lines from this copy and checked the remaining line.’ The file-panel text represents metadata in an exercise. This step cannot check real photo metadata or all information in a real file.
+- CLM-9198 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Keep the optional fictional copy offline or discard it. Practice stops before any sharing.
+- CLM-9198 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Make a real plan. Pick one person: a friend or someone at home who shares pictures. Say their name aloud; do not write it down. Pick one time: before the next time either of you posts a picture. Tell them your plan: "If I share a picture, then I check what the picture and the file details show before I send it." Then ask them to say it back to you.
+- CLM-9198 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked.
+- CLM-9198 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: A separate redacted fictional copy and a spoken or written check of the two details removed. One if-then plan told to a named person at a set time.
+- CLM-9198 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: If the copy still includes a line you meant to remove, make a new copy and check again. If an editor might sync elsewhere, use paper. Keep real photos and files out of this activity.
+- CLM-9198 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Only the supplied invented sample is used. No upload, account access, real coordinates, real images or metadata collected.
+- CLM-9198 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: What did you remove from the copy?
+- CLM-9198 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: What could still be in a real photo that this check cannot see?
+- CLM-9199 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Who can open your shared album?
+- CLM-9199 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Check one Google Photos album on Android and agree to ask before posting.
+- CLM-9199 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: An adult leads, for ages 8 to 18
+- CLM-9199 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Review one supported Android album setting and agree an ask-first rule with an adult commitment.
+- CLM-9199 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: If someone gets stuck, say ‘Many people find this step hard. What would you look at next?’ Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.
+- CLM-9199 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Start with the household agreement’s sharing rule. Agree the purpose and intended audience for a fictional craft photo. Choose an adult promise, such as ‘I ask before posting and check who can open the album.’
+- CLM-9199 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Read the choice aloud or mark it on paper without writing anybody’s information.
+- CLM-9199 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Adult owner only. Use Google Photos on Android and an existing adult-controlled shared album with harmless adult-owned material. The mission never creates an album, adds people, uploads a sample or opens a child photo.
+- CLM-9199 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: If there is no suitable adult-owned album, rehearse the setting on paper and leave the actual review open.
+- CLM-9199 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Open the album, then More, then Sharing. Read whether Link sharing is on and check that the intended member scope makes sense. This is a read-only review. A current link may reach people outside the member list.
+- CLM-9199 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: If the menu differs, stop with ‘open’ and consult the current source.
+- CLM-9199 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Agree an ask-first rule that covers the exact audience, choosing to keep the image private, and what an adult will do if someone asks for a change. Add a review date or a trigger such as a new app or change in audience.
+- CLM-9199 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Keep only the review category, adult-confirmed or open, and the agreed rule category and review date. Before marking, say why turning off an album link leaves earlier copies outside that change.
+- CLM-9199 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Make a real plan. Pick one person: the person who owns the album or the other adult at home. Say their name aloud; do not write it down. Pick one time: at the next family meal or on the review date. Tell them your plan: “If someone wants a photo posted or an album shared, then I ask first and check who can open it.” Then ask them to say it back to you.
+- CLM-9199 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked.
+- CLM-9199 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: One adult-confirmed or open album-setting review and an ask-first rule with an adult promise and a review date. One if-then plan told to a named person at a set time.
+- CLM-9199 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Stop if album ownership, app scope or the audience is uncertain. Use the paper example and preserve the open mark. This mission does not need a live share.
+- CLM-9199 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Keep categories and a date locally or on paper. Keep member names, links, account identifiers and photos out of the Academy.
+- CLM-9199 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Who could open the album?
+- CLM-9199 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: What will the adult do when someone asks for a change?
+- CLM-9199 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Official Google Photos album sharing options for the adult owner on Android.
+- CLM-9200 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Seven days, one small change
+- CLM-9200 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Pick a routine, try it together and decide whether to keep it.
+- CLM-9200 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: An adult leads, for ages 8 to 18
+- CLM-9200 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Try one agreed, reversible routine over seven days and use the planned review to choose whether to keep, adjust or stop it.
+- CLM-9200 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: If someone gets stuck, say ‘Many people find this step hard. What would you look at next?’ Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.
+- CLM-9200 rejected: Start with the Screen-Routine Builder's ordinary activity and purpose. In the family conversation choose one broad change: quiet one nonessential chat, choose the last game start, or put devices in a shared place for a short routine. Reason: The Screen-Routine Builder has no activity or purpose field. Its questions are where a routine would help, the cue, what adults will do and the fallback.
+- CLM-9200 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Use a seven-day paper reminder if a device or account change is unnecessary.
+- CLM-9200 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Choose an exception that preserves necessary contact, work, accessibility or other household needs. If the plan changes notifications, test the ordinary contact route with a willing adult before the quiet period.
+- CLM-9200 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: If that route cannot be confirmed, use a routine that leaves it unchanged.
+- CLM-9200 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Agree a start and seven-day review date, and say out loud how to undo the change. Try it on suitable days. Revert early if it gets in the way of an important activity.
+- CLM-9200 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: At the agreed review, ask aloud what helped and what got in the way. Choose to keep, adjust or stop. If there were too few chances to try it, leave the outcome open.
+- CLM-9200 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Keep only the broad chosen change and review date. The adult can confirm having tried the routine in the household conversation. Keep examples and explanations out of the activity record.
+- CLM-9200 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Make a real plan. Pick one person: the person you share the routine with, such as a parent, a partner or your family group. Say their name aloud; do not write it down. Pick one time: on the review day seven days from the start. Tell them your plan: “If the routine gets in the way of something important, then I undo it and tell you what happened.” Then ask them to say it back to you.
+- CLM-9200 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked.
+- CLM-9200 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: One broad routine choice and its review date, plus a spoken keep, adjust or stop decision after the trial. One if-then plan told to a named person at a set time.
+- CLM-9200 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Restore the previous routine if contact or an accessibility function stops working. If the choice is no longer agreed, end the trial without assigning fault.
+- CLM-9200 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Keep only the broad chosen change and review date. Leave device logs, usage totals, exceptions tied to individuals, notes and child responses out of the record.
+- CLM-9200 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: What broad change did you pick?
+- CLM-9200 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: What helped and what got in the way?
+- CLM-9201 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: One promise from the grown-up
+- CLM-9201 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Choose one thing an adult will do and a date to look at it again.
+- CLM-9201 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: An adult leads, for ages 8 to 18
+- CLM-9201 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Review one adult action and agree a revised adult commitment in the existing family agreement.
+- CLM-9201 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: If someone gets stuck, say ‘Many people find this step hard. What would you look at next?’ Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.
+- CLM-9201 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Open the existing printable family agreement or use a blank sheet. Choose one adult commitment category: quiet alerts, shared charging, or model a stopping point. Ask if this is still useful and give everyone a choice to pass.
+- CLM-9201 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Try it with the sample commitment ‘Adult uses the shared charging spot during dinner.’
+- CLM-9201 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: The adult says what they did and which exception they needed. Ask aloud what made the agreement easier to follow. Avoid naming or recording any child’s statements.
+- CLM-9201 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Choose one realistic adult action and one ordinary exception if needed. For example, the adult keeps an expected work call available and puts the phone back after the call.
+- CLM-9201 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Use the family agreement’s adult commitment line. Keep only the broad commitment and a review date. Share the agreed rule at home only if everyone is comfortable.
+- CLM-9201 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: The adult confirms their own choice in the agreement. If it is still hard to choose, keep the decision open and offer another time to talk.
+- CLM-9201 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Make a real plan. Pick one person: the other adult or an older child in the family. Say their name aloud; do not write it down. Pick one time: at the next family meal this week. Tell them your plan: “If I break our agreement, then I say so and we talk about one change we could make.” Then ask them to say it back to you.
+- CLM-9201 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked.
+- CLM-9201 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: One adult modelling commitment in the existing agreement and a date to review it. One if-then plan told to a named person at a set time.
+- CLM-9201 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Pause if anyone wants to stop, or when a necessary work, care or accessibility exception is unresolved. Leave the current agreement in place until a workable update is agreed.
+- CLM-9201 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Store the broad adult commitment and review date only in the chosen local or paper agreement. Leave child statements, names and incident details out.
+- CLM-9201 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: Which adult commitment did you pick?
+- CLM-9201 approved for Academy 11-12, 13-14, 15-16, 17-18, adults: What exception makes sense?
+- CLM-9205 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Get a project ready to share
+- CLM-9205 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Decide who it’s for and what to leave out.
+- CLM-9205 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18: For adults
+- CLM-9205 approved for Academy adults: Create a release card that connects the intended audience, disclosures and comment decision to a finished project.
+- CLM-9205 approved for Academy adults: If someone gets stuck, say ‘Many people find this step hard. What would you look at next?’ Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.
+- CLM-9205 rejected: Use the supplied paper-folding video description. Say what success looks like for an intended viewer in one line. Reason: No paper-folding video description is supplied anywhere on the page, so the step cannot be done as written.
+- CLM-9205 approved for Academy adults: A viewer can repeat the fold after seeing it once.
+- CLM-9205 approved for Academy adults: Pick offline, private invitees, link-only or public for that audience. Check which of the profile, image, sound, caption or file details add unnecessary information.
+- CLM-9205 approved for Academy adults: Say “two workshop partners, private preview” and describe replacing the paper label with a blank one.
+- CLM-9205 approved for Academy adults: Choose who would handle replies and when, then choose held or off where available. If a channel pretends to be yours, point to the provider’s official report route.
+- CLM-9205 approved for Academy adults: Leave it offline and make comments inapplicable. Say “check the impersonation policy” as the response to a copycat.
+- CLM-9205 approved for Academy adults: Read the fictional card back before calling it complete. If access remains unclear, record “draft stays offline”.
+- CLM-9205 approved for Academy adults: Use four spoken phrases: intended viewer, selected audience, detail removed and reply or report plan.
+- CLM-9205 approved for Academy adults: On another day, rehearse with a fictional recipe card made only for two friends. Name the audience and one detail you would leave out.
+- CLM-9205 approved for Academy adults: Skip this optional practice or say the steps aloud without saving anything.
+- CLM-9205 approved for Academy adults: Make a real plan. Pick one person: a friend or someone at home who will watch the project first. Say their name aloud; do not write it down. Pick one time: before you share it, this week. Tell them your plan: “If I want to share my project, then I pick the audience and take out details I do not need first.” Then ask them to say it back to you.
+- CLM-9205 approved for Academy adults: Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked.
+- CLM-9205 approved for Academy adults: A fictional release card with the project aim, audience, avoidable details, comment handling and an official copycat reporting plan. One if-then plan told to a named person at a set time.
+- CLM-9205 approved for Academy adults: Stop at an offline draft if an audience, disclosure or moderation choice is unresolved. Any live account or personal example is outside this mission.
+- CLM-9205 approved for Academy adults: Use provided descriptions only. Do not upload an image or publish a post. No accounts, real identifiers, contacts or analytics are needed.
+- CLM-9205 approved for Academy adults: Which audience did you pick and why?
+- CLM-9205 approved for Academy adults: Who handles replies when you are busy?
+- CLM-9205 approved for Academy adults: Use the provider’s current visibility guidance for the adult-owned YouTube channel.
+- CLM-9205 approved for Academy adults: Check the controls that actually appear for the chosen audience and video.
+- CLM-9205 approved for Academy adults: Use YouTube’s official channel-report route for suspected misleading impersonation.
+- CLM-9209 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Make a clean copy to share
+- CLM-9209 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Draw a made-up picture, then make a second one without the private part.
+- CLM-9209 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18: For adults
+- CLM-9209 approved for Academy adults: Create an independent sharing copy from an invented sample, preserving the original and documenting the limited checks.
+- CLM-9209 approved for Academy adults: If someone gets stuck, say ‘Many people find this step hard. What would you look at next?’ Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.
+- CLM-9209 approved for Academy adults: In an offline image editor, make a white canvas with a circle on the left and the fictional label ‘Practice Room, 6 pm’ on the right. Save it locally as ‘practice-original.png’.
+- CLM-9209 approved for Academy adults: Use the written sample as a description if you cannot use an image editor. Record that you are rehearsing the edits in text.
+- CLM-9209 approved for Academy adults: Start with a new blank canvas. Redraw only the circle and save as ‘practice-copy.png’. Keep the first file untouched. This exercise needs no import of the original or copy of its layers.
+- CLM-9209 approved for Academy adults: Close and reopen the copy. Check that it displays the circle and that the sample label is absent. Open the original separately and check that the label is still visible.
+- CLM-9209 approved for Academy adults: For the text-only comparison, read the original description and your new description aloud. Say which content changed.
+- CLM-9209 approved for Academy adults: Record whether you reopened both files and what you saw. If an offline inspector can show the exact copy’s location field, note the field you inspected and its result. Otherwise write ‘Location metadata not examined’. Do not treat the exercise as a check of all metadata or file contents.
+- CLM-9209 approved for Academy adults: Make a real plan. Pick one person: a friend or someone at home who shares pictures. Say their name aloud; do not write it down. Pick one time: the next time either of you shares a picture. Tell them your plan: “If I share a picture, then I check the copy I am sending and not just the original.” Then ask them to say it back to you.
+- CLM-9209 approved for Academy adults: Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked.
+- CLM-9209 approved for Academy adults: A local PNG copy plus a note of the visible checks and the status of the location metadata field. A text-only rehearsal produces a draft description and an explicit record that no files were tested. One if-then plan told to a named person at a set time.
+- CLM-9209 approved for Academy adults: Stop the image task if PNG creation or reopening is unavailable, either file cannot be read, or you are unsure which file is the copy. Use the written rehearsal and keep any unexamined fields unknown.
+- CLM-9209 approved for Academy adults: Work on the invented drawing only. Keep both files local. No photos of people, incident material, real locations, uploads or sharing links are needed.
+- CLM-9209 approved for Academy adults: What was different between the original and the copy?
+- CLM-9209 approved for Academy adults: What did you not check?
+- CLM-9210 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Choose who can open it
+- CLM-9210 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Make a card for a made-up album and plan one thing to check.
+- CLM-9210 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18: For adults
+- CLM-9210 approved for Academy adults: Record the intended audience, predicted sharing scope and a next check for one chosen fictional item.
+- CLM-9210 approved for Academy adults: If someone gets stuck, say ‘Many people find this step hard. What would you look at next?’ Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.
+- CLM-9210 approved for Academy adults: Choose the invented ‘Project album’ or ‘Practice worksheet’. State why it is being shared and choose a named viewer or a broader audience if the purpose calls for it.
+- CLM-9210 approved for Academy adults: Pick the exercise setting: public, anyone with the link or named recipients. Say what you expect a forwarded link to do and why.
+- CLM-9210 approved for Academy adults: Write one selected audience or invitation to check later. Example: ‘Owner to check whether Viewer A is the only invited role and whether a link is enabled’. Mark the result ‘preview only’.
+- CLM-9210 approved for Academy adults: If the sharing mode is unclear, write ‘Access unclear’ and use the provider’s official help to identify the relevant setting. No sign-in is needed for the exercise.
+- CLM-9210 approved for Academy adults: Make a real plan. Pick one person: the person who owns the album, or the friend you share with. Say their name aloud; do not write it down. Pick one time: the next time you share an album. Tell them your plan: “If I share an album, then I check who can open it and whether a link is on before I send it.” Then ask them to say it back to you.
+- CLM-9210 approved for Academy adults: Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked.
+- CLM-9210 approved for Academy adults: One private permission card with purpose, intended audience, predicted scope, unknown and next check. One if-then plan told to a named person at a set time.
+- CLM-9210 approved for Academy adults: Stop when the card records a next check. Leave real permissions unchanged and skip any screen that asks for a live link or account details.
+- CLM-9210 approved for Academy adults: Use viewer roles only. No invitation, revocation, real link, recipient details or upload.
+- CLM-9210 approved for Academy adults: Who did you want to see the album?
+- CLM-9210 approved for Academy adults: What could a forwarded link change?

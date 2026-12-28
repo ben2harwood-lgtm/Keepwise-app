@@ -118,7 +118,7 @@ describe("dashboard row (w3-learn)", () => {
     expect(closed).not.toMatch(banned);
     vi.stubEnv("LAUNCH_ALL", "1");
     const open = text(renderToStaticMarkup(<Glance map={map} viewer={null} today={day} />));
-    expect(open).toContain("Suggested next lesson Who sees where you are Ages 11 to 12 · about 10 min");
+    expect(open).toContain("Suggested next lesson Who sees where you are Ages 11 to 12 · about 9 min");
     expect(open).toContain(LESSON_REASONS.programme);
     expect(open).toContain("Look closer Practise pausing before you tap or pay");
     expect(open).not.toMatch(banned);
@@ -140,6 +140,7 @@ describe("look closer rounds", () => {
       expect(activity.pillar).toBe("spot");
       expect(activity.practice).toContain(card.step);
       expect(card.step.options.some(o => o.outcome === "next")).toBe(true);
+      expect(card.step.lead ?? "").not.toMatch(/last activity/);
     }
     expect(CARD_TRACKS.map(t => t.id)).not.toContain("adults");
     expect(cardsFor("17-18").every(c => c.track === "17-18")).toBe(true);
@@ -155,8 +156,13 @@ describe("look closer rounds", () => {
 
   it("frames the practice as slowing down and checking the source, and stores nothing", () => {
     const html = text(renderToStaticMarkup(<LookCloser />));
-    expect(html).toContain("Card 1 of 3");
-    expect(html).toContain("All ages");
+    // Cards belong to one age group, so none is dealt until an age is picked.
+    expect(html).not.toContain("Card 1 of");
+    expect(html).not.toContain("All ages");
+    for (const track of CARD_TRACKS) {
+      expect(html).toContain(track.name);
+      expect(cardsFor(track.id).every(card => card.track === track.id)).toBe(true);
+    }
     const page = readFileSync("app/library/academy/look-closer/page.tsx", "utf8");
     expect(page).toContain("approved(\"w3-learn\")");
     expect(page).toContain("check where it came from");

@@ -151,7 +151,7 @@ describe("academy tracks", () => {
     expect(bank.options.filter((o) => o.outcome === "next").map((o) => o.label)).toEqual(checks);
 
     const paper = renderToStaticMarkup(createElement(PaperActivity, { title: activity.title, steps }));
-    const answers = paper.split("Answers</h3>")[1];
+    const answers = paper.split("Answers</h3>")[1].split("If you chose something else</h3>")[0];
     for (const check of checks) expect(answers).toContain(check);
   });
 
@@ -168,9 +168,23 @@ describe("academy tracks", () => {
     ]);
 
     const paper = renderToStaticMarkup(createElement(PaperActivity, { title: activity.title, steps }));
-    const answers = paper.split("Answers</h3>")[1];
+    const answers = paper.split("Answers</h3>")[1].split("If you chose something else</h3>")[0];
     expect(answers).toContain(backup);
     expect(answers).toContain("if you both want it. Check what they could see or reset, and talk about it.");
+  });
+
+  it.each([
+    ["17-18", "payment-apps", "Dana’s request", /then pay it/],
+    ["17-18", "tickets", "A friend of a friend", /first, then pay/],
+    ["17-18", "new-bank-details", "Your driving instructor", /^Pay the new account/],
+    ["17-18", "money-back-offer", "A message inside your bank app", /then add the confirmation in the app/],
+    ["adults", "changed-payment-details", "The choir’s new account", /^Pay the new account/],
+    ["adults", "money-back-and-routes", "Your bank says no", /send your complaint there/],
+  ])("%s/%s ends on a genuine case where checking then accepting is the only right answer", (band, id, title, accept) => {
+    const last = findActivity(band, id)!.activity.practice.filter((s) => s.kind === "choice").at(-1);
+    if (last?.kind !== "choice") throw new Error(`Missing genuine case in ${id}`);
+    expect(last.title).toBe(title);
+    expect(last.options.filter((o) => o.outcome === "next").map((o) => o.label)).toEqual([expect.stringMatching(accept)]);
   });
 
   it("changes the email password with the provider before saving it in the manager", () => {
@@ -219,7 +233,9 @@ describe("academy tracks", () => {
     expect(steps.find((s) => s.kind === "say")?.example.join(" ")).not.toMatch(/screenshot|here’s a copy/i);
 
     const paper = renderToStaticMarkup(createElement(PaperActivity, { title: activity.title, steps }));
-    const [questions, answers] = paper.split("Answers</h3>");
+    const [questions, key] = paper.split("Answers</h3>");
+    const [answers, otherAnswers] = key.split("If you chose something else</h3>");
+    expect(otherAnswers).toContain("Don’t save or share the picture. Tell a grown-up what happened instead.");
     for (const text of [questions, stepSpeech(chat, false)]) {
       expect(text).toMatch(/Don’t keep, save or forward J’s picture.*Take a screenshot/s);
     }
@@ -250,6 +266,26 @@ describe("academy tracks", () => {
     expect(example).not.toMatch(/bank|own account/i);
   });
 
+  it.each([
+    ["13-14", "ad-or-opinion", "An ad that says so", /^Buy it/],
+    ["13-14", "read-the-address", "One that checks out", /^Open it/],
+    ["13-14", "going-live", "Friday’s song", /^Go live/],
+    ["15-16", "easy-money", "The Saturday job", /take the job/],
+    ["15-16", "buying-and-selling", "A buyer in a hurry", /^Say yes/],
+    ["15-16", "scan-before-you-open", "A sticker on the café table", /use it if they say yes/],
+  ])("%s %s accepts something genuine after a check, so always refusing fails", (band, id, title, accept) => {
+    const step = findActivity(band, id)!.activity.practice.find((s) => s.title === title);
+    if (step?.kind !== "choice") throw new Error(`Missing genuine case in ${id}`);
+    expect(step.options.filter((o) => o.outcome === "next").map((o) => o.label)).toEqual([expect.stringMatching(accept)]);
+  });
+
+  it("treats paying first as the stop sign, whether or not the company is listed", () => {
+    const post = findActivity("15-16", "easy-money")!.activity.practice[0];
+    if (post.kind !== "choice") throw new Error("Missing job post choice");
+    expect(post.options.find((o) => o.outcome === "next")?.label).toMatch(/fee before you start is the stop sign/);
+    expect(post.options.find((o) => o.label.includes("Companies House"))?.outcome).toBe("retry");
+  });
+
   it("keeps to the copy rules and the topics cleared before the safeguarding review", () => {
     const banned = /\b(safe|safely|protected|guarantee[ds]?|coach|better than|detects?|deepfake detector|AI companions?|grooming|sextortion|nudes?|self-harm|radicali[sz]|pornography)\b/i;
     for (const t of TRACKS) for (const a of t.activities) {
@@ -271,4 +307,14 @@ describe("academy tracks", () => {
       else expect(existsSync(`app${href}/page.tsx`), href).toBe(true);
     }
   });
+});
+
+it("leaves out of the paper version the line that points below the practice round", async () => {
+  const { renderToStaticMarkup } = await import("react-dom/server");
+  const { PaperActivity } = await import("../../components/academy/PaperActivity");
+  for (const { activities } of TRACKS) for (const { title, practice } of activities) {
+    const html = renderToStaticMarkup(PaperActivity({ title, steps: practice }));
+    expect(html, title).not.toContain("below this practice round");
+    expect(html, title).toContain("Your mission: ");
+  }
 });

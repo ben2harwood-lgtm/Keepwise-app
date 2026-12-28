@@ -10,6 +10,11 @@ import { ACADEMY_SLICE } from "../../lib/academy/progress";
 import { requireLibraryAccess } from "../../lib/guard";
 
 vi.mock("../../lib/guard", () => ({ requireLibraryAccess: vi.fn() }));
+// Every lesson is open here; tests/academy/open.test.tsx covers opening a few at a time.
+vi.mock("../../lib/academy/open-tracks", async () => {
+  const { TRACKS } = await import("../../lib/academy/tracks");
+  return { openTracks: () => TRACKS };
+});
 const done: Record<string, string> = {};
 vi.mock("../../lib/member/browser", () => ({
   useMember: () => ({
