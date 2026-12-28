@@ -17,6 +17,9 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     private var lastShareRequest = Date.distantPast
     let rules = StoreRulesPlugin()
     private var urlObserver: NSKeyValueObservation?
+    /// N6: sits in front of Capacitor's navigation delegate to see failed or stalled loads of the site.
+    private let siteLoads = SiteLoadWatch()
+    private var siteWait = 0
     private var loadingObserver: NSKeyValueObservation?
     private var readyPoll: Timer?
     /// A picture was dropped because the app went into the background; say so when it comes back.
@@ -48,6 +51,19 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         pathMonitor.start(queue: DispatchQueue.global(qos: .utility))
         online = pathMonitor.currentPath.status != .unsatisfied
         rules.resume()
+        // N6: a main-frame load of the site that fails, or draws nothing within 8 seconds, shows the bundled Home
+        // with its offline note instead of a blank page.
+        siteLoads.inner = webView?.navigationDelegate
+        webView?.navigationDelegate = siteLoads
+        siteLoads.started = { [weak self] view in self?.siteLoadStarted(view) }
+        siteLoads.committed = { [weak self] _ in self?.siteWait += 1 }
+        siteLoads.failed = { [weak self] view, error in
+            guard let self else { return }
+            self.siteWait += 1
+            if SiteUnreachable.showsNote(error: error, url: SiteUnreachable.failingURL(error) ?? view.url) {
+                self.loadHomeNote(view, SiteUnreachable.note)
+            }
+        }
         // Redirects and in-document history changes can bypass the action delegate.
         urlObserver = webView?.observe(\.url, options: [.new]) { [weak self] view, _ in
             self?.rules.checkVisiblePage(view)
@@ -211,6 +227,19 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         failedWhileAway = true
     }
 
+    /// N6: a new main-frame load. If it is the site and nothing is drawn (committed) within 8 seconds, show the note.
+    private func siteLoadStarted(_ view: WKWebView) {
+        siteWait += 1
+        guard SiteUnreachable.isSite(view.url) else { return }
+        let wait = siteWait
+        DispatchQueue.main.asyncAfter(deadline: .now() + SiteUnreachable.firstPaintTimeout) { [weak self, weak view] in
+            guard let self, let view, self.siteWait == wait else { return }
+            self.siteWait += 1
+            view.stopLoading()
+            self.loadHomeNote(view, SiteUnreachable.note)
+        }
+    }
+
     /// The bundled home screen with one of its notes showing (#offline-share, #share-failed), instead of an error
     /// page holding what was shared.
     private func loadHomeNote(_ webView: WKWebView, _ note: String) {
@@ -221,6 +250,70 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         // A lock screen queued on return (App.swift resumes before this) must not overwrite the note.
         rules.supersedeQueuedLock()
         webView.load(URLRequest(url: target))
+    }
+}
+
+/// N6: when the site can't be reached. Pure logic, unit-tested (AppTests).
+enum SiteUnreachable {
+    static let note = "site-unreachable"
+    static let firstPaintTimeout: TimeInterval = 8
+
+    /// A KeepWise site address (not the app's own bundled pages, nor another site).
+    static func isSite(_ url: URL?) -> Bool {
+        guard let url, url.scheme == "https", var host = url.host?.lowercased() else { return false }
+        if host.hasSuffix(".") { host.removeLast() }
+        return StoreRules.keepwiseHosts.contains(host)
+    }
+
+    static func failingURL(_ error: Error) -> URL? {
+        (error as NSError).userInfo[NSURLErrorFailingURLErrorKey] as? URL
+    }
+
+    /// A failed main-frame load of the site, other than one the app or the page cancelled (the household lock and the
+    /// buying rules cancel loads; a new navigation interrupts the old one).
+    static func showsNote(error: Error, url: URL?) -> Bool {
+        let e = error as NSError
+        if e.domain == NSURLErrorDomain && e.code == NSURLErrorCancelled { return false }
+        // WebKitErrorFrameLoadInterruptedByPolicyChange (102) and a load handled by a plug-in (204).
+        if e.domain == "WebKitErrorDomain" && (e.code == 102 || e.code == 204) { return false }
+        return isSite(url)
+    }
+}
+
+/// N6: passes every navigation call on to Capacitor's own delegate, and reports main-frame starts, commits and
+/// failures. Anything it doesn't implement goes straight to Capacitor's delegate.
+final class SiteLoadWatch: NSObject, WKNavigationDelegate {
+    weak var inner: WKNavigationDelegate?
+    var started: ((WKWebView) -> Void)?
+    var committed: ((WKWebView) -> Void)?
+    var failed: ((WKWebView, Error) -> Void)?
+
+    override func responds(to aSelector: Selector!) -> Bool {
+        super.responds(to: aSelector) || (inner?.responds(to: aSelector) ?? false)
+    }
+
+    override func forwardingTarget(for aSelector: Selector!) -> Any? {
+        inner?.responds(to: aSelector) == true ? inner : nil
+    }
+
+    func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
+        inner?.webView?(webView, didStartProvisionalNavigation: navigation)
+        started?(webView)
+    }
+
+    func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
+        inner?.webView?(webView, didCommit: navigation)
+        committed?(webView)
+    }
+
+    func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
+        inner?.webView?(webView, didFail: navigation, withError: error)
+        failed?(webView, error)
+    }
+
+    func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
+        inner?.webView?(webView, didFailProvisionalNavigation: navigation, withError: error)
+        failed?(webView, error)
     }
 }
 

@@ -238,3 +238,70 @@ test("A4: returning to the home asks again, so a plan removed by sign-out turns 
   await new Promise(resolve => setImmediate(resolve));
   assert.equal(link.href, undefined);
 });
+
+test("N6: when the site can't be reached, Home opens with the approved offline note, even with a connection", () => {
+  const listeners = {};
+  const elements = {};
+  const replaced = [];
+  const context = vm.createContext({
+    navigator: { onLine: true }, location: { hash: "#site-unreachable", pathname: "/index.html" },
+    localStorage: { getItem: () => null }, scrollTo() {},
+    history: { replaceState(_, __, path) { replaced.push(path); context.location.hash = ""; } },
+    addEventListener(name, fn) { (listeners[name] ??= []).push(fn); },
+    document: {
+      getElementById(id) { return elements[id] ??= { addEventListener() {}, textContent: "approved" }; },
+      querySelectorAll() { return []; },
+    },
+  });
+  context.window = context;
+  for (const file of ["site.js", "logic.js", "app.js"]) vm.runInContext(read(file), context);
+  const note = elements["offline-note"];
+  assert.equal(note.hidden, false);
+  // Until CLM-418-001 is approved, the note keeps its own approved words.
+  assert.equal(note.textContent, "approved");
+  assert.deepEqual(replaced, ["/index.html"]);
+  // It stays up while the page is open, whatever the connection does.
+  for (const event of ["online", "pageshow", "offline", "online"]) listeners[event].forEach(fn => fn());
+  assert.equal(note.hidden, false);
+});
+
+test("N6: the site-unreachable line is registered, pending, and stays off until Ben approves it", () => {
+  const app = read("app.js");
+  const { claims } = JSON.parse(readFileSync(new URL("../../content/claims/register.json", import.meta.url), "utf8"));
+  const claim = claims.find(c => c.id === "CLM-418-001");
+  assert.ok(claim);
+  assert.deepEqual(claim.sources, ["mobile/www/app.js"]);
+  const wording = app.match(/var SITE_UNREACHABLE_NOTE = `([^`$\\]*)`;/)[1];
+  assert.equal(wording, claim.wording, "the shipped words are the registered words");
+  const approved = app.match(/var SITE_UNREACHABLE_APPROVED = (true|false);/)[1];
+  assert.equal(approved, String(claim.status === "approved"), "flip the flag only once the claim is approved");
+  assert.match(app, /if \(SITE_UNREACHABLE_APPROVED\) document\.getElementById\("offline-note"\)\.textContent = SITE_UNREACHABLE_NOTE;/);
+  assert.equal(app.match(/SITE_UNREACHABLE_NOTE/g).length, 2, "declared once and used once, behind its flag");
+  // The new words are nowhere in the bundled pages themselves.
+  assert.ok(!home.includes("can't be reached"));
+});
+
+test("N6: a failed or stalled main-frame load of the site opens Home with #site-unreachable, on both platforms", () => {
+  const src = path => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+  const bridge = src("ios/App/App/KeepWiseBridge.swift");
+  // iOS: in front of Capacitor's delegate, which still gets every call.
+  assert.match(bridge, /siteLoads\.inner = webView\?\.navigationDelegate\s*webView\?\.navigationDelegate = siteLoads/);
+  assert.match(bridge, /func webView\(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error\) \{\s*inner\?\.webView\?\(webView, didFailProvisionalNavigation: navigation, withError: error\)\s*failed\?\(webView, error\)/);
+  assert.match(bridge, /func webView\(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error\) \{\s*inner\?\.webView\?\(webView, didFail: navigation, withError: error\)\s*failed\?\(webView, error\)/);
+  assert.match(bridge, /override func forwardingTarget\(for aSelector: Selector!\) -> Any\? \{\s*inner\?\.responds\(to: aSelector\) == true \? inner : nil/);
+  // Cancelled loads (the household lock and the buying rules cancel some) never count; only the site does.
+  assert.match(bridge, /if e\.domain == NSURLErrorDomain && e\.code == NSURLErrorCancelled \{ return false \}/);
+  assert.match(bridge, /static let firstPaintTimeout: TimeInterval = 8/);
+  assert.match(bridge, /guard let self, let view, self\.siteWait == wait else \{ return \}[\s\S]*?self\.loadHomeNote\(view, SiteUnreachable\.note\)/);
+  assert.match(bridge, /siteLoads\.committed = \{ \[weak self\] _ in self\?\.siteWait \+= 1 \}/);
+  assert.match(bridge, /static let note = "site-unreachable"/);
+  // Android: onReceivedError for the main frame, and nothing drawn (onPageCommitVisible) within 8 seconds.
+  const main = src("android/app/src/main/java/uk/keepwise/app/MainActivity.java");
+  assert.match(main, /public void onReceivedError\(WebView view, WebResourceRequest request, WebResourceError error\) \{\s*super\.onReceivedError\(view, request, error\);\s*if \(request\.isForMainFrame\(\) && rules != null\) rules\.siteFailed\(request\.getUrl\(\)\.toString\(\)\);/);
+  const plugin = src("android/app/src/main/java/uk/keepwise/app/StoreRulesPlugin.java");
+  assert.match(plugin, /void siteFailed\(String url\) \{\s*if \(!StoreRules\.isSite\(url\)\) return;\s*siteWait\+\+;\s*\(\(MainActivity\) getActivity\(\)\)\.showHomeNote\("site-unreachable"\);/);
+  assert.match(plugin, /void pageStarted\(String url\) \{\s*watchSiteLoad\(url\);/);
+  assert.match(plugin, /if \(wait != siteWait\) return;[\s\S]*?showHomeNote\("site-unreachable"\);\s*\}, StoreRules\.FIRST_PAINT_TIMEOUT_MS\);/);
+  assert.match(plugin.split("void pageCommitVisible(String url) {")[1].split("\n    }\n")[0], /siteWait\+\+;/);
+  assert.match(src("android/app/src/main/java/uk/keepwise/app/StoreRules.java"), /static final long FIRST_PAINT_TIMEOUT_MS = 8_000;/);
+});

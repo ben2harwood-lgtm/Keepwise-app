@@ -285,6 +285,7 @@ public class StoreRulesPlugin extends Plugin {
             view().clearHistory();
         }
         leavingBlocked = false;
+        siteWait++;
         if (widgetPageArrived(url)) return;
         if (!coveredUntilDrawn || widgetPage != null) return;
         // The locked page itself redrawing: still covered.
@@ -313,7 +314,30 @@ public class StoreRulesPlugin extends Plugin {
     // J01-2: the page last drawn (onPageCommitVisible), until another document starts loading.
     private String drawnDocument;
 
+    // N6: bumped by each new page and each drawn one, so only the newest load of the site can time out.
+    private int siteWait;
+
+    /** N6: a main-frame load of the site failed: the bundled Home with its offline note, not an error page. */
+    void siteFailed(String url) {
+        if (!StoreRules.isSite(url)) return;
+        siteWait++;
+        ((MainActivity) getActivity()).showHomeNote("site-unreachable");
+    }
+
+    /** N6: a load of the site that draws nothing (pageCommitVisible) within 8 seconds gets the same note. */
+    private void watchSiteLoad(String url) {
+        int wait = ++siteWait;
+        if (!StoreRules.isSite(url)) return;
+        view().postDelayed(() -> {
+            if (wait != siteWait) return;
+            siteWait++;
+            view().stopLoading();
+            ((MainActivity) getActivity()).showHomeNote("site-unreachable");
+        }, StoreRules.FIRST_PAINT_TIMEOUT_MS);
+    }
+
     void pageStarted(String url) {
+        watchSiteLoad(url);
         drawnDocument = null;
         if (prompt != null) cancelPrompt();
         if (shareNavigation && !local("lock.html").equals(url)) shareNavigation = false;

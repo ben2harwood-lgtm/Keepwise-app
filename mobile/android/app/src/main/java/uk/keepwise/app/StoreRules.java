@@ -16,6 +16,24 @@ final class StoreRules {
 
     private StoreRules() {}
 
+    /** N6: how long a load of the site may go without drawing anything before the bundled Home's note shows. */
+    static final long FIRST_PAINT_TIMEOUT_MS = 8_000;
+
+    /** N6: a KeepWise site address over https (not the app's own bundled pages, nor another site). */
+    static boolean isSite(String url) {
+        if (url == null) return false;
+        try {
+            URI uri = new URI(url.trim());
+            if (!"https".equalsIgnoreCase(uri.getScheme()) || uri.getHost() == null) return false;
+            String host = uri.getHost().toLowerCase(Locale.ROOT);
+            if (host.endsWith(".")) host = host.substring(0, host.length() - 1);
+            for (String h : KEEPWISE_HOSTS) if (host.equals(h)) return true;
+            return false;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
     static boolean isBlocked(String url) {
         if (url == null) return false;
         URI uri;

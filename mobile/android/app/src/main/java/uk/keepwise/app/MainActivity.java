@@ -11,6 +11,7 @@ import android.os.Bundle;
 import android.os.CancellationSignal;
 import android.os.SystemClock;
 import android.webkit.CookieManager;
+import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -99,6 +100,13 @@ public class MainActivity extends BridgeActivity {
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 if (!request.isForMainFrame()) return rules == null || rules.refuseSubFrame(request.getUrl().toString());
                 return super.shouldOverrideUrlLoading(view, request);
+            }
+
+            // N6: the site couldn't be reached for the page itself: the bundled Home's offline note instead.
+            @Override
+            public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
+                super.onReceivedError(view, request, error);
+                if (request.isForMainFrame() && rules != null) rules.siteFailed(request.getUrl().toString());
             }
 
             @Override
@@ -402,8 +410,9 @@ public class MainActivity extends BridgeActivity {
         webView.loadUrl(ShareImage.checkUrl(site));
     }
 
-    /** The bundled home screen with one of its notes showing (#offline-share, #share-failed, #checker-soon). */
-    private void showHomeNote(String note) {
+    /** The bundled home screen with one of its notes showing (#offline-share, #share-failed, #checker-soon, and
+     * N6's #site-unreachable). */
+    void showHomeNote(String note) {
         if (bridge == null || isFinishing()) return;
         int generation = reads.shareGeneration;
         if (rules != null) rules.openingShare();

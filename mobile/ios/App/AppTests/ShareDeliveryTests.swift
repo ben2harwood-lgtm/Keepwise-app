@@ -203,6 +203,24 @@ final class CheckerPageTests: XCTestCase {
         XCTAssertFalse(StoreRules.isBlocked(URL(string: "https://keepwise.uk/library/check")))
     }
 
+    /// N6: only a real failure to reach the KeepWise site shows the note; cancelled loads and other sites don't.
+    func testSiteUnreachable() {
+        let site = URL(string: "https://keepwise.uk/library")
+        let offline = NSError(domain: NSURLErrorDomain, code: NSURLErrorNotConnectedToInternet)
+        XCTAssertTrue(SiteUnreachable.showsNote(error: offline, url: site))
+        XCTAssertTrue(SiteUnreachable.showsNote(error: NSError(domain: NSURLErrorDomain, code: NSURLErrorTimedOut),
+                                                url: URL(string: "https://www.keepwise.uk./guides")))
+        XCTAssertFalse(SiteUnreachable.showsNote(error: NSError(domain: NSURLErrorDomain, code: NSURLErrorCancelled), url: site))
+        XCTAssertFalse(SiteUnreachable.showsNote(error: NSError(domain: "WebKitErrorDomain", code: 102), url: site))
+        XCTAssertFalse(SiteUnreachable.showsNote(error: offline, url: URL(string: "https://example.com/")))
+        XCTAssertFalse(SiteUnreachable.showsNote(error: offline, url: URL(string: "capacitor://localhost/index.html")))
+        XCTAssertFalse(SiteUnreachable.showsNote(error: offline, url: nil))
+        let failing = NSError(domain: NSURLErrorDomain, code: NSURLErrorCannotFindHost,
+                              userInfo: [NSURLErrorFailingURLErrorKey: site!])
+        XCTAssertEqual(SiteUnreachable.failingURL(failing), site)
+        XCTAssertEqual(SiteUnreachable.firstPaintTimeout, 8)
+    }
+
     /// J01-7: the addresses history.pushState can show without a load, as the address observer sees them.
     func testPushStateToPricingIsBlocked() {
         for address in ["https://keepwise.uk/pricing", "https://keepwise.uk/pricing?plan=family#top",

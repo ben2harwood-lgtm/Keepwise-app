@@ -14,9 +14,14 @@
   function offlineOk(a) { return planOffline && planSaved && a.hasAttribute("data-offline-plan"); }
   document.querySelectorAll("[data-account]").forEach(function (item) { item.hidden = !accounts; });
   var siteLinks = document.querySelectorAll("[data-site]");
+  // N6: the app opened Home because the site couldn't be reached (#site-unreachable). The note stays up even with a
+  // connection. Its own line (CLM-418-001) is shown only once approved; until then the approved offline note shows.
+  var SITE_UNREACHABLE_APPROVED = false;
+  var SITE_UNREACHABLE_NOTE = `KeepWise can't be reached right now. Check your connection, or try again later. If money or a child is at risk, use the routes under "Something happening now?".`;
+  var unreachable = false;
   function updateConnection() {
     var connected = online();
-    document.getElementById("offline-note").hidden = connected;
+    document.getElementById("offline-note").hidden = connected && !unreachable;
     siteLinks.forEach(function (a) {
       var url = (connected || offlineOk(a)) && logic.siteUrl(site, a.getAttribute("data-site"));
       if (url) a.setAttribute("href", url);
@@ -71,6 +76,17 @@
   }
   window.addEventListener("hashchange", showShareNote);
   showShareNote();
+
+  function showUnreachable() {
+    if (window.location.hash !== "#site-unreachable") return;
+    unreachable = true;
+    if (SITE_UNREACHABLE_APPROVED) document.getElementById("offline-note").textContent = SITE_UNREACHABLE_NOTE;
+    updateConnection();
+    history.replaceState(null, "", window.location.pathname);
+    if (typeof window.scrollTo === "function") window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", showUnreachable);
+  showUnreachable();
 
   if (!document.getElementById("check-form")) return;
   var checkerLive = window.KW_CHECKER_LIVE === true;

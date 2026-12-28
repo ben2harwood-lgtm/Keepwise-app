@@ -89,4 +89,16 @@ public class StoreRulesTest {
         }
         assertFalse(StoreRules.isBlocked("https://keepwise.uk/library?from=pricing"));
     }
+
+    /** N6: only the KeepWise site over https counts as a site load. */
+    @Test
+    public void siteLoadsAreOnlyKeepWisePagesOverHttps() {
+        assertTrue(StoreRules.isSite("https://keepwise.uk/library"));
+        assertTrue(StoreRules.isSite("https://WWW.keepwise.uk./guides"));
+        assertFalse(StoreRules.isSite("http://keepwise.uk/library"));
+        assertFalse(StoreRules.isSite("https://example.com/"));
+        assertFalse(StoreRules.isSite("https://localhost/index.html"));
+        assertFalse(StoreRules.isSite("not a url"));
+        assertFalse(StoreRules.isSite(null));
+    }
 }
