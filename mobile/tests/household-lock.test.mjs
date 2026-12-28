@@ -172,7 +172,7 @@ test("Android: a share that only changes the #fragment never leaves the web view
   assert.match(source("android/app/src/main/java/uk/keepwise/app/HouseholdLock.java"),
     /return navigating && lockedHere && sinceStart >= 0 && sinceStart < 2_000;/);
   // J01-2: stays covered until the share's page is drawn, never lifted on a timer.
-  assert.match(resume, /- shareAt\)\) \{\s*(\/\/[^\n]*\n\s*)*coverUntilDrawn\(\);\s*return;/);
+  assert.match(resume, /- shareAt\)\) \{\s*(\/\/[^\n]*\n\s*)*coverUntilDrawn\(\);\s*\/\/ When merged with PR 414: its acceptPickedSave\(\) goes here, between coverUntilDrawn\(\) and the return\.\s*return;/);
   assert.doesNotMatch(resume, /postDelayed/);
   assert.match(plugin, /private boolean lockedHere\(\) \{\s*return HouseholdLock\.requiresUnlock\(view\(\)\.getUrl\(\)\) && !session\.unlocked && enabled\(\);/);
   const history = body(plugin, "void checkHistory(");
@@ -194,9 +194,26 @@ test("Android (J09-4): a page replacing a locked one shows only once drawn, neve
   const cover = body(plugin, "private void coverUntilDrawn()");
   assert.match(cover, /postDelayed\(\(\) -> \{\s*if \(draw == drawWait && coveredUntilDrawn\) openSafeHome\(\);\s*\}/);
   assert.doesNotMatch(cover, /showUnlessLocked|setVisibility\(View\.VISIBLE\)|coveredUntilDrawn = false/);
-  const safe = body(plugin, "private void openSafeHome()");
+  const safe = body(plugin, "private void openSafeHome(int attempt)");
   assert.match(safe, /coveredUntilDrawn = true;[\s\S]*setVisibility\(View\.INVISIBLE\);\s*view\(\)\.loadUrl\(local\("index\.html"\)\);/);
-  assert.doesNotMatch(safe, /postDelayed|View\.VISIBLE/);
+  assert.doesNotMatch(safe, /View\.VISIBLE|coveredUntilDrawn = false/);
+  // Home not drawn after 10 s: loaded once more; still not drawn, the native screen. Never uncovered on a timer.
+  assert.match(safe, /postDelayed\(\(\) -> \{\s*if \(wait != safeHomeWait \|\| !coveredUntilDrawn\) return;\s*if \(attempt < 2\) openSafeHome\(attempt \+ 1\);\s*else showSafeScreen\(\);\s*\}, 10_000\);/);
+  // The native screen uses only the app's existing words: its name, Try again and Who to contact.
+  const screen = body(plugin, "private void showSafeScreen()");
+  assert.deepEqual([...screen.matchAll(/R\.string\.(\w+)/g)].map(m => m[1]), ["app_name", "try_again", "widget_contact"]);
+  assert.doesNotMatch(screen, /\.text\("|\.button\("/);
+  assert.match(screen, /hideSafeScreen\(\);\s*openSafeHome\(1\);/);
+  assert.match(screen, /new Intent\(activity, EmergencyActivity\.class\)/);
+  const strings = source("android/app/src/main/res/values/strings.xml");
+  assert.match(strings, /<string name="try_again">Try again<\/string>/);
+  assert.ok(source("www/lock.js").includes("Still locked. Try again."));
+  // Drawn at last (or a newer cover): the wait ends and the native screen goes.
+  assert.match(drawn, /coveredUntilDrawn = false;\s*drawWait\+\+;\s*safeHomeWait\+\+;\s*hideSafeScreen\(\);/);
+  assert.match(cover, /safeHomeWait\+\+;/);
+  // A widget's page that has arrived ends any cover, and emergency help drops a widget's page still on its way.
+  assert.match(body(plugin, "private boolean widgetPageArrived("), /widgetFrom = null;\s*(\/\/[^\n]*\n\s*)*coveredUntilDrawn = false;/);
+  assert.match(body(plugin, "public void openEmergency("), /widgetPage = null;\s*widgetFrom = null;[\s\S]*loadUrl\(getBridge\(\)\.getLocalUrl\(\) \+ "\/emergency\.html"\)/);
   assert.match(source("android/app/src/main/java/uk/keepwise/app/MainActivity.java"),
     /public void onPageCommitVisible\(WebView view, String url\) \{\s*super\.onPageCommitVisible\(view, url\);\s*rules\.pageCommitVisible\(url\);/);
 });

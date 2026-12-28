@@ -12,6 +12,7 @@ import android.os.Build;
 import android.os.CancellationSignal;
 import android.os.SystemClock;
 import android.view.View;
+import android.view.ViewGroup;
 import android.webkit.WebView;
 import androidx.activity.result.ActivityResult;
 import com.getcapacitor.JSObject;
@@ -105,6 +106,9 @@ public class StoreRulesPlugin extends Plugin {
             call.resolve();
             // J01-3: a reminder tap still waiting for a page must not replace emergency help.
             ReminderTaps.superseded();
+            // Nor may a widget's page still on its way (or its own check) replace it.
+            widgetPage = null;
+            widgetFrom = null;
             // Help replaces the page: a queued lock screen must not overwrite emergency help or keep it hidden.
             supersedeQueuedLock();
             getBridge().getWebView().loadUrl(getBridge().getLocalUrl() + "/emergency.html");
@@ -179,6 +183,7 @@ public class StoreRulesPlugin extends Plugin {
     private void coverUntilDrawn() {
         coveredUntilDrawn = true;
         int draw = ++drawWait;
+        safeHomeWait++;
         view().setVisibility(View.INVISIBLE);
         // J01-2: if the new page never says it is drawn, never lift the cover on a timer (the locked page could still
         // be on screen): open the bundled Home instead. Long enough for a slow connection to start drawing the page.
@@ -191,15 +196,55 @@ public class StoreRulesPlugin extends Plugin {
      * J01-2: a page replacing a locked one, or a widget's page, never said it was drawn. Open the bundled Home (no
      * household data) and stay covered until Home itself is drawn (pageCommitVisible). No timer lifts this cover.
      */
-    private void openSafeHome() {
+    private void openSafeHome() { openSafeHome(1); }
+
+    // J01-2: the wait for the bundled Home to be drawn; any newer cover or draw supersedes it.
+    private int safeHomeWait;
+    private View safeScreen;
+
+    private void openSafeHome(int attempt) {
         widgetPage = null;
         widgetFrom = null;
         shareNavigation = false;
         supersedeQueuedLock();
         coveredUntilDrawn = true;
         drawWait++;
+        int wait = ++safeHomeWait;
         view().setVisibility(View.INVISIBLE);
         view().loadUrl(local("index.html"));
+        // Home not drawn after 10 s: load it once more; still not drawn, a native screen to try again.
+        view().postDelayed(() -> {
+            if (wait != safeHomeWait || !coveredUntilDrawn) return;
+            if (attempt < 2) openSafeHome(attempt + 1);
+            else showSafeScreen();
+        }, 10_000);
+    }
+
+    /**
+     * J01-2: Home still hasn't drawn. A native screen over the covered web view, in words the app already uses: its
+     * name, "Try again" (loads Home again) and "Who to contact" (the offline help screen, which needs no web view
+     * here).
+     */
+    private void showSafeScreen() {
+        if (safeScreen != null) return;
+        Activity activity = getActivity();
+        safeScreen = new NativeScreen(activity)
+            .text(activity.getString(R.string.app_name), 24)
+            .button(activity.getString(R.string.try_again), () -> {
+                hideSafeScreen();
+                openSafeHome(1);
+            })
+            .button(activity.getString(R.string.widget_contact), () ->
+                activity.startActivity(new Intent(activity, EmergencyActivity.class)))
+            .view();
+        activity.addContentView(safeScreen, new ViewGroup.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+    }
+
+    private void hideSafeScreen() {
+        if (safeScreen == null) return;
+        if (safeScreen.getParent() instanceof ViewGroup) ((ViewGroup) safeScreen.getParent()).removeView(safeScreen);
+        safeScreen = null;
     }
 
     /** J09-4: a page has been drawn (onPageCommitVisible). Only now does a page replacing a locked one show. */
@@ -210,6 +255,8 @@ public class StoreRulesPlugin extends Plugin {
         if (HouseholdLock.requiresUnlock(url) && !session.unlocked && enabled()) return;
         coveredUntilDrawn = false;
         drawWait++;
+        safeHomeWait++;
+        hideSafeScreen();
         if (!away) showUnlessLocked();
     }
 
@@ -293,6 +340,11 @@ public class StoreRulesPlugin extends Plugin {
         if (widgetPage == null || !widgetPage.equals(url)) return false;
         widgetPage = null;
         widgetFrom = null;
+        // A cover put up while it was on its way (a share, or the page being left) ends with its arrival.
+        coveredUntilDrawn = false;
+        drawWait++;
+        safeHomeWait++;
+        hideSafeScreen();
         if (!away) view().setVisibility(View.VISIBLE);
         return true;
     }
@@ -349,6 +401,7 @@ public class StoreRulesPlugin extends Plugin {
         if (HouseholdLock.awaitingNewPage(shareNavigation, lockedHere(), SystemClock.elapsedRealtime() - shareAt)) {
             // J01-2: shown only once the share's page is drawn; if it never is, the bundled Home (coverUntilDrawn).
             coverUntilDrawn();
+            // When merged with PR 414: its acceptPickedSave() goes here, between coverUntilDrawn() and the return.
             return;
         }
         shareNavigation = false;

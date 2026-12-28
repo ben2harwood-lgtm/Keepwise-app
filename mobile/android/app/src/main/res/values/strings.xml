@@ -16,4 +16,7 @@
     <string name="widget_code_word">Your family code word card</string>
     <string name="widget_day">day</string>
     <string name="widget_days">days</string>
+    <!-- J01-2: the button on the native screen shown if the bundled Home never draws. Existing wording: the lock
+         screen's "Still locked. Try again." (CLM-8809, www/lock.js) and the website's own retry button. -->
+    <string name="try_again">Try again</string>
 </resources>
