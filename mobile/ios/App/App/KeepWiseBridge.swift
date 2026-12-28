@@ -157,6 +157,14 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
             let script = WKUserScript(source: source, injectionTime: .atDocumentStart, forMainFrameOnly: true)
             webView?.configuration.userContentController.addUserScript(script)
         }
+        #if DEBUG
+        // AppUITests only (Debug builds): the accessibility audit opens Home as it looks offline, with no network change.
+        if ProcessInfo.processInfo.arguments.contains("-KWUITestOffline") {
+            webView?.configuration.userContentController.addUserScript(WKUserScript(
+                source: "Object.defineProperty(Navigator.prototype, 'onLine', { get: function () { return false; } });",
+                injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        }
+        #endif
         // Q02: hardware keyboard typing in the page counts for the idle re-lock (KeyActivity).
         KeyActivity.install(on: webView?.configuration.userContentController) { [weak self] in self?.rules.touched() }
         // Register for taps on subsequent pages too, including offline help and member pages.

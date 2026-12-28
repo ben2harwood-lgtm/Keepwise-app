@@ -135,6 +135,8 @@ test("11b round 2: largest sizes keep cards, header and 999 band inside the scre
   assert.match(css, /\.nowrap \{ white-space: nowrap; \}/);
   assert.match(app, /keepHyphenatedWhole\(document\.body\);/);
   assert.match(app, /span\.className = "nowrap";\s*span\.textContent = part;/);
+  // VoiceOver reads the wrapped text as one piece, not "check-in" and its full stop as stops of their own.
+  assert.match(app, /var wrapper = document\.createElement\("span"\);\s*wrapper\.setAttribute\("role", "text"\);/);
 });
 
 test("Android hands the phone's font scale to the site and the bundled pages, with its own text zoom off", () => {
@@ -151,4 +153,22 @@ test("Android hands the phone's font scale to the site and the bundled pages, wi
   assert.equal((main.match(/textSize\.refresh\(/g) || []).length, 2);
   // A font size change recreates the activity (fontScale is not handled in configChanges), so onCreate runs again.
   assert.doesNotMatch(read("android/app/src/main/AndroidManifest.xml"), /configChanges="[^"]*fontScale/);
+});
+
+test("the accessibility audit (AppUITests) has its own scheme, and its offline switch exists only in Debug builds", () => {
+  const project = read("ios/App/App.xcodeproj/project.pbxproj");
+  assert.match(project, /productType = "com\.apple\.product-type\.bundle\.ui-testing";/);
+  assert.match(project, /TEST_TARGET_NAME = App;/);
+  const uiScheme = read("ios/App/App.xcodeproj/xcshareddata/xcschemes/AppUITests.xcscheme");
+  assert.match(uiScheme, /BuildableName = "AppUITests\.xctest"/);
+  // CI's AppTests scheme is unchanged: it runs only the unit tests.
+  const unitScheme = read("ios/App/App.xcodeproj/xcshareddata/xcschemes/AppTests.xcscheme");
+  assert.doesNotMatch(unitScheme, /AppUITests/);
+  const bridge = read("ios/App/App/KeepWiseBridge.swift");
+  const uses = bridge.split("-KWUITestOffline").length - 1;
+  assert.equal(uses, 1);
+  assert.match(bridge, /#if DEBUG\n[^#]*-KWUITestOffline[^#]*#endif/);
+  const audit = read("ios/App/AppUITests/AccessibilityAuditTests.swift");
+  assert.match(audit, /performAccessibilityAudit/);
+  for (const screen of ["home", "emergency", "offline", "lock"]) assert.match(audit, new RegExp(`"${screen}"`));
 });
