@@ -31,7 +31,13 @@ test("bundled text scales and reflows, with roomy footer and emergency targets",
   assert.doesNotMatch(css, /(?:font(?:-size)?|line-height): [\d.]+px/);
   assert.match(css, /font: -apple-system-body/);
   assert.match(css, /font: [\d.]+rem\//);
-  assert.match(css, /overflow-wrap: anywhere/);
+  // Words break only when one can't fit a line by itself (never "KeepWis/e" at the largest sizes; device test 11b).
+  assert.match(css, /overflow-wrap: break-word/);
+  assert.doesNotMatch(css, /overflow-wrap: anywhere|word-break: break-all/);
+  // At the largest sizes the tab bar stops floating over the page, and the 999 badge never stacks.
+  assert.match(css, /container-type: inline-size/);
+  assert.match(css, /@container \(max-width: [\d.]+em\)\s*\{[^}]*\.tabs \{ position: static;/);
+  assert.match(css, /content: "999";[^}]*white-space: nowrap/);
   assert.match(css, /grid-template-columns: repeat\(auto-fit, minmax\(min\(100%, [\d.]+rem\)/);
   assert.match(css, /\.foot a, \.card p a, \.band a\s*\{[^}]*min-height: 48px;[^}]*min-width: 48px/);
 });

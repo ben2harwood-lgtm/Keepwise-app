@@ -12,7 +12,7 @@ import { PROGRESS_KEY, openRecord, sealRecord, todayLocal } from "../first-phone
 import type { Saving } from "./saving";
 import type { MemberSchema } from "./types";
 import { MEMBER_CHANGE_EVENT } from "./change-event";
-import { saveFile as saveOutput, type SaveOutcome } from "../files/output";
+import { saveFile as saveOutput, saveOrigin, type SaveOutcome } from "../files/output";
 import {
   MAX_MEMBER_FILE_CHARS, MAX_SLICES_CHARS, MEMBER_KEY, MEMBER_SLICES_KEY,
   emptyBackup, emptyMember, parseBackup, parseMember, type MemberState, type MemberBackup,
@@ -220,7 +220,7 @@ export function downloadBackup(backup: MemberBackup, schema: MemberSchema): Prom
 }
 /** Resolves how the save went (lib/files/output); callers say "prepared" only when fileDone. */
 function saveBackupFile(file: string, stillValid?: () => boolean): Promise<SaveOutcome> {
-  return saveOutput({ name: "household-choices.json", type: "application/json", data: file }, stillValid);
+  return saveOutput({ name: "household-choices.json", type: "application/json", data: file }, saveOrigin(), stillValid);
 }
 const NOT_SAVED = "Could not save this choice. Your saved choices were not replaced.";
 /** Putting things back failed too, so nothing may be said about what is saved (Astra Q18 J01-15). */
