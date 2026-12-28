@@ -69,7 +69,7 @@ test("the same-day step and renewed emergency call precede the listening service
   assert.ok(raw.includes('If you become unsure you can keep them from harm, call <a href="tel:999" aria-label="999 emergency services">999</a>.'));
   const distress = raw.replaceAll(' aria-label="999 emergency services"', "");
   assert.match(distress, /life is at risk[\s\S]*stay with them and seek urgent advice today[\s\S]*If you become unsure you can keep them from harm, call <a href="tel:999">999<\/a>\./);
-  for (const contact of ["tel:08001111", "sms:85258?body=SHOUT", "tel:116123"]) {
+  for (const contact of ["tel:08001111", "sms:85258", "tel:116123"]) {
     assert.ok(distress.indexOf(contact) > distress.lastIndexOf('href="tel:999"'), contact);
   }
 });
@@ -79,4 +79,11 @@ test("the offline chip and 999 stay outside all eight script-free disclosures", 
   const cards = [...offline.matchAll(/<details>\s*<summary>([^<]+)<\/summary>\s*<section class="card">\s*<h2>([^<]+)<\/h2>[\s\S]*?<\/section>\s*<\/details>/g)];
   assert.equal(cards.length, 8);
   for (const [, label, heading] of cards) assert.equal(label, heading);
+});
+
+test("Q03 J01-1: the Shout link opens a blank message to 85258, with the visible words unchanged", () => {
+  const shout = offline.match(/<p>Shout \(24\/7 text\): <strong>text SHOUT to <a href="([^"]+)" aria-label="85258 Shout">85258<\/a><\/strong><\/p>/);
+  assert.ok(shout, "the Shout line keeps its exact words");
+  assert.equal(shout[1], "sms:85258");
+  assert.doesNotMatch(offline, /sms:[^"]*\?body=|sms:[^"]*&body=/);
 });
