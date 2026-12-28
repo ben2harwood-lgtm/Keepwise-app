@@ -104,6 +104,11 @@
 html[data-app="1"] .learn-switch {
   background: var(--kw-app-switch);
 }
+/* Like an iPhone segmented control, the three choices keep their size at every text size (the rest of the page
+   follows the phone's text size), so a word never breaks across lines. */
+html[data-app="1"] .learn-switch button {
+  font-size: calc(.875rem / var(--kw-type-scale, 1));
+}
 html[data-app="1"] .learn-course {
   border: var(--kw-app-edge);
   -webkit-backdrop-filter: var(--kw-app-blur);

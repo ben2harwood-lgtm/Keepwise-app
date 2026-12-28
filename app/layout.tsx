@@ -4,7 +4,7 @@ import "./store-app.css";
 import { StoreTabs } from "@/components/StoreTabs";
 import { servedPath } from "@/lib/release";
 import "./glass.css";
-import { STORE_APP_MARKER } from "@/lib/store-app";
+import { APP_TEXT_SIZE_SCRIPT, STORE_APP_MARKER } from "@/lib/store-app";
 import { brand } from "@/lib/brand";
 import { SHARE_METADATA } from "@/lib/search";
 import { Analytics } from "@/components/Analytics";
@@ -50,7 +50,7 @@ export default function RootLayout({
         <link rel="preload" href="/fonts/newsreader-60pt-regular.woff2" as="font" type="font/woff2" crossOrigin="" />
         {/* Older Android WebViews inject the native guard only after load. Apply the buy CSS before first paint. */}
         <script dangerouslySetInnerHTML={{ __html:
-          `if(navigator.userAgent.includes(${JSON.stringify(STORE_APP_MARKER)})){const root=document.documentElement;root.classList.add("kw-store-app");if(root.setAttribute)root.setAttribute("data-app","1")}`
+          `if(navigator.userAgent.includes(${JSON.stringify(STORE_APP_MARKER)})){const root=document.documentElement;root.classList.add("kw-store-app");if(root.setAttribute)root.setAttribute("data-app","1");${APP_TEXT_SIZE_SCRIPT}}`
         }} />
         {/* First, so it is ready before the skip link can be pressed. See components/free-tools/EarlyLeave.tsx. */}
         {!homeAbuseHelpHeld() && <EarlyLeave path="/emergency" />}
