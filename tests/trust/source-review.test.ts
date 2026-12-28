@@ -314,14 +314,13 @@ describe("confirmed source checks", () => {
         "## 1. Set up the account", "", "Open **Settings**, then [Family](https://a.example).", "",
         "## 2. Turn off guests", "", "1. Sign in as the owner.", "2. Turn off **Guest browsing**", "   and sign out.", "   1. Nested, part of step 2.", "",
         "Back in the section.", "",
-        "```", "3. Not a step: code.", "```", "",
         "## Afterwards", "", "1) Check again.", "",
         "- a bullet", "  1. under a bullet", "",
       ].join("\n");
       expect(guideSteps(body)).toEqual([
         { number: "—", text: "Intro with 1. a number mid-line" },
         { number: "1", text: "Set up the account Open Settings, then Family" },
-        { number: "2", text: "Turn off guests 1. Sign in as the owner. 2. Turn off Guest browsing and sign out. 1. Nested, part of step 2. Back in the section. 3. Not a step: code" },
+        { number: "2", text: "Turn off guests 1. Sign in as the owner. 2. Turn off Guest browsing and sign out. 1. Nested, part of step 2. Back in the section" },
         { number: "1", text: "Sign in as the owner" },
         { number: "2", text: "Turn off Guest browsing and sign out. 1. Nested, part of step 2" },
         { number: "—", text: "Afterwards 1) Check again. - a bullet 1. under a bullet" },
@@ -331,6 +330,52 @@ describe("confirmed source checks", () => {
       // No intro block when the body starts with a heading; two steps with the same number and text can't be told apart.
       expect(guideSteps("\n## 1. Check\n")).toEqual([{ number: "1", text: "Check" }]);
       expect(guideSteps("## Next\n\n1. Check.\n\n## Next\n\n1. Check.\n")).toBeNull();
+    });
+
+    // Astra roll-20 Q02.
+    describe("only genuine formatting, separate steps at one level, no Removed rows (Astra roll-20 Q02)", () => {
+      it("J01-1: keeps a condition that only looks like a link, and refuses escaped or ambiguous formatting", () => {
+        const cond = guide("1. Tap [Allow](only on your own device).\n");
+        expect(ok(cond, [row("1", "Tap Allow"), intro("1. Tap Allow")])).toBeUndefined();
+        expect(guideSteps("1. Tap [Allow](only on your own device).\n")).toBeNull();
+        const handle = guide("1. Block @school\\_help.\n");
+        expect(ok(handle, [row("1", "Block @schoolhelp"), intro("1. Block @schoolhelp")])).toBeUndefined();
+        expect(ok(handle, [row("1", "Block @school_help"), intro("1. Block @school_help")])).toBeUndefined();
+        for (const step of ["Tap `Allow`", "Tap ~~Allow~~", "Tap <b>Allow</b>", "Tap &amp; hold", "Tap _Allow_", "Tap **Allow", "Tap [Allow](http://a.example)", "Tap [Allow][ref]"]) {
+          expect(guideSteps(`1. ${step}.\n`), step).toBeNull();
+        }
+        // Genuine bold, italics and https links read as their words; an underscore inside a word is just a character.
+        expect(guideSteps("1. Tap **Allow** then *Done* on [Apple's page](https://support.apple.com/x) for @school_help.\n"))
+          .toEqual([{ number: "—", text: "1. Tap Allow then Done on Apple's page for @school_help" }, { number: "1", text: "Tap Allow then Done on Apple's page for @school_help" }]);
+        const fine = guide("1. Block **@school_help** on [the help page](https://support.example.org/help-1).\n");
+        expect(ok(fine, [row("1", "Block @school_help on the help page"), intro("1. Block @school_help on the help page")])).toBe("2026-12-21");
+        expect(ok(fine, [row("1", "Block @schoolhelp on the help page"), intro("1. Block @school_help on the help page")])).toBeUndefined();
+        expect(guideSteps("```\n1. code\n```\n")).toBeNull(); // Code fences are formatting too.
+      });
+
+      it("J01-2: numbered items at the same indent are separate steps", () => {
+        const text = guide("  1. Open Settings.\n  2. Tap Family.\n");
+        expect(guideSteps(guideBody(text)!)).toEqual([
+          { number: "—", text: "1. Open Settings. 2. Tap Family" }, { number: "1", text: "Open Settings" }, { number: "2", text: "Tap Family" },
+        ]);
+        expect(ok(text, [intro("1. Open Settings. 2. Tap Family"), row("1", "Open Settings. 2. Tap Family")])).toBeUndefined();
+        expect(ok(text, [intro("1. Open Settings. 2. Tap Family"), row("1", "Open Settings"), row("2", "Tap Family", H2)])).toBe("2026-12-21");
+        // A deeper item is still part of its step; a shallower one starts the next.
+        expect(guideSteps("1. Open Settings.\n   1. Then Family.\n2. Done.\n")!.filter((s) => s.number !== "—"))
+          .toEqual([{ number: "1", text: "Open Settings. 1. Then Family" }, { number: "2", text: "Done" }]);
+        expect(guideSteps("- Phone\n  1. Open Settings.\n  2. Tap Family.\n")!.filter((s) => s.number !== "—"))
+          .toEqual([{ number: "1", text: "Open Settings" }, { number: "2", text: "Tap Family" }]);
+      });
+
+      it("J01-3: a Removed row gives no date, even when the claim is still in the guide", () => {
+        const body = "Apple approves every purchase for you.\n\n## 1. Turn on Ask to Buy\n";
+        const text = guide(body);
+        const full = [intro("Apple approves every purchase for you"), row("1", "Turn on Ask to Buy", H2)];
+        expect(ok(text, full)).toBe("2026-12-21");
+        expect(ok(text, [row("—", "Apple approves every purchase for you", H1, "Removed"), full[1]])).toBeUndefined();
+        expect(ok(text, [row("—", "Apple approves every purchase for you", H1, "**Removed.**"), full[1]])).toBeUndefined();
+        expect(ok(guide(body, "\r\n"), [row("—", "Apple approves every purchase for you", H1, "Removed"), full[1]])).toBeUndefined();
+      });
     });
 
     it("needs a row for every section step when the guide uses numbered headings", () => {

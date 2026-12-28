@@ -162,10 +162,15 @@ async function scamTextBodies({ check = false } = {}) {
 async function guideChecks() {
   const { build } = await import("esbuild");
   const result = await build({
-    entryPoints: [path.join(root, "lib/trust/source-review.ts")],
+    stdin: {
+      contents: 'export { confirmedCheck, readReview } from "./lib/trust/source-review.ts";\nexport { GUIDE_CHECK_DATES_OPEN } from "./lib/launch.ts";\n',
+      resolveDir: root, loader: "ts",
+    },
     bundle: true, platform: "node", format: "esm", write: false, logLevel: "silent",
   });
-  const { confirmedCheck, readReview } = await import(`data:text/javascript;base64,${Buffer.from(result.outputFiles[0].text).toString("base64")}`);
+  const { confirmedCheck, readReview, GUIDE_CHECK_DATES_OPEN } = await import(`data:text/javascript;base64,${Buffer.from(result.outputFiles[0].text).toString("base64")}`);
+  // Switched off for opening (lib/launch.ts): no guide gets a confirmed date. Anything but exactly true is off.
+  if (GUIDE_CHECK_DATES_OPEN !== true) return () => undefined;
   const reviews = path.join(root, "docs/content/source-reviews");
   // The steps are matched against gray-matter's parsed content, so the frontmatter never counts as guide text, whatever
   // the file's line endings (Astra Q22, J01-7).

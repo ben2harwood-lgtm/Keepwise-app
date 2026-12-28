@@ -1,4 +1,5 @@
 import sources from "./content.generated.mjs";
+import { GUIDE_CHECK_DATES_OPEN } from "./launch";
 
 /**
  * MDX content library loader (spec §7.6). Serves the published MDX under `content/`,
@@ -87,6 +88,8 @@ export function contentFrontmatter(file: string): Record<string, any> | undefine
 
 /** The day a guide's sources were fully checked, confirmed when the site was built (scripts/generate-mdx.mjs), or undefined. */
 export function contentCheckedOn(file: string): string | undefined {
+  // Off for opening (lib/launch.ts): no date, even from a generated file built while it was on.
+  if (!GUIDE_CHECK_DATES_OPEN) return undefined;
   return sources.find((source) => source.file === file)?.checkedOn;
 }
 

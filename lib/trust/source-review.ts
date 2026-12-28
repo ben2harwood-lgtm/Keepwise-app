@@ -38,6 +38,8 @@ export interface ReviewRow {
   step: string;
   says: string;
   advice: boolean;
+  /** The row's result, lower case without a final full stop: "match", "corrected", "removed" and so on. */
+  result: string;
 }
 
 export interface SourceReview {
@@ -158,7 +160,7 @@ export function parseReview(markdown: string): SourceReview {
           !sourceOk || !quoted || SAYS_BANNED.test(quoted)) unreadable++;
         else {
           says.push(quoted);
-          reviewRows.push({ step: row[step], says: quoted, advice });
+          reviewRows.push({ step: row[step], says: quoted, advice, result: status });
           if (!advice) sources.push(rawRow[source]);
           if (!advice) steps++;
         }
@@ -201,14 +203,23 @@ export interface GuideStep {
 }
 
 /**
- * A step's text with only harmless differences taken out: link targets ([words](address) reads as "words"),
- * bold, italic and code marks, runs of whitespace, and one full stop at the end. Every word stays, so a dropped
- * "not" or a missing clause no longer matches (Astra Q22, J01-6).
+ * A step's text as a reader sees it, or null when that can't be told for sure (Astra roll-20 Q02, J01-1). Only genuine
+ * formatting is taken out: **bold**, *italics* and a link written [words](https://address), which reads as its words.
+ * Runs of whitespace become one space and one full stop at the end is dropped. Anything else that Markdown could
+ * read as formatting, or as text, depending on the renderer gives null, so the step can't be matched and the guide
+ * gets no date: a bracket left over (such as [Allow](only on your own device), which shows as typed), a backslash
+ * escape (@school\_help), a backtick, a tilde, an angle bracket, an HTML entity, a * left over, or an underscore that
+ * isn't between two letters or digits. Every visible character otherwise stays, so a dropped "not", a dropped
+ * condition or a changed handle no longer matches (Astra Q22, J01-6).
  */
-export function stepText(text: string): string {
-  return text
-    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
-    .replace(/\*\*|__|[*_`]/g, "")
+export function stepText(text: string): string | null {
+  const shown = text
+    .replace(/\[([^\[\]\n]+)\]\((https:\/\/[^\s()<>]+)\)/g, "$1")
+    .replace(/\*\*(?=\S)([^*\n]+?)(?<=\S)\*\*/g, "$1")
+    .replace(/\*(?=\S)([^*\n]+?)(?<=\S)\*/g, "$1");
+  if (/[\[\]\\`~<>*]|&[#a-zA-Z0-9]+;/.test(shown)) return null;
+  if (/(?:^|[^\p{L}\p{N}])_|_(?:$|[^\p{L}\p{N}])/u.test(shown)) return null;
+  return shown
     .replace(/\s+/g, " ")
     .trim()
     .replace(/\.$/, "")
@@ -244,7 +255,7 @@ export function guideSteps(body: string): GuideStep[] | null {
   const intro = { number: "—", lines: [] as string[] };
   let section: { number: string; lines: string[] } | null = intro;
   steps.push(intro);
-  let item: { number: string; lines: string[] } | null = null;
+  let item: { number: string; indent: number; lines: string[] } | null = null;
   let blank = false;
   let fence: string | null = null;
 
@@ -283,10 +294,13 @@ export function guideSteps(body: string): GuideStep[] | null {
     }
     const indented = /^[ \t]/.test(line);
     const numberedItem = ITEM.exec(line);
-    if (item && indented) {
-      item.lines.push(line); // Indented lines, nested lists included, belong to the open step.
+    // A numbered item indented no deeper than the open one is the next step at its level, not part of it
+    // (Astra roll-20 Q02, J01-2). Tabs count as four spaces.
+    const indent = numberedItem ? numberedItem[1].replace(/\t/g, "    ").length : 0;
+    if (item && indented && !(numberedItem && indent <= item.indent)) {
+      item.lines.push(line); // Deeper indented lines, nested lists included, belong to the open step.
     } else if (numberedItem) {
-      item = { number: numberedItem[2], lines: [numberedItem[3] ?? ""] };
+      item = { number: numberedItem[2], indent, lines: [numberedItem[3] ?? ""] };
       steps.push(item);
     } else if (item && !blank && !BULLET.test(line)) {
       item.lines.push(line); // A line straight after the item continues it.
@@ -296,8 +310,10 @@ export function guideSteps(body: string): GuideStep[] | null {
     blank = false;
   }
 
-  const result = steps.map((s) => ({ number: s.number, text: stepText(s.lines.join("\n")) }))
-    .filter((s, k) => !(k === 0 && s.text === "")); // No intro.
+  const texts = steps.map((s) => ({ number: s.number, text: stepText(s.lines.join("\n")) }));
+  // A step whose text can't be read for sure means the guide can't be matched at all (fails closed).
+  if (texts.some((s) => s.text === null)) return null;
+  const result = (texts as GuideStep[]).filter((s, k) => !(k === 0 && s.text === "")); // No intro.
   const seen = new Set<string>();
   for (const s of result) {
     const key = `${s.number}\n${s.text}`;
@@ -337,9 +353,13 @@ export function confirmedCheck(
   // The guide doesn't mark which blocks are advice, so an Advice row can't stand in for a step: every block, intro
   // and unnumbered sections included, is checked against a source (fails closed, Astra Q22 second review).
   if (review.rows.some((row) => row.advice)) return undefined;
+  // Every row stands for a step that is still in the guide, so a Removed row confirms nothing: a forgotten deletion
+  // would otherwise be dated (Astra roll-20 Q02, J01-3).
+  if (review.rows.some((row) => row.result === "removed")) return undefined;
   const covered = new Array<number>(steps.length).fill(0);
   for (const row of review.rows) {
     const says = stepText(row.says);
+    if (says === null) return undefined;
     const at = steps.flatMap((s, k) => (s.number === row.step && s.text === says ? [k] : []));
     if (at.length !== 1) return undefined;
     covered[at[0]]++;

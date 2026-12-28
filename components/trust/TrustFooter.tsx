@@ -5,6 +5,7 @@ import { servedPath } from "../../lib/release";
 import { trustClaim } from "../../lib/trust/claims";
 import { freshnessSummary } from "../../lib/trust/freshness";
 import { freshnessListAvailable } from "../../lib/trust/freshness-page";
+import { GUIDE_CHECK_DATES_OPEN } from "../../lib/launch";
 import { checkedLabel, recordedDay } from "../guides/GuideLabels";
 
 const corrections = "Report a mistake / see corrections";
@@ -28,7 +29,8 @@ function CompanyFacts({ surface }: { surface: string }) {
 }
 
 function SourceDate() {
-  if (!trustClaim(sources, "footer")) return null;
+  // Guide check dates are off for opening (lib/launch.ts).
+  if (!GUIDE_CHECK_DATES_OPEN || !trustClaim(sources, "footer")) return null;
   const today = new Date().toISOString().slice(0, 10);
   const latest = freshnessSummary(today).guides.map(g => g.checkedOn).filter(recordedDay).sort().at(-1);
   if (!latest || !freshnessListAvailable()) return null;

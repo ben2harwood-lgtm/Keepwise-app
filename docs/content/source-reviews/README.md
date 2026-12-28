@@ -116,9 +116,31 @@ its number and its text. If two steps have the same number and the same text,
 the record confirms nothing, because a row can't say which one it covers. A
 guide with no steps can't earn a date.
 
-When comparing a Says cell with a step, only these differences are allowed:
-bold, italic and code marks, a link written as `[words](address)` read as its
-words, runs of spaces and line breaks, and one full stop at the end. Every word
-must be there, in order, with the same capital letters. A Says cell can't hold a
+When comparing a Says cell with a step, only these differences are allowed
+(changed 28 December 2026 for Astra roll-20 Q02, J01-1): genuine `**bold**` and
+`*italics*`, a link written as `[words](https://address)` read as its words,
+runs of spaces and line breaks, and one full stop at the end. Every other
+character must be there, in order, with the same capital letters. A step that
+holds anything else Markdown might read as formatting gives no date at all: a
+bracket that isn't such a link (so `Tap [Allow](only on your own device)` can't
+be quoted as "Tap Allow"), a backslash escape (`@school\_help`), a backtick or
+code block, a tilde, an angle bracket, an HTML entity, a stray `*`, or an
+underscore that isn't between two letters or digits. A Says cell can't hold a
 colon, semicolon or bracket, so a step whose text has one can't earn a date
 until it's reworded.
+
+Numbered items at the same indent are separate steps, wherever they start
+(Astra roll-20 Q02, J01-2); only an item indented deeper than the open one is
+part of it.
+
+**No Removed rows.** Every row stands for a step that is still in the guide, so
+a row whose result is Removed means the record confirms nothing (Astra roll-20
+Q02, J01-3). Leave a removed step out of the table instead.
+
+## Switched off for opening on 3 January (added 28 December 2026, Astra roll-20 Q02)
+
+`GUIDE_CHECK_DATES_OPEN` in lib/launch.ts is `false`. While it is, the build
+records no confirmed date for any guide whatever this folder holds, and no page
+shows a check date, a check gap, the guide check list or a line promising
+them. Turning it on is its own commit, after the records and this checker pass
+Astra again and Ben agrees.
