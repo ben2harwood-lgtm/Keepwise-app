@@ -144,15 +144,6 @@ final class StoreRules {
             ownAuthorities != null && !ownAuthorities.contains(authority);
     }
 
-    /**
-     * J01-12: a save is still wanted where it was asked for: the web sent the page's URL and the time of the tap
-     * (Date.now()), that page is the one on screen, and the household lock hasn't re-locked at or after the tap.
-     * Anything missing refuses.
-     */
-    static boolean saveStillWanted(String page, Long since, String pageNow, long relockedAt) {
-        return page != null && since != null && page.equals(pageNow) && relockedAt < since;
-    }
-
         /** J08-5: how many times a print still open after returning to the app is checked before it is answered. */
     static final int PRINT_CHECKS = 3;
 

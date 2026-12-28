@@ -54,6 +54,8 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         rules.resume()
         // Redirects and in-document history changes can bypass the action delegate.
         urlObserver = webView?.observe(\.url, options: [.new]) { [weak self] view, _ in
+            // J01-12: every address change, in the page (pushState, #fragment) or a new page, moves the generation.
+            self?.rules.moved()
             self?.rules.checkVisiblePage(view)
         }
         if let file = Bundle.main.url(forResource: "lock-navigation", withExtension: "js", subdirectory: "public"),
@@ -76,6 +78,8 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         // Hand a shared screenshot over once the checker page has loaded. Whatever finished loading, the waiting
         // picture is used once or dropped: only the checker on our own site, opened with #share-image, gets it.
         loadingObserver = webView?.observe(\.isLoading, options: [.new]) { [weak self] webView, _ in
+            // J01-12: a main-frame load starting moves the generation, a reload of the same address too.
+            if webView.isLoading { self?.rules.moved() }
             guard let self, !webView.isLoading, let site = self.site else { return }
             self.rules.checkVisiblePage(webView, finished: true)
             self.act(on: self.delivery.pageFinished(url: webView.url, site: site, newestRequest: ShareRequest.current()?.id, now: Date()), webView)
@@ -459,6 +463,7 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "forgetCourse", returnType: CAPPluginReturnPromise),
         // A8: save, share and print, for the KeepWise site only (FileSave.swift).
         CAPPluginMethod(name: "fileSupport", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "fileTicket", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "saveFile", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "print", returnType: CAPPluginReturnPromise)
     ]
@@ -535,8 +540,8 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
     private var lockLoad = 0
     // The page shown when the last load finished: tells Back from Forward when arriving on a spent lock screen.
     private weak var lastPage: WKBackForwardListItem?
-    /// J01-12: wall-clock time of the last re-lock. A save tapped at or before it is not presented.
-    private(set) var relockedAt: Date?
+    /// J01-12, J01-13: one ticket per tap for save and print (FileTickets).
+    var tickets = FileTickets()
     /// J01-4: covers an open share sheet or print preview (they sit above the hidden web view) while the app is away.
     private var sheetCover: UIView?
 
@@ -574,8 +579,15 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
             (HouseholdLock.requiresUnlock(view.url) && !session.unlocked && enabled)
     }
 
+    /// J01-12, J01-13: the generation moves on. Every file ticket is dropped and an open print preview is closed.
+    func moved() {
+        tickets.bump()
+        FileSheets.shared.closeOnMove?()
+    }
+
     func cover() {
         covered = true
+        moved()
         bridge?.webView?.isHidden = true
         if FileSheets.shared.isOpen, sheetCover == nil, let window = bridge?.viewController?.view.window {
             let shield = UIView(frame: window.bounds)
@@ -598,7 +610,7 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
         session.resume(.now)
         if wasUnlocked && !session.unlocked {
             // J01-4: re-locked. Close any open share sheet or print preview before the cover comes off.
-            relockedAt = Date()
+            moved()
             FileSheets.shared.closeForLock?()
         }
         sheetCover?.removeFromSuperview()
@@ -646,6 +658,7 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
               url.absoluteString.hasPrefix(site + "/"), !StoreRules.isBlocked(url) else { return true }
         pending = url
         awaitingLockPage = true
+        moved()
         view.isHidden = true
         let target = bridge.config.appStartServerURL.appendingPathComponent("lock.html")
         lockLoad += 1
@@ -716,7 +729,7 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
                 guard success, view.url == page else { return call.resolve(["success": false]) }
                 if changing {
                     UserDefaults.standard.set(self.enabled, forKey: self.preference)
-                    if self.session.unlocked { self.relockedAt = Date() }
+                    if self.session.unlocked { self.moved() }
                     self.session.unlocked = false
                     view.allowsBackForwardNavigationGestures = !self.enabled
                 } else if page.fragment != "card" {

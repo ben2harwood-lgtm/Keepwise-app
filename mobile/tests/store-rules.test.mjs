@@ -364,7 +364,7 @@ test("A8 (J08-12): the native save and print guards stay in place", () => {
   assert.match(android, /String id = message\.getString\("callbackId"\);\s*if \(id != null\) received\.put\(id, pages\);/);
   assert.match(read("android/app/src/main/java/uk/keepwise/app/MainActivity.java"),
     /bridge\.registerInterceptor\("message", message -> \{\s*StoreRulesPlugin\.received\(message\);\s*calls\.intercept\(message\);/);
-  for (const method of ["fileSupport", "saveFile", "print"]) {
+  for (const method of ["fileSupport", "fileTicket", "saveFile", "print"]) {
     const body = android.slice(android.indexOf(`public void ${method}(PluginCall call)`));
     assert.match(body, /^[^{]*\{\s*Integer page = takeReceived\(call\.getCallbackId\(\)\);[\s\S]{0,200}?runOnUiThread\(\(\) -> \{\s*if \(page == null \|\| page != pages\) \{ call\.reject\("unavailable"\); return; \}/, method);
   }
@@ -372,37 +372,70 @@ test("A8 (J08-12): the native save and print guards stay in place", () => {
   // J01-4: Android print is off on pages the household lock protects while the lock is on.
   assert.match(android, /private boolean printOffHere\(\) \{\s*return HouseholdLock\.requiresUnlock\(view\(\)\.getUrl\(\)\) && enabled\(\);/);
   assert.match(android, /if \(printOffHere\(\)\) \{ call\.reject\("unavailable"\); return; \}/);
-  // J01-12: saveFile needs the asking page and the tap time, and a re-lock time is recorded.
-  assert.match(android, /if \(!StoreRules\.saveStillWanted\(from, since, view\(\)\.getUrl\(\), relockedAt\)\)/);
+  // J01-12, J01-13: one ticket per tap, used once at entry, for saveFile, savePdf and print; no wall clock anywhere.
+  assert.match(android, /if \(from == null \|\| !from\.equals\(view\(\)\.getUrl\(\)\) \|\| !filesAllowed\(\)\) \{ call\.reject\("unavailable"\); return; \}\s*JSObject response = new JSObject\(\);\s*response\.put\("ticket", tickets\.issue\(\)\);/);
+  assert.equal((android.match(/long operation = tickets\.use\(ticket\);/g) ?? []).length, 3);
+  assert.equal((android.match(/String ticket = call\.getString\("ticket"\);/g) ?? []).length, 3);
+  assert.doesNotMatch(android, /saveStillWanted|relockedAt|getLong\("since"\)|System\.currentTimeMillis/);
   // ... again before the folder picker opens (or the remembered folder is used), as iPhone does before its sheet.
-  assert.match(android, /if \(!StoreRules\.saveStillWanted\(savingPage, savingSince, view\(\)\.getUrl\(\), relockedAt\)\) \{\s*saving = null;\s*call\.reject\("unavailable"\);\s*return;\s*\}\s*savingName = name;/);
-  assert.match(android, /if \(wasUnlocked && !session\.unlocked\) relockedAt = System\.currentTimeMillis\(\);/);
-  assert.equal((android.match(/if \(!filesAllowed\(\)\) \{ call\.reject\("unavailable"\); return; \}/g) ?? []).length, 2);
+  assert.match(android, /if \(!tickets\.current\(savingGeneration\)\) \{\s*saving = null;\s*call\.reject\("unavailable"\);\s*return;\s*\}\s*savingName = name;/);
+  // J01-14: and right before the picker is launched.
+  assert.match(android, /if \(!filesAllowed\(\) \|\| !tickets\.current\(savingGeneration\)\) \{\s*saving = null;\s*call\.reject\("unavailable"\);\s*return;\s*\}[\s\S]{0,400}pickerOpen = true;\s*savePicker\.launch\(intent\);/);
+  // The generation moves on every page load, every same-document change, a re-lock, the lock screen and leaving.
+  assert.match(android, /void pageStarted\(String url\) \{\s*pages\+\+;\s*moved\(\);/);
+  assert.match(android, /void checkHistory\(String url\) \{\s*\/\/[^\n]*\n\s*moved\(\);/);
+  assert.match(android, /if \(wasUnlocked && !session\.unlocked\) moved\(\);/);
+  assert.match(android, /if \(session\.unlocked\) moved\(\);/);
+  assert.match(android, /away = true;\s*\/\/[^\n]*\n\s*if \(!pickerOpen && printing == null\) moved\(\);/);
+  assert.match(android, /awaitingLockPage = true;\s*moved\(\);/);
+  assert.match(read("android/app/src/main/java/uk/keepwise/app/MainActivity.java"), /doUpdateVisitedHistory[\s\S]{0,200}rules\.checkHistory\(url\);/);
+  // J01-13: print and PDF draw only through the adapter bound to the ticket's generation.
+  const bound = read("android/app/src/main/java/uk/keepwise/app/BoundPrintAdapter.java");
+  assert.match(bound, /if \(!tickets\.current\(generation\)\) \{\s*callback\.onLayoutFailed\(null\);\s*return;\s*\}\s*inner\.onLayout\(oldAttributes, newAttributes, tickets\.bind\(cancel\)/);
+  assert.match(bound, /if \(!tickets\.current\(generation\)\) \{\s*callback\.onWriteFailed\(null\);\s*return;\s*\}\s*inner\.onWrite\(pages, destination, tickets\.bind\(cancel\)/);
+  assert.doesNotMatch(android, /createPrintDocumentAdapter\((jobName|"KeepWise")\)(?!, tickets)[^;]*;/);
+  assert.equal((android.match(/new BoundPrintAdapter\(view\(\)\.createPrintDocumentAdapter\(/g) ?? []).length, 2);
+  const tickets = read("android/app/src/main/java/uk/keepwise/app/FileTickets.java");
+  assert.match(tickets, /void bump\(\) \{\s*generation\+\+;\s*ticket = null;[\s\S]{0,200}signal\.cancel\(\);/);
+  assert.doesNotMatch(tickets, /currentTimeMillis|elapsedRealtime|nanoTime/);
+  assert.equal((android.match(/if \(!filesAllowed\(\)\) \{ call\.reject\("unavailable"\); return; \}/g) ?? []).length, 1);
   assert.match(read("ios/App/App/KeepWiseBridge.swift"), /FileCallGate\.install\(on: capacitor, site: site\)/);
   assert.match(ios, /message\.frameInfo/);
-  assert.equal((ios.match(/!self\.filesBlocked/g) ?? []).length, 3);
+  assert.equal((ios.match(/!self\.filesBlocked/g) ?? []).length, 4);
   // J01-4: the picker's destination waits for onResume's lock check, and must still be the same page and session.
   const result = android.slice(android.indexOf("private void saveResult("), android.indexOf("private void acceptPickedSave()"));
   assert.doesNotMatch(result, /FILE_WRITER|writeNewDocument/);
   assert.match(result, /if \(!away\) acceptPickedSave\(\);/);
   assert.match(android, /showUnlessLocked\(\);\s*\/\/[^\n]*\n\s*acceptPickedSave\(\);/);
-  assert.match(android, /!filesAllowed\(\) \|\| !StoreRules\.saveStillWanted\(savingPage, savingSince, view\(\)\.getUrl\(\), relockedAt\)/);
+  assert.match(android, /if \(!filesAllowed\(\) \|\| !tickets\.current\(savingGeneration\)\) \{\s*saving = null;\s*call\.reject\("unavailable"\);\s*return;\s*\}\s*\/\/ A write left running/);
   // J01-6: the write grant must come with this picker result.
   assert.match(result, /int grants = Intent\.FLAG_GRANT_WRITE_URI_PERMISSION \| Intent\.FLAG_GRANT_PERSISTABLE_URI_PERMISSION;\s*if \(\(data\.getFlags\(\) & grants\) != grants\)/);
   // J01-4 (iPhone): a re-lock closes an open share sheet or print preview and a save started before it is not shown.
   const bridge = read("ios/App/App/KeepWiseBridge.swift");
-  assert.match(bridge, /if wasUnlocked && !session\.unlocked \{[^}]*relockedAt = Date\(\)\s*FileSheets\.shared\.closeForLock\?\(\)/);
-  assert.equal((ios.match(/FileRules\.saveStillWanted\(page: page, since: since, pageNow: webView\.url,/g) ?? []).length, 2);
+  assert.match(bridge, /if wasUnlocked && !session\.unlocked \{[^}]*moved\(\)\s*FileSheets\.shared\.closeForLock\?\(\)/);
+  // J01-12, J01-13 (iPhone): the same tickets; the generation moves on address changes, loads, re-lock, lock screen
+  // and cover, and a move closes an open print preview.
+  assert.equal((ios.match(/let operation = self\.tickets\.use\(call\.getString\("ticket"\)\)/g) ?? []).length, 2);
+  assert.equal((ios.match(/self\.tickets\.current\(operation\)/g) ?? []).length, 3);
+  assert.match(ios, /page == webView\.url\?\.absoluteString, !self\.filesBlocked,\s*let ticket = self\.tickets\.issue\(\)/);
+  assert.match(ios, /FileSheets\.shared\.closeOnMove = FileSheets\.shared\.closeForLock/);
+  assert.doesNotMatch(ios + bridge, /saveStillWanted|relockedAt|getDouble\("since"\)/);
+  assert.match(bridge, /func moved\(\) \{\s*tickets\.bump\(\)\s*FileSheets\.shared\.closeOnMove\?\(\)/);
+  assert.match(bridge, /func cover\(\) \{\s*covered = true\s*moved\(\)/);
+  assert.match(bridge, /observe\(\\\.url, options: \[\.new\]\) \{ \[weak self\] view, _ in\s*\/\/[^\n]*\n\s*self\?\.rules\.moved\(\)/);
+  assert.match(bridge, /if webView\.isLoading \{ self\?\.rules\.moved\(\) \}/);
+  assert.match(bridge, /awaitingLockPage = true\s*moved\(\)/);
+  assert.match(bridge, /CAPPluginMethod\(name: "fileTicket"/);
   assert.equal((ios.match(/FileSheets\.shared\.closeForLock = \{|sheets\.closeForLock = \{/g) ?? []).length, 2);
   // J01-11: a sheet still being dismissed is not yet gone.
   assert.doesNotMatch(ios, /isBeingDismissed\)\)/);
   // J08-4: a print that never opens is answered at once.
   assert.match(android, /if \(job == null\) \{\s*printing = null;/);
   // J08-5: each print's adapter answers only its own call.
-  assert.match(android, /new FinishingAdapter\(view\(\)\.createPrintDocumentAdapter\(jobName\), call\)/);
+  assert.match(android, /new BoundPrintAdapter\(view\(\)\.createPrintDocumentAdapter\(jobName\), tickets,\s*operation, \(\) -> getActivity\(\)\.runOnUiThread\(\(\) -> printSheetClosed\(call\)\)\);/);
   assert.match(android, /if \(call == null \|\| printing != call\) return;/);
   // J01-10: a print job still only "created" when the sheet finishes is checked again, not called cancelled at once.
-  assert.match(android, /inner\.onFinish\(\);\s*getActivity\(\)\.runOnUiThread\(\(\) -> printSheetClosed\(call\)\);/);
+  assert.match(read("android/app/src/main/java/uk/keepwise/app/BoundPrintAdapter.java"), /inner\.onFinish\(\);\s*if \(finished != null\) finished\.run\(\);/);
   assert.match(android, /if \(!stillCreated\) printFinished\(call\);\s*else if \(!away\) checkPrintLater\(call, 1\);/);
   // J08-9: one write at a time across activity rebuilds; the worker is never shut down with the activity.
   assert.match(android, /static final AtomicBoolean WRITING/);
@@ -443,16 +476,20 @@ test("A8: Save as PDF and the folder line are registered, and stay off until Ben
   // Save as PDF goes through the same tied-down save: a new document in the chosen folder, checked again before drawing.
   const pdf = android.slice(android.indexOf("private void savePdfInto("), android.indexOf("private void pdfDone("));
   assert.match(pdf, /openNewDocument\(context, folder, name, "application\/pdf"\)/);
-  assert.match(pdf, /if \(!filesAllowed\(\) \|\| !StoreRules\.saveStillWanted\(savingPage, savingSince, view\(\)\.getUrl\(\), relockedAt\)\)/);
-  assert.match(pdf, /PdfWriter\.write\(view\(\)\.createPrintDocumentAdapter\("KeepWise"\), attributes,\s*document\.file, cancel, finished\);\s*\} catch \(RuntimeException e\) \{[^}]*finished\.finished\(false\);/);
-  // A time limit cancels the drawing, and so does the plugin being destroyed; either way the call is answered once.
-  assert.match(pdf, /view\(\)\.postDelayed\(stop\[0\], PDF_TIME_LIMIT_MS\);/);
+  assert.match(pdf, /if \(!filesAllowed\(\) \|\| !tickets\.current\(savingGeneration\)\) \{\s*pdfDone\(activity, call, document, false, "unavailable"\);/);
+  // The page is drawn through the generation-bound adapter into the writer's own copy of the descriptor; a throw
+  // from the WebView answers failed; the copy is closed only in the writer's answer.
+  assert.match(pdf, /page = new BoundPrintAdapter\(view\(\)\.createPrintDocumentAdapter\("KeepWise"\), tickets, savingGeneration, null\);[\s\S]{0,400}copy = document\.file\.dup\(\);\s*\} catch \(RuntimeException \| IOException e\) \{[^}]*pdfDone\(activity, call, document, false, null\);/);
+  assert.match(pdf, /PdfWriter\.write\(page, attributes, copy, cancel, written -> \{\s*closeQuietly\(copy\);/);
+  assert.equal((pdf.match(/closeQuietly\(copy\)/g) ?? []).length, 1);
+  // A time limit cancels the drawing and answers the call once; destroying the plugin leaves the answer to the writer.
+  assert.match(pdf, /view\(\)\.postDelayed\(timeLimit, PDF_TIME_LIMIT_MS\);/);
   assert.match(android, /PDF_TIME_LIMIT_MS = 60_000;/);
-  assert.match(android, /handleOnDestroy\(\) \{[\s\S]{0,700}if \(stop != null\) \{\s*stop\.run\(\);/);
+  assert.doesNotMatch(android.slice(android.indexOf("protected void handleOnDestroy()")), /\.run\(\)|cancel\(\)/);
   // The busy flag is always released, and a document that wasn't written is deleted.
   const done = android.slice(android.indexOf("private void pdfDone("), android.indexOf("private Uri savedFolder("));
   assert.match(done, /try \{\s*done = document != null && finishDocument\(context, document, written\);\s*\} finally \{\s*WRITING\.set\(false\);/);
-  assert.match(android, /boolean done = closeDocument\(document\.file, written\);\s*if \(!done\) deleteDocument\(context\.getContentResolver\(\), document\.uri\);/);
+  assert.match(android, /boolean done = closeDocument\(document\.file, written\);\s*if \(!written\) deleteDocument\(context\.getContentResolver\(\), document\.uri\);/);
   // The writer answers once, whatever the adapter does.
   const writer = readFileSync(new URL("../android/app/src/main/java/android/print/PdfWriter.java", import.meta.url), "utf8");
   assert.match(writer, /if \(!ended\.compareAndSet\(false, true\)\) return;/);

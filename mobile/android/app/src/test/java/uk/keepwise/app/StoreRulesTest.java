@@ -199,19 +199,4 @@ public class StoreRulesTest {
         assertTrue(StoreRules.settlePrintNow(true, StoreRules.PRINT_CHECKS));
         assertTrue(StoreRules.settlePrintNow(true, StoreRules.PRINT_CHECKS + 1));
     }
-
-    @Test
-    public void saveOnlyFromThePageOnScreenAndBeforeAnyReLock() {
-        String page = "https://keepwise.uk/account";
-        assertTrue(StoreRules.saveStillWanted(page, 2_000L, page, 0));
-        assertTrue(StoreRules.saveStillWanted(page, 2_000L, page, 1_999));
-        // J01-12: re-locked at or after the tap.
-        assertFalse(StoreRules.saveStillWanted(page, 2_000L, page, 2_000));
-        assertFalse(StoreRules.saveStillWanted(page, 2_000L, page, 2_001));
-        // Another page on screen now, or anything missing.
-        assertFalse(StoreRules.saveStillWanted(page, 2_000L, "https://keepwise.uk/library", 0));
-        assertFalse(StoreRules.saveStillWanted(page, 2_000L, null, 0));
-        assertFalse(StoreRules.saveStillWanted(null, 2_000L, page, 0));
-        assertFalse(StoreRules.saveStillWanted(page, null, page, 0));
-    }
 }

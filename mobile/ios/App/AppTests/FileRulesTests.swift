@@ -231,22 +231,52 @@ final class FileRulesTests: XCTestCase {
         XCTAssertNil(sheets.closeForLock)
     }
 
-    func testSaveOnlyFromThePageOnScreenAndBeforeAnyReLock() {
-        let page = "https://keepwise.uk/account"
-        let now = URL(string: page)
-        XCTAssertTrue(FileRules.saveStillWanted(page: page, since: 2_000, pageNow: now, relockedAt: nil))
-        XCTAssertTrue(FileRules.saveStillWanted(page: page, since: 2_000, pageNow: now,
-                                                relockedAt: Date(timeIntervalSince1970: 1.999)))
-        // J01-12: re-locked at or after the tap.
-        XCTAssertFalse(FileRules.saveStillWanted(page: page, since: 2_000, pageNow: now,
-                                                 relockedAt: Date(timeIntervalSince1970: 2)))
-        XCTAssertFalse(FileRules.saveStillWanted(page: page, since: 2_000, pageNow: now,
-                                                 relockedAt: Date(timeIntervalSince1970: 3)))
-        // Another page on screen now, or anything missing.
-        XCTAssertFalse(FileRules.saveStillWanted(page: page, since: 2_000, pageNow: URL(string: "https://keepwise.uk/library"),
-                                                 relockedAt: nil))
-        XCTAssertFalse(FileRules.saveStillWanted(page: page, since: 2_000, pageNow: nil, relockedAt: nil))
-        XCTAssertFalse(FileRules.saveStillWanted(page: nil, since: 2_000, pageNow: now, relockedAt: nil))
-        XCTAssertFalse(FileRules.saveStillWanted(page: page, since: nil, pageNow: now, relockedAt: nil))
+    func testATicketIsUsedOnceAndOnlyTheNewestCounts() {
+        var tickets = FileTickets()
+        let first = tickets.issue()
+        XCTAssertEqual(first?.count, 32)
+        let second = tickets.issue()
+        XCTAssertNotEqual(first, second)
+        XCTAssertNil(tickets.use(first))
+        let third = tickets.issue()
+        let operation = tickets.use(third)
+        XCTAssertTrue(tickets.current(operation))
+        XCTAssertNil(tickets.use(third), "used once")
+        XCTAssertNil(tickets.use(nil))
+        XCTAssertFalse(tickets.current(nil))
+    }
+
+    func testPushStateAwayAndBackRefusesTheOldTicket() {
+        var tickets = FileTickets()
+        let ticket = tickets.issue()
+        // The address changes in the page, then comes back to the same one: it matches again, the generation doesn't.
+        tickets.bump()
+        tickets.bump()
+        XCTAssertNil(tickets.use(ticket))
+        let operation = tickets.use(tickets.issue())
+        tickets.bump()
+        tickets.bump()
+        XCTAssertFalse(tickets.current(operation), "a save or print under way is refused too")
+    }
+
+    func testAClockMovedBackwardsChangesNothing() {
+        // The old check compared the tap time from the page with the wall-clock time of the re-lock. Nothing here
+        // reads a clock: a re-lock moves the generation whatever any clock says.
+        var tickets = FileTickets()
+        let ticket = tickets.issue()
+        tickets.bump() // re-lock
+        XCTAssertNil(tickets.use(ticket))
+        XCTAssertTrue(tickets.current(tickets.use(tickets.issue())))
+    }
+
+    func testThePrintPreviewClosesWhenTheGenerationMoves() {
+        let sheets = FileSheets(root: FileManager.default.temporaryDirectory.appendingPathComponent("FileRulesTests-" + UUID().uuidString))
+        XCTAssertTrue(sheets.claim())
+        var closed = false
+        sheets.closeOnMove = { closed = true }
+        sheets.closeOnMove?()
+        XCTAssertTrue(closed)
+        sheets.release()
+        XCTAssertNil(sheets.closeOnMove)
     }
 }

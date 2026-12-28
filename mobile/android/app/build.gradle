@@ -73,20 +73,10 @@ def capConfigSynced = file('src/main/assets/capacitor.config.json')
 def capConfigDir = layout.buildDirectory.dir('generated/capConfigDebug').get().asFile
 // Debug only (unit tests read the merged debug assets; local unit tests have no asset source set of their own).
 android.sourceSets.debug.assets.srcDir(capConfigDir)
-def copyCapConfig = tasks.register('copyCapConfigForDebug') {
-    inputs.file('../../capacitor.config.json')
-    inputs.property('synced', capConfigSynced.exists())
-    outputs.dir(capConfigDir)
-    doLast {
-        project.delete(capConfigDir)
-        capConfigDir.mkdirs()
-        if (!capConfigSynced.exists()) {
-            project.copy {
-                from('../../capacitor.config.json')
-                into(capConfigDir)
-            }
-        }
-    }
+def copyCapConfig = tasks.register('copyCapConfigForDebug', Sync) {
+    from('../../capacitor.config.json')
+    into(capConfigDir)
+    onlyIf { !capConfigSynced.exists() }
 }
 tasks.matching { it.name == 'mergeDebugAssets' }.configureEach { dependsOn copyCapConfig }
 

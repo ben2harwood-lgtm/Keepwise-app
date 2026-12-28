@@ -1,5 +1,6 @@
 import UIKit
 import WebKit
+import Security
 import Capacitor
 
 /// A8: the rules for one file from the KeepWise site to the share sheet. Pure, unit-tested (AppTests/FileRulesTests).
@@ -62,7 +63,8 @@ enum FileRules {
 
     /// J08-3: the StoreRules calls that only the KeepWise site's own main frame may make.
     static func isGuardedCall(plugin: String?, method: String?) -> Bool {
-        plugin == "StoreRules" && (method == "saveFile" || method == "print" || method == "fileSupport")
+        plugin == "StoreRules" &&
+            (method == "saveFile" || method == "print" || method == "fileSupport" || method == "fileTicket")
     }
 
     /// J08-3: a bridge message came from the main frame, and that frame's origin is exactly the KeepWise site
@@ -73,15 +75,6 @@ enum FileRules {
         }
         return scheme.lowercased() == siteScheme.lowercased() && host.lowercased() == siteHost.lowercased() &&
             port == (url.port ?? 0)
-    }
-
-    /// J01-12: a save is still wanted where it was asked for: the web sent the page's URL and the time of the tap
-    /// (Date.now(), in milliseconds), that page is the one on screen, and the household lock hasn't re-locked at or
-    /// after the tap. Anything missing refuses.
-    static func saveStillWanted(page: String?, since: Double?, pageNow: URL?, relockedAt: Date?) -> Bool {
-        guard let page, let since, let pageNow, page == pageNow.absoluteString else { return false }
-        guard let relockedAt else { return true }
-        return relockedAt.timeIntervalSince1970 * 1000 < since
     }
 
     /// The page is on the KeepWise site: the site half of householdUnlocked's check.
@@ -134,6 +127,52 @@ enum FileRules {
     }
 }
 
+/// J01-12, J01-13: one native ticket per tap for save and print. Mirrors FileTickets.java. The generation only ever
+/// goes up: it moves on every main-frame load (a reload of the same address too), every address change in the page,
+/// a re-lock or the lock screen coming up, an account change and the app going to the background. A ticket is 128
+/// random bits tied to the generation it was issued in; only the newest is kept, and each is used once. No clock is
+/// involved. Main thread only. Pure, unit-tested (AppTests/FileRulesTests).
+struct FileTickets {
+    private(set) var generation: UInt64 = 0
+    private var ticket: String?
+    private var ticketGeneration: UInt64 = 0
+
+    /// The page, the lock or the account moved on: every ticket and every operation started before now is refused.
+    mutating func bump() {
+        generation += 1
+        ticket = nil
+    }
+
+    /// A new ticket for the page on screen now, or nil if no random bits could be had. Any older ticket is dropped.
+    mutating func issue() -> String? {
+        var bits = [UInt8](repeating: 0, count: 16)
+        guard SecRandomCopyBytes(kSecRandomDefault, bits.count, &bits) == errSecSuccess else {
+            ticket = nil
+            return nil
+        }
+        let value = bits.map { String(format: "%02x", $0) }.joined()
+        ticket = value
+        ticketGeneration = generation
+        return value
+    }
+
+    /// Uses the newest ticket, once (a wrong one uses it up too): the generation the operation belongs to, or nil if
+    /// it isn't the newest ticket or the generation has moved since it was issued.
+    mutating func use(_ presented: String?) -> UInt64? {
+        let newest = ticket
+        ticket = nil
+        guard let newest, let presented, ticketGeneration == generation,
+              Array(newest.utf8) == Array(presented.utf8) else { return nil }
+        return generation
+    }
+
+    /// The operation belongs to the generation now on screen.
+    func current(_ operation: UInt64?) -> Bool {
+        guard let operation else { return false }
+        return operation == generation
+    }
+}
+
 /// A8: the one save or print sheet that can be open, and the temporary folder a shared file waits in.
 /// Files go only in tmp/KeepWiseFiles/<random>/, with complete file protection. The folder is swept when a sheet
 /// finishes, on start, on becoming active and when protected data becomes available again (J08-7: a removal that
@@ -161,7 +200,12 @@ final class FileSheets {
         isOpen = false
         openSheetCheck = nil
         closeForLock = nil
+        closeOnMove = nil
     }
+
+    /// J01-13: set while a print preview is open. Closes it when the generation moves (another page, a re-lock, an
+    /// account change, the app going to the background), so it never draws a page its ticket wasn't for.
+    var closeOnMove: (() -> Void)?
 
     /// J01-4: set while a share sheet or print preview is open. Closes it at once (no animation) and answers its call;
     /// called when the household re-locks. A file already handed to a destination, or a job already sent, is kept.
@@ -254,6 +298,19 @@ final class FileCallGate: NSObject, WKScriptMessageHandler {
 extension StoreRulesPlugin {
     private var keepWiseSite: String? { Bundle.main.object(forInfoDictionaryKey: "KWSite") as? String }
 
+    /// J01-12, J01-13: a ticket for one tap on save or print, on the page now on screen. Refused if `page` isn't that
+    /// page or files aren't allowed here.
+    @objc func fileTicket(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            guard let webView = self.bridge?.webView, FileRules.isSite(webView.url, site: self.keepWiseSite),
+                  let page = call.getString("page"), page == webView.url?.absoluteString, !self.filesBlocked,
+                  let ticket = self.tickets.issue() else {
+                return call.reject("unavailable")
+            }
+            call.resolve(["ticket": ticket])
+        }
+    }
+
     @objc func fileSupport(_ call: CAPPluginCall) {
         DispatchQueue.main.async {
             guard FileRules.isSite(self.bridge?.webView?.url, site: self.keepWiseSite) else {
@@ -277,13 +334,10 @@ extension StoreRulesPlugin {
             let name = call.getString("name")
             let type = call.getString("type")
             let base64 = call.getString("base64")
-            // J01-4, J01-12: the save belongs to the page that asked (it is the one on screen) and to the unlocked
-            // session it was tapped in.
-            let page = call.getString("page")
-            let since = call.getDouble("since")
-            guard FileRules.saveStillWanted(page: page, since: since, pageNow: webView.url, relockedAt: self.relockedAt) else {
-                return call.reject("unavailable")
-            }
+            // J01-12: this tap's ticket, from this page in this generation, used once. The save belongs to that
+            // generation: another page (or a return to the same address), a re-lock or leaving the app refuses it.
+            let operation = self.tickets.use(call.getString("ticket"))
+            guard self.tickets.current(operation) else { return call.reject("unavailable") }
             guard let base64, base64.utf8.count <= FileRules.maxBase64Chars else { return call.reject("failed") }
             guard presenter.presentedViewController == nil, FileSheets.shared.claim() else { return call.reject("busy") }
             let sheets = FileSheets.shared
@@ -303,8 +357,7 @@ extension StoreRulesPlugin {
                     // Still allowed now the work is done (the page may have changed or been covered meanwhile).
                     guard presenter.viewIfLoaded?.window != nil, presenter.presentedViewController == nil,
                           FileRules.isSite(webView.url, site: self.keepWiseSite), !self.filesBlocked,
-                          FileRules.saveStillWanted(page: page, since: since, pageNow: webView.url,
-                                                    relockedAt: self.relockedAt) else {
+                          self.tickets.current(operation) else {
                         sheets.release()
                         sheets.sweep()
                         return call.reject("unavailable")
@@ -369,8 +422,11 @@ extension StoreRulesPlugin {
     /// Prints the page on screen with the system print sheet. Creates no file.
     @objc func print(_ call: CAPPluginCall) {
         DispatchQueue.main.async {
+            // J01-13: this tap's ticket, checked before the preview is presented; the preview closes if the
+            // generation moves while it is open.
+            let operation = self.tickets.use(call.getString("ticket"))
             guard let webView = self.bridge?.webView, FileRules.isSite(webView.url, site: self.keepWiseSite),
-                  !self.filesBlocked else {
+                  !self.filesBlocked, self.tickets.current(operation) else {
                 return call.reject("unavailable")
             }
             guard UIPrintInteractionController.isPrintingAvailable else { return call.reject("unavailable") }
@@ -397,6 +453,7 @@ extension StoreRulesPlugin {
                 controller.dismiss(animated: false)
                 done(controller, false, nil)
             }
+            FileSheets.shared.closeOnMove = FileSheets.shared.closeForLock
             let shown: Bool
             if UIDevice.current.userInterfaceIdiom == .pad {
                 let rect = CGRect(x: webView.bounds.midX, y: webView.bounds.midY, width: 1, height: 1)

@@ -10,19 +10,26 @@ the plugin doesn't get the origin itself, so save and print are refused when the
 support or the legacy bridge is configured. If Capacitor's call to add the listener fails at start, it falls back to
 the older JavascriptInterface bridge (reachable from every frame) without saying so. So each call needs its own
 positive record: MainActivity's interceptor notes the calls that arrive through the listener (on the main thread;
-the fallback's calls arrive on another thread), with the page they came from, and `fileSupport`, `saveFile` and
-`print` refuse any call that wasn't recorded or whose page has since been replaced (the same interceptor as the
+the fallback's calls arrive on another thread), with the page they came from, and `fileSupport`, `fileTicket`,
+`saveFile`, `savePdf` and `print` refuse any call that wasn't recorded or whose page has since been replaced (the same interceptor as the
 widgets').
 Capacitor is 9.2.1 or later on both platforms (advisory GHSA-7h4g-wwcm-g79w; on Android, the KeepWise site gets the
 plugin interface after navigating from the bundled Home).
 Both refuse save and print (reject "unavailable") while the app is covered, the lock screen is up or on its way, an
 unlock prompt is open, or a page the household lock protects is on screen and locked. Saving from other pages still
-works while the lock is set. A save or print belongs to the page and unlocked session that started it. `saveFile` gets
-the asking page's URL and the time of the tap (`page`, `since`); it is refused ("unavailable") if either is missing,
-if that page isn't the one on screen, or if the household lock re-locked at or after the tap (each re-lock records
-the clock time). Android checks again before the folder picker opens (or the remembered folder is used), and once
-more after the return to the app has checked the lock, before anything is written (otherwise "unavailable", nothing
-written). iPhone checks again just before showing the share sheet.
+works while the lock is set. A save or print belongs to the tap that started it (Astra J01-12, J01-13). Each tap first
+asks for a ticket, `fileTicket({ page })`, which is refused if `page` isn't the page on screen or files aren't allowed
+there. The ticket is 128 random bits tied to the app's generation: a counter that only goes up, on every main-frame
+page load (a reload of the same address too), every address change within the page (pushState, #fragment), a re-lock
+or the lock screen coming up, and the app going to the background (on Android, not while our own folder picker or
+print sheet is in front; a re-lock on return still counts). Only the newest ticket is kept, and each is used once.
+`saveFile`, `savePdf` and `print` take `ticket`; it must belong to the current generation when the call arrives and
+again before anything is shown or written. No clock is involved. Android checks again before the folder picker opens
+(and right before it is launched), and once more after the return to the app has checked the lock, before anything is
+written (otherwise "unavailable", nothing written). iPhone checks again just before showing the share sheet. Print and
+Save as PDF on Android go through a wrapper round the WebView's print adapter: it refuses to lay out or write once the
+generation has moved, and a move cancels drawing still running (the WebView draws the live page when asked to write).
+On iPhone a move of the generation closes an open print preview (answered "cancelled").
 On Android, print is off on any page the household lock protects while the lock is on, unlocked or not: `fileSupport`
 answers `print: false` there and `print()` rejects "unavailable". Print works everywhere else, and on those pages
 when the lock is off. Wrapping the print adapter, bringing the app back in front and cancelling the job on a re-lock
@@ -31,8 +38,8 @@ app only notices a re-lock when it comes back itself; Android blocks an app from
 the background; and pages already rendered in the preview (and a PDF saved from them) don't ask the app again.
 Instead, on those pages the print action becomes Save as PDF (`savePdf`): the WebView's own print adapter writes the
 page as a PDF, with no preview, into a new document in the family's chosen folder, through the same save as backups
-(the record, `page`, `since`, the lock and the page on screen are checked before the folder is used and again just
-before the page is drawn into the file). The family prints it from Files or Drive. Its label, "Save as PDF to print",
+(the record, the ticket, the lock and the page on screen are checked before the folder is used and again just
+before the page is drawn into the file, and the drawing is bound to the ticket's generation). The family prints it from Files or Drive. Its label, "Save as PDF to print",
 is wording pending Ben's approval (CLM-414-001): until it is approved `fileSupport` answers `pdf: false`, `savePdf`
 refuses, and the web side shows no Save as PDF control (print stays off there, as above). Once approved,
 `SAVE_AS_PDF_APPROVED` in StoreRulesPlugin.java is set to true and `fileSupport` hands the label over as `pdfLabel`.
@@ -41,10 +48,11 @@ covered too. A file a destination already took, or a job already sent, is not af
 
 | Call | Answer |
 |---|---|
+| `fileTicket({ page })` | `{ ticket }`, or rejects ("unavailable") |
 | `fileSupport()` | `{ save: true, print: <the device can print, and print isn't off on this page>, pdf: <Android: Save as PDF is offered here>, pdfLabel? }`, or rejects ("unavailable") |
-| `saveFile({ name, type, base64, page, since })` | `{ outcome: "shared" }` or `{ outcome: "cancelled" }`; rejects with "busy", "unavailable" or "failed" |
-| `print()` | `{ outcome: "opened" }` or `{ outcome: "cancelled" }`; rejects with "busy", "unavailable" or "failed" |
-| `savePdf({ page, since })` (Android) | `{ outcome: "shared" }` or `{ outcome: "cancelled" }`; rejects with "busy", "unavailable" or "failed" |
+| `saveFile({ name, type, base64, ticket })` | `{ outcome: "shared" }` or `{ outcome: "cancelled" }`; rejects with "busy", "unavailable" or "failed" |
+| `print({ ticket })` | `{ outcome: "opened" }` or `{ outcome: "cancelled" }`; rejects with "busy", "unavailable" or "failed" |
+| `savePdf({ ticket })` (Android) | `{ outcome: "shared" }` or `{ outcome: "cancelled" }`; rejects with "busy", "unavailable" or "failed" |
 
 The rejection's message is exactly one of those three words; the web helper (`lib/files/output.ts`) reads it.
 
@@ -84,7 +92,8 @@ One sheet at a time: a second save or print while one is open rejects with "busy
   picker opens with no app text. The app has no control yet to choose a different folder later (that needs new
   wording). A refused, failed or cancelled save leaves no file: the new file is deleted (Save as PDF too, which also
   stops after 60 seconds or when the app closes). If the storage provider won't delete it, an empty or incomplete
-  file can remain. Keep your previous backup until you have checked the new one. If the app is killed while the picker is open, the save is lost and nothing is written later. Print uses the system print sheet with
+  file can remain; a file that was written but whose provider then fails the close is kept (it may be complete)
+  and the save is answered "failed". Keep your previous backup until you have checked the new one. If the app is killed while the picker is open, the save is lost and nothing is written later. Print uses the system print sheet with
   the page itself; no file.
 
 ## Manual device test (both apps)
@@ -125,6 +134,12 @@ Use a signed-in member on the KeepWise site, with the web side's save and print 
    is closed. The app switcher never shows an open sheet. Android, lock on: print isn't offered on a protected page
    (`fileSupport` says `print: false`) and `print()` is refused, even when unlocked. iPhone: open a print preview on a
    protected page, stay away past the lock time, come back: the preview is gone and no PDF can be saved from it. Tap save, then change page before the sheet appears: refused.
+9c. **One ticket per tap.** In the web inspector (debug build): get a ticket with `fileTicket({ page: location.href })`,
+   run `history.pushState({}, "", "/elsewhere"); history.pushState({}, "", <the first address>)`, then `saveFile` or
+   `print` with that ticket: refused ("unavailable"). Reload the page and try the old ticket: refused. A ticket used
+   once is refused the second time. iPhone: open a print preview and switch to another app and back: the preview is
+   gone ("cancelled"). Android: start a print, then make the page navigate (from the inspector) before the preview
+   draws: the preview shows no pages.
 9b. **Android after Home.** Open the bundled Home, go on to the KeepWise site, and check that save and print are
    offered (`Capacitor.Plugins.StoreRules.fileSupport()` answers).
 10. **Offline.** With no connection, a save or print from an already-open page still works (nothing is fetched).

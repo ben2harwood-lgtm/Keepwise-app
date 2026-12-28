@@ -11,10 +11,8 @@ import android.hardware.biometrics.BiometricManager;
 import android.hardware.biometrics.BiometricPrompt;
 import android.net.Uri;
 import android.os.Build;
-import android.os.Bundle;
 import android.os.CancellationSignal;
 import android.os.ParcelFileDescriptor;
-import android.print.PageRange;
 import android.print.PrintAttributes;
 import android.print.PrintDocumentAdapter;
 import android.print.PrintJob;
@@ -42,6 +40,7 @@ import android.os.Process;
 import android.provider.DocumentsContract;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.security.SecureRandom;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Map;
@@ -78,19 +77,21 @@ public class StoreRulesPlugin extends Plugin {
     // worker even if the activity is rebuilt, and until it ends no save or print can start, in any activity.
     private static final ExecutorService FILE_WRITER = Executors.newSingleThreadExecutor();
     private static final AtomicBoolean WRITING = new AtomicBoolean();
-    // J01-4, J01-12: a save belongs to the page and the unlocked session that started it (the web sends the page's
-    // URL and the time of the tap). The picker's destination waits here until onResume has run the lock check; a
-    // re-lock at or after the tap, or another page, refuses it.
-    private String savingPage;
-    private Long savingSince;
+    // J01-12, J01-13: one ticket per tap (fileTicket). A save, Save as PDF or print belongs to the generation its
+    // ticket was used in: another page (or a return to the same address), a re-lock, an account change or the app
+    // going to the background refuses it. The picker's destination waits here until onResume has run the lock check.
+    private final FileTickets tickets = new FileTickets(new SecureRandom());
+    private long savingGeneration = -1;
+    // Our own folder picker or print sheet is in front: going behind it doesn't move the generation (a re-lock
+    // when the app comes back still does).
+    private boolean pickerOpen;
     // J01-5: the checked name and type of the file being saved, for createDocument.
     private String savingName;
     private String savingType;
     // J01-4: the save in progress is the page itself as a PDF (savePdf), not bytes from the web.
     private boolean savingPdf;
-    // J01-4: a PDF being drawn gets at most this long, and stops when the plugin is destroyed (pdfStop).
+    // J01-4: a PDF being drawn gets at most this long. (Destroying the WebView makes its exporter answer failed.)
     private static final long PDF_TIME_LIMIT_MS = 60_000;
-    private Runnable pdfStop;
     // J01-5: the folder the family chose once (a tree URI with a persisted grant), in app-private preferences.
     private static final String SAVE_FOLDER = "kw.saveFolder";
 
@@ -102,8 +103,6 @@ public class StoreRulesPlugin extends Plugin {
     // CLM-414-002: the line shown before the folder picker opens the first time.
     static final boolean FOLDER_LINE_APPROVED = false;
     static final String FOLDER_LINE = "Choose a folder for your KeepWise files. Next time they’ll save there.";
-    // J01-12: wall-clock time of the last re-lock (System.currentTimeMillis), 0 if none.
-    private long relockedAt;
     private Uri picked;
 
     // J01-1: counts main-frame page loads (pageStarted). A call that was sent from one page and is handled after
@@ -114,7 +113,8 @@ public class StoreRulesPlugin extends Plugin {
     // origins only), by callback id, with the page they came from. Capacitor falls back to a JavascriptInterface (any
     // frame) if the listener can't be registered; those calls arrive on another thread and are never recorded here.
     private static final Map<String, Integer> received = new ConcurrentHashMap<>();
-    private static final Set<String> FILE_METHODS = new HashSet<>(Arrays.asList("fileSupport", "saveFile", "print", "savePdf"));
+    private static final Set<String> FILE_METHODS =
+        new HashSet<>(Arrays.asList("fileSupport", "fileTicket", "saveFile", "print", "savePdf"));
 
     /** MainActivity runs this on every plugin call message before Capacitor's own handling. */
     static void received(JSObject message) {
@@ -244,6 +244,7 @@ public class StoreRulesPlugin extends Plugin {
                 !target.startsWith(getContext().getString(R.string.keepwise_site) + "/")) return true;
         pending = target;
         awaitingLockPage = true;
+        moved();
         view().setVisibility(View.INVISIBLE);
         int token = ++lockLoad;
         view().post(() -> { if (token == lockLoad && awaitingLockPage) view().loadUrl(local("lock.html")); });
@@ -271,8 +272,14 @@ public class StoreRulesPlugin extends Plugin {
         return HouseholdLock.requiresUnlock(view().getUrl()) && !session.unlocked && enabled();
     }
 
+    /** J01-12, J01-13: the generation moves on; every file ticket and running print or PDF drawing is dropped. */
+    void moved() {
+        tickets.bump();
+    }
+
     void pageStarted(String url) {
         pages++;
+        moved();
         if (prompt != null) cancelPrompt();
         if (shareNavigation && !local("lock.html").equals(url)) shareNavigation = false;
         if (awaitingLockPage) return;
@@ -281,6 +288,8 @@ public class StoreRulesPlugin extends Plugin {
     }
 
     void checkHistory(String url) {
+        // Same-document address changes (pushState, #fragment) and reloads come here too.
+        moved();
         // A share to the open checker or Home only changes the #fragment, which never calls onPageStarted or
         // onPageLoaded: clear the flag here too, and show the page, or nothing else would.
         boolean shareArrived = shareNavigation && !local("lock.html").equals(url);
@@ -304,6 +313,8 @@ public class StoreRulesPlugin extends Plugin {
 
     void cover() {
         away = true;
+        // Behind our own folder picker or print sheet the page stays as it was; anything else moves the generation.
+        if (!pickerOpen && printing == null) moved();
         view().setVisibility(View.INVISIBLE);
     }
 
@@ -320,7 +331,7 @@ public class StoreRulesPlugin extends Plugin {
         session.resume(SystemClock.elapsedRealtime());
         // Only a session that has just re-locked can have protected pages in its history. A session that was never
         // unlocked cannot, so its history (Home, the checker, public pages) is kept for Back.
-        if (wasUnlocked && !session.unlocked) relockedAt = System.currentTimeMillis();
+        if (wasUnlocked && !session.unlocked) moved();
         if (wasUnlocked && !session.unlocked && enabled() && view().canGoBack()) view().clearHistory();
         // A locked page being left is about to be replaced by a share: stay covered until the share's page loads
         // (re-locking here would queue a lock screen over the share). Only for a share that has just started: a
@@ -435,7 +446,7 @@ public class StoreRulesPlugin extends Plugin {
         success = success && promptPage.equals(view().getUrl());
         if (success && home(promptPage)) {
             getActivity().getPreferences(Context.MODE_PRIVATE).edit().putBoolean("lockDisabled", enabled()).apply();
-            if (session.unlocked) relockedAt = System.currentTimeMillis();
+            if (session.unlocked) moved();
             session.unlocked = false;
             view().clearHistory();
         } else if (success && local("lock.html").equals(promptPage)) {
@@ -526,25 +537,40 @@ public class StoreRulesPlugin extends Plugin {
     }
 
     /**
+     * J01-12, J01-13: a ticket for one tap on save, Save as PDF or print, on the page now on screen. Refused if `page`
+     * isn't that page or files aren't allowed here. Only the newest ticket is kept, and it can be used once.
+     */
+    @PluginMethod public void fileTicket(PluginCall call) {
+        Integer page = takeReceived(call.getCallbackId());
+        String from = call.getString("page");
+        getActivity().runOnUiThread(() -> {
+            if (page == null || page != pages) { call.reject("unavailable"); return; }
+            if (from == null || !from.equals(view().getUrl()) || !filesAllowed()) { call.reject("unavailable"); return; }
+            JSObject response = new JSObject();
+            response.put("ticket", tickets.issue());
+            call.resolve(response);
+        });
+    }
+
+    /**
      * Saves one file into a folder the family chooses once with the system folder picker (ACTION_OPEN_DOCUMENT_TREE);
      * later saves go straight to that folder. No temporary file, no FileProvider: the bytes are decoded only once the
      * folder is known, written straight into a new file there, then dropped.
      */
     @PluginMethod public void saveFile(PluginCall call) {
         Integer page = takeReceived(call.getCallbackId());
-        String from = call.getString("page");
-        Long since = call.getLong("since");
+        String ticket = call.getString("ticket");
         getActivity().runOnUiThread(() -> {
             if (page == null || page != pages) { call.reject("unavailable"); return; }
-            // J01-12: the page that asked is the one on screen, and the lock hasn't re-locked since the tap.
-            if (!StoreRules.saveStillWanted(from, since, view().getUrl(), relockedAt)) { call.reject("unavailable"); return; }
+            // J01-12: this tap's ticket, from this page in this generation, used once.
+            long operation = tickets.use(ticket);
+            if (!tickets.current(operation)) { call.reject("unavailable"); return; }
             if (!filesAllowed()) { call.reject("unavailable"); return; }
             if (sheetOpen()) { call.reject("busy"); return; }
             // J08-8: claimed before any expensive work. The name, type and base64 (up to about 14 million
             // characters) are checked on the worker, never on the UI thread.
             saving = call;
-            savingPage = from;
-            savingSince = since;
+            savingGeneration = operation;
             savingPdf = false;
             String name = call.getString("name");
             String requested = call.getString("type");
@@ -559,8 +585,8 @@ public class StoreRulesPlugin extends Plugin {
                     if (!valid) { saving = null; call.reject("failed"); return; }
                     // Still allowed now the check is done (the page may have changed or been covered meanwhile).
                     if (!filesAllowed()) { saving = null; call.reject("unavailable"); return; }
-                    // J01-12: still the page that asked, with no re-lock since the tap (as on iPhone, before any sheet).
-                    if (!StoreRules.saveStillWanted(savingPage, savingSince, view().getUrl(), relockedAt)) {
+                    // J01-12: still the generation the ticket was used in (as on iPhone, before any sheet).
+                    if (!tickets.current(savingGeneration)) {
                         saving = null;
                         call.reject("unavailable");
                         return;
@@ -576,23 +602,23 @@ public class StoreRulesPlugin extends Plugin {
     /**
      * J01-4: on a page the household lock protects (where print is off), saves the page itself as a PDF, made by the
      * WebView's own print adapter with no preview, into a new document in the chosen folder: the same tied-down save
-     * as backups (page, since and the lock are checked again before the page is drawn into the file). The family
+     * as backups (the ticket's generation and the lock are checked again before the page is drawn into the file, and
+     * the drawing itself is bound to that generation). The family
      * prints it from Files or Drive. Offered only once its label is approved (pdfHere).
      */
     @PluginMethod public void savePdf(PluginCall call) {
         Integer page = takeReceived(call.getCallbackId());
-        String from = call.getString("page");
-        Long since = call.getLong("since");
+        String ticket = call.getString("ticket");
         getActivity().runOnUiThread(() -> {
             if (page == null || page != pages || !pdfHere()) { call.reject("unavailable"); return; }
-            if (!StoreRules.saveStillWanted(from, since, view().getUrl(), relockedAt) || !filesAllowed()) {
+            long operation = tickets.use(ticket);
+            if (!tickets.current(operation) || !filesAllowed()) {
                 call.reject("unavailable");
                 return;
             }
             if (sheetOpen()) { call.reject("busy"); return; }
             saving = call;
-            savingPage = from;
-            savingSince = since;
+            savingGeneration = operation;
             savingPdf = true;
             savingName = "KeepWise.pdf";
             savingType = "application/pdf";
@@ -615,11 +641,6 @@ public class StoreRulesPlugin extends Plugin {
             .setMessage(FOLDER_LINE)
             .setPositiveButton(android.R.string.ok, (dialog, which) -> {
                 if (saving != call) return;
-                if (!filesAllowed() || !StoreRules.saveStillWanted(savingPage, savingSince, view().getUrl(), relockedAt)) {
-                    saving = null;
-                    call.reject("unavailable");
-                    return;
-                }
                 openFolderPicker(call);
             })
             .setNegativeButton(android.R.string.cancel, (dialog, which) -> dialog.cancel())
@@ -634,19 +655,28 @@ public class StoreRulesPlugin extends Plugin {
     }
 
     private void openFolderPicker(PluginCall call) {
+        // J01-14: checked again right before the picker opens (after the folder line, if any).
+        if (!filesAllowed() || !tickets.current(savingGeneration)) {
+            saving = null;
+            call.reject("unavailable");
+            return;
+        }
         // Starts in Documents where the device has it (only where the picker opens; the family can move).
         Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE)
             .putExtra(DocumentsContract.EXTRA_INITIAL_URI, DocumentsContract.buildDocumentUri(
                 "com.android.externalstorage.documents", "primary:Documents"));
         try {
+            pickerOpen = true;
             savePicker.launch(intent);
         } catch (ActivityNotFoundException | IllegalStateException e) {
+            pickerOpen = false;
             saving = null;
             call.reject("unavailable");
         }
     }
 
     private void saveResult(ActivityResult result) {
+        pickerOpen = false;
         PluginCall call = saving;
         saving = null;
         // The activity was rebuilt while the picker was open, so its save is gone: write nothing. The chosen
@@ -680,13 +710,13 @@ public class StoreRulesPlugin extends Plugin {
         if (!away) acceptPickedSave();
     }
 
-    /** J01-4: write to the chosen destination only if the page and unlocked session that asked are still here. */
+    /** J01-4: write to the chosen destination only if the ticket's generation is still the one on screen. */
     private void acceptPickedSave() {
         PluginCall call = saving;
         Uri target = picked;
         if (call == null || target == null) return;
         picked = null;
-        if (!filesAllowed() || !StoreRules.saveStillWanted(savingPage, savingSince, view().getUrl(), relockedAt)) {
+        if (!filesAllowed() || !tickets.current(savingGeneration)) {
             saving = null;
             call.reject("unavailable");
             return;
@@ -726,7 +756,8 @@ public class StoreRulesPlugin extends Plugin {
 
     /**
      * J01-4: the PDF half of acceptPickedSave (WRITING is held). The new document is made and opened on the worker;
-     * the page is drawn into it on the UI thread, after page, since and the lock are checked once more.
+     * the page is drawn into it on the UI thread, after the ticket's generation and the lock are checked once more,
+     * through an adapter bound to that generation (J01-13).
      */
     private void savePdfInto(PluginCall call, Uri folder) {
         Context context = getContext().getApplicationContext();
@@ -737,41 +768,51 @@ public class StoreRulesPlugin extends Plugin {
             if (activity.isFinishing() || activity.isDestroyed()) { pdfDone(activity, call, document, false, null); return; }
             activity.runOnUiThread(() -> {
                 if (document == null || saving != call) { pdfDone(activity, call, document, false, null); return; }
-                if (!filesAllowed() || !StoreRules.saveStillWanted(savingPage, savingSince, view().getUrl(), relockedAt)) {
+                if (!filesAllowed() || !tickets.current(savingGeneration)) {
                     pdfDone(activity, call, document, false, "unavailable");
                     return;
                 }
-                // Answered once: by the writer, by the time limit, or when the plugin is destroyed.
+                PrintDocumentAdapter page;
+                ParcelFileDescriptor copy;
+                try {
+                    page = new BoundPrintAdapter(view().createPrintDocumentAdapter("KeepWise"), tickets, savingGeneration, null);
+                    // The WebView keeps the raw descriptor it writes to, so it gets its own copy, closed only once the
+                    // writer has answered: the time limit can close and delete the document without that number
+                    // being reused for another file while the WebView still holds it.
+                    copy = document.file.dup();
+                } catch (RuntimeException | IOException e) {
+                    // For example "printing is already pending" while an earlier print is still rendering.
+                    pdfDone(activity, call, document, false, null);
+                    return;
+                }
+                // Answered once: by the writer or by the time limit (which only answers the call and cancels).
                 AtomicBoolean answered = new AtomicBoolean();
                 CancellationSignal cancel = new CancellationSignal();
-                Runnable[] stop = new Runnable[1];
-                stop[0] = () -> {
+                Runnable timeLimit = () -> {
                     cancel.cancel();
-                    if (pdfStop == stop[0]) pdfStop = null;
                     if (answered.compareAndSet(false, true)) pdfDone(activity, call, document, false, null);
                 };
-                pdfStop = stop[0];
-                view().postDelayed(stop[0], PDF_TIME_LIMIT_MS);
-                android.print.PdfWriter.Done finished = written -> {
-                    if (!answered.compareAndSet(false, true)) return;
-                    view().removeCallbacks(stop[0]);
-                    if (pdfStop == stop[0]) pdfStop = null;
-                    pdfDone(activity, call, document, written, null);
-                };
-                try {
-                    PrintAttributes attributes = new PrintAttributes.Builder()
-                        .setMediaSize(PrintAttributes.MediaSize.ISO_A4)
-                        .setResolution(new PrintAttributes.Resolution("pdf", "pdf", 600, 600))
-                        .setMinMargins(PrintAttributes.Margins.NO_MARGINS)
-                        .build();
-                    android.print.PdfWriter.write(view().createPrintDocumentAdapter("KeepWise"), attributes,
-                        document.file, cancel, finished);
-                } catch (RuntimeException e) {
-                    // For example "printing is already pending" while an earlier print is still rendering.
-                    finished.finished(false);
-                }
+                view().postDelayed(timeLimit, PDF_TIME_LIMIT_MS);
+                PrintAttributes attributes = new PrintAttributes.Builder()
+                    .setMediaSize(PrintAttributes.MediaSize.ISO_A4)
+                    .setResolution(new PrintAttributes.Resolution("pdf", "pdf", 600, 600))
+                    .setMinMargins(PrintAttributes.Margins.NO_MARGINS)
+                    .build();
+                android.print.PdfWriter.write(page, attributes, copy, cancel, written -> {
+                    closeQuietly(copy);
+                    view().removeCallbacks(timeLimit);
+                    if (answered.compareAndSet(false, true)) pdfDone(activity, call, document, written, null);
+                });
             });
         });
+    }
+
+    private static void closeQuietly(ParcelFileDescriptor file) {
+        try {
+            file.close();
+        } catch (IOException e) {
+            // Already closed, or the provider failed it: the document's own close decides the answer.
+        }
     }
 
     /**
@@ -910,11 +951,13 @@ public class StoreRulesPlugin extends Plugin {
 
     /**
      * Closes a document this save created. If it wasn't written (refused, failed, cancelled), it is deleted, so no
-     * empty or partial file is left behind; only ever the document just made, never one that existed. True if written.
+     * empty or partial file is left behind; only ever the document just made, never one that existed. A written
+     * document whose provider then fails the close is kept (it may be complete) and the call fails. True if written
+     * and closed.
      */
     private static boolean finishDocument(Context context, NewDocument document, boolean written) {
         boolean done = closeDocument(document.file, written);
-        if (!done) deleteDocument(context.getContentResolver(), document.uri);
+        if (!written) deleteDocument(context.getContentResolver(), document.uri);
         return done;
     }
 
@@ -977,15 +1020,19 @@ public class StoreRulesPlugin extends Plugin {
     /** Prints the page on screen with the system print sheet. Creates no file of its own. */
     @PluginMethod public void print(PluginCall call) {
         Integer page = takeReceived(call.getCallbackId());
+        String ticket = call.getString("ticket");
         getActivity().runOnUiThread(() -> {
             if (page == null || page != pages) { call.reject("unavailable"); return; }
-            if (!filesAllowed()) { call.reject("unavailable"); return; }
+            // J01-13: this tap's ticket; the sheet only ever draws the page of the generation it was used in.
+            long operation = tickets.use(ticket);
+            if (!tickets.current(operation) || !filesAllowed()) { call.reject("unavailable"); return; }
             if (printOffHere()) { call.reject("unavailable"); return; }
             if (sheetOpen()) { call.reject("busy"); return; }
             if (!canPrint()) { call.reject("unavailable"); return; }
             PrintManager manager = getContext().getSystemService(PrintManager.class);
             String jobName = "KeepWise";
-            PrintDocumentAdapter adapter = new FinishingAdapter(view().createPrintDocumentAdapter(jobName), call);
+            PrintDocumentAdapter adapter = new BoundPrintAdapter(view().createPrintDocumentAdapter(jobName), tickets,
+                operation, () -> getActivity().runOnUiThread(() -> printSheetClosed(call)));
             printing = call;
             PrintJob job;
             try {
@@ -1061,12 +1108,9 @@ public class StoreRulesPlugin extends Plugin {
     @Override protected void handleOnDestroy() {
         // A save whose picker is still open dies with the activity: nothing is written later. A write already
         // accepted finishes on the shared worker and keeps every new save and print waiting until it has (J08-9).
-        // J01-4: a PDF still being drawn is cancelled; its file is deleted and save and print are free again.
-        // (A time limit that fires later finds the call already answered and does nothing.)
-        Runnable stop = pdfStop;
-        if (stop != null) {
-            stop.run();
-        }
+        // J01-4: a PDF still being drawn ends when the WebView is destroyed (its exporter answers failed), and the
+        // writer's answer then closes and deletes the file and frees save and print.
+        pickerOpen = false;
         saving = null;
         picked = null;
         savingName = null;
@@ -1074,33 +1118,5 @@ public class StoreRulesPlugin extends Plugin {
         printing = null;
         printJob = null;
         super.handleOnDestroy();
-    }
-
-    /** Passes everything to the web view's adapter and tells us when the print sheet has finished with it. */
-    private final class FinishingAdapter extends PrintDocumentAdapter {
-        private final PrintDocumentAdapter inner;
-        private final PluginCall call;
-
-        FinishingAdapter(PrintDocumentAdapter inner, PluginCall call) {
-            this.inner = inner;
-            this.call = call;
-        }
-
-        @Override public void onStart() { inner.onStart(); }
-
-        @Override public void onLayout(PrintAttributes oldAttributes, PrintAttributes newAttributes,
-                CancellationSignal cancel, LayoutResultCallback callback, Bundle extras) {
-            inner.onLayout(oldAttributes, newAttributes, cancel, callback, extras);
-        }
-
-        @Override public void onWrite(PageRange[] pages, ParcelFileDescriptor destination, CancellationSignal cancel,
-                WriteResultCallback callback) {
-            inner.onWrite(pages, destination, cancel, callback);
-        }
-
-        @Override public void onFinish() {
-            inner.onFinish();
-            getActivity().runOnUiThread(() -> printSheetClosed(call));
-        }
     }
 }
