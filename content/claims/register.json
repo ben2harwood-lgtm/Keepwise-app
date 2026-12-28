@@ -14360,7 +14360,7 @@
     },
     {
       "id": "CLM-2553",
-      "wording": "If a caller asks for money or a code, hang up. Don’t pay, and don’t share the code. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then ring a number you found yourself, such as the one on your card.",
+      "wording": "If a caller asks for money or a code, hang up. Don’t pay, and don’t share the code. Use a different phone line if you can. If you call back on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then ring a number you found yourself, such as the one on your card.",
       "sources": ["lib/academy/tracks-17-adults.ts"],
       "surfaces": ["/library/academy/adults/[activity]"],
       "kind": "sources",
@@ -35470,7 +35470,7 @@
     },
     {
       "id": "CLM-1622",
-      "wording": "A voice can be faked. If a call asks for money or secrets, hang up. Call back from a different phone, on a number you already have.",
+      "wording": "A voice can be faked. If a call asks for money or secrets, hang up. Call back from a different phone line if you can, on a number you already have.",
       "sources": [
         "content/academy-advanced/ai-at-work.ts"
       ],
@@ -35555,7 +35555,7 @@
     },
     {
       "id": "CLM-1631",
-      "wording": "Calls saying they are from your bank or a delivery firm can be a trick. Hang up. Use a different phone if you can, and a number you already trust.",
+      "wording": "Calls saying they are from your bank or a delivery firm can be a trick. Hang up. Use a different phone line if you can, and a number you already trust.",
       "sources": [
         "content/academy-advanced/grandparent.ts"
       ],
@@ -139468,7 +139468,7 @@
     },
     {
       "id": "CLM-398-025",
-      "wording": "Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
+      "wording": "Use a different phone line if you can. If you call back on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
       "sources": [
         "lib/academy/tracks-17-adults.ts"
       ],
@@ -139912,7 +139912,7 @@
     },
     {
       "id": "CLM-398-015",
-      "wording": "Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check. Otherwise, if money or bank details may be at risk, call your bank now. Did a scammer ring you? Hang up. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then ring the number on your card.",
+      "wording": "Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check. Otherwise, if money or bank details may be at risk, call your bank now. Did a scammer ring you? Hang up. Use a different phone line if you can. If you call back on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then ring the number on your card.",
       "sources": [
         "lib/academy/tracks-17-adults.ts"
       ],
@@ -142638,11 +142638,11 @@
         "What would you say to end the call?",
         "How could you check if nobody answers?",
         "A routine you can remember: pause, end the call, check another way, and don’t pay if you can’t check. A plan for yourself. Sharing it is up to you.",
-        "This is practice, so don’t ring anyone or pay anything. Has this really happened to you? Stop here. If the caller is still on the line, hang up. If you’re afraid of someone who may be watching your accounts, open the help at the top of this page first. Otherwise, if money or bank details may be at risk, call your bank now. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then use the number on your card.",
+        "This is practice, so don’t ring anyone or pay anything. Has this really happened to you? Stop here. If the caller is still on the line, hang up. If you’re afraid of someone who may be watching your accounts, open the help at the top of this page first. Otherwise, if money or bank details may be at risk, call your bank now. Use a different phone line if you can. If you call back on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then use the number on your card.",
         "Keep any household phrase, names, numbers and recordings out of the app and the worksheet. Practise with the supplied fictional examples.",
         "Picture this made-up call. A voice that sounds like someone in your family says they need money right now for a journey. Practise saying ‘I’ll check first’, then ending the call.",
         "Say it in your head, or write it down.",
-        "Now check another way. Practise saying ‘I’ll use a number I already had.’ Don’t use a number the caller gives you, or the one that shows on your screen. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
+        "Now check another way. Practise saying ‘I’ll use a number I already had.’ Don’t use a number the caller gives you, or the one that shows on your screen. Use a different phone line if you can. If you call back on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
         "Think of where you’d find that number, such as your own address book. You don’t have to say whose it is.",
         "Add ‘If I can’t check it, I don’t send money.’ A voice you know doesn’t prove who is calling. If you think anyone is in immediate danger, call 999.",
         "Say the line aloud or in your head.",
@@ -142683,6 +142683,16 @@
           "reviewer": "Claude Opus 5.6 reviewer VV",
           "author": "Claude writers, Academy thread",
           "on": "2026-12-27"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/academy-phone-line-jjj.md",
+          "reviewer": "Claude Opus 5.6 reviewer JJJ",
+          "author": "Claude, Academy thread",
+          "on": "2026-12-28"
         },
         {
           "area": "Academy",
@@ -147543,7 +147553,7 @@
     },
     {
       "id": "CLM-9134",
-      "wording": "Has a relative just shared a code, or sent money? Their bank comes first. If someone rang them, they should hang up and use another phone if they can. If the landline the caller rang is their only phone, they should first ring someone whose voice they know to check the line is clear, or wait at least 10 to 15 minutes. Then they can ring the bank on the number on their card. After this lesson, you can help a relative without taking over or seeing their passwords, and tell them what to do when a caller wants a code.",
+      "wording": "Has a relative just shared a code, or sent money? Their bank comes first. If someone rang them, they should hang up and use a different phone line if they can. If they call back on the landline the caller rang, they should first ring someone else whose voice they know to check the line is clear, or wait at least 10 to 15 minutes. Then they can ring the bank on the number on their card. After this lesson, you can help a relative without taking over or seeing their passwords, and tell them what to do when a caller wants a code.",
       "lines": [
         "If you’ve done the payments activity, think back first: what do you check before you pay someone new? Now try this. Your grandad is setting up online banking. He asks you to choose a password for him and write it in his diary. What do you do?",
         "Choose it for him and keep a copy in your phone, just in case he forgets",
@@ -147556,7 +147566,7 @@
         "That could give you a way into his account. Use his own email and phone. If he needs more help, his bank can tell him what support it has.",
         "A relative may ask you for help with their phone or online banking. You can help them stay in charge of their own things.",
         "Explain, and let them do it where they can. Look away when they enter anything private. Never keep their passwords or codes. They can always say no, and so can you.",
-        "If they’ve already shared a code, or money has gone, their bank comes first. If someone rang them, they should hang up and use another phone if they can. If the landline the caller rang is their only phone, they should first ring someone whose voice they know to check the line is clear, or wait at least 10 to 15 minutes. Then they can ring the bank on the number on their card.",
+        "If they’ve already shared a code, or money has gone, their bank comes first. If someone rang them, they should hang up and use a different phone line if they can. If they call back on the landline the caller rang, they should first ring someone else whose voice they know to check the line is clear, or wait at least 10 to 15 minutes. Then they can ring the bank on the number on their card.",
         "Grandad then says: “Just do it all for me, love.” What do you do?",
         "Do it for him quickly this once, then show him properly next time he asks",
         "Quicker today. But he may not know what you changed. Ask which parts he’d like to do himself, and tell him about each step as you go.",
@@ -147575,8 +147585,8 @@
         "Yes. Her mobile is a separate line, so she can ring now. If she’s already shared a code or moved money, she should tell the bank that first.",
         "Say it aloud, or think it through on your own. Finish this in your own words: “If a relative asks me to set up or fix something with money or logins, then I ...” Then think how you’d explain the callback rule to a grandparent.",
         "Example: “If a relative asks me to set up something with money or logins, then I explain, they do it, I look away, and I never keep their passwords or codes.”",
-        "The callback rule: “If a caller asks for money or a code, hang up. Don’t pay, and don’t share the code. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then ring a number you found yourself, such as the one on your card.”",
-        "Has a relative shared a code, or sent money? Help them call their own bank straight away, on the number on their card, then report it. If someone rang them, they should hang up first and use another phone if they can. If the landline the caller rang is their only phone, they should first ring someone whose voice they know to check the line is clear, or wait at least 10 to 15 minutes. If it happened to you, call your own bank first. In England, Wales and Northern Ireland, call Report Fraud on 0300 123 2040. In England or Wales, if the person targeted is 17 or under, has a disability or mental health problems, or may be vulnerable, they can call the police on 101 now instead for help with the report. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss. In Scotland, call Police Scotland on 101.",
+        "The callback rule: “If a caller asks for money or a code, hang up. Don’t pay, and don’t share the code. Use a different phone line if you can. If you call back on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then ring a number you found yourself, such as the one on your card.”",
+        "Has a relative shared a code, or sent money? Help them call their own bank straight away, on the number on their card, then report it. If someone rang them, they should hang up first and use a different phone line if they can. If they call back on the landline the caller rang, they should first ring someone else whose voice they know to check the line is clear, or wait at least 10 to 15 minutes. If it happened to you, call your own bank first. In England, Wales and Northern Ireland, call Report Fraud on 0300 123 2040. In England or Wales, if the person targeted is 17 or under, has a disability or mental health problems, or may be vulnerable, they can call the police on 101 now instead for help with the report. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss. In Scotland, call Police Scotland on 101.",
         "Look back at your if-then. Say it aloud, or think it through on your own. You can skip this.",
         "Next time you open Academy: think of the one thing you never keep, and one helpful thing you tried.",
         "If someone is helping you, they can ask what made a wrong answer look right. Asking someone you trust for help is never wrong. Stop if it gets tense. Your practice answers aren’t saved.",
@@ -147618,26 +147628,6 @@
           "audience": [
             "17-18"
           ],
-          "review": "docs/reviews/academy-after-ac08-ac24-eee.md",
-          "reviewer": "Claude Opus 5.6 reviewer EEE",
-          "author": "Claude writers, Academy thread",
-          "on": "2026-12-28"
-        },
-        {
-          "area": "Academy",
-          "audience": [
-            "17-18"
-          ],
-          "review": "docs/reviews/academy-after-ac08-ac24-fff.md",
-          "reviewer": "Claude Opus 5.6 reviewer FFF",
-          "author": "Claude writers, Academy thread",
-          "on": "2026-12-28"
-        },
-        {
-          "area": "Academy",
-          "audience": [
-            "17-18"
-          ],
           "review": "docs/reviews/academy-after-astra-f-17-18.md",
           "reviewer": "Claude Opus 5.6 reviewer SS",
           "author": "Claude writers, Academy thread",
@@ -147652,6 +147642,16 @@
           "reviewer": "Claude Opus 5.6 reviewer H",
           "author": "Claude writers, Academy thread",
           "on": "2026-12-21"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "17-18"
+          ],
+          "review": "docs/reviews/academy-phone-line-jjj.md",
+          "reviewer": "Claude Opus 5.6 reviewer JJJ",
+          "author": "Claude, Academy thread",
+          "on": "2026-12-28"
         }
       ]
     },
@@ -147700,7 +147700,7 @@
         "Example: “If someone changes where I should pay, then I hold the payment and check it with a number I already had. If I can’t check, I wait.”",
         "Recall, aloud or in your head: where should the number you check with come from?",
         "Come back next month and try it again. Your practice answers aren’t saved.",
-        "Is a scam still happening? Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. Don’t hand anything over. Use a different phone if you can, because the scammer may still be on the landline. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. In England, Wales or Northern Ireland, if the scam is still happening and it isn’t an emergency, call the police on 101.",
+        "Is a scam still happening? Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. Don’t hand anything over. Use a different phone line if you can, because the scammer may still be on the landline. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. In England, Wales or Northern Ireland, if the scam is still happening and it isn’t an emergency, call the police on 101.",
         "Has this really happened? Call your bank first, then report it. In England, Wales and Northern Ireland, call Report Fraud on 0300 123 2040. In England or Wales, if the person targeted is 17 or under, has a disability or mental health problems, or may be vulnerable, they can call the police on 101 now instead for help with the report. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss. In Scotland, call Police Scotland on 101.",
         "Your mission: plan where you’d find a number you can trust for three made-up bills. Find the steps under “Mission” on this page.",
         "Use three made-up bills: rent, a phone contract and a driving instructor.",
@@ -147774,6 +147774,16 @@
           "reviewer": "Claude Opus 5.6 reviewer I",
           "author": "Claude writers, Academy thread",
           "on": "2026-12-21"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "17-18"
+          ],
+          "review": "docs/reviews/academy-phone-line-jjj.md",
+          "reviewer": "Claude Opus 5.6 reviewer JJJ",
+          "author": "Claude, Academy thread",
+          "on": "2026-12-28"
         }
       ]
     },
@@ -147805,12 +147815,12 @@
         "A day later, someone phones. They know your name and the £90. What do you do?",
         "To release your refund we’ve just texted you a 6-digit code. Read it out so we can prove you can receive the money.",
         "Read it out, because it’s only to receive money and you want it back",
-        "A code like this can let someone into your account, or approve a payment. Never read one to a caller. Already read it out? Hang up, and call your bank now on the number on your card. Use another phone if you can.",
+        "A code like this can let someone into your account, or approve a payment. Never read one to a caller. Already read it out? Hang up, and call your bank now on the number on your card. Use a different phone line if you can. If you call your bank on the landline the caller rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to the caller.",
         "Ask them to send the code to your email instead, so you can check it",
-        "That keeps the call going, and the code would still be private. Hang up, and call your bank yourself on the number on your card. Use another phone if you can.",
-        "Yes. Hanging up is right, and the code stays with you. Call your bank too, on the number on your card, so it knows someone is calling about your loss. Use another phone if you can. If you’ve already shared a code, call your bank now.",
+        "That keeps the call going, and the code would still be private. Hang up, and call your bank yourself on the number on your card. Use a different phone line if you can. If you call your bank on the landline the caller rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to the caller.",
+        "Yes. Hanging up is right, and the code stays with you. Call your bank too, on the number on your card, so it knows someone is calling about your loss. If you’ve already shared a code, call your bank now, and tell it about the code first. Use a different phone line if you can. If you call your bank on the landline the caller rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to the caller.",
         "Hang up, then call your bank yourself",
-        "Yes. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Call your bank on the number on your card, or dial 159 yourself if your bank takes part. If you shared a code, approved anything or sent money, say that first.",
+        "Yes. Use a different phone line if you can. If you call your bank on the landline the caller rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to the caller. Call your bank on the number on your card, or dial 159 yourself if your bank takes part. If you shared a code, approved anything or sent money, say that first.",
         "Your bank opened a case when you rang about the £90. Two days later you open the bank app yourself, the way you always do. There’s a new message in it. What do you do?",
         "Your bank, inside its app (made up)",
         "We’re looking into your £90 ticket payment. Please add your order confirmation here by Thursday. There is no fee.",
@@ -147826,7 +147836,7 @@
         "Example: “If someone offers to get my money back, then I stop, don’t pay or share a code, and call my bank on the number on my card. If I’ve already paid or shared a code, I tell the bank that first.”",
         "Recall, aloud or in your head: who do you call first after a loss?",
         "Come back in a week and try it again. Your practice answers aren’t saved.",
-        "Is a scam still happening? Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. Don’t hand anything over. Use a different phone if you can, because the scammer may still be on the landline. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. In England, Wales or Northern Ireland, if the scam is still happening and it isn’t an emergency, call the police on 101.",
+        "Is a scam still happening? Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. Don’t hand anything over. Use a different phone line if you can, because the scammer may still be on the landline. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. In England, Wales or Northern Ireland, if the scam is still happening and it isn’t an emergency, call the police on 101.",
         "Has this really happened? Call your bank first, then report it. In England, Wales and Northern Ireland, call Report Fraud on 0300 123 2040. In England or Wales, if the person targeted is 17 or under, has a disability or mental health problems, or may be vulnerable, they can call the police on 101 now instead for help with the report. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss. In Scotland, call Police Scotland on 101.",
         "If you may hurt yourself, call 999 now. If this has left you very low, you can call Samaritans free, any time, on 116 123.",
         "Your mission: practise your first-hour steps with a made-up loss. Find the steps under “Mission” on this page.",
@@ -147888,30 +147898,30 @@
           "audience": [
             "17-18"
           ],
-          "review": "docs/reviews/academy-after-astra-f-corrections.md",
-          "reviewer": "Claude Opus 5.6 reviewer XX",
-          "author": "Claude writers, Academy thread",
-          "on": "2026-12-27"
-        },
-        {
-          "area": "Academy",
-          "audience": [
-            "17-18"
-          ],
-          "review": "docs/reviews/academy-after-astra-f-last.md",
-          "reviewer": "Claude Opus 5.6 reviewer YY",
-          "author": "Claude writers, Academy thread",
-          "on": "2026-12-27"
-        },
-        {
-          "area": "Academy",
-          "audience": [
-            "17-18"
-          ],
           "review": "docs/reviews/academy-critical-B.md",
           "reviewer": "Claude Opus 5.6 reviewer H",
           "author": "Claude writers, Academy thread",
           "on": "2026-12-21"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "17-18"
+          ],
+          "review": "docs/reviews/academy-phone-line-jjj.md",
+          "reviewer": "Claude Opus 5.6 reviewer JJJ",
+          "author": "Claude, Academy thread",
+          "on": "2026-12-28"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "17-18"
+          ],
+          "review": "docs/reviews/academy-phone-line-kkk.md",
+          "reviewer": "Claude Opus 5.6 reviewer KKK",
+          "author": "Claude, Academy thread",
+          "on": "2026-12-28"
         }
       ]
     },
@@ -148490,7 +148500,7 @@
         "Aim: after this, you can help a parent or grandparent online and leave them in charge.",
         "If money has already gone, or someone has their bank details or a code, contact the bank first, before telling anyone else.",
         "Helping can drift into doing everything for them. Show, don’t do. They decide who helps, and “no” is a complete answer. Don’t ask for, watch or keep their passwords or codes.",
-        "Tell them the callback rule. If a caller asks for money or a code, hang up. Don’t pay, and don’t share the code. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then ring a number you found yourself, such as the one on your card.",
+        "Tell them the callback rule. If a caller asks for money or a code, hang up. Don’t pay, and don’t share the code. Use a different phone line if you can. If you call back on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then ring a number you found yourself, such as the one on your card.",
         "Your grandad rings you on his mobile. He has left a caller waiting on his landline. The caller says he’s from the bank and wants him to move his money to a “safe account”. What do you say?",
         "“You should never answer your phone to numbers you don’t know”",
         "That can sound like blame, and he may not want to ring you next time. Try again: tell him what to do right now.",
@@ -148515,11 +148525,11 @@
         "Come back next month and ask if they’d like to try anything else. If they don’t want help, that’s a complete answer. Only leave a callback card if they’ve said they want one.",
         "Choose one relative who’d like some help, and agree a day this week.",
         "On the day, open Programmes and start “A relative going online”. Do the first step together, with them tapping.",
-        "Ask if they’d like a callback card. If they would, make one together and let them choose where to keep it. The rule is: if a caller asks for money or a code, hang up. Then use another phone to ring a number you found yourself, such as the one on your card.",
+        "Ask if they’d like a callback card. If they would, make one together and let them choose where to keep it. The rule is: if a caller asks for money or a code, hang up. Don’t pay, and don’t share the code. Use a different phone line if you can. If you have to use the landline the caller rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes. Then ring a number you found yourself, such as the one on your card.",
         "If they’d like one, help them choose an if-then: “If I’m unsure about a call or message, then I pause and check with someone I choose. If my money or bank details are at risk, I contact my bank first.”",
         "Where do I step in too fast?",
         "What help have they asked for, and where would they like me to step back?",
-        "If anyone is in immediate danger or someone is threatening violence, call 999 now. Is a scam still happening? Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. Don’t hand anything over. Use a different phone if you can, because the scammer may still be on the landline. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. In England, Wales or Northern Ireland, if the scam is still happening and it isn’t an emergency, call the police on 101.",
+        "If anyone is in immediate danger or someone is threatening violence, call 999 now. Is a scam still happening? Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. Don’t hand anything over. Use a different phone line if you can, because the scammer may still be on the landline. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. In England, Wales or Northern Ireland, if the scam is still happening and it isn’t an emergency, call the police on 101.",
         "After the bank, report it. If you live in Scotland or the fraud happened there, call Police Scotland on 101 from Scotland or 0300 426 0101 from elsewhere in the UK. In England or Wales, call 101 if the victim is vulnerable, the suspect is known or easily identified in the UK, or a crime is about to happen. In Northern Ireland, call 101 if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the victim may be vulnerable, or if the police could preserve evidence or prevent a loss. For other cases in England, Wales or Northern Ireland, call Report Fraud on 0300 123 2040. In an emergency, call 999 now.",
         "Who else could I talk to? Someone you choose and trust. It doesn’t have to be a relative, and you don’t have to tell anyone else.",
         "Domestic abuse advice, free, any time: England, for women: 0808 2000 247. England, for anyone, including men: Victim Support, 0808 168 9111. Scotland, for anyone: 0800 027 1234. Wales, for anyone: 0808 80 10 800. Northern Ireland, for anyone aged 18 or over: 0808 802 1414.",
@@ -148587,6 +148597,26 @@
           "reviewer": "Claude Opus 5.6 reviewer H",
           "author": "Claude writers, Academy thread",
           "on": "2026-12-21"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/academy-phone-line-jjj.md",
+          "reviewer": "Claude Opus 5.6 reviewer JJJ",
+          "author": "Claude, Academy thread",
+          "on": "2026-12-28"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/academy-phone-line-kkk.md",
+          "reviewer": "Claude Opus 5.6 reviewer KKK",
+          "author": "Claude, Academy thread",
+          "on": "2026-12-28"
         }
       ]
     },
@@ -148619,11 +148649,11 @@
         "It’s natural to want to hear his voice. But this number may be the problem, and a voice can be copied. How could she check without using his phone?",
         "A larger payment, the deposit on a house. Someone calls from what sounds like your solicitor’s office, and gives you a new sort code and account. What do you do?",
         "Write down the new details and pay, because they clearly know all the case details",
-        "Knowing the case details doesn’t show who is calling. Hang up and call the firm on a number you already had. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
+        "Knowing the case details doesn’t show who is calling. Hang up and call the firm on a number you already had. Use a different phone line if you can. If you call the firm on the landline the caller rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to the caller.",
         "Say thanks, hang up, and call the firm back on a number you already had",
-        "Yes. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. You can also use the number on the firm’s own website, if you type the address in yourself. Already paid, or shared bank details? Call your bank first, straight away, on the number on your card, or dial 159 yourself if your bank takes part. 159 will never call you. Then report it. The last step says who to call.",
+        "Yes. Use a different phone line if you can. If you call the firm or your bank on the landline the caller rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to the caller. You can also use the number on the firm’s own website, if you type the address in yourself. Already paid, or shared bank details? Call your bank first, straight away, on the number on your card, or dial 159 yourself if your bank takes part. 159 will never call you. Then report it. The last step says who to call.",
         "Ask the caller to email the details",
-        "That adds another message from the same source. Hang up and call the firm on a number you already had. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
+        "That adds another message from the same source. Hang up and call the firm on a number you already had. Use a different phone line if you can. If you call the firm on the landline the caller rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to the caller.",
         "Your choir emails to say yearly fees now go to a new account. You ring the treasurer on the number from last year’s form. She confirms the old and new details. Your bank app says the name matches. What do you do?",
         "Wait and see whether other members pay first",
         "No harm in asking around. But others may not have checked, and you have. What did the call tell you?",
@@ -148635,7 +148665,7 @@
         "Example: “If someone changes where I should pay, then I hold the payment and check through a contact I already trust. If I can’t check, I wait.”",
         "Recall, aloud or in your head: where should the number you check with come from?",
         "Next time a bill arrives, glance at the account first. Your practice answers aren’t saved.",
-        "Is a scam still happening? Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. Don’t hand anything over. Use a different phone if you can, because the scammer may still be on the landline. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. In England, Wales or Northern Ireland, if the scam is still happening and it isn’t an emergency, call the police on 101.",
+        "Is a scam still happening? Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. Don’t hand anything over. Use a different phone line if you can, because the scammer may still be on the landline. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. In England, Wales or Northern Ireland, if the scam is still happening and it isn’t an emergency, call the police on 101.",
         "Has this really happened? Call your bank first, then report it. In England, Wales and Northern Ireland, call Report Fraud on 0300 123 2040. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss. In Scotland, call Police Scotland on 101.",
         "Your mission: write down the real number for the next firm you’re due to pay. Find the steps under “Mission” on this page.",
         "Know the number before you need it",
@@ -148686,16 +148716,6 @@
           "audience": [
             "adults"
           ],
-          "review": "docs/reviews/academy-after-ac08-ac24-fff.md",
-          "reviewer": "Claude Opus 5.6 reviewer FFF",
-          "author": "Claude writers, Academy thread",
-          "on": "2026-12-28"
-        },
-        {
-          "area": "Academy",
-          "audience": [
-            "adults"
-          ],
           "review": "docs/reviews/academy-after-astra-f-shared-sentences.md",
           "reviewer": "Claude Opus 5.6 reviewer AAA",
           "author": "Claude writers, emergency and Academy threads",
@@ -148720,6 +148740,26 @@
           "reviewer": "Claude Opus 5.6 reviewer DDD",
           "author": "Claude writers, Academy thread",
           "on": "2026-12-28"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/academy-phone-line-jjj.md",
+          "reviewer": "Claude Opus 5.6 reviewer JJJ",
+          "author": "Claude, Academy thread",
+          "on": "2026-12-28"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/academy-phone-line-kkk.md",
+          "reviewer": "Claude Opus 5.6 reviewer KKK",
+          "author": "Claude, Academy thread",
+          "on": "2026-12-28"
         }
       ]
     },
@@ -148739,7 +148779,7 @@
         "Block the sender and leave it there",
         "Blocking is a good step. If your bank doesn’t know about the £120 yet, call it now on the number on your card.",
         "People who have lost money can be targeted again. An unexpected offer to get your money back for a fee is a warning sign of another scam.",
-        "Is a scam still happening? Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. Don’t hand anything over. Use a different phone if you can, because the scammer may still be on the landline. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. In England, Wales or Northern Ireland, if the scam is still happening and it isn’t an emergency, call the police on 101.",
+        "Is a scam still happening? Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. Don’t hand anything over. Use a different phone line if you can, because the scammer may still be on the landline. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. In England, Wales or Northern Ireland, if the scam is still happening and it isn’t an emergency, call the police on 101.",
         "The sooner your bank knows, the more it may be able to do. 159 connects you to your own bank, if your bank takes part. Dial it yourself: 159 will never call you. Real help doesn’t start with a fee to a stranger.",
         "You paid the bike seller by bank transfer. You live in Wales. After you call the bank, who do you report it to?",
         "Report Fraud, at reportfraud.police.uk or on 0300 123 2040",
@@ -148838,16 +148878,6 @@
           "audience": [
             "adults"
           ],
-          "review": "docs/reviews/academy-after-ac08-ac24-fff.md",
-          "reviewer": "Claude Opus 5.6 reviewer FFF",
-          "author": "Claude writers, Academy thread",
-          "on": "2026-12-28"
-        },
-        {
-          "area": "Academy",
-          "audience": [
-            "adults"
-          ],
           "review": "docs/reviews/academy-after-astra-f-shared-sentences.md",
           "reviewer": "Claude Opus 5.6 reviewer AAA",
           "author": "Claude writers, emergency and Academy threads",
@@ -148872,6 +148902,16 @@
           "reviewer": "Claude Opus 5.6 reviewer H",
           "author": "Claude writers, Academy thread",
           "on": "2026-12-21"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/academy-phone-line-jjj.md",
+          "reviewer": "Claude Opus 5.6 reviewer JJJ",
+          "author": "Claude, Academy thread",
+          "on": "2026-12-28"
         }
       ]
     },
@@ -150354,13 +150394,13 @@
       "lines": [
         "You’re on the late shift at a sports centre. The caller sounds just like Ruth, the area manager. “I’m locked out. A code has just gone to the office phone. Read it to me, quick, I’m about to walk into a meeting.” What do you do?",
         "Hang up, keep the code to yourself, and ring Ruth on her staff list number",
-        "Yes. Use a different phone if you can. Even if it was Ruth, don’t read out the code. If someone rings you back, that doesn’t prove who it is, so make your own call. Then tell IT that a code turned up.",
+        "Yes. Use a different phone line if you can. Even if it was Ruth, don’t read out the code. If someone rings you back, that doesn’t prove who it is, so make your own call. Then tell IT that a code turned up.",
         "Ask her a question that only Ruth could answer",
         "It slows things down, which helps. Answers can be guessed or found out, though. Which number do you already have for her?",
         "Read it out. You’d know Ruth’s voice anywhere",
         "It may sound exactly like her. A voice can be copied, so it can’t be the check. A code like that isn’t for reading out, whoever asks. How else could you reach Ruth?",
         "You didn’t try to judge the voice. You changed the route, and used a number you already had.",
-        "Look at the ask, not the sound: money, a code or something private means you hang up and check. Never read out a sign-in code, even after you’ve checked. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
+        "Look at the ask, not the sound: money, a code or something private means you hang up and check. Never read out a sign-in code, even after you’ve checked. Use a different phone line if you can. If you call back on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
         "If you’re afraid of someone who may be watching your accounts or phone, get domestic abuse advice first, from a device they can’t check. Otherwise, if it has really happened, act now. For your own money or a bank code, contact your bank first, on the number on your card. For work money, tell the people who handle payments, so the bank hears straight away. For a work code, tell IT. If you think someone at work is involved, use another way to report it there. If you gave out a code for another account of your own, use the real app or site’s official help now to secure the account. Change the password if it has one, and sign out other devices. If you can’t get in, follow the account recovery steps. Then report it. In England, Wales or Northern Ireland, call Report Fraud on 0300 123 2040. In Scotland, call Police Scotland on 101. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss.",
         "It’s a video call this time. You can see the finance director and two people you know. “Set up this new payee now. Don’t bring Sam in, it’s confidential.” Sam always signs off new payees. What do you do?",
         "Go ahead. You can see all three of them, so it must be real",
@@ -150369,7 +150409,7 @@
         "Yes. A real request can go through the usual steps. Being told to skip one is a reason to stop.",
         "Ask one of them to wave or turn round",
         "It’s a clever idea, and it may not show you anything. There’s a check that doesn’t rely on your eyes. Who normally signs this off?",
-        "Next day, Ruth’s voice asks you to pay a pool repair firm today. You hang up. From another phone, you ring the number in the staff list. She answers. It was her. The order and the sign-off are in the system too. What do you do?",
+        "Next day, Ruth’s voice asks you to pay a pool repair firm today. You hang up. From another phone line, you ring the number in the staff list. She answers. It was her. The order and the sign-off are in the system too. What do you do?",
         "Ask a colleague to look it over before you pay",
         "A second look can help, if it’s someone whose job it is. You’ve reached Ruth, and the paperwork is there. What do your normal steps ask for?",
         "Refuse, because any urgent call about money is a trick",
@@ -150377,10 +150417,10 @@
         "Pay the firm through the normal steps",
         "Yes. You checked, it held up, and now you can get on with it.",
         "Say, aloud or in your head, what you’d tell a boss who sounds cross about being called back. Then finish: “If a call asks for money or a code, then I ...” If you’re with someone and you’re both happy to, they can say “there’s no time!”",
-        "Example: “If a call asks for money or a code, then I hang up. I never read out a code. For money, I ring a number I already had, from a different phone if I can. I do this with everyone.”",
+        "Example: “If a call asks for money or a code, then I hang up. I never read out a code. For money, I ring a number I already had, from a different phone line if I can. I do this with everyone.”",
         "Without scrolling up, what tells you to call back: how the voice sounds, or what it asks for?",
         "Come back in a week and practise your call-back line again, aloud or in your head. Your practice answers aren’t saved.",
-        "Pick a day this week. Choose your own rule for calls that ask for money: hang up, then call back on a number you already had. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
+        "Pick a day this week. Choose your own rule for calls that ask for money: hang up, then call back on a number you already had. Use a different phone line if you can. If you call back on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
         "Think through how you’d check a request from someone you know. Your contacts stay private. Nobody has to swap, save or show numbers.",
         "If you like, let people close to you know that you check every time, whoever is asking.",
         "Say it as an if-then: “If a call asks for money, then I hang up and check on a number I already had, before I pay.”",
@@ -150430,6 +150470,26 @@
           "reviewer": "Claude Sonnet 5.6 reviewer R",
           "author": "Codex and Claude writers, Academy thread",
           "on": "2026-12-22"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/academy-phone-line-jjj.md",
+          "reviewer": "Claude Opus 5.6 reviewer JJJ",
+          "author": "Claude, Academy thread",
+          "on": "2026-12-28"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/academy-phone-line-kkk.md",
+          "reviewer": "Claude Opus 5.6 reviewer KKK",
+          "author": "Claude, Academy thread",
+          "on": "2026-12-28"
         }
       ]
     },
@@ -150784,13 +150844,13 @@
         "Ask for his name and a number to ring him back on",
         "Good, that ends the hurry. He could give you a number that reaches him, though. Where could you find one yourself?",
         "You left the call and picked your own way in: the shop, a bill, the back of a card. It works for a real call too. You can always end it and check.",
-        "Is a scam still happening? Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. Don’t hand anything over. Use a different phone if you can, because the scammer may still be on the landline. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. In England, Wales or Northern Ireland, if the scam is still happening and it isn’t an emergency, call the police on 101. If you’re afraid of someone who may be watching your accounts or phone, get domestic abuse advice first, from a device they can’t check. Otherwise, if you’ve already paid or shared bank or card details, contact your bank straight away, on the number on your card, before you tell anyone else. Then report it. In England, Wales or Northern Ireland, call Report Fraud on 0300 123 2040. In Scotland, call Police Scotland on 101. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss.",
-        "Did someone ring you out of the blue? Hang up before you ring your bank or the firm. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then use a number you already trust.",
+        "Is a scam still happening? Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. Don’t hand anything over. Use a different phone line if you can, because the scammer may still be on the landline. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. In England, Wales or Northern Ireland, if the scam is still happening and it isn’t an emergency, call the police on 101. If you’re afraid of someone who may be watching your accounts or phone, get domestic abuse advice first, from a device they can’t check. Otherwise, if you’ve already paid or shared bank or card details, contact your bank straight away, on the number on your card, before you tell anyone else. Then report it. In England, Wales or Northern Ireland, call Report Fraud on 0300 123 2040. In Scotland, call Police Scotland on 101. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss.",
+        "Did someone ring you out of the blue? Hang up before you ring your bank or the firm. Use a different phone line if you can. If you call back on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then use a number you already trust.",
         "This caller says he’s from your bank. He knows your name and the last thing you paid for. “Don’t hang up. We need to move your money to a new account.” What do you do?",
         "Put the phone down and talk to someone in the family",
         "Hanging up is right, and talking can help. Your money may be at risk, though, so the bank comes first. Where is its number?",
         "Hang up and call the number on the back of your bank card",
-        "Yes. He can’t change the number on your card, and a bank won’t ring you out of the blue and ask you to move your money. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
+        "Yes. He can’t change the number on your card, and a bank won’t ring you out of the blue and ask you to move your money. Use a different phone line if you can. If you call your bank on the landline he rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to him.",
         "Stay on the line, since he knows what you paid for",
         "Knowing about you makes him sound real. It doesn’t prove who he is. What number do you have that he didn’t give you?",
         "A text says: “Your flu jab is due. Please ring the surgery to book.” There’s no link, and it doesn’t ask for any details. You know your surgery’s number by heart. What do you do?",
@@ -150801,14 +150861,14 @@
         "Ring the surgery on the number you know, and ask",
         "Yes. You can ask the surgery whether the text is genuine and where to book your jab. You used the number you already knew, not the text.",
         "Practise ending a call politely, aloud or in your head. Then finish: “If someone rings me out of the blue, then I ...” If you’re with someone and you’re both happy to, they can say “please don’t hang up”.",
-        "Example: “No thank you, I’ll ring you back myself.” “If someone rings me out of the blue, then I hang up. I use a different phone if I can, and a number I already trust.”",
+        "Example: “No thank you, I’ll ring you back myself.” “If someone rings me out of the blue, then I hang up. I use a different phone line if I can, and a number I already trust.”",
         "Without scrolling up, name two places to find a number you trust.",
         "Come back in a week and practise your polite goodbye once more. Your practice answers aren’t saved.",
         "Pick a day this week. Choose the few numbers you’d need most, such as your bank’s number from your card.",
         "Keep them somewhere private that you can reach quickly. Your phone’s contacts can do the job.",
         "Leave out card numbers, passwords and PINs.",
         "If you like, explain the rule to a grandchild with a made-up call. You don’t need to show anyone your list.",
-        "Say it as an if-then: “If a call surprises me, then I hang up and use my own list, from a different phone if I can.”",
+        "Say it as an if-then: “If a call surprises me, then I hang up and use my own list, from a different phone line if I can.”",
         "Which calls or messages worry you most?",
         "Who could you ring to talk one through?",
         "Facilitator: if this has really happened to you or anyone here, stop the practice. If you’re afraid of someone who may be watching your accounts or phone, get domestic abuse advice first, from a device they can’t check. Otherwise, if money, bank details or card details may be at risk, contact your bank first, on the number on your card, before you tell anyone else. In the practice, if someone would have paid, say “he sounded very helpful, where could you check?” Play the caller kindly, not as a villain. Stop if it’s upsetting anyone."
@@ -150861,9 +150921,19 @@
           "audience": [
             "adults"
           ],
-          "review": "docs/reviews/academy-after-ac08-ac24-fff.md",
-          "reviewer": "Claude Opus 5.6 reviewer FFF",
-          "author": "Claude writers, Academy thread",
+          "review": "docs/reviews/academy-longer-sessions-grandparent.md",
+          "reviewer": "Claude Opus 5.6 reviewer O",
+          "author": "Codex and Claude writers, Academy thread",
+          "on": "2026-12-22"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/academy-phone-line-jjj.md",
+          "reviewer": "Claude Opus 5.6 reviewer JJJ",
+          "author": "Claude, Academy thread",
           "on": "2026-12-28"
         },
         {
@@ -150871,10 +150941,10 @@
           "audience": [
             "adults"
           ],
-          "review": "docs/reviews/academy-longer-sessions-grandparent.md",
-          "reviewer": "Claude Opus 5.6 reviewer O",
-          "author": "Codex and Claude writers, Academy thread",
-          "on": "2026-12-22"
+          "review": "docs/reviews/academy-phone-line-kkk.md",
+          "reviewer": "Claude Opus 5.6 reviewer KKK",
+          "author": "Claude, Academy thread",
+          "on": "2026-12-28"
         }
       ]
     },
@@ -154673,7 +154743,7 @@
         "Already paid, sent a code or lost a phone?",
         "Don’t wait until the end of this page. Tell an adult you trust now. It’s always right to ask for help.",
         "If you’re afraid of someone who might be watching the account or phone, don’t change anything yet. Tell a different adult you trust when it’s safe, or call Childline free on 0800 1111 from a phone that person can’t check.",
-        "Otherwise, if money or bank details may be at risk, whoever the account belongs to should call the bank now. If a scammer rang, hang up first. Use another phone if you can. If the landline they rang is your only phone, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes. Then use the number on the card. See the first steps after a scam",
+        "Otherwise, if money or bank details may be at risk, whoever the account belongs to should call the bank now. If a scammer rang, hang up first, and don’t ring the scammer back. To call the bank, use a mobile or a different phone line if you can. The scammer may still be connected to the landline they rang. If that landline is all you have, first ring someone else whose voice you know, to check the scammer has gone, or wait at least 10 to 15 minutes. Then call the bank on the phone number on the bank card. See the first steps after a scam",
         "If someone may be in your account, or a phone is missing, see what to do about a hacked account or lost phone.",
         "For the adult: has a child told you something worrying?",
         "Stop and listen now. The activity can wait. See what to say and who to call",
@@ -154684,11 +154754,11 @@
         "If you’re afraid of someone who may be watching your accounts or phone, open the first question below before you call your bank or change a password.",
         "Afraid of someone close to you?",
         "Stop replying. Don’t pay, and don’t send anything else. If nobody is in immediate danger and nobody is threatening violence, call the police on 101 now. Get help with threats and blackmail now.",
-        "Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. Don’t hand anything over. Use a different phone if you can, because the scammer may still be on the landline. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. In England, Wales or Northern Ireland, if the scam is still happening and it isn’t an emergency, call the police on 101.",
+        "Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. Don’t hand anything over. Use a different phone line if you can, because the scammer may still be on the landline. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. In England, Wales or Northern Ireland, if the scam is still happening and it isn’t an emergency, call the police on 101.",
         "Already paid, shared bank details or a code, or let someone into your device?",
         "If you’re afraid of someone who may be watching your accounts, open the first question above before you call.",
         "If you’re afraid of someone close to you who may be watching, get domestic abuse advice first, from a device they can’t check. Otherwise, if someone can see or control your screen, disconnect that device from the internet now. Turn off Wi-Fi and mobile data and unplug any network cable. Then use a different phone if you can.",
-        "If money or bank details may be at risk, call your bank now. Did a scammer ring you? Hang up. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then use the number on your card.",
+        "If money or bank details may be at risk, call your bank now. Did a scammer ring you? Hang up. Use a different phone line if you can. If you call back on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then use the number on your card.",
         "See the first steps after a scam",
         "Lost your phone, or locked out?",
         "See what to do about a hacked account or lost phone",
@@ -154718,28 +154788,6 @@
           "reviewer": "Claude Opus 5.6 reviewer NN",
           "author": "Claude writers, Academy thread",
           "on": "2026-12-27"
-        },
-        {
-          "area": "Academy",
-          "audience": [
-            "17-18",
-            "adults"
-          ],
-          "review": "docs/reviews/academy-after-ac08-ac24-eee.md",
-          "reviewer": "Claude Opus 5.6 reviewer EEE",
-          "author": "Claude writers, Academy thread",
-          "on": "2026-12-28"
-        },
-        {
-          "area": "Academy",
-          "audience": [
-            "17-18",
-            "adults"
-          ],
-          "review": "docs/reviews/academy-after-ac08-ac24-fff.md",
-          "reviewer": "Claude Opus 5.6 reviewer FFF",
-          "author": "Claude writers, Academy thread",
-          "on": "2026-12-28"
         },
         {
           "area": "Academy",
@@ -154780,6 +154828,32 @@
           "reviewer": "Claude Opus 5.6 reviewer YY",
           "author": "Claude writers, Academy thread",
           "on": "2026-12-27"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "17-18",
+            "adults"
+          ],
+          "review": "docs/reviews/academy-phone-line-jjj.md",
+          "reviewer": "Claude Opus 5.6 reviewer JJJ",
+          "author": "Claude, Academy thread",
+          "on": "2026-12-28"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "11-12",
+            "13-14",
+            "15-16",
+            "17-18",
+            "8-10",
+            "adults"
+          ],
+          "review": "docs/reviews/academy-phone-line-kkk.md",
+          "reviewer": "Claude Opus 5.6 reviewer KKK",
+          "author": "Claude, Academy thread",
+          "on": "2026-12-28"
         }
       ]
     },
