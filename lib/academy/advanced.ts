@@ -4,9 +4,9 @@
  * choices (one changed case, one where the answer is yes), a teach-back, a recall question and a family action.
  * Separate from the academy age tracks in ./tracks.ts, which this file never changes or extends.
  *
- * Dark: default OFF. ADVANCED_LIBRARY_PREVIEW=1 opens /library/advanced on a local development or test server only.
- * A production build, the R0 free site and the preview site never open it, whatever the setting. The route is not on
- * the launch list, sitemap, robots or member nav, so middleware also returns 404 for it in production.
+ * Closed until a session's address is listed in ./open.mjs, which opens that session and the lists above it. Before
+ * that, ADVANCED_LIBRARY_PREVIEW=1 shows the drafts on a local development or test server only: never in a production
+ * build, on the R0 free site or on the preview site. middleware.ts applies the same rule.
  *
  * All wording is draft and registered as pending-ben claims (CLM-1600 and up). Every case is made up. Nothing a
  * family chooses is stored or sent: the player keeps answers in memory only and no progress is saved.

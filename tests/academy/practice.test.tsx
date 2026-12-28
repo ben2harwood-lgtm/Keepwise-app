@@ -23,6 +23,8 @@ import { lintText } from "../../lib/content-lint.mjs";
 import { requireLibraryAccess } from "../../lib/guard";
 import { contentTrace } from "../../scripts/content/legacy-trace.mjs";
 
+// Nothing listed as open: LAUNCH_ALL opens the pages here. tests/academy/open.test.tsx covers listed addresses.
+vi.mock("../../lib/academy/open.mjs", () => ({ ACADEMY_OPEN: [], academyOpens: () => false }));
 vi.mock("../../lib/guard", () => ({ requireLibraryAccess: vi.fn() }));
 const catalogue = vi.hoisted(() => ({ academy: [] as unknown[], sources: [] }));
 vi.mock("../../content/_schema/read-catalogue", () => ({ openCatalogue: async () => catalogue }));

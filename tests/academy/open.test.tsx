@@ -1,8 +1,11 @@
+import { NextRequest } from "next/server";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ACADEMY_OPEN, academyOpens } from "../../lib/academy/open.mjs";
+import { ADVANCED_TRACKS } from "../../lib/academy/advanced";
 import { TRACKS } from "../../lib/academy/tracks";
 import { isLaunchPath } from "../../lib/launch";
+import { academyPages } from "./reviewed-wording";
 
 vi.mock("../../lib/guard", () => ({ requireLibraryAccess: vi.fn() }));
 beforeEach(() => { for (const flag of ["LAUNCH_ALL", "KEEPWISE_PREVIEW", "ADVANCED_LIBRARY_PREVIEW"]) vi.stubEnv(flag, ""); vi.stubEnv("KEEPWISE_RELEASE", "r1"); });
@@ -26,6 +29,12 @@ describe("opening the academy a page at a time", () => {
     for (const path of ACADEMY_OPEN) expect(isLaunchPath(path), path).toBe(true);
   });
 
+  it("lists only addresses that have a page", async () => {
+    const pages = new Set(["/library/academy/look-closer", ...academyPages().map((page) => page.path),
+      ...ADVANCED_TRACKS.flatMap((t) => t.sessions.map((s) => `/library/advanced/${t.id}/${s.id}`))]);
+    expect(ACADEMY_OPEN.filter((path) => !pages.has(path))).toEqual([]);
+  });
+
   it("lists only the open lesson and session on the academy home and the age page", async () => {
     vi.doMock("../../lib/academy/open.mjs", async (original) => {
       const real = await original<typeof import("../../lib/academy/open.mjs")>();
@@ -44,5 +53,26 @@ describe("opening the academy a page at a time", () => {
     expect(new Set(links(longer))).toEqual(new Set([some[2], "/library/advanced", "/library/academy"]));
     expect(longer).not.toContain("Draft for testing");
     expect(TRACKS[0].activities.length).toBeGreaterThan(1);
+  });
+
+  it("lets a listed longer session through the middleware, and keeps every other one a 404", async () => {
+    vi.doMock("../../lib/academy/open.mjs", async (original) => {
+      const real = await original<typeof import("../../lib/academy/open.mjs")>();
+      return { ...real, ACADEMY_OPEN: some, academyOpens: (path: string) => real.academyOpens(path, some) };
+    });
+    vi.stubEnv("NODE_ENV", "production");
+    const { serve } = await import("../../middleware");
+    const status = (path: string) => serve(new NextRequest(new URL(path, "https://example.test"))).status;
+    for (const path of ["/library/advanced", "/library/advanced/teens", some[2], `${some[2]}/`]) expect(status(path), path).toBe(200);
+    const closed = ADVANCED_TRACKS.flatMap((t) => [`/library/advanced/${t.id}`, ...t.sessions.map((s) => `/library/advanced/${t.id}/${s.id}`)])
+      .filter((path) => path !== some[2] && path !== "/library/advanced/teens");
+    expect(closed.length).toBe(19);
+    for (const path of [...closed, "/library/advanced/teens/x", `${some[2]}/x`]) expect(status(path), path).toBe(404);
+    // Opening every other page doesn't open these, and the free site never has them.
+    vi.stubEnv("LAUNCH_ALL", "1");
+    for (const path of closed) expect(status(path), path).toBe(404);
+    vi.stubEnv("LAUNCH_ALL", "");
+    vi.stubEnv("KEEPWISE_RELEASE", "r0");
+    for (const path of [some[2], "/library/advanced"]) expect(status(path), path).toBe(404);
   });
 });
