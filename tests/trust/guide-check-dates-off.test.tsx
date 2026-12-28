@@ -13,6 +13,8 @@ import { GUIDE_CHECK_DATES_OPEN, isLaunchPath } from "../../lib/launch";
 import * as trustClaims from "../../lib/trust/claims";
 import * as freshnessPage from "../../lib/trust/freshness-page";
 import { collectMdx } from "../../scripts/generate-mdx.mjs";
+import { connection } from "next/server";
+import FreshnessPage from "../../app/trust/freshness/page";
 import { CHECK_RULE } from "../../lib/trust/check-rule";
 
 /**
@@ -22,6 +24,7 @@ import { CHECK_RULE } from "../../lib/trust/check-rule";
  */
 
 vi.mock("../../components/Mdx", () => ({ Mdx: () => null }));
+vi.mock("next/server", () => ({ connection: vi.fn() }));
 afterEach(() => vi.restoreAllMocks());
 
 const DATED = "2026-12-01";
@@ -101,4 +104,13 @@ it("keeps the Sourced card on home and how-it-works, with words that are true wh
   // What the words rest on: every free guide lists at least one source, and the correction log is served.
   for (const g of guides.getGuides()) expect(g.sourceLinks.length, g.slug).toBeGreaterThan(0);
   expect(isLaunchPath("/trust/corrections")).toBe(true);
+});
+
+it("locked, the guide list has no dates to go stale, so it isn't held for each request", async () => {
+  everythingSigned();
+  vi.spyOn(freshnessPage, "freshnessPageReady").mockReturnValue(true);
+  vi.mocked(connection).mockClear();
+  const html = render(await FreshnessPage());
+  expect(connection).not.toHaveBeenCalled();
+  expect(html).not.toMatch(/<td data-label="Sources checked"><time/);
 });

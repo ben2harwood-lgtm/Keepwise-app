@@ -90,7 +90,7 @@ describe("correction log", () => {
 });
 
 describe("trust centre pages", () => {
-  const pages: [string, () => React.ReactElement][] = [
+  const pages: [string, () => React.ReactElement | Promise<React.ReactElement>][] = [
     ["/trust", TrustPage], ["/trust/corrections", CorrectionsPage], ["/trust/freshness", FreshnessPage], ["/trust/people", PeoplePage], ["/trust/evidence", EvidenceLibrary], ["/trust/report", ReportPage],
   ];
 
@@ -98,9 +98,9 @@ describe("trust centre pages", () => {
     expect(TRUST_PAGES.map((p) => p.href).sort()).toEqual(pages.map(([href]) => href).sort());
   });
 
-  it.each(pages)("%s renders one h1, marks itself current and links only to pages that exist", (href, Page) => {
-    if (href === "/trust/freshness") return expect(() => renderToStaticMarkup(<Page />)).toThrow(/404/); // Not served until shown whole; see below.
-    const html = renderToStaticMarkup(<Page />);
+  it.each(pages)("%s renders one h1, marks itself current and links only to pages that exist", async (href, Page) => {
+    if (href === "/trust/freshness") return expect(Promise.resolve().then(Page)).rejects.toThrow(/404/); // Not served until shown whole; see below.
+    const html = renderToStaticMarkup(await Page());
     expect(html.match(/<h1/g)?.length).toBe(1);
     expect(html).toContain(`aria-current="page" href="${href}"`);
     for (const [, link] of html.matchAll(/href="(\/[^"#?]*)/g)) {
@@ -164,8 +164,8 @@ describe("pages shown whole while wording waits for Ben", () => {
     expect(html).not.toMatch(/We show confirmed check dates|We show when a review is overdue|href="\/trust\/freshness"/);
   });
 
-  it("/trust/freshness is either shown whole or not served, and nothing links to it until then", () => {
-    expect(() => renderToStaticMarkup(<FreshnessPage />)).toThrow(/NEXT_HTTP_ERROR_FALLBACK;404|NEXT_NOT_FOUND/);
+  it("/trust/freshness is either shown whole or not served, and nothing links to it until then", async () => {
+    await expect(FreshnessPage()).rejects.toThrow(/NEXT_HTTP_ERROR_FALLBACK;404|NEXT_NOT_FOUND/);
     for (const html of [renderToStaticMarkup(<TrustPage />), renderToStaticMarkup(<ReportPage />)]) {
       expect(html).not.toContain('href="/trust/freshness"');
     }
@@ -175,10 +175,10 @@ describe("pages shown whole while wording waits for Ben", () => {
     expect(isLaunchPath("/trust/freshness")).toBe(FRESHNESS_OPEN);
     // Signing all but one line still keeps it closed.
     sign(FRESHNESS_PAGE_CLAIMS.slice(1));
-    expect(() => renderToStaticMarkup(<FreshnessPage />)).toThrow();
+    await expect(FreshnessPage()).rejects.toThrow();
 
     sign(FRESHNESS_PAGE_CLAIMS);
-    const html = renderToStaticMarkup(<FreshnessPage />);
+    const html = renderToStaticMarkup(await FreshnessPage());
     expect(html.match(/<h1/g)).toHaveLength(1);
     expect(html).toContain(`aria-current="page" href="/trust/freshness"`);
     expect(html).toContain("See which free guides have a confirmed source check and when those checks are due again.");

@@ -10,6 +10,8 @@ import styles from "../../../components/trust/Trust.module.css";
 import { templateClaim } from "../../../lib/trust/claims";
 import { freshnessPageReady } from "../../../lib/trust/freshness-page";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
+import { GUIDE_CHECK_DATES_OPEN } from "../../../lib/launch";
 import { CHECK_RULE, CHECK_RULE_CLAIMS } from "../../../lib/trust/check-rule";
 import { checkRuleClaim } from "../../../lib/trust/claims";
 
@@ -37,9 +39,12 @@ export const metadata: Metadata = {
 };
 
 /** /trust/freshness (KW166 freshness view, Team 10). Worked out when the site is built; overdue guides list first. */
-export default function FreshnessPage() {
+export default async function FreshnessPage() {
   // Shown whole or not served: a part-signed page had nothing but a heading and a date.
   if (!freshnessPageReady()) notFound();
+  // With check dates unlocked the list is worked out when it is asked for, so a check that has gone overdue since the
+  // build never shows as current (lib/trust/check-rule.ts). Locked, there are no dates to go stale.
+  if (GUIDE_CHECK_DATES_OPEN) await connection();
   const today = new Date().toISOString().slice(0, 10);
   const { total, inWindow, due, unknown, guides } = freshnessSummary(today);
   const rechecking = guides.filter((g) => recheckFor(`/guides/${g.slug}`)).length;

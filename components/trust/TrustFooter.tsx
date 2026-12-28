@@ -30,9 +30,10 @@ function CompanyFacts({ surface }: { surface: string }) {
   );
 }
 
-function SourceDate() {
-  // Locked until the approval record unlocks dates (lib/launch.ts).
-  if (!GUIDE_CHECK_DATES_OPEN || !trustClaim(sources, "footer")) return null;
+function SourceDate({ show }: { show: boolean }) {
+  // Locked until the approval record unlocks dates (lib/launch.ts). A page can turn it off: a guide whose own check
+  // is overdue or unconfirmed, so the site-wide date can't read as covering that guide.
+  if (!show || !GUIDE_CHECK_DATES_OPEN || !trustClaim(sources, "footer")) return null;
   const today = new Date().toISOString().slice(0, 10);
   // The newest check that is current by the rule (lib/trust/check-rule.ts); the reader's browser checks it again.
   const latest = getGuides().map(g => shownCheck(g, today)).flatMap(c => (c.state === "current" ? [c] : []))
@@ -43,14 +44,14 @@ function SourceDate() {
 
 export type CompanySurface = "/about" | "/checkout/[tier]" | "/terms";
 
-export function TrustFooter({ surface }: { surface?: CompanySurface }) {
+export function TrustFooter({ surface, showCheckDate = true }: { surface?: CompanySurface; showCheckDate?: boolean }) {
   const about = servedPath("/about");
   if (!about) return null;
   return (
     <div className="container mt-4 break-words">
       <p>
         <Link href={about}>Who is behind KeepWise</Link>
-        <SourceDate />
+        <SourceDate show={showCheckDate} />
         {trustClaim(corrections, "footer") && <> · <Link href="/trust/corrections">{corrections}</Link></>}
       </p>
       <CompanyFacts surface={surface ?? "footer"} />

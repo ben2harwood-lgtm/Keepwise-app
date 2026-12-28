@@ -9,10 +9,12 @@ import { servedPath } from "../lib/release";
  * here on every page, alongside privacy + terms. `note` lets a page override the
  * left-hand line; the default carries the "not a substitute for…" disclaimer.
  */
-export function SiteFooter({ note, companySurface, trustLink = true }: {
+export function SiteFooter({ note, companySurface, trustLink = true, showCheckDate = true }: {
   note?: React.ReactNode;
   companySurface?: CompanySurface;
   trustLink?: boolean;
+  /** False on a guide whose own check isn't current, so the site-wide check date can't read as covering it. */
+  showCheckDate?: boolean;
 }) {
   return (
     <footer className="footer">
@@ -40,7 +42,7 @@ export function SiteFooter({ note, companySurface, trustLink = true }: {
           <Link href="/terms">Terms</Link>
         </p>
       </div>
-      <TrustFooter surface={companySurface} />
+      <TrustFooter surface={companySurface} showCheckDate={showCheckDate} />
     </footer>
   );
 }

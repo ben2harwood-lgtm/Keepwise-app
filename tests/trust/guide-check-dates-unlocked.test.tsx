@@ -1,13 +1,16 @@
 import React from "react";
 import { renderToStaticMarkup as render } from "react-dom/server";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { connection } from "next/server";
 import Trust from "../../app/trust/page";
+import GuideRoute from "../../app/guides/[slug]/page";
 import FreshnessPage from "../../app/trust/freshness/page";
 import { GuidePage } from "../../components/guides/GuidePage";
 import { MemberGuideChanges } from "../../components/guides/MemberGuideChanges";
 import { SiteFooter } from "../../components/SiteFooter";
 import { stillCurrent } from "../../components/trust/FooterCheckDate";
 import * as guides from "../../lib/guides";
+import * as release from "../../lib/release";
 import { GUIDE_CHECK_DATES_OPEN } from "../../lib/launch";
 import { CHECK_RULE } from "../../lib/trust/check-rule";
 import * as trustClaims from "../../lib/trust/claims";
@@ -20,6 +23,11 @@ import * as freshnessPage from "../../lib/trust/freshness-page";
 
 vi.mock("../../components/Mdx", () => ({ Mdx: () => null }));
 vi.mock("next/server", () => ({ connection: vi.fn() }));
+// The footer date is drawn in the browser; this stand-in shows in the built page whether the footer offers it at all.
+vi.mock("../../components/trust/FooterCheckDate", async (load) => ({
+  ...(await load<typeof import("../../components/trust/FooterCheckDate")>()),
+  FooterCheckDate: ({ on }: { on: string }) => <span data-footer-check={on} />,
+}));
 vi.mock("../../lib/trust/guide-check-dates-approval.mjs", async (load) => ({
   ...(await load<typeof import("../../lib/trust/guide-check-dates-approval.mjs")>()),
   GUIDE_CHECK_DATES_APPROVAL: { astraRun: "roll-31/Q01", verdict: "PASS", commit: "0123abcd", passedOn: "2027-01-10", benAgreedOn: "2027-01-11" },
@@ -41,6 +49,7 @@ beforeEach(() => {
   vi.spyOn(freshnessPage, "freshnessListAvailable").mockReturnValue(true);
   vi.spyOn(freshnessPage, "freshnessPageReady").mockReturnValue(true);
   vi.spyOn(guides, "getGuides").mockReturnValue([current, overdue, none]);
+  vi.mocked(connection).mockClear();
 });
 afterEach(() => {
   vi.useRealTimers();
@@ -71,20 +80,35 @@ it("member pages: the rule's meaning, only current checks in recent checks, and 
   expect(html).toContain("Our check was due on <time dateTime=\"2026-12-30\">");
 });
 
-it("trust page and guide list: the rule's meaning and overdue sentence, and Check overdue in place of a date", () => {
+it("trust page and guide list: the rule's meaning and overdue sentence, and Check overdue in place of a date", async () => {
   const trust = render(<Trust />);
   expect(trust).toContain(esc(CHECK_RULE.meaning));
   expect(trust).toContain(esc(CHECK_RULE.overdue));
   expect(trust).toContain("We show confirmed check dates and any gaps in our guide list.");
-  const list = render(<FreshnessPage />);
+  const list = render(await FreshnessPage());
+  // Worked out when asked for, not at build time, so an overdue check can't show as current.
+  expect(connection).toHaveBeenCalled();
   expect(list).toContain(esc(CHECK_RULE.meaning));
   expect(list).toContain('<td data-label="Sources checked"><time dateTime="2027-01-15">');
   expect(list).toContain(`<td data-label="Sources checked">${CHECK_RULE.listOverdue}</td>`);
   expect(list).not.toContain('<time dateTime="2026-10-01"');
 });
 
-it("footer: drawn in the browser only while the check is current, never in the built page", () => {
-  expect(render(<SiteFooter />)).not.toContain("Sources checked");
+it("guide route: rendered when asked for while dates are unlocked", async () => {
+  vi.spyOn(guides, "getGuide").mockReturnValue(current);
+  render(await GuideRoute({ params: Promise.resolve({ slug: current.slug }) }));
+  expect(connection).toHaveBeenCalled();
+});
+
+it("footer: offered with the newest current check, but not on a guide whose own check is overdue or unconfirmed", () => {
+  vi.spyOn(release, "servedPath").mockImplementation((href) => href); // the footer's trust line needs /about served
+  expect(render(<SiteFooter />)).toContain('data-footer-check="2027-01-15"');
+  expect(render(<GuidePage guide={current} today={TODAY} />)).toContain('data-footer-check="2027-01-15"');
+  expect(render(<GuidePage guide={overdue} today={TODAY} />)).not.toContain("data-footer-check");
+  expect(render(<GuidePage guide={none} today={TODAY} />)).not.toContain("data-footer-check");
+});
+
+it("footer: drawn in the browser only while the check is current", () => {
   expect(stillCurrent("2027-01-15", "2027-04-15", "2027-02-01")).toBe(true);
   expect(stillCurrent("2027-01-15", "2027-04-15", "2027-04-15")).toBe(true);
   expect(stillCurrent("2027-01-15", "2027-04-15", "2027-04-16")).toBe(false);
