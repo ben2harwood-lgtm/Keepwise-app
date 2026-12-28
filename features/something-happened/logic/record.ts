@@ -1,5 +1,5 @@
 import { boolean, nullable, oneOf, readRecord, uniqueTextList, validDay } from "../../../contracts/primitives";
-import { CHECK_INS, NATIONS, PEOPLE, validContact, type Contact } from "./shared";
+import { CHECK_INS, forPerson, NATIONS, PEOPLE, validBefore, validContact, type Contact } from "./shared";
 
 /**
  * What the scam path remembers. Dates, fixed choices and reference numbers only. It never asks for a name, a bank, an
@@ -26,13 +26,15 @@ export type PathRecord = {
   contacts: Partial<Record<ContactId, Contact>>;
   /** Paid in cash, by gift card or another way no bank can follow up. */
   noBank: boolean;
-  /** The date the bank gave. It can't put off the usual one unless the bank has also said why (`paused`). */
+  /** The date the bank gave. For a bank transfer it can't put off the usual one unless the bank is still waiting for information (`paused`). */
   promisedOn: string | null;
   /** The day the bank said an agreed refund would arrive. */
   arrivesOn: string | null;
-  /** The bank has said it needs longer, and why. Bank transfers only. */
+  /** The bank says it is still waiting for information. Bank transfers only. Unticked, the usual date counts again. */
   paused: boolean;
   outcome: (typeof OUTCOMES)[number] | null;
+  /** The day the bank gave for its answer to the complaint. We never count one, because it depends on what the complaint is about. */
+  replyOn: string | null;
   /** The date on the bank's final answer to a complaint. */
   finalOn: string | null;
   /** The adult says the money part is over, whatever the answer was. */
@@ -40,31 +42,50 @@ export type PathRecord = {
   secure: (typeof SECURE)[number][];
   keep: (typeof KEEP)[number][];
   checkIns: (typeof CHECK_INS)[number][];
+  /** The adult has decided not to record a report here. */
+  noReport: boolean;
+  /** Plans set aside for anyone else it happened to. */
+  before: PathRecord[];
 };
 
 export const emptyRecord: PathRecord = {
-  startedOn: null, who: null, nation: null, payment: null, contacts: {}, noBank: false, promisedOn: null, arrivesOn: null, paused: false, outcome: null, finalOn: null, settled: false,
-  secure: [], keep: [], checkIns: [],
+  startedOn: null, who: null, nation: null, payment: null, contacts: {}, noBank: false, promisedOn: null, arrivesOn: null, paused: false, outcome: null, replyOn: null, finalOn: null, settled: false,
+  secure: [], keep: [], checkIns: [], noReport: false, before: [],
 };
+
+/** Payments that always have a bank or card company behind them. */
+const BANKED: readonly PathRecord["payment"][] = ["transfer", "transfer-outside", "not-agreed", "card"];
+
+/** Answers that can't both be true, however they came about: a mistyped day, a changed answer or an old copy. */
+function settle(record: PathRecord): PathRecord {
+  const { bank, complaint } = record.contacts;
+  const next = { ...record };
+  if (bank || BANKED.includes(next.payment)) next.noBank = false;
+  if (next.payment !== "transfer") next.paused = false;
+  if (bank && next.promisedOn && next.promisedOn < bank.on) next.promisedOn = null;
+  if (bank && next.arrivesOn && next.arrivesOn < bank.on) next.arrivesOn = null;
+  if (!complaint || (next.replyOn && next.replyOn < complaint.on)) next.replyOn = null;
+  return next;
+}
 
 /**
  * Moving a call later drops a promised day that would now come before it. The date on the bank's final response is never
  * dropped, because the ombudsman's deadline is counted from it.
  */
 export function changed(record: PathRecord, next: Partial<PathRecord>): PathRecord {
+  if (next.before) return { ...record, ...next };
+  const theirs = forPerson(record, next.who ?? null, emptyRecord);
+  if (theirs) return theirs;
   const merged = { ...record, ...next };
   const { bank, complaint, ombudsman } = merged.contacts;
-  if (bank) merged.noBank = false;
-  // Check-ins ticked for one person say nothing about another.
-  if (record.who && merged.who !== record.who) merged.checkIns = [];
+  // What the bank said about one kind of payment doesn't decide another.
+  if (record.payment && merged.payment !== record.payment) Object.assign(merged, { outcome: null, promisedOn: null, arrivesOn: null, paused: false, settled: false });
   // Later check-ins count from the bank call. Ticked early, they would hide the new days.
   if (bank && record.contacts.bank && bank.on > record.contacts.bank.on) merged.checkIns = merged.checkIns.filter((id) => id === "today");
   // A new complaint means the money part isn't over.
   if (record.settled && ((complaint && !record.contacts.complaint) || (ombudsman && !record.contacts.ombudsman))) merged.settled = false;
-  if (bank && merged.promisedOn && merged.promisedOn < bank.on) merged.promisedOn = null;
-  if (bank && merged.arrivesOn && merged.arrivesOn < bank.on) merged.arrivesOn = null;
   if (record.outcome !== null && merged.outcome === null) merged.settled = false;
-  return merged;
+  return settle(merged);
 }
 
 /** Everything or nothing: one value that couldn't have come from this page refuses the whole record. */
@@ -74,9 +95,9 @@ export function parseRecord(value: unknown): PathRecord | null {
     contacts: (contacts) => readRecord<PathRecord["contacts"]>(contacts, {
       bank: validContact, report: validContact, complaint: validContact, ombudsman: validContact,
     }, CONTACTS) !== null,
-    noBank: boolean, promisedOn: nullable(validDay), arrivesOn: nullable(validDay), paused: boolean, outcome: nullable(oneOf(OUTCOMES)), finalOn: nullable(validDay), settled: boolean,
+    noBank: boolean, promisedOn: nullable(validDay), arrivesOn: nullable(validDay), paused: boolean, outcome: nullable(oneOf(OUTCOMES)), replyOn: nullable(validDay), finalOn: nullable(validDay), settled: boolean,
     secure: uniqueTextList(oneOf(SECURE), SECURE.length), keep: uniqueTextList(oneOf(KEEP), KEEP.length),
-    checkIns: uniqueTextList(oneOf(CHECK_INS), CHECK_INS.length),
+    checkIns: uniqueTextList(oneOf(CHECK_INS), CHECK_INS.length), noReport: boolean, before: (before) => validBefore(before, parseRecord),
   });
-  return record && changed(emptyRecord, record);
+  return record && settle(record);
 }

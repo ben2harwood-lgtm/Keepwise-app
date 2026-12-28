@@ -20,9 +20,16 @@ export function checkInOn(start: string | null | undefined, id: CheckIn): string
 
 export const MAX_REF = 40;
 
-/** A card number however its digits are spaced, on its own or beside something else, such as its expiry date. */
+/**
+ * A card number however its digits are spaced, on its own, beside something else such as its expiry date, or run
+ * together with it. No card has more than 19 digits, so a longer unbroken run is refused outright.
+ */
 function looksLikeCard(value: string): boolean {
+  if (/\d{20}/.test(value)) return true;
   return (value.match(/\d(?:[ ./-]*\d)+/g) ?? []).some((run) => {
+    // More digits than a card has: one may be at either end of them.
+    const digits = run.replace(/\D/g, "");
+    if (digits.length > 16 && [digits.slice(0, 16), digits.slice(0, 15), digits.slice(-16), digits.slice(-15)].some(isCard)) return true;
     const parts = run.split(/\D+/);
     return parts.some((_, from) => parts.some((__, to) => to >= from && isCard(parts.slice(from, to + 1).join(""))));
   });
@@ -63,6 +70,57 @@ export function validContact(value: unknown): boolean {
 export const MAX_EARLIER = 12;
 export const validEarlier = (value: unknown, valid: (item: unknown) => boolean = validContact): boolean =>
   Array.isArray(value) && value.length <= MAX_EARLIER && value.every(valid);
+
+/** Whether the last police call covers what is happening now. Null asks, "no" sets that call aside for a new one. */
+export type Covered = "yes" | "no" | null;
+type Policed = { contacts: { police?: Contact }; covered: Covered; earlierPolice: Contact[] };
+
+/**
+ * An earlier call may say nothing about something new, and only the adult knows. A call just recorded covers it. A new
+ * reason to call asks, and "no" sets the last call aside, with its reference, so the next one is a call of its own.
+ * Correcting the day or reference of a call already here answers nothing, so the question stands.
+ */
+export function policeChanged<R extends Policed>(record: R, merged: R, calls: (record: R) => boolean): R {
+  const { police, ...contacts } = merged.contacts;
+  const next = { ...merged };
+  if (!police) next.covered = null;
+  else if (!record.contacts.police) next.covered = "yes";
+  else if (next.covered === "no") Object.assign(next, { contacts, covered: null, earlierPolice: [...next.earlierPolice, police].slice(-MAX_EARLIER) });
+  else if (calls(next) && !calls(record)) next.covered = null;
+  return next;
+}
+
+/** A plan that belongs to one person. `before` holds the plans of anyone else chosen first, one each, with none of their own. */
+type Personal = { who: Person | null; contacts: Partial<Record<string, Contact>>; before: Personal[] };
+
+const untouched = <R extends Personal>(record: R, empty: R) =>
+  JSON.stringify({ ...record, who: null, startedOn: null, before: [] }) === JSON.stringify(empty);
+
+/**
+ * One person's calls, checks and dates never count for another. Choosing a different person sets the whole plan aside and
+ * starts theirs, or goes back to it. Null if the person is the same.
+ */
+export function forPerson<R extends Personal>(record: R, who: Person | null, empty: R): R | null {
+  if (!record.who || !who || who === record.who) return null;
+  const before = (record.before as R[]).filter((plan) => plan.who !== who);
+  const theirs = (record.before as R[]).find((plan) => plan.who === who) ?? { ...empty, who };
+  return { ...theirs, before: untouched(record, empty) ? before : [...before, { ...record, before: [] }] };
+}
+
+/** Names the plan on show, so nothing half-typed for one person is left in another's forms. Empty until there is more than one. */
+export const planOf = ({ who, before }: Pick<Personal, "who" | "before">) => before.length ? [who, ...before.map((plan) => plan.who)].join() : "";
+
+/** The plans set aside for anyone else. Problems that aren't about one person have none. */
+export const plansBefore = <R>(record: R): readonly R[] => (record as { before?: readonly R[] }).before ?? [];
+
+/** The wrong person was chosen first: the plan just set aside is this one's after all. Only while this one is untouched, so nothing in it is lost. */
+export function bringBack<R extends Personal>(record: R, empty: R): R | null {
+  const last = (record.before as R[]).at(-1);
+  return last && untouched(record, empty) ? { ...last, who: record.who, before: record.before.slice(0, -1) } : null;
+}
+
+export const validBefore = (value: unknown, parse: (item: unknown) => Personal | null): boolean =>
+  Array.isArray(value) && value.length < PEOPLE.length && value.every((item) => { const plan = parse(item); return plan !== null && plan.who !== null && plan.before.length === 0; });
 
 /** Where England and Wales differ, as they do for schools. */
 export const FOUR_NATIONS = ["england", "wales", "scotland", "ni"] as const;

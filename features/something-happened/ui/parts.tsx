@@ -4,20 +4,17 @@ import React, { Children, cloneElement, isValidElement, useEffect, useId, useRef
 import { validDay } from "../../../contracts/primitives";
 import { CalendarReminderButton } from "../../calendar-reminders/ui/button";
 import { longDay } from "../logic/days";
-import { makeContact, MAX_REF, refProblem, type CheckIn, type Contact } from "../logic/shared";
+import { bringBack, makeContact, MAX_REF, refProblem, type CheckIn, type Contact } from "../logic/shared";
 import { BULLYING_HELP } from "../../../lib/safety/picture-help";
-import { CHECK_IN_TITLES, NEW, REF_WORDS } from "../words";
+import { APPROVED, CHECK_IN_TITLES, NEW, REF_WORDS } from "../words";
 import { BULLYING } from "../words-bullying";
 import { PICTURE } from "../words-picture";
 import { HOME_LINES, SHARED } from "../words-shared";
 import styles from "./path.module.css";
 
-/**
- * What a step is given. `copy` counts the times another copy of the record has replaced what the page shows. `now` is what
- * the top card shows, so a step doesn't repeat its call buttons.
- */
+/** What a step is given. It starts again from scratch whenever another copy of the record replaces what the page shows. */
 export type Part<R> = {
-  record: R; change: (next: Partial<R>) => void; today: string; typing: (id: string, unsaved: boolean) => void; copy: number; now: string;
+  record: R; change: (next: Partial<R>) => void; today: string; typing: (id: string, unsaved: boolean) => void;
 };
 
 /** Never 159: the phone in their hand may be the one the scammer controls, so that is a number to read and dial. */
@@ -209,14 +206,24 @@ export function Police({ first = SHARED.police999, children }: { first?: string;
     <P className={styles.lead}>{first}</P>
     <Call number="999" />
     {children}
+    <P>{SHARED.ni101}</P>
     <Call number="101" />
-    <P className={styles.hint}>{SHARED.ni101}</P>
   </>;
 }
 
 /** The emergency page's own line, so the two can't drift apart. */
 export function DontPay({ line }: { line: string }) {
   return <P className={styles.warning}>{line} <a href="/emergency#child-threatened">{BULLYING_HELP.BLACKMAIL.link}</a></P>;
+}
+
+/** Beside the question about who it happened to, once another person's plan has been set aside. */
+export function OtherPerson<R extends Parameters<typeof bringBack>[0]>({ record, empty, change }: { record: R; empty: R; change: (next: Partial<R>) => void }) {
+  if (!record.before.length) return null;
+  const back = bringBack(record, empty);
+  return <div className={styles.warning}>
+    <P role="status">{NEW.otherPerson}</P>
+    {back && <button type="button" className="button button-secondary" onClick={() => change(back)}>{NEW.wrongPerson}</button>}
+  </div>;
 }
 
 /** Calls made before something new was reported. A wrong tap can move one here, so the newest can be put back. */
@@ -229,6 +236,15 @@ export function Earlier({ calls, onSame }: { calls: readonly Contact[]; onSame: 
       <P><button type="button" className="button button-secondary" onClick={onSame}>My last call already covered this</button></P>
     </>}
   </>;
+}
+
+/** A child who may hurt themselves comes before every question, so this stays on show whichever step is open. */
+export function Hurting() {
+  return <div className={`${styles.warning} ${styles.stack}`}>
+    <P><strong>{BULLYING.hurting}</strong></P>
+    <P><strong>{APPROVED.lifeAtRisk}</strong></P>
+    <P>{APPROVED.crisis}</P>
+  </div>;
 }
 
 /** Straight to the blackmail help, never by way of a question. */
@@ -253,6 +269,7 @@ export function Watched() {
 export function SchoolHelp({ sexual = false }: { sexual?: boolean }) {
   return <>
     <P className={styles.warning}>{sexual ? SHARED.staffPicture : SHARED.staff}</P>
+    <P>{SHARED.ni101}</P>
     <P>{SHARED.frightened}</P>
     <h4>If a child may be unsafe</h4>
     <P>{SHARED.policeFirst}</P>

@@ -1,7 +1,7 @@
 import type { ReactElement, ReactNode } from "react";
 import type { Slot } from "../browser";
 import { longDay } from "../logic/days";
-import type { CheckIn, Contact, Next } from "../logic/shared";
+import type { CheckIn, Contact, Next, Person } from "../logic/shared";
 import type { Part } from "./parts";
 
 /** One line on the printed copy. A line with nothing to say is left out. */
@@ -16,6 +16,8 @@ export type Plan<R, Step extends string, Id extends string> = Slot<R> & {
   begin?: (today: string) => Partial<R>;
   /** Read before anything else, straight after the 999 line. It stays on show however far the adult has got. */
   first?: ReactElement;
+  /** The step that asks who it happened to, and what each answer is called. Each person has a plan of their own. */
+  person?: { step: Step; words: Record<Person, string> };
   /** The lines that send an adult with a more urgent problem to the emergency page. */
   notThis: ReactNode;
   /** Anything more to know before keeping this kind of record. */

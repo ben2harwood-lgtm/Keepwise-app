@@ -6,14 +6,14 @@ import {
   type AccountNextId, type AccountRecord, type AccountStep,
 } from "../logic/account";
 import { longDay } from "../logic/days";
-import { checkInOn, NATIONS, PEOPLE, toggled, YES_NO } from "../logic/shared";
+import { checkInOn, NATIONS, PEOPLE, planOf, toggled, YES_NO } from "../logic/shared";
 import { APPROVED, NATION_WORDS, NEW } from "../words";
 import {
   ACCESS_WORDS, ACCOUNT, ACCOUNT_CHECK_INS, ACCOUNT_CONTACT_WORDS as CONTACT_WORDS, ACCOUNT_COPIED as COPIED, ACCOUNT_MONEY_WORDS, ACCOUNT_NEXT,
   ACCOUNT_PEOPLE, ACCOUNT_SOURCES, ACCOUNT_STEP_WORDS, EMAIL_CHECK, EMAIL_WORDS, LOCK_WORDS, OTHERS_WORDS, WARN,
 } from "../words-account";
 import { SHARED } from "../words-shared";
-import { CheckIns, Choice, ContactForm, DateField, Due, Outside, P, Threats, Tick, Watched, type Part } from "./parts";
+import { CheckIns, Choice, ContactForm, DateField, Due, OtherPerson, Outside, P, Threats, Tick, Watched, type Part } from "./parts";
 import { checkInRow, contactRows, dated, earlierRow, type Plan, type Row } from "./plan";
 import styles from "./path.module.css";
 
@@ -33,17 +33,18 @@ const callBank = <>
 </>;
 
 function Money(part: AccountPart) {
-  const { record, change, now } = part;
+  const { record, change } = part;
   return <>
     <Choice legend="Whose account is it?" options={PEOPLE} words={ACCOUNT_PEOPLE} value={record.who} onChange={(who) => change({ who })} />
+    <OtherPerson record={record} empty={emptyAccount} change={change} />
     {(record.who === "child" || record.who === "shared") && <><P>{ACCOUNT.child}</P><P>{NEW.childTalk}</P></>}
     <P>{ACCOUNT.moneyAsk}</P>
     <Choice legend="Could the person who got into the account have taken money, or seen bank or card details?" options={YES_NO} words={ACCOUNT_MONEY_WORDS} value={record.money}
       onChange={(money) => change({ money })} />
     {record.money === "yes" && <>
-      {now !== "bank" && callBank}
+      {callBank}
       <P>{APPROVED.about159}</P>
-      <ContactForm id="bank" words={CONTACT_WORDS.bank} part={part} />
+      <ContactForm key={planOf(record)} id="bank" words={CONTACT_WORDS.bank} part={part} />
       <P>{ACCOUNT.tricked}</P>
     </>}
     {record.money && <P>{ACCOUNT.money}</P>}
@@ -51,7 +52,7 @@ function Money(part: AccountPart) {
 }
 
 function Access(part: AccountPart) {
-  const { record, change, copy } = part;
+  const { record, change } = part;
   const { access, contacts } = record;
   return <>
     <P>{COPIED.emailFirst}</P>
@@ -73,7 +74,7 @@ function Access(part: AccountPart) {
       <ContactForm id="recovery" words={CONTACT_WORDS.recovery} part={part} />
       {contacts.recovery && <>
         <P>{ACCOUNT.noDate}</P>
-        <DateField key={`answer-${copy}`} label="The day they said you’d hear by" value={record.answerOn} min={contacts.recovery.on}
+        <DateField label="The day they said you’d hear by" value={record.answerOn} min={contacts.recovery.on}
           onChange={(answerOn) => change({ answerOn })} />
         <Due label="You should hear by" on={record.answerOn} context="Account recovery" />
       </>}
@@ -102,12 +103,12 @@ function Report(part: AccountPart) {
     <P>{SHARED.ongoing}</P>
     <Choice legend="Where do you live?" options={NATIONS} words={NATION_WORDS} value={record.nation} onChange={(nation) => change({ nation })} />
     {record.nation === "scotland" && <P className={styles.lead}>{SHARED.scotland}</P>}
-    {record.nation && record.nation !== "scotland" && <P className={styles.lead}>
-      <Outside href="https://www.reportfraud.police.uk/">Report Fraud</Outside> online, or call 0300 123 2040.
-    </P>}
     {record.nation === "england-wales" && <P>{SHARED.englandScam}</P>}
     {record.nation === "ni" && <P>{SHARED.niScam} {SHARED.ni101}</P>}
     {record.nation && record.nation !== "scotland" && <P>{SHARED.scotland}</P>}
+    {record.nation && record.nation !== "scotland" && <P className={styles.lead}>
+      Otherwise, use <Outside href="https://www.reportfraud.police.uk/">Report Fraud</Outside> online, or call 0300 123 2040.
+    </P>}
     {record.nation && !record.noReport && <ContactForm id="report" words={CONTACT_WORDS.report} part={part} />}
     {!record.contacts.report && <Tick checked={record.noReport} onChange={() => change({ noReport: !record.noReport })}>I’m not recording a report here.</Tick>}
   </>;
@@ -115,7 +116,7 @@ function Report(part: AccountPart) {
 
 function After({ record, change, today }: AccountPart) {
   return <>
-    <CheckIns ids={LOOK_BACK} words={ACCOUNT_CHECK_INS} dateFor={(id) => checkInOn(record.startedOn, id)} ticked={record.checkIns} today={today}
+    <CheckIns ids={LOOK_BACK} words={ACCOUNT_CHECK_INS} dateFor={(id) => checkInOn(record.startedOn, id)} ticked={record.checkIns} today={today }
       onToggle={(id) => change({ checkIns: toggled(record.checkIns, id) })} />
   </>;
 }
@@ -137,7 +138,7 @@ export const account: Plan<AccountRecord, AccountStep, AccountNextId> = {
   begin: (startedOn) => ({ startedOn }),
   steps: ACCOUNT_STEPS, stepWords: ACCOUNT_STEP_WORDS, done: accountDone, answered: accountAnswered, next: nextAccount, nextWords: ACCOUNT_NEXT,
   actions: { bank: callBank },
-  bodies: { money: Money, access: Access, others: Others, report: Report, after: After },
+  person: { step: "money", words: ACCOUNT_PEOPLE }, bodies: { money: Money, access: Access, others: Others, report: Report, after: After },
   contactSteps: { bank: "money", recovery: "access", report: "report" },
   rows, sources: ACCOUNT_SOURCES,
   sourceNote: <>Last checked 22 December 2026. Some lines come from our <a href="/first-hour">first hour guide</a>. The rest comes from:</>,

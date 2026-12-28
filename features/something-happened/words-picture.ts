@@ -19,24 +19,26 @@ export const PICTURE_COPIED = {
 
 /** New wording, not yet read by Ben. */
 export const PICTURE = {
-  assess: "Answer every question in step 2 first. Don't open the picture to check. If anyone is in immediate danger or someone is threatening violence, call 999 now.",
+  assess: "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. Once any urgent calls are made, answer every question in step 2. Don't open the picture to check.",
   noSend: "Don't send anyone the picture or video.",
   sayNo: "You can still call 101 for advice.",
   paused: "This only pauses asking for it to be taken down. It doesn't change anything about keeping your child from harm.",
   suggested: "We suggest three days. That isn't a promise that it will be down.",
   keepNote: "It shows that this is about a picture of a child, and who you've told. Don't keep it on a device your child, or the person who shared it, can use.",
-  askAgain: "We never keep your answers about the picture or any threats on this device, so we'll ask again if you come back.",
+  askAgain: "We never save your answers about the picture or any threats in this browser. They clear when you choose a different problem, so we'll ask again when you come back.",
   look: "If you're not sure, ask what happened. Don't ask to see it or have it sent to you. Follow the nude or sexual picture advice until you know otherwise.",
   trouble: "Worried your child will be in trouble for taking or sending a picture of themselves? The law is there to protect children. The NSPCC says a child is very unlikely to be prosecuted for sharing a nude picture of themselves. What happens depends on the circumstances.",
   notTheirFault: "If someone shared your child's picture without permission, that isn't your child's fault, even if they took it or sent it to one person. Your child can ask the police for help too.",
-  advice: "If any of these is true of a nude or sexual picture, call the police on 101 for advice. You don't need to see it first.",
+  advice: "If any of these is true of a nude, partly nude or sexual picture or video, call the police now. Call 999 in an emergency, or 101 if it isn't one. You don't need to see it first.",
   passedOn: "Has your child passed on someone else's picture? Tell them to stop sharing it. Leave the picture where it is and call the police on 101 for advice. This is more serious, but they still need your support.",
   beside: "The child in the picture does it, so offer to sit with them. It includes fake ones that look like them. If the picture shows someone else, don't ask your child to open or send it. Call 101 for advice.",
   time: "If your child used Report Remove, ask them to check their Childline locker after a few days. Removal can take days or weeks, and longer over holidays. Take It Down won't tell you whether a copy was found. Don't search for the picture, and don't wait for an update to get help.",
   yourReport: "Your child doesn't have to make that report. Tell them what you're doing and why.",
   ask: "Don't contact anyone you suspect of abuse, threats or bullying. If another pupil is involved, leave contact with them or their family to the school.",
   ourReview: "The school hasn't given a day, so we've suggested a week after you told them. Ask the school for its own day.",
-  again: "If it appears in a new post, report that post in the app. Your child can tell Report Remove about the new place. Don't search for it yourself. When you've reported it, change the date above and choose “We don't know yet”.",
+  again: "If it appears in a new post, report that post in the app. Don't search for it yourself. When you've reported it, change the date above and choose “We don't know yet”.",
+  againRemove: "Your child can tell Report Remove about the new place.",
+  unsafeFirst: "Answer every question in step 2 before you finish this part.",
   bullying: "Is the school not doing enough? How to complain",
   childline: "Your child can talk to Childline free, any time, on 0800 1111.",
 } as const;
@@ -53,14 +55,14 @@ export const PRESSURE_WORDS = { yes: "Yes, or I'm not sure", no: "No, none of th
 export const PRESSURES = [
   "Threats, or pushing for money, pictures or anything else",
   "Pressure to send a picture, or to meet",
-  "An adult asked for, made or shared a nude or sexual picture of a child",
+  "An adult asked for, made, received or shared a nude, partly nude or sexual picture or video of a child",
   "Someone your child only knows online is involved",
   "An adult may be harming your child, or something makes you suspect abuse",
 ] as const;
 /** Reasons to ask the police for advice about a nude or sexual picture, with no threat or pressure. */
 export const ADVICE = [
   "A child in the picture is under 13",
-  "It was passed on without the agreement of anyone pictured",
+  "At least one person pictured didn't agree to it being passed on",
   "Your child has passed on a picture of someone else",
   "You already have it, in a message or on a device",
 ] as const;
@@ -77,9 +79,11 @@ export const PICTURE_STEP_WORDS: Record<PictureStep, { title: string; done: stri
 };
 
 export const PICTURE_NEXT: Record<PictureNextId, { title: string; text: string }> = {
-  child: { title: "Stay with your child", text: "If anyone is in immediate danger or someone is threatening violence, call 999 now. Otherwise take a few minutes to listen." },
+  child: { title: "Stay with your child", text: "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. Otherwise take a few minutes to listen." },
   what: { title: "Say what's happened", text: "Answer the questions in step 2, so we show you the right people to tell. Don't open the picture to check." },
   police: { title: "Tell the police", text: "Do this now. Don't wait for the school." },
+  "police-again": { title: "Does your last police call cover this?", text: "Say in step 2 whether the police know about everything that's happening now. If they don't, or you're not sure, call them now: 999 in an emergency, or 101 if it isn't one." },
+  "school-knows": { title: "Does the school know about this?", text: "Say in step 4 whether the school knows about everything that's happening now. Don't tell anyone who may be involved." },
   remove: { title: "Ask for it to be taken down", text: "Start with your child beside you." },
   "check-removal": { title: "Check whether it's down", text: "Ask your child to look for a reply. Don't search for the picture yourself. Then say what you know in step 3. If there's no way to tell, tick the box there that pauses it." },
   "still-up": { title: "Report it again", text: "Step 3 shows how. If you've done what you can, tick the box there that pauses it." },

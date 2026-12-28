@@ -1,6 +1,6 @@
 import { boolean, nullable, oneOf, readRecord, uniqueTextList, validDay } from "../../../contracts/primitives";
 import { LOOK_BACK } from "./account";
-import { CHECK_INS, checkInOn, PEOPLE, validContact, YES_NO, type CheckIn, type Contact, type Next } from "./shared";
+import { CHECK_INS, checkInOn, forPerson, PEOPLE, validBefore, validContact, YES_NO, type CheckIn, type Contact, type Next } from "./shared";
 
 /** A lost or stolen phone. Never keeps its number, its IMEI, where it was or whose it is by name. */
 export const KINDS = ["lost", "stolen"] as const;
@@ -28,23 +28,26 @@ export type PhoneRecord = {
   waiting: boolean;
   insured: (typeof YES_NO)[number] | null;
   found: boolean;
-  /** It's back: whether someone else had it, or may have used it. "yes" covers not sure. */
+  /** It's back: whether someone else had it, may have used it, or has its SIM. "yes" covers not sure. */
   used: (typeof YES_NO)[number] | null;
   /** It's back: whoever was told about it has been told again. */
   told: boolean;
   checkIns: CheckIn[];
+  /** Plans set aside for anyone else whose phone it was. */
+  before: PhoneRecord[];
 };
 
 export const emptyPhone: PhoneRecord = {
   startedOn: null, who: null, locked: null, open: null, kind: null, card: null, apps: null, contacts: {}, accounts: [], waiting: false, insured: null, found: false, used: null, told: false,
-  checkIns: [],
+  checkIns: [], before: [],
 };
 
 export function changedPhone(record: PhoneRecord, next: Partial<PhoneRecord>): PhoneRecord {
+  if (next.before) return { ...record, ...next };
+  const theirs = forPerson(record, next.who ?? null, emptyPhone);
+  if (theirs) return theirs;
   const merged = { ...record, ...next };
   if (!merged.found) Object.assign(merged, { used: null, told: false });
-  // Check-ins ticked for one person's phone say nothing about another's.
-  if (record.who && merged.who !== record.who) merged.checkIns = [];
   return merged;
 }
 
@@ -56,7 +59,7 @@ export function parsePhone(value: unknown): PhoneRecord | null {
     }, CONTACTS) !== null,
     accounts: uniqueTextList(oneOf(ACCOUNTS), ACCOUNTS.length), waiting: boolean, insured: nullable(oneOf(YES_NO)),
     found: boolean, used: nullable(oneOf(YES_NO)), told: boolean,
-    checkIns: uniqueTextList(oneOf(CHECK_INS), CHECK_INS.length),
+    checkIns: uniqueTextList(oneOf(CHECK_INS), CHECK_INS.length), before: (before) => validBefore(before, parsePhone),
   });
 }
 
@@ -68,13 +71,13 @@ export type PhoneNext = Next<PhoneNextId, PhoneStep>;
 
 /** Someone may be able to get in, or it was stolen. Police advice is to call the bank after any theft, locked or not. */
 export const bankFirst = (record: PhoneRecord) => record.open === "yes" || record.kind === "stolen" || record.used === "yes";
-/** Nobody but the people at home had it, so nothing on it needs protecting. */
+/** Nobody but the people at home had it, and its own SIM is still in it, so nothing on it needs protecting. */
 const unused = (record: PhoneRecord) => record.found && record.used === "no" && !bankFirst(record);
 /** Cards with it, or on it, need the call too, even if nobody can get into the phone. A phone that's back may have come back without its card. */
 export const callsBank = (record: PhoneRecord) => bankFirst(record) || record.card === "yes" || (record.apps === "yes" && !unused(record));
 const cardsKnown = (record: PhoneRecord) => record.card !== null && (record.apps !== null || unused(record));
-/** The accounts still to do. A phone that's back has its own SIM, so its messages need nothing. */
-const accountsLeft = (record: PhoneRecord) => ACCOUNTS.some((id) => !record.accounts.includes(id) && !(record.found && id === "messages"));
+/** The accounts still to do. Having the handset back says nothing about who controls its number, so messages stay on the list. */
+const accountsLeft = (record: PhoneRecord) => ACCOUNTS.some((id) => !record.accounts.includes(id));
 
 export function nextPhone(record: PhoneRecord, today: string): PhoneNext {
   const { contacts, found } = record;
@@ -86,24 +89,25 @@ export function nextPhone(record: PhoneRecord, today: string): PhoneNext {
   // Locking is quick and also stops the phone being used to pay. If someone may be inside it, the bank comes before the network's queue.
   if (!record.locked && !found) return at("lock", "lock");
   if (callsBank(record) && !contacts.bank) return at("bank", "money");
-  if ((record.kind === null || record.open === null) && !found) return at("open", "money");
+  if ((record.kind === null || record.open === null) && !(found && (unused(record) || record.kind !== null))) return at("open", "money");
   if (!cardsKnown(record) && !contacts.bank) return at("card", "money");
-  if (!contacts.network && !found) return at("network", "lock");
+  if (!contacts.network && !unused(record)) return at("network", "lock");
   // A new SIM or a code can take days to come, so what waits for one never holds up the police or the insurer.
   const left = accountsLeft(record) && !unused(record);
-  const onlySim = !found && ACCOUNTS.every((id) => id === "messages" || record.accounts.includes(id));
+  const onlySim = ACCOUNTS.every((id) => id === "messages" || record.accounts.includes(id));
   if (left && !record.waiting && !onlySim) {
     const then = record.kind === "stolen" && !contacts.police ? [at("police", "report")] : [];
     return { ...at("accounts", "accounts"), ...(then.length && { then }) };
   }
   // A theft is still a crime, and may still be insured, once the phone is back.
   if (record.kind === "stolen" && !contacts.police) return at("police", "report");
+  // Cover for a theft is claimed whether or not the phone is back.
+  const insurance = record.insured === null ? at("insured", "report") : record.insured === "yes" && !contacts.insurer ? at("insurer", "report") : null;
+  if (insurance && (!found || record.kind === "stolen")) return insurance;
   if (found) {
     if (!record.told && Object.keys(contacts).length > 0) return at("tell-back", "after");
     return left ? at("sim", "accounts") : at("finished", "after");
   }
-  if (record.insured === null) return at("insured", "report");
-  if (record.insured === "yes" && !contacts.insurer) return at("insurer", "report");
   const checkIn = LOOK_BACK.find((id) => !record.checkIns.includes(id));
   const on = checkIn && today ? checkInOn(record.startedOn, checkIn) : null;
   if (left && !(on && on <= today)) return at("sim", "accounts");

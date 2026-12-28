@@ -2,14 +2,14 @@
 
 import React from "react";
 import { longDay } from "../logic/days";
-import { bankDate, canComplain, checkInDate, complaintDate, lastBankDate, lastComplaintDate, nextAction, ombudsmanDate, stepDone, STEPS } from "../logic/path";
+import { bankDate, canComplain, checkInDate, lastBankDate, nextAction, ombudsmanDate, stepAnswered, stepDone, STEPS } from "../logic/path";
 import { changed, CONTACTS, emptyRecord, KEEP, OUTCOMES, parseRecord, PAYMENTS, SECURE, type PathRecord } from "../logic/record";
 import { CHECK_INS, NATIONS, PEOPLE, toggled } from "../logic/shared";
 import {
   APPROVED, CONTACT_WORDS, NATION_WORDS, NEW, NEXT_WORDS, OUTCOME_WORDS, PAYMENT_WORDS, PEOPLE_WORDS, SOURCES, STEP_WORDS, SUPPORT,
 } from "../words";
 import { SHARED } from "../words-shared";
-import { CheckIns, Choice, ContactForm, DateField, Due, P, Threats, Tick, Watched, type Part } from "./parts";
+import { CheckIns, Choice, ContactForm, DateField, Due, OtherPerson, P, Threats, Tick, Watched, type Part } from "./parts";
 import { checkInRow, contactRows, dated, type Plan, type Row } from "./plan";
 import styles from "./path.module.css";
 
@@ -25,17 +25,16 @@ const callBank = <>
 </>;
 
 function Bank(part: MoneyPart) {
-  const { record, change, now } = part;
+  const { record, change } = part;
   return <>
-    {now !== "bank" && callBank}
+    {callBank}
     <P>{APPROVED.about159}</P>
     <P>{APPROVED.askBank}</P>
     <P>{NEW.giftCard}</P>
-    {!record.contacts.bank && <Tick checked={record.noBank} onChange={() => change({ noBank: !record.noBank })}>{NEW.noBank}</Tick>}
-    {!record.noBank && <>
-      <h4>When you’ve called</h4>
-      <ContactForm id="bank" words={CONTACT_WORDS.bank} max={record.contacts.complaint?.on} part={part} />
-    </>}
+    <h4>When you’ve called</h4>
+    <ContactForm id="bank" words={CONTACT_WORDS.bank} max={record.contacts.complaint?.on} part={part} />
+    {!record.contacts.bank && <Tick checked={record.noBank} onChange={() => change(record.noBank ? { noBank: false } : { noBank: true, payment: null })}>{NEW.noBank}</Tick>}
+    {record.noBank && <P>{NEW.noBankChase}</P>}
   </>;
 }
 
@@ -69,22 +68,22 @@ function Report(part: MoneyPart) {
     <Choice legend="Where do you live?" options={NATIONS} words={NATION_WORDS} value={record.nation}
       onChange={(nation) => change({ nation })} />
     {record.nation === "scotland" && <P className={styles.lead}>{SHARED.scotland}</P>}
-    {record.nation && record.nation !== "scotland" && <P className={styles.lead}>
-      <a href="https://www.reportfraud.police.uk/" target="_blank" rel="noopener noreferrer">Report Fraud</a> online, or call 0300 123 2040.
-    </P>}
     {record.nation === "england-wales" && <P>{SHARED.englandScam}</P>}
     {record.nation === "ni" && <P>{SHARED.niScam} {SHARED.ni101}</P>}
     {record.nation && record.nation !== "scotland" && <P>{SHARED.scotland}</P>}
-    {record.nation && <ContactForm id="report" words={CONTACT_WORDS.report} part={part} />}
+    {record.nation && record.nation !== "scotland" && <P className={styles.lead}>
+      Otherwise, use <a href="https://www.reportfraud.police.uk/" target="_blank" rel="noopener noreferrer">Report Fraud</a> online, or call 0300 123 2040.
+    </P>}
+    {record.nation && !record.noReport && <ContactForm id="report" words={CONTACT_WORDS.report} part={part} />}
+    {!record.contacts.report && <Tick checked={record.noReport} onChange={() => change({ noReport: !record.noReport })}>I’m not recording a report here.</Tick>}
   </>;
 }
 
 function Chase(part: MoneyPart) {
-  const { record, change, today, copy } = part;
+  const { record, change, today } = part;
   const { contacts, payment, outcome } = record;
   const claim = contacts.bank;
   const due = bankDate(record);
-  const complaintDue = complaintDate(record);
   const warned = !outcome && due?.from === "rules";
   if (record.noBank) return <>
     <P>{NEW.noBankChase}</P>
@@ -106,7 +105,7 @@ function Chase(part: MoneyPart) {
     {(payment === "other" || payment === "transfer-outside" || payment === "unsure") && <P>{NEW.noFixed}</P>}
     {payment && !claim && <P>If you’ve reported the payment to your bank, add the day you made the claim in step 1.</P>}
     {payment && claim && <>
-      {outcome !== "agreed" && <DateField key={`promised-${copy}`} label="When did the bank say it would answer your claim? Leave this blank if it didn’t say." value={record.promisedOn} min={claim.on}
+      {outcome !== "agreed" && <DateField label="When did the bank say it would answer your claim? Leave this blank if it didn’t say." value={record.promisedOn} min={claim.on}
         onChange={(promisedOn) => change({ promisedOn })} />}
       {payment === "transfer" && !outcome && record.promisedOn && due?.from === "rules" && <P>{NEW.lateDay}</P>}
       {payment === "transfer" && !outcome && <Tick checked={record.paused} onChange={() => change({ paused: !record.paused })}>{NEW.paused}</Tick>}
@@ -116,20 +115,20 @@ function Chase(part: MoneyPart) {
       <Choice legend="Has the bank decided whether to refund you?" options={["none", ...OUTCOMES] as const} words={OUTCOME_WORDS} value={outcome ?? "none"}
         onChange={(next) => change({ outcome: next === "none" ? null : next })} />
       {outcome === "agreed" && <><P>{NEW.agreed}</P>
-        <DateField key={`arrives-${copy}`} label="When did the bank say the money would arrive? Leave this blank if it didn’t say." value={record.arrivesOn} min={claim.on}
+        <DateField label="When did the bank say the money would arrive? Leave this blank if it didn’t say." value={record.arrivesOn} min={claim.on}
           onChange={(arrivesOn) => change({ arrivesOn })} />
         <Due label="The bank said the money would arrive by" on={record.arrivesOn} context="Bank’s payment" />
       </>}
     </>}
     {canComplain(record, today) && <>
       <h4>{outcome === "part" || outcome === "refused" ? "If you disagree with the bank" : "If the bank is taking too long"}</h4>
-      <P>{outcome === "part" || outcome === "refused" ? NEW.disagree : NEW.delay} {payment === "card" ? NEW.cardComplaint : NEW.complaint}</P>
+      <P>{outcome === "part" || outcome === "refused" ? NEW.disagree : NEW.delay} {NEW.complaint}{payment === "card" && ` ${NEW.cardComplaint}`}</P>
       <ContactForm id="complaint" words={CONTACT_WORDS.complaint} min={claim?.on} max={[contacts.ombudsman?.on, record.finalOn].filter((day) => day != null).sort()[0]} part={part} />
       {contacts.complaint && <>
-        <Due label="The bank should reply by" on={complaintDue} context="Answer to your complaint" />
-        {!record.finalOn && <Due label="The bank can take longer only in exceptional circumstances outside its control. Within 15 working days of receiving your complaint, it must tell you why and when it will send its final answer. The latest it can send that answer is" on={lastComplaintDate(record)} context="Last day for your complaint" />}
-        {!warned && payment !== "card" && complaintDue && <P>{NEW.holidays}</P>}
-        <DateField key={`final-${copy}`} label="Date on the bank’s final response to your complaint" value={record.finalOn} min={contacts.complaint.on} max={today}
+        {!record.finalOn && <DateField label="When did the bank say it would answer your complaint? Leave this blank if it didn’t say." value={record.replyOn} min={contacts.complaint.on}
+          onChange={(replyOn) => change({ replyOn })} />}
+        <Due label="The bank said it would answer your complaint by" on={record.finalOn ? null : record.replyOn} context="Answer to your complaint" />
+        <DateField label="Date on the bank’s final response to your complaint" value={record.finalOn} min={contacts.complaint.on} max={today }
           onChange={(finalOn) => change({ finalOn })} />
         <P>{NEW.ombudsman} <a href="https://www.financial-ombudsman.org.uk/" target="_blank" rel="noopener noreferrer">Financial Ombudsman Service</a></P>
         <Due label="Send your complaint to the ombudsman by" on={ombudsmanDate(record)} context="Ombudsman" />
@@ -156,8 +155,9 @@ function After({ record, change, today }: MoneyPart) {
     <P>{APPROVED.low}</P>
     <P>{APPROVED.crisis}</P>
     <Choice legend="Who did it happen to?" options={PEOPLE} words={PEOPLE_WORDS} value={who} onChange={(next) => change({ who: next })} />
+    <OtherPerson record={record} empty={emptyRecord} change={change} />
     {who && who !== "me" && <P className={styles.warning}><strong>{APPROVED.lifeAtRisk}</strong></P>}
-    {who && <CheckIns ids={CHECK_INS} words={CHECK_IN_WORDS[who]} dateFor={(id) => checkInDate(record, id)} ticked={record.checkIns} today={today}
+    {who && <CheckIns ids={CHECK_INS} words={CHECK_IN_WORDS[who]} dateFor={(id) => checkInDate(record, id)} ticked={record.checkIns} today={today }
       onToggle={(id) => change({ checkIns: toggled(record.checkIns, id) })} />}
     {(who === "child" || who === "shared") && <P>{NEW.childTalk}</P>}
     {nation && <P>{SUPPORT[nation]}</P>}
@@ -176,7 +176,7 @@ function rows(record: PathRecord, today: string): Row[] {
     [bank?.from === "bank" ? "The bank said you’d hear by" : "You should hear by", bank && !outcome && !record.settled ? longDay(bank.on) : null],
     ["A decision is due no later than", payment === "transfer" && !outcome ? dated(lastBankDate(record)) : null],
     ["What the bank said", outcome && OUTCOME_WORDS[outcome]],
-    ["The bank should reply to your complaint by", challenging && !record.finalOn ? dated(complaintDate(record)) : null],
+    ["The bank said it would answer your complaint by", challenging && !record.finalOn ? dated(record.replyOn) : null],
     ["Date on the bank’s final response", dated(record.finalOn)],
     ["Send your complaint to the ombudsman by", challenging && !contacts.ombudsman ? dated(ombudsmanDate(record)) : null],
     checkInRow(CHECK_INS, record.checkIns, (id) => checkInDate(record, id), today),
@@ -186,9 +186,9 @@ function rows(record: PathRecord, today: string): Row[] {
 export const money: Plan<PathRecord, (typeof STEPS)[number], keyof typeof NEXT_WORDS> = {
   problem: "money", parse: parseRecord, empty: emptyRecord, changed, first: <P className={styles.urgent}>{SHARED.stillHappening}</P>, notThis: <><Threats /> {SHARED.threatsMoney}</>,
   begin: (startedOn) => ({ startedOn }),
-  steps: STEPS, stepWords: STEP_WORDS, done: stepDone, next: nextAction, nextWords: NEXT_WORDS,
+  steps: STEPS, stepWords: STEP_WORDS, done: stepDone, answered: stepAnswered, next: nextAction, nextWords: NEXT_WORDS,
   actions: { bank: callBank },
-  bodies: { bank: Bank, secure: Secure, keep: Keep, report: Report, chase: Chase, after: After },
+  person: { step: "after", words: PEOPLE_WORDS }, bodies: { bank: Bank, secure: Secure, keep: Keep, report: Report, chase: Chase, after: After },
   contactSteps: { bank: "bank", report: "report", complaint: "chase", ombudsman: "chase" },
   rows, sources: SOURCES,
   sourceNote: <>Last checked 22 December 2026. The steps come from our <a href="/first-hour">first hour guide</a>. The dates come from:</>,
