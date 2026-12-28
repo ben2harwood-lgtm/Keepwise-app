@@ -1,12 +1,12 @@
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { ApplePaywall } from "@/components/apple/ApplePaywall";
-import { APPLE_PRODUCT_IDS, accountToken, isIosStoreApp } from "@/lib/apple-iap/config";
+import { accountToken, isIosStoreApp } from "@/lib/apple-iap/config";
 import { applePaywallCopy, applePaywallGatedCopy } from "@/lib/apple-iap/copy";
 import { AdultPage } from "@/components/household/AdultPage";
 import { adultTag } from "@/lib/household/adult-tag";
 import { accountMark } from "@/lib/billing/apple/account-mark";
-import { appleSalesOpen, reviewPurchaseOn } from "@/lib/apple-iap/review";
+import { appleProductsOnSale, appleSalesOpen, reviewPurchaseOn } from "@/lib/apple-iap/review";
 import { isReviewPurchaser } from "@/lib/auth/reviewer";
 import { getAdultSession } from "@/lib/auth/session";
 
@@ -26,7 +26,7 @@ export default async function AppleMembershipPage() {
   // Never buys without a signed-in account: signed out, the screen asks the person to sign in first. The token Apple
   // links a purchase to comes from POST /api/billing/apple/start, asked just before Apple's sheet.
   const user = session.status === "authenticated" && accountToken(session.user.id) !== null ? session.user : null;
-  const paywall = <ApplePaywall copy={copy} gated={applePaywallGatedCopy()} productIds={APPLE_PRODUCT_IDS} signedIn={user !== null}
+  const paywall = <ApplePaywall copy={copy} gated={applePaywallGatedCopy()} productIds={appleProductsOnSale()} signedIn={user !== null}
     accountHash={user ? accountMark(user.id) : null} />;
   // Buying is for this adult alone, so the browser check refuses the page to anyone else who has since signed in.
   return user ? <AdultPage owner={adultTag(user.id)}>{paywall}</AdultPage> : paywall;

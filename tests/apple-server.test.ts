@@ -398,6 +398,19 @@ describe("the doors", () => {
     });
   });
 
+  it("sells only what the website sells: Family Plus waits until it is on sale", async () => {
+    const { appleProductsOnSale } = await import("../lib/apple-iap/review");
+    const family = ["uk.keepwise.family.monthly", "uk.keepwise.family.yearly"]; const plus = "uk.keepwise.familyplus.yearly";
+    const start = async (productId: string) => { signedIn({ status: "authenticated", user: adult, signedInAt: Math.floor(NOW / 1000) }, { kwa_start: null });
+      const { POST } = await import("../app/api/billing/apple/start/route");
+      return (await POST(new Request("https://keepwise.example/api/billing/apple/start", { method: "POST", body: JSON.stringify({ productId }), headers: { "user-agent": IOS, origin: "https://keepwise.example" } }))).status; };
+    for (const [name, value] of Object.entries({ KEEPWISE_PREVIEW: "1", KEEPWISE_APPLE_IAP: "1", KEEPWISE_HOLDING: "off", APP_URL: "https://keepwise.example", APPLE_IAP_ENVIRONMENT: "Sandbox", PLUS_ON_SALE: "0" })) vi.stubEnv(name, value);
+    expect(appleProductsOnSale()).toEqual(family);
+    expect(await start(family[0])).toBe(200); expect(await start(plus)).toBe(400);
+    vi.stubEnv("PLUS_ON_SALE", "1");
+    expect(appleProductsOnSale()).toEqual([...family, plus]); expect(await start(plus)).toBe(200);
+  });
+
   it("answers whether this household can buy", async () => {
     const go = async (session: object, answers: Record<string, unknown> = {}, body: unknown = { productId: "uk.keepwise.family.monthly" }, headers = {}) => {
       signedIn(session, answers); const { POST } = await import("../app/api/billing/apple/start/route");
