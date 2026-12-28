@@ -165,19 +165,10 @@ wording, so it goes on Ben's **emergency-adjacent list** for approval.]
 
 ### DRAFT, pending Ben: privacy note for testers
 
-> **Testing KeepWise: what happens to your information.**
->
-> - When you join through TestFlight, Apple shows us your name, email address, when you installed the app, how
->   often you used it and any crashes. When you join through Google Play testing, we hold the Google account address
->   you gave us.
-> - If you send feedback from TestFlight, we see your comment and screenshot. Screenshots can show what's on your
->   screen, so check them first.
-> - "We use your email address and message to answer your question and deal with any follow-up or complaint. Please
->   leave out children's personal details." (CLM-022, approved)
-> - We keep a list of what testers tell us, under a family code rather than your name. [Retention: as section 7,
->   once Ben decides.]
-> - You can leave at any time: delete the app, and tell us at hello@keepwise.uk if you want your feedback deleted.
-> - Our full privacy notice is at keepwise.uk/privacy.
+Use the fuller note drafted by the project review: `launch-plan/privacy-and-terms/trial-testers-note.md` in the
+project files. It covers the gaps in section 7. Before any invite goes out it needs the outside check, then Ben's
+approval, and three blanks filled: the company that stores the feedback log, and two deletion dates. No invites go
+out before then.
 
 ## 5. Feedback log
 
