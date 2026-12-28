@@ -398,6 +398,74 @@ final class HouseholdLockTests: XCTestCase {
         XCTAssertTrue(cleared.changed(session: "", renew: ""), "empty values count as no session")
     }
 
+    /// The app's mark between runs, as SignInWatch sees it.
+    private final class Marks: SignInMemory {
+        var values: [String: String] = [:]
+        func get(_ key: String) -> String? { values[key] }
+        func set(_ value: String, for key: String) { values[key] = value }
+        func remove(_ key: String) { values.removeValue(forKey: key) }
+    }
+
+    /// One run of the app: a fresh watch over the same mark, its first look, and the commit after a change.
+    private func start(_ marks: Marks, _ session: String?, _ renew: String? = nil) -> Bool {
+        var watch = SignInWatch(memory: marks)
+        let changed = watch.changed(session: session, renew: renew)
+        if changed { watch.commit() }
+        return changed
+    }
+
+    func testTheFirstStartEverRecordsTheAccountAndClearsNothing() throws {
+        let marks = Marks()
+        XCTAssertFalse(start(marks, token("adult-a", 1)))
+        let mark = try XCTUnwrap(marks.values[SignInWatch.markKey])
+        let salt = try XCTUnwrap(marks.values[SignInWatch.saltKey])
+        XCTAssertEqual(mark.count, 64)
+        XCTAssertEqual(salt.count, 32)
+        XCTAssertEqual(mark, SignInWatch.mark(salt: salt, sub: "adult-a"))
+        XCTAssertNotEqual(mark, SignInWatch.account(session: token("adult-a", 1), renew: nil), "salted, unlike the in-memory hash")
+        for value in marks.values.values { XCTAssertFalse(value.contains("adult-a") || value.contains("sig1")) }
+        XCTAssertFalse(start(marks, token("adult-a", 3601), "r"), "the same adult next time, after a renewal")
+        let signedOut = Marks()
+        XCTAssertFalse(start(signedOut, nil))
+        XCTAssertNil(signedOut.values[SignInWatch.markKey])
+    }
+
+    func testAnAccountChangeWhileClosedIsNoticedAtStart() {
+        let marks = Marks()
+        _ = start(marks, token("adult-a", 1))
+        XCTAssertTrue(start(marks, token("adult-b", 2)), "another adult")
+        XCTAssertFalse(start(marks, token("adult-b", 9)))
+        // Signed out while closed: a change, and the mark goes only after the clearing.
+        var watch = SignInWatch(memory: marks)
+        XCTAssertTrue(watch.changed(session: nil, renew: nil))
+        XCTAssertNotNil(marks.values[SignInWatch.markKey])
+        watch.commit()
+        XCTAssertNil(marks.values[SignInWatch.markKey])
+        XCTAssertFalse(start(marks, nil), "signed out again: nothing to clear")
+        XCTAssertTrue(start(marks, token("adult-a", 5)), "signed in with no mark left: the last account is unknown")
+        let before = marks.values[SignInWatch.markKey]
+        XCTAssertFalse(start(marks, nil, "renew-1"), "only the renewal cookie: nothing can be told")
+        XCTAssertEqual(marks.values[SignInWatch.markKey], before)
+        // Changes while running keep the mark up to date.
+        var running = SignInWatch(memory: marks)
+        _ = running.changed(session: token("adult-a", 6), renew: nil)
+        XCTAssertTrue(running.changed(session: token("adult-c", 7), renew: nil))
+        running.commit()
+        XCTAssertEqual(marks.values[SignInWatch.markKey], SignInWatch.mark(salt: marks.values[SignInWatch.saltKey]!, sub: "adult-c"))
+    }
+
+    func testTheMarkFileIsKeptOutOfBackups() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let url = folder.appendingPathComponent("sign-in-mark.json")
+        let file = SignInMarkFile(url: url)
+        file.set("abc", for: SignInWatch.markKey)
+        XCTAssertEqual(SignInMarkFile(url: url).get(SignInWatch.markKey), "abc", "kept between runs")
+        XCTAssertEqual(try url.resourceValues(forKeys: [.isExcludedFromBackupKey]).isExcludedFromBackup, true)
+        file.remove(SignInWatch.markKey)
+        XCTAssertNil(SignInMarkFile(url: url).get(SignInWatch.markKey))
+    }
+
     private func cookie(_ name: String, _ value: String, domain: String = "keepwise.uk", path: String = "/",
                         httpOnly: Bool = true) -> HTTPCookie {
         var properties: [HTTPCookiePropertyKey: Any] = [.name: name, .value: value, .domain: domain, .path: path]

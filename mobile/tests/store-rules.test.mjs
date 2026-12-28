@@ -608,11 +608,28 @@ test("Q02 J01-1: an account change locks everything, natively, and an idle app r
   // Read only: the app never sets, changes, deletes or extends a cookie (as course-resume.test.mjs checks for the bridge).
   assert.doesNotMatch(lock, /nonPersistent|expiresDate|setCookie|\.delete\(|HTTPCookie\(/);
   assert.doesNotMatch(android + watch, /setCookie|removeAllCookies|removeSessionCookies|setAcceptCookie/);
-  // Only a SHA-256 of the account, in memory: no storage of it anywhere.
+  // A SHA-256 of the account in memory. Between runs (brief D item 1) only a salted SHA-256 of its `sub` and the salt,
+  // under two keys, kept out of backups; never a cookie or the account id itself.
   for (const [name, text] of [["android", watch], ["ios", lock]]) {
     assert.match(text, /SHA-?256/, name);
-    assert.doesNotMatch(text, /SharedPreferences|UserDefaults|putString|\.set\(/, name);
+    assert.doesNotMatch(text, /SharedPreferences|UserDefaults|putString/, name);
   }
+  assert.match(watch, /static final String MARK = "signInMark";\s*static final String SALT = "signInSalt";/);
+  assert.match(lock, /static let markKey = "signInMark"\s*static let saltKey = "signInSalt"/);
+  assert.deepEqual([...watch.matchAll(/memory\.put\((\w+),/g)].map(m => m[1]).sort(), ["MARK", "SALT", "SALT"]);
+  assert.deepEqual([...lock.matchAll(/memory\.set\([^,]+, for: Self\.(\w+)\)/g)].map(m => m[1]).sort(), ["markKey", "saltKey", "saltKey"]);
+  assert.match(watch, /return sha256\(salt \+ "\\n" \+ "account:" \+ sub\);/);
+  assert.match(lock, /SHA256\.hash\(data: Data\(\(salt \+ "\\n" \+ "account:" \+ sub\)\.utf8\)\)/);
+  assert.match(lock, /excluded\.isExcludedFromBackup = true/);
+  assert.match(bridge, /var signIn = SignInWatch\(memory: SignInMarkFile\.standard\(\)\)/);
+  // Android: the app's own preferences, which never go to cloud backup or a new phone.
+  assert.match(android, /@Override public void put\(String key, String value\) \{ prefs\(\)\.edit\(\)\.putString\(key, value\)\.apply\(\); \}/);
+  const rules = read("android/app/src/main/res/xml/data_extraction_rules.xml");
+  assert.equal((rules.match(/<exclude domain="sharedpref" path="\." \/>/g) ?? []).length, 2);
+  assert.match(read("android/app/src/main/AndroidManifest.xml"), /android:fullBackupContent="false"/);
+  // A change is acted on before the stored mark changes.
+  assert.match(android, /if \(signIn\.changed\(cookies\)\) \{\s*accountChanged\(\);\s*signIn\.commit\(\);/);
+  assert.match(lock, /self\.signIn\.changed\(session: session, renew: renew\) \{\s*self\.accountChanged\(\)\s*self\.signIn\.commit\(\)/);
   // What a change does, on both platforms.
   const changed = android.slice(android.indexOf("private void accountChanged()"), android.indexOf("void touched()"));
   for (const step of [/session\.unlocked = false;/, /if \(prompt != null\) cancelPrompt\(\);/, /moved\(\);/, /activity\.dropWaitingShare\(\);/,

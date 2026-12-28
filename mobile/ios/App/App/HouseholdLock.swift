@@ -1,5 +1,6 @@
 import Foundation
 import CryptoKit
+import Security
 import WebKit
 
 /// Per web view. Neither the successful unlock nor a destination survives a cold start.
@@ -66,25 +67,98 @@ struct HouseholdLock {
 }
 
 /// Q02 J01-1: notices when the signed-in account changes (sign-in, sign-out or another adult), from the site's own
-/// sign-in cookies, read natively (they are HttpOnly, so a page can't set them over the real ones). Only a SHA-256 of
-/// the account is kept, in memory. The account is the session token's `sub`, so the hourly renewal (which replaces both
+/// sign-in cookies, read natively (they are HttpOnly, so a page can't set them over the real ones). In memory, a SHA-256
+/// of the account. The account is the session token's `sub`, so the hourly renewal (which replaces both
 /// cookies with new values for the same adult) is not a change. With only the renewal cookie present nothing can be
 /// told, and nothing changes. The first look is the starting point. Mirrors SignInWatch.java.
+///
+/// Brief D item 1: an account that changed while the app was closed. With a memory, the app also keeps, between runs,
+/// a salted SHA-256 of the last signed-in account's `sub` (mark, with its random salt; never a cookie), in a file
+/// excluded from backup (SignInMarkFile). The first look of a run compares with it:
+///  - no salt yet (the first start ever, or the first with this version): the account is recorded, nothing is cleared;
+///  - signed in as another account, or signed in with no mark left (the last run ended signed out): a change;
+///  - signed out with a mark stored (the sign-in ran out or was ended while closed): a change, and the mark goes.
+/// A change is acted on first, and the mark updated after (commit()), so a stop in between means clearing again.
 struct SignInWatch {
     static let session = "kw_adult_session"
     static let renew = "kw_adult_renew"
+    /// The stored items (the privacy notice names them): a salted SHA-256 of the account's `sub`, and its salt.
+    static let markKey = "signInMark"
+    static let saltKey = "signInSalt"
     private var last: String?
+    private let memory: SignInMemory?
+    /// What commit() writes: a new mark, "" to remove it, or nil for nothing.
+    private var pending: String?
 
-    /// True when the account in these cookie values differs from the one seen last time.
+    init(memory: SignInMemory? = nil) { self.memory = memory }
+
+    /// True when the account in these cookie values differs from the one seen last time (or, on the first look of a
+    /// run, from the stored mark). After acting on a change, call commit().
     mutating func changed(session: String?, renew: String?) -> Bool {
         guard let now = Self.account(session: session, renew: renew) else { return false }
+        let signedOut = session?.isEmpty ?? true
+        let sub = signedOut ? nil : session.flatMap(Self.subject)
         guard let last else {
             self.last = now
-            return false
+            return firstLook(sub: sub, signedOut: signedOut)
         }
         guard last != now else { return false }
         self.last = now
+        pending = remembered(sub: sub, signedOut: signedOut)
         return true
+    }
+
+    /// Writes the stored mark for the account now signed in, once its change has been acted on.
+    mutating func commit() {
+        guard let memory, let pending else { return }
+        if pending.isEmpty { memory.remove(Self.markKey) } else { memory.set(pending, for: Self.markKey) }
+        self.pending = nil
+    }
+
+    private mutating func firstLook(sub: String?, signedOut: Bool) -> Bool {
+        guard let memory else { return false }
+        let firstEver = (memory.get(Self.saltKey) ?? "").isEmpty
+        if firstEver { memory.set(Self.newSalt(), for: Self.saltKey) }
+        let stored = memory.get(Self.markKey)
+        if signedOut {
+            guard stored != nil else { return false }
+            pending = ""
+            return true
+        }
+        // A session that names no account: nothing to compare.
+        guard let sub, let salt = memory.get(Self.saltKey) else { return false }
+        let mine = Self.mark(salt: salt, sub: sub)
+        guard mine != stored else { return false }
+        pending = mine
+        if !firstEver { return true }
+        commit() // The first start ever: recorded, nothing cleared.
+        return false
+    }
+
+    /// The mark to keep for who is signed in now: "" when signed out, nil when it can't be told (leave it).
+    private func remembered(sub: String?, signedOut: Bool) -> String? {
+        guard let memory else { return nil }
+        if signedOut { return "" }
+        var salt = memory.get(Self.saltKey) ?? ""
+        if salt.isEmpty {
+            salt = Self.newSalt()
+            memory.set(salt, for: Self.saltKey)
+        }
+        return sub.map { Self.mark(salt: salt, sub: $0) }
+    }
+
+    /// The salted SHA-256 of an account's `sub`, as kept between runs.
+    static func mark(salt: String, sub: String) -> String {
+        SHA256.hash(data: Data((salt + "\n" + "account:" + sub).utf8)).map { String(format: "%02x", $0) }.joined()
+    }
+
+    private static func newSalt() -> String {
+        var bytes = [UInt8](repeating: 0, count: 16)
+        if SecRandomCopyBytes(kSecRandomDefault, bytes.count, &bytes) != errSecSuccess {
+            var generator = SystemRandomNumberGenerator()
+            bytes = bytes.map { _ in UInt8.random(in: 0...255, using: &generator) }
+        }
+        return bytes.map { String(format: "%02x", $0) }.joined()
     }
 
     /// A SHA-256 of who is signed in ("signed-out" when neither cookie is there), or nil if it can't be told.
@@ -122,6 +196,45 @@ struct SignInWatch {
             return cookie.isHTTPOnly && cookie.path == "/" && domain == host
         }
         return (ours.first { $0.name == session }?.value, ours.first { $0.name == renew }?.value)
+    }
+}
+
+/// Where SignInWatch keeps its mark between runs.
+protocol SignInMemory: AnyObject {
+    func get(_ key: String) -> String?
+    func set(_ value: String, for key: String)
+    func remove(_ key: String)
+}
+
+/// Brief D item 1: the mark's own small file, Library/Application Support/KeepWise/sign-in-mark.json, excluded from
+/// iCloud and computer backups (app preferences can't be). Holds only signInMark and signInSalt.
+final class SignInMarkFile: SignInMemory {
+    private let url: URL
+    private var values: [String: String]
+
+    init(url: URL) {
+        self.url = url
+        values = (try? Data(contentsOf: url)).flatMap { try? JSONDecoder().decode([String: String].self, from: $0) } ?? [:]
+    }
+
+    static func standard() -> SignInMarkFile? {
+        guard let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first else { return nil }
+        return SignInMarkFile(url: support.appendingPathComponent("KeepWise", isDirectory: true).appendingPathComponent("sign-in-mark.json"))
+    }
+
+    func get(_ key: String) -> String? { values[key] }
+    func set(_ value: String, for key: String) { values[key] = value; save() }
+    func remove(_ key: String) { values.removeValue(forKey: key); save() }
+
+    private func save() {
+        let folder = url.deletingLastPathComponent()
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        guard let data = try? JSONEncoder().encode(values) else { return }
+        try? data.write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+        var excluded = URLResourceValues()
+        excluded.isExcludedFromBackup = true
+        var marked = url
+        try? marked.setResourceValues(excluded)
     }
 }
 
@@ -196,7 +309,10 @@ extension StoreRulesPlugin: WKHTTPCookieStoreObserver {
         store.getAllCookies { [weak self] cookies in
             let (session, renew) = SignInWatch.pick(cookies, host: site)
             DispatchQueue.main.async {
-                if let self, self.signIn.changed(session: session, renew: renew) { self.accountChanged() }
+                if let self, self.signIn.changed(session: session, renew: renew) {
+                    self.accountChanged()
+                    self.signIn.commit()
+                }
                 then?()
             }
         }

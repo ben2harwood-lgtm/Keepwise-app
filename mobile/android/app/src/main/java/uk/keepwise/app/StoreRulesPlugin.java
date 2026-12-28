@@ -107,8 +107,9 @@ public class StoreRulesPlugin extends Plugin {
     static final String FOLDER_LINE = "Choose a folder for your KeepWise files. Next time they’ll save there.";
     private Uri picked;
 
-    // Q02 J01-1: who is signed in (a SHA-256 only, in memory), read from the site's sign-in cookies.
-    private final SignInWatch signIn = new SignInWatch();
+    // Q02 J01-1: who is signed in (a SHA-256 in memory), read from the site's sign-in cookies. Between runs only a salted
+    // SHA-256 of the account's `sub` is kept (SignInWatch.MARK and SALT, in the backup-excluded app preferences).
+    private SignInWatch signIn;
     // After an account change on a protected page: drop Back history once Home has loaded.
     private boolean freshHome;
     // Q02: the five-minute idle re-lock while the app is in front, checked every 30 seconds while unlocked.
@@ -691,7 +692,15 @@ public class StoreRulesPlugin extends Plugin {
         } catch (RuntimeException e) {
             return;
         }
-        if (signIn.changed(cookies)) accountChanged();
+        if (signIn == null) signIn = new SignInWatch(new SignInWatch.Memory() {
+            @Override public String get(String key) { return prefs().getString(key, null); }
+            @Override public void put(String key, String value) { prefs().edit().putString(key, value).apply(); }
+            @Override public void remove(String key) { prefs().edit().remove(key).apply(); }
+        });
+        if (signIn.changed(cookies)) {
+            accountChanged();
+            signIn.commit();
+        }
     }
 
     /**
