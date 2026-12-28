@@ -7,7 +7,8 @@ server records what Apple has signed and opens the pages. Nothing is on sale unt
 1. Ben has said yes to selling in the app, and `APPLE_SALES_READY` in `lib/account-release.mjs` is true.
 2. `KEEPWISE_APPLE_IAP=1` and the release is r1.
 3. The keys below are set, and every line in `lib/apple-iap/copy.ts` is approved, with CLM-400-121 and CLM-400-236 to 238.
-4. `kwa_apple.sql` is applied, and the real-phone sandbox tests at the end of this page have passed.
+4. The app has a link to `/app/membership`, on the account page and the locked members' pages. It shows only to an adult the start route would let buy, and only once the screen's own words are approved. `middleware.ts` opens the screen itself with 1 and 2. It is not on the launch list, which is for pages on the website.
+5. `kwa_apple.sql` is applied, and the real-phone sandbox tests at the end of this page have passed.
 
 ## Settings
 Ben sets the key straight into Cloudflare. It never goes through chat, a file or the code.
@@ -73,6 +74,16 @@ number stays, so a later message can't rebuild the record and nobody else can cl
 Buy, renew, change plan both ways, cancel, let it lapse, buy again, refund, a failed payment with and without grace time, Ask to Buy, buying in Settings with
 no app open, Restore on a second phone, two adults buying at the same moment, no connection straight after paying, and deleting the account while subscribed.
 
-## Still open
-- App review happens while the site may still be closed. Starting a purchase is closed with every other sale then, so Apple's reviewer
-  couldn't buy. Decide how before the app is sent in.
+## While Apple reviews the app
+Apple tries a purchase before the app is let into the App Store, when our sales are still closed. `KEEPWISE_REVIEW_PURCHASE=1` lets the
+reviewer's account, and nobody else, start one in Apple's test shop. **Setting it needs Ben's yes.** It needs the reviewer sign-in
+(docs/mobile/SUBMISSION.md, which switches itself off), the Apple keys above and the purchase screen's lines approved.
+- The server decides: the account from its sign-in, and the shop from the app record Apple signs. Everyone else gets the same closed answer as before.
+- The purchase opens the reviewer's own pages and covers nobody else. A real payment never counts for that account,
+  as long as `REVIEWER_EMAIL` stays set. So when a review ends, remove `REVIEWER_CODE` and `REVIEWER_UNTIL` and leave the address.
+- During the review, point both notification addresses in App Store Connect at the live site. The test shop renews every few minutes, and the live
+  site has to hear about it. Test purchases by anyone else are ignored there. Afterwards, point Sandbox back at the test site.
+- Tell Apple in the review notes: sign in, open Your account, then “Membership in the KeepWise app”. If a purchase won't start, go back to
+  Your account and open that screen again.
+- Take the setting off when the review ends. `npm run release:ready` refuses the full launch while it is on. It can only see the settings it is
+  run with, so check the Worker's settings too.

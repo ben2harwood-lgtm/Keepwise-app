@@ -13,11 +13,11 @@ test("the plugin is registered once, with each method listed once", () => {
   assert.equal(count(bridge, /registerPluginInstance\(appleStore\)/g), 1);
   assert.equal(count(bridge, /let appleStore = AppleStorePlugin\(\)/g), 1);
   assert.match(plugin, /let jsName = "AppleStore"/);
-  for (const method of ["products", "purchase", "restore", "unfinished", "finish", "manageSubscriptions"]) {
+  for (const method of ["products", "purchase", "restore", "unfinished", "finish", "manageSubscriptions", "appTransaction"]) {
     assert.equal(count(plugin, new RegExp(`CAPPluginMethod\\(name: "${method}"`, "g")), 1, method);
     assert.equal(count(plugin, new RegExp(`@objc func ${method}\\(_ call: CAPPluginCall\\)`, "g")), 1, method);
   }
-  assert.equal(count(plugin, /CAPPluginMethod\(/g), 6);
+  assert.equal(count(plugin, /CAPPluginMethod\(/g), 7);
   assert.equal(count(project, /AppleStore\.swift in Sources \*\/,/g), 1);
 });
 
@@ -31,7 +31,7 @@ test("a transaction is finished only by finish(), which the website calls after 
   assert.match(source("../components/apple/transactions.ts"),
     /if \(sent\.kind === "recorded"\) \{\s*try \{ await store\.finish\(\{ signedTransaction \}\); \}/);
   // Renewals and redelivered unfinished transactions reach the website, verified ones only.
-  assert.match(plugin, /for await result in Transaction\.updates \{\s*guard case \.verified = result else \{ continue \}/);
+  assert.match(plugin, /for await result in Transaction\.updates \{\s*Self\.waiting\.clear\(result\.unsafePayloadValue\)\s*guard case \.verified = result else \{ continue \}/);
 });
 
 test("every purchase carries the account id as appAccountToken", () => {
@@ -45,15 +45,15 @@ test("J01-6: a purchase has five distinct outcomes, and only a thrown error is a
   const outcomes = [...purchase.matchAll(/call\.resolve\(\["status": "([\w-]+)"/g)].map(m => m[1]);
   assert.deepEqual([...new Set(outcomes)].sort(), ["cancelled", "failed", "pending", "purchased-unverified", "purchased-verified"]);
   assert.match(purchase, /guard case \.verified = result else \{\s*call\.resolve\(\["status": "purchased-unverified"\]\)/);
-  assert.match(purchase, /case \.pending:\s*call\.resolve\(\["status": "pending"\]\)/);
+  assert.match(purchase, /case \.pending:\s*(?:\/\/[^\n]*\n\s*)?Self\.waiting\.mark\(productId, token: token, account: account\)\s*call\.resolve\(\["status": "pending"\]\)/);
   assert.match(purchase, /@unknown default:[^\n]*\n[^\n]*\n\s*call\.resolve\(\["status": "pending"\]\)/);
   assert.match(purchase, /\} catch \{\s*call\.resolve\(\["status": "failed"\]\)/);
   assert.doesNotMatch(purchase, /"unknown"|"verified"|"unverified"|Purchase failed/);
 });
 
 test("J01-7: unfinished transactions are listed for the website, verified ones sent, unverified only counted, none finished", () => {
-  assert.match(plugin, /for await result in Transaction\.unfinished \{\s*if case \.verified = result \{ signed\.append\(result\.jwsRepresentation\) \} else \{ unverified \+= 1 \}/);
-  assert.match(plugin, /call\.resolve\(\["signedTransactions": signed, "unverified": unverified\]\)/);
+  assert.match(plugin, /for await result in Transaction\.unfinished \{\s*Self\.waiting\.clear\(result\.unsafePayloadValue\)\s*if case \.verified = result \{ signed\.append\(result\.jwsRepresentation\) \} else \{ unverified \+= 1 \}/);
+  assert.match(plugin, /call\.resolve\(\["signedTransactions": signed, "unverified": unverified, "waiting": Self\.waiting\.list\(\)\]\)/);
 });
 
 test("A7: the iPhone app opens exactly the two Apple POST routes, only with KWAppleIAP on, nothing else under /api/billing", () => {
@@ -102,7 +102,31 @@ test("KWAppleIAP is off by default: plugin not registered, every method rejects,
   assert.match(plugin, /static var enabled: Bool \{ \(Bundle\.main\.object\(forInfoDictionaryKey: "KWAppleIAP"\) as\? Bool\) \?\? false \}/);
   assert.match(bridge, /if AppleStorePlugin\.enabled \{ bridge\?\.registerPluginInstance\(appleStore\) \}/);
   assert.match(plugin, /override public func load\(\) \{\s*guard Self\.enabled else \{ return \}\s*updates = Task/);
-  for (const method of ["products", "purchase", "restore", "unfinished", "finish", "manageSubscriptions"]) {
+  for (const method of ["products", "purchase", "restore", "unfinished", "finish", "manageSubscriptions", "appTransaction"]) {
     assert.match(plugin, new RegExp(`@objc func ${method}\\(_ call: CAPPluginCall\\) \\{\\s*if refuseWhenOff\\(call\\) \\{ return \\}`), method);
   }
+});
+
+test("the app's signed record comes from AppTransaction.shared only, never refresh(), and is left out when unavailable", () => {
+  const method = plugin.match(/@objc func appTransaction\(_ call: CAPPluginCall\) \{[\s\S]*?\n    \}\n/)[0];
+  assert.match(method, /guard let result = try\? await AppTransaction\.shared else \{\s*call\.resolve\(\[:\]\)\s*return/);
+  // Verified or unverified, both go: the server checks it.
+  assert.match(method, /call\.resolve\(\["appTransaction": result\.jwsRepresentation\]\)/);
+  assert.doesNotMatch(method, /case \.verified|case \.unverified|call\.reject\("(?!Unavailable)/);
+  assert.doesNotMatch(plugin, /\.refresh\(/);
+});
+
+test("Ask to Buy: a pending purchase is remembered on the phone for the account that asked, until its transaction arrives or 24 hours pass", () => {
+  const purchase = plugin.match(/@objc func purchase\(_ call: CAPPluginCall\) \{[\s\S]*?\n    \}\n/)[0];
+  assert.equal(count(plugin, /Self\.waiting\.mark\(/g), 1, "marked only when purchase() returns .pending");
+  assert.match(purchase, /case \.success\(let result\):\s*Self\.waiting\.clear\(productId, token: token\)/);
+  // Cleared wherever a transaction for the product shows up: updates, unfinished and restore.
+  assert.equal(count(plugin, /Self\.waiting\.clear\(result\.unsafePayloadValue\)/g), 3);
+  assert.match(plugin, /static let maxAge: TimeInterval = 24 \* 60 \* 60/);
+  assert.match(plugin, /marks\.removeAll \{ now\.timeIntervalSince\(\$0\.at\) > Self\.maxAge \}/);
+  // One locked way to the note: no other line reads or writes it.
+  const change = plugin.match(/private func change<T>[\s\S]*?\n    \}\n/)[0];
+  assert.match(change, /Self\.lock\.lock\(\)\s*defer \{ Self\.lock\.unlock\(\) \}/);
+  assert.equal(count(plugin, /\bdefaults\.(?!standard)\w+\(/g), count(change, /\bdefaults\.\w+\(/g));
+  assert.match(plugin, /static var waiting = AskToBuyMarks\(defaults: \.standard\)/);
 });

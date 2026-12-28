@@ -11,7 +11,8 @@ export { appleStore, sendTransaction, type AppleStore, type StoreProduct } from 
 
 /**
  * What the screen shows (roll-46 J01-5, J01-6, J01-7):
- *  - confirming: bought or restored, and the server has not yet recorded it (5xx, offline): retried with backoff;
+ *  - confirming: bought or restored, and the server has not yet recorded it (5xx, offline): retried with backoff; or
+ *    opened again while an Ask to Buy request still waits for a parent (the phone's note, at most 24 hours);
  *  - awaiting: pending (Ask to Buy), or Apple took the payment but the phone could not verify it. Unverified stays
  *    "awaiting" here for good: the phone never sends what it couldn't verify, and the server learns of the purchase
  *    from Apple (its notifications, and the catch-up timer) instead;
@@ -26,74 +27,102 @@ type Status = "idle" | "confirming" | "awaiting" | "otherAccount" | "needsSuppor
   "failed" | "unavailable";
 const NO_BUYING: readonly Status[] = ["confirming", "awaiting", "otherAccount", "needsSupport", "notNow", "signIn", "unavailable"];
 
+/**
+ * What Restore says when it brings nothing, or fails. It proves nothing about a purchase already under way (waiting for a
+ * parent, unverified, or not yet recorded), so that stays on the screen and no buy button comes back over it.
+ */
+const afterRestore = (outcome: "nothing" | "failed") => (now: Status): Status =>
+  NO_BUYING.includes(now) && now !== "unavailable" ? now : outcome;
+
 /** J01-5: once the server has recorded the purchase, the account page shows the membership as it now stands. */
 export const COMPLETED_PATH = "/account";
 
-export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash = null }: {
+/**
+ * accountHash: the signed-in account's mark (lib/billing/apple/account-mark.ts), or null when nobody is signed in. Required,
+ * so the screen always knows whose purchase it may finish.
+ */
+export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash }: {
   copy: ApplePaywallCopy; gated: ApplePaywallGatedCopy; productIds: readonly string[]; signedIn: boolean;
-  accountHash?: string | null;
+  accountHash: string | null;
 }) {
   const [products, setProducts] = useState<StoreProduct[] | null>(null);
   const [status, setStatus] = useState<Status>("idle");
   const [busy, setBusy] = useState(false);
   const [hasStore, setHasStore] = useState(false);
   const [looked, setLooked] = useState(false); // Whether StoreKit has said if an earlier purchase is still waiting.
-  const [gone] = useState({ current: false }); // Set once the screen has gone, to stop retries.
-  const stopped = () => gone.current;
+  // Each showing of the screen (for one account): gone once it has closed or the account changed, which stops its
+  // retries and keeps its late answers off the screen.
+  const [life] = useState({ current: { gone: false } });
+  const [shownFor] = useState({ key: null as string | null }); // Whose screen the state below belongs to.
   // J01-2, J01-3: no buy button until the UK pre-purchase information and the renewal line are approved and shown.
   // The preview site (no payments) still shows the buttons, so the screen can be tried there.
   const slotsFilled = isPreviewSite() || (gated.prePurchase !== null && gated.renewal !== null);
 
-  /** J01-5: what the server's answers come to. Recorded (and so finished) anywhere: the account page. */
-  function settle(results: Sent[]) {
-    if (gone.current) return;
-    if (results.some(r => r.kind === "recorded")) window.location.assign(COMPLETED_PATH);
+  /**
+   * J01-5: what the server's answers come to. Recorded (and so finished) anywhere: the account page.
+   * Unconfirmed (recorded, but the answer named no account to compare): finished nowhere, and the account page says how it stands.
+   */
+  function settle(results: Sent[], showing: { gone: boolean }) {
+    if (showing.gone) return;
+    if (results.some(r => r.kind === "recorded" || r.kind === "unconfirmed")) window.location.assign(COMPLETED_PATH);
     else if (results.some(r => r.kind === "sign-in")) setStatus("signIn");
     else if (results.some(r => r.kind === "kept" && r.reason === "other_account")) setStatus("otherAccount");
     else if (results.some(r => r.kind === "kept")) setStatus("needsSupport");
-    // Retry: still confirming. (Unconfirmed can't happen here: this screen always knows who is signed in when it sends.) The transaction stays unfinished for StoreKit to redeliver.
+    // Retry: still confirming. The transaction stays unfinished for StoreKit to redeliver.
   }
 
   /** account: who must be signed in for the purchase to be finished here (the page's, or this purchase's start answer). */
   function deliver(signedTransactions: string[], restore: boolean, account: string | null = accountHash) {
     const store = appleStore();
     if (!store) return;
-    void Promise.all(signedTransactions.map(jws => deliverTransaction(store, jws, restore, stopped, account))).then(settle);
+    const showing = life.current;
+    void Promise.all(signedTransactions.map(jws => deliverTransaction(store, jws, restore, () => showing.gone, account)))
+      .then(results => settle(results, showing));
   }
 
   useEffect(() => {
-    gone.current = false;
+    const showing = { gone: false };
+    life.current = showing;
+    // Another account (or signed in or out) since the last look: start again, so nothing shown is about the other one.
+    const key = JSON.stringify([signedIn, accountHash]);
+    if (shownFor.key !== null && shownFor.key !== key) {
+      setStatus("idle");
+      setLooked(false);
+    }
+    shownFor.key = key;
     const store = appleStore();
     if (!store) {
       setStatus("unavailable");
       return;
     }
     setHasStore(true);
-    let stop = false;
     // Bought before and not yet confirmed, then the screen was closed: never show a buy button over it.
-    if (signedIn) store.unfinished().then(({ signedTransactions, unverified }) => {
-      if (stop) return;
+    if (signedIn) store.unfinished().then(({ signedTransactions, unverified, waiting }) => {
+      if (showing.gone) return;
       if (signedTransactions.length) {
         setStatus("confirming");
         deliver(signedTransactions, false);
       } else if (unverified > 0) setStatus("awaiting");
+      // Ask to Buy still waiting for a parent: not unfinished yet, so only the phone's own note says so. Another
+      // account's request on this phone is not this adult's purchase, and says nothing here.
+      else if (Array.isArray(waiting) && waiting.some(({ account }) => !account || account === accountHash)) setStatus("confirming");
       setLooked(true);
-    }, () => { if (!stop) setStatus("unavailable"); });
+    }, () => { if (!showing.gone) setStatus("unavailable"); });
     store.products({ ids: productIds }).then(({ products: found }) => {
-      if (stop) return;
+      if (showing.gone) return;
       // Only one-month and one-year plans, in the order of lib/apple-iap/config.ts. Prices come from StoreKit only.
       const known = productIds.flatMap(id => found.filter(p => p.id === id && p.periodValue === 1 &&
         (p.periodUnit === "month" || p.periodUnit === "year")));
       setProducts(known);
-      if (!known.length) setStatus("unavailable");
-    }, () => { if (!stop) setStatus("unavailable"); });
+      // Never over what an earlier purchase shows (confirming, awaiting): only an untouched screen says "not available".
+      if (!known.length) setStatus(now => now === "idle" ? "unavailable" : now);
+    }, () => { if (!showing.gone) setStatus(now => now === "idle" ? "unavailable" : now); });
     // Renewals, Ask to Buy approvals and redelivered transactions go to the server too, while signed in.
     const listening = store.addListener("transaction", ({ signedTransaction }) => {
       if (signedIn) deliver([signedTransaction], false);
     });
     return () => {
-      stop = true;
-      gone.current = true;
+      showing.gone = true;
       removeListener(listening);
     };
   }, [productIds, signedIn, accountHash]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -105,12 +134,12 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash = 
     setBusy(true);
     try {
       // J01-5: the server first says whether this account may buy, and gives the token Apple links the purchase to.
-      const start = await startPurchase(productId);
+      const start = await startPurchase(productId, store);
       if (start.kind === "sign-in") return setStatus("signIn");
       if (start.kind === "refused") return setStatus("notNow");
       if (start.kind === "unavailable") return setStatus("unavailable"); // The server's token is unusable: no sheet.
       if (start.kind === "failed") return setStatus("failed"); // No sheet opened: nothing was bought.
-      const result = await store.purchase({ productId, appAccountToken: start.accountToken });
+      const result = await store.purchase({ productId, appAccountToken: start.accountToken, account: start.account });
       if (result.status === "purchased-verified" && result.signedTransaction) {
         setStatus("confirming");
         deliver([result.signedTransaction], false, accountHash ?? start.account);
@@ -135,9 +164,9 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash = 
       if (signedTransactions.length) {
         setStatus("confirming");
         deliver(signedTransactions, true);
-      } else setStatus("nothing");
+      } else setStatus(afterRestore("nothing"));
     } catch {
-      setStatus("failed");
+      setStatus(afterRestore("failed"));
     } finally {
       setBusy(false);
     }

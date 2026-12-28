@@ -276,6 +276,107 @@ describe("the doors", () => {
   };
   const here = (ago = 60_000) => ({ status: "authenticated", user: adult, signedInAt: Math.floor((Date.now() - ago) / 1000) });
 
+  describe("Apple's reviewer, while sales are closed", () => {
+    const reviewer = { id: randomUUID(), email: "app-review@keepwise.uk" };
+    const START = "/api/billing/apple/start"; const LIVE = "https://keepwise.uk";
+    const record = (more: object = {}) => apple.signed({ receiptType: "Sandbox", bundleId: APPLE_BUNDLE, applicationVersion: "1", receiptCreationDate: NOW, ...more });
+    const review = (release = "r0m") => {
+      for (const [name, value] of Object.entries({ KEEPWISE_PREVIEW: "", KEEPWISE_APPLE_IAP: "", KEEPWISE_RELEASE: release, KEEPWISE_HOLDING: "", APP_URL: LIVE, KEEPWISE_REVIEW_PURCHASE: "1",
+        REVIEWER_EMAIL: reviewer.email, REVIEWER_CODE: "0123456789", REVIEWER_UNTIL: new Date(NOW + 20 * DAY).toISOString() })) vi.stubEnv(name, value);
+    };
+    const door = (path: string, method = "POST", agent = IOS) => serve(new NextRequest(`${LIVE}${path}`, { method, headers: { "user-agent": agent, host: "keepwise.uk", cookie: "kw_adult_session=x" } }));
+    const go = async (session: object, body: object = { appTransaction: record() }, headers: Record<string, string> = {}, rpc: Record<string, unknown> = {}) => {
+      const db = signedIn(session, rpc);
+      vi.doMock("../lib/billing/apple/signed", async (real) => { const all = await real<typeof import("../lib/billing/apple/signed")>(); return { ...all, readSigned: (s: unknown, o: object = {}) => all.readSigned(s, { ...o, root: apple.root }) }; });
+      const { POST } = await import("../app/api/billing/apple/start/route");
+      const response = await POST(new Request(`${LIVE}${START}`, { method: "POST", body: JSON.stringify({ productId: "uk.keepwise.family.monthly", ...body }), headers: { "user-agent": IOS, origin: LIVE, ...headers } }));
+      vi.doUnmock("../lib/billing/apple/signed");
+      return { status: response.status, body: await response.text(), type: response.headers.get("content-type"), cache: response.headers.get("cache-control"), db };
+    };
+    const in_ = (user = reviewer) => ({ status: "authenticated", user, signedInAt: Math.floor(NOW / 1000) });
+
+    it("can start one, in the quiet opening and in either release", async () => {
+      for (const release of ["r0m", "r1"]) {
+        review(release); expect(door(START).headers.get("x-middleware-next"), release).toBe("1");
+        const { status, body } = await go(in_()); expect([status, JSON.parse(body)]).toEqual([200, { accountToken: reviewer.id, account: accountMark(reviewer.id) }]);
+      }
+    });
+    it("gives everyone else exactly the closed answer", async () => {
+      vi.stubEnv("KEEPWISE_REVIEW_PURCHASE", ""); review(); vi.stubEnv("KEEPWISE_REVIEW_PURCHASE", "");
+      const shut = door(START); const expected = { status: 404, body: await shut.text(), type: shut.headers.get("content-type"), cache: shut.headers.get("cache-control") };
+      expect(shut.headers.get("x-middleware-next")).toBeNull();
+      const same = async (answer: ReturnType<typeof go>) => { const { db, ...rest } = await answer; expect(rest).toEqual(expected); expect(db.rpc).not.toHaveBeenCalled(); };
+      await same(go(in_())); // The setting is off.
+      review();
+      await same(go(in_(adult as typeof reviewer))); await same(go({ status: "absent" })); await same(go({ status: "unavailable" }));
+      // Not Apple's test shop, or not proved by Apple.
+      for (const appTransaction of [undefined, "Sandbox", record({ receiptType: "Production" }), record({ receiptType: "Xcode" }), record({ bundleId: "another.app" }), madeUpApple().signed({ receiptType: "Sandbox", bundleId: APPLE_BUNDLE, receiptCreationDate: NOW }),
+        apple.signed(paid({ environment: "Sandbox" }))]) await same(go(in_(), { appTransaction, environment: "Sandbox" }));
+      await same(go(in_(), undefined, { origin: "https://elsewhere.example" })); await same(go(in_(), undefined, { "user-agent": ANDROID }));
+      // The day after it ends, and in builds that never sell.
+      vi.stubEnv("REVIEWER_UNTIL", new Date(NOW - DAY).toISOString()); await same(go(in_()));
+      review("r0"); await same(go(in_())); expect(door(START).status).toBe(404);
+      review(); vi.stubEnv("APPLE_IAP_KEY", ""); await same(go(in_()));
+    });
+    it("stays shut to members when sales are switched on in the code but the site hasn't opened", async () => {
+      for (const release of ["r0m", "r1"]) {
+        review(release); vi.stubEnv("KEEPWISE_APPLE_IAP", "1"); vi.resetModules();
+        vi.doMock("../lib/account-release.mjs", async (real) => ({ ...await real<object>(), APPLE_SALES_READY: true }));
+        expect((await import("../lib/apple-iap/config")).appleIapEnabled()).toBe(true);
+        const { serve: again } = await import("../middleware");
+        const ask = () => again(new NextRequest(`${LIVE}${START}`, { method: "POST", headers: { "user-agent": IOS, host: "keepwise.uk" } })).headers.get("x-middleware-next");
+        expect(ask()).toBe("1"); // To the route, which turns them away:
+        const member = await go(in_(adult as typeof reviewer)); expect([member.status, member.body]).toEqual([404, "Not found"]); expect(member.db.rpc).not.toHaveBeenCalled();
+        expect((await go(in_())).status).toBe(200);
+        vi.stubEnv("KEEPWISE_REVIEW_PURCHASE", ""); expect(ask()).toBeNull();
+        vi.doUnmock("../lib/account-release.mjs"); vi.resetModules();
+      }
+    });
+    it("never starts a real purchase, even once sales are open", async () => {
+      review(); vi.stubEnv("KEEPWISE_REVIEW_PURCHASE", ""); vi.stubEnv("KEEPWISE_PREVIEW", "1"); vi.stubEnv("KEEPWISE_APPLE_IAP", "1"); vi.stubEnv("KEEPWISE_HOLDING", "off"); vi.stubEnv("APP_URL", "https://keepwise.example"); vi.stubEnv("APPLE_IAP_ENVIRONMENT", "Sandbox");
+      const home = { origin: "https://keepwise.example" };
+      expect((await go(in_(adult as typeof reviewer), {}, home)).status).toBe(200); expect((await go(in_(), undefined, home)).status).toBe(200);
+      expect((await go(in_(), {}, home)).status).toBe(404); expect((await go(in_(), { appTransaction: record({ receiptType: "Production" }) }, home)).status).toBe(404);
+    });
+    it("changes no sign-in cookies on the way to the closed answer", async () => {
+      review(); const { middleware } = await import("../middleware"); const left = `kw_adult_session-${"ab".repeat(18)}=x`;
+      const answer = await middleware(new NextRequest(`${LIVE}${START}`, { method: "POST", headers: { "user-agent": IOS, host: "keepwise.uk", cookie: left } }));
+      expect(answer.headers.get("set-cookie")).toBeNull();
+      // The same leftovers are cleared on any other page of theirs.
+      expect((await middleware(new NextRequest(`${LIVE}/account`, { headers: { host: "keepwise.uk", cookie: left } }))).headers.get("set-cookie")).toContain("kw_adult_session-");
+    });
+    it("opens that one address and nothing else", () => {
+      review(); const shut = (path: string, method?: string, agent?: string) => expect(door(path, method, agent).status, `${method} ${path}`).toBe(404);
+      for (const method of ["GET", "HEAD", "PUT", "DELETE", "PATCH"]) shut(START, method);
+      for (const path of [`${START}/`, `${START}/x`, "/api/billing/apple", "/api/billing/apple/other", "/api/billing/checkout", "/api/billing/gift", "/checkout/system", "/pricing", "/gift"]) { shut(path); shut(path, "GET"); }
+      expect(door("/app/membership", "GET").headers.get("x-middleware-next")).toBe("1"); // The page itself turns everyone else away, below.
+      shut(START, "POST", ANDROID); shut(START, "POST", "Mozilla/5.0");
+      expect(door("/pricing", "GET", "Mozilla/5.0").headers.get("x-middleware-next")).toBeNull(); shut("/app/membership", "GET", ANDROID); expect(door("/app/membership", "GET", "Mozilla/5.0").headers.get("x-middleware-next")).toBeNull();
+    });
+    it("shows the purchase screen to the reviewer alone", async () => {
+      const page = async (session: object) => {
+        signedIn(session); vi.doMock("next/headers", () => ({ headers: async () => new Headers({ "user-agent": IOS }) }));
+        vi.doMock("../lib/apple-iap/copy", () => ({ applePaywallCopy: () => ({}), applePaywallGatedCopy: () => ({}) }));
+        try { return await (await import("../app/app/membership/page")).default().then(() => "shown", (e: Error) => /404|NOT_FOUND/.test(`${e.message}${(e as { digest?: string }).digest}`) ? "closed" : Promise.reject(e)); }
+        finally { vi.doUnmock("next/headers"); vi.doUnmock("../lib/apple-iap/copy"); }
+      };
+      review(); expect([await page(in_()), await page(in_(adult as typeof reviewer)), await page({ status: "absent" })]).toEqual(["shown", "closed", "closed"]);
+      vi.stubEnv("KEEPWISE_REVIEW_PURCHASE", ""); expect(await page(in_())).toBe("closed");
+    });
+    it("never lets a real payment count for that account, while everyone else's still do", async () => {
+      review(); const recorded = { kwa_apply: { outcome: "recorded" } }; const real = says(standing(1, { appAccountToken: reviewer.id }));
+      const theirs = database({ ...recorded, users: reviewer });
+      const claim = { adult: reviewer, restore: true, fresh: true };
+      expect(await recordSubscription(theirs.client, store, ORIGINAL, "Production", { claim, fetcher: real })).toEqual({ outcome: "not_allowed" });
+      expect(await recordSubscription(theirs.client, store, ORIGINAL, "Production", { fetcher: real })).toEqual({ outcome: "not_allowed" });
+      expect(theirs.rpc).not.toHaveBeenCalled();
+      vi.stubEnv("REVIEWER_CODE", ""); vi.stubEnv("REVIEWER_UNTIL", ""); // And after the review.
+      expect(await recordSubscription(theirs.client, store, ORIGINAL, "Production", { fetcher: real })).toEqual({ outcome: "not_allowed" });
+      const others = database({ ...recorded, users: adult });
+      expect(await recordSubscription(others.client, store, ORIGINAL, "Production", { fetcher: says(standing()) })).toEqual({ outcome: "recorded" });
+    });
+  });
+
   it("answers whether this household can buy", async () => {
     const go = async (session: object, answers: Record<string, unknown> = {}, body: unknown = { productId: "uk.keepwise.family.monthly" }, headers = {}) => {
       signedIn(session, answers); const { POST } = await import("../app/api/billing/apple/start/route");

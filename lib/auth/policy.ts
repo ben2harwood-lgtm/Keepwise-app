@@ -39,7 +39,7 @@ export function safeReturnPath(value: unknown): string {
     if (/^\/account\/receipt\?purchase=[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(value)) return value;
     if (url.origin !== "https://keepwise.invalid" || !/^\/[a-zA-Z0-9/_-]*$/.test(path)) return "/library";
     return path === "/library" || path.startsWith("/library/") || path === "/start" ||
-      path === "/plan" || path === "/gift" || path === "/founding" || path === "/checkout/system" ? path : "/library";
+      path === "/plan" || path === "/gift" || path === "/founding" || path === "/app/membership" || path === "/checkout/system" ? path : "/library";
   } catch { return "/library"; }
 }
 

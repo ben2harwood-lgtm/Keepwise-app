@@ -499,7 +499,7 @@ revoke all on function kwa_fingerprint(text), kwa_windows(uuid), kwa_live(uuid),
   kwa_note_read(text,timestamptz), kwa_alerts_due(), kwa_alerts_told(text[]), kwa_tidy(timestamptz), kwa_forget_trg(),
   kwa_cover_payment_trg()
   from public, anon, authenticated;
-grant execute on function kwa_windows(uuid), kwa_live(uuid), kwa_over(uuid), kwa_start(uuid,text,boolean), kwa_apply(jsonb),
+grant execute on function kwa_windows(uuid), kwa_live(uuid), kwa_over(uuid), kwa_billing_source(uuid,boolean), kwa_start(uuid,text,boolean), kwa_apply(jsonb),
   kwa_seen(uuid,text,text), kwa_unseen(uuid[]), kwa_standing(uuid), kwa_export(uuid), kwa_to_check(timestamptz,integer),
   kwa_checked(text), kwa_read_to(text), kwa_note_read(text,timestamptz), kwa_alerts_due(), kwa_alerts_told(text[]),
   kwa_tidy(timestamptz)

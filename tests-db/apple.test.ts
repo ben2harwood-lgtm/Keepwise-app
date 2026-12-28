@@ -106,6 +106,25 @@ describe("what Apple has been paid for", () => {
   });
 });
 
+describe("asking whether an adult could buy, without starting", () => {
+  it("gives the start route's own answer and holds nothing", async () => {
+    const may = (id: string) => value<string | null>("select kwa_billing_source($1, true)", [id]);
+    const holds = (id: string) => value<number>("select count(*)::int from kwa_reservations where user_id = $1", [id]);
+    const free = await adult(), payer = await adult(), late = await adult(), onWeb = await adult(), back = await adult();
+    await apply({ original: number(), token: payer.id });
+    await apply({ original: number(), token: late.id, from: -31, to: -1, status: "retry" });
+    await web(onWeb);
+    await web(back, { ended: -5 });
+    for (const [person, why] of [[free, null], [payer, "apple"], [late, "apple"], [onWeb, "stripe"], [back, null]] as const) {
+      expect(await may(person.id)).toBe(why);
+      expect(await holds(person.id)).toBe(0);
+      expect(await start(person.id)).toBe(why);
+    }
+    for (const [role, allowed] of [["service_role", true], ["anon", false], ["authenticated", false]] as const)
+      expect(await value("select has_function_privilege($1, 'kwa_billing_source(uuid,boolean)', 'execute')", [role]), role).toBe(allowed);
+  });
+});
+
 describe("whose it is", () => {
   it("belongs to the account Apple names, whoever sends it", async () => {
     const [a, b] = [await adult(), await adult()]; const original = number();

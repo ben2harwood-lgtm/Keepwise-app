@@ -22,6 +22,9 @@ const host = (address) => { try { return new URL(address).hostname.replace(/\.$/
 /** Whether any address this build is given is the real one. */
 export const forTheRealSite = (env = process.env) => [env.APP_URL, env.NEXT_PUBLIC_APP_URL].some((address) => /(?:^|\.)keepwise\.uk$/.test(host(address ?? "")));
 
+/** Settings for a short test that must not be on when the site opens to everyone. */
+export const leftOn = (env = process.env) => ["KEEPWISE_REVIEW_PURCHASE"].filter((name) => env[name]?.trim());
+
 /** Every file that isn't as committed, new ones included, because the build takes those too. Next rewrites next-env.d.ts on each build, and it holds only types. */
 const changed = () => git("status", "--porcelain", "--untracked-files=all", "--", ".", ":!next-env.d.ts");
 /** The settings that are fixed into the build, as one code. KEEPWISE_HOLDING is read on each request, so it isn't one, and next.config.mjs works out the other two itself. */
@@ -46,6 +49,7 @@ function main() {
   const fail = (why) => { console.error(`✖ Not ready to launch: ${why}`); process.exit(1); };
   if (process.env.KEEPWISE_RELEASE !== FULL) fail(`the full launch is KEEPWISE_RELEASE=${FULL}.`);
   if (!forTheRealSite()) fail("set APP_URL and NEXT_PUBLIC_APP_URL to https://keepwise.uk, as for the build.");
+  if (leftOn().length) fail(`switch off ${leftOn().join(", ")} here and in the Worker's settings. It is only for Apple's review.`);
   if (changed()) fail(`there are changes or new files that aren't committed:\n${changed()}`);
   const commit = git("rev-parse", "HEAD");
   const run = (name, command, args, env = process.env) => {

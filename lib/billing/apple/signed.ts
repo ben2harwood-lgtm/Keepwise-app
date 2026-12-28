@@ -51,7 +51,7 @@ const json = (part: string): Record<string, unknown> => {
 };
 const inDate = (cert: X509Certificate, at: number) => Date.parse(cert.validFrom) <= at + SKEW_MS && Date.parse(cert.validTo) >= at - SKEW_MS;
 
-export async function readSigned(signed: unknown, { root = APPLE_ROOT, now = Date.now() } = {}): Promise<Record<string, unknown>> {
+export async function readSigned(signed: unknown, { root = APPLE_ROOT, now = Date.now(), dated = "signedDate" } = {}): Promise<Record<string, unknown>> {
   if (typeof signed !== "string" || signed.length > MAX_LENGTH || !/^[\w-]+\.[\w-]+\.[\w-]+$/.test(signed)) throw new NotSigned("shape");
   const [head, body, signature] = signed.split(".");
   try {
@@ -59,7 +59,7 @@ export async function readSigned(signed: unknown, { root = APPLE_ROOT, now = Dat
     if (header.alg !== "ES256" || !Array.isArray(chain) || chain.length !== 3 || !chain.every(c => typeof c === "string")) throw new NotSigned("header");
     const [leaf, issuer, top] = chain.map(c => new X509Certificate(Buffer.from(c, "base64")));
     if (createHash("sha256").update(top.raw).digest("hex") !== root) throw new NotSigned("root");
-    const signedAt = payload.signedDate;
+    const signedAt = payload[dated];
     if (typeof signedAt !== "number" || !Number.isFinite(signedAt) || signedAt > now + 5 * SKEW_MS) throw new NotSigned("date");
     if (!issuer.ca || leaf.ca || issuer.issuer !== top.subject || leaf.issuer !== issuer.subject ||
         !issuer.verify(top.publicKey) || !leaf.verify(issuer.publicKey)) throw new NotSigned("chain");

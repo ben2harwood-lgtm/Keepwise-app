@@ -30,12 +30,20 @@ for the emergency page, which names services for sexual abuse and blackmail.
 ## Reviewer sign-in (store review account)
 
 Reviewers cannot read an inbox, so one synthetic adult account signs in with a fixed code (`lib/auth/reviewer.ts`).
-Set three server settings only for the review window, and remove them when it ends:
+Set three server settings for the review window. When it ends, remove the code and the date and leave the address:
 `REVIEWER_EMAIL` (an address on keepwise.uk, for example app-review@keepwise.uk), `REVIEWER_CODE` (ten random digits,
 never written in the repo or chat) and `REVIEWER_UNTIL` (an ISO date at most 45 days ahead; it switches itself off).
 No email is sent for it, it holds no membership, and if a reviewer deletes it (the deletion test) it is created
 again on the next sign-in. Put the address and code in App Review Information (Apple) and App access (Play), with
 this line: "Sign in with this address; type the 10-digit code shown here instead of an emailed code."
+
+**The reviewer's path to the iPhone purchase screen** (`/app/membership`, for the App Review notes; iPhone only):
+sign in with the review account, then **Account** (the account page) and the link under the membership section.
+While Apple sales are closed that link exists for the review account alone and reads as the purchase screen's heading
+(`app/account/page.tsx`, `reviewScreen`). Once sales are open in the app it reads **See the membership**, for anyone
+signed in with no membership or an ended one (`lib/apple-iap/link.ts`); the locked library (**Library** while signed
+in without a membership) shows the same link as a button. Android never links there. The wording of the note itself
+still needs Ben's approval with the other reviewer notes above.
 
 ## Retake and check the screenshots
 

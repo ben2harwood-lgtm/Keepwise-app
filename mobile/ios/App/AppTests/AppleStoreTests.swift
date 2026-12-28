@@ -24,6 +24,7 @@ final class AppleStoreTests: XCTestCase {
     static let family = "uk.keepwise.family.yearly"
     static let monthly = "uk.keepwise.family.monthly"
     static let plus = "uk.keepwise.familyplus.yearly"
+    static let mark = "0123456789abcdef"
     let account = "6f1c2d3e-4b5a-4c6d-8e7f-9a0b1c2d3e4f"
 
     var session: SKTestSession!
@@ -39,6 +40,7 @@ final class AppleStoreTests: XCTestCase {
         session.disableDialogs = true
         session.askToBuyEnabled = false
         session.clearTransactions()
+        AppleStorePlugin.waiting = AskToBuyMarks(defaults: testDefaults())
         plugin = AppleStorePlugin()
         storeKitReady = probeSession()
     }
@@ -64,6 +66,13 @@ final class AppleStoreTests: XCTestCase {
         }
         wait(for: [done], timeout: 15)
         return ready
+    }
+
+    /// A fresh store for the Ask to Buy notes, so no test reads the app's own.
+    func testDefaults() -> UserDefaults {
+        let name = "AppleStoreTests"
+        UserDefaults().removePersistentDomain(forName: name)
+        return UserDefaults(suiteName: name)!
     }
 
     func requireStoreKit() throws {
@@ -100,6 +109,7 @@ final class AppleStoreTests: XCTestCase {
     func products(_ ids: [String]) async -> Outcome { await call("products", ["ids": ids]) { $0.products($1) } }
     func purchase(_ id: String, token: String?) async -> Outcome {
         var options: [String: Any] = ["productId": id]
+        options["account"] = Self.mark
         if let token { options["appAccountToken"] = token }
         return await call("purchase", options) { $0.purchase($1) }
     }
@@ -145,6 +155,7 @@ final class AppleStoreTests: XCTestCase {
         let u = await unfinished(); XCTAssertEqual(u.message, "Unavailable")
         let f = await finish("jws"); XCTAssertEqual(f.message, "Unavailable")
         let m = await call("manageSubscriptions") { $0.manageSubscriptions($1) }; XCTAssertEqual(m.message, "Unavailable")
+        let a = await call("appTransaction") { $0.appTransaction($1) }; XCTAssertEqual(a.message, "Unavailable")
         let held = await entitled()
         XCTAssertTrue(held.isEmpty)
     }
@@ -209,6 +220,46 @@ final class AppleStoreTests: XCTestCase {
         XCTAssertEqual(outcome.data?["status"] as? String, "pending")
         let held = await entitled()
         XCTAssertTrue(held.isEmpty)
+        // Not unfinished, but the phone remembers it is waiting, so the screen offers nothing over it.
+        let listed = await unfinished()
+        XCTAssertEqual((listed.data?["signedTransactions"] as? [String])?.count, 0)
+        XCTAssertEqual(listed.data?["waiting"] as? [[String: String]], [["productId": Self.monthly, "account": Self.mark]])
+    }
+
+    /// The note itself: gone when that account's transaction for the product arrives, or after 24 hours, which is also how
+    /// it ends when a parent says no (Apple tells the app nothing then).
+    func testAskToBuyNoteClearsOnItsTransactionOrAfterADay() {
+        let marks = AskToBuyMarks(defaults: testDefaults())
+        let now = Date(), hour: TimeInterval = 60 * 60
+        let mine = UUID(), other = UUID()
+        func waiting(_ at: Date) -> [String] { marks.list(now: at).map { "\($0["account"] ?? "") \($0["productId"] ?? "")" }.sorted() }
+        XCTAssertEqual(waiting(now), [])
+        marks.mark(Self.monthly, token: mine, account: "a", at: now)
+        marks.mark(Self.monthly, token: mine, account: "a", at: now) // Asked again: still one note.
+        marks.mark(Self.monthly, token: other, account: "b", at: now)
+        marks.mark(Self.family, token: mine, account: "a", at: now.addingTimeInterval(-23 * hour))
+        let all = ["a \(Self.monthly)", "a \(Self.family)", "b \(Self.monthly)"].sorted()
+        XCTAssertEqual(waiting(now), all)
+        marks.clear(Self.plus, token: mine) // Another product's transaction leaves them.
+        marks.clear(Self.family, token: other) // So does another account's.
+        XCTAssertEqual(waiting(now), all)
+        marks.clear(Self.monthly, token: mine)
+        XCTAssertEqual(waiting(now), ["a \(Self.family)", "b \(Self.monthly)"].sorted())
+        XCTAssertEqual(waiting(now.addingTimeInterval(hour + 1)), ["b \(Self.monthly)"], "older than a day: dropped")
+        XCTAssertEqual(waiting(now), ["b \(Self.monthly)"], "and gone for good")
+        marks.clear(Self.monthly, token: nil) // Names no account: could answer any of them.
+        XCTAssertEqual(waiting(now), [])
+        XCTAssertNil(marks.defaults.object(forKey: AskToBuyMarks.key))
+    }
+
+    /// Changed from many threads at once, no note is lost and none comes back.
+    func testAskToBuyNotesSurviveManyThreads() {
+        let marks = AskToBuyMarks(defaults: testDefaults())
+        let tokens = (0..<50).map { _ in UUID() }
+        DispatchQueue.concurrentPerform(iterations: 50) { marks.mark(Self.monthly, token: tokens[$0], account: "\($0)") }
+        XCTAssertEqual(marks.list().count, 50)
+        DispatchQueue.concurrentPerform(iterations: 50) { marks.clear(Self.monthly, token: tokens[$0]) }
+        XCTAssertEqual(marks.list().count, 0)
     }
 
     /// J01-6: Apple took the payment but the transaction failed verification on the phone. Never "failed".
@@ -282,6 +333,23 @@ final class AppleStoreTests: XCTestCase {
         let outcome = await unfinished()
         XCTAssertEqual((outcome.data?["signedTransactions"] as? [String])?.count, 0)
         XCTAssertEqual(outcome.data?["unverified"] as? Int, 0)
+    }
+
+    // MARK: The app's signed record (sent with the start request)
+
+    /// AppTransaction.shared, never refresh(): it resolves, with the signed record when StoreKit has one, and never
+    /// rejects, so a purchase always goes ahead without it.
+    func testAppTransactionResolvesWithTheSignedRecordOrNothing() async throws {
+        try requireStoreKit()
+        let outcome = await call("appTransaction") { $0.appTransaction($1) }
+        let data = try XCTUnwrap(outcome.data, "appTransaction rejected: \(outcome.message ?? "")")
+        if let record = data["appTransaction"] {
+            let jws = try XCTUnwrap(record as? String)
+            XCTAssertEqual(jws.split(separator: ".").count, 3)
+            XCTAssertNotNil(try payload(jws)["bundleId"])
+        } else {
+            XCTAssertTrue(data.isEmpty)
+        }
     }
 
     // MARK: Restore
