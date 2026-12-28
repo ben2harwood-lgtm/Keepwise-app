@@ -1,3 +1,4 @@
+import { numbersAsWords } from "../helpers/phone-numbers";
 import { describe, expect, it } from "vitest";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -6,7 +7,7 @@ import { FIRST_STEPS, FIRST_STEPS_YOUNG } from "../../components/course/recovery
 import { HelpVoice } from "../../components/course/HelpVoice";
 
 // A phone number that dials is read as part of its sentence.
-const text = (html: string) => html.replace(/<a href="tel:[^"]*">([^<]*)<\/a>/g, "$1").replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/&quot;/g, "\"").replace(/&amp;/g, "&");
+const text = (html: string) => numbersAsWords(html).replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/&quot;/g, "\"").replace(/&amp;/g, "&");
 
 describe("Help now on screen and on paper (Astra round 7, finding 21)", () => {
   it("shows the first action per section on screen and keeps every line one tap away", () => {

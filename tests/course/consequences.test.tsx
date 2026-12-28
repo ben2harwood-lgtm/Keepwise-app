@@ -1,3 +1,4 @@
+import { numbersAsWords } from "../helpers/phone-numbers";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, expect, it, vi } from "vitest";
@@ -16,7 +17,7 @@ const heading = "What happens next in this story?";
 const sessions = COURSE_SESSIONS.map(({ number, title, id }) => ({
   number, title, routes: number === 1 ? ROUTES : SESSION_ROUTES[id].routes,
 }));
-const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&#(?:39|x27);/g, "'")
+const text = (html: string) => numbersAsWords(html).replace(/<[^>]+>/g, " ").replace(/&#(?:39|x27);/g, "'")
   .replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\s+/g, " ");
 
 afterEach(() => vi.unstubAllEnvs());

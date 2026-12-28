@@ -1,3 +1,4 @@
+import { numbersAsWords } from "../helpers/phone-numbers";
 import { COURSE_OPEN } from "../helpers/switch-state";
 import { academyOpens } from "../../lib/academy/open.mjs";
 import { resolve } from "node:path";
@@ -50,7 +51,7 @@ it("keeps the signed-out R1 privacy notice free of the member stack's seller set
   for (const [name, value] of Object.entries(env)) vi.stubEnv(name, String(value));
   vi.resetModules();
   const { default: Privacy } = await import("../../app/privacy/page");
-  const copy = renderToStaticMarkup(await Privacy()).replace(/<[^>]+>/g, " ");
+  const copy = numbersAsWords(renderToStaticMarkup(await Privacy())).replace(/<[^>]+>/g, " ");
   expect(checkRenderedClaims("/privacy", copy, claims)).toEqual([]);
   expect(env).toEqual({ ...keys, BILLING_MODE: "off", SUPABASE_URL: "https://127.0.0.1:3102", NODE_EXTRA_CA_CERTS: "fixture.pem" });
 });

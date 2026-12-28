@@ -1,3 +1,4 @@
+import { numbersAsWords } from "../helpers/phone-numbers";
 import React from "react";
 import { createHash } from "node:crypto";
 import { renderToStaticMarkup as render } from "react-dom/server";
@@ -15,7 +16,7 @@ import FirstPaper from "../../app/course/the-voice-and-the-ask/paper/draft";
 
 const noop = () => {};
 // A phone number that dials is part of its sentence: read it as the words around it.
-const nodes = (html: string) => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "").replace(/<a href="tel:[^"]*">([^<]*)<\/a>/g, "$1")
+const nodes = (html: string) => numbersAsWords(html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, ""))
   .split(/<[^>]+>/).map(t => t.replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"')
     .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").trim()).filter(Boolean);
 

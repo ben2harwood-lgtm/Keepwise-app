@@ -1,3 +1,4 @@
+import { numbersAsWords } from "../helpers/phone-numbers";
 import React, { Children, isValidElement, type ReactElement, type ReactNode } from "react";
 import { NextRequest } from "next/server";
 import { serve as middleware } from "../../middleware";
@@ -25,7 +26,7 @@ const extras = (steps: readonly Step[]) => {
   const at = steps.findIndex(step => step.title === "A week later");
   return steps.slice(at - 3, at);
 };
-const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&#(?:39|x27);/g, "'").replace(/\s+/g, " ");
+const text = (html: string) => numbersAsWords(html).replace(/<[^>]+>/g, " ").replace(/&#(?:39|x27);/g, "'").replace(/\s+/g, " ");
 
 for (const { number, id, title } of COURSE_SESSIONS.filter(s => [2, 3, 4, 5, 6, 7, 8, 9].includes(s.number))) {
   describe(`session ${number} extra practice`, () => {

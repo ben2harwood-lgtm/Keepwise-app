@@ -1,3 +1,4 @@
+import { numbersAsWords } from "../helpers/phone-numbers";
 import { COURSE_OPEN } from "../helpers/switch-state";
 import React, { Children, isValidElement, type ReactElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -150,7 +151,7 @@ describe("optional course phone", () => {
     expect(frame()).toContain("sign-in code");
     expect(frame()).toMatch(/<blockquote[^>]*tabindex="0"[^>]*aria-labelledby="phone-sender"/i);
     // The held course page may show this PR's course lines, which wait for Ben's approval (CLM-349-002 onward). Nothing else.
-    expect(checkRenderedClaims("/course/the-voice-and-the-ask", frame().replace(/<[^>]+>/g, " "), claims)
+    expect(checkRenderedClaims("/course/the-voice-and-the-ask", numbersAsWords(frame()).replace(/<[^>]+>/g, " "), claims)
       .filter(problem => !/: CLM-349-\d{3} is pending-ben: /.test(problem))).toEqual([]);
     expect(frame()).toContain('aria-label="Contacts"');
     expect(frame()).toContain("Call Grandma on 07700 900301");
@@ -515,7 +516,7 @@ describe("course front door", () => {
     expect(start).toContain('href="/emergency"');
     expect(start.match(/href="\/course\/[^"]+"/g)).toEqual(['href="/course/ai-writes-it-doesnt-know"']);
     expect(start).not.toContain("/guides/");
-    expect(checkRenderedClaims("/course", start.replace(/<[^>]+>/g, " "), claims)).toEqual([]);
+    expect(checkRenderedClaims("/course", numbersAsWords(start).replace(/<[^>]+>/g, " "), claims)).toEqual([]);
     expect(isLaunchPath("/course")).toBe(COURSE_OPEN);
   });
 
@@ -543,7 +544,7 @@ describe("course front door", () => {
       expect(start.match(/href="\/course\/[^"]+"/g)).toEqual([`href="/course/${session}#route-${id}"`]);
       expect(start).toContain(`href="/guides/${guide}"`);
       for (const { href } of COURSE_SESSIONS) expect(html).toContain(`href="${href}#route-${id}"`);
-      expect(checkRenderedClaims("/course", start.replace(/<[^>]+>/g, " "), claims)).toEqual([]);
+      expect(checkRenderedClaims("/course", numbersAsWords(start).replace(/<[^>]+>/g, " "), claims)).toEqual([]);
     }
     expect(getGuide(guide)?.slug).toBe(guide);
     expect(isLaunchPath(`/guides/${guide}`)).toBe(true);
