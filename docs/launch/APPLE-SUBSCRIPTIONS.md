@@ -32,7 +32,7 @@ group's name, so ours is kept within 30 as well. App Store Connect shows the lim
 
 | Where | Words | Characters | Claim |
 | --- | --- | --- | --- |
-| Subscription group display name | KeepWise membership | 19 | CLM-400-239 |
+| Subscription group display name | KeepWise membership plans | 25 | CLM-400-239 |
 | Yearly display name (`uk.keepwise.family.yearly`) | KeepWise Family yearly | 22 | CLM-400-240 |
 | Monthly display name (`uk.keepwise.family.monthly`) | KeepWise Family monthly | 23 | CLM-400-241 |
 | Description, yearly and monthly | Courses, guides and tools for one household | 43 | CLM-400-242 |
