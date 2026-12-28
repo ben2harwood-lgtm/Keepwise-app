@@ -26,10 +26,11 @@ export const HELP = {
   PICTURE_RULE: "Don't ask to see pictures. Could it be a nude or sexual picture or video of someone under 18 when it was made, even a fake? Don't open, save, screenshot, record, copy, download, show or share it. Already have it? Ask police now what to do. Follow their instructions.",
   PICTURE: "Get picture help. Don't open anything to check.",
   STAFF: "If school staff may be involved or contacting school could put someone at risk, ask police now who it's safe to tell. Don't contact school until then.",
-  LEAD: "If any child may be unsafe, tell the safeguarding lead today if safe, even without agreement. Explain why. If it can't wait, call police now.",
-  COLLECTOR: "Danger, threats of violence or can't stay safe? Scammer there or someone coming for cash, cards or valuables? If so, hang up on the scammer. Call 999 now, on another line if possible. Give nothing. Can't get through or still connected? If safe, ask someone nearby to call 999.",
+  LEAD: "If any child may be unsafe and school staff aren't involved, tell the safeguarding lead today if safe, even without agreement. Explain why. If it can't wait, call police now.",
+  COLLECTOR: "Danger, threats of violence or can't stay safe? Scammer there or someone coming for cash, cards or valuables? Get away if you can and call 999 now. Don't risk injury to protect valuables. Live in Scotland or did it happen there? Call 999 now if the scam is happening right now. Use another line if possible. Hang up on the scammer if safe. Can't get through or still connected? If safe, ask someone nearby to call 999.",
+  COURIER: "Your bank or the police will never come to your home to collect money or your card. If safe, don't hand anything over.",
   HANG_UP: "If safe, hang up and stop replying. Don't send money or codes.",
-  SCREEN: "Can the scammer see or control your screen, or did you install an app they suggested? Keep a way to get help. If safe, disconnect now. Turn off Wi-Fi and mobile data. Unplug any network cable. Don't bank on that device.",
+  SCREEN: "Can the scammer see or control your screen, or did you install an app they suggested? Keep a way to get help. If safe, disconnect that device now. Turn off its Wi-Fi and mobile data. Unplug any network cable from that device. Don't bank on it.",
   LANDLINE: "Hang up. Try another line. Calling your bank on the landline the scammer rang? They may still be connected. Call someone else whose voice you know first to check, or wait at least 10 to 15 minutes after hanging up. Never wait to call 999.",
   MULE: "Asked to lend your account or pass on money? Even if you agreed, don't move or spend it. Tell your bank and police now. Children, tell a trusted adult too.",
   REMOVE_APP: "If safe, remove only the scammer's app. Unsure? Get help first. Keep communication aids.",
@@ -50,7 +51,8 @@ export const NO_VOICE_HELP = {
   RELAY: { lead: "Relay UK set up?", rest: "Tap 999 in the app, confirm, then Join when asked." },
   TEXTPHONE: { lead: "Textphone?", rest: "Dial 18000." },
   FAILS: "If one way fails, try another now or ask someone safe to call 999.",
-  TEXT: "Only if your mobile is already registered and nothing else works, text 999 with the service, emergency and location. A delivery report isn't confirmation. No reply after a couple of minutes? Try another route now.",
+  TEXT: "Only if your mobile number is already registered for emergencySMS and nothing else works, text 999 with the service, emergency and location. A delivery report isn't confirmation. No reply after a couple of minutes? Try another route now.",
+  NOT_EMERGENCY: "Not an emergency? With a textphone or Relay UK, call 18001 101, or report on your police force's website.",
   LANGUAGE: "Need another language? If safe, ask police for an interpreter.",
   CHILD: "Under 19? Childline chat needs an account. Calls and chats can leave traces.",
 } as const;
@@ -73,6 +75,7 @@ export const EMERGENCY_PAGE = {
   SITUATIONS: "Find your situation",
   OTHER_WAYS: "Other ways to get help",
   AFRAID: "Afraid of someone who hurts or controls you? Use a device they can't check. For free domestic abuse help at any time of day:",
+  CONTROLLED: "Is a carer or someone else controlling your money or care? You can ask adult safeguarding services for help for yourself.",
   BLACKMAIL: "Blackmail, sexual pressure or threats to share pictures, videos or secrets",
   BULLYING_LINK: "Bullying or hate directed at your child",
   GROOMING: "Grooming, secret chats or pressure to meet",
@@ -104,11 +107,13 @@ export const EMERGENCY_PAGE = {
   SAYS_NO: "Child says no? Only if nobody's at risk and no police advice applies, ask why, mention Childline and ask again soon.",
   BULLIED: "Are you the one being bullied? It isn't your fault.",
   BULLYING_POLICE: "Call the police if your child has been hurt, if there are threats, or if frightening or harassing messages keep coming. Call them too if your child is targeted because of their race, religion, disability, sexuality or being transgender, if someone is pushing them for money, pictures or a meeting, or if you suspect abuse. You don't need to collect evidence first. If it isn't an emergency, call the police on 101 now.",
-  BULLYING_TEACHER: "Otherwise, discuss telling a teacher about pupils involved. If any child may be unsafe, tell the safeguarding lead today if safe, even without agreement. Explain why. If it can't wait, call police now.",
+  BULLYING_TEACHER: "Otherwise, discuss telling a teacher about pupils involved. If any child may be unsafe and school staff aren't involved, tell the safeguarding lead today if safe, even without agreement. Explain why. If it can't wait, call police now.",
   GROOMING_NOW: "Call 999 now if abuse is happening, you or your child are going to meet them or with them, or the child is missing. Don't go to the meeting or confront them.",
   GROOMING_WHO: "Sexual messages or pressure to keep chats secret can come from someone you like or someone your age.",
   BANK: "Payment you don't recognise, money sent, bank details or codes shared, or account at risk? Call your bank or card provider now, even if nothing's missing. Use the number on your card or statement.",
   PLATFORM_KINDS: "Fake accounts or harmful material.",
+  PLATFORM_FEAR: "Could a call or report alert someone you fear? Use a device they can't check or ask someone safe in person before making non-emergency calls or reports.",
+  PLATFORM_CHANGES: "Could blocking or changes alert someone you fear? Get help privately first.",
   PLATFORM_POLICE: "If someone is threatening a child, or may be abusing one, contact the police first.",
   FORCED: "Pressured to hurt yourself, someone else or an animal? Don't do it. Tell police and someone you trust now.",
   IWF: "Already know the picture's public address? Report it to the Internet Watch Foundation at www.iwf.org.uk/report/. Never search for it. No link? Tell police without a copy.",
@@ -144,6 +149,7 @@ export const FIRST_HOUR_PAGE = {
   ONGOING: "Scam still happening? Call police now. See reporting numbers.",
   PASSWORDS: "On a trusted device, change exposed passwords, email first. Could they have a sign-in code?",
   SIGN_IN: "If you can still get in, change the password if there is one, then sign out all other devices. If you can't, start the service's own account recovery now. Type its address yourself.",
+  OTHER_PASSWORDS: "Then change banking passwords, then anything that uses the same password. Turn on 2-step verification wherever you can.",
   NO_BANKING: "Don't use online banking on a device the scammer may have reached until it has been checked.",
   DETAILS: "If private, note what happened, when, who called and where the money went. No screenshot needed.",
   EMAIL: "If safe and already sure it's text only, forward a scam email to report@phishing.gov.uk.",
@@ -232,13 +238,13 @@ export const EMERGENCY_CARDS = (): readonly Card[] => [
     E.CEOP, HELP.NEXT_STEPS,
   ] },
   { id: "scam", title: "A scam, fraud, or money lost", blocks: [
-    { strong: HELP.COLLECTOR }, HELP.NO_VOICE, HELP.LOW, { strong: HELP.THREATS }, { strong: HELP.PRIVATE }, HELP.HANG_UP, HELP.SCREEN, HELP.LANDLINE, { strong: E.BANK }, HELP.MULE,
+    { strong: HELP.COLLECTOR }, HELP.NO_VOICE, HELP.COURIER, HELP.LOW, { strong: HELP.THREATS }, { strong: HELP.PRIVATE }, HELP.HANG_UP, HELP.SCREEN, HELP.LANDLINE, { strong: E.BANK }, HELP.MULE,
     HELP.NO_PHONE, { id: "another-adult", text: SPECIALIST_LINES.ADULT_AT_RISK }, SPECIALIST_LINES.ADULT_SERVICES, ...REPORT_BLOCKS, "What to do in the first hour after a scam",
   ] },
   { id: "platform", title: "Harmful content or abuse on a platform", blocks: [
-    E.PLATFORM_KINDS, E.PLATFORM_POLICE, { strong: HELP.THRESHOLD }, HELP.NO_VOICE, HELP.POLICE_101, NI, HELP.LOW, E.FORCED, SPECIALIST_LINES.TERRORISM,
+    E.PLATFORM_KINDS, { strong: HELP.THRESHOLD }, HELP.NO_VOICE, E.PLATFORM_FEAR, E.PLATFORM_POLICE, HELP.POLICE_101, NI, HELP.LOW, E.FORCED, SPECIALIST_LINES.TERRORISM,
     { strong: HELP.PICTURE_RULE }, HELP.PICTURE, E.IWF, E.PLATFORM_BULLYING, E.PLATFORM_OTHER,
-    "If that doesn't resolve it, use Report Harmful Content for platform-reporting guidance.", HELP.PRIVATE,
+    "If that doesn't resolve it, use Report Harmful Content for platform-reporting guidance.", E.PLATFORM_CHANGES,
     "Hacked account? Use the service's own account recovery, from a device you trust. Report Harmful Content does not review hacked accounts.",
   ] },
   { id: "distress", title: E.DISTRESS, whole: true, blocks: [
@@ -255,14 +261,23 @@ export const EMERGENCY_CARDS = (): readonly Card[] => [
     "NSPCC Helpline: 0808 800 5000 (phone Mon–Fri 10am–4pm).", E.NSPCC,
     "The NSPCC receives email at help@nspcc.org.uk from 11am to 4pm every day. Email sent outside those hours will not be received.",
   ] },
-  { id: "support-options", title: E.OTHER_WAYS, blocks: [{ strong: HELP.THRESHOLD }, HELP.NO_VOICE, E.AFRAID, EMERGENCY_LINES.ABUSE_LINES, SPECIALIST_LINES.FORCED_MARRIAGE] },
+  { id: "support-options", title: E.OTHER_WAYS, blocks: [{ strong: HELP.THRESHOLD }, HELP.NO_VOICE, E.AFRAID, EMERGENCY_LINES.ABUSE_LINES, E.CONTROLLED, SPECIALIST_LINES.ADULT_SERVICES, SPECIALIST_LINES.FORCED_MARRIAGE] },
 ];
+
+/** Sentences of /first-hour that the old page already had, kept as they are. */
+export const FIRST_HOUR_KEPT = {
+  STOP: "Don't argue or tell them you know. Just stop.",
+  CARD: "If you gave card details, call the bank or card provider and ask them to block the card.",
+  VERY_LOW: "If this has left you very low, talk to someone now: Samaritans, any time, on 116 123.",
+  SHORT_STOP: "Do not argue.",
+  SHORT_NOTE: "Write down the time and the phone number.",
+  SHORT_MONEY: "We can't tell you whether you'll get money back.",
+  SHORT_AGAIN: "You can ask them to look again.",
+  SHORT_VERY_LOW: "Feeling very low? Samaritans, any time: 116 123.",
+} as const;
 
 /** The blocks of the scam reporting list, for /first-hour and its short steps. */
 export const REPORT_LIST: readonly Block[] = REPORT_BLOCKS;
-/** Kept from the corrections of 26 December, and used by the new /first-hour. */
-export const KEPT_FIRST_HOUR = FIRST_HOUR_LINES;
-
 /** What a block reads like on the page. */
 export const plain = (block: Block): string =>
   typeof block === "string" ? block : "lead" in block ? `${block.lead} ${block.rest}` : "strong" in block ? block.strong : "heading" in block ? block.heading : block.text;
@@ -270,3 +285,10 @@ export const plain = (block: Block): string =>
 /** Every line in this file that needs a recorded approval before the hold comes off, as it reads on the page. */
 export const HELP_PAGES_LINES: readonly string[] = [...new Set([HELP, NO_VOICE_HELP, REPORT, EMERGENCY_PAGE, FIRST_HOUR_PAGE, ONLINE_HARMS_PAGE, SPECIALIST_LINES]
   .flatMap((group) => Object.values(group) as Block[]).map(plain))];
+/**
+ * Every line on the /emergency cards, their titles, and the kept sentences of /first-hour, wherever the words are written.
+ * They need a recorded approval too, so a changed phone number or opening hour can't reach either platform unread.
+ */
+export const HELP_PAGES_KEPT_LINES = (): readonly string[] => [...new Set([
+  ...EMERGENCY_CARDS().flatMap((card) => [card.title, ...card.blocks.map(plain)]), ...Object.values(FIRST_HOUR_KEPT), ...Object.values(FIRST_HOUR_LINES),
+])].filter((line) => !HELP_PAGES_LINES.includes(line));

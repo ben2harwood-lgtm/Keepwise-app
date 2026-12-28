@@ -514,6 +514,16 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     expect(await account()).toContain(cancelAtPeriodEnd ? ">Keep my membership</button>" : ">Cancel renewal</button>");
   });
 
+  it("says how long a membership paid through Apple runs, and offers none of our own billing buttons", () => {
+    const adult = { ...member, viaApple: true };
+    const at = (time: string) => membershipState({ ...adult, accessEndsAt: "2027-06-30T23:30:00Z" }, null, { now: Date.parse(time) });
+    const open = at("2027-06-01T00:00:00Z");
+    expect(open).toMatchObject({ kind: "active", source: "apple", control: null });
+    expect(open.message).toContain("1 July 2027");
+    expect(open.message).not.toMatch(/renew/i); // Only Apple knows. The Apple card under it says how it stands.
+    expect(at("2027-07-02T00:00:00Z")).toMatchObject({ kind: "ended", source: "apple", control: null });
+  });
+
   it("shows London dates for manual and household access around midnight in summer", () => {
     const adult = { ...member, accessEndsAt: "2027-06-30T23:30:00Z" };
     for (const viaHousehold of [false, true]) {

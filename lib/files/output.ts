@@ -7,20 +7,27 @@
  * says yes, and app/globals.css hides [data-kw-save] / [data-kw-print] without them.
  *
  * Results are honest: "started" means a browser was asked to download or print (as before). In the apps,
- * "saved" means Android's save-to-file picker wrote the file, "shared" means the iPhone share sheet completed
- * (shared or saved), and "opened" means the print sheet completed. Anything else must not be followed by a "saved" or "prepared" line.
+ * "shared" means the file was handed over: Android's save-to-file picker wrote it, or the iPhone share sheet
+ * completed (shared or saved). "saved" is accepted too. "opened" means the print sheet completed. Only those may be followed by a "saved" or "prepared" line.
+ * The native side rejects with "busy", "unavailable" or "failed" as the error message; anything else counts as "failed".
+ * Each save tells the app which page asked and when (page, since); the app refuses it if that page is no longer on
+ * screen or the household lock has come back on since (it rejects "unavailable").
  */
 
 /** "busy": the app already has a save or print sheet open, so this tap did nothing. */
 export type SaveOutcome = "started" | "saved" | "shared" | "cancelled" | "busy" | "failed" | "unavailable";
-export type PrintOutcome = "started" | "opened" | "cancelled" | "busy" | "failed" | "unavailable";
-export type FileSupport = { save: boolean; print: boolean };
+/** "shared": print is off on this page (Android, household lock), so the page was saved as a PDF instead. */
+export type PrintOutcome = "started" | "opened" | "shared" | "cancelled" | "busy" | "failed" | "unavailable";
+/** pdf: print is off here, but the app can save the page as a PDF to print later; pdfLabel names that action. */
+export type FileSupport = { save: boolean; print: boolean; pdf?: boolean; pdfLabel?: string };
 
 type Reply = { outcome?: unknown } | undefined;
 type FileBridge = {
-  fileSupport?: () => Promise<{ save?: unknown; print?: unknown } | undefined>;
-  saveFile?: (file: { name: string; type: string; base64: string }) => Promise<Reply>;
-  print?: () => Promise<Reply>;
+  fileSupport?: () => Promise<{ save?: unknown; print?: unknown; pdf?: unknown; pdfLabel?: unknown } | undefined>;
+  saveFile?: (file: { name: string; type: string; base64: string; ticket: string }) => Promise<Reply>;
+  print?: (request: { ticket: string }) => Promise<Reply>;
+  savePdf?: (request: { ticket: string }) => Promise<Reply>;
+  fileTicket?: (request: { page: string }) => Promise<{ ticket?: unknown } | undefined>;
 };
 
 const SUPPORT_TIMEOUT_MS = 1500;
@@ -31,6 +38,13 @@ let support: Promise<FileSupport> | null = null;
 function bridge(): FileBridge | undefined {
   if (typeof window === "undefined") return undefined;
   return (window as Window & { Capacitor?: { Plugins?: { StoreRules?: FileBridge } } }).Capacitor?.Plugins?.StoreRules;
+}
+
+/** Reads the code a native rejection carries (Capacitor puts it in the error's message, sometimes in code). */
+function rejected(error: unknown): "busy" | "unavailable" | "failed" {
+  const { message, code } = (error ?? {}) as { message?: unknown; code?: unknown };
+  for (const value of [code, message]) if (value === "busy" || value === "unavailable") return value;
+  return "failed";
 }
 
 /** True inside the iPhone and Android apps (app/layout.tsx sets data-app before first paint). */
@@ -45,7 +59,11 @@ async function askBridge(): Promise<FileSupport> {
   try {
     const timeout = new Promise<undefined>((resolve) => { timer = setTimeout(() => resolve(undefined), SUPPORT_TIMEOUT_MS); });
     const reply = await Promise.race([native.fileSupport(), timeout]);
-    return { save: reply?.save === true, print: reply?.print === true };
+    const answer: FileSupport = { save: reply?.save === true, print: reply?.print === true };
+    // Save as PDF only replaces print, and only with the app's own (approved) label for it.
+    const label = typeof reply?.pdfLabel === "string" ? reply.pdfLabel.trim() : "";
+    if (!answer.print && reply?.pdf === true && label) { answer.pdf = true; answer.pdfLabel = label; }
+    return answer;
   } catch {
     return { save: false, print: false };
   } finally {
@@ -63,8 +81,10 @@ export function fileSupport(): Promise<FileSupport> {
 /** Marks <html> so the CSS shows file and print controls in the apps only when they work. */
 export async function applyFileSupport(): Promise<void> {
   if (!inStoreApp()) return;
-  const { save, print } = await fileSupport();
+  const { save, print, pdf } = await fileSupport();
   const root = document.documentElement;
+  // Print controls stay visible where the page can be saved as a PDF instead (see printPage).
+  if (pdf) root.setAttribute("data-files-pdf", "1"); else root.removeAttribute("data-files-pdf");
   if (save) root.setAttribute("data-files-save", "1"); else root.removeAttribute("data-files-save");
   if (print) root.setAttribute("data-files-print", "1"); else root.removeAttribute("data-files-print");
 }
@@ -105,12 +125,36 @@ async function toBase64(blob: Blob): Promise<string> {
 }
 
 /**
- * Saves one file: a browser download, or the app's share or save sheet. Call from a tap or click. `stillValid`, when
- * given, is asked again right before the file is handed over, after the waits for the app's answer and the encoding:
- * an account that changed meanwhile gets "failed", and the file never reaches the sheet (Astra B34 J03-2).
+ * Which page asked (Astra Q03 J01-12, roll-46 Q01 J01-12 and J01-13). Taken at the tap. In the apps it also asks
+ * the native side for a one-use ticket at once: the app ties the ticket to the page on screen at that moment and
+ * cancels it on any navigation (a return to the same address included), a household re-lock or a change of
+ * account. Every save, PDF and print carries it, and the app checks it again before showing a sheet and before
+ * writing, so a slow file or a late print can never land on another page. No clock is involved.
  */
-export async function saveFile(file: { name: string; type: string; data: string | Blob }, stillValid?: () => boolean): Promise<SaveOutcome> {
+export type SaveOrigin = { page: string; ticket?: Promise<string | undefined> };
+export function saveOrigin(): SaveOrigin {
+  const page = typeof window === "undefined" ? "" : window.location?.href ?? "";
+  if (!inStoreApp()) return { page };
+  const native = bridge();
+  if (typeof native?.fileTicket !== "function") return { page, ticket: Promise.resolve(undefined) };
+  let asked: Promise<{ ticket?: unknown } | undefined>;
+  try { asked = native.fileTicket({ page }); } catch { asked = Promise.resolve(undefined); }
+  const ticket = Promise.resolve(asked).then((reply) => (typeof reply?.ticket === "string" && reply.ticket ? reply.ticket : undefined),
+    () => undefined);
+  return { page, ticket };
+}
+
+/** The tap's ticket, or undefined when the app gave none (an older app, or the page had already changed). */
+async function ticketOf(origin: SaveOrigin): Promise<string | undefined> {
+  return origin.ticket ? await origin.ticket : undefined;
+}
+
+/** Saves one file: a browser download, or the app's share or save sheet. Call from a tap or click. */
+export async function saveFile(file: { name: string; type: string; data: string | Blob },
+  origin: SaveOrigin = saveOrigin(), stillValid?: () => boolean): Promise<SaveOutcome> {
   const blob = typeof file.data === "string" ? new Blob([file.data], { type: file.type }) : file.data;
+  // stillValid, when given, is asked again right before the file is handed over: an account that changed meanwhile
+  // gets "failed", and the file never reaches a download or the sheet (Astra B34 J03-2).
   if (!inStoreApp()) {
     if (stillValid && !stillValid()) return "failed";
     try { browserDownload(file.name, blob); return "started"; } catch { return "failed"; }
@@ -120,61 +164,120 @@ export async function saveFile(file: { name: string; type: string; data: string 
   if (blob.size > MAX_APP_FILE_BYTES) return "failed";
   try {
     const base64 = await toBase64(blob);
+    // The family moved to another page while the file was being prepared: drop it quietly.
+    if (window.location.href !== origin.page) return "cancelled";
+    const ticket = await ticketOf(origin);
+    if (!ticket) return "unavailable";
     if (stillValid && !stillValid()) return "failed";
-    const reply = await native.saveFile({ name: appFileName(file.name), type: file.type, base64 });
+    const reply = await native.saveFile({ name: appFileName(file.name), type: file.type, base64, ticket });
     const outcome = reply?.outcome;
     return outcome === "saved" || outcome === "shared" || outcome === "cancelled" || outcome === "busy" ? outcome : "failed";
+  } catch (error) {
+    return rejected(error);
+  }
+}
+
+/** The media type without parameters, lower case: "application/json; charset=utf-8" is "application/json". */
+const baseType = (type: string | null | undefined) => (type ?? "").split(";")[0].trim().toLowerCase();
+
+/**
+ * Saves what a link points to (a data: or blob: address made on this page, or a same-origin path such as the
+ * account export). A redirect, or a reply of another type (a sign-in page instead of a backup, say), is refused,
+ * and JSON must parse, so a wrong file is never saved under a right-looking name.
+ */
+export async function saveFromUrl(file: { name: string; type: string; url: string },
+  origin: SaveOrigin = saveOrigin()): Promise<SaveOutcome> {
+  try {
+    const url = new URL(file.url, window.location.href);
+    const local = url.protocol === "data:" || url.protocol === "blob:";
+    if (!local && url.origin !== window.location.origin) return "failed";
+    const response = await fetch(url.href, { credentials: "same-origin", redirect: local ? "follow" : "error" });
+    if (!response.ok || response.redirected) return "failed";
+    const blob = await response.blob();
+    const expected = baseType(file.type);
+    const sent = baseType(response.headers.get("content-type")) || baseType(blob.type);
+    // A blob made without a type says nothing; anything that does say must match.
+    if (sent && sent !== expected && !(expected === "audio/wav" && sent === "audio/x-wav")) return "failed";
+    if (!sent && !local) return "failed";
+    if (expected === "application/json") JSON.parse(await blob.text());
+    return await saveFile({ name: file.name, type: file.type, data: blob }, origin);
   } catch {
     return "failed";
   }
 }
 
-/** Saves what a link points to (a data: or blob: address made on this page). */
-export async function saveFromUrl(file: { name: string; type: string; url: string }): Promise<SaveOutcome> {
-  try {
-    // Only this page's own content: data and blob URLs, or a same-origin path.
-    const url = new URL(file.url, window.location.href);
-    if (url.protocol !== "data:" && url.protocol !== "blob:" && url.origin !== window.location.origin) return "failed";
-    // A sign-in redirect or an error page must never be saved as the file (Astra B34 J03-3): a redirected answer fails,
-    // and a JSON file must come back as JSON and parse.
-    const response = await fetch(url.href, { credentials: "same-origin" });
-    if (!response.ok || response.redirected) return "failed";
-    const blob = await response.blob();
-    if (/json/i.test(file.type)) {
-      if (url.protocol !== "data:" && url.protocol !== "blob:" && !/json/i.test(response.headers.get("content-type") ?? "")) return "failed";
-      try { JSON.parse(await blob.text()); } catch { return "failed"; }
-    }
-    return await saveFile({ name: file.name, type: file.type, data: blob });
-  } catch {
-    return "failed";
+/** Shown in the apps when a save didn't happen and the page has no message of its own (Astra PH01 J01-7). */
+export const SAVE_FAILED_MESSAGE = "The file couldn't be saved. If a file was made, it may be empty or incomplete, so keep any earlier copy.";
+
+/** One polite status line for the whole page, so a failed save is never silent. Cleared by the next save. */
+function announce(message: string): void {
+  if (typeof document === "undefined" || !document.body) return;
+  let region = document.getElementById("kw-file-status");
+  if (!region) {
+    region = document.createElement("p");
+    region.id = "kw-file-status";
+    region.setAttribute("role", "status");
+    region.className = "kw-file-status";
+    // A tap clears it. It stays in the page while empty, so screen readers announce the next message.
+    region.addEventListener?.("click", () => { if (region) region.textContent = ""; });
+    document.body.append(region);
   }
+  region.textContent = message;
 }
 
 /**
  * For an existing <a download> link: in a browser it does nothing and the link downloads as before; in the apps
- * it stops the link and uses the share sheet instead.
+ * it stops the link and uses the share sheet instead, and says so if the file couldn't be saved. A cancel or a
+ * busy tap stays quiet.
  */
 export function appSaveClick(event: { preventDefault(): void; currentTarget: { getAttribute(name: string): string | null } },
   name: string, type: string): Promise<SaveOutcome> | undefined {
   if (!inStoreApp()) return undefined;
   event.preventDefault();
+  const origin = saveOrigin();
+  announce("");
   const url = event.currentTarget.getAttribute("href");
-  return url ? saveFromUrl({ name, type, url }) : Promise.resolve("failed");
+  return (url ? saveFromUrl({ name, type, url }, origin) : Promise.resolve<SaveOutcome>("failed")).then((outcome) => {
+    if (outcome === "failed" || outcome === "unavailable") announce(SAVE_FAILED_MESSAGE);
+    return outcome;
+  });
 }
 
-/** Prints the page: the browser's print, or the app's print sheet. */
+/**
+ * Prints the page: the browser's print, or the app's print sheet. Where the app has print off (Android, pages the
+ * household lock protects) but offers Save as PDF, the same tap saves the page as a PDF instead, and says so if
+ * that fails. Call from a tap or click.
+ */
 export async function printPage(): Promise<PrintOutcome> {
   if (!inStoreApp()) {
     try { window.print(); return "started"; } catch { return "failed"; }
   }
+  const origin = saveOrigin();
   const native = bridge();
-  if (!(await fileSupport()).print || typeof native?.print !== "function") return "unavailable";
+  const can = await fileSupport();
+  if (!can.print && can.pdf && typeof native?.savePdf === "function") {
+    announce("");
+    let outcome: PrintOutcome;
+    try {
+      const ticket = await ticketOf(origin);
+      if (!ticket) throw new Error("unavailable");
+      const reply = await native.savePdf({ ticket });
+      outcome = reply?.outcome === "shared" || reply?.outcome === "cancelled" || reply?.outcome === "busy" ? reply.outcome : "failed";
+    } catch (error) {
+      outcome = rejected(error);
+    }
+    if (outcome === "failed" || outcome === "unavailable") announce(SAVE_FAILED_MESSAGE);
+    return outcome;
+  }
+  if (!can.print || typeof native?.print !== "function") return "unavailable";
   try {
-    const reply = await native.print();
+    const ticket = await ticketOf(origin);
+    if (!ticket) return "unavailable";
+    const reply = await native.print({ ticket });
     const outcome = reply?.outcome;
     return outcome === "opened" || outcome === "cancelled" || outcome === "busy" ? outcome : "failed";
-  } catch {
-    return "failed";
+  } catch (error) {
+    return rejected(error);
   }
 }
 
@@ -186,6 +289,15 @@ export function fileDone(outcome: SaveOutcome | PrintOutcome): boolean {
 /** The line to show after a save or print: the done line, nothing after a cancel, otherwise the failure line. */
 export function fileMessage(outcome: SaveOutcome | PrintOutcome, done: string, failed: string): string {
   return fileDone(outcome) ? done : outcome === "cancelled" || outcome === "busy" ? "" : failed;
+}
+
+/**
+ * The words for a print control: its own label, or, where the app saves a PDF instead of printing, the app's
+ * label for that. Subscribes once per page load; a print control renders <PrintLabel> (components/files).
+ */
+export async function printLabel(label: string): Promise<string> {
+  const can = await fileSupport();
+  return !can.print && can.pdf && can.pdfLabel ? can.pdfLabel : label;
 }
 
 /** Test seam: forget the cached answer. */

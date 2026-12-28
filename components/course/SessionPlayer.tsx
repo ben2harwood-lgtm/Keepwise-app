@@ -525,9 +525,9 @@ export function SessionPlayer({
               <button type="button" ref={reading.button} className={styles.textButton} onClick={readStep}>
                 {reading.active ? "Replay" : "Read aloud"}
               </button>
-              <button type="button" className={styles.textButton} onClick={() => reading.play(helpSpeech(), true)}>
+              {course && <button type="button" className={styles.textButton} onClick={() => reading.play(helpSpeech(), true)}>
                 Read Help now
-              </button>
+              </button>}
               {reading.active && (
                 <>
                   <button type="button" className={styles.textButton} onClick={reading.togglePause}>

@@ -8,6 +8,7 @@ import { NIGHTS } from "../../lib/household/routine";
 import type { HouseholdMap } from "../../lib/household/state";
 import styles from "./kids.module.css";
 import { printPage } from "../../lib/files/output";
+import { PrintLabel } from "@/components/files/PrintLabel";
 
 type Schedule = Pick<HouseholdMap, "times" | "free">;
 
@@ -60,7 +61,7 @@ export function ChildCard({ map, onClose }: { map: Schedule | null; onClose: () 
       <p>Look at this together. Keep the device with you.</p>
       <div className={styles.bar}>
         <button type="button" className="button button-secondary" onClick={onClose}>Back to the household</button>
-        <button type="button" className="button button-secondary" data-kw-print onClick={() => void printPage()}>Print this card</button>
+        <button type="button" className="button button-secondary" data-kw-print onClick={() => void printPage()}><PrintLabel>Print this card</PrintLabel></button>
       </div>
       <section className={styles.card}>
         <h2>Something wrong?</h2>

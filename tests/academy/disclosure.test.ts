@@ -59,6 +59,12 @@ describe("disclosure script on learning pages", () => {
     expect(renderToStaticMarkup(React.createElement(StartLine))).toMatch(/^<p><strong>If anyone is in immediate danger or someone is threatening violence, call 999 now\./);
     expect(readFileSync("components/course/SessionPlayer.tsx", "utf8")).toContain("\n          <StartLine />");
   });
+  it("reads the course's help aloud on the course only: an academy lesson has its own help, by age", () => {
+    const player = readFileSync("components/course/SessionPlayer.tsx", "utf8");
+    // On the start panel (inside a course-only block) and beside "Read aloud" on each step.
+    expect(player.match(/reading\.play\(helpSpeech\(\), true\)/g)).toHaveLength(2);
+    expect(player).toMatch(/\{course && <button[^\n]*reading\.play\(helpSpeech\(\), true\)/);
+  });
   it.each(shared)("%s shows the shared wording", (page) => {
     // The two item pages show it inside "Talk about it".
     const src = readFileSync(page, "utf8");

@@ -66034,7 +66034,7 @@
     },
     {
       "id": "CLM-8565",
-      "wording": "Only text 999 if you have no other option and your mobile is already registered. Say which service you need, what's happening and exactly where help is needed. A delivery report isn't a reply, so don't assume help is coming until they confirm it. Can't get the 999 BSL app or website to work? Or no reply to your emergency text to 999 after a couple of minutes? If you've set up Relay UK or have a textphone, dial 18000. Otherwise, ask someone you trust to call 999 if you can.",
+      "wording": "Only text 999 if you have no other option and your mobile number is already registered for emergencySMS. Say which service you need, what's happening and exactly where help is needed. A delivery report isn't a reply, so don't assume help is coming until they confirm it. Can't get the 999 BSL app or website to work? Or no reply to your emergency text to 999 after a couple of minutes? If you've set up Relay UK or have a textphone, dial 18000. Otherwise, ask someone you trust to call 999 if you can.",
       "sources": ["lib/safety/home-abuse-help.ts"],
       "surfaces": ["/emergency"],
       "kind": "boundary",
@@ -79800,7 +79800,7 @@
     },
     {
       "id": "CLM-1227-009",
-      "wording": "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. Can’t speak? Call 999 and listen. On a mobile, press 55 when asked. This connects you to police. Pressing 55 doesn’t tell them where you are. On a landline, stay on the line. Make a sound or give your location only if safe. British Sign Language? Use 999bsl.co.uk or the 999 BSL app with internet access. Textphone? Dial 18000. If it isn’t an emergency, call the police on 101 now. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 wherever this sheet says 101.",
+      "wording": "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. Can’t speak? Call 999 and listen. On a mobile, press 55 when asked. This connects you to police. Pressing 55 doesn’t tell them where you are. On a landline, stay on the line. Make a sound or give your location only if safe. British Sign Language? Use 999bsl.co.uk or the 999 BSL app with internet access. Textphone? Dial 18000. If it isn’t an emergency, call the police on 101 now. Textphone or Relay UK for 101? Call 18001 101. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 wherever this sheet says 101.",
       "sources": ["lib/safety/printed-pack-lines.ts"],
       "surfaces": ["/library/first-phone/pack"],
       "kind": "boundary",
@@ -79896,7 +79896,7 @@
     },
     {
       "id": "CLM-1227-017",
-      "wording": "Lost money or shared bank details in a scam? Danger, threats of violence or can’t stay safe? Scammer there or someone coming for cash, cards or valuables? If so, hang up on the scammer. Call 999 now, on another line if possible. Give nothing. Can’t get through or still connected? If safe, ask someone nearby to call 999. Could a call or change alert someone you fear? Stop here. Use a device they can’t check and get domestic abuse advice before non-emergency calls, blocking or changes. If safe, hang up and stop replying. Don’t send money or codes. Can the scammer see or control your screen, or did you install an app they suggested? Keep a way to get help. If safe, disconnect now. Turn off Wi-Fi and mobile data. Unplug any network cable. Don’t bank on that device. Hang up. Try another line. Calling your bank on the landline the scammer rang? They may still be connected. Call someone else whose voice you know first to check, or wait at least 10 to 15 minutes after hanging up. Never wait to call 999. Payment you don’t recognise, money sent, bank details or codes shared, or account at risk? Call your bank or card provider now, even if nothing’s missing. Use the number on your card or statement. Asked to lend your account or pass on money? Even if you agreed, don’t move or spend it. Tell your bank and police now. Children, tell a trusted adult too.",
+      "wording": "Lost money or shared bank details in a scam? Danger, threats of violence or can’t stay safe? Scammer there or someone coming for cash, cards or valuables? Get away if you can and call 999 now. Don’t risk injury to protect valuables. Live in Scotland or did it happen there? Call 999 now if the scam is happening right now. Use another line if possible. Hang up on the scammer if safe. Can’t get through or still connected? If safe, ask someone nearby to call 999. Your bank or the police will never come to your home to collect money or your card. If safe, don’t hand anything over. Could a call or change alert someone you fear? Stop here. Use a device they can’t check and get domestic abuse advice before non-emergency calls, blocking or changes. England, for women: 0808 2000 247. England, for anyone, including men: Victim Support, 0808 168 9111. Scotland, for anyone: 0800 027 1234. Wales, for anyone: 0808 80 10 800. Northern Ireland, for anyone aged 18 or over: 0808 802 1414. If you’re under 19: Childline, 0800 1111. If safe, hang up and stop replying. Don’t send money or codes. Can the scammer see or control your screen, or did you install an app they suggested? Keep a way to get help. If safe, disconnect that device now. Turn off its Wi-Fi and mobile data. Unplug any network cable from that device. Don’t bank on it. Hang up. Try another line. Calling your bank on the landline the scammer rang? They may still be connected. Call someone else whose voice you know first to check, or wait at least 10 to 15 minutes after hanging up. Never wait to call 999. Payment you don’t recognise, money sent, bank details or codes shared, or account at risk? Call your bank or card provider now, even if nothing’s missing. Use the number on your card or statement. Asked to lend your account or pass on money? Even if you agreed, don’t move or spend it. Tell your bank and police now. Children, tell a trusted adult too.",
       "sources": ["lib/safety/printed-pack-lines.ts"],
       "surfaces": ["/library/first-phone/pack"],
       "kind": "boundary",
@@ -102015,7 +102015,7 @@
     },
     {
       "id": "CLM-423-196",
-      "wording": "If any child may be unsafe, tell the safeguarding lead today if safe, even without agreement. Explain why. If it can't wait, call police now.",
+      "wording": "If any child may be unsafe and school staff aren't involved, tell the safeguarding lead today if safe, even without agreement. Explain why. If it can't wait, call police now.",
       "sources": [
         "lib/safety/help-pages.ts"
       ],
@@ -102031,7 +102031,7 @@
     },
     {
       "id": "CLM-423-197",
-      "wording": "Danger, threats of violence or can't stay safe? Scammer there or someone coming for cash, cards or valuables? If so, hang up on the scammer. Call 999 now, on another line if possible. Give nothing. Can't get through or still connected? If safe, ask someone nearby to call 999.",
+      "wording": "Danger, threats of violence or can't stay safe? Scammer there or someone coming for cash, cards or valuables? Get away if you can and call 999 now. Don't risk injury to protect valuables. Live in Scotland or did it happen there? Call 999 now if the scam is happening right now. Use another line if possible. Hang up on the scammer if safe. Can't get through or still connected? If safe, ask someone nearby to call 999.",
       "sources": [
         "lib/safety/help-pages.ts"
       ],
@@ -102065,7 +102065,7 @@
     },
     {
       "id": "CLM-423-199",
-      "wording": "Can the scammer see or control your screen, or did you install an app they suggested? Keep a way to get help. If safe, disconnect now. Turn off Wi-Fi and mobile data. Unplug any network cable. Don't bank on that device.",
+      "wording": "Can the scammer see or control your screen, or did you install an app they suggested? Keep a way to get help. If safe, disconnect that device now. Turn off its Wi-Fi and mobile data. Unplug any network cable from that device. Don't bank on it.",
       "sources": [
         "lib/safety/help-pages.ts"
       ],
@@ -102350,7 +102350,7 @@
     },
     {
       "id": "CLM-423-216",
-      "wording": "Only if your mobile is already registered and nothing else works, text 999 with the service, emergency and location. A delivery report isn't confirmation. No reply after a couple of minutes? Try another route now.",
+      "wording": "Only if your mobile number is already registered for emergencySMS and nothing else works, text 999 with the service, emergency and location. A delivery report isn't confirmation. No reply after a couple of minutes? Try another route now.",
       "sources": [
         "lib/safety/help-pages.ts"
       ],
@@ -103038,7 +103038,7 @@
     },
     {
       "id": "CLM-423-258",
-      "wording": "Otherwise, discuss telling a teacher about pupils involved. If any child may be unsafe, tell the safeguarding lead today if safe, even without agreement. Explain why. If it can't wait, call police now.",
+      "wording": "Otherwise, discuss telling a teacher about pupils involved. If any child may be unsafe and school staff aren't involved, tell the safeguarding lead today if safe, even without agreement. Explain why. If it can't wait, call police now.",
       "sources": [
         "lib/safety/help-pages.ts"
       ],
@@ -144421,7 +144421,7 @@
         "Yes. You stopped first. Now there’s time to work out what the box wants.",
         "Press the first little X you can see",
         "You don’t want what’s in the box, and that’s fine. But it’s easy to press the wrong thing. If you’re not sure, leave the box alone and ask a grown-up you trust. What could you do before you press anything?",
-        "You stopped before you tapped. A timer can make you feel rushed, but you can take your time.",
+        "The box had a timer. A timer can make you feel rushed, but you can stop before you tap.",
         "The rule: stop, say what the box wants, then ask a grown-up you trust to check it with you.",
         "Some boxes want money. Some want a tap. Some are fine. Checking is how you find out.",
         "If you’ve already tapped or bought something, tell a grown-up you trust now. If they don’t help, tell a different one, like a teacher.",
@@ -144484,6 +144484,16 @@
           "reviewer": "Claude Sonnet 5.6 reviewer A",
           "author": "Claude writers, Academy thread",
           "on": "2026-12-21"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "8-10"
+          ],
+          "review": "docs/reviews/academy-after-ac25-ac29-hhh.md",
+          "reviewer": "Claude Opus 5.6 reviewer HHH",
+          "author": "Claude, Academy thread",
+          "on": "2026-12-28"
         },
         {
           "area": "Academy",
@@ -144626,14 +144636,14 @@
         "Come back in a week and try the silly voice again. Your practice answers aren’t saved.",
         "Your mission: work out what to do if you can’t get in to a made-up account. Find the steps under “Mission” on this page.",
         "What to do if you can’t get in",
-        "Does someone else know one of your real passwords? Tell a grown-up you trust now. Don’t wait for this mission. They can help you change it. Telling is the right thing to do.",
+        "You don’t have to say anything here. If you’ve shared a password or think someone has found it out, tell a grown-up you trust now. A teacher is fine too. Don’t wait for this mission. They can help you change it. Telling is the right thing to do.",
         "Pick a grown-up you trust, and pick a day this week.",
         "On that day, make up an account for a game about ducks. You’ve forgotten the password. What could you do? One good answer: ask a grown-up you trust, and look at the game’s own help page together.",
         "You don’t need to open a real account, make a list or say a password. If someone keeps asking for yours, tell a different grown-up you trust, like a teacher.",
         "Agree one if-then: “If anyone asks for my password, then I say no and tell a grown-up I trust.”",
         "What makes it hard to say no to a friend?",
         "What could you say if a friend keeps asking?",
-        "Grown-up: if they would tell a friend, say “You want to be kind. How could you help without the password?” If they have shared one, say “Thank you for telling me. You did the right thing.” Stop the lesson. If someone you’re afraid of may be watching the account, get advice first, from a device they can’t check. Otherwise, help them change the password now, in the game’s own app or website. Change it anywhere else they use the same one. They don’t need to say it out loud."
+        "Grown-up: if they would tell a friend, say “You can be kind and still say no. What could you say to Jo without giving away your password?” If they have shared one, say “Thank you for telling me. You did the right thing.” Stop the lesson. If someone you or the child are afraid of might be watching a device or account, don’t change anything yet. Get advice first, from a device they can’t check. Otherwise, help them change the password now, in the game’s own app or website. Change it anywhere else they use the same one. They don’t need to say it out loud."
       ],
       "sources": [
         "lib/academy/tracks-8-10.ts"
@@ -144663,18 +144673,18 @@
           "audience": [
             "8-10"
           ],
-          "review": "docs/reviews/academy-after-astra-f-8-10.md",
-          "reviewer": "Claude Opus 5.6 reviewer OO",
-          "author": "Claude writers, Academy thread",
-          "on": "2026-12-27"
+          "review": "docs/reviews/academy-after-ac25-ac29-hhh.md",
+          "reviewer": "Claude Opus 5.6 reviewer HHH",
+          "author": "Claude, Academy thread",
+          "on": "2026-12-28"
         },
         {
           "area": "Academy",
           "audience": [
             "8-10"
           ],
-          "review": "docs/reviews/academy-after-astra-f-corrections.md",
-          "reviewer": "Claude Opus 5.6 reviewer XX",
+          "review": "docs/reviews/academy-after-astra-f-8-10.md",
+          "reviewer": "Claude Opus 5.6 reviewer OO",
           "author": "Claude writers, Academy thread",
           "on": "2026-12-27"
         }
@@ -144797,7 +144807,7 @@
         "Leaving the chat was a strong first move. It can still hurt, and you don’t have to handle it alone. Think of a grown-up you trust. You can keep their name to yourself. What could you tell them?",
         "Stop replying, and tell a grown-up you trust",
         "Yes. That’s two good moves. The words were not your fault, and you don’t have to fix it alone. If the first grown-up doesn’t help, tell a different one, like a teacher.",
-        "You did two things. You stopped replying, and you told a grown-up you trust.",
+        "Two things can help. Stop replying and tell a grown-up you trust.",
         "The rule: if chat turns unkind, stop replying and tell a grown-up you trust. You don’t have to save anything. Just say what happened.",
         "Is this happening to you now? Tell a grown-up you trust now. You don’t have to finish the lesson.",
         "If that grown-up doesn’t help, or you’re afraid of them, tell a different one you trust, like a teacher.",
@@ -144872,6 +144882,16 @@
           "review": "docs/reviews/academy-after-ac01-ac06.md",
           "reviewer": "Claude Opus 5.6 reviewer CCC",
           "author": "Claude writers, Academy thread",
+          "on": "2026-12-28"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "8-10"
+          ],
+          "review": "docs/reviews/academy-after-ac25-ac29-hhh.md",
+          "reviewer": "Claude Opus 5.6 reviewer HHH",
+          "author": "Claude, Academy thread",
           "on": "2026-12-28"
         },
         {
@@ -145089,7 +145109,7 @@
         "Say nothing to anyone, as it’s only a game",
         "It may look like part of the game. But the names can still hurt. Tell a grown-up you trust now, so Ash can get help. You can leave the chat too.",
         "Mute or leave the chat, and tell a grown-up you trust now",
-        "Yes. You got away from it, and you got help. If that grown-up is busy, try another, like a teacher. You don’t have to message Ash or argue with anyone. You can report the bullying in the game too.",
+        "Yes. You asked for help for Ash. If you muted the chat, you can stop reading it. If that grown-up is busy or doesn’t help, tell another one now, like a teacher. You don’t have to message Ash or argue with anyone. If the game lets you, you can report the bullying too.",
         "Say it, point to it or think it. What are two things you can do when a chat gets loud or unkind? Then finish: “If someone in a chat is being picked on, then I ...”",
         "Example: “If someone in a chat is being picked on, then I don’t join in, I don’t save or share pictures or videos of them, and I tell a grown-up I trust.”",
         "Recall, aloud or in your head: what can you do with a loud chat, and what can you do with an unkind one?",
@@ -145143,6 +145163,16 @@
           "audience": [
             "11-12"
           ],
+          "review": "docs/reviews/academy-after-ac25-ac29-hhh.md",
+          "reviewer": "Claude Opus 5.6 reviewer HHH",
+          "author": "Claude, Academy thread",
+          "on": "2026-12-28"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "11-12"
+          ],
           "review": "docs/reviews/academy-after-astra-f-11-12.md",
           "reviewer": "Claude Opus 5.6 reviewer PP",
           "author": "Claude writers, Academy thread",
@@ -145173,7 +145203,7 @@
         "Yes. The site never gets your sign-in. If you can’t find swaps in the game, leave it, or ask a grown-up you trust. Already signed in on a site like this? Tell them now.",
         "You left the offer and opened the game yourself. So the site didn’t get your sign-in.",
         "Some sites make up a prize to get your sign-in. With it, they could take your account. Already signed in, typed in details or installed something? Stop, and tell a grown-up you trust now. If they don’t help, tell a different one, like a teacher.",
-        "If money or bank details may be at risk, the person whose bank account it is calls the bank first. Then open the game’s own help page together, on a device you trust. Check the email account too. Change your password, and change it anywhere else you used it. Then sign out other devices. If you can’t get in, use the game’s account recovery.",
+        "If you installed something from the offer, use a different device for all of these steps. If money or bank details may be at risk, the person whose bank account it is calls the bank first. Then open the game’s own help page together, on a device you trust. Check the email account too. Change your password, and change it anywhere else you used it. Choose a different new password for each account. Then sign out other devices. If you can’t get in, use the game’s account recovery. If you installed something, ask a grown-up you trust to get that device checked before you sign in on it again.",
         "The rule: don’t sign in from an offer. Open the game yourself and look there. Keep your password and sign-in codes private, also from friends.",
         "A video shows an app that makes free gift card codes. It says: “Just type your account name and do a quick survey.” Already typed something in? Tell a grown-up you trust now. What do you do?",
         "Skip it, and look in your game for its own rewards",
@@ -145240,6 +145270,16 @@
           "reviewer": "Claude Sonnet 5.6 reviewer B",
           "author": "Claude writers, Academy thread",
           "on": "2026-12-21"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "11-12"
+          ],
+          "review": "docs/reviews/academy-after-ac25-ac29-hhh.md",
+          "reviewer": "Claude Opus 5.6 reviewer HHH",
+          "author": "Claude, Academy thread",
+          "on": "2026-12-28"
         },
         {
           "area": "Academy",
@@ -154932,6 +154972,323 @@
       "owner": "Team 13 Store apps",
       "status": "pending-ben",
       "withdrawWhen": "The real wording replaces this placeholder, or Apple in-app subscriptions are removed from the iPhone app."
+    },
+    {
+      "id": "CLM-1045",
+      "wording": "The file couldn't be saved. If a file was made, it may be empty or incomplete, so keep any earlier copy.",
+      "sources": [
+        "lib/files/output.ts"
+      ],
+      "surfaces": [
+        "/account",
+        "/plan"
+      ],
+      "kind": "sources",
+      "evidence": "Added 28 Dec 2026 for Astra PH01 J01-7 (a failed save in the apps must not be silent). Matches the warning in docs/mobile/SAVE-PRINT-A8.md that Astra wrote for J08-1. Shown only in the iPhone and Android apps, after a save fails. Ben has not read this wording.",
+      "scope": "App-only status line after a failed save. Not shown in browsers.",
+      "owner": "Store apps thread (A8 save and print)",
+      "status": "pending-ben",
+      "withdrawWhen": "The apps' save behaviour changes, or a failed save can no longer leave a partial file."
+    },
+    {
+      "id": "CLM-398-019",
+      "wording": "Has something happened to you, or does something worry you? You can stop here and tell an adult you trust now. If they don’t help, or you’re afraid of someone at home or school, tell a different adult you trust. Don’t tell the person you’re afraid of.",
+      "lines": [
+        "Is someone threatening you, or pushing you for money or pictures?",
+        "If someone is threatening violence, call 999 now. Stop replying. Don’t pay, and don’t send anything else. Tell an adult you trust now. They can help you call the police on 101 about other threats. Get help with threats and blackmail now.",
+        "Already paid, sent a code or lost a phone?",
+        "Don’t wait until the end of this page. Tell an adult you trust now. It’s always right to ask for help.",
+        "If you’re afraid of someone who might be watching the account or phone, don’t change anything yet. Tell a different adult you trust when it’s safe, or call Childline free on 0800 1111 from a phone that person can’t check.",
+        "Otherwise, if money or bank details may be at risk, whoever the account belongs to should call the bank now. If a scammer rang, hang up first. Use another phone if you can. If the landline they rang is your only phone, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes. Then use the number on the card. See the first steps after a scam",
+        "If someone may be in your account, or a phone is missing, see what to do about a hacked account or lost phone.",
+        "For the adult: has a child told you something worrying?",
+        "Stop and listen now. The activity can wait. See what to say and who to call",
+        "For the adult: are you afraid of someone close to you?",
+        "Changing a setting, a password or a shared account could show them that you know. Get domestic abuse advice first, from a device they can’t check. These lines are free, any time.",
+        "Is someone badly hurt, or might someone hurt you or another person now? You can ring 999 yourself.",
+        "You don’t have to answer out loud. If something has happened or you’re worried, stop here. Don’t tell anyone you’re afraid of, even if they’re with you. Tell a grown-up you trust as soon as it’s safe, like a teacher. If they don’t help, tell a different one.",
+        "If you’re afraid of someone who may be watching your accounts or phone, open the first question below before you call your bank or change a password.",
+        "Afraid of someone close to you?",
+        "Stop replying. Don’t pay, and don’t send anything else. If nobody is in immediate danger and nobody is threatening violence, call the police on 101 now. Get help with threats and blackmail now.",
+        "Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. Don’t hand anything over. Use a different phone if you can, because the scammer may still be on the landline. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. In England, Wales or Northern Ireland, if the scam is still happening and it isn’t an emergency, call the police on 101.",
+        "Already paid, shared bank details or a code, or let someone into your device?",
+        "If you’re afraid of someone who may be watching your accounts, open the first question above before you call.",
+        "If you’re afraid of someone close to you who may be watching, get domestic abuse advice first, from a device they can’t check. Otherwise, if someone can see or control your screen, disconnect that device from the internet now. Turn off Wi-Fi and mobile data and unplug any network cable. Then use a different phone if you can.",
+        "If money or bank details may be at risk, call your bank now. Did a scammer ring you? Hang up. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then use the number on your card.",
+        "See the first steps after a scam",
+        "Lost your phone, or locked out?",
+        "See what to do about a hacked account or lost phone",
+        "See what to say and who to call",
+        "You can stop this activity at any point. You don’t have to tell the person with you why. If you’re under 19, you can call Childline free, any time, on 0800 1111, or chat at childline.org.uk."
+      ],
+      "sources": [
+        "components/academy/ChildHelp.tsx"
+      ],
+      "surfaces": [
+        "/library/academy",
+        "/library/advanced"
+      ],
+      "kind": "sources",
+      "evidence": "The help boxes at the top of every academy page: ChildHelp.tsx for ages 8 to 16, AdultHelp.tsx for 17 to 18 and adults. Outside facts and their official pages are listed in Astra’s answers for runs AC01 and AC25, 28 December 2026.",
+      "scope": "Every academy page. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "A line, a number, a service or the law changes.",
+      "audienceReviews": [
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/academy-adults-after-astra-nn.md",
+          "reviewer": "Claude Opus 5.6 reviewer NN",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-27"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "17-18",
+            "adults"
+          ],
+          "review": "docs/reviews/academy-after-ac08-ac24-eee.md",
+          "reviewer": "Claude Opus 5.6 reviewer EEE",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-28"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "17-18",
+            "adults"
+          ],
+          "review": "docs/reviews/academy-after-ac08-ac24-fff.md",
+          "reviewer": "Claude Opus 5.6 reviewer FFF",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-28"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "11-12",
+            "13-14",
+            "15-16",
+            "17-18",
+            "8-10",
+            "adults"
+          ],
+          "review": "docs/reviews/academy-after-ac25-ac29-hhh.md",
+          "reviewer": "Claude Opus 5.6 reviewer HHH",
+          "author": "Claude, Academy thread",
+          "on": "2026-12-28"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "15-16"
+          ],
+          "review": "docs/reviews/academy-after-astra-f-15-16.md",
+          "reviewer": "Claude Opus 5.6 reviewer RR",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-27"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "11-12",
+            "13-14",
+            "15-16",
+            "17-18",
+            "8-10",
+            "adults"
+          ],
+          "review": "docs/reviews/academy-after-astra-f-last.md",
+          "reviewer": "Claude Opus 5.6 reviewer YY",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "CLM-423-324",
+      "wording": "Could a call or report alert someone you fear? Use a device they can't check or ask someone safe in person before making non-emergency calls or reports.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.PLATFORM_FEAR. Astra's words, roll-55 Q01 J01-3.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-325",
+      "wording": "Could blocking or changes alert someone you fear? Get help privately first.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.PLATFORM_CHANGES. Astra's words, roll-55 Q01 J01-3.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-326",
+      "wording": "Your bank or the police will never come to your home to collect money or your card. If safe, don't hand anything over.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency",
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line HELP.COURIER. Added 28 Dec 2026 after a fresh reader. Source: Report Fraud's courier fraud page.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-327",
+      "wording": "Not an emergency? With a textphone or Relay UK, call 18001 101, or report on your police force's website.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line NO_VOICE_HELP.NOT_EMERGENCY. Added 28 Dec 2026 after a fresh reader. Source: police.uk contact page.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-328",
+      "wording": "Is a carer or someone else controlling your money or care? You can ask adult safeguarding services for help for yourself.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.CONTROLLED. Added 28 Dec 2026 after a fresh reader. Source: the nations' adult safeguarding pages.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-329",
+      "wording": "Then change banking passwords, then anything that uses the same password. Turn on 2-step verification wherever you can.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line FIRST_HOUR_PAGE.OTHER_PASSWORDS. Added 28 Dec 2026 after a fresh reader: the end of the page's older line about email first, which said the same start twice.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-1227-038",
+      "wording": "Whether loot boxes lead to gambling problems or attract people who already have them.",
+      "sources": [
+        "content/evidence/limit-in-game-spending.json"
+      ],
+      "surfaces": [
+        "/trust/evidence/limit-in-game-spending"
+      ],
+      "kind": "sources",
+      "evidence": "Zendle, Meyer and Over (2019), Royal Society Open Science, https://pmc.ncbi.nlm.nih.gov/articles/PMC6599795: the authors say the study is correlational, so it can't show which comes first. Listed on the page under what isn't known.",
+      "scope": "An open question on the evidence page, not a finding.",
+      "owner": "KW-JOINED",
+      "status": "pending-ben",
+      "withdrawWhen": "Research shows which comes first."
+    },
+    {
+      "id": "CLM-1227-039",
+      "wording": "OpenAI may also tell you in a few serious situations, such as signs of serious self-harm.",
+      "lines": [
+        "It says this isn't live monitoring and may not catch everything, so don't rely on it to know how your teen is."
+      ],
+      "sources": [
+        "content/guides/ai-chatbots.mdx"
+      ],
+      "surfaces": [
+        "/guides/ai-chatbots"
+      ],
+      "kind": "sources",
+      "evidence": "OpenAI's help page on parental controls, https://help.openai.com/en/articles/12315553, read 28 Dec 2026: parents are told after trained reviewers find a serious self-harm concern, and in some other serious cases. It says these notices are not real-time monitoring and may not identify every concern. They are still rolling out. Names self-harm, so Ben reads it after the outside check.",
+      "scope": "Linked teen accounts in ChatGPT.",
+      "owner": "KW-JOINED",
+      "status": "pending-ben",
+      "withdrawWhen": "OpenAI changes when it tells parents, or the page moves."
+    },
+    {
+      "id": "CLM-1227-040",
+      "wording": "Find the steps under “Mission” on this page.",
+      "sources": [
+        "lib/academy/steps.ts"
+      ],
+      "surfaces": [
+        "/library/academy/[track]/[activity]"
+      ],
+      "kind": "boundary",
+      "evidence": "The closing line of every lesson's practice round (lib/academy/steps.ts). Each lesson's full mission line is held in its own row. Every lesson page has a part headed Mission.",
+      "scope": "Academy lessons.",
+      "owner": "KW-JOINED",
+      "status": "pending-ben",
+      "withdrawWhen": "A lesson's page no longer has a part headed Mission."
+    },
+    {
+      "id": "CLM-1227-041",
+      "wording": "Kit’s school, and Kit’s door number",
+      "sources": [
+        "lib/academy/tracks-8-10.ts"
+      ],
+      "surfaces": [
+        "/library/academy/8-10/what-a-picture-shows"
+      ],
+      "kind": "boundary",
+      "evidence": "The right answer in the made-up photo story held in CLM-9102: the photo shows a school badge and the number on the door.",
+      "scope": "One answer in a made-up story for ages 8 to 10.",
+      "owner": "KW-JOINED",
+      "status": "pending-ben",
+      "withdrawWhen": "The story changes."
+    },
+    {
+      "id": "CLM-1227-042",
+      "wording": "Use Screen Time to manage your child’s iPhone or iPad",
+      "sources": [
+        "lib/member/sources.ts"
+      ],
+      "surfaces": [
+        "/library/courses/their-first-tablet",
+        "/library/courses/their-first-phone"
+      ],
+      "kind": "boundary",
+      "evidence": "Title of Apple's page at https://support.apple.com/en-gb/108806, dated 28 October 2026 in lib/member/sources.ts.",
+      "scope": "Source link under a member course. It names the page and claims nothing more.",
+      "owner": "KW-JOINED",
+      "status": "pending-ben",
+      "withdrawWhen": "The page changes its title, moves or is withdrawn."
     }
   ]
 }

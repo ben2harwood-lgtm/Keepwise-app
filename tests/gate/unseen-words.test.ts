@@ -19,7 +19,7 @@ const text = (file: string, source: string) => copyBlocks(file, source, { whole:
  * to show them: take the name out of UNSEEN in scripts/gate/copy-text.mjs and register its sentences.
  */
 describe("gate: words the wording check leaves out never reach a screen", () => {
-  it("has a check below for every name left out", () => expect(UNSEEN).toHaveLength(7));
+  it("has a check below for every name left out", () => expect(UNSEEN).toHaveLength(8));
 
   it("$comment, in any data file", () => expect(mentions(/\$comment/, [])).toEqual([]));
 
@@ -63,6 +63,10 @@ describe("gate: words the wording check leaves out never reach a screen", () => 
       [published, /^return !entry\.withdrawnOn && !entry\.hold && |^&& entry\.reviewedBy\.trim\(\) !== "" && entry\.reviewedBy !== entry\.checkedBy && /]],
     /^(lib\/changes|components\/changes|app\/library\/whats-changing)\/|^app\/library\/page\.tsx$/)).toEqual([]);
     expect(mentions(/changes\/log\.json/, [[published, /^import log from /]])).toEqual([]);
+  });
+
+  it("the sentence our own provider record must hold", () => {
+    expect(mentions(/\brunSentence\b/, [[/^lib\/privacy-verification\.ts$/, /^export const runSentence = |^if \(field === "accountRetention" && .* === runSentence\(record\.databaseProject\)\)\) return false;$/]])).toEqual([]);
   });
 });
 

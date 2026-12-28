@@ -305,18 +305,19 @@ export function FirstPhonePack({ facts, signpost }: { facts: FactSet<Step>; sign
     );
   }
   const { plan, onMap, belong, unreadable } = loaded;
+  // An unticked pack stays unticked, even if the saved ticks can be read again when it prints.
+  const plans = blank ? null : loaded.plans;
+  // Everything the pack is made from. A choice or a ticked promise ends when any of it changes, or when it goes.
+  const from = plan && !unreadable || blank ? JSON.stringify([plans?.child ?? null, plan?.choices ?? null]) : "";
+  // Cleared, not hidden: they never come back when the answers do.
+  if (agreement.for !== from) setAgreement({ for: from, ticks: {} });
+  if (checked !== null && checked !== `${from} ${onMap}`) setChecked(null);
   if (unreadable === "answers" || (unreadable === "ticks" && !blank)) {
     return <CannotRead what={unreadable} onRetry={load} blankLabel="Open an unticked pack"
       onBlank={unreadable === "ticks" ? () => setBlank(true) : undefined} />;
   }
   if (!plan) return <NoAnswersYet />;
 
-  // An unticked pack stays unticked, even if the saved ticks can be read again when it prints.
-  const plans = blank ? null : loaded.plans;
-  // Everything the pack is made from. A choice or a ticked promise ends when any of it changes.
-  const from = JSON.stringify([plans?.child ?? null, plan.choices]);
-  // Cleared, not hidden: they never come back when the answers do.
-  if (agreement.for !== from) setAgreement({ for: from, ticks: {} });
   if (plans && !belong) return <CheckChild child={plans.child} onMap={onMap} />;
   if (plans && onMap !== null && onMap !== plans.child && checked !== `${from} ${onMap}`) {
     return <CheckChild child={plans.child} onMap={onMap} onPrint={() => setChecked(`${from} ${onMap}`)} />;

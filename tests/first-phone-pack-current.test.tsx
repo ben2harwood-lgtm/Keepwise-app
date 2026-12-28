@@ -151,6 +151,25 @@ describe("agreement ticks stay with the pack they were made for", () => {
   });
 });
 
+describe("a pack's answers to earlier questions never come back (Q16 J01-9, J01-10)", () => {
+  it("asks about the map again, and clears the promises, after other answers, no answers or unreadable ones", () => {
+    mapFor.children = ["5-10", "13-14"];
+    data.set(MEMBER_SLICES_KEY, JSON.stringify({ [SLICE]: {} }));
+    const start = () => { answers("13-14", [1]); ticks(1, { 1: {} }); listeners.storage?.({ key: STORAGE_KEY }); };
+    const props = () => (pack().props.children as El).props as unknown as { agreementTicks: object; onAgreementTick: (line: string, on: boolean) => void };
+    start();
+    for (const change of [() => answers("11-12", [1]), () => data.delete(STORAGE_KEY), () => data.set(STORAGE_KEY, "{broken")]) {
+      expect(html(pack())).toContain("as Child 2");
+      (pack().props.onPrint as () => void)();
+      props().onAgreementTick("A promise", true);
+      expect(props().agreementTicks).toEqual({ "A promise": true });
+      change(); listeners.storage({ key: STORAGE_KEY }); pack(); start();
+    }
+    (pack().props.onPrint as () => void)();
+    expect(props().agreementTicks).toEqual({});
+  });
+});
+
 describe("a pack never prints an older version (J01-10)", () => {
   it("reads answers and ticks again on a change in another tab, on our button and on the browser's own print", () => {
     answers("11-12");
@@ -269,6 +288,7 @@ describe("saves and answers that change while a page is open (fresh review, 27 D
     plan?: { choices: { ageBand: string } }; progress?: { completed: object }; unsaved?: string;
     onToggle: (key: string, on: boolean) => void; onRetry: () => void; onReload: () => void; onBlank: () => void;
   };
+  const child = () => walk().props as unknown as { child: number; onChild: (child: number) => void; onConfirm: () => void };
   const kept = () => JSON.parse(data.get(STORAGE_KEY)!);
   const saved = () => JSON.parse(data.get(PROGRESS_KEY)!).completed["1:iphone"].completed;
   const [first, second, third] = keysFor(buildFirstPhonePlan({ ageBand: "11-12", childPhone: "iphone", parentPhone: "iphone", apps: [] }, tick));
@@ -302,9 +322,101 @@ describe("saves and answers that change while a page is open (fresh review, 27 D
 
   it("names no child from ticks that last only for this visit", async () => {
     answers("15-16", []); data.set(PROGRESS_KEY, "{");
-    walk(); steps().onBlank(); steps().onToggle(first, true); await settle();
+    walk(); steps().onBlank();
+    // Nobody has said whose these answers are, so that is asked even for ticks that won't be saved (Q16 J01-7).
+    expect(html(walk())).toMatch(/last only while this page is open.*Which child are these answers for\?/);
+    child().onConfirm(); steps().onToggle(first, true); await settle();
+    expect(html(walk())).toContain("1 of 21 marked complete");
     expect(kept().children).toBeUndefined();
     expect(data.get(PROGRESS_KEY)).toBe("{");
+  });
+
+  it("opens unsaved steps at the child the answers are for, and asks before another child gets them (Q16 J01-7)", () => {
+    answers("11-12", [2]); data.set(PROGRESS_KEY, "{");
+    walk(); steps().onBlank(); steps().onToggle(first, true);
+    expect(child().child).toBe(2);
+    expect(html(walk())).toContain("1 of 21 marked complete");
+    child().onChild(3);
+    expect(html(walk())).toContain("Which child are these answers for?");
+    child().onConfirm();
+    expect(html(walk())).toContain("0 of 21 marked complete");
+    child().onChild(2);
+    expect(html(walk())).toContain("1 of 21 marked complete");
+    expect(kept().children).toEqual([2]);
+  });
+
+  it("calls nothing finished or saved, and opens no pack, until the last tick is saved (Q16 J01-5)", async () => {
+    const all = keysFor(buildFirstPhonePlan({ ageBand: "11-12", childPhone: "iphone", parentPhone: "iphone", apps: [] }, tick));
+    answers("11-12", [1]); ticks(1, { 1: Object.fromEntries(all.slice(1).map((key) => [key, tick])) }); walk();
+    const seen = () => { const markup = renderToStaticMarkup(walk()); return { record: markup.includes("data-record"), notes: /href="\/library\/first-phone\/pack">Your printable pack/.test(markup), saving: markup.includes("data-saving") }; };
+    expect(seen()).toEqual({ record: false, notes: true, saving: false });
+    let open = hold(); steps().onToggle(all[0], true); await settle();
+    expect(html(walk())).toContain(`${all.length} of ${all.length} marked complete`);
+    expect(seen()).toEqual({ record: false, notes: false, saving: true });
+    open(); await settle();
+    expect(seen()).toEqual({ record: true, notes: true, saving: false });
+    // Opening another stage changes no tick, so the record stays while that is saved.
+    open = hold(); (walk().props as unknown as { onStage: (stage: string) => void }).onStage("today"); await settle();
+    expect(seen().record).toBe(true);
+    open(); await settle();
+    // Another child's tick on its way counts too, whichever child is open.
+    open = hold(); child().onChild(2); child().onConfirm(); steps().onToggle(first, true); child().onChild(1); await settle();
+    expect(seen()).toEqual({ record: false, notes: false, saving: true });
+    open(); await settle();
+    expect(seen()).toEqual({ record: true, notes: true, saving: false });
+  });
+
+  it("waits for the child's number to be saved before it says anything is", async () => {
+    answers("11-12", []); ticks(1, { 1: { [first]: tick } }); walk();
+    const open = hold(); child().onConfirm(); await settle();
+    expect(renderToStaticMarkup(walk())).toContain("data-saving");
+    open(); await settle();
+    expect(renderToStaticMarkup(walk())).not.toContain("data-saving");
+    expect(kept().children).toEqual([1]);
+  });
+
+  it("offers no save for ticks whose answers have gone, and keeps them on the page", async () => {
+    answers("11-12", [1]); ticks(1, { 1: {} }); walk();
+    noLocks(); steps().onToggle(first, true); await settle();
+    data.clear(); steps().onReload();
+    const page = html(walk());
+    expect(page).toContain("1 of 21 marked complete");
+    expect(page).toContain("they are not saved");
+    expect(page).not.toContain("Try saving again");
+    locks(); steps().onToggle(second, true); await settle();
+    expect(html(walk())).toContain("2 of 21 marked complete");
+    expect(data.size).toBe(0);
+  });
+
+  it("says so when the kept answers can't take the child's number, and tries again (Q16 J01-6)", async () => {
+    answers("11-12", []); walk();
+    const { localStorage: store } = window as unknown as { localStorage: { setItem: (key: string, value: string) => void } };
+    const set = store.setItem;
+    store.setItem = (key, value) => { if (key === STORAGE_KEY) throw new Error("full"); set(key, value); };
+    steps().onToggle(first, true); await settle();
+    expect(steps().unsaved).toBe("failed");
+    expect(data.has(PROGRESS_KEY)).toBe(false);
+    store.setItem = set; steps().onRetry(); await settle();
+    expect(steps().unsaved).toBeUndefined();
+    expect(kept().children).toEqual([1]);
+  });
+
+  it("dates a tick by the day it was pressed, however late it is saved (Q16 J01-11)", async () => {
+    vi.useFakeTimers({ toFake: ["Date"], now: new Date(2026, 11, 28, 23, 59) });
+    try {
+      answers("11-12", [1]); ticks(1, { 1: {} }); walk();
+      const open = hold(); steps().onToggle(first, true);
+      vi.setSystemTime(new Date(2026, 11, 29, 0, 5)); open(); await settle();
+      expect(saved()).toEqual({ [first]: "2026-12-28" });
+    } finally { vi.useRealTimers(); }
+  });
+
+  it("keeps the ticks on the page when the saved answers have gone by the time the adult looks again (Q16 J01-8)", async () => {
+    answers("11-12", [1]); data.set(PROGRESS_KEY, "{"); walk(); steps().onBlank(); steps().onToggle(first, true);
+    data.delete(STORAGE_KEY); steps().onReload();
+    const page = html(walk());
+    expect(page).toContain("1 of 21 marked complete");
+    expect(page).toMatch(/The ones on this page are still here\. .*Answer the .*four questions/);
   });
 
   it("goes back to the saved ticks only when a save being tried has finished, and loses no newer tick", async () => {

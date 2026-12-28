@@ -1,7 +1,7 @@
 // Builds the apps' offline copy of /emergency from the same words as the website (lib/safety/help-pages.ts).
 // Run: node scripts/build-offline-emergency.mjs. tests/mobile/emergency-parity.test.ts fails if the file is out of date.
 // While the words are held it writes mobile/held/emergency.html, which the apps don't include. After that, mobile/www/emergency.html.
-import { readFileSync, writeFileSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
@@ -16,6 +16,10 @@ const SERVICES = {
   "02070080151": "Forced Marriage Unit", "02070085000": "Forced Marriage Unit outside office hours",
 };
 
+/** The switches that hold the page's words: [file in lib/safety, function]. */
+export const HOLDS = [["help-pages-held", "helpPagesHeld"], ["help-page-lines", "helpPageLinesHeld"], ["missing-child-help", "missingChildHelpHeld"],
+  ["picture-help", "pictureHelpHeld"], ["watched-device", "watchedDeviceHeld"]];
+
 async function words() {
   const { outputFiles } = await build({
     bundle: true, write: false, platform: "node", format: "cjs", external: ["react", "react-dom"], jsx: "automatic",
@@ -24,6 +28,8 @@ async function words() {
       import { HelpBlock } from "./components/safety/HelpText";
       import { EMERGENCY_CARDS, EMERGENCY_PAGE, HELP } from "./lib/safety/help-pages";
       import { EMERGENCY_LINES } from "./lib/safety/help-page-lines";
+      ${HOLDS.map(([file, name]) => `import { ${name} } from "./lib/safety/${file}";`).join("\n      ")}
+      export const held = [${HOLDS.map(([, name]) => `${name}()`).join(", ")}];
       const html = (block) => renderToStaticMarkup(<HelpBlock block={block} page="/emergency" />);
       export const cards = EMERGENCY_CARDS().map((card) => ({ ...card, blocks: card.blocks.map(html) }));
       export const title = EMERGENCY_PAGE.TITLE, situations = EMERGENCY_PAGE.SITUATIONS, bullying = EMERGENCY_PAGE.BULLYING_LINK, threshold = HELP.THRESHOLD;
@@ -90,9 +96,14 @@ ${lines(card.blocks, "      ")}
 `;
 }
 
-export const offlineEmergencyFile = () => {
-  const held = /helpPagesHeld = \(\): boolean => true;/.test(readFileSync(`${root}/lib/safety/help-pages-held.ts`, "utf8"));
-  return `mobile/${held ? "held" : "www"}/emergency.html`;
-};
+/** All five switches go together. With some on and some off there is no right place for the page, so nothing is written. */
+export function offlineEmergencyDestination(held) {
+  if (held.length !== HOLDS.length) throw new Error("Pass every switch");
+  if (held.every((one) => one === false)) return "mobile/www/emergency.html";
+  if (held.every((one) => one === true)) return "mobile/held/emergency.html";
+  throw new Error("The switches in HOLDS must all be on hold, or all off. Nothing was written.");
+}
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) writeFileSync(`${root}/${offlineEmergencyFile()}`, await offlineEmergencyPage());
+export const offlineEmergencyFile = async () => offlineEmergencyDestination((await words()).held);
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) writeFileSync(`${root}/${await offlineEmergencyFile()}`, await offlineEmergencyPage());
