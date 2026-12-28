@@ -15,8 +15,10 @@ import { getCurrentUser } from "../../lib/access";
 import { renewalNotice } from "../../components/RenewalNotice";
 import { planNotice } from "../../components/StandingNote";
 import { isFreeSiteOnly } from "../../lib/release";
+import { CLEARING_WARNING } from "../../lib/deletion-copies";
 import { claimSignedOff } from "../../lib/trust/claims";
 import { salesOpen } from "../../lib/sales-open";
+import { offersAllowed } from "../../lib/billing/offers";
 
 // Per request: membership is read from the signed-in adult's session, never baked in when the site is built.
 export const dynamic = "force-dynamic";
@@ -35,7 +37,7 @@ export const metadata: Metadata = {
 export default async function PlanPage() {
   // R0 (lib/release.ts): no accounts, so no member button, standing note or buy link.
   const freeOnly = isFreeSiteOnly();
-  const sales = await salesOpen();
+  const sales = await salesOpen() && await offersAllowed();
   const isMember = !freeOnly && await canAccessLibrary();
   const user = freeOnly ? null : await getCurrentUser();
   const notice = isMember || freeOnly ? null : await planNotice(user);
@@ -53,7 +55,7 @@ export default async function PlanPage() {
             <FirstPhonePlan facts={publicFacts} isMember={isMember} notice={notice} sales={sales} keepNote={KEEP_ANSWERS ? <KeepAnswersNote /> : <TabOnlyNote />}
               clearLabel={!KEEP_ANSWERS && claimSignedOff("CLM-400-104") ? "Clear my answers from this tab" : undefined}
               unreadFile={claimSignedOff("CLM-400-105") ? "We couldn’t read that file. Try again." : null}
-              removeProblem={claimSignedOff("CLM-400-089") ? "We couldn’t confirm that your saved answers have gone from this browser. Before anyone else uses it, clear this site’s data in your browser settings." : null}
+              removeProblem={claimSignedOff("CLM-400-089") ? `We couldn’t confirm that your saved answers have gone from this browser. Before anyone else uses it, clear this site’s data in your browser settings.${CLEARING_WARNING}` : null}
               clearChanged={claimSignedOff("CLM-400-097") ? "Your saved answers changed in another tab, so they weren’t cleared. Check the answers saved now. To clear them, press the button again." : null}
               keepChanged={claimSignedOff("CLM-400-110") ? "Another tab changed your saved answers. These answers are still only in this tab. To replace the saved answers, choose “Save these answers instead” again." : null}
               untickChanged={claimSignedOff("CLM-400-112") ? "Your saved answers changed in another tab, so they are still saved on this device. Check them first. To remove them, untick the box again." : null}

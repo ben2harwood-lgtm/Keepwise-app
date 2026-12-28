@@ -464,12 +464,18 @@ export async function voidOpenInvoices(config: StripeConfig, id: string, fetcher
 /** `waiting`: a full refund has been asked for and Stripe has not finished it. */
 interface SubscriptionCharge { paymentId: string; amount: number; created: string; refunded: number; waiting?: true }
 
+/** Past this many payments, reading each one alone would take more requests than a Worker may make in one go. */
+const READ_ALONE = 3;
+
 /** The first full refund and the remaining payments on the subscription, from Stripe's own record. */
 async function subscriptionCharges(id: string, config: StripeConfig, fetcher: typeof fetch, renewalsAfter?: string) {
   const query = new URLSearchParams({ subscription: id, status: "paid", limit: "100", "expand[]": "data.payments" });
   const invoices = await listAll(config, "/v1/invoices", query, fetcher);
   const charges: SubscriptionCharge[] = [];
   let firstRefund: { paymentId: string; at: string } | null = null;
+  // Many payments are read a page at a time, from the customer they all belong to.
+  const together = invoices.length > READ_ALONE ? (await listAll(config, "/v1/charges", new URLSearchParams({
+    customer: providerId(invoices[0].customer, "cus"), limit: "100", "expand[]": "data.balance_transaction" }), fetcher)).filter((c) => c.paid === true) : null;
   for (const invoice of invoices) {
     if (invoice.object !== "invoice" || invoice.livemode !== (config.mode === "live")) throw new Error("stripe_invoice");
     if (invoiceSubscription(invoice) !== id) throw new Error("stripe_invoice");
@@ -485,10 +491,18 @@ async function subscriptionCharges(id: string, config: StripeConfig, fetcher: ty
     const paid = list(invoice.payments).filter((p) => p.status === "paid");
     if (paid.length !== 1 || object(paid[0].payment).type !== "payment_intent") throw new Error("stripe_invoice_payments");
     const paymentId = providerId(object(paid[0].payment).payment_intent, "pi");
-    const payment = modeObject(await stripeRequest(config, `/v1/payment_intents/${paymentId}`, undefined, undefined, fetcher), "payment_intent", config);
-    const chargeId = providerId(typeof payment.latest_charge === "string" ? payment.latest_charge : object(payment.latest_charge).id, "ch");
-    const charge = modeObject(await stripeRequest(config, `/v1/charges/${chargeId}?expand[]=balance_transaction`, undefined, undefined, fetcher), "charge", config);
-    if (payment.id !== paymentId || charge.id !== chargeId || charge.payment_intent !== paymentId || charge.currency !== "gbp" ||
+    const listed = together?.filter((c) => c.payment_intent === paymentId) ?? [];
+    let chargeId: string, charge: Record<string, unknown>;
+    if (listed.length === 1) {
+      charge = modeObject(listed[0], "charge", config);
+      chargeId = providerId(charge.id, "ch");
+    } else {
+      const payment = modeObject(await stripeRequest(config, `/v1/payment_intents/${paymentId}`, undefined, undefined, fetcher), "payment_intent", config);
+      if (payment.id !== paymentId) throw new Error("stripe_charge");
+      chargeId = providerId(typeof payment.latest_charge === "string" ? payment.latest_charge : object(payment.latest_charge).id, "ch");
+      charge = modeObject(await stripeRequest(config, `/v1/charges/${chargeId}?expand[]=balance_transaction`, undefined, undefined, fetcher), "charge", config);
+    }
+    if (charge.id !== chargeId || charge.payment_intent !== paymentId || charge.currency !== "gbp" ||
         typeof charge.amount !== "number" || typeof charge.amount_refunded !== "number" ||
         charge.refunded !== (charge.amount_refunded === charge.amount)) throw new Error("stripe_charge");
     const created = captureTime(charge, paid[0]);

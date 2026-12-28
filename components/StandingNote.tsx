@@ -6,6 +6,7 @@ import { refundDeadline, refundMessage } from "../lib/billing/membership-state";
 import { paymentRefund, ukDay, type MemberPayment } from "../lib/billing/membership-account";
 import { cancelEnds } from "../lib/billing/subscription";
 import { salesOpen } from "../lib/sales-open";
+import { offersAllowed } from "../lib/billing/offers";
 import { lockedMembership, standingWords, type Standing, type StandingDetails } from "../lib/billing/standing";
 
 /**
@@ -62,5 +63,5 @@ export function StandingNote({ standing, state, payment, rejoin, sales }: Standi
 export async function planNotice(user: AccessUser | null, standing?: (u: AccessUser) => Promise<Standing>): Promise<React.ReactNode> {
   if (!user || hasLibraryAccess(user)) return null;
   const found = standing ? { standing: await standing(user) } : await lockedMembership(user);
-  return found.standing === "none" ? null : <StandingNote {...found} sales={await salesOpen()} />;
+  return found.standing === "none" ? null : <StandingNote {...found} sales={await salesOpen() && await offersAllowed()} />;
 }

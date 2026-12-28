@@ -74,7 +74,7 @@
     "keepwise:plan-here:v1": "Safari storage notes (lib/household/storage-keep.ts): the value \"1\", set beside a saved plan so a Safari wipe (which removes it) can be told apart from a deliberate clear (which leaves it). Holds no plan data. Written only once the \"storage\" wording group is approved."
   },
   "sessionStorage": {
-    "keepwise:leaving:v1": "The account reference, for this tab only, from pressing \"Sign out everywhere\" or confirming account deletion until the next page has checked the answer (lib/household/browser-privacy.ts), so the right adult's choices are cleared. Described in the privacy notice under Cookies.",
+    "keepwise:leaving:v1": "The account reference, for this tab only, from pressing sign out, \"Sign out everywhere\" or clear saved choices, or confirming account deletion, with which of them it was, that press's random value and when it lapses, until the next page has checked the answer (lib/household/browser-privacy.ts), so the right adult's choices are cleared. Described in the privacy notice under Cookies.",
     "academy-preview:lesson:v1": "Lesson bookmark for the current tab only.",
     "bsid": "Random per-tab id so a visit is counted once; no personal data."
   },

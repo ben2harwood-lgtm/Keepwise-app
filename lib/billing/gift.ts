@@ -10,6 +10,8 @@ export const GIFT_REFUNDS = "While your account stays open, an unused gift stays
 /** These refund terms name "your confirmation", which the email is also called, but only the file has the dates. */
 export const giftRefunds = () => giftWordingReady() ? GIFT_REFUNDS.replace("Your confirmation shows both deadlines and the release date.",
   "The confirmation file you download from your gift page shows the cancellation and refund deadlines and when the code becomes available.") : GIFT_REFUNDS;
+/** A cancelled gift's record has no such file to point to. */
+const giftRefundsRecord = GIFT_REFUNDS.replace(" Your confirmation shows both deadlines and the release date.", "");
 const GIFT_ARRIVED = "The code stays locked until you tell us on your gift page that this file has arrived.";
 /** For the email and the file: the legal period apart from our longer promise, and what counts as cancelling in time. */
 export const GIFT_CANCEL_LAW = "You normally have until the end of the 14th day after the day you enter into this contract to cancel. If we failed to give you the required cancellation information, the law can give you longer. Our full refund promise also covers the whole time your gift is locked.";
@@ -26,11 +28,14 @@ const cancelForm = (seller: string, ordered?: string) => `To ${seller}\nI hereby
 
 /** The whole contract, for someone who cancelled before they had a copy of it. Used by the saved record and the email. */
 export const giftContractRecord = (f: { seller: string; service: string; complaints: string; ordered?: string; until?: string; origin?: string | null }): string[] => [
-  "The contract as it stood when you paid, for your records:", f.seller, ...f.service.split("\n\n"), GIFT_TERMS, giftRefunds(),
+  "The contract as it stood when you paid, for your records:", f.seller, ...f.service.split("\n\n"), GIFT_TERMS, giftRefundsRecord,
   ...(giftWordingReady() ? [...(f.until ? [`You could cancel until at least the end of ${f.until} (UK time).`] : []), GIFT_CANCEL_LAW, GIFT_CANCEL_SENT] : []),
   howToCancel("on your gift page"), cancelForm(f.seller, f.ordered),
   `${f.complaints}${f.origin ? ` Our full terms are at ${f.origin}/terms.` : ""}`,
 ];
+
+/** The two dates in that record. */
+export const giftRecordDates = (orderedAt: Date, paidAt: Date) => ({ ordered: day(orderedAt), until: lastDay(commercialRefundEnds(paidAt)) });
 
 /** The intent tier and the UK start-now version together identify the words shown.
  * Only the recipient asks for immediate access. */

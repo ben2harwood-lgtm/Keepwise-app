@@ -18,6 +18,7 @@ import { manifest as somethingHappened } from "../../features/something-happened
 import { deletionRuns } from "../../lib/billing/retention-run";
 import { companyIntro, legal, noticeDetails, privacyChecked, noticesReady, sharingOn, syncLive } from "../../lib/legal";
 import { claimSignedOff } from "../../lib/trust/claims";
+import { CLEARING_WARNING } from "../../lib/deletion-copies";
 import { CHECKINS_FOR_FREE_ACCOUNTS } from "../../lib/notices/choices";
 import { manifest as photoCleaner } from "../../features/photo-cleaner/manifest";
 
@@ -208,7 +209,7 @@ function AccountPrivacy({ checked, running, membership, course, email }: { check
         </>}
         {!syncLive() && <p>Household sharing is closed. Other adults cannot open your plan through their own KeepWise accounts. Someone with access to this browser or your files may still see it.</p>}
         <p>When you first sign in on a browser with saved answers, we may ask whether they are yours. Only choose to keep them if you made them.</p>
-        <p>Signing out here, deleting your account here or signing in with a different account normally clears the plans and progress linked to your account in this browser. Answers saved before signing in may still be here. If clearing fails, use this browser’s site-data settings.</p>
+        <p>Signing out here, deleting your account here or signing in with a different account normally clears the plans and progress linked to your account in this browser. Answers saved before signing in may still be here. If clearing fails, use this browser’s site-data settings.{CLEARING_WARNING}</p>
         <p>If your sign-in expires, or you sign out elsewhere, saved information can remain here. Deletion by email does not clear your devices. Files, printouts and device backups can also remain.</p>
         {/* The Something's happened thread's words (CLM-9869, 39713f90), plus the outside check's warning (A16, J01-21). */}
         {capabilityVisible(somethingHappened, false) && <p>If you choose to keep a record in Something’s happened, this browser stores which kind of problem it is, with your dates, ticks, choices and reference numbers, and a code that links it to your account. Later changes are saved automatically. We don’t receive them. For a picture of a child, we never keep what the picture shows or your answers about threats. Anyone using this browser may be able to see a record, and your dashboard may show a link to carry on, with a date but not the subject. You can delete a record at any time. We also try to delete it when you sign out here or another account signs in here. When your sign-in expires, the record is hidden but not deleted. If you choose ‘Sign out everywhere’ on another device, this browser may still show the record until its current sign-in expires, normally within an hour. An open page may still be visible. It is due to be deleted 30 days after you finish or 12 months after your last change, whichever comes first. After that date, we try to delete it the next time someone who is signed in opens the library or account in the same browser and profile. It may stay there longer if nobody signs in. Deleting it doesn’t remove printouts, calendar reminders or your device’s own backups. Avoid saving a record on a device that isn’t safe, and check that deleting it worked.</p>}
@@ -271,7 +272,7 @@ function AccountPrivacy({ checked, running, membership, course, email }: { check
         <h3>Signing out</h3>
         <p>Signing out removes these sign-in cookies from this browser. “Sign out everywhere” asks our sign-in service to end your sessions on every device. Another device may retain access until its current sign-in expires, normally within an hour. A page already open there may stay visible for longer.</p>
         {claimSignedOff("CLM-400-114") && <p>Another cookie notes, for up to 30 days, which sign-in this browser used last, so an older one can’t come back when it ends. It holds the time that sign-in began and a random number, and nothing about who you are. It stays after you sign out.</p>}
-        <p>Saved plans on other devices are not removed. Sign out on each device you can safely use. If you are already signed out, clear KeepWise’s site data in that browser.</p>
+        <p>Saved plans on other devices are not removed. Sign out on each device you can safely use. If you are already signed out, clear KeepWise’s site data in that browser.{CLEARING_WARNING}</p>
         <h3>Deleting your account</h3>
         <p>If deletion is interrupted, a receipt cookie lets you try again. After deletion, it lets a repeated request show the result safely. The cookie lasts up to one hour each time it is set.</p>
         <p>While account deletion is unfinished, we keep a coded receipt, the time and the account reference needed to finish it. When deletion succeeds, we remove the account reference. We keep the coded receipt for up to two days, so that a repeated request can show the result safely.</p>

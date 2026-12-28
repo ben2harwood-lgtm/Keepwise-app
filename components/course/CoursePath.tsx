@@ -36,7 +36,7 @@ function suggestedSession(progress: CourseProgress | null, situation?: (typeof s
  * The progress path: which sessions are finished on this device. Shows completion only, never a score.
  * Reads storage after the page loads, so the first paint is the same for everyone.
  */
-export function CoursePath() {
+export function CoursePath({ clearing = "" }: { clearing?: string } = {}) {
   const [progress, setProgress] = useState<CourseProgress | null>(null);
   const [checked, setChecked] = useState<"pending" | "ok" | "failed">("pending");
   const [situationId, setSituationId] = useState("");
@@ -59,7 +59,7 @@ export function CoursePath() {
       setProgress(null);
       setMessage("Progress forgotten on this device.");
     } else {
-      setMessage("This browser didn't let us remove it. Clear this site's data in the browser settings.");
+      setMessage(`This browser didn't let us remove it. Clear this site's data in the browser settings.${clearing}`);
     }
   }
 

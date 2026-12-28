@@ -5,6 +5,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 
+vi.mock("../lib/billing/offers", () => ({ offersAllowed: async () => true }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock("../lib/guard", () => ({ canAccessLibrary: vi.fn(async () => false) }));
 

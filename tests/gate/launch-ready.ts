@@ -51,6 +51,8 @@ describe("the one full launch", () => {
 
   it("tells people about the cookie every sign-in sets", () => expect(claimSignedOff("CLM-400-114"), "CLM-400-114 is not approved").toBe(true));
 
+  it("warns what clearing site data takes with it", () => expect(claimSignedOff("CLM-400-122"), "CLM-400-122 is not approved").toBe(true));
+
   it("shows a finished privacy notice, with the postal address people can complain to", () => {
     // Every version of the complaints line points to the address, so an email alone isn't enough.
     expect(legal.address, "no postal address").not.toBe("to be confirmed");

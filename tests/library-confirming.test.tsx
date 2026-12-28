@@ -4,6 +4,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 
 const found = vi.hoisted(() => ({ standing: "none", waiting: null as null | object, user: null as null | object }));
+vi.mock("../lib/billing/offers", () => ({ offersAllowed: async () => true }));
 vi.mock("../components/RefreshWhileConfirming", () => ({ RefreshWhileConfirming: () => <i data-asking /> }));
 vi.mock("../components/notices/ConfirmationGate", () => ({ ConfirmationGate: () => <i data-gate />, ConfirmationDownload: () => null }));
 vi.mock("../lib/access", async original => ({ ...await original<typeof import("../lib/access")>(), getCurrentUser: async () => found.user }));

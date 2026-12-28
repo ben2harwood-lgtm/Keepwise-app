@@ -11,6 +11,7 @@ import { canEndNow, memberSubscription, paymentRefund, ukDay } from "../../../li
 import { membershipState } from "../../../lib/billing/membership-state";
 import { deletionRollback } from "../../../lib/release";
 import { salesOpen } from "../../../lib/sales-open";
+import { offersAllowed } from "../../../lib/billing/offers";
 import { brand } from "../../../lib/brand";
 import { DELETED_COPIES, DELETION_COPIES, SHARED_COPIES } from "../../../lib/deletion-copies";
 import { PAYMENT_RETENTION } from "../../../lib/payment-retention";
@@ -59,7 +60,7 @@ async function membershipOptions(session: Awaited<ReturnType<typeof getAdultSess
   const [sub, queue, gift] = await Promise.all([memberSubscription(db, session.user), deletionState(db, session.user.id),
     // Only a warning, so a list that can't be read never stops anyone deleting their account.
     claimSignedOff("CLM-400-174") ? unusedGift(db, session.user.id, stripeConfig()?.mode ?? "live") : "no"]);
-  const giftPage = gift !== "no" && await salesOpen();
+  const giftPage = gift !== "no" && await salesOpen() && await offersAllowed();
   const membership = membershipState(session.user, sub, { own: true });
   const immediate = sub && !sub.endedAt && canEndNow(sub.status);
   const running = sub && !sub.endedAt && ["active", "trialing"].includes(sub.status);

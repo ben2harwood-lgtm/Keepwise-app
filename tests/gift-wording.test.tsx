@@ -92,6 +92,10 @@ describe("the gift email and file", () => {
     expect(text).not.toContain("We are refunding");
     // A gift cancelled early never gets its purchase email, so this one carries the contract too (Q07 J01-3).
     for (const part of ["The contract as it stood when you paid, for your records:", "The recipient gets one membership", "I hereby give notice", "Complaints:"]) expect(text).toContain(part);
+    // With the purchase's own dates, and no pointer to a file that shows them.
+    const dated = giftCancelled({ reference: intent, askedAt: new Date("2027-01-07T18:00:00Z"), pence: 9900, orderedAt: new Date("2027-01-04T23:30:00Z"), paidAt: new Date("2027-01-05T00:05:00Z") }).text;
+    for (const part of ["You could cancel until at least the end of 19 January 2027 (UK time).", "Ordered on 4 January 2027."]) expect(dated).toContain(part);
+    expect(dated).not.toMatch(/confirmation file you download|confirmation shows both deadlines/);
   });
 
   it("keep the earlier words until all of the new ones are approved", async () => {

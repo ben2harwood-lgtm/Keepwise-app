@@ -200,7 +200,7 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
   type Ack = { user_id: string; email: string; key: string; action: "cancel" | "end-now" | "refund";
     ends_at: string; past_due: boolean; amount_pence: number | null;
     ended_on?: string | null; upgrade?: boolean; family_end?: string | null; family_kept?: boolean | null; later_payments?: boolean;
-    notified_at?: string | null; channel?: string | null };
+    notified_at?: string | null; channel?: string | null; gift_ordered_at?: string | null; gift_paid_at?: string | null };
   const ackArgs = { at, only_key: options.only?.acknowledgement ?? null, mode: giftMode() };
   const acks = options.only ? await rpc<Ack>(db, "kwn_due_acks", ackArgs) : await listOf<Ack>("acknowledgement", "kwn_due_acks", ackArgs);
   // Owed is written before the first goes, and only taken back once one that says how it settled has gone. A run that sends
@@ -216,7 +216,8 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
       ...(deadline ? { deadline, lastSafeDay: ukDate(deadline) } : {}),
       // Written before a Plus refund settled, it can only say "if" about Family. Then a second one follows (kwn_due_acks).
       ...(r.upgrade === true && !r.key.endsWith(":outcome") ? outcomeNote(r) : {}),
-    render: () => r.key.startsWith(GIFT_ACK) ? giftCancelled({ reference: r.key.slice(GIFT_ACK.length), askedAt: new Date(r.ends_at), pence: r.amount_pence })
+    render: () => r.key.startsWith(GIFT_ACK) ? giftCancelled({ reference: r.key.slice(GIFT_ACK.length), askedAt: new Date(r.ends_at), pence: r.amount_pence,
+        orderedAt: r.gift_ordered_at ? new Date(r.gift_ordered_at) : null, paidAt: r.gift_paid_at ? new Date(r.gift_paid_at) : null })
       : acknowledgement({ action: r.action, endsAt: new Date(r.ends_at), pastDue: r.past_due, amountPence: r.amount_pence,
         ...(r.ended_on ? { endedOn: new Date(r.ended_on) } : {}), laterPayments: r.later_payments === true,
         upgrade: r.upgrade === true ? { familyEnd: r.family_end ? new Date(r.family_end) : null, kept: r.family_kept ?? null } : null }) });

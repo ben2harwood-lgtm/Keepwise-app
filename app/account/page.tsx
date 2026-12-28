@@ -2,7 +2,6 @@ import React from "react";
 import { claimSignedOff } from "../../lib/trust/claims";
 import styles from "../member.module.css";
 import Link from "next/link";
-import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
@@ -13,11 +12,11 @@ import { START_NOW_FIELD, GIFT_SALES_READY, SUBSCRIPTION_BILLING_READY, upgradeS
 import { accountPurchases, refundEligible, type AccountPurchase } from "../../lib/billing/account";
 import { localBillingRequest, localBillingUrl } from "../../lib/billing/local";
 import { salesOpen } from "../../lib/sales-open";
+import { inStoreApp } from "../../lib/billing/offers";
 import { paymentsHere } from "../../lib/billing/available";
 import { purchaseDetails } from "../../lib/billing/standing";
 import { servedPath } from "../../lib/release";
 import { brand } from "../../lib/brand";
-import { isStoreApp } from "../../lib/store-app";
 import { membershipState, refundDeadline, refundMessage, renewalMarker, unpaidMessage, type MembershipState } from "../../lib/billing/membership-state";
 import { MONTHLY_BILLING } from "../../lib/offer";
 import { monthlyReminders, yearlyReminders } from "../../lib/notices/schedule";
@@ -31,6 +30,7 @@ import { appOfflineEnabled } from "../../lib/pwa/app-offline";
 import { ScheduledDeletion } from "./ScheduledDeletion";
 import { deletionState } from "../../lib/account-erasure";
 import { BrowserPrivacy } from "./BrowserPrivacy";
+import { CLEARING_WARNING } from "../../lib/deletion-copies";
 import { syncDisclosed } from "../../lib/sync/switch";
 import { householdBrowsers } from "../../lib/sync/leave";
 import { AdultField } from "../../components/household/AdultField";
@@ -172,9 +172,9 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   const purchase = purchases.find(p => membership ? p.id === membership.intentId : p.tier === "system");
   const state = membershipState(session.user, membership, { purchase, endedNow: !!progress });
   // The store apps leave past payment amounts out. The renewal price and receipts stay (docs/mobile/README.md).
-  const storeApp = (membership !== null || purchases.length > 0) && isStoreApp((await headers()).get("user-agent"));
+  const storeApp = await inStoreApp();
   // During the quiet opening buying and restarting a renewal are closed, as in r0m (app/api/account/membership/route.ts).
-  const sales = await salesOpen();
+  const sales = !storeApp && await salesOpen();
   // The same check as the POST behind each button that starts or restarts a charge.
   const payments = !!(await paymentsHere());
   // A covered adult can still manage their own previous subscription. Never borrow the payer's controls.
@@ -182,7 +182,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     ? membershipState(session.user, membership, { purchase, own: true, endedNow: !!progress }) : state;
   const billing = !unavailable && own.kind === "ended" && getDb();
   // The same check as the other pages, so a new payment still being taken is not followed by an offer to pay again.
-  const rejoin = !!billing && (await purchaseDetails(session.user, billing)).rejoin === true;
+  const rejoin = !storeApp && !!billing && (await purchaseDetails(session.user, billing)).rejoin === true;
   // A redirect can be replayed or arrive before the billing webhook. Confirm against this adult's records.
   const result = searchParams?.result;
   const renewable = own.control && membership?.status !== "incomplete" ? membership : null;
@@ -221,7 +221,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   if (membership) purchases = purchases.filter(p => p.id !== membership.intentId && !past.some(sub => sub.intentId === p.id));
   const accessNote = state.source === "covered" || (!membership && state.kind !== "refunded") ? state.message : null;
   // Beside both buttons, because either one clears this browser. Hidden until the register has it signed off.
-  const clearsHere = claimSignedOff("CLM-400-010") && <p>Signing out here normally clears the plans and progress linked to your account in this browser. Answers saved before signing in may still be here. If clearing fails, use this browser’s site-data settings. To keep your plans, first download a copy under “Saved plans and progress on this browser”. For your first-phone plan, choose “Download my answers” on its page. That file makes the plan again, but not your ticks. On a shared device, a download may not be safe either.</p>;
+  const clearsHere = claimSignedOff("CLM-400-010") && <p>Signing out here normally clears the plans and progress linked to your account in this browser. Answers saved before signing in may still be here. If clearing fails, use this browser’s site-data settings. To keep your plans, first download a copy under “Saved plans and progress on this browser”. For your first-phone plan, choose “Download my answers” on its page. That file makes the plan again, but not your ticks. On a shared device, a download may not be safe either.{CLEARING_WARNING}</p>;
   return <><SiteHeader /><AdultPage owner={adultTag(session.user.id)}><main className={`kw-backdrop ${styles.screen}`} data-membership-state={unavailable ? undefined : state.kind}>
   <div className="container narrow">
     <div className={`kw-glass kw-glass--tinted ${styles.intro}`}>
@@ -306,7 +306,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
       {/* Never a promise that signing out clears everything (Astra R10 J01-4). The words beside the buttons say what it does. */}
       {claimSignedOff("CLM-400-090") && <p>While you’re signed in, anyone using this browser can see your saved plans and progress. Remove downloaded copies separately.</p>}
       <p>Your household answers and plan stay in your browser. <Link prefetch={false} href="/plan">Open your first-phone plan</Link> to download or clear your four first-phone answers. Downloading copies only the answers on screen. If this tab shows different answers, open your plan in a new tab to download the saved ones separately.{session.user.isCurrent && <> To keep your household plan and progress, download them from <Link prefetch={false} href="/library/household#keep-a-copy">Household</Link>.</>} Keep a copy of each before clearing browser data. On a shared browser, check whose answers are saved before downloading or clearing them.</p>
-      <BrowserPrivacy />
+      <BrowserPrivacy warning={CLEARING_WARNING} />
       <h3>Account correction or deletion</h3>
       {queue?.due && <ScheduledDeletion due={queue.due} adult={session.user.id} />}
       {deletion && !queue && <p>We could not check for scheduled deletion. Please reload this page.</p>}
