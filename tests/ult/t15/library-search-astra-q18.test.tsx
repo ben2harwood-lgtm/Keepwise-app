@@ -47,13 +47,17 @@ describe("Astra Q18, J01-6: the dashboard keeps Find official help", () => {
 describe("Astra Q18, J01-7: a past passive disclosure stays a disclosure", () => {
   it.each(["she was being shown explicit content", "she was being shown explicit content how do i block it",
     "he was getting sent explicit pics how do i stop it", "my daughter got sent explicit videos how can i block them",
-    "my son has been sent explicit images can i filter it", "she keeps getting sent explicit content how do i stop it"])("%s", (query) => {
+    "my son has been sent explicit images can i filter it", "she keeps getting sent explicit content how do i stop it",
+    "she was still being shown explicit content", "she was still being shown explicit content how do i block it",
+    "she is being shown explicit content how do i block it", "he keeps being sent explicit pictures how do i stop it",
+    "my son has been getting sent porn"])("%s", (query) => {
     expect(worryThemes(words(query)), query).toContain("sexual content and abuse");
     expect(links(query)[0], query).toBe("/emergency");
   });
 
   it.each(["how do i stop him being shown explicit content", "block explicit content on youtube", "filter explicit content on tiktok",
-    "how do i stop her getting sent explicit content"])(
+    "how do i stop her getting sent explicit content",
+    "what settings stop explicit content"])(
     "a question only about the future (%s) is not a disclosure", (query) => {
       expect(worryThemes(words(query)), query).not.toContain("sexual content and abuse");
     });

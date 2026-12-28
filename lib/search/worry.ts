@@ -57,6 +57,9 @@ const EVERYDAY_FEAR = "(?:the )?(?:dark|spiders?|dogs?|cats?|heights|clowns?|thu
 const FEAR = "(?:scared|scareed|scard|afraid|terrified|frightened|petrified|fearful|panicking|unsafe|not safe|in danger)";
 const PERSON = "(?:guy|guys|man|men|bloke|blokes|stranger|strangers|adult|adults|grown|older|olders|someone|somebody|"
   + "person|people|lad|lads|teacher|coach|tutor|boy|boys|girl|girls|woman|women|lady)";
+/** Words that can sit inside a passive disclosure ("was still being shown", "keeps on getting sent"). */
+const MEANWHILE = "(?:still|also|now|just|then|again|on|apparently|actually|even|always|constantly|repeatedly|regularly|already|"
+  + "recently|currently|often|sometimes|definitely|deliberately)";
 const CONTACT = "(?:messag\\w*|dms|text(?:s|ed|ing)?|chat(?:s|ted|ting)?|talk(?:s|ed|ing)?|add(?:s|ed|ing)?|friend request\\w*|call(?:s|ed|ing)?|"
   + "ring(?:s|ing)?|send\\w*|sent|gift\\w*|follow\\w* (?:her|him) on|video call\\w*|facetim\\w*|contact(?:s|ed|ing)?|groom\\w*)";
 const PLACE_ONLINE = "(?:online|internet|snapchat|tiktok|instagram|insta|discord|roblox|fortnite|minecraft|xbox|playstation|ps5|ps4|"
@@ -243,9 +246,10 @@ const THEMES: readonly { name: string; patterns: readonly RegExp[] }[] = [
     // Astra R41 (J01-3): something that has already happened is still a disclosure when a way to stop it follows
     // ("she saw explicit content how do i block it"). Only a past form, and never "being shown" or "getting sent".
     /(?<! being| getting| get| gets| from) (?:downloaded|watched|saw|seen|shown|showed|sent|opened|viewed|found|looked at) (?:\w+ ){0,2}explicit (?:content|videos?|vids?|pics|images?|stuff|material|sites?|websites?|films?) /,
-    // Astra Q18 (J01-7): a past or ongoing passive disclosure ("she was being shown", "he was getting sent", "she got sent")
-    // is a disclosure whatever follows. A question about the future ("stop him being shown", "if she is shown") has no "was" or "got".
-    / (?:was|were|been|got|keeps) (?:being |getting )?(?:shown|showed|sent|given) (?:\w+ ){0,2}explicit (?:content|videos?|vids?|pics|images?|stuff|material|sites?|websites?|films?) /,
+    // Astra Q18 (J01-7), Q03 (J01-6): a past or ongoing passive disclosure ("she was still being shown", "she is being shown",
+    // "she got sent") is a disclosure whatever follows. A question about the future ("stop him being shown", "if she is shown")
+    // has no "was" or "got", and no "is" straight before "being".
+    new RegExp(` (?:(?:was|were|been|got|keeps?|kept)(?: ${MEANWHILE}){0,2}(?: being| getting)?|(?:is|are|am|s|re)(?: ${MEANWHILE}){0,2} (?:being|getting))(?: ${MEANWHILE}){0,2} (?:shown|showed|sent|given) (?:\\w+ ){0,2}explicit (?:content|videos?|vids?|pics|images?|stuff|material|sites?|websites?|films?) `),
     / (?:porn\w*|pornograph\w*|xxx|onlyfans|only fans|hentai|nsfw) /,
     / (?:dick|d|cock|willy|privates|explicit|rude|dirty|sexy|sexual|naked|nude|nudes|nudez|nood\w*) (?:pics|photos?|images?|videos?|snaps?|messages|parts) /,
     / (?:pics|videos?|selfies|snaps|photos?) of (?:her|him|them)sel(?:f|ves) /, / send (?:him|her|them|me|you) (?:pics|videos?|selfies|snaps|nudes|stuff) /, / (?:sending|sent|send\w*) (?:pics|videos?|selfies|snaps|nudes)(?: \w+){0,3} to (?:a|an|this|that|some|older|the) /,
