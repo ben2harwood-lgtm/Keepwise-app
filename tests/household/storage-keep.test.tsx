@@ -1,3 +1,8 @@
+/**
+ * Plan reminders, full version (Astra A08 J06-4 to J06-13), as they work once switched on: the real switch is off
+ * (tests/household/restore-recheck.test.tsx and plan-reminders.test.tsx check that nothing is written while it is).
+ */
+import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -15,11 +20,9 @@ const set = vi.hoisted(() => vi.fn((name: string, value: string, options: { maxA
 const account = vi.hoisted(() => ({ current: null as null | { owner: string; kept?: boolean } }));
 vi.mock("../../lib/auth/session", () => ({ getAdultSession: session }));
 vi.mock("../../lib/pwa/app-offline", () => ({ appOfflineEnabled: () => false }));
-// These describe plan reminders as they will work once switched on. They are off for the opening (Astra A08 J06-4,
-// J06-5): tests/household/restore-recheck.test.tsx checks nothing is set or shown while the real switch is off.
 vi.mock("../../lib/household/reminders-switch", () => ({ PLAN_REMINDERS: true }));
 vi.mock("next/headers", () => ({ cookies: async () => ({
-  getAll: () => [...jar].map(([name, value]) => ({ name, value })), 
+  getAll: () => [...jar].map(([name, value]) => ({ name, value })),
   has: (name: string) => jar.has(name), get: (name: string) => jar.has(name) ? { value: jar.get(name)! } : undefined, set,
 }) }));
 vi.mock("../../lib/household/browser-privacy", () => ({
@@ -27,12 +30,15 @@ vi.mock("../../lib/household/browser-privacy", () => ({
   checkMember: () => { if (!account.current) throw new Error("Sign in first"); return account.current; },
 }));
 
-import { PLAN_KEPT_COOKIE, planKeptTag } from "../../lib/household/plan-kept-cookie";
+import { PLAN_KEPT_COOKIE, newPlanKeptValue, planKeptFor } from "../../lib/household/plan-kept-cookie";
 import { forgetPlanKept, markPlanKept } from "../../lib/household/plan-kept";
 import { browserSession } from "../../lib/household/browser-session";
 import { clearSession } from "../../lib/auth/policy";
-import { BACKUP_AT_KEY, keepStorage, lastBackup, notePlanHere, PLAN_HERE_KEY, planHereNoted, recordBackup, safariTab, serverRemembersPlan } from "../../lib/household/storage-keep";
-import { StorageNotice, goToRestore, planSaved, storageView } from "../../components/household/StorageNotice";
+import { BACKUP_AT_KEY, PLAN_HERE_KEY, REMINDERS_KEY, browserTab, cookieHere, cookieSeconds, dropMarkerHeld, dropRecordsHeld,
+  forgetCookie, lastBackup, notePlanHereHeld, offRecords, planHereNoted, recordBackupHeld, remindersOn, setCookie,
+  turnOnHeld } from "../../lib/household/storage-keep";
+import { StorageNotice, decide, goToRestore, planSaved, type Seen } from "../../components/household/StorageNotice";
+import { PlanReminders } from "../../components/household/PlanReminders";
 import { setAnswers } from "../../lib/first-phone/browser";
 import { STORAGE_KEY as FIRST_PHONE_KEY } from "../../lib/first-phone/choices";
 import { PROGRESS_KEY } from "../../lib/first-phone/progress";
@@ -42,120 +48,226 @@ import { cookiesOf } from "../helpers/sign-in-cookies";
 const HERE = cookiesOf("adult-a");
 
 const IPHONE_SAFARI = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1";
-const MAC_SAFARI = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Safari/605.1.15";
-const IPHONE_CHROME = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/131.0.6778.73 Mobile/15E148 Safari/604.1";
-const IPHONE_FIREFOX = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) FxiOS/133.0 Mobile/15E148 Safari/605.1.15";
-const DESKTOP_CHROME = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
-const ANDROID_CHROME = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36";
-const MAC_EDGE = MAC_SAFARI.replace("Safari/605.1.15", "Safari/605.1.15 Edg/131.0.0.0");
+const IPAD_FIREFOX = "Mozilla/5.0 (iPad; CPU OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) FxiOS/133.0 Mobile/15E148 Safari/605.1.15";
+const SECRET = "a-fictional-plan-reminders-secret-of-forty-chars";
+const OPEN = "dashboard,times,child,plan-reminders";
+const today = () => new Date().toISOString().slice(0, 10);
+const daysAgo = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString().slice(0, 10);
 
 const user = { id: "adult-a", email: "a@example.test", hasPaidPurchase: true, isCurrent: true, isAdmin: false };
 beforeEach(() => {
   jar.clear(); set.mockClear(); account.current = null; window.localStorage.clear();
   session.mockResolvedValue({ status: "authenticated", user, expiresAt: Date.now() / 1000 + 1800 });
+  vi.stubEnv("PLAN_KEPT_SECRET", SECRET);
+  vi.stubEnv("KEEPWISE_DASHBOARD_COPY", OPEN);
 });
 afterEach(() => { vi.unstubAllEnvs(); });
 
-describe("which browsers get the Safari note", () => {
-  it.each([[IPHONE_SAFARI, true], [MAC_SAFARI, true], [IPHONE_CHROME, false], [IPHONE_FIREFOX, false],
-    [DESKTOP_CHROME, false], [ANDROID_CHROME, false], [MAC_EDGE, false], [IPHONE_SAFARI + " KeepWiseApp/1 (ios)", false],
-    [IPHONE_SAFARI.replace("Mobile/15E148", "GSA/350.0.0 Mobile/15E148"), false], [IPHONE_SAFARI + " Ddg/18.2", false]])(
-    "%s", (ua, safari) => expect(safariTab(ua, false)).toBe(safari));
-  it("never in a Home Screen web app", () => expect(safariTab(IPHONE_SAFARI, true)).toBe(false));
-});
-
-describe("what the notice shows", () => {
-  it("says the plan has gone only after a wipe in a Safari tab, never after a deliberate clear", () => {
-    // Wiped: nothing saved, the server remembers a plan here, and the plan-here mark went with it.
-    expect(storageView(false, true, true, null, false)).toEqual({ kind: "gone" });
-    // A deliberate clear (Clear everything, the map only, unticking, another adult) leaves the mark.
-    expect(storageView(false, true, true, null, true)).toEqual({ kind: "none" });
-    // Not a Safari tab (another browser, the app, a Home Screen app): the seven-day rule isn't the reason.
-    expect(storageView(false, true, false, null, false)).toEqual({ kind: "none" });
-    expect(storageView(false, false, true, null, false)).toEqual({ kind: "none" });
-    // Unreadable choices are not an empty browser: never invite a restore over them.
-    expect(storageView(null, true, true, null, false)).toEqual({ kind: "none" });
-    expect(storageView(true, true, false, null)).toEqual({ kind: "none" });
-    expect(storageView(true, true, true, "2026-12-20")).toEqual({ kind: "safari", on: "2026-12-20" });
-  });
-  it("renders nothing before the storage wording is approved", () => {
-    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,child");
-    expect(renderToStaticMarkup(<StorageNotice baseSchema={{} as never} markKept={markPlanKept} />)).toBe("");
-  });
-});
-
-describe("asking the browser to keep storage", () => {
-  it("asks only in a Safari tab or Home Screen app, once", () => {
-    const persist = vi.fn(async () => true);
-    vi.stubGlobal("navigator", { storage: { persist }, userAgent: DESKTOP_CHROME });
-    keepStorage(DESKTOP_CHROME, false);
-    expect(persist).not.toHaveBeenCalled();
-    keepStorage(IPHONE_SAFARI, false);
-    keepStorage(IPHONE_SAFARI, false);
-    expect(persist).toHaveBeenCalledTimes(1);
-  });
-});
-
-describe("plan-here mark", () => {
-  it("is a bare yes, set beside a saved plan", () => {
-    expect(planHereNoted()).toBe(false);
-    notePlanHere();
-    expect(planHereNoted()).toBe(true);
-    expect(window.localStorage.getItem(PLAN_HERE_KEY)).toBe("1");
-  });
-});
-
-describe("backup date", () => {
-  it("belongs to the adult who downloaded it", () => {
+describe("J06-4: off until the adult turns them on", () => {
+  it("nothing is written, read for a note or shown before the choice", () => {
     account.current = { owner: "owner-a" };
+    expect(remindersOn()).toBe(false);
+    notePlanHereHeld("owner-a");
+    expect(recordBackupHeld("2026-12-22", "owner-a")).toBe(false);
     expect(lastBackup()).toBeNull();
-    recordBackup("2026-12-22");
-    expect(lastBackup()).toBe("2026-12-22");
-    account.current = { owner: "owner-b" };
-    expect(lastBackup()).toBeNull();
-    window.localStorage.setItem(BACKUP_AT_KEY, "not json");
-    expect(lastBackup()).toBeNull();
+    expect([...store.keys()]).toEqual([]);
   });
-  it("is unknown when signed out", () => {
-    recordBackup("2026-12-22");
-    expect(window.localStorage.getItem(BACKUP_AT_KEY)).toBeNull();
-    expect(serverRemembersPlan()).toBe(false);
+  it("the choice is off by default and says nothing is stored until it is turned on", () => {
+    account.current = { owner: "owner-a" };
+    const html = renderToStaticMarkup(<PlanReminders schema={getMemberSchema()} markKept={async () => true} forgetKept={async () => true} />);
+    expect(html).toContain("Plan reminders are off. Nothing for them is stored until you turn them on.");
+    expect(html).toContain("Turn on plan reminders");
+    expect(html).toContain("a cookie called kw_plan_kept");
+    expect(html).toContain("Turning them off, signing out here or clearing everything removes these records and the cookie.");
+    expect(html).not.toMatch(/\b(safe|protected|guarantee)/i);
+  });
+  it("neither the choice nor a note shows until Ben has approved the words", () => {
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,child,storage");
+    account.current = { owner: "owner-a" };
+    expect(renderToStaticMarkup(<PlanReminders schema={getMemberSchema()} markKept={async () => true} forgetKept={async () => true} />)).toBe("");
+    expect(renderToStaticMarkup(<StorageNotice baseSchema={{} as never} markKept={markPlanKept} forgetKept={forgetPlanKept} />)).toBe("");
+    expect(turnOnHeld("owner-a", today(), true)).toBe(false);
+    expect([...store.keys()]).toEqual([]);
+  });
+  it("turning on keeps the choice for this adult, and the marker only beside saved choices", () => {
+    account.current = { owner: "owner-a" };
+    expect(turnOnHeld("owner-b", today(), true)).toBe(false);
+    expect(turnOnHeld("owner-a", today(), false)).toBe(true);
+    expect(remindersOn()).toBe(true);
+    expect(planHereNoted()).toBe(false);
+    notePlanHereHeld("owner-a");
+    expect(store.get(PLAN_HERE_KEY)).toBe("1");
+    account.current = { owner: "owner-b" };
+    expect(remindersOn()).toBe(false);
   });
 });
 
-describe("the plan-kept cookie", () => {
-  it("is never set before the privacy notice describes it", async () => {
-    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,child");
-    expect(await markPlanKept()).toBe(false);
+describe("J06-10: how long the records last", () => {
+  it("reminders lapse a year after they were turned on, and the cookie never outlives that", () => {
+    account.current = { owner: "owner-a" };
+    turnOnHeld("owner-a", daysAgo(100), true);
+    expect(remindersOn()).toBe(true);
+    expect(cookieSeconds()).toBeGreaterThan(264 * 86_400);
+    expect(cookieSeconds()).toBeLessThanOrEqual(266 * 86_400);
+    turnOnHeld("owner-a", daysAgo(366), true);
+    expect(remindersOn()).toBe(false);
+    expect(cookieSeconds()).toBe(0);
+    // Lapsed records are leftovers: the notes remove them (decide below).
+    expect(offRecords()).toBe(true);
+  });
+  it("the server caps the cookie at what the page asks for, never more than a year, and sets none for nothing", async () => {
+    expect(await markPlanKept(1000)).toBe(true);
+    expect(set.mock.calls.at(-1)![2]).toMatchObject({ httpOnly: true, sameSite: "lax", maxAge: 1000 });
+    expect(await markPlanKept(10 * 365 * 86_400)).toBe(true);
+    expect(set.mock.calls.at(-1)![2]).toMatchObject({ maxAge: 365 * 86_400 });
+    set.mockClear();
+    expect(await markPlanKept(0)).toBe(false);
     expect(set).not.toHaveBeenCalled();
   });
-  it("holds only a one-way digest tied to the adult, and is reported back as a yes or no", async () => {
-    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,child,storage");
-    expect(await markPlanKept()).toBe(true);
-    const value = jar.get(PLAN_KEPT_COOKIE)!;
-    expect(value).toBe(planKeptTag("adult-a"));
-    expect(value).not.toContain("adult-a");
-    expect(set.mock.calls[0][2]).toMatchObject({ httpOnly: true, sameSite: "lax", maxAge: 365 * 24 * 60 * 60 });
-    jar.set("kw_adult_current", HERE.mark); jar.set(HERE.session, "h.e30.s");
-    expect(await browserSession()).toMatchObject({ kept: true });
-    jar.set(PLAN_KEPT_COOKIE, planKeptTag("adult-b"));
-    expect(await browserSession()).toMatchObject({ kept: false });
-    const answer = await browserSession();
-    expect(JSON.stringify(answer)).not.toContain(planKeptTag("adult-b"));
+});
+
+describe("J06-6: the cookie is a keyed MAC over a fresh random value", () => {
+  it("differs in every browser, verifies only for its adult, and holds no plain digest of the account", () => {
+    const one = newPlanKeptValue("adult-a")!;
+    const two = newPlanKeptValue("adult-a")!;
+    expect(one).not.toBe(two);
+    expect(one).not.toContain("adult-a");
+    expect(planKeptFor(one, "adult-a")).toBe(true);
+    expect(planKeptFor(two, "adult-a")).toBe(true);
+    expect(planKeptFor(one, "adult-b")).toBe(false);
+    expect(planKeptFor(one.slice(0, -1) + (one.endsWith("A") ? "B" : "A"), "adult-a")).toBe(false);
+    expect(planKeptFor(one, "adult-a", { PLAN_KEPT_SECRET: "another-fictional-secret-of-at-least-32-chars" })).toBe(false);
   });
-  it("is not set when signed out", async () => {
-    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "storage");
-    session.mockResolvedValue({ status: "absent" });
-    expect(await markPlanKept()).toBe(false);
+  it("without the server key, no cookie is made", async () => {
+    vi.stubEnv("PLAN_KEPT_SECRET", "short");
+    expect(newPlanKeptValue("adult-a")).toBeNull();
+    expect(await markPlanKept(1000)).toBe(false);
+    expect(set).not.toHaveBeenCalled();
+  });
+  it("only a yes or no goes back, and another adult's, an older digest or any cookie while reminders are closed is removed (J06-8)", async () => {
+    expect(await markPlanKept(1000)).toBe(true);
+    const value = jar.get(PLAN_KEPT_COOKIE)!;
+    jar.set("kw_adult_current", HERE.mark); jar.set(HERE.session, "h.e30.s");
+    const answer = await browserSession();
+    expect(answer).toMatchObject({ kept: true });
+    expect(JSON.stringify(answer)).not.toContain(value);
+    jar.set(PLAN_KEPT_COOKIE, newPlanKeptValue("adult-b")!);
+    expect(await browserSession()).toMatchObject({ kept: false });
+    expect(jar.has(PLAN_KEPT_COOKIE)).toBe(false);
+    jar.set(PLAN_KEPT_COOKIE, "an-old-plain-sha256-digest");
+    await browserSession();
+    expect(jar.has(PLAN_KEPT_COOKIE)).toBe(false);
+    jar.set(PLAN_KEPT_COOKIE, value);
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard");
+    expect(await browserSession()).toMatchObject({ kept: false });
     expect(jar.has(PLAN_KEPT_COOKIE)).toBe(false);
   });
-  it("goes when the adult clears everything or signs out", async () => {
-    jar.set(PLAN_KEPT_COOKIE, planKeptTag("adult-a"));
-    await forgetPlanKept();
+  it("is not set when signed out, and goes at sign-out", async () => {
+    session.mockResolvedValue({ status: "absent" });
+    expect(await markPlanKept(1000)).toBe(false);
+    expect(jar.has(PLAN_KEPT_COOKIE)).toBe(false);
+    jar.set(PLAN_KEPT_COOKIE, "x");
+    expect(await forgetPlanKept()).toBe(true);
     expect(jar.has(PLAN_KEPT_COOKIE)).toBe(false);
     const cookies = new Map<string, number>();
     clearSession({ cookies: { set: (name, _value, options) => cookies.set(name, options.maxAge) } }, { has: () => true, getAll: () => [] });
     expect(cookies.get(PLAN_KEPT_COOKIE)).toBe(0);
+  });
+});
+
+describe("J06-7, J06-8: what the notes do", () => {
+  const seen = (over: Partial<Seen>): Seen => ({ on: true, saved: true, noted: true, kept: true, leftovers: false, tab: true, backup: null, ...over });
+  it("on, with saved choices: the marker and cookie follow them, and the tip shows only in a browser tab", () => {
+    expect(decide(seen({ kept: false }))).toMatchObject({ note: true, mark: true, view: { kind: "tip", on: null } });
+    expect(decide(seen({ backup: "2026-12-20" }))).toMatchObject({ mark: false, view: { kind: "tip", on: "2026-12-20" } });
+    expect(decide(seen({ tab: false })).view).toEqual({ kind: "none" });
+  });
+  it("saved choices gone while the marker is still here were cleared on purpose: the cookie goes, then the marker, and no note", () => {
+    expect(decide(seen({ saved: false }))).toMatchObject({ forget: true, dropMarker: true, view: { kind: "none" } });
+    expect(decide(seen({ on: false, saved: false }))).toMatchObject({ forget: true, dropMarker: true, view: { kind: "none" } });
+  });
+  it("only the cookie left: the browser lost reminders and choices together, so the softened note shows", () => {
+    expect(decide(seen({ on: false, saved: false, noted: false }))).toMatchObject({ view: { kind: "gone" }, forget: false });
+    // Choices back with reminders off: the cookie has nothing left to say.
+    expect(decide(seen({ on: false, saved: true, noted: false }))).toMatchObject({ forget: true, view: { kind: "none" } });
+  });
+  it("leftovers of reminders that are off or lapsed go, the cookie first; unreadable choices change nothing", () => {
+    expect(decide(seen({ on: false, leftovers: true, noted: false }))).toMatchObject({ drop: true, forget: true, dropMarker: false });
+    expect(decide(seen({ on: false, leftovers: true, noted: false, kept: false }))).toMatchObject({ drop: true, forget: false });
+    expect(decide(seen({ saved: null }))).toMatchObject({ note: false, mark: false, drop: false, forget: false, view: { kind: "none" } });
+    expect(decide(seen({ on: false, saved: false, noted: false, kept: false })).view).toEqual({ kind: "none" });
+  });
+  it("turning off removes the choice and date at once, and the marker only once the cookie has gone", async () => {
+    account.current = { owner: "owner-a", kept: true };
+    turnOnHeld("owner-a", today(), true);
+    recordBackupHeld(today(), "owner-a");
+    expect(dropRecordsHeld()).toBe(true);
+    expect([...store.keys()]).toEqual([PLAN_HERE_KEY]);
+    expect(await forgetCookie(async () => { throw new TypeError("offline"); })).toBe(false);
+    expect(cookieHere()).toBe(true);
+    expect(await forgetCookie(async () => true)).toBe(true);
+    expect(cookieHere()).toBe(false);
+    dropMarkerHeld("owner-a", true);
+    expect([...store.keys()]).toEqual([]);
+  });
+  it("the marker stays when reminders were turned on again meanwhile with saved choices", () => {
+    account.current = { owner: "owner-a" };
+    turnOnHeld("owner-a", today(), true);
+    dropMarkerHeld("owner-a", true);
+    expect(store.get(PLAN_HERE_KEY)).toBe("1");
+  });
+  it("the cookie is asked for only while reminders are on, for what is left of the year", async () => {
+    account.current = { owner: "owner-a" };
+    const mark = vi.fn(async () => true);
+    expect(await setCookie(mark)).toBe(false);
+    turnOnHeld("owner-a", daysAgo(10), true);
+    expect(await setCookie(mark)).toBe(true);
+    expect((mark.mock.calls[0] as unknown as [number])[0]).toBeLessThanOrEqual(355 * 86_400);
+  });
+});
+
+describe("J06-9: the backup date", () => {
+  it("belongs to the adult who started the download, checked again when it is written", () => {
+    account.current = { owner: "owner-a" };
+    turnOnHeld("owner-a", today(), true);
+    expect(recordBackupHeld("2026-12-22", "owner-b")).toBe(false);
+    expect(recordBackupHeld("2026-12-22", null)).toBe(false);
+    expect(recordBackupHeld("2026-12-22", "owner-a")).toBe(true);
+    expect(lastBackup()).toBe("2026-12-22");
+    account.current = { owner: "owner-b" };
+    expect(lastBackup()).toBeNull();
+    // Another adult signed in before the download finished: nothing is written for anyone.
+    expect(recordBackupHeld("2026-12-23", "owner-a")).toBe(false);
+    window.localStorage.setItem(BACKUP_AT_KEY, "not json");
+    account.current = { owner: "owner-a" };
+    expect(lastBackup()).toBeNull();
+  });
+  it("the download tells this window at once, and records nothing for an adult who left", () => {
+    const source = readFileSync("components/MemberHousehold.tsx", "utf8");
+    expect(source).toContain("await withHouseholdLock(() => recordBackupHeld(todayLocal(), adult?.owner ?? null))) notifyReminders();");
+    expect(source).not.toContain("setBackup(current)");
+  });
+  it("is unknown when signed out", () => {
+    expect(recordBackupHeld("2026-12-22", "owner-a")).toBe(false);
+    expect(window.localStorage.getItem(BACKUP_AT_KEY)).toBeNull();
+    expect(window.localStorage.getItem(REMINDERS_KEY)).toBeNull();
+  });
+});
+
+describe("J06-12, J06-13: no browser is named from the user agent", () => {
+  it("the tip's advice shows in any browser tab, never in the app or an installed web app", () => {
+    expect(browserTab(IPHONE_SAFARI, false)).toBe(true);
+    expect(browserTab(IPAD_FIREFOX, false)).toBe(true);
+    expect(browserTab(IPHONE_SAFARI, true)).toBe(false);
+    expect(browserTab(IPHONE_SAFARI + " KeepWiseApp/1 (ios)", false)).toBe(false);
+  });
+  it("the browser is asked to keep storage only when the adult turns reminders on", () => {
+    const keep = readFileSync("lib/household/storage-keep.ts", "utf8");
+    expect(keep).not.toContain("Safari\\/");
+    const notice = readFileSync("components/household/StorageNotice.tsx", "utf8");
+    expect(notice).not.toContain("askToKeepStorage");
+    const choice = readFileSync("components/household/PlanReminders.tsx", "utf8");
+    expect(choice).toContain("askToKeepStorage();");
   });
 });
 
@@ -237,5 +349,42 @@ describe("Go to Download and restore on the same page (A08 F1)", () => {
     page(el("main"));
     expect(goToRestore("/library/household#backup")).toBe(false);
     expect(goToRestore("#keep-a-copy")).toBe(false);
+  });
+});
+
+describe("review, 28 Dec: fail closed and quietly, and the year can't be stretched", () => {
+  it("a refused cookie (no server key) is not asked for again on every change, but a press asks again", async () => {
+    account.current = { owner: "owner-r" };
+    turnOnHeld("owner-r", today(), true);
+    const mark = vi.fn(async () => false);
+    expect(await setCookie(mark)).toBe(false);
+    expect(await setCookie(mark)).toBe(false);
+    expect(mark).toHaveBeenCalledTimes(1);
+    expect(await setCookie(mark, true)).toBe(false);
+    expect(mark).toHaveBeenCalledTimes(2);
+  });
+  it("a missing or short key never throws: no cookie, and any cookie reads as no", async () => {
+    vi.stubEnv("PLAN_KEPT_SECRET", "");
+    expect(() => planKeptFor("v2.x.y", "adult-a")).not.toThrow();
+    expect(planKeptFor(undefined, "adult-a")).toBe(false);
+    expect(await markPlanKept(1000)).toBe(false);
+    jar.set("kw_adult_current", HERE.mark); jar.set(HERE.session, "h.e30.s");
+    jar.set(PLAN_KEPT_COOKIE, "v2.anything");
+    expect(await browserSession()).toMatchObject({ kept: false });
+    expect(jar.has(PLAN_KEPT_COOKIE)).toBe(false);
+  });
+  it("a turn-on day in the future is no day: the record never outlives its year", () => {
+    account.current = { owner: "owner-a" };
+    window.localStorage.setItem(REMINDERS_KEY, JSON.stringify({ owner: "owner-a", on: "2099-01-01" }));
+    expect(remindersOn()).toBe(false);
+    expect(cookieSeconds()).toBe(0);
+    expect(offRecords()).toBe(true);
+  });
+  it("the lapse is exact: on for 364 days, off from day 365", () => {
+    account.current = { owner: "owner-a" };
+    turnOnHeld("owner-a", daysAgo(364), true);
+    expect(remindersOn()).toBe(true);
+    turnOnHeld("owner-a", daysAgo(365), true);
+    expect(remindersOn()).toBe(false);
   });
 });

@@ -53423,7 +53423,7 @@
       "evidence": "WebKit: webkit.org/?p=10218 (Safari 13.1) deletes script-writable storage \"after seven days of Safari use without user interaction on the site\"; Home Screen web apps \"have their own counter of days of use\". Check note: /mnt/project-files/dashboard/safari-storage-check-2026-12-22.md.",
       "scope": "Safari storage notes for signed-in members; shown only once the whole \"storage\" group is approved. Adult-held.",
       "owner": "KW-352/storage",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "WebKit changes the seven-day rule, the cookie changes, or the wording or behaviour changes.",
       "fixedParts": []
     },
@@ -53441,7 +53441,7 @@
       "evidence": "WebKit: webkit.org/?p=10218 (Safari 13.1) deletes script-writable storage \"after seven days of Safari use without user interaction on the site\"; Home Screen web apps \"have their own counter of days of use\". Check note: /mnt/project-files/dashboard/safari-storage-check-2026-12-22.md.",
       "scope": "Safari storage notes for signed-in members; shown only once the whole \"storage\" group is approved. Adult-held.",
       "owner": "KW-352/storage",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "WebKit changes the seven-day rule, the cookie changes, or the wording or behaviour changes.",
       "fixedParts": []
     },
@@ -53459,7 +53459,7 @@
       "evidence": "WebKit: webkit.org/?p=10218 (Safari 13.1) deletes script-writable storage \"after seven days of Safari use without user interaction on the site\"; Home Screen web apps \"have their own counter of days of use\". Check note: /mnt/project-files/dashboard/safari-storage-check-2026-12-22.md.",
       "scope": "Safari storage notes for signed-in members; shown only once the whole \"storage\" group is approved. Adult-held.",
       "owner": "KW-352/storage",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "WebKit changes the seven-day rule, the cookie changes, or the wording or behaviour changes.",
       "fixedParts": []
     },
@@ -53477,7 +53477,7 @@
       "evidence": "WebKit: webkit.org/?p=10218 (Safari 13.1) deletes script-writable storage \"after seven days of Safari use without user interaction on the site\"; Home Screen web apps \"have their own counter of days of use\". Check note: /mnt/project-files/dashboard/safari-storage-check-2026-12-22.md.",
       "scope": "Safari storage notes for signed-in members; shown only once the whole \"storage\" group is approved. Adult-held.",
       "owner": "KW-352/storage",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "WebKit changes the seven-day rule, the cookie changes, or the wording or behaviour changes.",
       "fixedParts": []
     },
@@ -53495,7 +53495,7 @@
       "evidence": "WebKit: webkit.org/?p=10218 (Safari 13.1) deletes script-writable storage \"after seven days of Safari use without user interaction on the site\"; Home Screen web apps \"have their own counter of days of use\". Check note: /mnt/project-files/dashboard/safari-storage-check-2026-12-22.md.",
       "scope": "Safari storage notes for signed-in members; shown only once the whole \"storage\" group is approved. Adult-held.",
       "owner": "KW-352/storage",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "WebKit changes the seven-day rule, the cookie changes, or the wording or behaviour changes.",
       "fixedParts": []
     },
@@ -53513,7 +53513,7 @@
       "evidence": "WebKit: webkit.org/?p=10218 (Safari 13.1) deletes script-writable storage \"after seven days of Safari use without user interaction on the site\"; Home Screen web apps \"have their own counter of days of use\". Check note: /mnt/project-files/dashboard/safari-storage-check-2026-12-22.md.",
       "scope": "Safari storage notes for signed-in members; shown only once the whole \"storage\" group is approved. Adult-held.",
       "owner": "KW-352/storage",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "WebKit changes the seven-day rule, the cookie changes, or the wording or behaviour changes.",
       "fixedParts": []
     },
@@ -53531,7 +53531,7 @@
       "evidence": "WebKit: webkit.org/?p=10218 (Safari 13.1) deletes script-writable storage \"after seven days of Safari use without user interaction on the site\"; Home Screen web apps \"have their own counter of days of use\". Check note: /mnt/project-files/dashboard/safari-storage-check-2026-12-22.md.",
       "scope": "Safari storage notes for signed-in members; shown only once the whole \"storage\" group is approved. Adult-held.",
       "owner": "KW-352/storage",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "WebKit changes the seven-day rule, the cookie changes, or the wording or behaviour changes.",
       "fixedParts": []
     },
@@ -53549,7 +53549,7 @@
       "evidence": "WebKit: webkit.org/?p=10218 (Safari 13.1) deletes script-writable storage \"after seven days of Safari use without user interaction on the site\"; Home Screen web apps \"have their own counter of days of use\". Check note: /mnt/project-files/dashboard/safari-storage-check-2026-12-22.md.",
       "scope": "Safari storage notes for signed-in members; shown only once the whole \"storage\" group is approved. Adult-held.",
       "owner": "KW-352/storage",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "WebKit changes the seven-day rule, the cookie changes, or the wording or behaviour changes.",
       "fixedParts": []
     },
@@ -160097,6 +160097,420 @@
       "owner": "KW-PUBLIC-LINES",
       "status": "pending-ben",
       "withdrawWhen": "The page's owner replaces the sentence with the shared landline words, or the page changes."
+    },
+    {
+      "id": "CLM-422-980",
+      "wording": "Plan reminders",
+      "sources": [
+        "lib/household/reminder-words.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Heading of the plan reminders choice under Download and restore (components/household/PlanReminders.tsx). Astra A08 J06-4: reminders are off until the adult turns them on.",
+      "scope": "Plan reminders for signed-in members (lib/household/reminders-switch.ts, off). Shown only while the switch is on and the whole \"plan-reminders\" group is approved; the notes only after the adult turns reminders on. Adult-held.",
+      "owner": "KW-352/plan-reminders",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, cookie, records, audience or behaviour changes, WebKit changes its storage rule, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-981",
+      "wording": "Plan reminders are off. Nothing for them is stored until you turn them on.",
+      "sources": [
+        "lib/household/reminder-words.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "Shown while this adult has not turned reminders on here. lib/household/storage-keep.ts writes nothing for reminders before turnOnHeld (Astra A08 J06-4, J06-5). tests/household/plan-reminders.test.tsx.",
+      "scope": "Plan reminders for signed-in members (lib/household/reminders-switch.ts, off). Shown only while the switch is on and the whole \"plan-reminders\" group is approved; the notes only after the adult turns reminders on. Adult-held.",
+      "owner": "KW-352/plan-reminders",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, cookie, records, audience or behaviour changes, WebKit changes its storage rule, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-982",
+      "wording": "Plan reminders are on in this browser.",
+      "sources": [
+        "lib/household/reminder-words.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "Shown while keepwise:plan-reminders:v1 holds this adult's owner digest and a day less than 365 days ago (remindersOn).",
+      "scope": "Plan reminders for signed-in members (lib/household/reminders-switch.ts, off). Shown only while the switch is on and the whole \"plan-reminders\" group is approved; the notes only after the adult turns reminders on. Adult-held.",
+      "owner": "KW-352/plan-reminders",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, cookie, records, audience or behaviour changes, WebKit changes its storage rule, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-983",
+      "wording": "Plan reminders can tell you when saved household choices for your account are missing from this browser, and when a backup was last prepared here.",
+      "sources": [
+        "lib/household/reminder-words.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "The two notes reminders can show (components/household/StorageNotice.tsx): missing saved choices (cookie present, marker and choices gone) and the last backup date. Astra A08 J06-4.",
+      "scope": "Plan reminders for signed-in members (lib/household/reminders-switch.ts, off). Shown only while the switch is on and the whole \"plan-reminders\" group is approved; the notes only after the adult turns reminders on. Adult-held.",
+      "owner": "KW-352/plan-reminders",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, cookie, records, audience or behaviour changes, WebKit changes its storage rule, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-984",
+      "wording": "If you turn them on, this browser keeps three records for your account: that reminders are on, a marker beside your saved choices, and the date a backup was last prepared here. Anyone using this browser could see them.",
+      "sources": [
+        "lib/household/reminder-words.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "Three localStorage records (lib/household/storage-keep.ts): keepwise:plan-reminders:v1 (owner digest and day turned on), keepwise:plan-here:v1 (\"1\") and keepwise:backup-at:v1 (owner digest and day). Readable by anyone using the browser profile. Astra A08 J06-8, J06-10.",
+      "scope": "Plan reminders for signed-in members (lib/household/reminders-switch.ts, off). Shown only while the switch is on and the whole \"plan-reminders\" group is approved; the notes only after the adult turns reminders on. Adult-held.",
+      "owner": "KW-352/plan-reminders",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, cookie, records, audience or behaviour changes, WebKit changes its storage rule, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-985",
+      "wording": "Once you have saved choices, our server also sets a cookie called kw_plan_kept. It tells us that this browser previously held saved choices for your account. It contains none of those choices, and your browser sends it to us when you open KeepWise pages.",
+      "sources": [
+        "lib/household/reminder-words.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "kw_plan_kept (lib/household/plan-kept-cookie.ts): set by the server, HttpOnly, SameSite=Lax, only after turning on and only with saved choices; a random per-browser value with an HMAC-SHA256 under PLAN_KEPT_SECRET over it and the account id (Astra A08 J06-6). Sent with requests to our site. browserSession returns only a yes or no. Astra's J06-10 privacy wording adapted.",
+      "scope": "Plan reminders for signed-in members (lib/household/reminders-switch.ts, off). Shown only while the switch is on and the whole \"plan-reminders\" group is approved; the notes only after the adult turns reminders on. Adult-held.",
+      "owner": "KW-352/plan-reminders",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, cookie, records, audience or behaviour changes, WebKit changes its storage rule, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-986",
+      "wording": "Reminders turn off by themselves a year after you turn them on. The cookie expires by then, and their records in this browser are removed the next time you open your library here.",
+      "sources": [
+        "lib/household/reminder-words.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "REMINDER_DAYS = 365: remindersOn is false a year after the day turned on; cookieSeconds caps the cookie's max-age at the time left; StorageNotice removes leftover records and the cookie the next time /library or /library/household opens (decide, offRecords). Astra A08 J06-10 asks for an enforced retention period.",
+      "scope": "Plan reminders for signed-in members (lib/household/reminders-switch.ts, off). Shown only while the switch is on and the whole \"plan-reminders\" group is approved; the notes only after the adult turns reminders on. Adult-held.",
+      "owner": "KW-352/plan-reminders",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, cookie, records, audience or behaviour changes, WebKit changes its storage rule, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-987",
+      "wording": "You can turn reminders off at any time. Turning them off, signing out here or clearing everything removes these records and the cookie.",
+      "sources": [
+        "lib/household/reminder-words.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "Turn off (PlanReminders turnOff), Clear everything (MemberHousehold clear, dropRecordsHeld and forgetCookie), sign-out here (lib/auth/policy.ts clearSession removes the cookie; lib/household/browser-privacy.ts clearSavedChoices removes the three records). Astra A08 J06-8, J06-10. A cookie that can't be removed is reported (cookieLeft, clearCookieLeft).",
+      "scope": "Plan reminders for signed-in members (lib/household/reminders-switch.ts, off). Shown only while the switch is on and the whole \"plan-reminders\" group is approved; the notes only after the adult turns reminders on. Adult-held.",
+      "owner": "KW-352/plan-reminders",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, cookie, records, audience or behaviour changes, WebKit changes its storage rule, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-988",
+      "wording": "Turn on plan reminders",
+      "sources": [
+        "lib/household/reminder-words.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Button. Off by default; writes the choice, and the marker only beside saved choices, with the household lock held; then asks the browser to keep storage and sets the cookie if there are saved choices.",
+      "scope": "Plan reminders for signed-in members (lib/household/reminders-switch.ts, off). Shown only while the switch is on and the whole \"plan-reminders\" group is approved; the notes only after the adult turns reminders on. Adult-held.",
+      "owner": "KW-352/plan-reminders",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, cookie, records, audience or behaviour changes, WebKit changes its storage rule, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-989",
+      "wording": "Turn off plan reminders",
+      "sources": [
+        "lib/household/reminder-words.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Button, in the choice and on the missing-choices note. Removes the records and the cookie; the marker goes only once the cookie has (Astra A08 J06-7).",
+      "scope": "Plan reminders for signed-in members (lib/household/reminders-switch.ts, off). Shown only while the switch is on and the whole \"plan-reminders\" group is approved; the notes only after the adult turns reminders on. Adult-held.",
+      "owner": "KW-352/plan-reminders",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, cookie, records, audience or behaviour changes, WebKit changes its storage rule, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-990",
+      "wording": "Plan reminders are off. Their records and cookie were removed from this browser.",
+      "sources": [
+        "lib/household/reminder-words.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "After turning off, when forgetPlanKept answered.",
+      "scope": "Plan reminders for signed-in members (lib/household/reminders-switch.ts, off). Shown only while the switch is on and the whole \"plan-reminders\" group is approved; the notes only after the adult turns reminders on. Adult-held.",
+      "owner": "KW-352/plan-reminders",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, cookie, records, audience or behaviour changes, WebKit changes its storage rule, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-991",
+      "wording": "Plan reminders are off and their records in this browser were removed. We couldn’t remove the cookie. Try again when you’re online, or remove it in your browser’s site-data settings.",
+      "sources": [
+        "lib/household/reminder-words.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "After turning off, when forgetPlanKept failed (offline or no answer). The marker stays, so the next visit tries the cookie again and never reads it as lost choices (Astra A08 J06-7).",
+      "scope": "Plan reminders for signed-in members (lib/household/reminders-switch.ts, off). Shown only while the switch is on and the whole \"plan-reminders\" group is approved; the notes only after the adult turns reminders on. Adult-held.",
+      "owner": "KW-352/plan-reminders",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, cookie, records, audience or behaviour changes, WebKit changes its storage rule, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-992",
+      "wording": "We couldn’t change plan reminders. Check that you’re signed in and that browser storage is available, then try again.",
+      "sources": [
+        "lib/household/reminder-words.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Turning on or off failed: not signed in, or storage threw.",
+      "scope": "Plan reminders for signed-in members (lib/household/reminders-switch.ts, off). Shown only while the switch is on and the whole \"plan-reminders\" group is approved; the notes only after the adult turns reminders on. Adult-held.",
+      "owner": "KW-352/plan-reminders",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, cookie, records, audience or behaviour changes, WebKit changes its storage rule, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-993",
+      "wording": "Plan reminders, their records in this browser and their cookie",
+      "sources": [
+        "lib/household/reminder-words.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "Clear everything's list, only when this adult had reminders on as the dialog opened. Astra A08 J06-8.",
+      "scope": "Plan reminders for signed-in members (lib/household/reminders-switch.ts, off). Shown only while the switch is on and the whole \"plan-reminders\" group is approved; the notes only after the adult turns reminders on. Adult-held.",
+      "owner": "KW-352/plan-reminders",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, cookie, records, audience or behaviour changes, WebKit changes its storage rule, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-994",
+      "wording": "We couldn’t remove the plan reminders cookie. Try again when you’re online, or remove it in your browser’s site-data settings.",
+      "sources": [
+        "lib/household/reminder-words.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "After Clear everything, when the reminders cookie could not be removed and reminders had records here (Astra A08 J06-7: handle failed cookie removal explicitly).",
+      "scope": "Plan reminders for signed-in members (lib/household/reminders-switch.ts, off). Shown only while the switch is on and the whole \"plan-reminders\" group is approved; the notes only after the adult turns reminders on. Adult-held.",
+      "owner": "KW-352/plan-reminders",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, cookie, records, audience or behaviour changes, WebKit changes its storage rule, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-995",
+      "wording": "We can’t find saved household choices for this account in this browser. If you cleared them yourself, you can ignore this message.",
+      "sources": [
+        "lib/household/reminder-words.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra A08 J06-7, her words. Shown when the cookie for this account is here and the marker and saved choices are not (Safari's rule removes script-writable storage, webkit.org/?p=10218, not server-set cookies). A deliberate clear removes the cookie first.",
+      "scope": "Plan reminders for signed-in members (lib/household/reminders-switch.ts, off). Shown only while the switch is on and the whole \"plan-reminders\" group is approved; the notes only after the adult turns reminders on. Adult-held.",
+      "owner": "KW-352/plan-reminders",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, cookie, records, audience or behaviour changes, WebKit changes its storage rule, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-996",
+      "wording": "If you use Safari, saved choices can be removed under its seven-day storage rule.",
+      "sources": [
+        "lib/household/reminder-words.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra A08 J06-13, her words. No browser is named from the user agent.",
+      "scope": "Plan reminders for signed-in members (lib/household/reminders-switch.ts, off). Shown only while the switch is on and the whole \"plan-reminders\" group is approved; the notes only after the adult turns reminders on. Adult-held.",
+      "owner": "KW-352/plan-reminders",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, cookie, records, audience or behaviour changes, WebKit changes its storage rule, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-997",
+      "wording": "If you downloaded a backup, you can restore it under Download and restore.",
+      "sources": [
+        "lib/household/reminder-words.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Kept from CLM-3879 (not failed by Astra), now in group plan-reminders.",
+      "scope": "Plan reminders for signed-in members (lib/household/reminders-switch.ts, off). Shown only while the switch is on and the whole \"plan-reminders\" group is approved; the notes only after the adult turns reminders on. Adult-held.",
+      "owner": "KW-352/plan-reminders",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, cookie, records, audience or behaviour changes, WebKit changes its storage rule, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-998",
+      "wording": "Plan reminders were removed from this browser with your choices. You can turn them on again under Download and restore.",
+      "sources": [
+        "lib/household/reminder-words.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "The missing-choices note shows only when the on record went with the saved choices (decide in StorageNotice: on is false). Restoring with reminders off removes the cookie, so reminders must be turned on again.",
+      "scope": "Plan reminders for signed-in members (lib/household/reminders-switch.ts, off). Shown only while the switch is on and the whole \"plan-reminders\" group is approved; the notes only after the adult turns reminders on. Adult-held.",
+      "owner": "KW-352/plan-reminders",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, cookie, records, audience or behaviour changes, WebKit changes its storage rule, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-999",
+      "wording": "Go to Download and restore",
+      "sources": [
+        "lib/household/reminder-words.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Link label, kept from CLM-3880. goToRestore opens the folds (A08 F1).",
+      "scope": "Plan reminders for signed-in members (lib/household/reminders-switch.ts, off). Shown only while the switch is on and the whole \"plan-reminders\" group is approved; the notes only after the adult turns reminders on. Adult-held.",
+      "owner": "KW-352/plan-reminders",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, cookie, records, audience or behaviour changes, WebKit changes its storage rule, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-424-001",
+      "wording": "Safari can remove saved choices after seven days of using Safari without clicking, tapping or typing on KeepWise. Simply opening the page or scrolling does not count.",
+      "sources": [
+        "lib/household/reminder-words.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra A08 J06-11, her words. WebKit: user interaction is needed (webkit.org/blog/10218, webkit.org/tracking-prevention).",
+      "scope": "Plan reminders for signed-in members (lib/household/reminders-switch.ts, off). Shown only while the switch is on and the whole \"plan-reminders\" group is approved; the notes only after the adult turns reminders on. Adult-held.",
+      "owner": "KW-352/plan-reminders",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, cookie, records, audience or behaviour changes, WebKit changes its storage rule, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-424-002",
+      "wording": "A backup was last prepared here on",
+      "sources": [
+        "lib/household/reminder-words.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra A08 J06-9, her words: \"A backup was last prepared here on [date]. Check that you still have the file.\" The date is the day recordBackupHeld wrote for this adult, checked again after the download.",
+      "scope": "Plan reminders for signed-in members (lib/household/reminders-switch.ts, off). Shown only while the switch is on and the whole \"plan-reminders\" group is approved; the notes only after the adult turns reminders on. Adult-held.",
+      "owner": "KW-352/plan-reminders",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, cookie, records, audience or behaviour changes, WebKit changes its storage rule, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Check that you still have the file."
+      ]
+    },
+    {
+      "id": "CLM-424-003",
+      "wording": "We have no recorded backup date for this account in this browser.",
+      "sources": [
+        "lib/household/reminder-words.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra A08 J06-9, her words.",
+      "scope": "Plan reminders for signed-in members (lib/household/reminders-switch.ts, off). Shown only while the switch is on and the whole \"plan-reminders\" group is approved; the notes only after the adult turns reminders on. Adult-held.",
+      "owner": "KW-352/plan-reminders",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, cookie, records, audience or behaviour changes, WebKit changes its storage rule, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-424-004",
+      "wording": "On iPhone or iPad, add KeepWise to your Home Screen and choose Open as Web App where offered. The web app stores its plan separately and is exempt from Safari’s seven-day rule. Your saved choices don’t transfer automatically. Restore a backup there and choose to keep your first-phone answers.",
+      "sources": [
+        "lib/household/reminder-words.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra A08 J06-12, her words. WebKit: Home Screen web apps have their own storage and are exempt (webkit.org/tracking-prevention, webkit.org/blog/14787). Shown only in a browser tab, not the app or an installed web app (browserTab).",
+      "scope": "Plan reminders for signed-in members (lib/household/reminders-switch.ts, off). Shown only while the switch is on and the whole \"plan-reminders\" group is approved; the notes only after the adult turns reminders on. Adult-held.",
+      "owner": "KW-352/plan-reminders",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, cookie, records, audience or behaviour changes, WebKit changes its storage rule, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-424-005",
+      "wording": "On a Mac, choose File > Add to Dock in Safari to create a separate web app.",
+      "sources": [
+        "lib/household/reminder-words.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra A08 J06-12: \"Choose File > Add to Dock in Safari to create a separate web app.\" with \"On a Mac,\" in front, because iPad and Mac can't be told apart reliably and both lines show. Apple: support.apple.com/en-gb/104996.",
+      "scope": "Plan reminders for signed-in members (lib/household/reminders-switch.ts, off). Shown only while the switch is on and the whole \"plan-reminders\" group is approved; the notes only after the adult turns reminders on. Adult-held.",
+      "owner": "KW-352/plan-reminders",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, cookie, records, audience or behaviour changes, WebKit changes its storage rule, or the editor withdraws sign-off."
     }
   ]
 }

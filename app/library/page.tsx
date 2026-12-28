@@ -16,7 +16,7 @@ import styles from "./dashboard.module.css";
 import { FamilyAgreementScreen } from "@/components/FamilyAgreementBuilder";
 import { HouseholdGlance } from "@/components/household/HouseholdGlance";
 import { StorageNotice } from "@/components/household/StorageNotice";
-import { markPlanKept } from "@/lib/household/plan-kept";
+import { forgetPlanKept, markPlanKept } from "@/lib/household/plan-kept";
 import { getMemberSchema } from "@/lib/member/content";
 import { approved } from "@/lib/household/copy";
 import { DESIGN_CHANGES } from "@/lib/household/design-changes";
@@ -173,7 +173,7 @@ async function MemberHome() {
         {notice}
         <RefundRequest purchase={refund} />
 
-        <StorageNotice baseSchema={getMemberSchema()} markKept={markPlanKept} />
+        <StorageNotice baseSchema={getMemberSchema()} markKept={markPlanKept} forgetKept={forgetPlanKept} />
         {/* With the menu open and Ben's yes to eveningBesideTimes (lib/household/design-changes.ts), the calmer-evening
             links sit beside Our phone times, and the list of links at the foot of the page goes: the menu holds them.
             Otherwise the page is exactly as approved on 20 December. */}

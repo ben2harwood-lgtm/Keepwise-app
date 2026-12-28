@@ -3,7 +3,7 @@
  * J06-1 Cancel must stop a restore that is still waiting on its sharing check.
  * J06-2 Replace never overwrites saved choices that changed after the adult last confirmed, whatever the wording state.
  * J06-3 After a restore, the page shows what was actually saved; kept first-phone answers say so.
- * J06-4, J06-5 Plan reminders (cookie, plan-here marker, backup date) stay off for the opening, even with "storage" open.
+ * J06-4, J06-5 Plan reminders (choice, cookie, plan-here marker, backup date) stay off while their switch is off.
  */
 import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -87,23 +87,27 @@ describe("J06-3: what the page shows after a restore", () => {
   });
 });
 
-describe("J06-4 and J06-5: plan reminders stay off for the opening", () => {
+describe("J06-4 and J06-5: plan reminders stay off until the switch goes on", () => {
   it("the switch is off", async () => {
     expect((await import("../../lib/household/reminders-switch")).PLAN_REMINDERS).toBe(false);
   });
-  it("writes no backup date and no plan-here marker, even with storage open", async () => {
-    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,child,storage");
+  it("writes no choice, backup date or plan-here marker, even with every wording group open", async () => {
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,child,storage,plan-reminders");
     vi.doMock("../../lib/household/browser-privacy", () => ({ currentAccount: () => ({ owner: "o1", backup: "b1", kept: true }) }));
     const keep = await import("../../lib/household/storage-keep");
-    keep.recordBackup("2026-12-26");
-    keep.notePlanHere();
+    expect(keep.turnOnHeld("o1", "2026-12-26", true)).toBe(false);
+    expect(keep.recordBackupHeld("2026-12-26", "o1")).toBe(false);
+    keep.notePlanHereHeld("o1");
     expect([...data.keys()]).toEqual([]);
     vi.doUnmock("../../lib/household/browser-privacy");
   });
-  it("the server never sets kw_plan_kept, and the notice never shows, while the switch is off", () => {
+  it("the server never sets kw_plan_kept, and the notes and the choice never show, while the switch is off", () => {
     const server = readFileSync("lib/household/plan-kept.ts", "utf8");
-    expect(server).toMatch(/if \(!PLAN_REMINDERS \|\| !approved\("storage"\)\) return false;/);
+    expect(server).toMatch(/if \(!remindersAvailable\(\)\) return false;/);
+    const open = readFileSync("lib/household/reminders-open.ts", "utf8");
+    expect(open).toContain('return PLAN_REMINDERS && approved("plan-reminders");');
     const notice = readFileSync("components/household/StorageNotice.tsx", "utf8");
-    expect(notice.match(/!PLAN_REMINDERS \|\| !approved\("storage"\)/g)?.length).toBe(2);
+    expect(notice).toContain('if (!remindersAvailable() || view.kind === "none") return null;');
+    expect(readFileSync("components/household/PlanReminders.tsx", "utf8")).toContain("if (!remindersAvailable()) return null;");
   });
 });

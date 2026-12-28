@@ -8,7 +8,9 @@ import { claimSignedOff } from "../trust/claims";
 import { appOfflineEnabled } from "../pwa/app-offline";
 import { OFFLINE_KEPT_WINDOW_MS, OFFLINE_WINDOW_MS } from "./offline-window";
 import { adultTag } from "./adult-tag";
-import { PLAN_KEPT_COOKIE, planKeptTag } from "./plan-kept-cookie";
+import { PLAN_KEPT_COOKIE, planKeptFor } from "./plan-kept-cookie";
+import { remindersAvailable } from "./reminders-open";
+import { cookieOptions } from "../auth/policy";
 
 /** No browser choices, email or account id cross this boundary. Never treat a failed check as sign-out. */
 export async function browserSession() {
@@ -33,8 +35,14 @@ export async function browserSession() {
   const longest = keep > 0 ? Math.min(keep, OFFLINE_KEPT_WINDOW_MS) : Math.min(expires - now, OFFLINE_WINDOW_MS);
   // Nothing is kept for offline opening while its switch is off, or before Ben has approved what adults are told.
   const offline = member && appOfflineEnabled() ? Math.max(0, Math.min(longest, (Number.isNaN(accessEnds) ? 0 : accessEnds) - now)) : 0;
-  // Whether this browser held a saved plan for this adult (lib/household/plan-kept-cookie.ts). Only a yes or no leaves.
-  const kept = jar.get(PLAN_KEPT_COOKIE)?.value === planKeptTag(session.user.id);
+  // Whether this browser held saved choices for this adult (lib/household/plan-kept-cookie.ts). Only a yes or no leaves.
+  const plan = jar.get(PLAN_KEPT_COOKIE)?.value;
+  const kept = remindersAvailable() && planKeptFor(plan, session.user.id);
+  // Another adult's, an older digest, a damaged one, or any while reminders can't be offered: removed, so nothing
+  // account-linked stays behind (Astra A08 J06-8). Only where this answer can carry a cookie.
+  if (plan !== undefined && !kept) {
+    try { jar.set(PLAN_KEPT_COOKIE, "", cookieOptions(0)); } catch { /* A page render: the next check removes it. */ }
+  }
   // This sign-in stops at "expires": there is no "Keep me signed in" to renew it, or its 30 days are over by then.
   // The page may only say so once the words are approved (components/household/BrowserBoundary.tsx, SessionEnding).
   // Whole seconds on both sides, so a sign-in stopping at its 30 days is never a fraction short of saying so.

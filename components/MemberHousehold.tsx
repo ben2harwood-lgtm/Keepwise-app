@@ -23,7 +23,11 @@ import { KEEP_ANSWERS } from "../lib/first-phone/keep-switch";
 import { MEMBER_CHANGE_EVENT, NotPutBack, SavedChoicesChanged, downloadBackup, isUnreadable, readBackup, readBackupInTurn, restoreBackup, savedState, updateMemberHeld, withHouseholdLock } from "../lib/member/browser";
 import { inTurn } from "../lib/first-phone/lock";
 import { answersBelong } from "../lib/member/first-phone";
-import { recordBackup } from "../lib/household/storage-keep";
+import { dropMarkerHeld, dropRecordsHeld, forgetCookie, notifyReminders, planHereNoted, recordBackupHeld, remindersOn } from "../lib/household/storage-keep";
+import { remindersAvailable } from "../lib/household/reminders-open";
+import { REMINDER_WORDS } from "../lib/household/reminder-words";
+import { PlanReminders } from "./household/PlanReminders";
+import { planSaved } from "./household/StorageNotice";
 import { deleteRecords, inIncidentTurn } from "../features/something-happened/browser";
 import { INCIDENT_KEYS } from "../features/something-happened/key";
 import { PairingNote } from "./FirstPhonePlan";
@@ -228,11 +232,13 @@ export function noMapLine(incoming: MemberBackup, current: MemberBackup): string
   return approved("restore-no-map") && hasMap(current) && !hasMap(incoming)
     ? "This file has no household map. Restoring it will remove the map and completed steps saved here." : null;
 }
-export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
+export function MemberHousehold({ schema, facts, courses, tools, forgetKept, markKept }: {
   schema: MemberSchema; facts: FactSet;
   courses: (Pick<Course, "id" | "title"> & { lessons: { title: string }[] })[]; tools: Pick<Tool, "id" | "title">[];
   /** The server action forgetPlanKept (lib/household/plan-kept.ts): after "Clear everything", no note that the plan has gone. */
-  forgetKept?: () => Promise<void>;
+  forgetKept?: () => Promise<boolean>;
+  /** The server action markPlanKept, for plan reminders (components/household/PlanReminders.tsx). */
+  markKept?: (seconds?: number) => Promise<boolean>;
 }) {
   const [backup, setBackup] = useState<MemberBackup>(() => emptyBackup(schema));
   const [pendingBackup, setPendingBackup] = useState<MemberBackup | null>(null);
@@ -244,6 +250,8 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
   const [recovering, setRecovering] = useState(false);
   // Clear everything's line for Something's happened records, fixed when the dialog opens (Astra R40 J01-5).
   const [incidents, setIncidents] = useState<string | null>(null);
+  // Whether Clear everything's list names plan reminders: they were on for this adult when the dialog opened.
+  const [reminders, setReminders] = useState(false);
   // The last clear may have left some: the next one names them even if the browser won't say (Astra Q18 J01-14).
   const incidentsLeft = useRef(false);
   // What was saved when the dialog opened, or when it last asked again.
@@ -349,7 +357,10 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
       if (!current_()) return;
       if (outcome === "cancelled" || outcome === "busy") return;
       if (!fileDone(outcome)) { setMessage("Could not download valid saved choices. Nothing was changed."); return; }
-      if (approved("storage")) recordBackup(todayLocal()); // Shown only by StorageNotice, so never kept while that is closed.
+      // Plan reminders' backup date: only while this adult has them on, for the adult who started the download, checked
+      // again with the lock held, and this window's notes are told at once (Astra A08 J06-5, J06-9).
+      if (remindersAvailable() && await withHouseholdLock(() => recordBackupHeld(todayLocal(), adult?.owner ?? null))) notifyReminders();
+      if (!current_()) return;
       // The screen is never set back to the choices as they were when the download began: another tab may have cleared
       // or changed them since (Astra R40 J01-4). The storage and change listeners keep the screen current.
       setMessage("Download prepared from your saved choices.");
@@ -365,6 +376,7 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
   function listToClear(value: ClearScope) {
     revision.current = clearRevision(schema, value);
     setIncidents(value === "all" ? incidentLine(hasIncidents() ?? (incidentsLeft.current || null)) : null);
+    setReminders(value === "all" && remindersOn(accountNow()?.owner ?? null));
   }
   async function clear() {
     if (!scope || clearing || downloading) return;
@@ -404,6 +416,9 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
           });
         } else {
           restoreBackup(emptyBackup(schema), schema, { clear: true });
+          // Plan reminders and their backup date go with everything else (Astra A08 J06-8). The marker waits for the
+          // cookie to go, below, so a cookie that stays is never later read as choices lost by the browser (J06-7).
+          dropRecordsHeld();
         }
         dropPreview();
         forgetSelections();
@@ -412,9 +427,15 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
       if (cleared === null) { setMessage(""); return; }
       if (cleared === "sharing") { setMessage(unsure); return; }
       if (cleared === "changed") { again = true; askAgain(pause); return; }
-      // Cleared on purpose: no note later saying the plan has gone. Its cookie goes before the page says that it's done.
-      if (scope === "all") await forgetKept?.().catch(() => undefined);
-      const left = cleared;
+      // Cleared on purpose: no note later saying the plan has gone. Its cookie goes before the page says that it's done,
+      // and the page says so if it couldn't (Astra A08 J06-7).
+      const left = [...cleared];
+      if (scope === "all" && forgetKept) {
+        const had = remindersAvailable() && (reminders || planHereNoted());
+        if (await forgetCookie(forgetKept)) await withHouseholdLock(() => dropMarkerHeld(null, planSaved(schema)));
+        else if (had) left.push(REMINDER_WORDS.clearCookieLeft);
+        notifyReminders();
+      }
       if (scope === "all") incidentsLeft.current = left.includes(INCIDENTS_LEFT) || left.includes(INCIDENTS_KEPT);
       if (left.length) { setMessage(left.join(" ") + pause); return; }
       setMessage((scope === "map"
@@ -478,6 +499,7 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
               <li>Practice choices</li>
               <li>Saved sheets, tools and their choices</li>
               {incidents && <li>{incidents}</li>}
+              {reminders && <li>{REMINDER_WORDS.clearItem}</li>}
             </>}
             <li>The household map and its done marks</li>
             <li>Programme progress</li>
@@ -591,6 +613,8 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
         }}>Cancel restore</button>
       </div>}
       <p role="status" aria-live="polite">{!folded || from === "copy" ? message : ""}</p>
+      {/* Plan reminders: off until the adult turns them on (Astra A08 J06-4). Nothing shows while they can't be offered. */}
+      {markKept && forgetKept && remindersAvailable() && <PlanReminders schema={schema} markKept={markKept} forgetKept={forgetKept} />}
     </section>;
   return <>
     <p>Your plan, choices and dated steps stay in this browser. Downloads contain only the choices and progress listed here. No account or payment details are included.</p>

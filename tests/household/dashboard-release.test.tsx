@@ -55,7 +55,8 @@ it("requires a complete register, Ben and a dated editor for every section", () 
     "CLM-7411","CLM-7412","CLM-7414","CLM-7415","CLM-7416","CLM-7417","CLM-7418","CLM-7419","CLM-7426","CLM-7428","CLM-7433","CLM-7434","CLM-7435",
     "CLM-7604","CLM-7605","CLM-7606","CLM-7608"];
   // 28 Dec: Astra failed the relative's view's landline and bank lines site-wide (SAME-FAULT-landline.md); CLM-422-960, 961 replace them.
-  const replaced28 = ["CLM-3635", "CLM-3648"];
+  // 28 Dec: the Safari notes' own lines (CLM-3877 to 3884) were replaced by plan reminders' (Astra A08 J06-7 to J06-13).
+  const replaced28 = ["CLM-3635", "CLM-3648", "CLM-3877","CLM-3878","CLM-3879","CLM-3880","CLM-3881","CLM-3882","CLM-3883","CLM-3884"];
   expect(rows.every(c => c.status === "approved" || c.status === "pending-ben" || (c.status === "withdrawn" && ["CLM-7601", "CLM-3887", "CLM-3994", "CLM-3995", "CLM-3996", ...replaced26, ...replaced28].includes(c.id)))).toBe(true);
   expect(dashboardApprovals(undefined,"2026-12-21")).toBe("dashboard,times,child");
   const sign = (c: typeof rows[number]) => c.status === "withdrawn" ? c : ({...c,status:"approved",approvedBy:"Ben",approvedOn:"2026-12-11",editor:"fixture",editedOn:"2026-12-10"});
@@ -65,7 +66,7 @@ it("requires a complete register, Ben and a dated editor for every section", () 
   const W3 = "w3-birthday,w3-school,w3-carer,w3-two-homes,w3-due,w3-lesson,w3-look-closer";
   // 22 Dec: the household page's folds and labels, the times step, the problem line and the singular summary words,
   // then PR 417's short app guides page, then the 23 Dec groups.
-  const LATER = "household-page,problem-line,times-step,plurals,app-guides,practise-title,restore-answers,remove-confirm,holiday-times,restore-date,worries-help,restore-recheck,restore-kept,library-999,calendar-words,clear-words,restore-no-map,clear-scope,typing-privacy,carer-safety,two-homes-safety,lesson-words,plan-safety,overnight-place,programme-landline,travel-ni,travel-message,clear-kept,clear-changed,restore-old-browser";
+  const LATER = "household-page,problem-line,times-step,plurals,app-guides,practise-title,restore-answers,remove-confirm,holiday-times,restore-date,worries-help,restore-recheck,restore-kept,library-999,calendar-words,clear-words,restore-no-map,clear-scope,typing-privacy,carer-safety,two-homes-safety,lesson-words,plan-safety,overnight-place,programme-landline,travel-ni,travel-message,clear-kept,clear-changed,restore-old-browser,plan-reminders";
   expect(dashboardApprovals(signed,"2026-12-11")).toBe(`dashboard,times,child,provider,directory,${W3},notice,sharing-details,storage,relative,yearly-check-in,menu,search,${LATER}`);
   // The wave 3 features open only with the privacy notice lines that describe them, never before.
   const noNotice = signed.map(c => c.owner === "KW-352/notice" && c.id === "CLM-7824" ? {...c,status:"pending-ben"} : c);
