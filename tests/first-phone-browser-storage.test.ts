@@ -1,7 +1,4 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-
-// The full version, for when keeping answers is switched on.
-vi.mock("../lib/first-phone/keep-switch", () => ({ KEEP_ANSWERS: true }));
 import { STORAGE_KEY } from "../lib/first-phone/choices";
 
 const a = { ageBand: "11-12", childPhone: "iphone", parentPhone: "iphone", apps: ["whatsapp"] } as never;
@@ -21,14 +18,23 @@ beforeEach(() => {
 });
 afterEach(() => vi.unstubAllGlobals());
 
+/** The record without its random marks (lib/first-phone/choices.ts). */
+const bare = (raw = data.get(STORAGE_KEY)) => {
+  if (raw === undefined) return raw;
+  const { id: _id, made: _made, ...rest } = JSON.parse(raw);
+  return JSON.stringify(rest);
+};
+
 describe("first-phone answers in this browser", () => {
-  it("restoring answers removes any kept record so it cannot come back", async () => {
+  it("a restore sets only this tab, and never touches what another tab saved meanwhile (roll-20 Q03 J01-3)", async () => {
     const b = await import("../lib/first-phone/browser");
     b.setAnswers(a, true);
     expect(b.answersKept()).toBe(true);
+    const saved = data.get(STORAGE_KEY);
     b.restoreTemporaryAnswers(null);
-    expect(data.has(STORAGE_KEY)).toBe(false);
-    expect(b.readAnswers()).toBeNull();
+    expect(data.get(STORAGE_KEY)).toBe(saved);
+    data.delete(STORAGE_KEY); b.restoreTemporaryAnswers(a);
+    expect(b.readAnswers()).toEqual(a);
   });
 
   it("returns copies, so a caller cannot change the restored answers", async () => {
@@ -80,7 +86,6 @@ describe("first-phone answers in this browser", () => {
     data.set(STORAGE_KEY, legacy);
     failRemove = true;
     expect(() => b.setAnswers(a, false)).toThrow("Could not confirm");
-    expect(() => b.restoreTemporaryAnswers(a)).toThrow("Could not confirm");
     expect(data.get(STORAGE_KEY)).toBe(legacy);
     expect(b.readAnswers()).toMatchObject({ ageBand: "11-12" });
   });
@@ -137,7 +142,7 @@ describe("first-phone answers in this browser", () => {
     const record = JSON.stringify({ keep: true, choices: a });
     for (const [saved, blocked] of [[record, true], ["{broken", false]] as const) for (const set of [b.setTabAnswers, (choices: never) => b.changeAnswers(choices, null)]) {
       data.set(STORAGE_KEY, saved); failGet = blocked;
-      b.restoreTemporaryAnswers(null, { keepStored: true });
+      b.restoreTemporaryAnswers(null);
       expect(b.savedUnreadable()).toBe(true);
       expect(() => set({ ...(a as object), apps: [] } as never)).toThrow("Could not read saved choices");
       expect(b.readAnswers()).toMatchObject({ apps: [] });
@@ -170,7 +175,7 @@ describe("first-phone answers in this browser", () => {
     expect(data.get(STORAGE_KEY)).toBe(other);
     // The parent's own choice still saves them.
     b.setAnswers(mine, true);
-    expect(data.get(STORAGE_KEY)).toBe(record(mine));
+    expect(bare()).toBe(record(mine));
     expect(b.besideKept()).toBeNull();
   });
 
@@ -218,7 +223,6 @@ describe("first-phone answers in this browser", () => {
     b.setAnswers(a, true);
     window.localStorage.removeItem = () => {};
     expect(() => b.setAnswers(null)).toThrow("Could not clear saved choices");
-    expect(() => b.restoreTemporaryAnswers(null)).toThrow();
   });
 
   it("replaces or removes only the kept answers this page knew of (fresh review S6)", async () => {
@@ -248,7 +252,8 @@ describe("first-phone answers in this browser", () => {
     const { b, kept } = await files();
     b.setAnswers(a, true);
     const { started } = b.answersNow();
-    const named = kept(a, [2]);
+    // The other tab changes the same record, so its lineage stays.
+    const named = kept(a, [2], { id: "2".repeat(16), made: JSON.parse(started!).made });
     store(named);
     b.changeAnswers(other as never, started);
     expect([data.get(STORAGE_KEY), b.readAnswers(), b.besideKept()]).toEqual([named, other, "elsewhere"]);
@@ -312,7 +317,7 @@ describe("first-phone answers in this browser", () => {
     expect([b.clearAnswersFrom(seen), b.readAnswers()]).toEqual(["changed", a]);
     // Keeping the same answers here leaves the child another tab named.
     b.setAnswers(a, true);
-    expect(data.get(STORAGE_KEY)).toBe(kept(a, [2]));
+    expect(bare()).toBe(kept(a, [2]));
     // Shown the newer ones, the parent decides again.
     expect(b.clearAnswersFrom(b.keptRecord())).toBe("done");
     expect([data.size, b.readAnswers()]).toEqual([0, null]);
@@ -370,7 +375,7 @@ describe("first-phone answers in this browser", () => {
     const { b } = await files();
     const ends: Record<string, () => void> = {
       "Clear": () => b.setAnswers(null),
-      "sign-out or a restore": () => { data.delete(STORAGE_KEY); b.restoreTemporaryAnswers(null, { keepStored: true }); },
+      "sign-out or a restore": () => { data.delete(STORAGE_KEY); b.restoreTemporaryAnswers(null); },
       "another tab": () => { data.delete(STORAGE_KEY); b.readAnswers(); },
     };
     for (const [by, end] of Object.entries(ends)) {
@@ -384,5 +389,100 @@ describe("first-phone answers in this browser", () => {
       b.setAnswers(a, true);
       expect(b.answersFor(), by).toEqual([]);
     }
+  });
+
+  it("asks again before removing answers another tab has said are for another child (roll-20 Q03 J01-1)", async () => {
+    const { b, kept } = await files();
+    b.setAnswers(a, true);
+    const seen = b.keptRecord();
+    const named = kept(a, [2], { id: "2".repeat(16), made: JSON.parse(seen!).made });
+    store(named);
+    for (const ask of [() => b.keepAnswersFrom(a, false, seen), () => b.clearAnswersFrom(seen)]) {
+      expect(ask()).toBe("changed");
+      expect(data.get(STORAGE_KEY)).toBe(named);
+    }
+    // The page now knows of it.
+    expect(b.keepAnswersFrom(a, false, named)).toBe("done");
+    expect([data.size, b.readAnswers()]).toEqual([0, a]);
+  });
+
+  it("starts a second press from the record its own save made, not from one saved since (roll-20 Q03 J01-2)", async () => {
+    const { b, kept } = await files();
+    b.setAnswers(a, true);
+    const saved = b.changeAnswers(other as never, b.keptRecord());
+    if (saved === "gone") throw new Error("gone");
+    expect(saved.started).toBe(data.get(STORAGE_KEY));
+    // Another tab saves before the parent presses again.
+    const newer = kept(a, [3], { id: "3".repeat(16), made: JSON.parse(saved.started!).made });
+    store(newer);
+    expect(b.changeAnswers(other as never, saved.started)).toEqual({ started: null });
+    expect([data.get(STORAGE_KEY), b.besideKept()]).toEqual([newer, "elsewhere"]);
+  });
+
+  it("never brings back answers cleared while they waited to be saved (roll-20 Q03 J01-4, J01-5)", async () => {
+    const { b, kept } = await files();
+    b.setAnswers(a, true);
+    const started = b.keptRecord();
+    data.delete(STORAGE_KEY);
+    expect(b.changeAnswers(other as never, started)).toBe("gone");
+    expect([data.size, b.readAnswers()]).toEqual([0, null]);
+    // Cleared, and the very same answers saved again by someone else.
+    const again = kept(a, [], { id: "4".repeat(16), made: "5".repeat(16) });
+    store(again);
+    expect(b.changeAnswers(other as never, started)).toBe("gone");
+    expect(b.keepAnswersFrom(a, false, started)).toBe("gone");
+    expect([data.get(STORAGE_KEY), b.readAnswers()]).toEqual([again, a]);
+  });
+
+  it("forgets a child only this tab remembered once the record is another one, or is saved (Q16 J01-1, J01-2)", async () => {
+    const { b, kept } = await files();
+    b.setAnswers(a, true);
+    const { made } = JSON.parse(data.get(STORAGE_KEY)!);
+    const first = data.get(STORAGE_KEY)!;
+    const write = window.localStorage.setItem;
+    window.localStorage.setItem = () => { throw new Error("full"); };
+    expect(b.answersAreFor(2, a)).toBe("here");
+    window.localStorage.setItem = write;
+    expect(b.answersFor()).toEqual([2]);
+    expect(b.answersAreFor(2, a)).toBe("saved");
+    // Another tab changes the answers, then enters the first ones again for another child.
+    store(kept(other as never, [], { id: "6".repeat(16), made }));
+    expect(b.childrenFor(a)).toEqual([]);
+    store(kept(a, [], { id: "7".repeat(16), made }));
+    expect(b.childrenFor(a)).toEqual([]);
+    store(first);
+    expect(b.answersFor()).toEqual([]);
+  });
+
+  it("changes nothing that is saved while another tab may be writing (Q16 J01-3)", async () => {
+    const { b } = await files();
+    vi.stubGlobal("navigator", { locks: {} });
+    b.setAnswers(a, true);
+    const saved = data.get(STORAGE_KEY);
+    expect(() => b.keepAnswersFrom(a, true, saved!, false)).toThrow("Another tab");
+    expect(() => b.keepAnswersFrom(a, false, saved!, false)).toThrow("Another tab");
+    expect(() => b.clearAnswersFrom(saved!, false)).toThrow("Another tab");
+    expect(b.changeAnswers(other as never, saved!, false)).toEqual({ started: saved });
+    expect([data.get(STORAGE_KEY), b.besideKept()]).toEqual([saved, "unsaved"]);
+    // Without locks nothing is ever saved, so an adult may always remove what an earlier version left.
+    vi.stubGlobal("navigator", {});
+    expect(() => b.keepAnswersFrom(a, true, saved!, false)).toThrow("Another tab");
+    expect(b.clearAnswersFrom(saved!, false)).toBe("done");
+    expect(data.size).toBe(0);
+  });
+
+  it("hides an old auto-save at once, and removes it only in its turn and only while it is still there (roll-20 Q03 J01-3)", async () => {
+    const { b, kept } = await files();
+    const waiting: (() => unknown)[] = [];
+    vi.stubGlobal("navigator", { locks: { request: (_: string, work: () => unknown) => new Promise((done) => { waiting.push(() => done(work())); }) } });
+    store(legacy);
+    expect(b.answersNow()).toMatchObject({ choices: null, problem: null });
+    expect(data.get(STORAGE_KEY)).toBe(legacy);
+    // Another tab keeps some on purpose first.
+    store(kept(other as never));
+    await vi.waitFor(() => expect(waiting).toHaveLength(1));
+    waiting[0]!();
+    await Promise.resolve();
+    expect(bare()).toBe(kept(other as never));
   });
 });

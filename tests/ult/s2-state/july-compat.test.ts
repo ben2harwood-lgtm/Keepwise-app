@@ -49,7 +49,7 @@ describe("July browser progress and v2 backups", () => {
     expect(imported).toEqual(existing);
     expect(values.get(PROGRESS_KEY)).toBe(original);
     restoreBackup(imported!, schema);
-    expect(JSON.parse(values.get(PROGRESS_KEY)!)).toEqual(migrated);
+    expect(JSON.parse(values.get(PROGRESS_KEY)!)).toEqual({ ...migrated, made: expect.stringMatching(/^[0-9a-f]{16}$/) });
   });
 
   it("keeps unknown keys, uncontrolled values and dated retired keys out of strict backups", () => {

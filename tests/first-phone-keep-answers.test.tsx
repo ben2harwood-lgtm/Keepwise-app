@@ -1,7 +1,4 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-
-// The full version, for when keeping answers is switched on.
-vi.mock("../lib/first-phone/keep-switch", () => ({ KEEP_ANSWERS: true }));
 import { STORAGE_KEY } from "../lib/first-phone/choices";
 
 // The real /start component in the Node runner, as in first-phone-start-press.test.tsx.
@@ -61,7 +58,7 @@ describe("Change my answers keeps the Keep choice (flow review, 23 Dec)", () => 
     await answerAgain(after);
     expect(push).toHaveBeenCalledWith("/plan");
     expect(browser.answersKept()).toBe(true);
-    expect(JSON.parse(data.get(STORAGE_KEY)!)).toEqual({ keep: true, choices: after });
+    expect(JSON.parse(data.get(STORAGE_KEY)!)).toMatchObject({ keep: true, choices: after });
     // A reload drops this tab's memory: the new answers are still there.
     vi.resetModules();
     expect((await import("../lib/first-phone/browser")).readAnswers()).toEqual(after);

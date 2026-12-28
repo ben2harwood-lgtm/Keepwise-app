@@ -1,4 +1,4 @@
-import { CHILD_PHONES, type ChildPhone } from "./choices";
+import { CHILD_PHONES, isMark, newMark, type ChildPhone } from "./choices";
 
 /**
  * Set-up progress (KW-A3): which steps the parent has marked complete, and on what day.
@@ -38,6 +38,22 @@ export interface PhonePlans {
   /** The validated pre-migration record, kept intact even after subsequent edits. */
   original?: JulyProgress | Progress;
 }
+
+/**
+ * The stored record carries a random mark, which says nothing about the family. It stays until the ticks are cleared or
+ * a file replaces them, so a tick meant for the earlier ones never lands in the new ones (Astra Q16 J01-2). Null on a
+ * record from before the mark. It is never in a download.
+ */
+export function openRecord(raw: string): { made: string | null; saved: unknown } {
+  const value: unknown = JSON.parse(raw);
+  if (typeof value !== "object" || value === null || Array.isArray(value) || !("made" in value)) return { made: null, saved: value };
+  const { made, ...saved } = value;
+  if (!isMark(made)) throw new Error("Unreadable first-phone progress");
+  return { made, saved };
+}
+/** The record to store. Without `made` it starts a new one. */
+export const sealRecord = (progress: PhonePlans | Progress | JulyProgress, made: string | null = newMark()): string =>
+  JSON.stringify({ ...progress, ...(made !== null && { made }) });
 
 export function planKey(child: ChildNumber, phone: ChildPhone): string {
   return `${child}:${phone}`;

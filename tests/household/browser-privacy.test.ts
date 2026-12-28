@@ -227,6 +227,22 @@ describe("shared browser", () => {
     expect(readBackup(schema)).toEqual(emptyBackup(schema));
   });
 
+  it("never hands over a household file once its choices were cleared or changed in another tab (roll-20 Q03 J01-7)", async () => {
+    await signIn("a");
+    const link = { click: vi.fn(), remove: vi.fn() };
+    vi.stubGlobal("document", { createElement: () => link, body: { append: vi.fn() } });
+    vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:x");
+    vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});
+    saveLesson();
+    const cleared = downloadBackup(readBackup(schema), schema);
+    window.localStorage.removeItem(MEMBER_KEY);
+    expect(await cleared).toBe("failed");
+    expect(link.click).not.toHaveBeenCalled();
+    saveLesson();
+    expect(await downloadBackup(readBackup(schema), schema)).toBe("started");
+    expect(link.click).toHaveBeenCalledOnce();
+  });
+
   it("refuses stale tabs and a session change during export", async () => {
     let id = "a";
     await openBrowser(async () => adult(id), choose);

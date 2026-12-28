@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import {
   AGE_BANDS, AGE_BAND_LABELS, AI_TOOLS, APPS, APP_LABELS, DEVICES, PHONE_CHOICES, isMobile, keys,
   type AgeBand, type AiToolId, type AppKey, type DeviceId, type Mobile, type NewPhone,
@@ -21,11 +21,14 @@ export function AddChild({ map, today, save, close, design = DESIGN_CHANGES }: P
   const [devices, setDevices] = useState<DeviceId[]>([]);
   const [apps, setApps] = useState<AppKey[]>([]);
   const [ai, setAi] = useState<AiToolId[]>([]);
+  // While one press is being saved the map already shows the child, so a second would add another (roll-20 Q03 J01-9).
+  const saving = useRef(false);
   function add() {
     const id = nextPersonId(map);
-    if (!age || !id) return;
+    if (!age || !id || saving.current) return;
+    saving.current = true;
     void afterSave(save(updatePerson(addPerson(map, "child", today, age), id, { devices, apps, ...(design.addChildAiTools ? { ai } : {}) })),
-      (saved) => { if (saved) close(); });
+      (saved) => { saving.current = false; if (saved) close(); });
   }
   return <fieldset className={`${styles.fieldset} ${styles.noPrint}`}>
     <legend>Start a separate plan for this child</legend>
@@ -59,8 +62,15 @@ export function PhoneChange({ map, person, today, save, onAdd }: Omit<Props, "cl
   const [child, setChild] = useState(person.role === "child");
   const previous = old && phones.includes(old) ? old : phones[0];
   const close = () => { setOpen(false); setDifferent(false); setOld(undefined); setChild(person.role === "child"); };
+  const saving = useRef(false);
+  /** One change at a time: the map shows a change before it is saved, so a second press would make it twice. */
+  function once(change: () => Saving) {
+    if (saving.current) return;
+    saving.current = true;
+    void afterSave(change(), (saved) => { saving.current = false; if (saved) close(); });
+  }
   function replace(phone: NewPhone) {
-    void afterSave(save(replacePhone(map, person.id, phone, today, previous)), (saved) => { if (saved) close(); });
+    once(() => save(replacePhone(map, person.id, phone, today, previous)));
   }
   return <div className={styles.noPrint}>
     <button type="button" className={`button button-secondary ${styles.button}`} aria-expanded={open}
@@ -78,7 +88,7 @@ export function PhoneChange({ map, person, today, save, onAdd }: Omit<Props, "cl
               // The second press of a double press lands here, or on Got a new phone? once this closes: ignored.
               if (event.detail > 1) return;
               if (role === "child") setChild(true);
-              else void afterSave(onAdd ? onAdd(event, role) : save(addPerson(map, role, today)), (saved) => { if (saved) close(); });
+              else once(() => onAdd ? onAdd(event, role) : save(addPerson(map, role, today)));
             }}>{role === "adult" ? "Add an adult" : role === "child" ? "Add a child" : "Add an older relative"}</button>)}
         </div> : <>
         {phones.length > 1 && <label className={styles.field}>Phone to replace

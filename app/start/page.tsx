@@ -44,7 +44,8 @@ export default function StartPage() {
         <section className="section fp-section">
           <div className="container narrow">
             <FirstPhoneQuestions tabNote={!KEEP_ANSWERS && <TabOnlyNote />}
-              unreadFile={claimSignedOff("CLM-400-105") ? "We couldn’t read that file. Try again." : null} />
+              unreadFile={claimSignedOff("CLM-400-105") ? "We couldn’t read that file. Try again." : null}
+              cleared={claimSignedOff("CLM-400-111") ? "Your saved answers were cleared in another tab, so nothing was saved. Answer the questions again." : null} />
           </div>
         </section>
       </main>

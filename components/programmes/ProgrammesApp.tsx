@@ -7,7 +7,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { sliceReaders } from "../../features/_shell/generated-state";
 import { todayLocal } from "../../lib/first-phone/progress";
-import { NOT_VERIFIED, useMember } from "../../lib/member/browser";
+import { useMember } from "../../lib/member/browser";
 import { afterSave, type Saving } from "../../lib/member/saving";
 import type { MemberSchema } from "../../lib/member/types";
 import { MARKS_SLICE, SLICE, isPersonId, joinHousehold, personLabel, personPhrase, readHouseholdMap, readHouseholdMarks, type HouseholdMap, type Person, type PersonId } from "../../lib/household/state";
@@ -102,9 +102,9 @@ export function ProgrammesApp({ baseSchema, syncOn = false }: { baseSchema: Memb
   return <div className={styles.root} data-programmes>
     {lede}
     {started && <p className={styles.celebrate} role="status">Started. The first steps are below.</p>}
-    {refused && message !== NOT_VERIFIED && <p role="status">{refused === "full"
+    {refused && <p role="status">{refused === "full"
       ? `You have ${MAX_RUNS} saved programmes. Remove a finished one to start another. You can finish a running one first.`
-      : "This programme couldn’t be started. Your saved choices were not replaced."}</p>}
+      : "This programme couldn’t be started."}</p>}
 
     {running.length > 0 && <section aria-labelledby="running">
       <h2 id="running" className={styles.h2}>Running now</h2>

@@ -11,7 +11,7 @@ import {
   type FirstPhonePlan as Plan,
   type PublicStep,
 } from "../lib/first-phone/assemble";
-import { answersAreFor, answersKept, answersNow, sameChoices } from "../lib/first-phone/browser";
+import { answersAreFor, answersNow, clearedSince, sameChoices } from "../lib/first-phone/browser";
 import { STORAGE_KEY } from "../lib/first-phone/choices";
 import type { Step } from "../lib/first-phone/facts";
 import {
@@ -29,7 +29,7 @@ import {
   type Progress,
   type StageId,
 } from "../lib/first-phone/progress";
-import { NO_PLANS, ProgressCleared, answersBelong, changeProgress, readSavedPlan, readSavedProgress, type ProgressChange } from "../lib/member/first-phone";
+import { NO_PLANS, ProgressCleared, answersBelong, changeProgress, readSavedPlan, readSavedProgress, type Known, type ProgressChange } from "../lib/member/first-phone";
 
 /**
  * The members' set-up steps (KW-A3). The steps come from the family's plan, made in this browser from
@@ -548,14 +548,14 @@ export function FirstPhoneWalkthrough({ facts }: { facts: FactSet<Step> }) {
   const saving = useRef(false);
   const show = useCallback((next: Shown | null) => { latest.current = next; setShown(next); }, []);
 
-  // Whether this page has seen a saved record, so a late save never brings back ticks that were cleared.
-  const known = useRef(false);
+  // The saved record this page has seen, so a late save never brings back ticks that were cleared, or joins their successors.
+  const known = useRef<Known>(false);
   // Something to do once the save in hand has finished: another tab changed something, or the adult asked for the saved ticks.
   const next = useRef<"look" | "drop" | null>(null);
   const reload = useRef<() => void>(() => undefined);
-  // Children to name on the kept answers in the next save's turn, and whether this page's answers were kept ones.
+  // Children to name on the kept answers in the next save's turn, and the kept record this page's answers came from.
   const naming = useRef(new Set<number>());
-  const keptHere = useRef(false);
+  const keptHere = useRef<string | null>(null);
 
   /** Puts the waiting changes into the saved record, on top of whatever another tab has saved by then. */
   const save = useCallback(async () => {
@@ -568,14 +568,15 @@ export function FirstPhoneWalkthrough({ facts }: { facts: FactSet<Step> }) {
         const phone = latest.current!.plan!.choices.childPhone;
         const { choices } = latest.current!.plan!;
         const children = [...naming.current];
-        const saved = await changeProgress(allKeys(facts), phone, batch, known.current, () => {
-          // Kept answers that have gone were cleared, so their ticks aren't written either.
-          const now = answersNow();
-          if (keptHere.current && !now.choices && !now.problem) throw new ProgressCleared();
+        const { plans: saved, known: seen } = await changeProgress(allKeys(facts), phone, batch, known.current, () => {
+          // The ticks of kept answers that were cleared aren't written either, whoever has kept others since.
+          if (clearedSince(keptHere.current)) throw new ProgressCleared();
+          // This page saw no ticks and its answers aren't kept, so ticks here now are for a plan it never showed.
+          if (known.current === false && keptHere.current === null && window.localStorage.getItem(PROGRESS_KEY) !== null) throw new ProgressCleared();
           for (const child of children) if (!answersAreFor(child, choices)) next.current ??= "look";
         });
         for (const child of children) naming.current.delete(child);
-        known.current = true;
+        known.current = seen;
         waiting.current.splice(0, batch.length);
         const now = latest.current!;
         show({ plan: now.plan, belong: now.belong, plans: waiting.current.reduce((plans, change) => change(plans), { ...saved, child: now.plans.child }) });
@@ -609,7 +610,8 @@ export function FirstPhoneWalkthrough({ facts }: { facts: FactSet<Step> }) {
       next.current = null;
       known.current = saved?.known ?? false;
       naming.current.clear();
-      keptHere.current = answersKept();
+      const now = answersNow();
+      keptHere.current = now.beside === null ? now.record : null;
       setUnreadable(null);
       const plans = saved?.plans ?? NO_PLANS;
       show({ plan, plans, belong: plan !== null && answersBelong(plans, plan.choices) });

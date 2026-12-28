@@ -14,6 +14,7 @@ vi.mock("react", async (original) => {
       if (!(i in hooks.slots)) hooks.slots[i] = typeof initial === "function" ? initial() : initial;
       return [hooks.slots[i], (value: unknown) => { hooks.slots[i] = typeof value === "function" ? value(hooks.slots[i]) : value; }];
     },
+    useRef(initial: unknown) { return hooks.slots[hooks.cursor++] ??= { current: initial }; },
   };
 });
 
