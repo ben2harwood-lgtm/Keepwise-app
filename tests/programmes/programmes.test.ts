@@ -260,7 +260,8 @@ describe("corrected programme words", () => {
     const older = map.people.find((p) => p.role === "older")!.id;
     expect(text("relative-online", older)).toContain("Don’t add your own email or phone for recovery.");
     expect(text("relative-online", older)).not.toMatch(/agree together whether your email/);
-    expect(text("relative-online", older)).toContain("wait at least 10 to 15 minutes");
+    // Roll-44 Q06 J01-6: closed, no callback shows, and so no landline line either (astra-roll44-q06.test.ts).
+    expect(text("relative-online", older)).not.toContain("landline");
   });
 
   it("checks the school's AI rule for every child, before first use", () => {
