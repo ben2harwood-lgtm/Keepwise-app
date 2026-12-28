@@ -392,11 +392,12 @@ const FILE_FIELDS = { file: 1, sha256: 1 };
 /** Every field each saved file may hold, at every level. "*" stands for any name. */
 const RECORD = { checker: 1, model: 1, answeredAt: 1, sent: FILE_FIELDS, answer: FILE_FIELDS, log: FILE_FIELDS, compared: { writer: 1, readers: [{ by: 1, at: 1, doubts: [1] }] } };
 const LOG = { runs: [{ run: 1, sent: 1, answer: 1, answeredAt: 1 }] };
-const READER = { by: 1, at: 1, marks: { "*": [1] } };
+const READER = { by: 1, at: 1, marks: { "*": [2] } }; // 2 is one word, or a list of sentences.
 const SHARED = { by: 1, at: 1, clear: [{ claim: 1, block: 1, failed: 1 }] };
 /** Where a value holds a field that its shape doesn't name, or something other than one word, number or list where one belongs. */
 function strange(value, shape, at = "") {
   if (value === undefined || (value === null && shape === 1 && !at.endsWith("]"))) return [];
+  if (shape === 2) return Array.isArray(value) ? strange(value, [1], at) : strange(value, 1, at);
   if (shape === 1) return typeof value === "object" ? [at || "the whole of it"] : [];
   if (Array.isArray(shape)) return Array.isArray(value) ? value.flatMap((one, i) => strange(one, shape[0], `${at}[${i}]`)) : [at];
   if (value === null || typeof value !== "object" || Array.isArray(value)) return [at || "the whole of it"];
