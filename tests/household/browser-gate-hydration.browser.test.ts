@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { build, type Plugin } from "esbuild";
@@ -84,5 +84,61 @@ describe.skipIf(!existsSync(chrome))("the saved-choices check keeps the server-r
       await page.close();
       expect(result).toEqual({ kept: true, recovered: [], text: "Held page" });
     }
+  }, 60_000);
+
+  // Part of a slow page can be on screen before React reaches it, after the check has passed for a page that named
+  // nobody. It stays hidden until the server has been asked whose sign-in this is (Astra roll-44 Q03 J01-5).
+  it("keeps private content that hydrates late out of sight until the server is asked again", async () => {
+    const late = `
+      import React, { lazy, Suspense } from "react";
+      import { BrowserGate } from "./components/household/BrowserBoundary";
+      import { AdultPage } from "./components/household/AdultPage";
+      const Late = lazy(() => new Promise((resolve) => {
+        const done = () => resolve({ default: () => React.createElement(AdultPage, { owner: "a" }, React.createElement("p", { id: "private" }, "Private")) });
+        if (typeof window === "undefined") done(); else window.arrive = done;
+      }));
+      const checkAction = async () => (await fetch("/check")).json();
+      export const tree = () => React.createElement(BrowserGate, { checkAction }, React.createElement("main", { id: "held" },
+        React.createElement(Suspense, { fallback: null }, React.createElement(Late))));
+    `;
+    const server = await bundle(`${late}
+      import { renderToPipeableStream } from "react-dom/server.node";
+      import { PassThrough } from "node:stream";
+      module.exports = new Promise((resolve) => {
+        let html = "";
+        const out = new PassThrough().on("data", (part) => { html += part; }).on("end", () => resolve(html));
+        const { pipe } = renderToPipeableStream(tree(), { onAllReady() { pipe(out); } });
+      });`, "node");
+    const mod = { exports: Promise.resolve("") };
+    new Function("module", "exports", "require", server)(mod, mod.exports, createRequire(root + "package.json"));
+    const client = await bundle(`${late}
+      import { hydrateRoot } from "react-dom/client";
+      hydrateRoot(document.getElementById("root"), tree());`, "browser");
+    const css = readFileSync(root + "app/globals.css", "utf8").split("\n").filter((line) => line.includes("data-kw-adult")).join("\n");
+    const page = await browser.newPage();
+    let asked = 0;
+    let answer = () => {};
+    const body = `<!doctype html><html lang="en-GB"><head><style>${css}</style></head><body><div id="root">${await mod.exports}</div><script>${client}</script></body></html>`;
+    // The part that comes late is not there when the gate reads whose page this is.
+    const slow = body.replace("<div data-kw-adult=", "<div data-late=").replace("<script>", "<script>const late = document.querySelector('[data-late]'); setTimeout(() => { late.dataset.kwAdult = 'a'; delete late.dataset.late; }, 400);");
+    expect(slow).toContain("data-late=");
+    await page.route("**/*", async (route) => {
+      if (route.request().url().endsWith("/check")) {
+        if (++asked > 1) await new Promise<void>((resolve) => { answer = resolve; });
+        return route.fulfill({ json: { owner: "a", backup: "key", expires: Date.now() + 3_600_000 } });
+      }
+      return route.fulfill({ contentType: "text/html", body: slow });
+    });
+    await page.goto("http://127.0.0.1:9/library");
+    await page.waitForFunction(() => "arrive" in window && !document.querySelector("[inert]"));
+    const seen = () => page.locator("#private").isVisible();
+    // React may also drop what it hasn't reached and draw it later. Neither way may it show before the answer.
+    for (let i = 0; i < 10; i++) { expect(await seen()).toBe(false); await page.waitForTimeout(100); }
+    await page.evaluate(() => (window as unknown as { arrive: () => void }).arrive());
+    await expect.poll(() => asked).toBe(2);
+    expect(await seen()).toBe(false);
+    answer();
+    await expect.poll(seen).toBe(true);
+    await page.close();
   }, 60_000);
 });

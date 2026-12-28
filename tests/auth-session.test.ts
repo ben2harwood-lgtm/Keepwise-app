@@ -110,7 +110,7 @@ describe("scoped provider logout", () => {
     vi.stubGlobal("fetch", fetchProvider);
     let completed = false;
     const responsePromise = signOut(new NextRequest(`${origin}/auth/sign-out`, { method: "POST", body: `owner=${HERE.id}`, headers: {
-      origin, cookie: `${HERE.session}=${browserToken}; ${FLOW_COOKIE}=made-up; ${EMAIL_COOKIE}=made-up`, "content-type": "application/x-www-form-urlencoded",
+      origin, cookie: `${HERE.current}; ${HERE.session}=${browserToken}; ${FLOW_COOKIE}=made-up; ${EMAIL_COOKIE}=made-up`, "content-type": "application/x-www-form-urlencoded",
     } })).then((response) => { completed = true; return response; });
     try {
       await vi.advanceTimersByTimeAsync(2000);
@@ -227,13 +227,13 @@ describe("verified adult session", () => {
   });
   it("requires provider-confirmed email and ignores user-supplied verification metadata", async () => {
     const getUser = vi.fn().mockResolvedValue({ data: { user: {
-      id: adult.auth_subject, email: adult.email, email_confirmed_at: null,
+      id: adult.auth_subject, email: adult.email, email_confirmed_at: null, is_anonymous: false,
       user_metadata: { email_verified: true, is_admin: true },
     } }, error: null });
     const client = { auth: { getUser } } as unknown as SupabaseClient;
     expect(await verifyProviderIdentity(client, token())).toBeNull();
     getUser.mockResolvedValue({ data: { user: {
-      id: adult.auth_subject, email: adult.email, email_confirmed_at: "2026-10-31T08:00:00Z",
+      id: adult.auth_subject, email: adult.email, email_confirmed_at: "2026-10-31T08:00:00Z", is_anonymous: false,
       user_metadata: { is_admin: true },
     } }, error: null });
     expect(await verifyProviderIdentity(client, token())).toEqual({ id: adult.auth_subject, email: adult.email });
@@ -241,13 +241,17 @@ describe("verified adult session", () => {
   });
   it("an answer that names no user is an outage, never an ended sign-in (Astra Q11 J01-4)", async () => {
     const says = (user: unknown) => ({ auth: { getUser: async () => ({ data: { user }, error: null }) } }) as unknown as SupabaseClient;
-    for (const user of [null, {}, [], { id: "" }, { id: adult.auth_subject }, { email: adult.email }, { id: 7, email: adult.email }]) {
+    for (const user of [null, {}, [], { id: "" }, { id: adult.auth_subject }, { email: adult.email }, { id: 7, email: adult.email },
+      // Half an answer, or one whose parts aren't what they should be (roll-44 Q02 J01-4).
+      { id: adult.auth_subject, email: adult.email }, { id: adult.auth_subject, email: adult.email, email_confirmed_at: "2026-10-31T08:00:00Z" },
+      ...[true, 1, "yes"].map((email_confirmed_at) => ({ id: adult.auth_subject, email: adult.email, email_confirmed_at, is_anonymous: false })),
+      { id: adult.auth_subject, email: adult.email, email_confirmed_at: "2026-10-31T08:00:00Z", is_anonymous: false, phone: 7 }]) {
       await expect(verifyProviderIdentity(says(user), token()), JSON.stringify(user)).rejects.toThrow("auth_unavailable");
       const deps = { ...io(), verify: (jwt: string) => verifyProviderIdentity(says(user), jwt) };
       expect((await resolveAdultSession(token(), deps, NOW)).status).toBe("unavailable");
     }
     // Whole answers about an account that may not come in are still refused.
-    const whole = { id: adult.auth_subject, email: adult.email, email_confirmed_at: "2026-10-31T08:00:00Z", phone: "" };
+    const whole = { id: adult.auth_subject, email: adult.email, email_confirmed_at: "2026-10-31T08:00:00Z", is_anonymous: false, phone: "" };
     expect(await verifyProviderIdentity(says(whole), token())).not.toBeNull();
     for (const no of [{ email_confirmed_at: undefined }, { is_anonymous: true }, { email: "", is_anonymous: true }]) {
       expect(await verifyProviderIdentity(says({ ...whole, ...no }), token()), JSON.stringify(no)).toBeNull();
@@ -255,7 +259,7 @@ describe("verified adult session", () => {
   });
   it("refuses an account that has a phone, whose texted code would look like an emailed one (Astra Q11 J01-5)", async () => {
     const says = (extra: object) => ({ auth: { getUser: async () => ({ data: { user: { id: adult.auth_subject, email: adult.email,
-      email_confirmed_at: "2026-10-31T08:00:00Z", ...extra } }, error: null }) } }) as unknown as SupabaseClient;
+      email_confirmed_at: "2026-10-31T08:00:00Z", is_anonymous: false, ...extra } }, error: null }) } }) as unknown as SupabaseClient;
     for (const extra of [{ phone: "447700900000" }, { phone: "", phone_confirmed_at: "2026-10-31T08:59:00Z" }]) {
       expect(await verifyProviderIdentity(says(extra), token())).toBeNull();
     }

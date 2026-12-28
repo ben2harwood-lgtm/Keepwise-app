@@ -256,6 +256,7 @@ function AccountPrivacy({ checked, running, membership, course, email }: { check
         <p>If you tick it, another cookie remembers your choice for up to ten minutes. When you use the link or code, two cookies can then last for up to 30 days from that sign-in. One renews your sign-in. The other stops an old sign-in coming back after you sign out.</p>
         <h3>Signing out</h3>
         <p>Signing out removes these sign-in cookies from this browser. “Sign out everywhere” asks our sign-in service to end your sessions on every device. Another device may retain access until its current sign-in expires, normally within an hour. A page already open there may stay visible for longer.</p>
+        {claimSignedOff("CLM-400-114") && <p>Another cookie notes, for up to 30 days, which sign-in this browser used last, so an older one can’t come back when it ends. It holds the time that sign-in began and a random number, and nothing about who you are. It stays after you sign out.</p>}
         <p>Saved plans on other devices are not removed. Sign out on each device you can safely use. If you are already signed out, clear KeepWise’s site data in that browser.</p>
         <h3>Deleting your account</h3>
         <p>If deletion is interrupted, a receipt cookie lets you try again. After deletion, it lets a repeated request show the result safely. The cookie lasts up to one hour each time it is set.</p>

@@ -16,7 +16,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 // Stand in for Next's per-request cookie store and cache switch. F8 also simulates a listed event route.
 const browser = vi.hoisted(() => ({ session: undefined as string | undefined }));
 vi.mock("next/headers", () => ({
-  cookies: () => ({ get: () => undefined, getAll: () => browser.session ? [{ name: HERE.session, value: browser.session }] : [] }),
+  cookies: () => ({ get: () => undefined, getAll: () => browser.session ? [{ name: "kw_adult_current", value: HERE.mark }, { name: HERE.session, value: browser.session }] : [] }),
 }));
 vi.mock("next/cache", () => ({ unstable_noStore: () => {} }));
 // KW-A9: the checkout route now refuses without seller details. Made-up details, set before the app loads.
@@ -292,7 +292,7 @@ describe("sign-in by emailed link, against the stand-in", () => {
     const session = await signIn(newEmail());
     expect(await adultFor(session)).not.toBeNull();
     const response = await signOut(new NextRequest(`${APP}/auth/sign-out`, {
-      method: "POST", body: new URLSearchParams({ owner: HERE.id }), headers: { origin: APP, cookie: `${HERE.session}=${session}` },
+      method: "POST", body: new URLSearchParams({ owner: HERE.id }), headers: { origin: APP, cookie: `${HERE.current}; ${HERE.session}=${session}` },
     }));
     expect(response.status).toBe(303);
     expect(setBy(response, "session")?.value).toBe("");

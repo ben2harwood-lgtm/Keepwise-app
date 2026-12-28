@@ -34,12 +34,12 @@ describe("the quiet opening", () => {
     expect(response.headers.get("x-robots-tag")).toContain("noindex");
   });
   it.each([["the iPhone app", { "user-agent": "Safari KeepWiseApp/1 (ios)" }], ["the Android app", { "user-agent": "KeepWiseApp/1 (android)" }],
-    ["a signed-in adult", { cookie: `${HERE.session}=a.b.c` }]])("shows %s the real site", async (_, headers) => {
+    ["a signed-in adult", { cookie: `${HERE.current}; ${HERE.session}=a.b.c` }]])("shows %s the real site", async (_, headers) => {
     expect(await kind(await visit("/", headers))).toBe("site");
     expect(await kind(await visit("/what-you-get", headers))).toBe("site");
   });
   it("lets no cache keep a hidden page shown to the app or a member", async () => {
-    const known: Record<string, string>[] = [{ "user-agent": "KeepWiseApp/1 (ios)" }, { cookie: `${HERE.session}=a.b.c` }];
+    const known: Record<string, string>[] = [{ "user-agent": "KeepWiseApp/1 (ios)" }, { cookie: `${HERE.current}; ${HERE.session}=a.b.c` }];
     for (const headers of known) {
       for (const path of ["/", "/guides", "/topics/scams", "/what-you-get", "/library"]) {
         expect((await visit(path, headers)).headers.get("cache-control"), path).toBe("no-store");
@@ -72,7 +72,7 @@ describe("the quiet opening", () => {
   it.each(["r0", "r0m", "r1"])("sells nothing to anyone in %s", async (release) => {
     vi.stubEnv("KEEPWISE_RELEASE", release);
     for (const path of ["/pricing", "/checkout/system", "/gift", "/api/billing/checkout", "/api/billing/gift"]) {
-      expect(await kind(await visit(path, { cookie: `${HERE.session}=a.b.c` }))).toBe("closed");
+      expect(await kind(await visit(path, { cookie: `${HERE.current}; ${HERE.session}=a.b.c` }))).toBe("closed");
       expect(["closed", "holding"]).toContain(await kind(await visit(path)));
     }
     expect(await kind(await visit("/api/billing/checkout", {}, "POST"))).toBe("closed");
@@ -90,7 +90,7 @@ describe("the quiet opening", () => {
   });
   it("keeps a renewed sign-in on the real site, and signing in, signing out and leaving open", async () => {
     vi.stubEnv("KEEPWISE_RELEASE", "r1");
-    expect(await kind(await visit("/plan", { cookie: `${HERE.renew}=${"a".repeat(32)}.x; ${HERE.kept}=${"a".repeat(32)}` }))).toBe("site");
+    expect(await kind(await visit("/plan", { cookie: `${HERE.current}; ${HERE.renew}=${"a".repeat(32)}.x; ${HERE.kept}=${"a".repeat(32)}` }))).toBe("site");
     for (const path of ["/auth/request", "/auth/sign-out", "/auth/sign-out-everywhere", "/auth/delete-account",
       "/api/account/membership", "/api/account/refund", "/api/ops/notices", "/api/ops/retention"]) {
       expect(await kind(await visit(path, {}, "POST"))).toBe("site");

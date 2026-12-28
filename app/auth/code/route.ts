@@ -59,8 +59,10 @@ export async function POST(request: NextRequest) {
       const { data, error } = await client.auth.verifyOtp({ email, token: code, type: "email" });
       // A wrong or expired code keeps this browser's request, so a typo can be fixed within the ten minutes.
       if (error) return back(isTemporaryEmailFailure(error) ? "unavailable" : "code-invalid");
-      token = data.session?.access_token;
-      if (request.cookies.get(KEEP_COOKIE)?.value === "1") renewToken = data.session?.refresh_token;
+      token = data?.session?.access_token;
+      // An answer without a sign-in in it proves nothing, so the code may still work (roll-44 Q02 J01-3).
+      if (typeof token !== "string" || !token) return back("unavailable");
+      if (request.cookies.get(KEEP_COOKIE)?.value === "1") renewToken = data.session!.refresh_token;
     }
     providerAcceptedOtp = true;
     const result = await completeSignIn(request, client, db, token, email, new URL(next, origin), renewToken);

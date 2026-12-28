@@ -52431,7 +52431,7 @@
     },
     {
       "id": "CLM-400-093",
-      "wording": "This page is still open. If you’re still signed in to the same account, it comes back. You may need to type some things again.",
+      "wording": "This page is still open. Try again so we can check whether you’re still signed in to the same account. You may need to type some things again.",
       "sources": ["lib/household/gate-words.ts"],
       "surfaces": ["/library", "/account", "/account/delete", "/sign-in", "/plan", "/start", "/course", "/checkout/system", "/checkout/stay-current"],
       "kind": "privacy",
@@ -53054,6 +53054,18 @@
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
       "withdrawWhen": "The emails we send change."
+    },
+    {
+      "id": "CLM-400-114",
+      "wording": "Another cookie notes, for up to 30 days, which sign-in this browser used last, so an older one can’t come back when it ends. It holds the time that sign-in began and a random number, and nothing about who you are. It stays after you sign out.",
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "lib/auth/renewal.ts CURRENT_COOKIE and currentMark, set in lib/auth/complete.ts. tests/crossed-sign-ins.test.ts. Asked for by Astra roll-44 Q02 J01-1 and Q03 J01-3.",
+      "scope": "Cookies, under Signing out. It must be approved before sign-in opens, because the cookie is set by every sign-in. Until approved it doesn't show. Renumber to the real pull request.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The cookie, how long it lasts or what it holds changes."
     },
     {
       "id": "CLM-415-002",

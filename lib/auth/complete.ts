@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { ensureAdultIdentity, identityStore, verifyProviderIdentity } from "./session";
 import { AUTH_HEADERS, clearFlow, clearSession, cookieOptions, dropSignIns, SESSION_COOKIE, SESSION_MAX_AGE, tokenExpiry } from "./policy";
-import { keepSecondsLeft, KEPT_COOKIE, newKeptMark, newSignInId, RENEW_COOKIE, renewCookieValue } from "./renewal";
+import { CURRENT_COOKIE, currentMark, KEEP_SECONDS, keepSecondsLeft, KEPT_COOKIE, newKeptMark, newSignInId, RENEW_COOKIE, renewCookieValue } from "./renewal";
 import { adultTag } from "../household/adult-tag";
 import { ERASURE_COOKIE, erasureReceipt, receiptHash } from "../account-erasure";
 
@@ -46,6 +46,8 @@ export async function completeSignIn(
   // An earlier sign-in here, or another adult's, must not outlive this one.
   dropSignIns(response, request.cookies);
   const id = newSignInId(adultTag(adult.id));
+  // Another sign-in may be finishing at the same time, and its cookies aren't in this request. Only the one named here counts.
+  response.cookies.set(CURRENT_COOKIE, currentMark(id), cookieOptions(KEEP_SECONDS));
   response.cookies.set(`${SESSION_COOKIE}-${id}`, token, cookieOptions(Math.min(remaining, SESSION_MAX_AGE)));
   const keep = renewToken ? keepSecondsLeft(token) : 0;
   if (keep) {

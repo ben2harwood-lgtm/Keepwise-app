@@ -31,10 +31,13 @@ export function SignedOutNotice({ everywhereLine }: { everywhereLine: string | n
   return signedIn || !checked ? null : <p className="memo" role="status">{(everywhere && everywhereLine) || "You are signed out on this browser."}</p>;
 }
 
+/** On a button that says it clears the saved choices, so a press on it counts as asking for that (BrowserBoundary.tsx). */
+export const ClearsField = () => <input type="hidden" name="clear" value="1" />;
+
 export function ClearSavedChoices() {
   return <>
     <p>If you’ve deleted your account, or someone else uses this browser, you can clear them instead. This can’t be undone.</p>
-    <form action="/auth/sign-out" method="post">
+    <form action="/auth/sign-out" method="post"><ClearsField />
       <button className="button button-secondary" type="submit">Sign out and clear saved choices</button>
     </form>
   </>;

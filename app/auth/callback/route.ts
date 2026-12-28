@@ -42,9 +42,11 @@ export async function GET(request: NextRequest) {
     // otp_expired is also the answer to a link damaged on the way, and the code in the same email may still work. Keep
     // this browser's request until its own ten minutes end (Astra Q11 J01-3).
     if (error) return isTemporaryEmailFailure(error) ? failure("unavailable") : failure("invalid", error.code !== "otp_expired");
+    // An answer without a sign-in in it proves nothing, so the code in the same email may still work (roll-44 Q02 J01-3).
+    if (typeof data?.session?.access_token !== "string" || !data.session.access_token) return failure("unavailable");
     providerAcceptedOtp = true;
-    const result = await completeSignIn(request, client, db, data.session?.access_token, email, new URL(next, origin),
-      request.cookies.get(KEEP_COOKIE)?.value === "1" ? data.session?.refresh_token : undefined);
+    const result = await completeSignIn(request, client, db, data.session.access_token, email, new URL(next, origin),
+      request.cookies.get(KEEP_COOKIE)?.value === "1" ? data.session.refresh_token : undefined);
     return typeof result === "string" ? failure(result, true) : result;
   } catch { return failure("unavailable", providerAcceptedOtp); }
 }

@@ -35,6 +35,10 @@ import { fileURLToPath } from "node:url";
 export const MEMBER_EMAIL = "gate-member@example.test";
 /** The app gives each sign-in its own cookie name (lib/auth/renewal.ts). This is a made-up one. */
 export const SESSION_COOKIE = "kw_adult_session-" + "0".repeat(36);
+/** Names that sign-in as the one this browser uses (lib/auth/renewal.ts CURRENT_COOKIE). Without it the site takes nobody as signed in. */
+export const CURRENT = { name: "kw_adult_current", value: "0".repeat(20) };
+/** Both, as a request carries them. */
+export const sessionHeader = (cookie) => `${CURRENT.name}=${CURRENT.value}; ${SESSION_COOKIE}=${cookie}`;
 
 const cookiePairs = (response) =>
   response.headers.getSetCookie().map((line) => line.split(";")[0]).filter((pair) => !/=$/.test(pair));
