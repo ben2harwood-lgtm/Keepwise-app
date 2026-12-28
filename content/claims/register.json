@@ -52317,7 +52317,7 @@
     },
     {
       "id": "CLM-400-098",
-      "wording": "Your answers are only in this tab. Reloading, leaving or closing it can clear them. To use them again, choose “Download my answers” on your plan and load that file next time.",
+      "wording": "Reloading, leaving or closing this tab can clear your answers. To use them again, choose “Download my answers” on your plan. Keep the file private and load it next time.",
       "sources": ["components/TrustNotes.tsx"],
       "surfaces": ["/start", "/plan"],
       "kind": "privacy",
@@ -52329,7 +52329,7 @@
     },
     {
       "id": "CLM-400-099",
-      "wording": "Your first-phone answers, including those loaded from a file, stay in the open tab and disappear when you reload or close it.",
+      "wording": "Reloading or closing this tab can clear your first-phone answers from the page. It won’t delete any file you downloaded or loaded.",
       "sources": ["app/privacy/page.tsx", "app/terms/page.tsx"],
       "surfaces": ["/privacy", "/terms"],
       "kind": "privacy",
