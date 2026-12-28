@@ -40,6 +40,10 @@ import { checkRenderedClaims, publicRoutes } from "../scripts/gate/rendered-clai
 import { affectedRoutes, routeFromPageFile } from "../scripts/gate/routes.mjs";
 import { auditPage, parsePage } from "../scripts/content/free-launch-link-audit.mjs";
 import { loose } from "./helpers/phone-numbers";
+import { openPractice } from "../lib/academy/practice-library";
+import { TRACKS } from "../lib/academy/tracks";
+import { ADVANCED_TRACKS } from "../lib/academy/advanced";
+import { SESSION_ROUTES } from "../components/course/sessions";
 
 // Static rendering has no mounted App Router. Keep real redirects and fail on navigation during render.
 vi.mock("next/navigation", async original => ({
@@ -260,7 +264,8 @@ async function renderScreen(screen: string, release: string, guest = false) {
     expect(digest.split(";")[2], screen).toBe(`/sign-in?next=${encodeURIComponent(path)}`);
     return renderScreen("/sign-in", release, guest);
   }
-  if (screen === "/library") page = await (page.type as () => Promise<ReactElement>)();
+  // Under LAUNCH_ALL the hub is drawn in place; otherwise the page hands back the member home to render.
+  if (screen === "/library" && typeof page.type === "function") page = await (page.type as () => Promise<ReactElement>)();
   // With the menu group open the layout wraps pages in MenuShell, an async server component: resolve it as the server would.
   let html = renderToStaticMarkup(path.startsWith("/library") ? await resolveServer(LibraryLayout({ children: page })) : page);
   // The server sends the waiting state. Also check the plan assembled in the browser after /start.
@@ -393,8 +398,21 @@ it.each(["r0", "r0m", "r1"])("%s renders no internal anchor to a closed or held 
   // Renders every page in the release; the member tools added more pages than fit the 5 s default.
 }, 30_000);
 
-it.each(["r0", "r0m", "r1"])("%s shows no full phone number that can't be tapped", async (release) => {
-  vi.stubEnv("KEEPWISE_RELEASE", release);
+/**
+ * Every full number on the page outside a link. Two named exceptions:
+ * - the line beside the buy buttons (components/BuyBox.tsx) keeps its Northern Ireland number, 028 9065 0222, as
+ *   words. It waits on Ben, who has said the home page changes in words only;
+ * - the printed fridge card on /code-word (components/free-tools/CodeWordBuilder.tsx) keeps Report Fraud's
+ *   0300 123 2040 as words, left as it is on purpose: it is read off paper.
+ */
+function plainNumbers(screen: string, document: ReturnType<typeof parsePage>) {
+  for (const line of document.querySelectorAll("[data-buy-box] [data-boundary]")) line.remove();
+  for (const card of document.querySelectorAll('[aria-label="Fridge card preview"]')) card.remove();
+  return loose(document.toString()).map((number) => `${screen}: ${number}`);
+}
+
+/** The pages the crawl serves in this release: every static page and generated slug the middleware answers. */
+function servedScreens() {
   const paths = new Set<string>();
   for (const file of Object.keys(pages)) {
     const path = file.slice("../app".length, -"/page.tsx".length) || "/";
@@ -403,19 +421,57 @@ it.each(["r0", "r0m", "r1"])("%s shows no full phone number that can't be tapped
   for (const [base, ids] of Object.entries(slugs)) {
     for (const id of ids) if (status(base + "/" + id) === 200) paths.add(base + "/" + id);
   }
+  return paths;
+}
+
+it.each(["r0", "r0m", "r1"])("%s shows no full phone number that can't be tapped", async (release) => {
+  vi.stubEnv("KEEPWISE_RELEASE", release);
   const found: string[] = [];
-  for (const screen of paths) {
-    const document = await renderScreen(screen, release);
-    // The one exception: the line beside the buy buttons (components/BuyBox.tsx) keeps its Northern Ireland number,
-    // 028 9065 0222, as words. It waits on Ben, who has said the home page changes in words only.
-    for (const line of document.querySelectorAll("[data-buy-box] [data-boundary]")) line.remove();
-    // Left as it is on purpose: the printed fridge card on /code-word (components/free-tools/CodeWordBuilder.tsx), whose
-    // Report Fraud number, 0300 123 2040, is read off paper.
-    for (const card of document.querySelectorAll('[aria-label="Fridge card preview"]')) card.remove();
-    for (const number of loose(document.toString())) found.push(`${screen}: ${number}`);
-  }
+  for (const screen of servedScreens()) found.push(...plainNumbers(screen, await renderScreen(screen, release)));
   expect(found).toEqual([]);
 }, 30_000);
+
+// Held pages too, with everything on: every academy activity, mission and practice item, every advanced session (shown
+// as drafts in tests), and the course sessions and their paper copies, which stay drafts outside the route graph.
+const courseDrafts = import.meta.glob<{ default: Page }>("../app/course/**/draft.tsx");
+it("shows no full phone number that can't be tapped on held pages, with everything on", async () => {
+  vi.stubEnv("KEEPWISE_RELEASE", "r1");
+  vi.stubEnv("LAUNCH_ALL", "1");
+  vi.stubEnv("ADVANCED_LIBRARY_PREVIEW", "1");
+  const screens = servedScreens();
+  const practice = await openPractice();
+  for (const m of practice.missions) for (const t of m.tracks) screens.add(`/library/academy/${t}/missions/${m.slug}`);
+  for (const m of practice.simulations) for (const t of m.tracks) screens.add(`/library/academy/${t}/practice/${m.slug}`);
+  for (const track of TRACKS) for (const activity of track.activities) screens.add(`/library/academy/${track.id}/${activity.id}`);
+  for (const track of ADVANCED_TRACKS) for (const session of track.sessions) screens.add(`/library/advanced/${track.id}/${session.id}`);
+  const found: string[] = [];
+  let rendered = 0;
+  for (const screen of screens) {
+    let document;
+    try {
+      document = await renderScreen(screen, "r1");
+    } catch (error) {
+      // A page that answers 404 itself, whatever the switches: the course's held sessions, rendered from drafts below.
+      if (String((error as { digest?: string }).digest).startsWith("NEXT_HTTP_ERROR_FALLBACK;404")) continue;
+      throw error;
+    }
+    rendered++;
+    found.push(...plainNumbers(screen, document));
+  }
+  const drafts = Object.keys(courseDrafts);
+  expect(drafts.length).toBe(4);
+  for (const file of drafts) {
+    const { default: Draft } = await courseDrafts[file]();
+    for (const session of file.includes("[session]") ? Object.keys(SESSION_ROUTES) : [""]) {
+      const screen = file.slice("../app".length, -"/draft.tsx".length).replace("[session]", session);
+      const page = await Draft({ params: Promise.resolve({ session }), searchParams: Promise.resolve({}) });
+      found.push(...plainNumbers(screen, parsePage(renderToStaticMarkup(await resolveServer(page)))));
+      rendered++;
+    }
+  }
+  expect(rendered).toBeGreaterThan(400);
+  expect(found).toEqual([]);
+}, 120_000);
 
 it("shows no full phone number that can't be tapped in any guide, playbook or platform guide", () => {
   const found = (["guide", "playbook", "platform"] as const).flatMap((type) => byType(type).flatMap(({ slug, body }) =>

@@ -1,5 +1,6 @@
 import React from "react";
 import styles from "../../../../components/academy/academy.module.css";
+import { Numbers } from "../../../../components/safety/Dial";
 
 /** A story prompt can open with a "Recall first" question and can hold a printed code drawn in block characters. */
 export function splitPrompt(prompt: string) {
@@ -21,7 +22,7 @@ export function Prompt({ id, prompt }: { id?: string; prompt: string }) {
   const { recall, story, code } = splitPrompt(prompt);
   return <div id={id} className={styles.prompt}>
     {recall && <p className={styles.recall}><strong>Think first:</strong> {recall}</p>}
-    <p>{story}</p>
+    <p><Numbers>{story}</Numbers></p>
     {code.length > 0 && <svg className={styles.code} viewBox={`-4 -4 ${code[0].length + 8} ${code.length + 8}`} role="img"
       aria-label="A made-up printed code. You can read its words as text in the story." shapeRendering="crispEdges">
       <rect className={styles.codePaper} x="-4" y="-4" width="100%" height="100%" />
@@ -34,8 +35,8 @@ export function Ending({ id, prompt, feedback }: { id?: string; prompt: string; 
   const { result, plan, next } = splitEnding(feedback);
   return <div id={id} className={styles.prompt}>
     <p><strong>{prompt}</strong></p>
-    <p>{result}</p>
-    {plan && <p className={styles.message}><strong>Your plan:</strong> {plan}</p>}
-    {next && <p>{next}</p>}
+    <p><Numbers>{result}</Numbers></p>
+    {plan && <p className={styles.message}><strong>Your plan:</strong> <Numbers>{plan}</Numbers></p>}
+    {next && <p><Numbers>{next}</Numbers></p>}
   </div>;
 }

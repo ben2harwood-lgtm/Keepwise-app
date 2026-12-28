@@ -2,6 +2,7 @@ import React from "react";
 import type { Step } from "../course/types";
 import { onPaper } from "../../lib/academy/steps";
 import { PrintOpen } from "./PrintOpen";
+import { Numbers } from "../safety/Dial";
 import styles from "./academy.module.css";
 
 /**
@@ -19,29 +20,29 @@ export function PaperActivity({ title, steps }: { title: string; steps: readonly
     <h2 className={styles.h2}>{title}: on paper</h2>
     <ol className={styles.list}>{steps.filter((s) => s.kind !== "end").map((step, i) => <li key={i}>
       <h3 className={styles.h3}>{step.title}</h3>
-      {step.kind === "read" && step.body.map((p, j) => <p key={j}>{p}</p>)}
+      {step.kind === "read" && step.body.map((p, j) => <p key={j}><Numbers>{p}</Numbers></p>)}
       {step.kind === "choice" && <>
-        {step.lead && <p>{step.lead}</p>}
+        {step.lead && <p><Numbers>{step.lead}</Numbers></p>}
         {[...(step.message ? [step.message] : []), ...(step.cards ?? [])].map((m, j) =>
           <blockquote key={j} className={styles.message}><strong>{m.from}</strong>{m.from.endsWith("(made up)") ? "" : " (made up)"}: {m.text}</blockquote>)}
-        <ul>{step.options.map((o) => <li key={o.label}>{o.label}</li>)}</ul>
+        <ul>{step.options.map((o) => <li key={o.label}><Numbers>{o.label}</Numbers></li>)}</ul>
       </>}
-      {step.kind === "say" && <p>{step.prompt}</p>}
+      {step.kind === "say" && <p><Numbers>{step.prompt}</Numbers></p>}
     </li>)}</ol>
     <h3 className={styles.h3}>Answers</h3>
-    <ul>{answers.map((a) => <li key={a.title}><strong>{a.title}:</strong> {a.right.map((o) => `“${o.label}”. ${o.feedback}`).join(" Also: ")}</li>)}</ul>
+    <ul>{answers.map((a) => <li key={a.title}><strong>{a.title}:</strong> <Numbers>{a.right.map((o) => `“${o.label}”. ${o.feedback}`).join(" Also: ")}</Numbers></li>)}</ul>
     <h3 className={styles.h3}>If you chose something else</h3>
     <p>Read the line for your answer. You can try another one if you like.</p>
     <ul>{others.map((a) => <li key={a.title}><strong>{a.title}:</strong>
-      <ul>{a.options.map((o) => <li key={o.label}>“{o.label}”. {o.feedback}</li>)}</ul>
+      <ul>{a.options.map((o) => <li key={o.label}><Numbers>{`“${o.label}”. ${o.feedback}`}</Numbers></li>)}</ul>
     </li>)}</ul>
     {steps.some((step) => step.kind === "say") && <>
       <h3 className={styles.h3}>Examples for the “say it” step</h3>
-      <ul>{steps.flatMap((step) => step.kind === "say" ? step.example : []).map((line) => <li key={line}>{line}</li>)}</ul>
+      <ul>{steps.flatMap((step) => step.kind === "say" ? step.example : []).map((line) => <li key={line}><Numbers>{line}</Numbers></li>)}</ul>
     </>}
     {finish.map((step) => <React.Fragment key={step.title}>
       <h3 className={styles.h3}>{step.title}</h3>
-      {step.kind === "end" && step.body.map(onPaper).filter(Boolean).map((line) => <p key={line}>{line}</p>)}
+      {step.kind === "end" && step.body.map(onPaper).filter(Boolean).map((line) => <p key={line}><Numbers>{line}</Numbers></p>)}
     </React.Fragment>)}
     <PrintOpen />
   </details>;

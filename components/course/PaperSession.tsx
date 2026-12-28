@@ -9,6 +9,7 @@ import type { MixedReview } from "./mixed-review";
 import { CONSEQUENCE_HEADING, madeUpLabel, RETRY, SORT_ACTIONS, type Option, type Route, type Step } from "./types";
 import { consequencesEnabled } from "./SessionData";
 import styles from "./PaperSession.module.css";
+import { dialHtml } from "../safety/Dial";
 
 /** Paper version of a course session (Team 8): the same step data as the player, rendered on the server. */
 function choices(step: Step): Option[] {
@@ -19,7 +20,8 @@ function choices(step: Step): Option[] {
 
 const esc = (text: string) =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-const p = (text: string) => `<p>${esc(text)}</p>`;
+/** A paragraph whose full phone numbers dial, as everywhere else on the site. */
+const p = (text: string) => `<p>${dialHtml(esc(text))}</p>`;
 export const KEY_NOTE = "Adult, keep this separate answer sheet covered until the first choice. Read the matching feedback. Each numbered item matches the same number on the question sheet. Where the question sheet says “Adult: read this step from the answer sheet”, read that teaching point aloud before the next case. They can point, pass, ask for an example, try again or stop.";
 export const READ_FROM_KEY = "Adult: read the matching step in the adult key now. You can point, pass, ask for an example or stop.";
 export const PAUSE_HERE = "Pause here";

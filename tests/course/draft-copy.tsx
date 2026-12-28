@@ -14,7 +14,8 @@ import First from "../../app/course/the-voice-and-the-ask/draft";
 import FirstPaper from "../../app/course/the-voice-and-the-ask/paper/draft";
 
 const noop = () => {};
-const nodes = (html: string) => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "")
+// A phone number that dials is part of its sentence: read it as the words around it.
+const nodes = (html: string) => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "").replace(/<a href="tel:[^"]*">([^<]*)<\/a>/g, "$1")
   .split(/<[^>]+>/).map(t => t.replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"')
     .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").trim()).filter(Boolean);
 

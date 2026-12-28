@@ -119,7 +119,7 @@ export default function CodeWordPage() {
                   Children and teenagers get these too: a text from &ldquo;Mum&rdquo; on a new number, or a voice note from a friend asking for a code that just arrived. {FIX.MESSAGE.lead} {LANDLINE} {FIX.MESSAGE.callBack}
                 </p>
                 <p>{FIX.TELL} {FIX.AFRAID}</p>
-                <p>{FIX.CHILDLINE}</p>
+                <p><Numbers>{FIX.CHILDLINE}</Numbers></p>
                 <p>{FIX.PRACTISE}</p>
               </div>
             ) : (

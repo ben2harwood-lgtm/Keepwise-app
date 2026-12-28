@@ -6,6 +6,7 @@ import styles from "../../../../components/academy/academy.module.css";
 import type { SimulationAction, SimulationState } from "../logic/player";
 import { prepareSimulation } from "./records";
 import { Ending, Prompt } from "./text";
+import { Numbers } from "../../../../components/safety/Dial";
 
 export type SimulationOption = { label: string; simulation: Simulation; together: boolean };
 type Session = { optionIndex: number; state: SimulationState; tried: boolean };
@@ -57,7 +58,7 @@ export function SimulationPlayer({ options, title: heading2 }: { options: readon
   if (!session || !current) return <section className={styles.glass} aria-labelledby={headingId}>
     <h2 id={headingId} ref={heading} tabIndex={-1} className={styles.h2}>{heading2 ?? "Choose how to practise"}</h2>
     <p>The story is made up. You can pause or stop at any point.</p>
-    {options[0]?.simulation.notice && <p>{options[0].simulation.notice}</p>}
+    {options[0]?.simulation.notice && <p><Numbers>{options[0].simulation.notice}</Numbers></p>}
     <ul className={styles.choices}>
       {options.map(({ label, together }, index) => {
         const entry = prepared[index];
@@ -103,7 +104,7 @@ export function SimulationPlayer({ options, title: heading2 }: { options: readon
       aria-describedby={state.stage === "paused" || state.stage === "stopped" ? undefined : `${headingId}-text`}>{title}</h3>
 
     {state.stage === "choices" && <>
-      {state.feedback && <p>{state.feedback}</p>}
+      {state.feedback && <p><Numbers>{state.feedback}</Numbers></p>}
       <Prompt id={`${headingId}-text`} prompt={state.prompt} />
       {together && <p className={styles.small}>Take turns to say what you’d like to know. Then pick one to try. Nobody has to answer.</p>}
       <ul className={styles.choices} aria-label="Your choices">
@@ -116,7 +117,7 @@ export function SimulationPlayer({ options, title: heading2 }: { options: readon
 
     {state.stage === "feedback" && <div id={`${headingId}-text`} className={styles.prompt}>
       {picked && <p className={styles.small}>You chose: {picked}</p>}
-      <p className={styles.message}>{state.feedback}</p>
+      <p className={styles.message}><Numbers>{state.feedback}</Numbers></p>
     </div>}
     {state.stage === "paused" && <p>Keep this page open to pick up where you paused.</p>}
     {state.stage === "stopped" && <p>Your choices have been cleared.</p>}

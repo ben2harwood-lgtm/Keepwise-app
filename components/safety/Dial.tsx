@@ -43,6 +43,11 @@ export function isPhoneNumber(text: string): boolean {
   return digits === "116123" || digits === "08001111" || digits.length === 10 || digits.length === 11;
 }
 
+/** For pages built as HTML text (the course on paper): the same links as Numbers, in text already escaped. */
+export function dialHtml(html: string): string {
+  return html.split(NUMBERS).map((part, i) => i % 2 && isPhoneNumber(part) ? `<a href="tel:${part.replace(/ /g, "")}">${part}</a>` : part).join("");
+}
+
 /** The same words, with each full number made a link that dials. Bold words are read too; anything else, such as a link, is left alone. */
 export function Numbers({ children }: { children?: React.ReactNode }): React.ReactNode {
   return React.Children.map(children, (child) => {

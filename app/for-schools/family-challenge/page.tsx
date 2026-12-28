@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { brand } from "../../../lib/brand";
 import { PrintButton } from "../../../components/free-tools/PrintButton";
+import { Dial } from "../../../components/safety/Dial";
 import styles from "../../../components/free-tools/FreeTools.module.css";
 
 export const metadata: Metadata = {
@@ -131,7 +132,7 @@ export default function FamilyChallengePage() {
             <p className={styles.doFirst}>Say it out loud: &ldquo;If anything online worries you, you can tell me, and you won&apos;t be in trouble.&rdquo;</p>
             <ul>
               <li>Name two grown-ups your child could tell, at home and at school.</li>
-              <li>Childline is there for children any time, on <span className={styles.number}>0800 1111</span>.</li>
+              <li>Childline is there for children any time, on <span className={styles.number}><Dial n="0800 1111" /></span>.</li>
               <li>
                 Grown-ups: know where to start if something happens. <Link href="/emergency">The emergency signpost</Link>
               </li>

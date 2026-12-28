@@ -48,7 +48,7 @@ export default async function AdvancedSessionPage({ params }: { params: Promise<
       </section>
       <section className={styles.glass} aria-labelledby="talk-title">
         <h2 id="talk-title" className={styles.h2}>Talk about it</h2>
-        <ul className={styles.steps}>{session.talk.map((q, i) => <li key={i}>{q}</li>)}</ul>
+        <ul className={styles.steps}>{session.talk.map((q, i) => <li key={i}><Numbers>{q}</Numbers></li>)}</ul>
         <p className={styles.small} style={{ margin: "var(--kw-space-3) 0 0" }}>{advancedCopy.talk}</p>
         {family && <SomethingReal />}
       </section>

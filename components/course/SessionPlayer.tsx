@@ -1,6 +1,7 @@
 "use client";
 
 import { Disclosure, StartLine } from "./Disclosure";
+import { Numbers } from "../safety/Dial";
 import { localVoice } from "./voice";
 import { HelpStrip, helpSpeech } from "./help";
 import { printPage } from "../../lib/files/output";
@@ -602,7 +603,7 @@ export function SessionPlayer({
         {step.title}
       </h2>
       {course && <p id={inPhone ? "phone-practice" : undefined} className={`${styles.context} ${step.kind === "plan" ? styles.noPrint : ""}`}>{PRACTICE}</p>}
-      {cue && <p className={styles.text}>{cue}</p>}
+      {cue && <p className={styles.text}><Numbers>{cue}</Numbers></p>}
       {!inPhone && reminders.map((message) => <MessageCard key={message.from} message={message} />)}
 
       <StepBody
@@ -711,7 +712,7 @@ export function StepBody({
       <>
         {step.body.map((line) => (
           <p key={line} className={styles.text}>
-            {line}
+            <Numbers>{line}</Numbers>
           </p>
         ))}
         {step.kind === "read" && step.cards && <Cards cards={step.cards} />}
@@ -779,7 +780,7 @@ export function StepBody({
 
   return (
     <>
-      {step.lead && <p className={styles.text}>{step.lead}</p>}
+      {step.lead && <p className={styles.text}><Numbers>{step.lead}</Numbers></p>}
       {step.kind === "contacts" && step.known && <p className={styles.known}>{step.known}</p>}
       {phone ? (
         <PhoneSurface message={step.kind === "choice" ? step.message : phone.reminder}>
@@ -796,22 +797,22 @@ export function StepBody({
       <div aria-live="polite" aria-atomic="true">
         {feedback !== undefined && (
           <div className={`${styles.feedback} ${styles[picked?.option.outcome === "fine" ? "next" : picked?.option.outcome ?? "stay"]}`}>
-            {recoveryFor(step, picked) && <p><strong>{recoveryFor(step, picked)}</strong></p>}
+            {recoveryFor(step, picked) && <p><strong><Numbers>{recoveryFor(step, picked)}</Numbers></strong></p>}
             {picked?.option.consequence && (
               <>
                 <strong>{CONSEQUENCE_HEADING}</strong>
-                {picked.option.consequence.map((line) => <p key={line}>{line}</p>)}
+                {picked.option.consequence.map((line) => <p key={line}><Numbers>{line}</Numbers></p>)}
               </>
             )}
-            <p>{feedback}</p>
+            <p><Numbers>{feedback}</Numbers></p>
             {resolved && after.length > 0 && (
               <ul className={styles.after}>
                 {after.map((line) => (
-                  <li key={line}>{line}</li>
+                  <li key={line}><Numbers>{line}</Numbers></li>
                 ))}
               </ul>
             )}
-            {"followUp" in step && step.followUp && resolved && <p>{step.followUp}</p>}
+            {"followUp" in step && step.followUp && resolved && <p><Numbers>{step.followUp}</Numbers></p>}
           </div>
         )}
       </div>
@@ -923,13 +924,13 @@ function sayStep({ course, step, revealed, clued, onClue, onReveal, onNext, next
 }) {
     return (
       <>
-        <p className={styles.text}>{step.prompt}</p>
+        <p className={styles.text}><Numbers>{step.prompt}</Numbers></p>
         <div aria-live="polite" className={styles.live}>
-          {step.clue && (clued || revealed) && <p className={styles.text}>{step.clue}</p>}
+          {step.clue && (clued || revealed) && <p className={styles.text}><Numbers>{step.clue}</Numbers></p>}
           {revealed && (
             <div className={`${styles.feedback} ${styles.next}`}>
               {step.example.map((line) => (
-                <p key={line}>{line}</p>
+                <p key={line}><Numbers>{line}</Numbers></p>
               ))}
             </div>
           )}

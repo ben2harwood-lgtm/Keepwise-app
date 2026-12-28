@@ -59,7 +59,7 @@ export default async function ActivityPage({ params }: { params: Promise<{ track
       </section>
       <section className={styles.glass} aria-labelledby="talk-title">
         <h2 id="talk-title" className={styles.h2}>Talk about it</h2>
-        <ul className={styles.steps}>{activity.talk.map((q, i) => <li key={i}>{q}</li>)}</ul>
+        <ul className={styles.steps}>{activity.talk.map((q, i) => <li key={i}><Numbers>{q}</Numbers></li>)}</ul>
         <p className={styles.small} style={{ margin: "var(--kw-space-3) 0 0" }}>Anyone can skip a question. Nobody has to say who they would tell. Every case here is made up.</p>
         <SomethingReal />
       </section>

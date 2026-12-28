@@ -1,4 +1,5 @@
 import React from "react";
+import { Numbers } from "../safety/Dial";
 
 /**
  * Help that must never be more than one step away (Astra advice reviews, 20 Dec 2026: round 1 findings 1, 2, 6, 28;
@@ -128,15 +129,15 @@ export function HelpStrip({ id, className, headingClass, onHear, brief = false, 
 }) {
   const disclosureLines = (
     <>
-      {DISCLOSURE_FIRST.map(line => <p key={line}>{line}</p>)}
+      {DISCLOSURE_FIRST.map(line => <p key={line}><Numbers>{line}</Numbers></p>)}
       <p>Stop the activity and say: &ldquo;{DISCLOSURE_SAY}&rdquo;</p>
-      {DISCLOSURE_STEPS.map(line => <p key={line}>{line}</p>)}
+      {DISCLOSURE_STEPS.map(line => <p key={line}><Numbers>{line}</Numbers></p>)}
     </>
   );
   return (
     <aside id={id} className={className} aria-labelledby={id ? `${id}-title` : undefined}>
       <h2 id={id ? `${id}-title` : undefined} className={headingClass}>Help now</h2>
-      {HELP_URGENT.map(line => <p key={line}>{line}</p>)}
+      {HELP_URGENT.map(line => <p key={line}><Numbers>{line}</Numbers></p>)}
       <p><strong>What happened?</strong></p>
       {HELP_SECTIONS.map((section, index) => {
         const shown = "brief" in section ? section.brief : 1;
@@ -145,15 +146,15 @@ export function HelpStrip({ id, className, headingClass, onHear, brief = false, 
         return (
           <React.Fragment key={section.heading}>
             <p><strong>{section.heading}</strong></p>
-            {first.map(line => <p key={line}>{line}</p>)}
+            {first.map(line => <p key={line}><Numbers>{line}</Numbers></p>)}
             {rest.length > 0 && (brief
               ? (
                 <details>
                   <summary>More steps<span className="visually-hidden">: {section.heading}</span></summary>
-                  {rest.map(line => <p key={line}>{line}</p>)}
+                  {rest.map(line => <p key={line}><Numbers>{line}</Numbers></p>)}
                 </details>
               )
-              : rest.map(line => <p key={line}>{line}</p>))}
+              : rest.map(line => <p key={line}><Numbers>{line}</Numbers></p>))}
             {onHear && (
               <p role="group" aria-label={section.heading}>
                 <button type="button" onClick={() => onHear(helpSectionSpeech(index), index)}>{HEAR_SECTION}<span className="visually-hidden">: {section.heading}</span></button>
