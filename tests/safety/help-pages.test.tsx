@@ -5,8 +5,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { claims } from "../../content/claims/register.json";
 import { unapproved } from "./approved";
 import { parsePage } from "../../scripts/content/free-launch-link-audit.mjs";
-import { offlineEmergencyFile, offlineEmergencyPage } from "../../scripts/build-offline-emergency.mjs";
-import { EMERGENCY_CARDS, EMERGENCY_PAGE, FIRST_HOUR_PAGE, HELP, HELP_PAGES_LINES, helpPagesHeld, NO_VOICE_HELP, ONLINE_HARMS_PAGE, SPECIALIST_LINES, plain } from "../../lib/safety/help-pages";
+import { HOLDS, offlineEmergencyDestination, offlineEmergencyFile, offlineEmergencyPage } from "../../scripts/build-offline-emergency.mjs";
+import { EMERGENCY_CARDS, EMERGENCY_PAGE, FIRST_HOUR_PAGE, HELP, HELP_PAGES_KEPT_LINES, HELP_PAGES_LINES, helpPagesHeld, NO_VOICE_HELP, ONLINE_HARMS_PAGE, SPECIALIST_LINES, plain } from "../../lib/safety/help-pages";
 import { urgentLine } from "../../lib/safety/line-fixes";
 
 type Node = ReturnType<typeof parsePage>;
@@ -34,7 +34,23 @@ const inOrder = (words: string, lines: readonly string[]) => {
 
 describe("the help pages after the joined safeguarding check", () => {
   it("come off hold only once Ben has approved every line", () => {
-    if (!helpPagesHeld()) expect(unapproved(HELP_PAGES_LINES)).toEqual([]);
+    if (!helpPagesHeld()) expect(unapproved([...HELP_PAGES_LINES, ...HELP_PAGES_KEPT_LINES()])).toEqual([]);
+  });
+
+  it("need an approval for every line of every card, wherever its words are written", () => {
+    const checked = new Set([...HELP_PAGES_LINES, ...HELP_PAGES_KEPT_LINES()]);
+    for (const { title, blocks } of EMERGENCY_CARDS()) for (const line of [title, ...blocks.map(plain)]) expect(checked).toContain(line);
+    for (const service of ["0808 808 8000", "0808 800 5000", "0345 6000 459", "help@nspcc.org.uk"]) expect([...checked].some((line) => line.includes(service)), service).toBe(true);
+  });
+
+  it("reach the apps only when all five switches are off, and stop at any mixture", () => {
+    for (let mix = 0; mix < 2 ** HOLDS.length; mix++) {
+      const held = HOLDS.map((_, i) => Boolean(mix & (1 << i)));
+      if (mix === 0) expect(offlineEmergencyDestination(held)).toBe("mobile/www/emergency.html");
+      else if (held.every(Boolean)) expect(offlineEmergencyDestination(held)).toBe("mobile/held/emergency.html");
+      else expect(() => offlineEmergencyDestination(held), String(held)).toThrow();
+    }
+    expect(HOLDS).toHaveLength(5);
   });
 
   it("say in the register that the owner, not a specialist, reviews the lines Astra wanted a specialist for", () => {
@@ -76,7 +92,7 @@ describe("the help pages after the joined safeguarding check", () => {
       const words = blocks.map(plain);
       if (id === "no-voice") continue;
       const first = words.findIndex((line) => /\b999\b/.test(line));
-      expect(first, id).toBeLessThanOrEqual(id === "platform" ? 2 : 0);
+      expect(first, id).toBeLessThanOrEqual(id === "platform" ? 1 : 0);
       expect(words[first + 1], id).toBe(HELP.NO_VOICE);
       const slower = words.findIndex((line) => /\b(101|111|116 123|0800 1111)\b/.test(line) && !/\b999\b/.test(line));
       if (slower > -1) expect(slower, id).toBeGreaterThan(first);
@@ -95,7 +111,7 @@ describe("the help pages after the joined safeguarding check", () => {
   it("give the Northern Ireland number for networks that can't reach 101 in every card that says to call it", () => {
     for (const { id, blocks } of EMERGENCY_CARDS()) {
       const words = blocks.map(plain).join(" ");
-      if (/\b101\b/.test(words)) expect(words, id).toContain("028 9065 0222");
+      if (/(?<!18001 )\b101\b/.test(words)) expect(words, id).toContain("028 9065 0222");
     }
   });
 
@@ -118,6 +134,13 @@ describe("the help pages after the joined safeguarding check", () => {
     inOrder(text(emergency.querySelector("#school")), [EMERGENCY_PAGE.SCHOOL_POLICE, EMERGENCY_PAGE.SCHOOL_STAFF, EMERGENCY_PAGE.SCHOOL_HEAD, EMERGENCY_PAGE.SCHOOL_PUPILS]);
   });
 
+  it("ask about someone feared before the platform card says to call or report", () => {
+    const words = EMERGENCY_CARDS().find(({ id }) => id === "platform")!.blocks.map(plain);
+    const fear = words.indexOf(EMERGENCY_PAGE.PLATFORM_FEAR);
+    expect(fear).toBeGreaterThan(words.indexOf(HELP.THRESHOLD));
+    for (const later of [EMERGENCY_PAGE.PLATFORM_POLICE, HELP.POLICE_101, EMERGENCY_PAGE.IWF, EMERGENCY_PAGE.PLATFORM_OTHER]) expect(words.indexOf(later), later).toBeGreaterThan(fear);
+  });
+
   it("warn about a collector, then someone feared, then the screen and the landline, before the bank", async () => {
     const { emergency, firstHour } = await load(false);
     const order = [HELP.COLLECTOR, HELP.PRIVATE, HELP.HANG_UP, HELP.SCREEN, HELP.LANDLINE];
@@ -136,7 +159,7 @@ describe("the help pages after the joined safeguarding check", () => {
       if (to.startsWith("/emergency#")) expect(emergency.querySelector(`[id="${to.split("#")[1]}"]`), `${words}: ${to}`).toBeTruthy();
       if (to.startsWith("/first-hour#")) expect(firstHour.querySelector(`[id="${to.split("#")[1]}"]`), `${words}: ${to}`).toBeTruthy();
       if (/^(?:tel|sms):/.test(to)) expect(to.slice(4), words).toBe(words.replace(/ /g, ""));
-      expect(to).not.toMatch(/^tel:(?:159|55|7726|18000)$/);
+      expect(to).not.toMatch(/^tel:(?:159|55|7726|1800[01].*)$/);
     }
     // Someone who can't make a voice call is never sent to one.
     const quiet = emergency.querySelector("#no-voice");
@@ -151,7 +174,7 @@ describe("the help pages after the joined safeguarding check", () => {
   });
 
   it("keep the apps' offline copy built from the same words", async () => {
-    const file = readFileSync(offlineEmergencyFile(), "utf8");
+    const file = readFileSync(await offlineEmergencyFile(), "utf8");
     expect(file, "Run node scripts/build-offline-emergency.mjs").toBe(await offlineEmergencyPage());
     const offline = parsePage(file);
     const cards = offline.querySelectorAll("section.card");

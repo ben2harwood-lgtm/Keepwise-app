@@ -167,6 +167,13 @@
   white-space: nowrap;
 }
 
+/* With very large text, a long number may break at its spaces, inside its one link, so no digit runs off the screen. */
+@media (max-width: 22em) {
+  .number {
+    white-space: normal;
+  }
+}
+
 .tel:focus-visible {
   outline: 3px solid currentColor;
   outline-offset: 2px;
