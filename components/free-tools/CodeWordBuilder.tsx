@@ -134,7 +134,7 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
             <ul>
               <li><strong>Good:</strong> two everyday words that don&apos;t go together, like &ldquo;kettle zebra&rdquo;. {FIX.REMEMBER} Don&apos;t use the examples on this page as your own word.</li>
               <li><strong>Avoid:</strong> pet names, birthdays, street names, football teams, or anything that has ever been posted online or in a group chat.</li>
-              <li><strong>Keep it spoken:</strong> don&apos;t text it, email it or type it into an app, including this one. Tell new people face to face.</li>
+              <li><strong>Keep it spoken:</strong> don&apos;t text it, email it or type it into an app, including this one. Tell only family or close friends you trust, face to face.</li>
               {/* Hang up, the landline check, then call back (Astra R41 J01-8). */}
               <li><strong>{FIX.HANG_UP_FIRST.lead}</strong> {LANDLINE} {FIX.HANG_UP_FIRST.rest}</li>
               <li>{FIX.PRIVATELY}</li>

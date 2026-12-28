@@ -50972,7 +50972,7 @@
     },
     {
       "id": "CLM-422-464",
-      "wording": "Tell new people face to face.",
+      "wording": "Tell only family or close friends you trust, face to face.",
       "sources": [
         "components/free-tools/CodeWordBuilder.tsx"
       ],
