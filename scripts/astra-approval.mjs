@@ -70,10 +70,15 @@
  *
  * WHEN BEN READS PART OF A CLAIM. A lesson can be one claim of a thousand words with three safety sentences in it. Ben may read
  * those alone. The claim then says approvedBy "Astra", with "benRead": { "on": "2027-01-06", "lines": ["The exact sentence."] }.
- * Every sentence that BEN_READS stops must be in "lines", or both named readers must have said that it only mentions the subject and
- * tells nobody what to do: "CLM-1234": ["<blockCode>", "ordinary", ["The exact sentence."]]. When two sentences are stopped only
- * together, both need it. What is left must then pass BEN_READS as one text. This is only for a claim that is stopped by its words.
- * One stopped by its page, its id, or "reader" is Ben's whole, and so is one that a reader marked "Ben". `node scripts/astra-approval.mjs --parts CLM-1234` prints the sentences.
+ * `node scripts/astra-approval.mjs --parts CLM-1234` prints the sentences that BEN_READS stops, with the one before and the one after.
+ * Each must be in "lines", or both named readers must have said that it only mentions the subject, by listing it after "ordinary" or
+ * "ordinary number": "CLM-1234": ["<blockCode>", "ordinary", ["The exact sentence."]]. What is left must then pass BEN_READS as one text.
+ * - A reader reads the whole claim, and each sentence with those around it. It only mentions the subject if neither it nor the words
+ *   around it say what to do, whom to tell, what is safe or how to get help. If they do, leave it out of your list and say so. The
+ *   advice then goes in "lines" with the sentence, even if BEN_READS didn't stop the advice. "lines" may hold any sentence of the claim.
+ * - Readers can't clear a sentence with a number to ring or message, even one written in words. Those are Ben's.
+ * - A reader's newest mark for a claim is the one that counts, so a list must be whole each time.
+ * - This is only for a claim that its words stop. One stopped by its page, its id or "reader" is Ben's whole, and so is one marked "Ben".
  *
  * Ben's approvals from before this rule are in docs/astra-before.json, with a fingerprint of their words, their pages and
  * their scope. A new page or scope is a new use, and needs Astra's pass.
@@ -245,7 +250,7 @@ const WRITER = /^Claude (?:writer|reviewer) [A-Z]\d{0,2}$/;
 let ordinary;
 /** Whether a page is a guide, playbook or platform page that isn't listed as ordinary. A pattern such as /guides/[slug] or /guides/*, or a description such as "Every guide", covers them all. A pattern for lessons covers no guide. */
 function unlisted(place) {
-  if (/^(?:https?:\/\/[^/]+)?\/(?:guides|library(?!\/(?:academy|courses)\/)|playbooks|platforms|apps)\/.*[^\w/#?&=.-]/i.test(place)) return true;
+  if (/^(?:https?:\/\/[^/]+)?\/(?:guides|library(?!\/(?:academy|courses)(?:\/(?:[\w*-]+|\[[\w-]+\]))+\/?$)|playbooks|platforms|apps)\/.*[^\w/#?&=.-]/i.test(place)) return true;
   const [, kind, name] = /(?:^\/?|^(?:https?:\/\/)?[\w.-]+\.\w+\/|\/library\/|^content\/(?=.*\.mdx))(guides|playbooks|platforms|apps)\/([\w-]+)/i.exec(place) ?? [];
   ordinary ??= new Set(JSON.parse(readFileSync(join(HERE, "../docs/astra-ordinary-pages.json"), "utf8")).pages);
   return Boolean(kind) && !ordinary.has(`${kind === "apps" ? "platforms" : kind}/${name}`);
@@ -272,15 +277,15 @@ export function benReads(claim, own = says(claim)) {
   return rule ? `it is ${rule.why}` : null;
 }
 /** Every string inside a scene or a piece of copy, without its field names. */
-const strings = (value) => (typeof value === "string" ? [value] : value && typeof value === "object" ? Object.values(value).flatMap(strings) : []);
-/** The sentences of a claim, in order, exactly as they are written. */
-export const sentences = (claim) => claimText(claim).flatMap(strings).flatMap((one) => one.split(/\n+|(?<=[.!?]["'*_)\u2019\u201d]*)\s+/)).map((one) => one.trim()).filter(Boolean);
-/** The sentences that need Ben, or null when Ben must read the claim whole, because it isn't its words that stop it. */
+const strings = (value) => (typeof value === "string" || typeof value === "number" ? [String(value)] : value && typeof value === "object" ? Object.values(value).flatMap(strings) : []);
+/** The sentences of a claim, in order, exactly as they are written. A list stays with the words that lead into it, and "e.g. in a game" stays whole. */
+export const sentences = (claim) => claimText(claim).flatMap(strings).flatMap((one) => one.split(/(?<!:\s*)\n+(?!\s*(?:[-*\u2022]|\p{Ll}))|(?<=[.!?]["'*_)\u2019\u201d]*)[^\S\n]+(?![\s\p{Ll}])/u)).map((one) => one.trim()).filter(Boolean);
+/** The sentences that need Ben, with any that holds a digit beside one, or null when Ben must read the claim whole, because it isn't its words that stop it. */
 export function benParts(claim) {
   if (benReads(claim, [])) return null;
   const all = sentences(claim);
   const alone = all.map((one) => Boolean(benReads(claim, [one])));
-  return all.filter((one, i) => alone[i] || [i - 1, i].some((at) => at >= 0 && at + 1 < all.length && !alone[at] && !alone[at + 1] && benReads(claim, [`${all[at]} ${all[at + 1]}`])));
+  return all.filter((one, i) => alone[i] || (/\d/.test(plainly(one)) && (alone[i - 1] || alone[i + 1])) || [i - 1, i].some((at) => at >= 0 && at + 1 < all.length && !alone[at] && !alone[at + 1] && benReads(claim, [`${all[at]} ${all[at + 1]}`])));
 }
 /** Three digits or more, with no letter between them, may be a number to ring. No guess is made: each reader says. */
 const holdsNumber = (claim) => says(claim).some((one) => /[?&](?:phone|tel|number)=|\b(?:wa|t|m)\.me\//i.test(one)) || /\d(?:[^\p{L}\d]*\d){2}/u.test(`${says(claim).map(plainly).join(" ")}\n${says(claim).join(" ")}`);
@@ -293,7 +298,7 @@ function readerProblem(claim, marks, writers) {
   return `two named readers, neither the writer of the job, must each mark these exact words ${holdsNumber(claim) ? '"ordinary number", because they hold three digits or more' : '"ordinary"'}, and ${enough.size ? "one has" : "neither has"}`;
 }
 
-const NUMBERS = /\d(?:[^\p{L}\d]*\d){2}|<Tel\b|(?:tel|sms):|nine nine nine|(?:5|five) twice|\b55\b/iu;
+const NUMBERS = /\d(?:[^\p{L}\d]*\d){2}|<Tel\b|(?:tel|sms):|\b(?:triple|double) \w+|\b(?:oh?|zero|one|two|three|four|five|six|seven|eight|nine|\d)(?:[ -](?:oh?|zero|one|two|three|four|five|six|seven|eight|nine|\d)){2}\b|(?:5|five)[ -](?:5|five|twice)|\b55\b/iu;
 /** What is wrong with a claim that Ben read in part, as problems. */
 function partProblems(claim, marks, writers, today) {
   const { on, lines, ...more } = claim.benRead ?? {};
@@ -304,8 +309,8 @@ function partProblems(claim, marks, writers, today) {
     if (problems.length) return problems;
   }
   const parts = benParts(claim);
-  if (!parts) return [`Ben must read this one: ${benReads(claim)}`];
-  const mine = (marks.get(claim.id) ?? []).filter((one) => one.block === blockCode(claim) && !writers.has(who(one.by)));
+  if (!parts || (!parts.length && benReads(claim))) return [`Ben must read this one: ${benReads(claim)}`];
+  const mine = (marks.get(claim.id) ?? []).filter((one, _, all) => one.block === blockCode(claim) && !writers.has(who(one.by)) && !all.some((later) => later.by === one.by && later.at > one.at));
   // Nobody but Ben can clear a sentence with a number to ring or message in it.
   const mentioned = (one) => !NUMBERS.test(plainly(one)) && !NUMBERS.test(one) && new Set(mine.filter(({ mentions }) => mentions.includes(one)).map(({ by }) => by)).size >= 2;
   const settled = (one) => (lines ?? []).includes(one) || mentioned(one);
@@ -585,7 +590,9 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1] && pro
   for (const id of process.argv.slice(3)) {
     const claim = claims.find((one) => one.id === id);
     if (!claim) throw new Error(`${id} is not in the register`);
-    console.log(JSON.stringify({ id, block: blockCode(claim), whole: benParts(claim) === null, sentences: benParts(claim) ?? [] }, null, 2));
+    const [all, parts] = [sentences(claim), benParts(claim)];
+    console.log(JSON.stringify({ id, block: blockCode(claim), whole: parts === null,
+      stopped: all.flatMap((sentence, i) => (parts?.includes(sentence) ? [{ before: all[i - 1] ?? null, sentence, after: all[i + 1] ?? null }] : [])) }, null, 2));
   }
 } else if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const base = process.argv[process.argv.indexOf("--base") + 1];
