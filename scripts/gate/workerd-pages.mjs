@@ -42,7 +42,8 @@ import { contentTrace } from "../content/legacy-trace.mjs";
 import { correctCourse } from "../../lib/member/course-fixes.ts";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
-const SITE = "https://keepwise.uk";
+// Not the real address: a build that hasn't passed the launch checks can't open that one (lib/holding.ts).
+const SITE = "https://gate.example";
 const SESSION_COOKIE = "kw_adult_session";
 const SUBJECT = "11111111-1111-4111-8111-111111111111";
 const USER = "22222222-2222-4222-8222-222222222222";

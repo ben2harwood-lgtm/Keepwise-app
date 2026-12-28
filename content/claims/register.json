@@ -56546,7 +56546,7 @@
     },
     {
       "id": "CLM-1227-030",
-      "wording": "Cloudflare runs this website for us. It receives details such as your internet address, the page requested, the time and technical information about your browser. It uses them to deliver pages and to stop attacks. We can see some security and visit records for a while. How long Cloudflare keeps its own records depends on what they are needed for, security risks and any legal requirements. Read <a href=\"https://www.cloudflare.com/privacypolicy/\">Cloudflare’s privacy policy</a>.",
+      "wording": "Cloudflare runs this website for us. It receives details such as your internet address, the page requested, the time and technical information about your browser. It uses them to deliver pages and to stop attacks. We can see security events and visit reports for up to 31 days. How long Cloudflare keeps its own records depends on what they are needed for, security risks and any legal requirements. Read <a href=\"https://www.cloudflare.com/privacypolicy/\">Cloudflare’s privacy policy</a>.",
       "sources": [
         "app/privacy/page.tsx"
       ],
@@ -56554,7 +56554,7 @@
         "/privacy"
       ],
       "kind": "privacy",
-      "evidence": "Written 28 Dec 2026 after the outside check (roll-12 Q23, J01-1 and J01-2): the free site must say who handles visitors' details before our own provider checks are finished. Cloudflare's published agreement, version 6.4, 3 April 2026, clauses 1.1(h), 1.1(q) and 6.2(b). Its recheck, then Ben, due before merge.",
+      "evidence": "Written 28 Dec 2026 after the outside check (roll-12 Q23, J01-1 and J01-2): the free site must say who handles visitors' details before our own provider checks are finished. Cloudflare's published agreement, version 6.4, 3 April 2026, clauses 1.1(h), 1.1(q) and 6.2(b). Reworded 28 Dec after roll-30 Q02 and Q03 with the published figures: Cloudflare's security events and analytics (31 days on our plan), Zoho's deletion policy (30 days, then three months), its message trace (six months) and its privacy FAQ (standard contract terms for support access from India). Its recheck, then Ben, due before merge.",
       "scope": "The opening privacy notice, while the provider checks for the free site aren't recorded.",
       "owner": "KW-PRIVACY-OPENING",
       "status": "pending-ben",
@@ -56562,7 +56562,7 @@
     },
     {
       "id": "CLM-1227-031",
-      "wording": "Cloudflare may handle information in the EU, the United States and other countries. The UK recognises the EU’s data protection arrangements. Cloudflare’s standard agreement covers transfers from the UK. For the US it relies on the UK Extension to the EU-US Data Privacy Framework, and elsewhere on approved contract terms with the UK Addendum.",
+      "wording": "Cloudflare may handle information in the EU, the United States and other countries. The UK recognises the EU’s data protection arrangements. Cloudflare’s standard agreement covers transfers from the UK. For US transfers it relies on the UK Extension to the EU-US Data Privacy Framework. Where UK adequacy rules don’t cover a transfer to Cloudflare, its agreement uses approved contract terms with the UK Addendum.",
       "sources": [
         "lib/privacy-verification.ts"
       ],
@@ -56570,7 +56570,7 @@
         "/privacy"
       ],
       "kind": "privacy",
-      "evidence": "Written 28 Dec 2026 after the outside check (roll-12 Q23, J01-1 and J01-2): the free site must say who handles visitors' details before our own provider checks are finished. Cloudflare's published agreement, version 6.4, 3 April 2026, clauses 1.1(h), 1.1(q) and 6.2(b). Its recheck, then Ben, due before merge.",
+      "evidence": "Written 28 Dec 2026 after the outside check (roll-12 Q23, J01-1 and J01-2): the free site must say who handles visitors' details before our own provider checks are finished. Cloudflare's published agreement, version 6.4, 3 April 2026, clauses 1.1(h), 1.1(q) and 6.2(b). Reworded 28 Dec after roll-30 Q02 and Q03 with the published figures: Cloudflare's security events and analytics (31 days on our plan), Zoho's deletion policy (30 days, then three months), its message trace (six months) and its privacy FAQ (standard contract terms for support access from India). Its recheck, then Ben, due before merge.",
       "scope": "The opening privacy notice, while the provider checks for the free site aren't recorded.",
       "owner": "KW-PRIVACY-OPENING",
       "status": "pending-ben",
@@ -56578,7 +56578,7 @@
     },
     {
       "id": "CLM-1227-032",
-      "wording": "Zoho runs our inbox for us. It may handle your message outside the UK. We remove ordinary support messages from our inbox within 12 months of the last message, or sooner if appropriate. We keep messages needed for a complaint or legal claim until that matter is settled. Zoho may keep backup copies and delivery records for a while after that.",
+      "wording": "Zoho runs our inbox for us. It may handle your message outside the UK. Zoho says it uses approved contract terms when its support teams in other countries need to see information. We remove ordinary support messages from our inbox within 12 months of the last message, or sooner if appropriate. We keep messages needed for a complaint or legal claim until that matter is settled. After a message leaves the bin, Zoho normally keeps it recoverable for 30 days and removes it from its standard backups after three months. It keeps delivery records for six months from delivery.",
       "sources": [
         "app/privacy/page.tsx"
       ],
@@ -56586,7 +56586,7 @@
         "/privacy"
       ],
       "kind": "privacy",
-      "evidence": "Written 28 Dec 2026 after the outside check (roll-12 Q23, J01-1 and J01-2): the free site must say who handles visitors' details before our own provider checks are finished. Cloudflare's published agreement, version 6.4, 3 April 2026, clauses 1.1(h), 1.1(q) and 6.2(b). Its recheck, then Ben, due before merge.",
+      "evidence": "Written 28 Dec 2026 after the outside check (roll-12 Q23, J01-1 and J01-2): the free site must say who handles visitors' details before our own provider checks are finished. Cloudflare's published agreement, version 6.4, 3 April 2026, clauses 1.1(h), 1.1(q) and 6.2(b). Reworded 28 Dec after roll-30 Q02 and Q03 with the published figures: Cloudflare's security events and analytics (31 days on our plan), Zoho's deletion policy (30 days, then three months), its message trace (six months) and its privacy FAQ (standard contract terms for support access from India). Its recheck, then Ben, due before merge.",
       "scope": "The opening privacy notice, while the provider checks for the free site aren't recorded.",
       "owner": "KW-PRIVACY-OPENING",
       "status": "pending-ben",
@@ -56605,7 +56605,7 @@
         "/privacy"
       ],
       "kind": "privacy",
-      "evidence": "Written 28 Dec 2026 after the outside check (roll-12 Q23, J01-1 and J01-2): the free site must say who handles visitors' details before our own provider checks are finished. Cloudflare's published agreement, version 6.4, 3 April 2026, clauses 1.1(h), 1.1(q) and 6.2(b). Its recheck, then Ben, due before merge.",
+      "evidence": "Written 28 Dec 2026 after the outside check (roll-12 Q23, J01-1 and J01-2): the free site must say who handles visitors' details before our own provider checks are finished. Cloudflare's published agreement, version 6.4, 3 April 2026, clauses 1.1(h), 1.1(q) and 6.2(b). Reworded 28 Dec after roll-30 Q02 and Q03 with the published figures: Cloudflare's security events and analytics (31 days on our plan), Zoho's deletion policy (30 days, then three months), its message trace (six months) and its privacy FAQ (standard contract terms for support access from India). Its recheck, then Ben, due before merge.",
       "scope": "The opening privacy notice, while the provider checks for the free site aren't recorded.",
       "owner": "KW-PRIVACY-OPENING",
       "status": "pending-ben",
@@ -56621,7 +56621,7 @@
         "/privacy"
       ],
       "kind": "privacy",
-      "evidence": "Written 28 Dec 2026 after the outside check (roll-12 Q23, J01-1 and J01-2): the free site must say who handles visitors' details before our own provider checks are finished. Cloudflare's published agreement, version 6.4, 3 April 2026, clauses 1.1(h), 1.1(q) and 6.2(b). Its recheck, then Ben, due before merge.",
+      "evidence": "Written 28 Dec 2026 after the outside check (roll-12 Q23, J01-1 and J01-2): the free site must say who handles visitors' details before our own provider checks are finished. Cloudflare's published agreement, version 6.4, 3 April 2026, clauses 1.1(h), 1.1(q) and 6.2(b). Reworded 28 Dec after roll-30 Q02 and Q03 with the published figures: Cloudflare's security events and analytics (31 days on our plan), Zoho's deletion policy (30 days, then three months), its message trace (six months) and its privacy FAQ (standard contract terms for support access from India). Its recheck, then Ben, due before merge.",
       "scope": "The opening privacy notice, while the provider checks for the free site aren't recorded.",
       "owner": "KW-PRIVACY-OPENING",
       "status": "pending-ben",
@@ -56637,7 +56637,7 @@
         "/privacy"
       ],
       "kind": "privacy",
-      "evidence": "Written 28 Dec 2026 after the outside check (roll-12 Q23, J01-1 and J01-2): the free site must say who handles visitors' details before our own provider checks are finished. Cloudflare's published agreement, version 6.4, 3 April 2026, clauses 1.1(h), 1.1(q) and 6.2(b). Its recheck, then Ben, due before merge.",
+      "evidence": "Written 28 Dec 2026 after the outside check (roll-12 Q23, J01-1 and J01-2): the free site must say who handles visitors' details before our own provider checks are finished. Cloudflare's published agreement, version 6.4, 3 April 2026, clauses 1.1(h), 1.1(q) and 6.2(b). Reworded 28 Dec after roll-30 Q02 and Q03 with the published figures: Cloudflare's security events and analytics (31 days on our plan), Zoho's deletion policy (30 days, then three months), its message trace (six months) and its privacy FAQ (standard contract terms for support access from India). Its recheck, then Ben, due before merge.",
       "scope": "The opening privacy notice, while the provider checks for the free site aren't recorded.",
       "owner": "KW-PRIVACY-OPENING",
       "status": "pending-ben",
@@ -56653,7 +56653,7 @@
         "/privacy"
       ],
       "kind": "privacy",
-      "evidence": "Written 28 Dec 2026 after the outside check (roll-12 Q23, J01-1 and J01-2): the free site must say who handles visitors' details before our own provider checks are finished. Cloudflare's published agreement, version 6.4, 3 April 2026, clauses 1.1(h), 1.1(q) and 6.2(b). Its recheck, then Ben, due before merge.",
+      "evidence": "Written 28 Dec 2026 after the outside check (roll-12 Q23, J01-1 and J01-2): the free site must say who handles visitors' details before our own provider checks are finished. Cloudflare's published agreement, version 6.4, 3 April 2026, clauses 1.1(h), 1.1(q) and 6.2(b). Reworded 28 Dec after roll-30 Q02 and Q03 with the published figures: Cloudflare's security events and analytics (31 days on our plan), Zoho's deletion policy (30 days, then three months), its message trace (six months) and its privacy FAQ (standard contract terms for support access from India). Its recheck, then Ben, due before merge.",
       "scope": "The opening privacy notice, while the provider checks for the free site aren't recorded.",
       "owner": "KW-PRIVACY-OPENING",
       "status": "pending-ben",

@@ -1,5 +1,5 @@
 import { headers } from "next/headers";
-import { holdingOn, siteOpened } from "./holding";
+import { holdingOn } from "./holding";
 import { salesShown } from "./release";
 
 /**
@@ -8,5 +8,5 @@ import { salesShown } from "./release";
  * Pages built in advance can't see the host. tests/sales-open.test.tsx lists them, and fails for any new one.
  */
 export async function salesOpen(): Promise<boolean> {
-  return salesShown() && (siteOpened() || !holdingOn((await headers()).get("host")));
+  return salesShown() && !holdingOn((await headers()).get("host"));
 }

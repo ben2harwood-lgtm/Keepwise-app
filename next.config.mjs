@@ -5,6 +5,7 @@ import { runContentCommand } from "./scripts/validate-content.mjs";
 import { generateCapabilityIndex } from "./features/_shell/generate-index.mjs";
 import { generateClaimsSlim } from "./scripts/generate-claims-slim.mjs";
 import { generateMdx } from "./scripts/generate-mdx.mjs";
+import { forTheRealSite, launchChecked } from "./scripts/release-ready.mjs";
 
 const launchAll = process.env.LAUNCH_ALL === "1";
 const release = process.env.KEEPWISE_RELEASE ?? "";
@@ -86,6 +87,8 @@ const baseConfig = {
     KEEPWISE_APP_OFFLINE: process.env.KEEPWISE_APP_OFFLINE ?? "",
     KEEPWISE_SEARCH_LIVE: process.env.KEEPWISE_SEARCH_LIVE ?? "",
     KEEPWISE_DELETION_ROLLBACK: process.env.KEEPWISE_DELETION_ROLLBACK ?? "",
+    // Only a build whose exact commit passed every launch check can open keepwise.uk (lib/holding.ts).
+    KEEPWISE_READY: launchChecked(release) ? "1" : "",
     KEEPWISE_RELEASE: release, KEEPWISE_STUDY: study, KEEPWISE_PREVIEW: preview,
     // A runtime switch must never widen an ordinary build. All-routes QA still needs the flag at runtime.
     ...(launchAll ? {} : { LAUNCH_ALL: "" }),
@@ -103,6 +106,9 @@ export default async function nextConfig(phase) {
   // Leaving it out used to show buying pages, so a public build must always say what it opens.
   if (phase === "phase-production-build" && !release && !(preview.trim() === "1" || study.trim() === "1" || launchAll)) {
     throw new Error("Set KEEPWISE_RELEASE to r0, r0m or r1 for a production build.");
+  }
+  if (phase === "phase-production-build" && forTheRealSite() && !launchChecked(release)) {
+    throw new Error("This build is for keepwise.uk, and this exact commit hasn't passed every launch check. Run: npm run release:ready");
   }
   // Preview, study and all-routes QA can expose unpublished child-facing pages.
   if (["r0", "r0m", "r1"].includes(release.trim().toLowerCase()) && (preview.trim() === "1" || study.trim() === "1" || launchAll)) {

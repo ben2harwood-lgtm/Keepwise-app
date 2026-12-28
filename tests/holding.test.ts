@@ -14,7 +14,7 @@ const kind = async (response: Response) => response.headers.get("x-middleware-ne
 
 beforeEach(() => {
   for (const key of ["KEEPWISE_PREVIEW", "KEEPWISE_STUDY", "LAUNCH_ALL"]) vi.stubEnv(key, "");
-  vi.stubEnv("KEEPWISE_RELEASE", "r0m"); vi.stubEnv("KEEPWISE_HOLDING", "1");
+  vi.stubEnv("KEEPWISE_RELEASE", "r0m"); vi.stubEnv("KEEPWISE_HOLDING", "1"); vi.stubEnv("KEEPWISE_READY", "1");
 });
 afterEach(() => vi.unstubAllEnvs());
 

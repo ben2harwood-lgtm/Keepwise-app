@@ -1,0 +1,33 @@
+// Run only by scripts/release-ready.mjs, in the environment the live build uses. It fails until everything is ready.
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { icoRegistration } from "../../components/TrustNotes";
+import { capabilityVisible } from "../../features/_shell/catalogue";
+import { manifest as somethingHappened } from "../../features/something-happened/manifest";
+import { SUBSCRIPTION_BILLING_READY } from "../../lib/account-release.mjs";
+import { KEEP_ANSWERS } from "../../lib/first-phone/keep-switch";
+import { dashboardApprovals } from "../../lib/household/approval.mjs";
+import { PLAN_REMINDERS } from "../../lib/household/reminders-switch";
+import { FRESHNESS_OPEN, GUIDE_CHECK_DATES_OPEN } from "../../lib/launch";
+import { legal, noticesReady } from "../../lib/legal";
+import { GROUPS_AFTER_LAUNCH, launchHolds } from "../../lib/opening-holds";
+
+describe("the one full launch", () => {
+  it("has every correction and every new piece of urgent help switched on", () => expect(launchHolds()).toEqual([]));
+
+  it("has every launch feature switched on", () => {
+    const open = dashboardApprovals().split(",");
+    const groups = [...readFileSync("lib/household/approval.mjs", "utf8").split("export function dashboardApprovals")[0].matchAll(/"([a-z][\w-]*)": \[\[/g)].map(([, name]) => name);
+    expect(groups.length).toBeGreaterThan(30);
+    const waiting = groups.filter(group => !open.includes(group) && !(GROUPS_AFTER_LAUNCH as readonly string[]).includes(group)).map(group => `dashboard: ${group}`);
+    const switches = { "Something's happened": capabilityVisible(somethingHappened, false), "Keep my answers on this device": KEEP_ANSWERS, "guide check dates": GUIDE_CHECK_DATES_OPEN,
+      "the page of guide check dates": FRESHNESS_OPEN, "plan reminders": PLAN_REMINDERS, "buying (Ben's paid release decision)": SUBSCRIPTION_BILLING_READY };
+    expect([...waiting, ...Object.entries(switches).filter(([, on]) => !on).map(([name]) => name)]).toEqual([]);
+  });
+
+  it("shows a finished privacy notice, with a working email or the postal address", () => {
+    expect(legal.supportEmail !== "to be confirmed" || legal.address !== "to be confirmed", "no email and no postal address").toBe(true);
+    // The daily deletion is checked on the live project itself, and recorded in lib/privacy-verification.ts.
+    expect(noticesReady("payments", legal.supportEmail, !!icoRegistration(legal.icoNumber, legal.name), true), "the notice is still a draft").toBe(true);
+  });
+});
