@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   MAX_APP_FILE_BYTES, appSaveClick, applyFileSupport, fileDone, fileMessage, fileSupport, inStoreApp, printPage,
-  SAVE_FAILED_MESSAGE, resetFileSupportForTests, saveFile, saveFromUrl,
+  SAVE_FAILED_MESSAGE, printLabel, resetFileSupportForTests, saveFile, saveFromUrl,
 } from "../../lib/files/output";
 
-type Bridge = { fileSupport?: unknown; saveFile?: unknown; print?: unknown };
+type Bridge = { fileSupport?: unknown; saveFile?: unknown; print?: unknown; savePdf?: unknown };
 
 function setup({ app, bridge }: { app: boolean; bridge?: Bridge }) {
   const attrs = new Map<string, string>(app ? [["data-app", "1"]] : []);
@@ -251,5 +251,59 @@ describe("honest messages", () => {
     expect(fileMessage("busy", "Saved.", "Could not save.")).toBe("");
     expect(fileDone("busy")).toBe(false);
     expect(fileMessage("unavailable", "Saved.", "Could not save.")).toBe("Could not save.");
+  });
+});
+
+describe("Save as PDF where the app has print off (Astra Q03 J01-4)", () => {
+  const LABEL = "Save as PDF to print";
+
+  it("uses the same print tap to save the page as a PDF, with the page and time of the tap", async () => {
+    const savePdf = vi.fn(async () => ({ outcome: "shared" }));
+    const print = vi.fn();
+    const { attrs } = setup({ app: true, bridge: { fileSupport: async () => ({ save: true, print: false, pdf: true, pdfLabel: LABEL }), print, savePdf } });
+    await applyFileSupport();
+    expect(attrs.get("data-files-pdf")).toBe("1");
+    expect(attrs.has("data-files-print")).toBe(false);
+    await expect(printLabel("Print this card")).resolves.toBe(LABEL);
+    await expect(printPage()).resolves.toBe("shared");
+    expect(print).not.toHaveBeenCalled();
+    expect(savePdf).toHaveBeenCalledWith({ page: "https://keepwise.uk/plan", since: expect.any(Number) });
+    expect(fileDone("shared")).toBe(true);
+  });
+
+  it("says so when the PDF wasn't saved, and stays quiet for a cancel or a busy tap", async () => {
+    const savePdf = vi.fn();
+    const { status } = setup({ app: true, bridge: { fileSupport: async () => ({ save: true, print: false, pdf: true, pdfLabel: LABEL }), savePdf } });
+    savePdf.mockRejectedValueOnce(new Error("unavailable"));
+    await expect(printPage()).resolves.toBe("unavailable");
+    expect(status()?.textContent).toBe(SAVE_FAILED_MESSAGE);
+    savePdf.mockResolvedValueOnce({ outcome: "cancelled" });
+    await expect(printPage()).resolves.toBe("cancelled");
+    expect(status()?.textContent).toBe("");
+    savePdf.mockRejectedValueOnce(new Error("busy"));
+    await expect(printPage()).resolves.toBe("busy");
+    savePdf.mockResolvedValueOnce({ outcome: "printed" });
+    await expect(printPage()).resolves.toBe("failed");
+  });
+
+  it("never offers a PDF without the app's label, or where print works", async () => {
+    for (const reply of [{ print: false, pdf: true }, { print: false, pdf: true, pdfLabel: "  " }, { print: false, pdf: "yes", pdfLabel: LABEL },
+      { print: true, pdf: true, pdfLabel: LABEL }]) {
+      resetFileSupportForTests();
+      const savePdf = vi.fn();
+      const { attrs } = setup({ app: true, bridge: { fileSupport: async () => ({ save: true, ...reply }), savePdf, print: vi.fn(async () => ({ outcome: "opened" })) } });
+      await applyFileSupport();
+      expect(attrs.has("data-files-pdf")).toBe(false);
+      await expect(printLabel("Print")).resolves.toBe("Print");
+      await printPage();
+      expect(savePdf).not.toHaveBeenCalled();
+    }
+  });
+
+  it("keeps a browser's own print and labels", async () => {
+    const { print } = setup({ app: false });
+    await expect(printLabel("Print it")).resolves.toBe("Print it");
+    await expect(printPage()).resolves.toBe("started");
+    expect(print).toHaveBeenCalled();
   });
 });

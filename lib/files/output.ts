@@ -16,14 +16,17 @@
 
 /** "busy": the app already has a save or print sheet open, so this tap did nothing. */
 export type SaveOutcome = "started" | "saved" | "shared" | "cancelled" | "busy" | "failed" | "unavailable";
-export type PrintOutcome = "started" | "opened" | "cancelled" | "busy" | "failed" | "unavailable";
-export type FileSupport = { save: boolean; print: boolean };
+/** "shared": print is off on this page (Android, household lock), so the page was saved as a PDF instead. */
+export type PrintOutcome = "started" | "opened" | "shared" | "cancelled" | "busy" | "failed" | "unavailable";
+/** pdf: print is off here, but the app can save the page as a PDF to print later; pdfLabel names that action. */
+export type FileSupport = { save: boolean; print: boolean; pdf?: boolean; pdfLabel?: string };
 
 type Reply = { outcome?: unknown } | undefined;
 type FileBridge = {
-  fileSupport?: () => Promise<{ save?: unknown; print?: unknown } | undefined>;
+  fileSupport?: () => Promise<{ save?: unknown; print?: unknown; pdf?: unknown; pdfLabel?: unknown } | undefined>;
   saveFile?: (file: { name: string; type: string; base64: string; page: string; since: number }) => Promise<Reply>;
   print?: () => Promise<Reply>;
+  savePdf?: (origin: { page: string; since: number }) => Promise<Reply>;
 };
 
 const SUPPORT_TIMEOUT_MS = 1500;
@@ -55,7 +58,11 @@ async function askBridge(): Promise<FileSupport> {
   try {
     const timeout = new Promise<undefined>((resolve) => { timer = setTimeout(() => resolve(undefined), SUPPORT_TIMEOUT_MS); });
     const reply = await Promise.race([native.fileSupport(), timeout]);
-    return { save: reply?.save === true, print: reply?.print === true };
+    const answer: FileSupport = { save: reply?.save === true, print: reply?.print === true };
+    // Save as PDF only replaces print, and only with the app's own (approved) label for it.
+    const label = typeof reply?.pdfLabel === "string" ? reply.pdfLabel.trim() : "";
+    if (!answer.print && reply?.pdf === true && label) { answer.pdf = true; answer.pdfLabel = label; }
+    return answer;
   } catch {
     return { save: false, print: false };
   } finally {
@@ -73,8 +80,10 @@ export function fileSupport(): Promise<FileSupport> {
 /** Marks <html> so the CSS shows file and print controls in the apps only when they work. */
 export async function applyFileSupport(): Promise<void> {
   if (!inStoreApp()) return;
-  const { save, print } = await fileSupport();
+  const { save, print, pdf } = await fileSupport();
   const root = document.documentElement;
+  // Print controls stay visible where the page can be saved as a PDF instead (see printPage).
+  if (pdf) root.setAttribute("data-files-pdf", "1"); else root.removeAttribute("data-files-pdf");
   if (save) root.setAttribute("data-files-save", "1"); else root.removeAttribute("data-files-save");
   if (print) root.setAttribute("data-files-print", "1"); else root.removeAttribute("data-files-print");
 }
@@ -212,13 +221,31 @@ export function appSaveClick(event: { preventDefault(): void; currentTarget: { g
   });
 }
 
-/** Prints the page: the browser's print, or the app's print sheet. */
+/**
+ * Prints the page: the browser's print, or the app's print sheet. Where the app has print off (Android, pages the
+ * household lock protects) but offers Save as PDF, the same tap saves the page as a PDF instead, and says so if
+ * that fails. Call from a tap or click.
+ */
 export async function printPage(): Promise<PrintOutcome> {
   if (!inStoreApp()) {
     try { window.print(); return "started"; } catch { return "failed"; }
   }
+  const origin = saveOrigin();
   const native = bridge();
-  if (!(await fileSupport()).print || typeof native?.print !== "function") return "unavailable";
+  const can = await fileSupport();
+  if (!can.print && can.pdf && typeof native?.savePdf === "function") {
+    announce("");
+    let outcome: PrintOutcome;
+    try {
+      const reply = await native.savePdf(origin);
+      outcome = reply?.outcome === "shared" || reply?.outcome === "cancelled" || reply?.outcome === "busy" ? reply.outcome : "failed";
+    } catch (error) {
+      outcome = rejected(error);
+    }
+    if (outcome === "failed" || outcome === "unavailable") announce(SAVE_FAILED_MESSAGE);
+    return outcome;
+  }
+  if (!can.print || typeof native?.print !== "function") return "unavailable";
   try {
     const reply = await native.print();
     const outcome = reply?.outcome;
@@ -236,6 +263,15 @@ export function fileDone(outcome: SaveOutcome | PrintOutcome): boolean {
 /** The line to show after a save or print: the done line, nothing after a cancel, otherwise the failure line. */
 export function fileMessage(outcome: SaveOutcome | PrintOutcome, done: string, failed: string): string {
   return fileDone(outcome) ? done : outcome === "cancelled" || outcome === "busy" ? "" : failed;
+}
+
+/**
+ * The words for a print control: its own label, or, where the app saves a PDF instead of printing, the app's
+ * label for that. Subscribes once per page load; a print control renders <PrintLabel> (components/files).
+ */
+export async function printLabel(label: string): Promise<string> {
+  const can = await fileSupport();
+  return !can.print && can.pdf && can.pdfLabel ? can.pdfLabel : label;
 }
 
 /** Test seam: forget the cached answer. */
