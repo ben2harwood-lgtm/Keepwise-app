@@ -3,7 +3,7 @@
 .claude/settings.local.json
 
 # Node / Next.js
-node_modules/
+node_modules
 .next/
 out/
 build/
