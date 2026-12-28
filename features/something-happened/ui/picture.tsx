@@ -15,7 +15,7 @@ import {
   PICTURE_SCHOOL_WORDS, PICTURE_SOURCES, PICTURE_STEP_WORDS, PRESSURE_WORDS, PRESSURES, TALK_WORDS,
 } from "../words-picture";
 import { SHARED } from "../words-shared";
-import { CheckIns, Choice, ContactForm, DateField, DontPay, Due, Earlier, Harmful, Outside, P, Police, SchoolHelp, Threats, Tick, type Part } from "./parts";
+import { CheckIns, Choice, ContactForm, DateField, DontPay, Due, Earlier, Harmful, Hurting, Outside, P, Police, SchoolHelp, Threats, Tick, type Part } from "./parts";
 import { checkInRow, contactRows, earlierRow, dated, type Plan, type Row } from "./plan";
 import styles from "./path.module.css";
 
@@ -196,7 +196,7 @@ function rows(record: PictureRecord, today: string): Row[] {
 }
 
 export const picture: Plan<PictureRecord, PictureStep, PictureNextId> = {
-  problem: "picture", parse: parsePicture, keepable: keepablePicture, asking: (record) => !assessed(record) && !callsPolice(record), empty: emptyPicture, changed: changedPicture, notThis: <Threats />, keepNote: PICTURE.keepNote,
+  problem: "picture", parse: parsePicture, keepable: keepablePicture, asking: (record) => !assessed(record) && !callsPolice(record), empty: emptyPicture, changed: changedPicture, first: <Hurting />, notThis: <Threats />, keepNote: PICTURE.keepNote,
   begin: (startedOn) => ({ startedOn }),
   steps: PICTURE_STEPS, stepWords: PICTURE_STEP_WORDS, done: pictureDone, answered: pictureAnswered, next: nextPicture, nextWords: PICTURE_NEXT,
   actions: { what: <>{meeting}{warning}</>, police: <>{meeting}{warning}{police}</>, "police-again": <>{meeting}{police}</>, child: warning },

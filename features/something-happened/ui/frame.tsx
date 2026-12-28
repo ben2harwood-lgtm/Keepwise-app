@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useReducer, useRef, useState } from "rea
 import { WatchedDevice } from "../../../components/safety/WatchedDevice";
 import { trustedToday } from "../../../lib/household/server-day";
 import { longDay } from "../logic/days";
+import { planOf } from "../logic/shared";
 import { NEW, START } from "../words";
 import { SHARED } from "../words-shared";
 import { KeepPanel, useCanPrint, useKept } from "./keep";
@@ -28,7 +29,11 @@ export function Path<R extends object, Step extends string, Id extends string>({
   const [today, setToday] = useState(day ?? "");
   const [record, update] = useReducer((last: R, next: R | null | ((last: R) => R)) =>
     typeof next === "function" ? next(last) : next ?? empty, initial ?? empty);
-  const change = (next: Partial<R>) => update((last) => plan.changed(last === empty ? { ...last, ...plan.begin?.(today) } : last, next));
+  // A plan counts from its own first answer, and choosing a different person starts another one.
+  const change = (next: Partial<R>) => update((last) => {
+    const now = plan.changed(last, next);
+    return (now as { startedOn?: string | null }).startedOn === null ? { ...now, ...plan.begin?.(today) } : now;
+  });
   const [open, setOpen] = useState<Step | null>(() => firstStep(plan));
   const [clears, setClears] = useState(0);
   const ownHeading = useRef<HTMLHeadingElement>(null);
@@ -44,6 +49,8 @@ export function Path<R extends object, Step extends string, Id extends string>({
     return () => document.removeEventListener("visibilitychange", read);
   }, [day]);
 
+  // The step that asks who it is about stays as it is, so the reader keeps their place in it.
+  const person = plan.personStep ? planOf(record as unknown as Parameters<typeof planOf>[0]) : "";
   const next = plan.next(record, today);
   const finished = next.id === "finished";
   const [unsaved, setUnsaved] = useState<readonly string[]>([]);
@@ -112,7 +119,7 @@ export function Path<R extends object, Step extends string, Id extends string>({
       {open !== next.step && !finished && <button type="button" className="button button-primary" onClick={() => go(next.step)}>
         Open step {steps.indexOf(next.step) + 1}
       </button>}
-      {next.then?.map((other) => <div key={other.id} className={styles.also}>
+      {next.then?.map((other) => <div key={other.id + other.on} className={styles.also}>
         <P><strong>Then: {plan.nextWords[other.id].title}</strong>{other.on && <> · <time dateTime={other.on}>{longDay(other.on)}</time></>}</P>
         {open !== other.step && <button type="button" className="button button-secondary" onClick={() => go(other.step)}>
           Open step {steps.indexOf(other.step) + 1}<span className="visually-hidden"> · {plan.nextWords[other.id].title}</span>
@@ -120,6 +127,7 @@ export function Path<R extends object, Step extends string, Id extends string>({
       </div>)}
     </section>
 
+    {plan.personStep && person && <P>{NEW.otherPlan} {steps.indexOf(plan.personStep) + 1}.</P>}
     {kept.state === "on" && <P className={styles.privacy}>
       {kept.behind ? <strong>{NEW.notKept}</strong> : START.kept} {toKeep(undefined, keepTitle)}
     </P>}
@@ -142,7 +150,7 @@ export function Path<R extends object, Step extends string, Id extends string>({
           </h3>
           {/* Every step stays mounted, so a half-typed reference is still there after looking at another step. */}
           <div id={`${problem}-${id}`} className={styles.body} hidden={!isOpen}>
-            <Body key={clears} record={record} change={change} today={today} typing={typing} />
+            <Body key={`${clears}${id === plan.personStep ? "" : person}`} record={record} change={change} today={today} typing={typing} />
             {/* Beside whatever is being typed, so it never pushes the first step down. */}
             {isOpen && kept.state !== "on" && <P className={styles.privacy}>{kept.state === "unavailable" ? NEW.notSaved : NEW.notKeptYet}</P>}
           </div>
@@ -154,6 +162,7 @@ export function Path<R extends object, Step extends string, Id extends string>({
       update(null);
       setClears((count) => count + 1);
       setOpen(firstStep(plan));
+      kept.forget();
       heading.current?.focus();
     }} />
     {started && !kept.stale && <PrintedCopy plan={plan} record={record} today={today} />}

@@ -10,6 +10,9 @@ import { KEEP_NOTES, NEW } from "../words";
 import styles from "./path.module.css";
 
 export type KeepState = "unavailable" | "off" | "on" | "elsewhere" | "unreadable";
+/** How often, and how many times, to look again for a record that can’t be read while a sign-in is renewed. */
+const LOOK_MS = 2_000;
+const LOOK_TIMES = 30;
 type Note = keyof typeof KEEP_NOTES | null;
 
 /** Printing doesn't work inside the phone apps yet, so it is only offered in a browser. */
@@ -39,6 +42,7 @@ export function useKept<R>(slot: Slot<R>, { record, finished, dirty, started, to
   /** The record as last kept or opened. Anything else on the page is a change that isn't kept yet. */
   const saved = useRef<R | null>(null);
   const looked = useRef(false);
+  const [outOfReach, setOutOfReach] = useState(false);
   /** What the page shows by the time a write gets its turn. */
   const latest = useRef({ record, finished, dirty, started, state, behind, stale });
   useEffect(() => { latest.current = { record, finished, dirty, started, state, behind, stale }; });
@@ -73,6 +77,10 @@ export function useKept<R>(slot: Slot<R>, { record, finished, dirty, started, to
   function look() {
     const found = openRecord(slot, today);
     const { state: was, stale: old } = latest.current;
+    // Not deleted, only out of reach: the sign-in is being renewed, or can't be checked. What is typed here stays, nothing
+    // can be written until it can be read again, and the page looks again shortly.
+    setOutOfReach(found.state === "unavailable");
+    if (found.state === "unavailable") return;
     if (!looked.current) {
       looked.current = true;
       if (found.state === "kept" && resume > 0 && !latest.current.started && !latest.current.dirty) show(found);
@@ -147,6 +155,14 @@ export function useKept<R>(slot: Slot<R>, { record, finished, dirty, started, to
     };
   });
 
+  useEffect(() => {
+    if (!outOfReach || !today) return;
+    let left = LOOK_TIMES;
+    const timer = setInterval(() => { if (--left < 0) clearInterval(timer); else exclusive(look, ignore); }, LOOK_MS);
+    return () => clearInterval(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only while it can't be read
+  }, [outOfReach, today]);
+
   function openOther() {
     setNote(null);
     exclusive(() => {
@@ -164,6 +180,8 @@ export function useKept<R>(slot: Slot<R>, { record, finished, dirty, started, to
     retry() { exclusive(() => { if (seen.current !== null && write(seen.current)) setNote("kept"); }, () => failed("busy")); },
     keep() { setNote(null); exclusive(() => { if (latest.current.state === "off" && write(null)) setNote("kept"); }, () => setNote("busy")); },
     openOther,
+    /** The adult cleared the page, so nothing on it came from an older copy any more. */
+    forget() { if (latest.current.stale) become("elsewhere"); },
     /** What the adult is about to delete, so a newer copy is never deleted in its place. */
     version: () => seen.current ?? readRaw(slot.problem),
     remove(version: string | null) { exclusive(() => {

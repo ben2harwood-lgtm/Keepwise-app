@@ -10,7 +10,7 @@ import {
 } from "../words";
 import { SHARED } from "../words-shared";
 import { CheckIns, Choice, ContactForm, DateField, Due, OtherPerson, P, Threats, Tick, Watched, type Part } from "./parts";
-import { checkInRow, contactRows, dated, type Plan, type Row } from "./plan";
+import { beforeRows, checkInRow, contactRows, dated, type Plan, type Row } from "./plan";
 import styles from "./path.module.css";
 
 type MoneyPart = Part<PathRecord>;
@@ -74,7 +74,8 @@ function Report(part: MoneyPart) {
     {record.nation && record.nation !== "scotland" && <P className={styles.lead}>
       Otherwise, use <a href="https://www.reportfraud.police.uk/" target="_blank" rel="noopener noreferrer">Report Fraud</a> online, or call 0300 123 2040.
     </P>}
-    {record.nation && <ContactForm id="report" words={CONTACT_WORDS.report} part={part} />}
+    {record.nation && !record.noReport && <ContactForm id="report" words={CONTACT_WORDS.report} part={part} />}
+    {!record.contacts.report && <Tick checked={record.noReport} onChange={() => change({ noReport: !record.noReport })}>I’m not recording a report here.</Tick>}
   </>;
 }
 
@@ -154,7 +155,7 @@ function After({ record, change, today }: MoneyPart) {
     <P>{APPROVED.low}</P>
     <P>{APPROVED.crisis}</P>
     <Choice legend="Who did it happen to?" options={PEOPLE} words={PEOPLE_WORDS} value={who} onChange={(next) => change({ who: next })} />
-    {who && <OtherPerson contacts={record.contacts} />}
+    <OtherPerson record={record} change={change} />
     {who && who !== "me" && <P className={styles.warning}><strong>{APPROVED.lifeAtRisk}</strong></P>}
     {who && <CheckIns ids={CHECK_INS} words={CHECK_IN_WORDS[who]} dateFor={(id) => checkInDate(record, id)} ticked={record.checkIns} today={today }
       onToggle={(id) => change({ checkIns: toggled(record.checkIns, id) })} />}
@@ -172,6 +173,7 @@ function rows(record: PathRecord, today: string): Row[] {
     ["Who it happened to", who && PEOPLE_WORDS[who]],
     ["How the money was paid", payment && PAYMENT_WORDS[payment]],
     ...contactRows(CONTACTS, contacts, CONTACT_WORDS),
+    ...beforeRows(CONTACTS, record.before, CONTACT_WORDS, PEOPLE_WORDS),
     [bank?.from === "bank" ? "The bank said you’d hear by" : "You should hear by", bank && !outcome && !record.settled ? longDay(bank.on) : null],
     ["A decision is due no later than", payment === "transfer" && !outcome ? dated(lastBankDate(record)) : null],
     ["What the bank said", outcome && OUTCOME_WORDS[outcome]],
@@ -187,7 +189,7 @@ export const money: Plan<PathRecord, (typeof STEPS)[number], keyof typeof NEXT_W
   begin: (startedOn) => ({ startedOn }),
   steps: STEPS, stepWords: STEP_WORDS, done: stepDone, next: nextAction, nextWords: NEXT_WORDS,
   actions: { bank: callBank },
-  bodies: { bank: Bank, secure: Secure, keep: Keep, report: Report, chase: Chase, after: After },
+  personStep: "after", bodies: { bank: Bank, secure: Secure, keep: Keep, report: Report, chase: Chase, after: After },
   contactSteps: { bank: "bank", report: "report", complaint: "chase", ombudsman: "chase" },
   rows, sources: SOURCES,
   sourceNote: <>Last checked 22 December 2026. The steps come from our <a href="/first-hour">first hour guide</a>. The dates come from:</>,

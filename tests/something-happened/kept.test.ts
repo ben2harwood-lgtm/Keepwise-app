@@ -22,7 +22,7 @@ const stored = () => window.localStorage.getItem(incidentKey("money"));
 
 const record: PathRecord = {
   startedOn: null, who: "child", nation: "scotland", payment: "transfer", contacts: { bank: { on: "2027-01-11", ref: "AB 123" } }, noBank: false,
-  promisedOn: "2027-01-15", arrivesOn: null, paused: false, outcome: null, replyOn: null, finalOn: null, settled: false, secure: ["password"], keep: [], checkIns: ["today"],
+  promisedOn: "2027-01-15", arrivesOn: null, paused: false, outcome: null, replyOn: null, finalOn: null, settled: false, secure: ["password"], keep: [], checkIns: ["today"], noReport: false, before: [],
 };
 function keep(value = record, today = "2027-01-11", finished = false) {
   const written = keepRecord(slot, value, stored(), finished, today);
@@ -162,9 +162,10 @@ describe("deleting it", () => {
     // Loading it only when a record exists would show the server that one does.
     expect(gate).not.toMatch(/INCIDENT_KEYS|member:incident/);
     expect(gate).toContain("void dropOldRecord();");
-    expect(gate).toContain("exclusive(() => sweepRecords(), () => undefined)");
+    // Signed out, only this device's clock could say what day it is, and a wrong one would delete a good record.
+    expect(gate).toContain("if (serverTimeKnown()) exclusive(() => sweepRecords(), () => undefined)");
     // It waits for the account check, which brings the server's date.
-    expect(gate).toMatch(/trustServerTime\(account\?\.now\);[\s\S]*\}\)\.finally\(\(\) => \{ if \(!gone\) void dropOldRecord\(\); \}\);/);
+    expect(gate).toMatch(/trustServerTime\(account\?\.now, asked\);[\s\S]*\}\)\.finally\(\(\) => \{ if \(!gone\) void dropOldRecord\(\); \}\);/);
     // Clear everything tries the records whatever happened to course progress, and when the check can't read them
     // (Astra B03 J03-2): tests/household/astra-26-dec.test.tsx.
     // Only records the dialog listed when it opened are deleted (Astra R40 J01-5).
@@ -232,7 +233,7 @@ describe("a damaged or altered record", () => {
     ["a card number", { ...good, record: { ...record, contacts: { bank: { on: "2027-01-11", ref: "4111 1111 1111 1111" } } } }],
     ["a message as a reference", { ...good, record: { ...record, contacts: { bank: { on: "2027-01-11", ref: "he said: <b>pay</b>" } } } }],
     ["a repeated tick", { ...good, record: { ...record, secure: ["code", "code"] } }],
-    ["far too long", `${JSON.stringify(good)}${" ".repeat(5_000)}`],
+    ["far too long", `${JSON.stringify(good)}${" ".repeat(17_000)}`],
   ])("isn't opened, overwritten or quietly deleted: %s", (_, value) => {
     const raw = typeof value === "string" ? value : JSON.stringify(value);
     window.localStorage.setItem(incidentKey("money"), raw);

@@ -65,6 +65,8 @@ export function changedBullying(record: BullyingRecord, next: Partial<BullyingRe
   const { complaint, further } = merged.contacts, before = record.contacts;
   // A new complaint means it isn't over.
   if ((complaint && !before.complaint) || (further && !before.further)) merged.ended = null;
+  // It has started again, whatever was settled before.
+  if (merged.stopped === "no" && record.stopped !== "no") merged.ended = null;
   return settle(merged);
 }
 

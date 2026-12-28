@@ -1,6 +1,6 @@
 import { boolean, nullable, oneOf, readRecord, uniqueTextList, validDay } from "../../../contracts/primitives";
 import { LOOK_BACK } from "./account";
-import { CHECK_INS, checkInOn, PEOPLE, validContact, YES_NO, type CheckIn, type Contact, type Next } from "./shared";
+import { CHECK_INS, checkInOn, forPerson, PEOPLE, validBefore, validContact, YES_NO, type CheckIn, type Contact, type Next } from "./shared";
 
 /** A lost or stolen phone. Never keeps its number, its IMEI, where it was or whose it is by name. */
 export const KINDS = ["lost", "stolen"] as const;
@@ -33,18 +33,21 @@ export type PhoneRecord = {
   /** It's back: whoever was told about it has been told again. */
   told: boolean;
   checkIns: CheckIn[];
+  /** Plans set aside for anyone else whose phone it was. */
+  before: PhoneRecord[];
 };
 
 export const emptyPhone: PhoneRecord = {
   startedOn: null, who: null, locked: null, open: null, kind: null, card: null, apps: null, contacts: {}, accounts: [], waiting: false, insured: null, found: false, used: null, told: false,
-  checkIns: [],
+  checkIns: [], before: [],
 };
 
 export function changedPhone(record: PhoneRecord, next: Partial<PhoneRecord>): PhoneRecord {
+  if (next.before) return { ...record, ...next };
+  const theirs = forPerson(record, next.who ?? null, emptyPhone);
+  if (theirs) return theirs;
   const merged = { ...record, ...next };
   if (!merged.found) Object.assign(merged, { used: null, told: false });
-  // Checks made for one person's phone say nothing about another's. Calls and their references stay, and the page says so.
-  if (record.who && merged.who !== record.who) Object.assign(merged, { accounts: [], waiting: false, checkIns: [], told: false });
   return merged;
 }
 
@@ -56,7 +59,7 @@ export function parsePhone(value: unknown): PhoneRecord | null {
     }, CONTACTS) !== null,
     accounts: uniqueTextList(oneOf(ACCOUNTS), ACCOUNTS.length), waiting: boolean, insured: nullable(oneOf(YES_NO)),
     found: boolean, used: nullable(oneOf(YES_NO)), told: boolean,
-    checkIns: uniqueTextList(oneOf(CHECK_INS), CHECK_INS.length),
+    checkIns: uniqueTextList(oneOf(CHECK_INS), CHECK_INS.length), before: (before) => validBefore(before, parsePhone),
   });
 }
 

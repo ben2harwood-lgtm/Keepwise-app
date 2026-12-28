@@ -12,8 +12,9 @@ const { outputFiles } = await build({
     import { BrowserGate } from "./components/household/BrowserBoundary";
     import { SomethingHappened } from "./features/something-happened/ui/path";
     const check = async () => {
+      if (/slow=/.test(document.cookie)) await new Promise((done) => setTimeout(done, 250));
       const who = document.cookie.match(/who=(\\w+)/)?.[1];
-      return who ? { owner: who, member: true, backup: btoa(who.repeat(32)), expires: Date.now() + 6e6 } : null;
+      return who ? { owner: who, member: true, backup: btoa(who.repeat(32)), expires: Date.now() + 6e6, now: Number(document.cookie.match(/server=(\\d+)/)?.[1] ?? Date.now()) } : null;
     };
     if (!history.state) history.replaceState({}, "");
     createRoot(document.getElementById("root")).render(<BrowserGate checkAction={check}>
@@ -456,6 +457,62 @@ await Promise.all([
     await q.waitForTimeout(150);
     await q.getByLabel('Scotland').check();
     ok('half-typed words never join another record', await q.locator('#money-report input[type=text]').inputValue() === '');
+    await w.c.close();
+  }),
+  run('signed in again after a sleep', async () => {
+    const w = await world();
+    const p = await w.open();
+    await bank(p);
+    await keep(p); await p.waitForTimeout(150);
+    await p.getByRole('button', { name: /Report it/ }).first().click();
+    await p.getByLabel('Scotland').check();
+    await p.locator('#money-report input[type=text]').fill('CR 7');
+    await w.c.addCookies([{ name: 'slow', value: '1', domain: 'localhost', path: '/' }]);
+    await p.clock.setFixedTime(new Date('2027-01-11T14:00:00Z'));
+    await p.evaluate(() => { document.dispatchEvent(new Event('visibilitychange')); window.dispatchEvent(new Event('focus')); });
+    await p.waitForTimeout(900);
+    ok('a renewed sign-in keeps what is typed', await p.locator('#money-report input[type=text]').inputValue() === 'CR 7' && (await p.locator('#money-bank').innerText()).includes('AB 123') && (await txt(p)).includes('Kept on this device'), await txt(p));
+    await p.getByRole('button', { name: /I've reported it/ }).click();
+    await p.waitForTimeout(200);
+    ok('and goes on keeping it', (await raw(p)).includes('CR 7'));
+    await w.c.close();
+  }),
+  run('wrong clock', async () => {
+    const w = await world();
+    const p = await w.open();
+    await bank(p);
+    await keep(p); await p.waitForTimeout(150);
+    await p.close();
+    await w.c.clearCookies();
+    const out = await w.open('http://localhost/sign-in', '2028-02-11T10:00:00Z');
+    await out.waitForTimeout(300);
+    ok('signed out, a clock a year fast deletes nothing', (await raw(out) ?? '').includes('AB 123'));
+    await w.c.addCookies([{ name: 'who', value: 'a', domain: 'localhost', path: '/' }, { name: 'server', value: String(Date.parse('2027-01-12T10:00:00Z')), domain: 'localhost', path: '/' }]);
+    const q = await w.open('http://localhost/library', '2028-02-11T10:00:00Z');
+    await q.waitForTimeout(300);
+    ok('signed in, the server says what day it is', (await raw(q) ?? '').includes('AB 123'));
+    await w.c.close();
+  }),
+  run('someone else', async () => {
+    const w = await world();
+    const p = await w.open();
+    await bank(p);
+    await p.getByRole('button', { name: /Look after the person/ }).first().click();
+    const pick = (name) => p.locator('#money-after').getByLabel(name, { exact: true }).check();
+    await pick('Me');
+    await keep(p); await p.waitForTimeout(150);
+    await pick('A child');
+    ok('a different person starts a plan of their own', await next(p) === 'Contact the bank or payment provider' && !(await p.locator('#money-bank').innerText()).includes('AB 123') && (await p.locator('#money-after').innerText()).includes('separate plan'));
+    ok('with nothing typed for the first in its forms', await p.locator('#money-bank input[type=text]').inputValue() === '' && !(await txt(p)).includes('typed something'));
+    if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/someone-else.png`, fullPage: true });
+    await p.waitForTimeout(150);
+    ok('and both are kept', (await raw(p)).includes('AB 123'));
+    await pick('Me');
+    ok('and going back finds the first', (await p.locator('#money-bank').innerText()).includes('AB 123'));
+    await pick('A child');
+    await p.getByRole('button', { name: /I chose the wrong person/ }).click();
+    ok('a wrong choice can be put right', (await p.locator('#money-bank').innerText()).includes('AB 123') && await p.locator('#money-after').getByLabel('A child', { exact: true }).isChecked() && !(await p.locator('#money-after').innerText()).includes('separate plan'));
+    ok('someone else: no errors', !w.errs.length, w.errs.join('|').slice(0, 300));
     await w.c.close();
   }),
   run('taking turns', async () => {

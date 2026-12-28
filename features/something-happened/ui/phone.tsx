@@ -7,14 +7,14 @@ import {
   ACCOUNTS, callsBank, changedPhone, CONTACTS, emptyPhone, KINDS, LOCKED, nextPhone, parsePhone, phoneAnswered, phoneDone, PHONE_STEPS,
   type PhoneNextId, type PhoneRecord, type PhoneStep,
 } from "../logic/phone";
-import { checkInOn, PEOPLE, toggled, YES_NO } from "../logic/shared";
+import { checkInOn, PEOPLE, planOf, toggled, YES_NO } from "../logic/shared";
 import {
   ACCOUNT_TICKS, CARD_WORDS, INSURED_WORDS, KIND_WORDS, LOCKED_WORDS, OPEN_WORDS, PHONE, PHONE_CHECK_INS, PHONE_CONTACT_WORDS as CONTACT_WORDS, PHONE_COPIED as COPIED,
   PHONE_NEXT, PHONE_PEOPLE, PHONE_SOURCES, PHONE_STEP_WORDS, USED_WORDS,
 } from "../words-phone";
 import { SHARED } from "../words-shared";
 import { CheckIns, Choice, ContactForm, OtherPerson, P, Police, Threats, Tick, Watched, type Part } from "./parts";
-import { checkInRow, contactRows, type Plan, type Row } from "./plan";
+import { beforeRows, checkInRow, contactRows, type Plan, type Row } from "./plan";
 import styles from "./path.module.css";
 
 type PhonePart = Part<PhoneRecord>;
@@ -23,7 +23,7 @@ function Lock(part: PhonePart) {
   const { record, change } = part;
   return <>
     <Choice legend="Whose phone is it?" options={PEOPLE} words={PHONE_PEOPLE} value={record.who} onChange={(who) => change({ who })} />
-    {record.who && <OtherPerson contacts={record.contacts} />}
+    <OtherPerson record={record} change={change} />
     {(record.who === "child" || record.who === "shared") && <P>{PHONE.child}</P>}
     <P>{PHONE.other}</P>
     <P className={styles.lead}>{COPIED.lock}</P>
@@ -38,7 +38,7 @@ function Lock(part: PhonePart) {
     <P>{PHONE.within}</P>
     <P>{PHONE.imei}</P>
     <P>{PHONE.sim}</P>
-    <ContactForm id="network" words={CONTACT_WORDS.network} part={part} />
+    <ContactForm key={planOf(record)} id="network" words={CONTACT_WORDS.network} part={part} />
   </>;
 }
 
@@ -113,6 +113,7 @@ function rows(record: PhoneRecord, today: string): Row[] {
     ["Whose phone it is", record.who && PHONE_PEOPLE[record.who]],
     ["Lost or stolen", record.kind && KIND_WORDS[record.kind]],
     ...contactRows(CONTACTS, record.contacts, CONTACT_WORDS),
+    ...beforeRows(CONTACTS, record.before, CONTACT_WORDS, PHONE_PEOPLE),
     checkInRow(record.found ? [] : LOOK_BACK, record.checkIns, (id) => checkInOn(record.startedOn, id), today),
   ];
 }
@@ -127,7 +128,7 @@ export const phone: Plan<PhoneRecord, PhoneStep, PhoneNextId> = {
   begin: (startedOn) => ({ startedOn }),
   steps: PHONE_STEPS, stepWords: PHONE_STEP_WORDS, done: phoneDone, answered: phoneAnswered, next: nextPhone, nextWords: PHONE_NEXT,
   actions: { bank: callBank, police: callPolice, lock: <P>{COPIED.lock}</P>, network: <P>{PHONE.within}</P> },
-  bodies: { lock: Lock, money: Money, accounts: Accounts, report: Report, after: After },
+  personStep: "lock", bodies: { lock: Lock, money: Money, accounts: Accounts, report: Report, after: After },
   contactSteps: { network: "lock", bank: "money", police: "report", insurer: "report" },
   rows, sources: PHONE_SOURCES,
   sourceNote: <>Last checked 22 December 2026. Some lines come from our <a href="/first-hour">first hour guide</a> and <Link href="/guides/hacked-account-or-lost-phone">lost phone guide</Link>. The rest comes from:</>,

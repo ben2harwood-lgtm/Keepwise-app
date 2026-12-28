@@ -1,5 +1,5 @@
 import { boolean, nullable, oneOf, readRecord, uniqueTextList, validDay } from "../../../contracts/primitives";
-import { CHECK_INS, checkInOn, MAX_EARLIER, NATIONS, PEOPLE, validContact, validEarlier, YES_NO, type CheckIn, type Contact, type Next } from "./shared";
+import { CHECK_INS, checkInOn, forPerson, MAX_EARLIER, NATIONS, PEOPLE, validBefore, validContact, validEarlier, YES_NO, type CheckIn, type Contact, type Next } from "./shared";
 
 /** Someone else has got into an account. Never keeps which account, a username, an email address or a password. */
 export const ACCESS = ["in", "out", "back", "lost", "untried"] as const;
@@ -32,17 +32,28 @@ export type AccountRecord = {
   answerOn: string | null;
   noReport: boolean;
   checkIns: CheckIn[];
+  /** Plans set aside for anyone else it happened to. */
+  before: AccountRecord[];
 };
 
 export const emptyAccount: AccountRecord = {
   startedOn: null, who: null, money: null, email: null, moved: false, access: null, lock: [], others: [], warned: false, nation: null, contacts: {}, earlier: [], answerOn: null,
-  noReport: false, checkIns: [],
+  noReport: false, checkIns: [], before: [],
 };
 
+function settle(record: AccountRecord): AccountRecord {
+  const { recovery } = record.contacts;
+  return {
+    ...record, moved: record.moved && record.email === "gone",
+    answerOn: recovery && record.answerOn && record.answerOn < recovery.on ? null : record.answerOn,
+  };
+}
+
 export function changedAccount(record: AccountRecord, next: Partial<AccountRecord>): AccountRecord {
+  if (next.before) return { ...record, ...next };
+  const theirs = forPerson(record, next.who ?? null, emptyAccount);
+  if (theirs) return theirs;
   const merged = { ...record, ...next };
-  // Checks made for one person's account say nothing about another's. Calls and their references stay, and the page says so.
-  if (record.who && merged.who !== record.who) Object.assign(merged, { money: null, email: null, access: null, lock: [], others: [], warned: false, moved: false, checkIns: [] });
   // Checks ticked as "doesn't apply" while locked out have to be made once they're back in, and the other way round.
   if (record.access && merged.access && merged.access !== record.access) {
     const shut = (access: AccountRecord["access"]) => access === "out" || access === "lost";
@@ -55,10 +66,7 @@ export function changedAccount(record: AccountRecord, next: Partial<AccountRecor
       Object.assign(merged, { contacts, earlier: [...merged.earlier, { ...recovery, answerOn: merged.answerOn }].slice(-MAX_EARLIER), answerOn: null });
     }
   }
-  const { recovery } = merged.contacts;
-  if (merged.email !== "gone") merged.moved = false;
-  if (recovery && merged.answerOn && merged.answerOn < recovery.on) merged.answerOn = null;
-  return merged;
+  return settle(merged);
 }
 
 const validRequest = (value: unknown) => {
@@ -84,8 +92,9 @@ export function parseAccount(value: unknown): AccountRecord | null {
       bank: validContact, recovery: validContact, report: validContact,
     }, CONTACTS) !== null,
     earlier: (earlier) => validEarlier(earlier, validRequest), answerOn: nullable(validDay), noReport: boolean, checkIns: uniqueTextList(oneOf(CHECK_INS), CHECK_INS.length),
+    before: (before) => validBefore(before, parseAccount),
   });
-  return record && changedAccount(emptyAccount, record);
+  return record && settle(record);
 }
 
 export const ACCOUNT_STEPS = ["money", "access", "others", "report", "after"] as const;
@@ -105,11 +114,11 @@ export function nextAccount(record: AccountRecord, today: string): AccountNext {
   if (money === "yes" && !contacts.bank) return at("bank", "money");
   if (record.email === null || record.email === "unchecked") return at("email", "access");
   if (access === null || access === "untried") return at("access", "access");
-  if (access === "out" && !contacts.recovery) return at("recover", "access");
+  // A stranger may still hold the email, and it can open their other accounts, so it is never hidden behind the service.
+  const email = record.email === "cant" ? at("email-again", "access") : record.email === "gone" && !record.moved ? at("email-moved", "access") : null;
+  if (access === "out" && !contacts.recovery) return email ? { ...at("recover", "access"), then: [email] } : at("recover", "access");
   if ((access === "in" || access === "back") && record.lock.length < LOCK.length) return at("lock", "access");
   const chase = access === "out" && record.answerOn && today > record.answerOn ? at("chase-service", "access", record.answerOn) : null;
-  // A stranger may still hold the email, and it can open their other accounts, so it is never hidden behind a wait for the service.
-  const email = record.email === "cant" ? at("email-again", "access") : record.email === "gone" && !record.moved ? at("email-moved", "access") : null;
   const beside = (first: AccountNext, ...others: (AccountNext | null)[]): AccountNext => {
     const then = others.filter((step) => step !== null);
     return then.length ? { ...first, then } : first;

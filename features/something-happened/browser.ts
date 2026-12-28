@@ -14,7 +14,8 @@ const FINISHED_DAYS = 30;
 const UNCHANGED_MONTHS = 12;
 /** How far ahead a kept date may be before the clock that wrote it must have been wrong. */
 const CLOCK_DAYS = 60;
-const MAX_CHARS = 4_000;
+/** Room for a plan for each person one problem happened to. */
+const MAX_CHARS = 16_000;
 
 /** Checks a stored record against the path that made it. Null refuses it. */
 export type Slot<R> = {

@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { SignOutState, StillSignedIn, saysStillSignedIn, type SignOut } from "./ClearSavedChoices";
 import { CheckedAdult } from "./AdultPage";
 import { answersPress, ASK_MS, beginLeaving, CHECK_MS, beginSignOut, beginSignOutEverywhere, inTime, lockBrowser, openBrowser, OWNER_KEY, PENDING_KEY, PENDING_MS, signedOutHere, signOutAnswered, signOutClears, signOutFailed, type CheckSession, type Choice } from "../../lib/household/browser-privacy";
-import { trustServerTime } from "../../lib/household/server-day";
+import { serverTimeKnown, trustServerTime } from "../../lib/household/server-day";
 import { watchSession } from "../../lib/household/session-watch";
 import type { GateWords } from "../../lib/household/gate-words";
 
@@ -23,12 +23,16 @@ const storageBlocked = () => { try { window.localStorage.getItem(OWNER_KEY); ret
 type Offer = { again: () => void; kept: boolean };
 type Props = { children: React.ReactNode; checkAction: CheckSession; words?: GateWords };
 
-/** Kept records of what happened are deleted on time even if their own page is never opened again. Runs after the account check, which gives the server's date. */
+/**
+ * Kept records of what happened are deleted on time even if their own page is never opened again. Runs after the account
+ * check, which gives the server's date. Signed out there is no such date, and a wrong clock would delete a good record, so
+ * it waits for the next sign-in.
+ */
 async function dropOldRecord() {
   try {
     // Loaded for everyone, because asking for it only when a record exists would show our server that one does.
     const { exclusive, sweepRecords } = await import("../../features/something-happened/browser");
-    exclusive(() => sweepRecords(), () => undefined);
+    if (serverTimeKnown()) exclusive(() => sweepRecords(), () => undefined);
   } catch { /* The next visit tries again. */ }
 }
 
@@ -219,8 +223,9 @@ export function BrowserGate({ children, checkAction, words }: Props) {
       const { pathname, search } = window.location;
       const params = new URLSearchParams(search);
       const asking: CheckSession = inTime(async () => {
+        const asked = Date.now();
         const account = await check.current();
-        trustServerTime(account?.now);
+        trustServerTime(account?.now, asked);
         return account;
       });
       const checkNow: CheckSession = async () => { try { return await asking(); } catch (error) { unanswered = true; throw error; } };

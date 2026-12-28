@@ -15,7 +15,7 @@ import {
   STOPPED_WORDS, TALK_WORDS,
 } from "../words-bullying";
 import { CRIMES, SHARED } from "../words-shared";
-import { CheckIns, Choice, ContactForm, DateField, DontPay, Due, Earlier, Harmful, Outside, P, Police, SchoolHelp, Threats, Tick, type Part } from "./parts";
+import { CheckIns, Choice, ContactForm, DateField, DontPay, Due, Earlier, Harmful, Hurting, Outside, P, Police, SchoolHelp, Threats, Tick, type Part } from "./parts";
 import { checkInRow, contactRows, earlierRow, dated, type Plan, type Row } from "./plan";
 import styles from "./path.module.css";
 
@@ -104,8 +104,9 @@ function School(part: BullyingPart) {
     <Choice legend="Is anyone from your child’s school involved?" options={YES_NO} words={SCHOOL_WORDS} value={record.school}
       onChange={(school) => change({ school })} />
     {record.school === "no" && <P>{BULLYING.notSchool}</P>}
+    {/* Also asked for a complaint already made, because who comes next depends on it. */}
+    {(record.school === "yes" || contacts.complaint) && <Choice legend="Where is the school?" options={FOUR_NATIONS} words={FOUR_NATION_WORDS} value={nation} onChange={(next) => change({ nation: next })} />}
     {record.school === "yes" && <>
-      <Choice legend="Where is the school?" options={FOUR_NATIONS} words={FOUR_NATION_WORDS} value={nation} onChange={(next) => change({ nation: next })} />
       {nation && <P>{SCHOOL_DUTY[nation]}</P>}
       <SchoolHelp />
       <h4>What to ask</h4>
@@ -183,7 +184,7 @@ function rows(record: BullyingRecord, today: string): Row[] {
 }
 
 export const bullying: Plan<BullyingRecord, BullyingStep, BullyingNextId> = {
-  problem: "bullying", parse: parseBullying, empty: emptyBullying, changed: changedBullying, 
+  problem: "bullying", parse: parseBullying, empty: emptyBullying, changed: changedBullying, first: <Hurting />,
   notThis: <><Threats /> {BULLYING.sexual} {BULLYING.grooming} <a href="/emergency#grooming">{BULLYING.help}</a></>,
   begin: (startedOn) => ({ startedOn }),
   steps: BULLYING_STEPS, stepWords: BULLYING_STEP_WORDS, done: bullyingDone, answered: bullyingAnswered, next: nextBullying, nextWords: BULLYING_NEXT,

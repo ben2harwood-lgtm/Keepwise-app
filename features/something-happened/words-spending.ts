@@ -2,7 +2,7 @@ import type { SpendingContact, SpendingNextId, SpendingRecord, SpendingStep } fr
 
 /** New wording, not yet read by Ben. */
 export const SPENDING = {
-  notChild: "Nobody at home made the payment, or you didn't agree to it? Tell your bank now and secure the account. Go back and choose “Money was sent to a scammer” for the bank's rules, or “Someone got into an account”.",
+  notChild: "Nobody at home made the payment? Tell your bank now and secure the account. Go back and choose “Money was sent to a scammer” for the bank's rules, or “Someone got into an account”. If your child made it and you didn't agree, stay here. Tell your bank straight away too, and read step 2 before you ask it to take the money back.",
   calm: "This happens to a lot of families. Many games make it hard to see that the money is real.",
   ask: "Ask your child to explain what happened without opening the game. Check the receipt first.",
   noPromise: "We can't tell you whether you'll get the money back. Your legal rights still apply, whatever the shop's own refund rules say. Ask soon, because there are time limits.",

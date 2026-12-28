@@ -6,7 +6,7 @@ import {
   type AccountNextId, type AccountRecord, type AccountStep,
 } from "../logic/account";
 import { longDay } from "../logic/days";
-import { checkInOn, NATIONS, PEOPLE, toggled, YES_NO } from "../logic/shared";
+import { checkInOn, NATIONS, PEOPLE, planOf, toggled, YES_NO } from "../logic/shared";
 import { APPROVED, NATION_WORDS, NEW } from "../words";
 import {
   ACCESS_WORDS, ACCOUNT, ACCOUNT_CHECK_INS, ACCOUNT_CONTACT_WORDS as CONTACT_WORDS, ACCOUNT_COPIED as COPIED, ACCOUNT_MONEY_WORDS, ACCOUNT_NEXT,
@@ -14,7 +14,7 @@ import {
 } from "../words-account";
 import { SHARED } from "../words-shared";
 import { CheckIns, Choice, ContactForm, DateField, Due, OtherPerson, Outside, P, Threats, Tick, Watched, type Part } from "./parts";
-import { checkInRow, contactRows, dated, earlierRow, type Plan, type Row } from "./plan";
+import { beforeRows, checkInRow, contactRows, dated, earlierRow, type Plan, type Row } from "./plan";
 import styles from "./path.module.css";
 
 type AccountPart = Part<AccountRecord>;
@@ -36,7 +36,7 @@ function Money(part: AccountPart) {
   const { record, change } = part;
   return <>
     <Choice legend="Whose account is it?" options={PEOPLE} words={ACCOUNT_PEOPLE} value={record.who} onChange={(who) => change({ who })} />
-    {record.who && <OtherPerson contacts={record.contacts} />}
+    <OtherPerson record={record} change={change} />
     {(record.who === "child" || record.who === "shared") && <><P>{ACCOUNT.child}</P><P>{NEW.childTalk}</P></>}
     <P>{ACCOUNT.moneyAsk}</P>
     <Choice legend="Could the person who got into the account have taken money, or seen bank or card details?" options={YES_NO} words={ACCOUNT_MONEY_WORDS} value={record.money}
@@ -44,7 +44,7 @@ function Money(part: AccountPart) {
     {record.money === "yes" && <>
       {callBank}
       <P>{APPROVED.about159}</P>
-      <ContactForm id="bank" words={CONTACT_WORDS.bank} part={part} />
+      <ContactForm key={planOf(record)} id="bank" words={CONTACT_WORDS.bank} part={part} />
       <P>{ACCOUNT.tricked}</P>
     </>}
     {record.money && <P>{ACCOUNT.money}</P>}
@@ -127,6 +127,7 @@ function rows(record: AccountRecord, today: string): Row[] {
     ["Whose account it is", record.who && ACCOUNT_PEOPLE[record.who]],
     ["Can you sign in?", record.access && ACCESS_WORDS[record.access]],
     ...contactRows(CONTACTS, record.contacts, CONTACT_WORDS),
+    ...beforeRows(CONTACTS, record.before, CONTACT_WORDS, ACCOUNT_PEOPLE),
     ["Asked for the account back before", earlierRow(record.earlier)],
     ["The service said you’d hear by", record.access === "out" ? dated(record.answerOn) : null],
     checkInRow(LOOK_BACK, record.checkIns, (id) => checkInOn(record.startedOn, id), today),
@@ -138,7 +139,7 @@ export const account: Plan<AccountRecord, AccountStep, AccountNextId> = {
   begin: (startedOn) => ({ startedOn }),
   steps: ACCOUNT_STEPS, stepWords: ACCOUNT_STEP_WORDS, done: accountDone, answered: accountAnswered, next: nextAccount, nextWords: ACCOUNT_NEXT,
   actions: { bank: callBank },
-  bodies: { money: Money, access: Access, others: Others, report: Report, after: After },
+  personStep: "money", bodies: { money: Money, access: Access, others: Others, report: Report, after: After },
   contactSteps: { bank: "money", recovery: "access", report: "report" },
   rows, sources: ACCOUNT_SOURCES,
   sourceNote: <>Last checked 22 December 2026. Some lines come from our <a href="/first-hour">first hour guide</a>. The rest comes from:</>,

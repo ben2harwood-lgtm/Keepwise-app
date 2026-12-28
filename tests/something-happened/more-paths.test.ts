@@ -324,3 +324,30 @@ describe("a shared picture: what to do next", () => {
     expect(parsePicture({ ...reported, url: "https://example.com" })).toBeNull();
   });
 });
+
+describe("answers that nobody gave", () => {
+  const old = { on: "2027-01-01", ref: "" }, today = "2027-01-11";
+  it("never takes correcting an old police or school contact as a yes", () => {
+    const bullied = changedBullying({ ...emptyBullying, crime: "no", contacts: { police: old } }, { crime: "yes" });
+    expect(nextBullying(bullied, today).id).toBe("police-again");
+    expect(nextBullying(changedBullying(bullied, { contacts: { police: { ...old, ref: "CR 1" } } }), today).id).toBe("police-again");
+    const shared = changedPicture({ ...emptyPicture, talk: ["listened", "told"], kind: "other", pressure: "no", school: "yes", contacts: { police: old, school: old } }, { pressure: "yes" });
+    const fixed = changedPicture(changedPicture(shared, { contacts: { ...shared.contacts, police: { ...old, ref: "CR 1" } } }), { contacts: { police: old, school: { on: "2027-01-02", ref: "" } } });
+    expect(fixed).toMatchObject({ covered: null, schoolKnows: null });
+    expect(nextPicture(fixed, today).id).toBe("police-again");
+    // A call made for the first time does cover it.
+    expect(changedBullying({ ...emptyBullying, crime: "yes" }, { contacts: { police: old } }).covered).toBe("yes");
+  });
+  it("opens the school part again when bullying that was dealt with starts again", () => {
+    const over = { ...emptyBullying, crime: "no", school: "yes", contacts: { school: old, complaint: old }, stopped: "yes", ended: "resolved" } as const;
+    expect(changedBullying({ ...over, talk: [], keep: [], app: [], earlierPolice: [], checkIns: [] }, { stopped: "no" }).ended).toBeNull();
+  });
+  it("lists every overdue check-in about a picture", () => {
+    const quiet = { ...emptyPicture, startedOn: "2027-01-01", talk: ["listened", "told"], kind: "other", pressure: "no" } as const;
+    expect(nextPicture({ ...quiet, talk: ["listened", "told"], earlierPolice: [], contacts: {}, checkIns: [] }, "2027-02-02").then?.filter(({ id }) => id === "check-in").map(({ on }) => on))
+      .toEqual(["2027-01-01", "2027-01-08", "2027-01-31"]);
+  });
+  it("shows an email that is out of reach beside starting the service's recovery", () => {
+    expect(nextAccount({ ...emptyAccount, money: "no", email: "cant", access: "out" }, today)).toMatchObject({ id: "recover", then: [{ id: "email-again" }] });
+  });
+});

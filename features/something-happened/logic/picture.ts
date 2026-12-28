@@ -61,7 +61,7 @@ export function changedPicture(record: PictureRecord, next: Partial<PictureRecor
   const merged = policeChanged(record, { ...record, ...next }, callsPolice);
   const worry = callsPolice(merged) && !callsPolice(record);
   const { school } = merged.contacts;
-  if (school && school !== record.contacts.school) merged.schoolKnows = "yes";
+  if (school && !record.contacts.school) merged.schoolKnows = "yes";
   // They were told about something else, so they are told again, and the old day to look at it goes.
   else if (school && merged.schoolKnows === "no") {
     const { school: _, ...contacts } = merged.contacts;
@@ -140,7 +140,11 @@ export function nextPicture(record: PictureRecord, today: string): PictureNext {
   const ask = school === "later" && !record.schoolDone && !tell && !contacts.school
     ? at("school-later", "school", checkInOn(record.startedOn, record.checkIns.includes("week") ? "month" : "week")) : null;
   if (due.length) {
-    for (const other of [check, ask]) if (other?.on && other.on <= today) due.push(other);
+    for (const id of CHECK_INS) {
+      const on = checkInOn(record.startedOn, id);
+      if (!record.checkIns.includes(id) && on && on <= today) due.push(at("check-in", "after", on));
+    }
+    if (ask?.on && ask.on <= today) due.push(ask);
     return due.length > 1 ? { ...due[0], then: due.slice(1) } : due[0];
   }
 

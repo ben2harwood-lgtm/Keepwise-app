@@ -98,7 +98,10 @@ describe("a lost or stolen phone", () => {
     expect(id({ ...emptyPhone, apps: "yes" })).toBe("lock");
   });
   it("starts the check-ins again when it's about someone else's phone", () => {
-    expect(changedPhone({ ...safe, who: "me", checkIns: ["week"] }, { who: "child" }).checkIns).toEqual([]);
+    const mine: PhoneRecord = { ...safe, who: "me", checkIns: ["week"] };
+    const theirs = changedPhone(mine, { who: "child" });
+    expect(theirs).toEqual({ ...emptyPhone, who: "child", before: [mine] });
+    expect(changedPhone(theirs, { who: "me" })).toEqual(mine);
   });
   it("never lets a SIM that hasn't come hold up the police, the insurer or a check-in", () => {
     const noSim: PhoneRecord = { ...safe, kind: "stolen", insured: null, accounts: ["email", "device", "banking", "warn"], contacts: { network: on(today), bank: on(today) } };

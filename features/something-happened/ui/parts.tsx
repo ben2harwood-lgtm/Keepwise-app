@@ -4,9 +4,9 @@ import React, { Children, cloneElement, isValidElement, useEffect, useId, useRef
 import { validDay } from "../../../contracts/primitives";
 import { CalendarReminderButton } from "../../calendar-reminders/ui/button";
 import { longDay } from "../logic/days";
-import { makeContact, MAX_REF, refProblem, type CheckIn, type Contact } from "../logic/shared";
+import { bringBack, makeContact, MAX_REF, refProblem, type CheckIn, type Contact } from "../logic/shared";
 import { BULLYING_HELP } from "../../../lib/safety/picture-help";
-import { CHECK_IN_TITLES, NEW, REF_WORDS } from "../words";
+import { APPROVED, CHECK_IN_TITLES, NEW, REF_WORDS } from "../words";
 import { BULLYING } from "../words-bullying";
 import { PICTURE } from "../words-picture";
 import { HOME_LINES, SHARED } from "../words-shared";
@@ -216,9 +216,14 @@ export function DontPay({ line }: { line: string }) {
   return <P className={styles.warning}>{line} <a href="/emergency#child-threatened">{BULLYING_HELP.BLACKMAIL.link}</a></P>;
 }
 
-/** Another person's calls and dates don't belong in this record. Shown once there are any to mix up. */
-export function OtherPerson({ contacts }: { contacts: Partial<Record<string, Contact>> }) {
-  return Object.keys(contacts).length > 0 ? <P>{NEW.otherPerson}</P> : null;
+/** Beside the question about who it happened to, once another person's plan has been set aside. */
+export function OtherPerson<R extends Parameters<typeof bringBack>[0]>({ record, change }: { record: R; change: (next: Partial<R>) => void }) {
+  if (!record.before.length) return null;
+  const back = bringBack(record);
+  return <div className={styles.warning}>
+    <P role="status">{NEW.otherPerson}</P>
+    {back && <button type="button" className="button button-secondary" onClick={() => change(back)}>{NEW.wrongPerson}</button>}
+  </div>;
 }
 
 /** Calls made before something new was reported. A wrong tap can move one here, so the newest can be put back. */
@@ -231,6 +236,15 @@ export function Earlier({ calls, onSame }: { calls: readonly Contact[]; onSame: 
       <P><button type="button" className="button button-secondary" onClick={onSame}>My last call already covered this</button></P>
     </>}
   </>;
+}
+
+/** A child who may hurt themselves comes before every question, so this stays on show whichever step is open. */
+export function Hurting() {
+  return <div className={`${styles.warning} ${styles.stack}`}>
+    <P><strong>{BULLYING.hurting}</strong></P>
+    <P><strong>{APPROVED.lifeAtRisk}</strong></P>
+    <P>{APPROVED.crisis}</P>
+  </div>;
 }
 
 /** Straight to the blackmail help, never by way of a question. */

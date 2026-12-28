@@ -101,25 +101,26 @@ const order = ({ id, on }: Next) => `${PRESSING.includes(id) ? 0 : WAITING.inclu
 /** One thing to do now, with everything else that is open beside it. Waiting only comes first once nothing else can be done today. */
 export function nextAction(record: PathRecord, today: string): Next {
   // Some scams in Northern Ireland need the police straight away, so reporting is never hidden behind anything else.
-  const report: Next[] = record.contacts.report ? [] : [{ id: "report", step: "report", on: null }];
+  const report: Next[] = record.contacts.report || record.noReport ? [] : [{ id: "report", step: "report", on: null }];
   const lead = (first: Next, ...then: Next[]): Next => then.length ? { ...first, then } : first;
   if (!record.contacts.bank && !record.noBank) return lead({ id: "bank", step: "bank", on: null }, ...report);
   const money = record.settled || record.noBank ? [] : [claimNext(record, today), complaintNext(record, today)]
     .filter((step) => step !== null).sort((a, b) => order(a).localeCompare(order(b)));
   const pressing = money.filter(({ id }) => PRESSING.includes(id));
-  // Any other day that is on its way stays in sight beside whatever comes first.
-  const dated = money.filter(({ id, on }) => !PRESSING.includes(id) && on !== null);
-  // A scammer may still have a way in, so this comes even before a passed date. The date is shown beside it.
-  if (record.secure.length < SECURE.length) return lead({ id: "secure", step: "secure", on: null }, ...pressing, ...report, ...dated);
-  if (pressing.length) return lead(pressing[0], ...pressing.slice(1), ...report, ...dated);
-  if (record.keep.length < KEEP.length) return lead({ id: "keep", step: "keep", on: null }, ...report, ...dated);
-  if (report.length) return lead(report[0], ...dated);
-
+  // Whatever else is open stays in sight beside whatever comes first. How the money was paid sets the bank's deadline, so that is never hidden.
+  const others = money.filter(({ id, on }) => !PRESSING.includes(id) && (on !== null || !WAITING.includes(id)));
   const checkIn = CHECK_INS.find((id) => !record.checkIns.includes(id));
   const check: Next | null = checkIn ? { id: "check-in", step: "after", on: checkInDate(record, checkIn) } : null;
   const checkDue = check !== null && check.on !== null && check.on <= today;
+  const due = checkDue ? [check] : [];
+  // A scammer may still have a way in, so this comes even before a passed date. The date is shown beside it.
+  if (record.secure.length < SECURE.length) return lead({ id: "secure", step: "secure", on: null }, ...pressing, ...report, ...others, ...due);
+  if (pressing.length) return lead(pressing[0], ...pressing.slice(1), ...report, ...others, ...due);
+  if (record.keep.length < KEEP.length) return lead({ id: "keep", step: "keep", on: null }, ...report, ...others, ...due);
+  if (report.length) return lead(report[0], ...others, ...due);
+
   const [first, ...rest] = money;
-  if (first && !WAITING.includes(first.id)) return lead(first, ...rest, ...(checkDue ? [check] : []));
+  if (first && !WAITING.includes(first.id)) return lead(first, ...rest, ...due);
   if (check && (!first || checkDue || (check.on && (!first.on || check.on < first.on)))) return lead(check, ...money.filter(({ on }) => on));
   return first ? lead(first, ...rest) : check ?? { id: "finished", step: "after", on: null };
 }
@@ -129,7 +130,7 @@ export function stepDone(record: PathRecord, step: StepId): boolean {
     case "bank": return record.contacts.bank !== undefined || record.noBank;
     case "secure": return record.secure.length === SECURE.length;
     case "keep": return record.keep.length === KEEP.length;
-    case "report": return record.contacts.report !== undefined;
+    case "report": return record.contacts.report !== undefined || record.noReport;
     case "chase": return record.outcome === "refunded" || record.settled || record.noBank;
     case "after": return record.checkIns.length === CHECK_INS.length;
   }

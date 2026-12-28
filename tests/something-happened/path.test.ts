@@ -16,7 +16,7 @@ import { phone } from "../../features/something-happened/ui/phone";
 import { picture } from "../../features/something-happened/ui/picture";
 import { spending } from "../../features/something-happened/ui/spending";
 import { Path } from "../../features/something-happened/ui/frame";
-import { makeContact, refProblem } from "../../features/something-happened/logic/shared";
+import { bringBack, makeContact, refProblem } from "../../features/something-happened/logic/shared";
 import { HELP_PAGE_LINES } from "../../lib/safety/help-page-lines";
 import { BULLYING_HELP, PICTURE_HELP, pictureHelpHeld } from "../../lib/safety/picture-help";
 import { APPROVED } from "../../features/something-happened/words";
@@ -96,12 +96,12 @@ describe("what to do next", () => {
     const loose: PathRecord = { ...waiting, secure: [], keep: [], contacts: { bank: called } };
     expect(id(loose, "2027-01-18")).toBe("secure");
     // Reporting is never hidden either, because some scams in Northern Ireland need the police straight away.
-    expect(nextAction(loose, "2027-01-18").then).toEqual([{ id: "report", step: "report", on: null }, { id: "wait-bank", step: "chase", on: "2027-01-18" }]);
+    expect(nextAction(loose, "2027-01-18").then).toMatchObject([{ id: "report" }, { id: "wait-bank", on: "2027-01-18" }, { id: "check-in", on: "2027-01-18" }]);
     // A way in for the scammer comes first, with the passed date shown beside it.
-    expect(nextAction(loose, "2027-01-19")).toMatchObject({ id: "secure", then: [{ id: "chase-bank", on: "2027-01-18" }, { id: "report" }] });
+    expect(nextAction(loose, "2027-01-19")).toMatchObject({ id: "secure", then: [{ id: "chase-bank", on: "2027-01-18" }, { id: "report" }, { id: "check-in" }] });
     const secured: PathRecord = { ...loose, secure: waiting.secure };
     expect(id(secured, "2027-01-19")).toBe("chase-bank");
-    expect(nextAction(secured, "2027-01-19").then).toEqual([{ id: "report", step: "report", on: null }]);
+    expect(nextAction(secured, "2027-01-19").then).toMatchObject([{ id: "report" }, { id: "check-in", on: "2027-01-18" }]);
     expect(nextAction({ ...emptyRecord }, "2027-01-19").then).toEqual([{ id: "report", step: "report", on: null }]);
     expect(id({ ...secured, outcome: "refused", finalOn: "2027-01-20", contacts: { bank: called, complaint: called } }, "2027-07-19")).toBe("ombudsman");
   });
@@ -207,9 +207,38 @@ describe("what to do next", () => {
     expect(changed(cash, { payment: "transfer" }).noBank).toBe(false);
     const back: PathRecord = { ...waiting, outcome: "refunded", settled: true, paused: true, promisedOn: "2027-01-15" };
     expect(changed(back, { payment: "card" })).toMatchObject({ outcome: null, settled: false, paused: false, promisedOn: null, contacts: back.contacts });
-    expect(changed(back, { who: "me" })).toMatchObject({ secure: [], checkIns: [], settled: false, contacts: back.contacts });
     // The same rules hold for a copy that was kept before.
     expect(parseRecord({ ...cash, payment: "transfer" })?.noBank).toBe(false);
+  });
+  it("starts a plan of its own for a different person, and loses nothing of the first", () => {
+    const theirs = changed(waiting, { who: "me" });
+    expect(theirs).toEqual({ ...emptyRecord, who: "me", before: [waiting] });
+    expect(id(theirs, "2027-01-11")).toBe("bank");
+    expect(parseRecord(JSON.parse(JSON.stringify(theirs)))).toEqual(theirs);
+    // Going back finds each one as it was left.
+    const mine = changed(theirs, { contacts: { bank: { on: "2027-01-12", ref: "ME 1" } } });
+    const back = changed(mine, { who: "child" });
+    expect(back).toMatchObject({ ...waiting, before: [{ who: "me", contacts: { bank: { ref: "ME 1" } } }] });
+    expect(changed(back, { who: "me" }).contacts.bank?.ref).toBe("ME 1");
+    // A wrong tap at the start can be put right, but never over calls already made for this one.
+    expect(changed(theirs, bringBack(theirs)!)).toEqual({ ...waiting, who: "me" });
+    expect(bringBack(mine)).toBeNull();
+    // Nothing is set aside when there is nothing to set aside.
+    expect(changed({ ...emptyRecord, startedOn: "2027-01-11", who: "me" }, { who: "child" }).before).toEqual([]);
+    expect(parseRecord({ ...waiting, before: [{ ...waiting, before: [waiting] }] })).toBeNull();
+    expect(parseRecord({ ...waiting, before: ["x"] })).toBeNull();
+  });
+  it("never hides the question that sets the bank's deadline, or a check-in, behind ordinary steps", () => {
+    const fresh: PathRecord = { ...emptyRecord, contacts: { bank: called } };
+    const beside = (record: PathRecord, day = "2027-01-11") => nextAction(record, day).then?.map((step) => step.id);
+    expect(beside(fresh)).toContain("payment");
+    expect(beside({ ...fresh, secure: firstDay.secure })).toContain("payment");
+    expect(id({ ...fresh, secure: firstDay.secure, keep: firstDay.keep }, "2027-01-11")).toBe("report");
+    expect(beside({ ...fresh, secure: firstDay.secure, keep: firstDay.keep })).toEqual(["payment", "check-in"]);
+    expect(beside({ ...fresh, payment: "card", outcome: "refused" })).toContain("complain");
+    // Someone who isn't recording a report isn't left on that step.
+    expect(id({ ...fresh, secure: firstDay.secure, keep: firstDay.keep, noReport: true }, "2027-01-11")).toBe("payment");
+    expect(stepDone({ ...emptyRecord, noReport: true }, "report")).toBe(true);
   });
   it("opens later check-ins, and the money part, when something they rest on changes", () => {
     const done: PathRecord = { ...waiting, checkIns: ["today", "week", "month"], settled: true };
@@ -346,7 +375,7 @@ describe("wording", () => {
       const html = shown(picture, { kind, pressure: "yes" });
       expect(html).toContain('href="tel:999"');
       expect(html).toContain('href="tel:101"');
-      inOrder(text(html), SHARED.meeting, "Call 999", "Call 101", SHARED.beforeCeop, SHARED.notTwice);
+      inOrder(text(html), SHARED.meeting, SHARED.police999, "Call 101", SHARED.beforeCeop, SHARED.notTwice);
     }
   });
   it("warns about a partner before the bank and before anything is changed, wherever money may be watched", () => {
@@ -366,6 +395,9 @@ describe("wording", () => {
     inOrder(at(shown(account, { money: "yes" }), "account-money"), "Could the person who got into", SHARED.watched, APPROVED.callBank, "I've called the bank");
     inOrder(at(shown(phone), "phone-money"), SHARED.phoneBank, "Was a physical bank card");
     inOrder(at(shown(phone, { kind: "stolen" }), "phone-report"), SHARED.theft, SHARED.theftLater, "Is it insured?");
+  });
+  it("keeps help for a child who may hurt themselves in sight before the first question", () => {
+    for (const html of [shown(bullying, {}), shown(picture, {})]) inOrder(text(html), SHARED.urgent, bullyingWords.BULLYING.hurting, APPROVED.lifeAtRisk, APPROVED.crisis, "Do this next");
   });
   it("asks about danger first in both paths about a child, and opens at that question", () => {
     for (const [plan, id] of [[picture, "picture-what"], [bullying, "bullying-crime"]] as const) {
