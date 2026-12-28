@@ -1,0 +1,28 @@
+{
+  "id": "ai-character-reading-mode",
+  "version": 1,
+  "status": "draft",
+  "url": "https://support.character.ai/hc/en-us/articles/51795669396763-What-is-Reading-Mode",
+  "supportingSection": "People verified as under 18 can browse content but chat isn't available.",
+  "claims": [
+    "ai-apps-compared"
+  ],
+  "consulted": "2026-12-26",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-09",
+  "review": null,
+  "contentHash": "111fd8c740ebbdc3413b28e27a19d94ed63673941832461bafde08774f5cdc6f",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

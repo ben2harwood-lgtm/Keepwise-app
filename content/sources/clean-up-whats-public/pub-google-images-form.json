@@ -1,0 +1,28 @@
+{
+  "id": "pub-google-images-form",
+  "version": 1,
+  "status": "draft",
+  "url": "https://support.google.com/websearch/contact/content_removal_form",
+  "supportingSection": "Someone asking for another person must have their permission or authority.",
+  "claims": [
+    "clean-up-whats-public"
+  ],
+  "consulted": "2026-12-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-09",
+  "review": null,
+  "contentHash": "8b0bbf8036fe7ea1a5b51c266cc17955e0f1c5082b6d087b1877ff7bb6d5cf64",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

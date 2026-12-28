@@ -1,0 +1,28 @@
+{
+  "id": "mon-apple-ask-to-buy",
+  "version": 1,
+  "status": "draft",
+  "url": "https://support.apple.com/en-gb/105055",
+  "supportingSection": "A parent approves downloads, including a shared app downloaded again, but not a child's own purchase downloaded again, updates or codes.",
+  "claims": [
+    "monitoring-apps"
+  ],
+  "consulted": "2026-12-26",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-09",
+  "review": null,
+  "contentHash": "21e67411259eb89bafc92b8520b13e91a3081347a8e09bc8dd701a4766df0adc",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

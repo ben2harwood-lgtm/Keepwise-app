@@ -1,0 +1,28 @@
+{
+  "id": "mon-qustodio-ios-calls",
+  "version": 1,
+  "status": "draft",
+  "url": "https://help.qustodio.com/hc/en-us/articles/4986837688465-How-do-I-set-up-calls-messages-monitoring-for-iOS-devices",
+  "supportingSection": "Shows sent and received texts and iMessages; needs the paid plan and a Windows or Mac computer; updates hourly on the same Wi-Fi while the computer app runs.",
+  "claims": [
+    "monitoring-apps"
+  ],
+  "consulted": "2026-12-26",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-09",
+  "review": null,
+  "contentHash": "78ad1ece9e0367ad28f802b52620bf159a80a0c5fe9067d85ab79129a6421a82",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}
