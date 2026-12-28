@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { SignOutState, StillSignedIn, saysStillSignedIn, type SignOut } from "./ClearSavedChoices";
 import { CheckedAdult } from "./AdultPage";
 import { answersPress, ASK_MS, beginLeaving, CHECK_MS, beginSignOut, beginSignOutEverywhere, inTime, lockBrowser, openBrowser, OWNER_KEY, PENDING_KEY, PENDING_MS, pressRefused, signedOutHere, signOutClears, type CheckSession, type Choice } from "../../lib/household/browser-privacy";
-import { serverTimeKnown, trustServerTime } from "../../lib/household/server-day";
+import { trustServerTime } from "../../lib/household/server-day";
 import { watchSession } from "../../lib/household/session-watch";
 import type { GateWords } from "../../lib/household/gate-words";
 
