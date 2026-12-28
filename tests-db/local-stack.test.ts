@@ -292,7 +292,7 @@ describe("sign-in by emailed link, against the stand-in", () => {
     const session = await signIn(newEmail());
     expect(await adultFor(session)).not.toBeNull();
     const response = await signOut(new NextRequest(`${APP}/auth/sign-out`, {
-      method: "POST", headers: { origin: APP, cookie: `${HERE.session}=${session}` },
+      method: "POST", body: new URLSearchParams({ owner: HERE.id }), headers: { origin: APP, cookie: `${HERE.session}=${session}` },
     }));
     expect(response.status).toBe(303);
     expect(setBy(response, "session")?.value).toBe("");
@@ -1091,7 +1091,7 @@ describe("KW-ERASE atomic account erasure", () => {
     const pendingCallback = await openCallback(new NextRequest(pendingLink.link, { headers: { cookie: pendingLink.browserCookie } }));
     expect(pendingCallback.headers.get("location")).toBe(`${APP}/account/delete?state=retry`);
     expect(pendingCallback.cookies.get("kw_erasure_retry")?.value).toMatch(/^[a-f0-9]{64}$/);
-    expect(setBy(pendingCallback, "session")?.value).toBe("");
+    expect(setBy(pendingCallback, "session")).toBeUndefined(); // The request carried no sign-in, so there is none to end or start.
     // The verified sign-in rebinds the pending job to the receipt it just issued (the job was created with an
     // arbitrary hash above, standing in for a lost cookie or a rotated server key).
     const { finishErasure, receiptHash } = await import("../lib/account-erasure");

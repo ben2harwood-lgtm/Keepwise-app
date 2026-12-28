@@ -21,6 +21,7 @@ import { createHmac } from "node:crypto";
 import * as database from "../../lib/db";
 import * as provider from "../../lib/notices/provider";
 import { POST as runScheduledNotices } from "../../app/api/ops/notices/route";
+import { POST as oneClick } from "../../app/api/notices/unsubscribe/route";
 import { POST as receiveEvent } from "../../app/api/notices/events/route";
 
 const SECRET = "s".repeat(40);
@@ -138,6 +139,33 @@ describe("unsubscribe links", () => {
     expect(readUnsubscribe({ u: USER.replace("0b", "0c"), k: "radar", t: q.get("t") }, env)).toBeNull();
     expect(readUnsubscribe({ u: USER, k: "renewal_late", t: q.get("t") }, env)).toBeNull();
     expect(unsubscribeToken(USER, "radar", { NOTICES_TOKEN_SECRET: "short" })).toBeNull();
+  });
+});
+
+describe("one-click unsubscribe", () => {
+  // RFC 8058 lets a mail app send the same field either way.
+  const link = () => `https://keepwise.uk/api/notices/unsubscribe?${unsubscribeQuery(USER, "radar", { NOTICES_TOKEN_SECRET: SECRET })}`;
+  const press = (body: BodyInit, url = link(), headers?: HeadersInit) => oneClick(new Request(url, { method: "POST", body, headers }));
+  const fields = (value = "One-Click") => { const form = new FormData(); form.set("List-Unsubscribe", value); return form; };
+  let calls: ReturnType<typeof vi.fn>;
+  beforeEach(() => {
+    vi.stubEnv("NOTICES_TOKEN_SECRET", SECRET);
+    calls = vi.fn(async () => ({ data: true, error: null }));
+    vi.spyOn(database, "getDb").mockReturnValue({ rpc: calls } as never);
+  });
+  afterEach(() => { vi.unstubAllEnvs(); vi.restoreAllMocks(); });
+  it("accepts the field as multipart and as a plain form", async () => {
+    expect((await press(fields())).status).toBe(200);
+    expect((await press(new URLSearchParams({ "List-Unsubscribe": "One-Click" }))).status).toBe(200);
+    expect(calls).toHaveBeenCalledTimes(2);
+  });
+  it("still needs the signed link and the right field, and refuses a large or broken body", async () => {
+    expect((await press(fields(), link().slice(0, -3) + "zzz")).status).toBe(400);
+    expect((await press(fields("Something else"))).status).toBe(400);
+    const large = fields(); large.set("padding", "x".repeat(200_000));
+    expect((await press(large)).status).toBe(400);
+    expect((await press("nonsense", link(), { "content-type": "multipart/form-data; boundary=x" })).status).toBe(400);
+    expect(calls).not.toHaveBeenCalled();
   });
 });
 

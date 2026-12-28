@@ -108,6 +108,7 @@ beforeEach(() => {
   sharing.sharingState.mockResolvedValue("private");
   sharing.sharingHint.mockReturnValue(null);
   vi.stubGlobal("fetch", network);
+  vi.stubGlobal("navigator", { locks: { request: async (_name: string, options: unknown, work?: () => unknown) => await (work ?? options as () => unknown)() } });
   vi.stubGlobal("window", Object.assign(new EventTarget(), { localStorage: storage, fetch: network }));
   Object.defineProperty(window, "sessionStorage", { get: session });
   const backup = emptyBackup(schema);
@@ -556,6 +557,81 @@ describe("Astra R40 (28 Dec): restores and downloads in the real controls", () =
     window.dispatchEvent(new Event("storage"));
     await pending;
     expect(screen().html).toContain("No lessons marked complete in this browser.");
+  });
+});
+
+describe("Astra Q17 (28 Dec): nothing saved or shared meanwhile is replaced or cleared", () => {
+  const fileOf = (backup: unknown) => new File([JSON.stringify(backup)], "household-choices.json");
+  const lesson = () => { const saved = JSON.parse(bytes.get(MEMBER_KEY)!); saved.lessons[schema.lessonKeys[1]] = day; bytes.set(MEMBER_KEY, JSON.stringify(saved)); return bytes.get(MEMBER_KEY); };
+
+  it("J01-1: recovery from one damaged record never overwrites a newer change in another", async () => {
+    const file = fileOf(readBackup(schema));
+    bytes.set(MEMBER_KEY, "{not-valid-json");
+    hooks.slots = []; screen();
+    await screen().restore(file);
+    bytes.set(MEMBER_SLICES_KEY, '{"newer":"elsewhere"}');
+    const before = new Map(bytes);
+    await screen().click("Replace saved choices");
+    expect(bytes).toEqual(before);
+  });
+
+  it("J01-1: a browser without Web Locks replaces nothing, but can still fill an empty one", async () => {
+    const saved = readBackup(schema);
+    vi.stubGlobal("navigator", {});
+    const before = new Map(bytes);
+    await screen().restore(fileOf(emptyBackup(schema)));
+    await screen().click("Replace saved choices");
+    expect(bytes).toEqual(before);
+    expect(screen().status).toContain("Could not restore the file.");
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "restore-old-browser");
+    await screen().click("Replace saved choices");
+    vi.unstubAllEnvs();
+    expect(screen().status).toContain("This browser is too old to do that safely.");
+    // Clearing on purpose still works, and then there is nothing to lose.
+    await screen().click("Cancel restore");
+    screen().click(all);
+    await screen().click("Confirm clear everything");
+    await screen().restore(fileOf(saved));
+    await screen().click("Replace saved choices");
+    expect(readBackup(schema).member).toEqual(saved.member);
+  });
+
+  it("J01-2: a restore or clear stops when sharing starts while it waits", async () => {
+    let during = () => {};
+    vi.stubGlobal("navigator", { locks: { request: async (name: string, options: unknown, work?: () => unknown) => { if (name === "keepwise-household") during(); return await (work ?? options as () => unknown)(); } } });
+    await screen().restore(fileOf(emptyBackup(schema)));
+    const kept = bytes.get(MEMBER_KEY);
+    during = () => { bytes.set("keepwise:sync-here:v1", '{"state":"starting","at":1}'); };
+    await screen().click("Replace saved choices");
+    expect(bytes.get(MEMBER_KEY)).toBe(kept);
+    expect(screen().status).toContain("nothing was replaced");
+    bytes.delete("keepwise:sync-here:v1");
+    screen().click(all);
+    await screen().click("Confirm clear everything");
+    expect(bytes.get(MEMBER_KEY)).toBe(kept);
+    expect(screen().status).toContain("Nothing was cleared.");
+  });
+
+  it("J01-3: a clear never deletes what was saved after its dialog opened, and asks again", async () => {
+    screen().click(all);
+    const newer = lesson();
+    await screen().click("Confirm clear everything");
+    expect(bytes.get(MEMBER_KEY)).toBe(newer);
+    expect(sharing.markClearedHere).not.toHaveBeenCalled();
+    expect(screen().html).toContain("Nothing was changed.");
+    expect(screen().html).toContain("Download first");
+    // Seen now, so a fresh Confirm goes ahead.
+    await screen().click("Confirm clear everything");
+    expect(readBackup(schema)).toEqual(emptyBackup(schema));
+  });
+
+  it("J01-3: nor what was saved while the clear waited its turn", async () => {
+    let newer: string | undefined;
+    vi.stubGlobal("navigator", { locks: { request: async (name: string, options: unknown, work?: () => unknown) => { if (name === "keepwise-household") newer ??= lesson(); return await (work ?? options as () => unknown)(); } } });
+    screen().click(all);
+    await screen().click("Confirm clear everything");
+    expect(bytes.get(MEMBER_KEY)).toBe(newer);
+    expect(screen().html).toContain("Nothing was changed.");
   });
 });
 

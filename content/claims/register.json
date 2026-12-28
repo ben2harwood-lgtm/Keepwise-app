@@ -52552,6 +52552,42 @@
       "withdrawWhen": "How /plan sends a tab without answers to the questions changes."
     },
     {
+      "id": "CLM-400-107",
+      "wording": "Nothing was replaced. This browser is too old to do that safely. Update it, or restore your file in a newer browser.",
+      "sources": ["components/MemberHousehold.tsx"],
+      "surfaces": ["/library/household"],
+      "kind": "boundary",
+      "evidence": "components/MemberHousehold.tsx applyBackup: a browser without Web Locks can't hold back a save in another tab, so a file never replaces saved choices there. A browser with no choices still takes it. Astra Q17 J01-1 (28 Dec). Group restore-old-browser; closed, the existing line shows. tests/household/member-household.test.tsx.",
+      "scope": "Member household page, restore result.",
+      "owner": "KW-352/restore-old-browser",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-400-108",
+      "wording": "Nothing was cleared, because something was saved here after you opened this. Download a new copy if you want to keep it, then confirm again.",
+      "sources": ["components/MemberHousehold.tsx"],
+      "surfaces": ["/library/household"],
+      "kind": "privacy",
+      "evidence": "components/MemberHousehold.tsx clear: what is saved is noted when the dialog opens and compared in the step that deletes. If it differs, nothing is deleted and the dialog stays open. Astra Q17 J01-3 (28 Dec). Group clear-changed; closed, \"Nothing was changed.\" shows. tests/household/member-household.test.tsx.",
+      "scope": "Member household page, clear dialog.",
+      "owner": "KW-352/clear-changed",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-400-109",
+      "wording": "You can clear this site’s data in your browser settings. That removes everything KeepWise has saved in this browser profile, including anything saved before signing in or by someone else who uses it. Save a copy of anything you or they still need first.",
+      "sources": ["lib/deletion-copies.ts"],
+      "surfaces": ["/account/delete"],
+      "kind": "privacy",
+      "evidence": "Clearing site data removes localStorage and IndexedDB for the whole site in that browser profile, whoever saved them. Astra Q13 J01-15 (28 Dec). Until approved, CLM-8733's line shows.",
+      "scope": "The page after an account is deleted. The rest of the paragraph is CLM-8733.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
       "id": "CLM-415-002",
       "wording": "Does the data protection law stop me taking photographs of my children at school?",
       "sources": [

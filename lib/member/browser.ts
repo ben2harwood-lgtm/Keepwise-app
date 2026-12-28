@@ -56,9 +56,23 @@ function backupFor(member: MemberState, schema: MemberSchema): MemberBackup {
 export function readBackup(schema: MemberSchema): MemberBackup {
   return backupFor(readMember(schema), schema);
 }
-/** What is saved in this browser right now, as one string to compare (Astra A08 J06-2). Unreadable is its own value. */
+const UNREADABLE = "unreadable";
+/**
+ * What is saved in this browser right now, as one string to compare (Astra A08 J06-2). It holds each record exactly as
+ * stored, so a change to one shows even while another is damaged (Q17 J01-1). A bare "unreadable" means the browser
+ * won't give up the records at all, so nothing can be compared.
+ */
 export function savedState(schema: MemberSchema): string {
-  try { return JSON.stringify(readBackup(schema)); } catch { return "unreadable"; }
+  let records: string;
+  try { records = JSON.stringify([MEMBER_KEY, MEMBER_SLICES_KEY, STORAGE_KEY, PROGRESS_KEY].map((key) => window.localStorage.getItem(key))); }
+  catch { return UNREADABLE; }
+  try { return JSON.stringify([readBackup(schema), records]); } catch { return `${UNREADABLE} ${records}`; }
+}
+/** Whether savedState found something it couldn't read. */
+export const isUnreadable = (state: string): boolean => state.startsWith(UNREADABLE);
+/** There are no choices here, so a restore replaces nothing. Records that can't be read count as choices. */
+export function nothingSaved(schema: MemberSchema): boolean {
+  try { return JSON.stringify(readBackup(schema)) === JSON.stringify(emptyBackup(schema)); } catch { return false; }
 }
 type StorageEntry = readonly [key: string, value: string | null];
 function memberEntries(member: MemberState): StorageEntry[] {
@@ -111,9 +125,13 @@ export function restoreBackup(backup: MemberBackup, schema: MemberSchema, { clea
     throw new Error("Invalid backup account");
   }
   // What the adult confirmed is checked in the same step that writes, with nothing awaited between the check and the
-  // write (Astra R40 J01-1). "unreadable" matches only "unreadable": the household page passes it only after its
-  // preview has said the saved choices could not be read, as an explicit recovery.
-  if (expected !== undefined && savedState(schema) !== expected) throw new SavedChoicesChanged();
+  // write (Astra R40 J01-1). An unreadable state matches only the same damaged records: the household page passes it
+  // only after its preview has said the saved choices could not be read, as an explicit recovery.
+  if (expected !== undefined) {
+    const now = savedState(schema);
+    if (now !== expected) throw new SavedChoicesChanged();
+    if (now === UNREADABLE) throw new Error("Could not read saved choices");
+  }
   // When the browser won't say what first-phone answers are kept, nothing changes (Astra roll-6 J01-2).
   const stored = storedAnswers();
   // Nor when a removal couldn't be confirmed: what is there may be another tab's healthy answers (Q18 J01-2).
