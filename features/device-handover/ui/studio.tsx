@@ -4,6 +4,7 @@ import React, { useMemo, useState } from "react";
 import { formatDay } from "../../../lib/first-phone/assemble";
 import { todayLocal } from "../../../lib/first-phone/progress";
 import { useMember } from "../../../lib/member/browser";
+import { FIRST_HOUR_LINES } from "../../../lib/safety/help-page-lines";
 import type { MemberSchema } from "../../../lib/member/types";
 import { ResultCard, type ResultObservation } from "../../_kit/result";
 import { sliceReaders } from "../../_shell/generated-state";
@@ -26,6 +27,11 @@ const unknownDevice = "The device, its settings, its accounts and the owner’s 
 function MakerHelp({ kind, device }: Pick<HandoverState, "kind" | "device">) {
   const { ownerOnly, detail, links } = makerGuidance(kind, device);
   const content = <>
+    {/* Shared words item 1, word for word, before the erase and account-removal guidance. */}
+    {ownerOnly && <>
+      <p><strong>{FIRST_HOUR_LINES.WATCHED}</strong></p>
+      <p>{FIRST_HOUR_LINES.ABUSE_LINES}</p>
+    </>}
     <p>{detail}</p>
     <ul>
       {links.map(({ id, label, href, consultedOn }) => <li key={id}>

@@ -1,0 +1,29 @@
+{
+  "id": "browser-check-cloudflare-ios",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "ios-app-families",
+    "ios-wifi-dns-scope"
+  ],
+  "url": "https://developers.cloudflare.com/1.1.1.1/setup/ios/",
+  "supportingSection": "iPhone and iPad: in the 1.1.1.1: Faster Internet app, tap the menu button, select Advanced then Connection options, and under DNS settings choose a 1.1.1.1 for Families option. Manual DNS configuration only applies to the Wi-Fi network you are connected to and doesn't work on mobile data.",
+  "consulted": "2026-12-28",
+  "sourceUpdated": "2026-05-01",
+  "applicability": [
+    {
+      "platform": "ios",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-03-28",
+  "review": null,
+  "contentHash": "8a21197593a3a25d7127a706f995588c6446b3bfc6594e3861782194f0d5fab1",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Provider documentation. Original paraphrase only."
+}

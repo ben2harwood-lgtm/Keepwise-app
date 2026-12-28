@@ -11,11 +11,16 @@ import {
   PROBE_BASES, browserImageLoader, freshToken, parseReference, runBrowserCheck, serverReference, type ProbeBase,
 } from "@/features/browser-check/logic/probe";
 import { REFERENCE_FRESH_MS, REFERENCE_MAX_BYTES, REFERENCE_RETRY_MS, createReferenceCheck, looksLikeSvg } from "@/features/browser-check/logic/reference";
-import { PROBE_BUDGET } from "@/features/browser-check/logic/sites";
+import { ACTIVE_CATEGORIES, ADULT_FILTER_TEST_ENABLED, CATEGORIES, PROBE_BUDGET } from "@/features/browser-check/logic/sites";
 import { manifest } from "@/features/browser-check/manifest";
 import BrowserCheckScreen from "@/features/browser-check/ui";
-import { comparisonText, headlines, nextSteps } from "@/features/browser-check/ui/copy";
+import { GET as referenceGet } from "@/app/api/set-up-check/reference/route";
+import { referenceOpen } from "@/features/browser-check/gate";
+import { comparisonText, headlines, nextSteps, runSummary } from "@/features/browser-check/ui/copy";
 import { ROUTER_STEP_IDS } from "@/features/browser-check/ui/setup-steps";
+
+/** The adult-content test switched on, so its logic stays tested while ADULT_FILTER_TEST_ENABLED is false. */
+const BOTH = CATEGORIES;
 
 const loaded: Attempt = { result: "loaded", ms: 120 };
 const blockedFast: Attempt = { result: "failed", ms: 15 };
@@ -60,7 +65,7 @@ describe("browser set-up check: reading one test site", () => {
 
   it("reads one load and one failure as reached (often a second DNS address that doesn't filter)", () => {
     expect(classifySite(observe({ malware: [loaded, blockedFast] }), "malware")).toEqual({ outcome: "reached", reason: "reached-once" });
-    expect(classifyRun(observe({ malware: [blockedFast, loaded] }), "cloudflare-family").headline).toBe("expected-block-absent");
+    expect(classifyRun(observe({ malware: [blockedFast, loaded] }), "cloudflare-family", BOTH).headline).toBe("expected-block-absent");
   });
 
   it("uses a tight fast-failure limit", () => {
@@ -76,28 +81,28 @@ describe("browser set-up check: reading one test site", () => {
 
 describe("browser set-up check: the headline", () => {
   it("needs every expected block for 'Block observed'", () => {
-    expect(classifyRun(observe(), "cloudflare-family").headline).toBe("block-observed");
-    expect(classifyRun(observe({ adult: [loaded, loaded] }), "cloudflare-security").headline).toBe("block-observed");
+    expect(classifyRun(observe(), "cloudflare-family", BOTH).headline).toBe("block-observed");
+    expect(classifyRun(observe({ adult: [loaded, loaded] }), "cloudflare-security", BOTH).headline).toBe("block-observed");
   });
 
   it("calls a reached site the filter should block 'Expected block absent', even if another site couldn't be read", () => {
-    expect(classifyRun(observe({ adult: [loaded, loaded] }), "cloudflare-family").headline).toBe("expected-block-absent");
-    expect(classifyRun(observe({ malware: [loaded, loaded], adult: [timedOut, timedOut] }), "cloudflare-family").headline)
+    expect(classifyRun(observe({ adult: [loaded, loaded] }), "cloudflare-family", BOTH).headline).toBe("expected-block-absent");
+    expect(classifyRun(observe({ malware: [loaded, loaded], adult: [timedOut, timedOut] }), "cloudflare-family", BOTH).headline)
       .toBe("expected-block-absent");
   });
 
   it("says 'Couldn't verify' when an expected block can't be read", () => {
-    expect(classifyRun(observe({ adult: [timedOut, timedOut] }), "cloudflare-family").headline).toBe("could-not-verify");
+    expect(classifyRun(observe({ adult: [timedOut, timedOut] }), "cloudflare-family", BOTH).headline).toBe("could-not-verify");
   });
 
   it("ignores sites the chosen filter doesn't block", () => {
-    expect(classifyRun(observe({ adult: [timedOut, timedOut] }), "cloudflare-security").headline).toBe("block-observed");
+    expect(classifyRun(observe({ adult: [timedOut, timedOut] }), "cloudflare-security", BOTH).headline).toBe("block-observed");
   });
 
   it("makes no 'expected' claim for another or unknown filter", () => {
-    expect(classifyRun(observe({ malware: [loaded, loaded], adult: [loaded, loaded] }), "other").headline).toBe("no-block-observed");
-    expect(classifyRun(observe({ malware: [loaded, loaded] }), "other").headline).toBe("block-observed");
-    expect(classifyRun(observe({ malware: [loaded, loaded], adult: [timedOut, timedOut] }), "other").headline).toBe("could-not-verify");
+    expect(classifyRun(observe({ malware: [loaded, loaded], adult: [loaded, loaded] }), "other", BOTH).headline).toBe("no-block-observed");
+    expect(classifyRun(observe({ malware: [loaded, loaded] }), "other", BOTH).headline).toBe("block-observed");
+    expect(classifyRun(observe({ malware: [loaded, loaded], adult: [timedOut, timedOut] }), "other", BOTH).headline).toBe("could-not-verify");
   });
 });
 
@@ -109,24 +114,24 @@ describe("what to do next", () => {
   it("names only the sites actually blocked", () => {
     const partial = observe({ adult: [loaded, loaded] });
     for (const expectation of ["cloudflare-security", "other"] as const) {
-      const steps = nextSteps(classifyRun(partial, expectation)).join(" ");
-      expect(steps).toContain("Blocked in this browser on this network: Cloudflare's malware test site.");
-      expect(steps).toContain("Cloudflare's adult-content test site loaded, so it isn't blocked here");
+      const steps = nextSteps(classifyRun(partial, expectation, BOTH)).join(" ");
+      expect(steps).toContain("Blocked in this browser on this network: Cloudflare’s malware test site.");
+      expect(steps).toContain("Cloudflare’s adult-content test site loaded, so it isn’t blocked here");
       expect(steps).not.toMatch(/filtered for the test sites/);
     }
-    expect(nextSteps(classifyRun(partial, "cloudflare-security")).join(" ")).toContain("a malware-only filter isn't meant to block it");
-    expect(nextSteps(classifyRun(observe(), "cloudflare-family"))[0])
-      .toBe("Blocked in this browser on this network: Cloudflare's malware test site and Cloudflare's adult-content test site.");
+    expect(nextSteps(classifyRun(partial, "cloudflare-security", BOTH)).join(" ")).toContain("a malware-only filter isn’t meant to block it");
+    expect(nextSteps(classifyRun(observe(), "cloudflare-family", BOTH))[0])
+      .toBe("Blocked in this browser on this network: Cloudflare’s malware test site and Cloudflare’s adult-content test site.");
   });
 
   it("keeps an unread site's reason next to a block", () => {
-    const steps = nextSteps(classifyRun(observe({ adult: [timedOut, timedOut] }), "cloudflare-security")).join(" ");
-    expect(steps).toContain("Cloudflare's adult-content test site: The load didn't finish in time");
+    const steps = nextSteps(classifyRun(observe({ adult: [timedOut, timedOut] }), "cloudflare-security", BOTH)).join(" ");
+    expect(steps).toContain("Cloudflare’s adult-content test site: The load didn’t finish in time");
   });
 
   it("says which site was blocked when an expected block is absent", () => {
-    expect(nextSteps(classifyRun(observe({ adult: [loaded, loaded] }), "cloudflare-family"))[0])
-      .toBe("Blocked here: Cloudflare's malware test site. Not blocked: Cloudflare's adult-content test site.");
+    expect(nextSteps(classifyRun(observe({ adult: [loaded, loaded] }), "cloudflare-family", BOTH))[0])
+      .toBe("Blocked here: Cloudflare’s malware test site. Not blocked: Cloudflare’s adult-content test site.");
   });
 });
 
@@ -153,16 +158,16 @@ describe("home network check", () => {
       run("mobile-data", "2026-12-07T10:05:00Z", "reached", "reached"),
       run("other-wifi", "2026-12-07T11:00:00Z", "blocked"),
     ];
-    expect(compareNetworks(runs)).toMatchObject({ kind: "home-only", category: "adult" });
+    expect(compareNetworks(runs, BOTH)).toMatchObject({ kind: "home-only", category: "adult" });
   });
 
   it("never lets one site's result stand for the other", () => {
     const runs = [run("home-wifi", "2026-12-07T10:00:00Z", "reached", "blocked"), run("mobile-data", "2026-12-07T10:05:00Z", "reached", "reached")];
-    const result = compareNetworks(runs);
+    const result = compareNetworks(runs, BOTH);
     expect(result).toMatchObject({ kind: "neither", category: "malware", otherCategory: { category: "adult", kind: "home-only" } });
     const text = comparisonText(result);
-    expect(text.title).toBe("Cloudflare's malware test site: not blocked on either network");
-    expect(text.body).toContain("Cloudflare's adult-content test site gave a different result: blocked on home Wi-Fi only.");
+    expect(text.title).toBe("Cloudflare’s malware test site: not blocked on either network");
+    expect(text.body).toContain("Cloudflare’s adult-content test site gave a different result: blocked on home Wi-Fi only.");
   });
 
   it("asks for a rerun when neither site was read clearly on both", () => {
@@ -181,7 +186,7 @@ describe("home network check", () => {
     for (const kind of ["both-filtered", "home-only", "mobile-only"] as const) {
       const text = comparisonText({ kind, category: "malware", otherCategory: null, home: run("home-wifi", "2026-12-07T10:00:00Z", "blocked"), mobile: run("mobile-data", "2026-12-07T10:00:00Z", "blocked") });
       expect(text.body).toMatch(/probably/);
-      expect(text.title).toMatch(/^Cloudflare's malware test site: /);
+      expect(text.title).toMatch(/^Cloudflare’s malware test site: /);
       expect(`${text.title} ${text.body}`).not.toMatch(/\b(safe|protected|guarantee|verified|confirmed)\b/i);
     }
   });
@@ -189,12 +194,12 @@ describe("home network check", () => {
 
 describe("results kept in this browser", () => {
   it("keeps only outcomes, the adult's network label, a coarse browser name and the time", () => {
-    const saved = savedRun(classifyRun(observe(), "cloudflare-family"), "home-wifi", "Chrome", new Date("2026-12-07T10:00:00Z"));
+    const saved = savedRun(classifyRun(observe(), "cloudflare-family", BOTH), "home-wifi", "Chrome", new Date("2026-12-07T10:00:00Z"));
     expect(saved).toEqual({
       at: "2026-12-07T10:00:00.000Z", network: "home-wifi", browser: "Chrome", expectation: "cloudflare-family",
       headline: "block-observed", sites: { malware: "blocked", adult: "blocked" },
     });
-    expect(parseHistory(JSON.stringify([saved]))).toEqual([saved]);
+    expect(parseHistory(JSON.stringify([saved]), BOTH)).toEqual([saved]);
   });
 
   it("drops malformed or unexpected entries and never throws", () => {
@@ -202,9 +207,9 @@ describe("results kept in this browser", () => {
     expect(parseHistory("not json")).toEqual([]);
     expect(parseHistory(null)).toEqual([]);
     expect(parseHistory(JSON.stringify({ a: 1 }))).toEqual([]);
-    expect(parseHistory(JSON.stringify([good, { ...good, browser: "Chrome 131 on Pixel 9" }, { ...good, network: "BT-Hub-1234" }, { ...good, sites: { malware: "blocked" } }, { ...good, at: "7 Dec 2026" }])))
+    expect(parseHistory(JSON.stringify([good, { ...good, browser: "Chrome 131 on Pixel 9" }, { ...good, network: "BT-Hub-1234" }, { ...good, sites: { malware: "blocked" } }, { ...good, at: "7 Dec 2026" }]), BOTH))
       .toEqual([good]);
-    const extra = parseHistory(JSON.stringify([{ ...good, ssid: "Smith family", sites: { ...good.sites, note: "x" } }]));
+    const extra = parseHistory(JSON.stringify([{ ...good, ssid: "Smith family", sites: { ...good.sites, note: "x" } }]), BOTH);
     expect(extra).toEqual([good]);
     expect(Object.keys(extra[0])).not.toContain("ssid");
     expect(parseHistory("x".repeat(20_001))).toEqual([]);
@@ -245,6 +250,7 @@ describe("running the check", () => {
       reference: async () => ({ malware: "up", adult: "up" }),
       online: () => true,
       token: "abc123",
+      categories: BOTH,
     });
     expect(urls.slice(0, 2)).toEqual(["/icon.svg?kw=abc123-c0", "https://upload.wikimedia.org/wikipedia/commons/8/84/Example.svg?kw=abc123-o0"]);
     expect(urls.slice(-2)).toEqual(["/icon.svg?kw=abc123-c1", "https://upload.wikimedia.org/wikipedia/commons/8/84/Example.svg?kw=abc123-o1"]);
@@ -254,7 +260,7 @@ describe("running the check", () => {
       "https://malware.testcategory.com/static/gateway-logo.svg?kw=abc123-1",
     ]);
     expect(urls.filter((url) => url.startsWith("https://nudity.testcategory.com/"))).toHaveLength(2);
-    expect(classifyRun(observations, "cloudflare-family").headline).toBe("block-observed");
+    expect(classifyRun(observations, "cloudflare-family", BOTH).headline).toBe("block-observed");
   });
 
   it("makes a random 16-character token", () => {
@@ -326,9 +332,11 @@ describe("loading one image in the browser", () => {
     expect([...PROBE_BASES].sort()).toEqual([
       "/icon.svg",
       "https://malware.testcategory.com/static/gateway-logo.svg",
-      "https://nudity.testcategory.com/static/gateway-logo.svg",
       "https://upload.wikimedia.org/wikipedia/commons/8/84/Example.svg",
     ]);
+    // Switched off (Ben's decision pending): the adult-content test site can't be loaded, even if asked for.
+    await expect(browserImageLoader()("https://nudity.testcategory.com/static/gateway-logo.svg", "t", 1_000)).rejects.toThrow(/fixed images/);
+    expect(made).toHaveLength(0);
   });
 
   it("reports a failure with its time", async () => {
@@ -354,7 +362,7 @@ describe("server reference", () => {
     let now = 0;
     let adultUp = false;
     const fetcher = vi.fn(async (url: string) => url.includes("malware") || adultUp ? svgResponse() : new Response("gone", { status: 503 }));
-    const reference = createReferenceCheck(fetcher as unknown as typeof fetch, () => now);
+    const reference = createReferenceCheck(fetcher as unknown as typeof fetch, () => now, BOTH);
     expect(await reference()).toEqual({ malware: "up", adult: "down" });
     now = REFERENCE_RETRY_MS;
     await reference();
@@ -375,7 +383,7 @@ describe("server reference", () => {
 
   it("shares one refresh between callers who arrive together", async () => {
     const fetcher = vi.fn(async () => svgResponse());
-    const reference = createReferenceCheck(fetcher as unknown as typeof fetch);
+    const reference = createReferenceCheck(fetcher as unknown as typeof fetch, Date.now, BOTH);
     const answers = await Promise.all(Array.from({ length: 25 }, () => reference()));
     expect(fetcher).toHaveBeenCalledTimes(2);
     expect(new Set(answers.map((answer) => JSON.stringify(answer)))).toEqual(new Set(['{"malware":"up","adult":"up"}']));
@@ -388,7 +396,7 @@ describe("server reference", () => {
     ["a body larger than the logo could be", () => new Response(`<svg>${"x".repeat(REFERENCE_MAX_BYTES)}</svg>`, { headers: { "content-type": "image/svg+xml" } })],
     ["a redirect", () => new Response(null, { status: 302, headers: { location: "https://example.com/" } })],
   ])("never reports %s as up", async (_name, make) => {
-    const reference = createReferenceCheck((async () => make()) as unknown as typeof fetch);
+    const reference = createReferenceCheck((async () => make()) as unknown as typeof fetch, Date.now, BOTH);
     expect(await reference()).toEqual({ malware: "down", adult: "down" });
   });
 
@@ -418,7 +426,7 @@ describe("server reference", () => {
 
   it("only ever fetches the two published test images, without following redirects", async () => {
     const fetcher = vi.fn(async () => svgResponse());
-    await createReferenceCheck(fetcher as unknown as typeof fetch)();
+    await createReferenceCheck(fetcher as unknown as typeof fetch, Date.now, BOTH)();
     expect(fetcher.mock.calls.map((call) => (call as unknown[])[0]).sort()).toEqual([
       "https://malware.testcategory.com/static/gateway-logo.svg",
       "https://nudity.testcategory.com/static/gateway-logo.svg",
@@ -438,14 +446,86 @@ describe("browser set-up check screen", () => {
   it("explains what is loaded before anything runs, and uses the agreed result words", () => {
     const html = renderToStaticMarkup(<BrowserCheckScreen />);
     expect(html).toContain("Start the set-up check");
-    expect(html).toContain("Cloudflare and Wikimedia see your connection&#x27;s address");
+    expect(html).toContain("Cloudflare and Wikimedia see your connection’s address");
     expect(html).toContain("Nothing about your household is sent");
     expect(html).toContain("Home network check");
     expect(html).toContain("Set the filter up");
     expect(html).not.toMatch(/\b(safe|protected|guarantee[ds]?|verified)\b/i);
     expect(Object.values(headlines)).toEqual([
       "Block observed in this browser on this network", "Expected block absent",
-      "No block observed for Cloudflare's test sites", "Couldn't verify",
+      "No block observed for Cloudflare’s test site", "Couldn’t verify",
     ]);
+  });
+});
+
+describe("the adult-content filter test stays off until Ben decides", () => {
+  it("is switched off", () => {
+    expect(ADULT_FILTER_TEST_ENABLED).toBe(false);
+    expect(ACTIVE_CATEGORIES).toEqual(["malware"]);
+  });
+
+  it("never loads the adult-content test site in a run", async () => {
+    const urls: string[] = [];
+    const observations = await runBrowserCheck({
+      pause: async () => undefined,
+      load: async (base, query) => { urls.push(`${base}?kw=${query}`); return base.includes("testcategory") ? blockedFast : loaded; },
+      reference: async () => ({ malware: "up", adult: "unknown" }),
+      online: () => true,
+      token: "t",
+    });
+    expect(urls.some((url) => url.includes("nudity"))).toBe(false);
+    expect(observations.sites.adult).toEqual([]);
+    const decision = classifyRun(observations, "cloudflare-family");
+    expect(decision).toMatchObject({ headline: "block-observed", sites: { adult: { outcome: "not-checked" } } });
+    expect(nextSteps(decision).join(" ")).not.toMatch(/adult/i);
+    const saved = savedRun(decision, "home-wifi", "Safari", new Date("2026-12-28T10:00:00Z"));
+    expect(parseHistory(JSON.stringify([saved]))).toEqual([saved]);
+  });
+
+  it("never has KeepWise's server fetch it", async () => {
+    const fetcher = vi.fn(async () => svgResponse());
+    expect(await createReferenceCheck(fetcher as unknown as typeof fetch)()).toEqual({ malware: "up", adult: "unknown" });
+    expect(fetcher.mock.calls.map((call) => (call as unknown[])[0])).toEqual(["https://malware.testcategory.com/static/gateway-logo.svg"]);
+  });
+
+  it("never names it on the page or in the limits", () => {
+    const html = renderToStaticMarkup(<BrowserCheckScreen />);
+    expect(html).not.toMatch(/adult-content test|nudity|one for adult content/i);
+    expect(`${manifest.jobToBeDone} ${manifest.limitations.join(" ")}`).not.toMatch(/adult-content test|test sites/);
+    expect(html).toContain("It never asks a child to visit or test anything.");
+    expect(html).toContain("The images load in the background and are never shown.");
+    expect(html).toContain("the filter and network you chose");
+  });
+
+  it("hides an older run's adult-test result and works its headline out again", () => {
+    const old: SavedRun = { at: "2026-12-07T10:00:00.000Z", network: "home-wifi", browser: "Safari", expectation: "cloudflare-family",
+      headline: "expected-block-absent", sites: { malware: "blocked", adult: "reached" } };
+    expect(parseHistory(JSON.stringify([old]))).toEqual([{ ...old, headline: "block-observed", sites: { malware: "blocked", adult: "not-checked" } }]);
+    const other = { ...old, expectation: "other" as const, headline: "block-observed" as const, sites: { malware: "reached", adult: "blocked" } as const };
+    expect(parseHistory(JSON.stringify([other]))[0]).toMatchObject({ headline: "no-block-observed", sites: { adult: "not-checked" } });
+    const runs = [run("home-wifi", "2026-12-07T10:00:00Z", "could-not-verify", "blocked"), run("mobile-data", "2026-12-07T10:05:00Z", "reached", "reached")];
+    expect(compareNetworks(runs)).toEqual({ kind: "needs-clear-result", category: "malware" });
+    const both = [run("home-wifi", "2026-12-07T10:00:00Z", "reached", "blocked"), run("mobile-data", "2026-12-07T10:05:00Z", "reached", "reached")];
+    expect(compareNetworks(both)).toMatchObject({ kind: "neither", category: "malware", otherCategory: null });
+    expect(runSummary(parseHistory(JSON.stringify([old]))[0])).not.toMatch(/adult|Expected block absent/i);
+  });
+
+  it("doesn't compare networks on a site no run loaded", () => {
+    const runs = [run("home-wifi", "2026-12-28T10:00:00Z", "could-not-verify", "not-checked"), run("mobile-data", "2026-12-28T10:05:00Z", "blocked", "not-checked")];
+    expect(compareNetworks(runs)).toEqual({ kind: "needs-clear-result", category: "malware" });
+  });
+});
+
+describe("the server reference route", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("is closed while the tool is dark, and open only in all-routes preview", async () => {
+    expect(manifest.release).toBe("dark");
+    expect(referenceOpen(false)).toBe(false);
+    expect(referenceOpen(true)).toBe(true);
+    vi.stubEnv("LAUNCH_ALL", "");
+    const response = await referenceGet();
+    expect(response.status).toBe(404);
+    expect(response.headers.get("Cache-Control")).toBe("no-store");
   });
 });

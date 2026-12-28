@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useState } from "react";
 import type { MemberSchema } from "../../../lib/member/types";
 import { useMember } from "../../../lib/member/browser";
+import { formatDay } from "../../../lib/first-phone/assemble";
+import { FIRST_HOUR_LINES } from "../../../lib/safety/help-page-lines";
 import { accessChoices, breachChoices, setupChoices, sources, type PracticeChoice } from "../preview";
 import { emptyReadiness, readSlice, readinessChecks, storageOptions, type Readiness } from "../state";
 import styles from "./account-guidance.module.css";
@@ -13,7 +15,7 @@ const slug = "account-guidance";
 function SourceLink({ source }: { source: { label: string; url: string; consulted: string } }) {
   return <p>
     <a href={source.url} rel="noreferrer" referrerPolicy="no-referrer">{source.label}</a>
-    {" · Source checked "}<time dateTime={source.consulted}>{source.consulted}</time>
+    {" · Source checked "}<time dateTime={source.consulted}>{formatDay(source.consulted)}</time>
   </p>;
 }
 
@@ -87,6 +89,11 @@ function ReadinessPlanner({ schema }: { schema: MemberSchema }) {
 export function AccountGuidance({ schema }: { schema: MemberSchema }) {
   return <div>
     <p>Use the examples to practise. Work on real accounts only with the account holder’s consent and through the provider’s own controls.</p>
+    {/* Shared words item 1, word for word, before any password, recovery or connected-app step. */}
+    <section aria-label="Before you change anything">
+      <p><strong>{FIRST_HOUR_LINES.WATCHED}</strong></p>
+      <p>{FIRST_HOUR_LINES.ABUSE_LINES}</p>
+    </section>
     <section aria-labelledby="breach-heading">
       <h2 id="breach-heading">Breach notice practice</h2>
       <p>A notice describes possible exposure. It does not establish that anyone signed in.</p>

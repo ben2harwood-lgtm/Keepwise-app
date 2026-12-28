@@ -1,4 +1,7 @@
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import ContinuityPackScreen from "../../../features/continuity-pack/ui";
 import { parseCapabilityManifest } from "../../../contracts/capability";
 import { parseSourceRecord } from "../../../contracts/source";
 import source from "../../../content/sources/contact-move/h13-google-recovery-phone.json";
@@ -7,7 +10,11 @@ import { manifest as moveManifest } from "../../../features/contact-move/manifes
 import { changeTrack, moveGap, moveText, nextStep } from "../../../features/contact-move/plan";
 import { emptyMove, emptyTrack, readSlice, STEPS } from "../../../features/contact-move/state";
 import { manifest as packManifest } from "../../../features/continuity-pack/manifest";
-import { canRehearse, packText } from "../../../features/continuity-pack/pack";
+import {
+  authorityGap, canRehearse, DEATH_AND_INCAPACITY_SCENARIOS_ENABLED, GOV_UK, packText, SCENARIOS, scenarioIds,
+} from "../../../features/continuity-pack/pack";
+import lpa from "../../../content/sources/continuity-pack/continuity-govuk-lasting-power-of-attorney.json";
+import afterDeath from "../../../content/sources/continuity-pack/continuity-govuk-when-someone-dies.json";
 import type { RecoveryMap } from "../../../features/recovery-map/state";
 import { parseBackupFile } from "../../../lib/member/state";
 import type { MemberSchema } from "../../../lib/member/types";
@@ -103,7 +110,7 @@ describe("continuity pack", () => {
     expect(lackOfConsent).not.toContain("Marked complete");
     for (const scenario of ["incapacity", "death"] as const) {
       const output = packText(day, scenario, [...chosen], true, "device-routine", true);
-      expect(output).toContain("Authority is unresolved");
+      expect(output).toContain("The drill is paused.");
       expect(output).toContain("Drill completion remains open");
       expect(output).not.toContain("Marked complete");
     }
@@ -114,7 +121,8 @@ describe("continuity pack", () => {
     expect(output).toContain(day);
     expect(output).toContain("Find the offline study activity");
     expect(output).not.toContain("Find the tablet routine");
-    expect(output).toContain("grants no account access");
+    expect(output).toContain("gives no account access");
+    expect(output).toContain("Created in this browser on");
   });
 
   it("registers only draft, dark previews and a source with pending human review", () => {
@@ -123,5 +131,34 @@ describe("continuity pack", () => {
     expect(parseCapabilityManifest(moveManifest)).toMatchObject({ release: "dark", reviewStatus: "withdrawn" });
     expect(parseSourceRecord(source)).toMatchObject({ status: "draft", review: null });
     expect(moveManifest.sourceIds).toContain(source.id);
+  });
+
+  it("keeps the illness and death examples off until Ben decides", () => {
+    expect(DEATH_AND_INCAPACITY_SCENARIOS_ENABLED).toBe(false);
+    expect(scenarioIds).toEqual(["away"]);
+    expect(Object.keys(SCENARIOS)).toEqual(["away"]);
+    const output = packText(day, "away", ["device-routine"], true, "device-routine", true);
+    expect(output).not.toMatch(/died|death|unable to act|incapacity/i);
+  });
+
+  it("says nothing about waiting for agreement before a card is chosen", () => {
+    expect(authorityGap("away", false, [])).toBeNull();
+    expect(authorityGap("away", false, ["device-routine"])).toContain("waiting for the other adult");
+  });
+
+  it("cites the GOV.UK pages it points to", () => {
+    for (const record of [lpa, afterDeath]) expect(parseSourceRecord(record)).toMatchObject({ status: "draft", review: null });
+    expect(packManifest.sourceIds).toEqual([GOV_UK.attorney.id]);
+    expect([lpa.url, afterDeath.url]).toEqual([GOV_UK.attorney.url, GOV_UK.death.url]);
+    expect(packManifest.dependencies).toEqual([]);
+  });
+
+  it("opens without the orphan waiting line or any illness or death wording", () => {
+    const html = renderToStaticMarkup(<ContinuityPackScreen />);
+    expect(html).not.toContain("waiting for the other adult");
+    expect(html).not.toMatch(/died|death|unable to act/i);
+    expect(html).toContain("is not legal authority");
+    expect(html).toContain("https://www.gov.uk/power-of-attorney");
+    expect(html).not.toContain("style=");
   });
 });

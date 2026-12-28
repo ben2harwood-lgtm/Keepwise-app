@@ -16,7 +16,8 @@ const preview = process.env.KEEPWISE_PREVIEW ?? "";
 const browserCheckImages = [
   "https://upload.wikimedia.org/wikipedia/commons/8/84/Example.svg",
   "https://malware.testcategory.com/static/gateway-logo.svg",
-  "https://nudity.testcategory.com/static/gateway-logo.svg",
+  // The adult-content test image (https://nudity.testcategory.com/static/gateway-logo.svg) is left out while
+  // ADULT_FILTER_TEST_ENABLED (features/browser-check/logic/sites.ts) is false: Ben hasn't decided on it.
 ];
 
 /** Site-wide hardening headers (red-team B1). Pages are statically rendered, so a per-request nonce is not

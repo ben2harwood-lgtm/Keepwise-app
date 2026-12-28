@@ -9,10 +9,10 @@ import {
 } from "../logic/history";
 import { browserImageLoader, freshToken, runBrowserCheck, serverReference } from "../logic/probe";
 import {
-  CATEGORIES, EXPECTATIONS, NETWORKS, SETUP_SOURCE, SOURCES_LAST_CHECKED, type Expectation, type NetworkLabel,
+  ADULT_FILTER_TEST_ENABLED, CATEGORIES, EXPECTATIONS, NETWORKS, SOURCES, SOURCES_LAST_CHECKED, type Expectation, type NetworkLabel,
 } from "../logic/sites";
 import {
-  CHECK_NAME, comparisonText, dated, headlines, networkPhrase, nextSteps, runSummary, siteObservation, unknownText,
+  CHECK_NAME, comparisonText, dated, day, examinedText, headlines, nextSteps, runSummary, siteObservation, unknownText,
 } from "./copy";
 import { PHONE_STEPS, ROUTER_STEPS, ROUTER_STEP_IDS, ROUTER_UNDO } from "./setup-steps";
 import styles from "./check.module.css";
@@ -110,15 +110,14 @@ export default function BrowserCheckScreen() {
     <div className={styles.check}>
       {screen.step === "choose" && <section aria-labelledby={headingId} className={styles.section}>
         <h2 id={headingId} tabIndex={-1}>Check a family filter in this browser</h2>
-        <p>
-          This set-up check sees whether a family filter blocks Cloudflare&apos;s published test sites in this browser,
-          on the network you&apos;re using now. It changes no settings.
-        </p>
-        <p>
-          Starting it loads a small image from two Cloudflare test sites (one for malware, one for adult content), one
-          from Wikimedia Commons and one from KeepWise. Like any website, Cloudflare and Wikimedia see your
-          connection&apos;s address. Nothing about your household is sent. The results stay in this browser.
-        </p>
+        {ADULT_FILTER_TEST_ENABLED
+          ? <p>{"This set-up check sees whether a family filter blocks Cloudflare’s published test sites in this browser, on the network you’re using now. It changes no settings."}</p>
+          : <p>{"This set-up check sees whether a family filter blocks Cloudflare’s published malware test site in this browser, on the network you’re using now. It changes no settings."}</p>}
+        {ADULT_FILTER_TEST_ENABLED
+          ? <p>{"When you press Start, this browser loads a small image from two Cloudflare test sites (one for malware, one for adult content), one from Wikimedia Commons and one from KeepWise. It also asks KeepWise’s server whether it can reach the test sites right now."}</p>
+          : <p>{"When you press Start, this browser loads a small image from Cloudflare’s malware test site, one from Wikimedia Commons and one from KeepWise. It also asks KeepWise’s server whether it can reach the test site right now."}</p>}
+        <p>{"The images load in the background and are never shown. Like any website, Cloudflare and Wikimedia see your connection’s address. Nothing about your household is sent."}</p>
+        <p>{"An adult runs this check. It never asks a child to visit or test anything."}</p>
         <form id={formId} className={styles.section} onSubmit={(event) => { event.preventDefault(); void start(); }}>
           <fieldset className={styles.choices}>
             <legend>Which filter did you set up?</legend>
@@ -140,7 +139,7 @@ export default function BrowserCheckScreen() {
 
       {screen.step === "running" && <section aria-labelledby={headingId} className={styles.section}>
         <h2 id={headingId} tabIndex={-1}>Checking</h2>
-        <p role="status">Loading the test images. This can take up to about 30 seconds.</p>
+        <p role="status">{"Loading the test images. This can take up to about 35 seconds."}</p>
       </section>}
 
       {screen.step === "result" && <CheckResult
@@ -152,13 +151,11 @@ export default function BrowserCheckScreen() {
 
       <section className={styles.section} aria-labelledby={`${formId}-home`}>
         <h2 id={`${formId}-home`}>Home network check</h2>
-        <p>
-          Run the set-up check once on home Wi-Fi and once on mobile data, in this browser on the same phone. Comparing
-          the two suggests whether the filter sits on your router or on this device.
-        </p>
+        <p>{"Run the set-up check once on home Wi-Fi and once on mobile data, in this browser on the same phone. Comparing the two suggests whether the filter sits on your router or on this device."}</p>
         <h3>{comparison.title}</h3>
         <p>{comparison.body}</p>
-        <p>This is an inference from two runs in this browser. It doesn&apos;t read your router or phone settings.</p>
+        <p>{"This is an inference from two runs in this browser. It doesn’t read your router or phone settings."}</p>
+        <p>{"This browser keeps your last 10 results (the filter and network you chose, the browser’s name, the time and what was seen) and the router steps you tick, until you clear them. They aren’t in your household backup and aren’t shared. Anyone who uses this browser profile can see them."}</p>
         {(history.length > 0 || Object.keys(marks).length > 0) && <>
           <h3>Kept in this browser</h3>
           <ul className={styles.list}>
@@ -187,12 +184,15 @@ export default function BrowserCheckScreen() {
             </li>)}
           </ol>
           <p>{ROUTER_UNDO}</p>
-          <h3>On a phone (also filters on mobile data, for apps that use the phone&apos;s DNS)</h3>
+          <h3>{"On a phone (also filters on mobile data, for apps that use the phone’s DNS)"}</h3>
           {PHONE_STEPS.map((step) => <p key={step.id}><strong>{step.title}.</strong> {step.text}</p>)}
-          <p>
-            Source: <a href={SETUP_SOURCE.url}>Cloudflare&apos;s 1.1.1.1 set-up guide</a>. Last checked{" "}
-            <time dateTime={SOURCES_LAST_CHECKED}>7 December 2026</time>.
-          </p>
+          <h3>Sources</h3>
+          <ul className={styles.list}>
+            {Object.values(SOURCES).map((source) => <li key={source.id}>
+              <a href={source.url} rel="noreferrer">{source.label}</a>
+            </li>)}
+          </ul>
+          <p>Last checked <time dateTime={SOURCES_LAST_CHECKED}>{day(SOURCES_LAST_CHECKED)}</time>.</p>
         </div>
       </details>
     </div>
@@ -214,12 +214,12 @@ function CheckResult({ decision, run, headingId, onAgain }: {
     <ResultCard
       headingId={headingId}
       title={headlines[decision.headline]}
-      examined={`Cloudflare's malware and adult-content test sites, loaded by ${run.browser} on ${networkPhrase[run.network]}, ${dated(run.at)}. Filter you said you set up: ${EXPECTATIONS[decision.expectation].label}.`}
+      examined={examinedText(run.browser, run.network, run.at, EXPECTATIONS[decision.expectation].label)}
       observations={observations}
       unknown={unknownText}
       next={<ul className={styles.list}>{steps.map((step) => <li key={step}>{step}</li>)}</ul>}
       repeat="Run the check again on another network or in another browser to compare."
-      actions={<button type="button" onClick={onAgain}>Run the check again</button>}
+      actions={<button className={styles.control} type="button" onClick={onAgain}>Run the check again</button>}
     />
   );
 }

@@ -1,0 +1,31 @@
+{
+  "id": "continuity-govuk-lasting-power-of-attorney",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "lpa-is-legal-authority"
+  ],
+  "url": "https://www.gov.uk/power-of-attorney",
+  "supportingSection": "A lasting power of attorney is a legal document that lets the donor appoint one or more people to help make decisions or make decisions on their behalf, for example after an accident or illness. Two types: health and welfare, and property and financial affairs. It must be registered with the Office of the Public Guardian. Legally binding only in England and Wales.",
+  "consulted": "2026-12-28",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "England and Wales only. Scotland and Northern Ireland have separate arrangements."
+      ]
+    }
+  ],
+  "reviewBy": "2027-03-28",
+  "review": null,
+  "contentHash": "ba5ebf7777508757e5b1b4b58d34c06954090b4d2fb4004b96e184f5a6301a0f",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official guidance. Original paraphrase only."
+}
