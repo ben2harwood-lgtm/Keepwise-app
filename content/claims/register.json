@@ -111073,25 +111073,6 @@
       ]
     },
     {
-      "id": "CLM-8458",
-      "wording": "Money or bank details",
-      "sources": [
-        "components/course/help.tsx"
-      ],
-      "surfaces": [
-        "/course/the-voice-and-the-ask",
-        "/course/the-voice-and-the-ask/paper",
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
-      "kind": "boundary",
-      "evidence": "Astra advice review round 5 (20 Dec 2026). Withdrawn 20 Dec 2026: the wording was replaced in the Astra round 6 fixes, and the replacement is registered as a new pending line.",
-      "scope": "Course Help now section heading.",
-      "owner": "Team 8 Content",
-      "status": "withdrawn",
-      "withdrawWhen": "The wording, the source page or its advice changes."
-    },
-    {
       "id": "CLM-349-131",
       "wording": "Need a clue? Think about what a message wants you to do, and how fast.",
       "sources": [
