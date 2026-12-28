@@ -116,7 +116,7 @@ export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] 
   // Today links to #this-week and passes the step in this tab's memory, so no step or person reaches the address, history
   // or a copied link (Astra B05 J05-4). An older #step- address still opens its step.
   useEffect(() => {
-    const aimed = takeStepTarget();
+    const aimed = takeStepTarget(map);
     const hash = window.location.hash.slice(1);
     const id = aimed && hash === "this-week" ? stepId(aimed) : hash;
     if (!id.startsWith("step-") || (!aimed && openedHash === window.location.href)) return;
@@ -438,13 +438,13 @@ function ActionCard({ map, action, today, save }: ActionProps) {
     </div>
     <ActionState map={map} action={action} today={today} />
     <p style={{ margin: 0 }}>{action.why}</p>
-    {!withdrawn(action) && <ol className={styles.steps}>{action.steps.map((s) => <li key={s}>{s}</li>)}</ol>}
+    {!withdrawn(action) && action.steps.length > 0 && <ol className={styles.steps}>{action.steps.map((s) => <li key={s}>{s}</li>)}</ol>}
     {action.key.startsWith("agreement:") && <AgreementLines />}
     {action.key.startsWith("bedtime:") && <BedtimeRule map={map} action={action} save={save} />}
     {action.link && !withdrawn(action) && <p style={{ margin: 0 }}><a href={action.link.href}>{action.link.label}</a></p>}
     {action.programme && <p className={styles.noPrint} style={{ margin: 0 }}>
       {/* The person goes in this tab's memory, never the address (Astra R40 J01-6). */}
-      <NextLink href="/library/programmes" onClick={(e) => { if (sameTabClick(e)) aimAtPerson(action.people[0]); }}>Or follow it step by step in Programmes<span className="visually-hidden"> ({action.title})</span></NextLink>
+      <NextLink href="/library/programmes" onClick={(e) => { if (sameTabClick(e)) aimAtPerson(action.people[0], map); }}>Or follow it step by step in Programmes<span className="visually-hidden"> ({action.title})</span></NextLink>
     </p>}
     <div className={`${styles.row} ${styles.noPrint}`}>
       {owners(map).length > 0 && <OwnerSelect map={map} action={action} today={today} save={save} />}
@@ -583,7 +583,7 @@ export function PersonCard({ map, person, open, editing, onEdit, save, today, on
     <div className={`${styles.row} ${styles.noPrint}`}>
       <button type="button" className={`button button-secondary ${styles.button}`} aria-expanded={editing} onClick={onEdit}>{editing ? "Done editing" : viewing.me(person) ? "Edit your details" : `Edit ${label}`}</button>
       {!editing && <NextLink className={`${styles.small} ${styles.tapLink}`} href="/library/programmes"
-        onClick={(e) => { if (sameTabClick(e)) aimAtPerson(person.id); }}>
+        onClick={(e) => { if (sameTabClick(e)) aimAtPerson(person.id, map); }}>
         Start a programme{viewing.me(person) ? "" : <span className="visually-hidden"> for {label}</span>}
       </NextLink>}
       {editing && person.role !== "you" && !viewing.me(person) && !removing && <button type="button" ref={askButton} className={`button button-secondary ${styles.button}`}

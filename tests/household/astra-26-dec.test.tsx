@@ -50,7 +50,7 @@ describe("B01 J01-12, J01-13: What's due this week's calendar lines", () => {
   };
   it("says who may see the event before the download, and never 'nothing was sent anywhere'", () => {
     const open = due("dashboard,times,w3-due,calendar-words,notice");
-    expect(open).toContain("The event is called 'Household recheck' or 'Household review'. Anyone who can see your calendar may see the event and date.");
+    expect(open).toContain("The event title is 'Household recheck' or 'Household review'. The calendar file also contains the date and technical calendar details.");
     expect(open).not.toContain("says only");
   });
   it("gives the button its own result lines, with the date to add by hand when it fails", async () => {
@@ -137,7 +137,7 @@ describe("B05 J05-4: Today's step links keep the step out of the address", () =>
     const glance = readFileSync("components/household/HouseholdGlance.tsx", "utf8");
     expect(glance).not.toContain("stepId(");
     // Only a click that opens the link in this tab hands the step over (Astra R40 J01-7).
-    expect(glance).toContain('href={home + "#this-week"} onClick={(e) => { if (sameTabClick(e)) aimAtStep(a.key); }}');
+    expect(glance).toContain('href={home + "#this-week"} onClick={(e) => { if (sameTabClick(e)) aimAtStep(a.key, map); }}');
     aimAtStep("bedtime:p3");
     expect(takeStepTarget()).toBe("bedtime:p3");
     expect(takeStepTarget()).toBeNull();
@@ -189,5 +189,25 @@ describe("B34 J03-2, J03-3: saving inside the apps", () => {
     expect(native).not.toHaveBeenCalled();
     vi.stubGlobal("fetch", respond('{"purchases":[]}', "application/json"));
     expect(await saveFromUrl({ name: "account-purchases.json", type: "application/json", url: "/api/account/export" })).toBe("shared");
+  });
+});
+
+describe("Astra R58 J01-2, R59 J01-4 and J01-6 (28 Dec)", () => {
+  afterEach(() => { vi.unstubAllEnvs(); });
+  it("says Clear removes KeepWise choices only, once clear-scope opens", async () => {
+    const { CLEAR_SCOPE } = await import("../../components/MemberHousehold");
+    expect(CLEAR_SCOPE.title).toBe("Clear the KeepWise choices saved in this browser");
+    expect(CLEAR_SCOPE.not).toBe("This does not clear your browsing history or delete downloaded copies of your plan.");
+  });
+  it("gives the search box's privacy line only with typing-privacy open", async () => {
+    const { searchStatus, SEARCH_WORDS } = await import("../../features/library-search/ui/search");
+    expect(searchStatus(false, 0, false)).toBe(SEARCH_WORDS.local);
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "typing-privacy");
+    expect(searchStatus(false, 0, false)).toBe("Search the library without entering names or private details. Your browser or keyboard may process what you type. Clear your search when you finish.");
+  });
+  it("never says nothing was sent anywhere once calendar-words opens", async () => {
+    const { CALENDAR_DONE } = await import("../../features/calendar-reminders/ui/button");
+    expect(CALENDAR_DONE).not.toMatch(/Nothing was sent/);
+    expect(CALENDAR_DONE).toMatch(/may sync to other devices/);
   });
 });

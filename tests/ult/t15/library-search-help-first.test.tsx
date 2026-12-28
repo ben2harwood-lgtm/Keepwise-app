@@ -162,9 +162,10 @@ describe("help first by default", () => {
     expect(links("my husband controls my money")[0]).toBe("/emergency");
   });
 
-  it("puts a catch-all help word second in an ordinary search", () => {
+  it("puts Find official help once and last in an ordinary search, also with a catch-all help word (Astra Q18, J01-6)", () => {
     expect(links("homework help with ai")[0]).not.toBe("/emergency");
-    expect(links("homework help with ai")[1]).toBe("/emergency");
+    expect(links("homework help with ai").at(-1)).toBe("/emergency");
+    expect(links("homework help with ai").filter((href) => href === "/emergency")).toHaveLength(1);
     expect(links("help")[0]).toBe("/emergency");
   });
 

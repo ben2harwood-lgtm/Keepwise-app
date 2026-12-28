@@ -30030,7 +30030,7 @@
     },
     {
       "id": "CLM-422-306",
-      "wording": "The event is called ‘Household recheck’ or ‘Household review’. Anyone who can see your calendar may see the event and date.",
+      "wording": "The event title is ‘Household recheck’ or ‘Household review’. The calendar file also contains the date and technical calendar details.",
       "sources": [
         "components/household/LearnRow.tsx"
       ],
@@ -30038,7 +30038,7 @@
         "/library"
       ],
       "kind": "privacy",
-      "evidence": "components/household/LearnRow.tsx (CALENDAR_WORDS.note), before any calendar download in What's due this week. features/calendar-reminders/logic.ts writes only SUMMARY (Household recheck or Household review) and the date. Astra B01 J01-12 (26 Dec), Astra's words. Group calendar-words, which w3-due needs; closed, as before. tests/household/astra-26-dec.test.tsx.",
+      "evidence": "components/household/LearnRow.tsx (CALENDAR_WORDS.note), before any calendar download in What's due this week. features/calendar-reminders/logic.ts writes only SUMMARY (Household recheck or Household review) and the date. Astra B01 J01-12 (26 Dec); reworded to Astra R59 J01-5's words (28 Dec). Group calendar-words, which w3-due needs; closed, as before. tests/household/astra-26-dec.test.tsx.",
       "scope": "Member dashboard calendar buttons (/library). Adult-held; local plan dates only.",
       "owner": "KW-352/calendar-words",
       "status": "pending-ben",
@@ -30046,15 +30046,17 @@
     },
     {
       "id": "CLM-422-307",
-      "wording": "Your calendar file is ready. Open it in your calendar app and choose where to save the date.",
+      "wording": "Calendar file prepared. Your downloads may sync to other devices. Check who can see your calendar before opening or importing the file to add the date.",
       "sources": [
-        "components/household/LearnRow.tsx"
+        "components/household/LearnRow.tsx",
+        "features/calendar-reminders/ui/button.tsx"
       ],
       "surfaces": [
-        "/library"
+        "/library",
+        "/library/household"
       ],
       "kind": "boundary",
-      "evidence": "components/household/LearnRow.tsx (CALENDAR_WORDS.done), passed to features/calendar-reminders/ui/button.tsx, shown only when lib/files/output fileDone. Astra B01 J01-12 (26 Dec), Astra's words, in place of \"Nothing was sent anywhere\". Group calendar-words; closed, as before. tests/household/astra-26-dec.test.tsx.",
+      "evidence": "components/household/LearnRow.tsx (CALENDAR_WORDS.done), passed to features/calendar-reminders/ui/button.tsx, shown only when lib/files/output fileDone. Astra B01 J01-12 (26 Dec); reworded to Astra R59 J01-6's words (28 Dec), also as the shared default CALENDAR_DONE in button.tsx and household-home when the group is open. Group calendar-words; closed, as before. tests/household/astra-26-dec.test.tsx.",
       "scope": "Member dashboard calendar buttons (/library). Adult-held; local plan dates only.",
       "owner": "KW-352/calendar-words",
       "status": "pending-ben",
@@ -30177,7 +30179,7 @@
     },
     {
       "id": "CLM-422-315",
-      "wording": "Call 999 if anyone is in immediate danger, a crime is happening now, or someone is seriously hurt or dangerously ill. For other concerns about a child’s safety, don’t wait for a helpline to open. Call the police on 101, or contact children’s social services where the child lives. In Northern Ireland, that’s the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 wherever this sheet says 101.",
+      "wording": "If someone is seriously hurt or dangerously ill, call 999 now. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now. Don’t wait for a helpline to open. You can also contact children’s social services where the child lives. In Northern Ireland, that’s the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 wherever this sheet says 101.",
       "sources": [
         "components/household/CarerBrief.tsx"
       ],
@@ -31811,7 +31813,7 @@
     },
     {
       "id": "CLM-3985",
-      "wording": "Your practice conversations are saved for next time.",
+      "wording": "The conversation openings you picked are saved in this browser for next time.",
       "sources": [
         "lib/household/fold-words.ts"
       ],
@@ -31819,7 +31821,7 @@
         "/library/household"
       ],
       "kind": "privacy",
-      "evidence": "lib/household/fold-words.ts (PRACTICE_NONE, PRACTICE_SAVED, UPDATES_LINK), shown by components/MemberHousehold.tsx under Saved sheets and practice; tests/household/member-pending-wording.test.tsx",
+      "evidence": "lib/household/fold-words.ts (PRACTICE_NONE, PRACTICE_SAVED, UPDATES_LINK), shown by components/MemberHousehold.tsx under Saved sheets and practice; tests/household/member-pending-wording.test.tsx Astra roll-18 Q02 J01-1 (28 Dec), her words, in place of \"Your practice conversations are saved for next time.\": only the openings picked are kept, in this browser, not whole conversations (ICO guidance on explaining browser storage).",
       "scope": "Member household page (/library/household), Saved sheets and practice, near Keep a copy. Adult-held. Plain words in place of \"fictional openings\" and \"Match source consultations to your saved first-phone choices\", launch review 23 Dec. While household-page is closed, the earlier words stay.",
       "owner": "KW-352/household-page",
       "status": "pending-ben",
@@ -49998,7 +50000,7 @@
         "/library/household"
       ],
       "kind": "boundary",
-      "evidence": "\"Note which account ... devices sign in with\". Astra B38 J04-B15 proposed words, in place of \"Windows uses a Microsoft account.\" (Windows also supports local accounts). lib/household/plan.ts. Group plan-safety, closed: the plan reads exactly as before. tests/household/plan-safety.test.ts.",
+      "evidence": "\"Note which account ... devices sign in with\". Astra B38 J04-B15 proposed words, in place of \"Windows uses a Microsoft account.\" (Windows also supports local accounts). lib/household/plan.ts. Group plan-safety, closed: the plan reads exactly as before. tests/household/plan-safety.test.ts. Astra Q17 J01-9 (28 Dec): now the step on its own, with no Apple, Google or Microsoft account assumed (Apple and Google sign-in can be skipped at set-up; Windows has local accounts). Closed, the step list is empty and only the title shows.",
       "scope": "Member dashboard and household page, household plan steps. Fixed words only.",
       "owner": "KW-352/plan-safety",
       "status": "pending-ben",
@@ -50185,7 +50187,7 @@
         "/library/household"
       ],
       "kind": "boundary",
-      "evidence": "\"Check the home broadband router\". Astra R40 J01-14's words (BT, NSPCC: home broadband filters don't cover a phone on mobile data), in place of \"filters that cover every device at home\", then the line's existing second half. lib/household/plan-safety-copy.ts (router), lib/household/plan.ts. Group plan-safety; closed, as before. tests/household/plan-safety.test.ts.",
+      "evidence": "\"Check the home broadband router\". Astra R40 J01-14's words (BT, NSPCC: home broadband filters don't cover a phone on mobile data), in place of \"filters that cover every device at home\", then the line's existing second half. lib/household/plan-safety-copy.ts (router), lib/household/plan.ts. Group plan-safety; closed, as before. tests/household/plan-safety.test.ts. Astra Q17 J01-10 (28 Dec): closed, the reason is now only this line's last sentence, with no promise that filters cover every device.",
       "scope": "Member dashboard and household page, household plan steps. Fixed words only.",
       "owner": "KW-352/plan-safety",
       "status": "pending-ben",
@@ -50528,8 +50530,8 @@
     },
     {
       "id": "CLM-422-151",
-      "wording": "If anyone is in immediate danger or someone is threatening violence, call 999 now. Otherwise, if a call worries you, hang up.",
-      "lines": ["If anyone is in immediate danger or someone is threatening violence, call 999 now. Otherwise, if a call worries you, hang up.","Call the person on a number you already know."],
+      "wording": "If anyone is in immediate danger or someone is threatening violence, call 999 now. If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don't hand anything over. Otherwise, if a call worries you, hang up.",
+      "lines": ["If anyone is in immediate danger or someone is threatening violence, call 999 now. If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don't hand anything over. Otherwise, if a call worries you, hang up.","Call the person on a number you already know."],
       "sources": ["lib/free-tools/code-word-fixes.ts"],
       "surfaces": ["/code-word"],
       "kind": "boundary",
@@ -50667,10 +50669,10 @@
       "sources": ["lib/free-tools/code-word-fixes.ts"],
       "surfaces": ["/code-word"],
       "kind": "sources",
-      "evidence": "Astra R39 J01-5 (W6.14), her words exactly. They go further than shared-words.md part 3's separate Northern Ireland line (an emergency first, fraud happening now, recovering money already sent), so the shared line needs updating by the emergency thread. PSNI reporting fraud criteria. Followed by shared words part 4 (CLM-422-459). Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line. Read 28 Dec 2026.",
+      "evidence": "Astra R39 J01-5 (W6.14), her words exactly. They go further than shared-words.md part 3's separate Northern Ireland line (an emergency first, fraud happening now, recovering money already sent), so the shared line needs updating by the emergency thread. PSNI reporting fraud criteria. Followed by shared words part 4 (CLM-422-459). Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line. Read 28 Dec 2026. Withdrawn 28 Dec 2026 after Astra Q18 J01-2: the fridge card now carries shared words item 3 (CLM-422-473), whose Northern Ireland sentence is the one shared-words.md keeps where the 999 and still-happening lines come first, as they now do. The network line (CLM-422-459) stays.",
       "scope": "Fridge card. Held.",
       "owner": "KW-tools/code-word",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
     },
     {
@@ -50679,10 +50681,10 @@
       "sources": ["lib/free-tools/code-word-fixes.ts"],
       "surfaces": ["/code-word"],
       "kind": "boundary",
-      "evidence": "Astra B36 J02-B2: \"call straight back\" taken out of the practice answer. Words otherwise unchanged. Held: codeWordFixesHeld() keeps it off /code-word, which shows its earlier words until Ben signs every line. Read 26 Dec 2026.",
+      "evidence": "Astra B36 J02-B2: \"call straight back\" taken out of the practice answer. Words otherwise unchanged. Held: codeWordFixesHeld() keeps it off /code-word, which shows its earlier words until Ben signs every line. Read 26 Dec 2026. Withdrawn 28 Dec 2026 after Astra Q18 J01-1: the selectable answer said call back before hanging up and checking the line. Replaced by CLM-422-471.",
       "scope": "Practice call, right answer. Held.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
     },
     {
@@ -50809,7 +50811,7 @@
     },
     {
       "id": "CLM-422-452",
-      "wording": "A screen reader will read the suggestion out loud. Check nobody else can hear first.",
+      "wording": "A screen reader may read the suggestion out loud. Check nobody else can hear first.",
       "sources": ["lib/free-tools/code-word-fixes.ts"],
       "surfaces": ["/code-word"],
       "kind": "privacy",
@@ -50886,10 +50888,10 @@
       "sources": ["lib/free-tools/code-word-fixes.ts"],
       "surfaces": ["/code-word"],
       "kind": "sources",
-      "evidence": "Shared words (27 Dec, 13:25) part 3, first sentence, word for word. Astra R41 J01-11: live fraud before ordinary reporting (Report Fraud, Police Scotland). Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line. Read 28 Dec 2026.",
+      "evidence": "Shared words (27 Dec, 13:25) part 3, first sentence, word for word. Astra R41 J01-11: live fraud before ordinary reporting (Report Fraud, Police Scotland). Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line. Read 28 Dec 2026. Withdrawn 28 Dec 2026 after Astra Q18 J01-2: replaced on the fridge card by shared words item 2 (CLM-422-472), so a scam still happening goes to 999 first everywhere, Scotland included.",
       "scope": "Fridge card, before Report Fraud. Held.",
       "owner": "KW-tools/code-word",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
     },
     {
@@ -51015,6 +51017,180 @@
       "owner": "Team 6 Free tools",
       "status": "pending-ben",
       "withdrawWhen": "codeWordFixesHeld() is set to false, or Ben or Astra's recheck changes the line."
+    },
+    {
+      "id": "CLM-422-467",
+      "wording": "Clear the KeepWise choices saved in this browser",
+      "sources": [
+        "components/MemberHousehold.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "components/MemberHousehold.tsx CLEAR_SCOPE.title: the Clear fold title and button, and the dialog heading with a question mark. Astra R58 J01-2 (28 Dec, blocker), Astra's words. Group clear-scope; closed, the old title shows.",
+      "scope": "Member pages. Adult-held; local only.",
+      "owner": "KW-352/clear-scope",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-468",
+      "wording": "This does not clear your browsing history or delete downloaded copies of your plan.",
+      "sources": [
+        "components/MemberHousehold.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "components/MemberHousehold.tsx CLEAR_SCOPE.not: in the Clear fold and the Clear dialog. Astra R58 J01-2 (28 Dec, blocker), Astra's words. Group clear-scope.",
+      "scope": "Member pages. Adult-held; local only.",
+      "owner": "KW-352/clear-scope",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-469",
+      "wording": "Search the library without entering names or private details. Your browser or keyboard may process what you type. Clear your search when you finish.",
+      "sources": [
+        "features/library-search/ui/search.tsx"
+      ],
+      "surfaces": [
+        "/library/x/library-search",
+        "/library"
+      ],
+      "kind": "privacy",
+      "evidence": "features/library-search/ui/search.tsx SEARCH_WORDS.private: the search status line before anything is typed, also in the dashboard Find row. Astra R59 J01-4 (28 Dec), Astra's words. Group typing-privacy; closed, CLM-6052 shows.",
+      "scope": "Member pages. Adult-held; local only.",
+      "owner": "KW-352/typing-privacy",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-470",
+      "wording": "Stop. Hang up. Check the line. Then call back.",
+      "sources": ["lib/free-tools/code-word-fixes.ts"],
+      "surfaces": ["/code-word"],
+      "kind": "boundary",
+      "evidence": "Astra Q18 J01-1 (blocker): the corrected wallet heading put the callback before the landline precaution. Her order: the emergency exception first (Ben's signed 999 line, CLM-421-001, above the heading), then hanging up, checking the line (Ben's landline line, CLM-3635, below it) and finally calling back. Replaces \"Stop. Hang up. Call back.\" on the corrected card only. Fits the two folded 85.6 x 54 mm faces (tests/free-tools/code-word-print-fit.mjs). Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line; the corrected version is the one that opens. Read 28 Dec 2026.",
+      "scope": "Wallet card heading. Held.",
+      "owner": "KW-tools/code-word",
+      "status": "pending-ben",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-422-471",
+      "wording": "Hang up, check the line, then ring his saved number.",
+      "sources": ["lib/free-tools/code-word-fixes.ts"],
+      "surfaces": ["/code-word"],
+      "kind": "boundary",
+      "evidence": "Astra Q18 J01-1 (blocker): the correct practice answer said call back before the precaution. Replaces CLM-422-163 (\"Say you'll call back, hang up, and ring his saved number.\"). Its explanation now starts with Ben's 999 line (CLM-421-001), then CLM-422-164 and Ben's landline line (CLM-3635). Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line; the corrected version is the one that opens. Read 28 Dec 2026.",
+      "scope": "Practice call, right answer. Held.",
+      "owner": "KW-tools/code-word",
+      "status": "pending-ben",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-422-472",
+      "wording": "If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don't hand anything over. If the scam is still happening and it isn't an emergency, call the police on 101.",
+      "sources": ["lib/free-tools/code-word-fixes.ts"],
+      "surfaces": ["/code-word"],
+      "kind": "sources",
+      "evidence": "Shared words item 2 (rolling shared-words.md, 28 Dec), word for word, as CLM-423-120 and CLM-366-965. Astra Q18 J01-2 (blocker): a scam happening now, anywhere in the UK and Scotland included, goes to 999 before any routine reporting. On both cards straight under Ben's 999 line (CLM-421-001), before the landline wait (CLM-3635) and the bank, because shared words item 5 never puts the wait before a 999 call (fresh reader, 28 Dec). On the fridge card it is followed by shared words item 4 (CLM-422-459), and item 3 (CLM-422-473) comes after the bank. Both cards checked at actual size: the wallet's two folded faces and the fridge card on one A4 page (tests/free-tools/code-word-print-fit.mjs). Police.uk, Police Scotland, PSNI and nidirect reporting routes. Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line; the corrected version is the one that opens. Read 28 Dec 2026.",
+      "scope": "Both cards, straight under Ben's 999 line, before the landline wait and the bank. Held.",
+      "owner": "KW-tools/code-word",
+      "status": "pending-ben",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-422-473",
+      "wording": "Call 999 in an emergency, including if a crime is happening now or a serious crime is about to happen. For other ongoing scams, call 101. If you live in Scotland or it happened there, call Police Scotland on 101 from Scotland or 0300 426 0101 from elsewhere in the UK. For non-emergencies in England and Wales, call 101 if the victim is vulnerable, the suspect is known or easily identified in the UK, or a crime is about to happen. In Northern Ireland, call the police on 101 if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the victim may be vulnerable, or if the police could preserve evidence or prevent a loss. For other scams in England, Wales or Northern Ireland, report to Report Fraud at reportfraud.police.uk or on 0300 123 2040.",
+      "sources": ["lib/free-tools/code-word-fixes.ts"],
+      "surfaces": ["/code-word"],
+      "kind": "sources",
+      "evidence": "Shared words item 3, the one paragraph (rolling shared-words.md, changed 28 Dec 15:05), word for word. Astra Q18 J01-2 (blocker): replaces \"Report a scam: Report Fraud 0300 123 2040, or Police Scotland on 101 in Scotland.\", CLM-422-458 and CLM-422-162 on the corrected fridge card, keeping the Northern Ireland evidence-preservation exception; the network line (CLM-422-459) stays. Report Fraud, Police Scotland, PSNI and nidirect. Plain text on paper. Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line; the corrected version is the one that opens. Read 28 Dec 2026.",
+      "scope": "Fridge card, after the still-happening line. Held.",
+      "owner": "KW-tools/code-word",
+      "status": "pending-ben",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-422-474",
+      "wording": "Gave away a password or a sign-in code? If you can still get in, change the password and sign out all other devices. If you can't, start the service's own account recovery now. Type its address yourself. If you used that password anywhere else, change it there too.",
+      "sources": ["lib/free-tools/code-word-fixes.ts"],
+      "surfaces": ["/code-word"],
+      "kind": "boundary",
+      "evidence": "Astra Q18 J01-3 (blocker): recovery must cover a disclosed password as well as a sign-in code, with the monitored-device precaution first. Ben's approved line (CLM-8313) with \"a password or\" added, and one new sentence for a reused password (NCSC hacked accounts guidance; Stop Think Fraud, what to do if you've shared personal information). After shared words item 1 (CLM-422-401, FIX.WATCHING) on the page. Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line; the corrected version is the one that opens. Read 28 Dec 2026.",
+      "scope": "Box above step 1, after the watching question and the bank. Held.",
+      "owner": "KW-tools/code-word",
+      "status": "pending-ben",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-422-475",
+      "wording": "Use a different phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to the scammer.",
+      "sources": [
+        "lib/free-tools/code-word-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/programmes"
+      ],
+      "kind": "boundary",
+      "evidence": "Ben's signed landline line (CLM-3635, approved 22 Dec for the relative's view), reused from its shared source (LANDLINE in lib/free-tools/code-word-fixes.ts), never retyped, before every instruction to call back in the programmes: new device's numbers step, and both versions of the relative going online's numbers step (callBack in lib/programmes/catalogue.ts). The reasons no longer tell anyone to call back. Astra Q17 J01-8 (28 Dec, blocker; Police.uk, North Wales Police: the scammer can stay on the line). Its own row because /library/programmes is a new place for it. Group programme-landline; closed, no callback instruction shows, so none comes before the precaution. No step that calls back has a 999 line, so the wait never comes before one. tests/programmes/astra-q17.test.ts.",
+      "scope": "Member programmes page, numbers steps. Adult-held.",
+      "owner": "KW-352/programme-landline",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-476",
+      "wording": "In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
+      "sources": [
+        "lib/programmes/catalogue.ts"
+      ],
+      "surfaces": [
+        "/library/programmes"
+      ],
+      "kind": "boundary",
+      "evidence": "Shared words item 4 (emergency thread, 28 Dec), word for word, after the travel programme's missing-child line, which keeps the 999 instruction first. Only 028 9065 0222 is a link (tel:02890650222, components/programmes/ProgrammesApp.tsx StepLine); 101 stays plain text. Astra Q17 J01-11 (28 Dec; NI Direct reporting crime). Group travel-ni; closed, the travel plan reads as before. tests/programmes/astra-q17.test.ts.",
+      "scope": "Member programmes page, travel programme, plan step. Adult-held.",
+      "owner": "KW-352/travel-ni",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-477",
+      "wording": "Household choices were cleared, but your Something’s happened records are still in this browser because they weren’t listed. Start the clear again to see them listed and confirm.",
+      "sources": [
+        "components/MemberHousehold.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "components/MemberHousehold.tsx INCIDENTS_KEPT, from clearRest: Something's happened records found at confirmation that the Clear everything dialog didn't list are kept, the clear is reported as incomplete, and the next Clear everything dialog lists them. Astra Q17 J01-6 (28 Dec). Shown only when the records were seen; unreadable storage keeps the existing \"may be\" line. Group clear-kept; closed, the existing line (couldn't clear, try again) shows. tests/household/astra-q17.test.tsx.",
+      "scope": "Member household page, Clear everything result. Adult-held; local record only.",
+      "owner": "KW-352/clear-kept",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-478",
+      "wording": "Knowing the case details doesn’t show who is calling. Hang up and check.",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": [
+        "/library/academy/17-18",
+        "/library/academy/adults"
+      ],
+      "kind": "boundary",
+      "evidence": "Existing words in the activity changed-payment-details (the solicitor's office call), unchanged. Its short last sentence was held only by CLM-499-743, the relative programme's old reason, withdrawn 28 Dec 2026 for Astra Q17 J01-8; registered here so it keeps a row of its own. The best answer in the same activity gives the landline precaution before calling back.",
+      "scope": "Feedback on a wrong answer in the activity changed-payment-details. UK only.",
+      "owner": "KW-EDU-L1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
       "id": "CLM-413-005",
@@ -65593,7 +65769,7 @@
       "sources": ["lib/programmes/catalogue.ts"],
       "surfaces": ["/library/programmes"],
       "kind": "boundary",
-      "evidence": "Words from the outside check B19, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
+      "evidence": "Words from the outside check B19, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck. Astra Q17 J01-8 (28 Dec): shown only after Ben's signed landline line (CLM-3635), with group programme-landline open (CLM-422-475). Closed, it doesn't show.",
       "scope": "Members' pages and the steps they share, before sign-in opens.",
       "owner": "KW-MEMBER-LINES",
       "status": "pending-ben",
@@ -66409,10 +66585,10 @@
       "sources": ["lib/programmes/catalogue.ts"],
       "surfaces": ["/library/programmes"],
       "kind": "boundary",
-      "evidence": "Words from the outside check B19, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
+      "evidence": "Words from the outside check B19, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck. Withdrawn 28 Dec 2026 (Astra Q17 J01-8): the relative programme's reasons no longer tell anyone to call back; the callback is a step, after Ben's signed landline line (CLM-3635, CLM-422-475).",
       "scope": "Members' pages and the steps they share, before sign-in opens.",
       "owner": "KW-MEMBER-LINES",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -66421,7 +66597,7 @@
       "sources": ["lib/programmes/catalogue.ts"],
       "surfaces": ["/library/programmes"],
       "kind": "boundary",
-      "evidence": "Words from the outside check B19, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
+      "evidence": "Words from the outside check B19, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck. Astra Q17 J01-8 (28 Dec): shown only after Ben's signed landline line (CLM-3635), with group programme-landline open (CLM-422-475). Closed, it doesn't show and the landline line CLM-499-746 stays.",
       "scope": "Members' pages and the steps they share, before sign-in opens.",
       "owner": "KW-MEMBER-LINES",
       "status": "pending-ben",
@@ -66433,10 +66609,10 @@
       "sources": ["lib/programmes/catalogue.ts"],
       "surfaces": ["/library/programmes"],
       "kind": "boundary",
-      "evidence": "Words from the outside check B19, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
+      "evidence": "Words from the outside check B19, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck. Withdrawn 28 Dec 2026 (Astra Q17 J01-8): it followed a callback that came before the landline precaution; the callback now follows Ben's signed landline line (CLM-3635), which says to use a different phone.",
       "scope": "Members' pages and the steps they share, before sign-in opens.",
       "owner": "KW-MEMBER-LINES",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -66621,11 +66797,11 @@
     },
     {
       "id": "CLM-499-761",
-      "wording": "Keep to the rule: if anyone asks for money, hang up and call back on a number you already trust. Use a different phone line if you can. If the landline they rang is your only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes.",
+      "wording": "Keep to the rule: if anyone asks for money, hang up and call back on a number you already trust.",
       "sources": ["lib/programmes/catalogue.ts"],
       "surfaces": ["/library/programmes"],
       "kind": "boundary",
-      "evidence": "Words from the outside check B19, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
+      "evidence": "Words from the outside check B19, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck. Astra Q17 J01-8 (28 Dec): the callback now comes only after Ben's signed landline line (CLM-3635), with group programme-landline open (CLM-422-475); the line's last two sentences went, because the landline line covers them. Closed, the callback doesn't show and the separate landline line stays.",
       "scope": "Members' pages and the steps they share, before sign-in opens.",
       "owner": "KW-MEMBER-LINES",
       "status": "pending-ben",
