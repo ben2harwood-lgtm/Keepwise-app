@@ -156,7 +156,8 @@ describe("family code word: Astra B35 and B36", () => {
     const { CODE_WORD_FIXES: FIX } = await import("../../lib/free-tools/code-word-fixes");
     // Shared words item 0's 999 sentence, word for word, then the collect case as it passed on /emergency (CLM-423-120).
     expect(FIX.EMERGENCY.now).toBe("Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened.");
-    expect(FIX.EMERGENCY.collect).toBe("Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. Don't hand anything over.");
+    // Shared words item 2's first four sentences, word for word, without its 101 sentence (fresh reader on 64000e07d).
+    expect(FIX.EMERGENCY.collect).toBe("If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don't hand anything over.");
     // Astra R39 J01-4's words, without the 999 part, which the lines above now carry.
     expect(`${FIX.ON_A_CALL.now} ${FIX.ON_A_CALL.callBack}`).toBe("Otherwise, if a call worries you, hang up. Call the person on a number you already know.");
     // Shared words item 1, word for word, as the household plan has it (CLM-422-401).
@@ -333,9 +334,12 @@ describe("family code word: Astra B35 and B36", () => {
     for (const bad of ["07700 90", "07700 9001", "07700 9001234", "+44 7700 90", "+44 7700 9001234", "+44 (0)7700 900", "0044 7700 900"]) expect(unusableNumber(bad), bad).toBe(true);
     for (const ok of ["07700 900123", "+44 7700 900123", "+447700900123", "+44 (0)7700 900 123", "+44 (0) 7700 900 123", "0044 7700 900123", "+1 (212) 555-0100", "+33 6 12 34 56 78", "020.7946.0000", "01632 960000", ""]) expect(unusableNumber(ok), ok).toBe(false);
     // Astra Q03 J01-5: incomplete London numbers, and other incomplete or unknown UK numbers, need checking.
-    for (const bad of ["020 7946", "020 7946 000", "020 7946 00000", "01632 96000", "0303 123 456", "7700 900123", "0800 1111", "+44 20 7946", "+44 (0)20 7946 000", "+0 1234 5678", "+44"]) expect(unusableNumber(bad), bad).toBe(true);
+    for (const bad of ["020 7946", "020 7946 000", "020 7946 00000", "01632 960", "0303 123 456", "7700 900123", "0800 1111", "+44 20 7946", "+44 (0)20 7946 000", "+0 1234 5678", "+44"]) expect(unusableNumber(bad), bad).toBe(true);
     // A complete UK number after +44 with its domestic zero is accepted, and printed without it (cardNumber).
     for (const ok of ["+44 07700 900123", "+44 020 7946 0000", "0303 123 4567", "+44 20 7946 0000"]) expect(unusableNumber(ok), ok).toBe(false);
+    // 01 numbers can have 10 digits (016977 0123); 02, 03 and 07 still need 11.
+    for (const ok of ["016977 0123", "01697 70123", "+44 16977 0123", "+44 (0)16977 0123", "0044 016977 0123"]) expect(unusableNumber(ok), ok).toBe(false);
+    for (const bad of ["016977 012", "020 7946 012", "0303 123 456", "07700 90012", "+44 20 7946 012", "+44 7700 90012", "01632 9600000"]) expect(unusableNumber(bad), bad).toBe(true);
     expect(cardPeople([{ name: "Mum", number: "07700 90" }], true)).toEqual([]);
     expect(needsCheck({ name: "Mum", number: "07700 90" })).toBe(true);
     expect(needsCheck({ name: "Mum", number: "abc" })).toBe(true);

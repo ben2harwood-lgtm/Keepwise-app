@@ -51180,7 +51180,7 @@
     },
     {
       "id": "CLM-422-480",
-      "wording": "Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. Don't hand anything over.",
+      "wording": "If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don't hand anything over.",
       "sources": [
         "lib/free-tools/code-word-fixes.ts"
       ],
@@ -51188,7 +51188,7 @@
         "/code-word"
       ],
       "kind": "sources",
-      "evidence": "Shared words item 2's collect case, in the words that passed on /emergency and /first-hour (CLM-423-120, its first two sentences). Astra Q03 J01-1 and J01-2: the 999 cases first, without the 101 sentence that came before the line check. Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line; the corrected version is the one that opens. Read 28 Dec 2026.",
+      "evidence": "Shared words item 2 (rolling shared-words.md, 28 Dec), its first four sentences word for word, without its 101 sentence. Corrected after a fresh reader on 64000e07d: the earlier wording was a paraphrase that dropped hanging up and using a different line before calling 999, so someone could dial 999 on a landline the scammer still holds. Astra Q03 J01-1 and J01-2: the 999 cases first, and no 101 before the line check. Police.uk and Police Scotland courier fraud advice. Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line; the corrected version is the one that opens. Read 28 Dec 2026.",
       "scope": "Straight after CLM-422-479 on the page and both cards. Held.",
       "owner": "KW-tools/code-word",
       "status": "pending-ben",

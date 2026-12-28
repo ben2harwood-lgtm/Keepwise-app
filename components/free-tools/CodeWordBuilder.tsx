@@ -64,8 +64,8 @@ export const halfFilled = (p: Person) => !p.name.trim() !== !p.number.trim();
 
 /**
  * A number nobody could dial, or one that isn't complete (Astra R41 J01-13, Q18 J01-5, Q03 J01-5). Spaces, dashes, dots
- * and brackets are allowed. Accepted: a UK number of 11 digits starting 01, 02, 03 or 07 (Ofcom's numbering: "020 7946"
- * and "020 7946 000" are too short), the same after +44 or 0044 with or without the domestic zero ("+44 (0)" or "+44 0"),
+ * and brackets are allowed. Accepted: a UK number of 11 digits starting 02, 03 or 07, or 10 or 11 digits starting 01
+ * (a few areas, such as 016977, have 10; Ofcom's numbering: "020 7946" and "020 7946 000" are too short), the same after +44 or 0044 with or without the domestic zero ("+44 (0)" or "+44 0"),
  * which comes off on the cards (cardNumber), or + or 00 and another country code with 7 to 15 digits in all.
  * type="tel" checks none of this. Blank is fine.
  */
@@ -75,8 +75,8 @@ export function unusableNumber(number: string): boolean {
   if (!/^\+?[\d\s().-]+$/.test(n)) return true;
   const digits = n.replace(/\D/g, "");
   const international = n.startsWith("+") ? digits : digits.startsWith("00") ? digits.slice(2) : null;
-  if (international === null) return !/^0[1237]\d{9}$/.test(digits);
-  if (international.startsWith("44")) return !/^0?[1237]\d{9}$/.test(international.slice(2));
+  if (international === null) return !/^(?:0[237]\d{9}|01\d{8,9})$/.test(digits);
+  if (international.startsWith("44")) return !/^0?(?:[237]\d{9}|1\d{8,9})$/.test(international.slice(2));
   return /^0/.test(international) || international.length < 7 || international.length > 15;
 }
 

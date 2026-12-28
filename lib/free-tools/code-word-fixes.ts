@@ -31,13 +31,13 @@ export const CODE_WORD_FIXES = {
   NOW_TITLE: "What to do now",
   /**
    * The first thing on the page and on both cards (Astra Q03 J01-1, J01-2): shared words item 0's 999 sentence, word for
-   * word, so a crime happening now goes to 999 at the point of action. Then someone coming to collect, in the words that
-   * passed on /emergency and /first-hour (CLM-423-120's first two sentences, shared words item 2). No 101 here: 101 comes
-   * only after the line check.
+   * word, so a crime happening now goes to 999 at the point of action. Then someone coming to collect: shared words item 2's
+   * first four sentences, word for word, so the scam call is ended and another line used before dialling 999. Its 101
+   * sentence is left out: 101 comes only after the line check.
    */
   EMERGENCY: {
     now: "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened.",
-    collect: "Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. Don't hand anything over.",
+    collect: "If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don't hand anything over.",
   },
   /**
    * Astra R39 J01-4 (W6.1), her words, the part after the 999 lines: hang up, then Ben's landline line (LANDLINE), then
