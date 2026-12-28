@@ -164460,6 +164460,48 @@
       "withdrawWhen": "TikTok changes its direct message age or defaults."
     },
     {
+      "id": "CLM-429-311",
+      "wording": "In the UK, Apple may ask you to confirm you're 18 or over before you can use some features or change some settings.",
+      "lines": [
+        "When a time limit runs out, your child can ask for more time, and you can approve it from your own phone.",
+        "You can use a credit card in your name, a passport or a driving licence, and Apple may offer a selfie check.",
+        "You can't use a debit card."
+      ],
+      "sources": [
+        "content/platforms/apple-screen-time.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/apple-screen-time"
+      ],
+      "kind": "sources",
+      "evidence": "Added 28 Dec 2026, replacing 'UK specifics still to be confirmed'. Apple Support UK, 'Age requirements for managing an Apple Account in the UK' (https://support.apple.com/en-gb/126788, dated 26 October 2026, stored copy of 23 December 2026): adults confirm they are 18 or older for certain services, features or account actions; credit card, passport, driving licence, PASS cards or a selfie (selfie: https://support.apple.com/en-gb/149095, iOS 27.2 or later); debit and gift cards aren't accepted. Requests for more time: https://support.apple.com/guide/child-safety/approve-childs-purchases-downloads-requests-dq4vly6fq1je/web (stored copy of 25 December 2026). Ben has not read this wording.",
+      "scope": "Guide copy describing a company's own UK rules as at 28 December 2026. Rules and menus change; not legal advice.",
+      "owner": "Content: members' app guides",
+      "status": "pending-ben",
+      "withdrawWhen": "The company changes the rule or the accepted checks, or a recheck finds the wording no longer matches."
+    },
+    {
+      "id": "CLM-429-312",
+      "wording": "When you give consent, Epic asks you to show you're an adult.",
+      "lines": [
+        "In the UK, Cabined Accounts are for under-13s.",
+        "You may be offered a card check, an ID scan or a face scan that estimates your age.",
+        "With an ID scan, you may also be asked to scan your face."
+      ],
+      "sources": [
+        "content/platforms/fortnite.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/fortnite"
+      ],
+      "kind": "sources",
+      "evidence": "Added 28 Dec 2026, replacing 'the UK method is still to be confirmed'. Epic Games Support, the parental consent process (https://www.epicgames.com/help/en-US/c-Category_EpicGamesStore/c-EpicAccounts/how-do-i-complete-the-parental-consent-process-a000085549) and the methods by country (https://www.epicgames.com/help/c-41468510/c-38656246/what-verification-methods-are-available-in-my-country-a11433351, stored copy of 11 December 2026): card, ID Scan and Face Scan are all open to UK parents, and in the UK an ID Scan may also ask for a face scan. Face Scan estimates age (https://legal.epicgames.com/epicgames/parental-consent). Age: Epic uses under 13 or the country's age of digital consent, whichever is higher (https://safety.epicgames.com/cabined-accounts); the UK's is 13. Ben has not read this wording.",
+      "scope": "Guide copy describing a company's own UK rules as at 28 December 2026. Rules and menus change; not legal advice.",
+      "owner": "Content: members' app guides",
+      "status": "pending-ben",
+      "withdrawWhen": "The company changes the rule or the accepted checks, or a recheck finds the wording no longer matches."
+    },
+    {
       "id": "CLM-433-020",
       "wording": "Devices stay outside the bedroom overnight.",
       "sources": [
