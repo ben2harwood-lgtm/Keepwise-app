@@ -50,7 +50,7 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash = 
     else if (results.some(r => r.kind === "sign-in")) setStatus("signIn");
     else if (results.some(r => r.kind === "kept" && r.reason === "other_account")) setStatus("otherAccount");
     else if (results.some(r => r.kind === "kept")) setStatus("needsSupport");
-    // Retry or unconfirmed: still confirming. The transaction stays unfinished for StoreKit to redeliver.
+    // Retry: still confirming. (Unconfirmed can't happen here: this screen always knows who is signed in when it sends.) The transaction stays unfinished for StoreKit to redeliver.
   }
 
   /** account: who must be signed in for the purchase to be finished here (the page's, or this purchase's start answer). */

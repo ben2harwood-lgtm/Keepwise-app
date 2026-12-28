@@ -319,7 +319,6 @@ it("leaves the four web-buying guard layers unchanged", () => {
     .toContain('static let blockedPaths = ["/checkout", "/pricing", "/gift", "/api/billing"]');
   expect(readFileSync("mobile/android/app/src/main/java/uk/keepwise/app/StoreRules.java", "utf8")).toMatch(/api\/billing/);
   // 4. The injected store guard still hides buy markers and membership prices.
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
   const guard = require("../../mobile/www/store-guard.js") as { CSS: string; PRICE: RegExp };
   expect(guard.CSS).toContain("[data-kw-buy]");
   expect(guard.PRICE.test("£9.99 a month")).toBe(true);
