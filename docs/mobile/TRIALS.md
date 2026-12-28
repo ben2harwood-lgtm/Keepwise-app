@@ -8,6 +8,28 @@ approves it.
 
 Plan: about 10 family trials, once the iPhone app is ready. Base: joined 34d3bd5c5.
 
+## 0. Before any trial: what has to be live first (all Ben's yes)
+
+The trial build points at `https://keepwise.uk`. That address is not connected to a production Worker yet, and
+visitors see the holding page. The app's user agent bypasses the holding page, but the site behind it still has to
+be live. In this order:
+
+1. **Production deploy** of the site to keepwise.uk (Ben's yes).
+2. **Sign-in live** on keepwise.uk (Ben's switch).
+3. **Invites:** `FOUNDING_FAMILIES` switched on and a Founding Family invite made for each family, if option A is
+   chosen (Ben's switch and Ben's yes).
+4. **TestFlight** (and Play internal testing): the steps in section 2, starting with Beta App Review.
+
+### Timeline (DRAFT)
+
+| When | What |
+| --- | --- |
+| Day 0 | Steps 1 to 3 above done. Build uploaded; external group made; build submitted for TestFlight App Review |
+| Day 1 to 2 | TestFlight App Review of the first build of the version. Apple reviews at least 50% of submissions in under 24 hours and 90% in under 48 [A4], so allow a day or more. Later builds of the same version might not need a full review [A2]. Android internal testing is ready within minutes [G1] |
+| After approval | Ben's yes, then invites go out |
+| About 2 weeks | Families try the list; feedback logged daily |
+| End | Testers removed, build stopped, data rules in section 7 applied |
+
 Numbers come from Apple's and Google's public help pages, read on 28 Dec 2026 (sources at the end). Check them
 again on the day; they change.
 
@@ -24,13 +46,13 @@ again on the day; they change.
 Internal TestFlight testing is only for up to 100 App Store Connect users on our team [A1], so families are
 **external** testers. Apple's page states no maximum number of groups [A1, A2].
 
-**Play's 12-tester rule.** Personal developer accounts created after 13 November 2023 need a closed test with at
-least 12 testers opted in for 14 days in a row before production [G2]. Check which kind of account KeepWise's is.
-If it is an organisation account, the rule does not apply. If it is a personal account, the family trial could
-count towards it, but only as a closed test, and only if 12 or more testers stay opted in for 14 days.
+**Play's 12-tester rule does not apply.** That rule covers personal developer accounts created after 13 November 2023
+(a closed test with at least 12 testers opted in for 14 days in a row before production) [G2]. KeepWise's Play
+account is an **organisation** account (Frm Systems Ltd), so the rule doesn't apply to it.
+- [ ] Ben confirms the account type in Play Console, Account details.
 
 **Recommendation (DRAFT):** use TestFlight external testing on iPhone, and Play **internal** testing on Android
-(fewer than 100 people, no wait for review). Use closed testing only if the 12-tester rule applies.
+(fewer than 100 people, no wait for review).
 
 ## 2. Set-up steps (Ben or the release team; nothing done yet)
 
@@ -46,7 +68,9 @@ These come after SUBMIT-DAY.md steps 1 to 3 (agreements, App IDs, app record) an
    team members.
 4. Create one **external** group, "Family trial 1". One group is enough. To tell families apart, use the family code
    in the feedback log, not separate groups.
-5. Add the build to the group and submit it for TestFlight App Review. Untick "Automatically notify testers" so no
+5. Add the build to the group and submit it for TestFlight App Review. The first build of each version needs a full
+   review; later builds of the same version might not [A2]. Allow a day or more: Apple reviews 90% of submissions in
+   under 48 hours [A4]. Untick "Automatically notify testers" so no
    one is told before Ben's yes [A2]. Review needs a working sign-in: use the reviewer "none" account (SUBMISSION.md,
    Reviewer sign-in).
 6. Once it is approved and Ben says yes, invite each family **by email**. Avoid the public link: anyone can pass it
@@ -82,6 +106,10 @@ whatever a family types there is real data on the live system.
 | Personal data we hold | Their email, plus everything section 7 lists. The privacy notice's Founding Family section covers it, once that section shows | Less on our side: no real email in the account. TestFlight still gives us their name and email (section 2) |
 | Household sharing | Real second adult, real email | Needs a second made-up account per family |
 | Risks | They are real customers on live data, so deletion and retention rules apply in full | A fixed code shared by a family can leak; five wrong guesses lock the account for six hours; mixing reviewer and trial accounts muddles review evidence |
+
+**Option A means real customers.** Families who sign in on the live site are real customers on live data. Deletion,
+retention and the privacy notice apply to them in full. Their data is **not** wiped when the trial ends: it stays
+until they delete their account, or the notice's retention rules remove it.
 
 **Recommendation (DRAFT):** A, with a Founding Family invite per family. It is the only choice that is ready, it
 tests the real sign-in, and the privacy notice already has a section for it (feedback deleted 24 months after the
@@ -132,7 +160,8 @@ These are tasks to try, not promises about what the app does. They are drawn fro
 
 Leave out of the trial: buying a membership (iPhone purchases in a test build are not part of this trial), and
 anything to do with a real emergency. Approved line CLM-9652: "If someone is in danger right now, call 999." Feedback
-is not read straight away, so never use it to ask for help. [DRAFT sentence, pending Ben.]
+is not read straight away, so never use it to ask for help. [DRAFT sentence, pending Ben. It sits next to emergency
+wording, so it goes on Ben's **emergency-adjacent list** for approval.]
 
 ### DRAFT, pending Ben: privacy note for testers
 
@@ -160,12 +189,14 @@ Template: `feedback-log.csv` (kept with the trial files, not in the repo). One r
 - `platform`, `device`, `os`, `build`
 - `channel` (TestFlight screenshot, TestFlight app, email, call)
 - `area` (Home, Who to contact, Plan, Lock, Learn, Reminders, Widgets, Sharing, Account, Deletion, Other)
-- `what_happened`, `expected`, `screenshot_ref`
+- `what_happened`, `expected`: what went wrong in the app, and what they expected. Never health details, and never
+  children's names or details
+- `screenshot_ref`
 - `severity` (blocker, major, minor, idea)
-- `contains_child_details` (yes/no: if yes, redact first)
+- `redacted` (yes/no: has the screenshot or note been checked and anything personal removed?)
 - `action`, `owner`, `status`, `delete_by`
 
-The names and emails that go with the family codes are kept in a **separate** key file, and never in the log itself.
+The file's header row carries the note "Don't record children's names or details". The names and emails that go with the family codes are kept in a **separate** key file, and never in the log itself.
 
 ## 6. Running the trial (DRAFT)
 
@@ -214,4 +245,5 @@ their household.
 - [A2] Apple, "Invite external testers": https://developer.apple.com/help/app-store-connect/test-a-beta-version/invite-external-testers
 - [A3] Apple, "Remove testers from a group": https://developer.apple.com/help/app-store-connect/test-a-beta-version/remove-testers-from-a-group
 - [G1] Google, "Set up an open, closed or internal test": https://support.google.com/googleplay/android-developer/answer/9845334
+- [A4] Apple, "App Review": https://developer.apple.com/distribute/app-review/
 - [G2] Google, "App testing requirements for new personal developer accounts": https://support.google.com/googleplay/android-developer/answer/14151465
