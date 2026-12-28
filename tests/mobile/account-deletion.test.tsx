@@ -8,7 +8,8 @@ const session = vi.hoisted(() => vi.fn());
 vi.mock("../../lib/auth/session", () => ({ getAdultSession: session }));
 vi.mock("../../lib/db", () => ({ getDb: () => ({
   from: () => ({ select: () => ({ eq: async () => ({ data: [], error: null }) }) }),
-  rpc: async () => ({ data: { pending: false, due: null }, error: null }),
+  // A clear "no gifts" answer, so the page has nothing to say about gifts in either state of the gift lines.
+  rpc: async (name: string) => name === "kws_gifts_for" ? { data: [], error: null } : { data: { pending: false, due: null }, error: null },
 }) }));
 vi.mock("next/headers", () => ({ headers: async () => new Headers(), cookies: () => ({ get: () => undefined, getAll: () => [] }) }));
 

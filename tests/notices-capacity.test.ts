@@ -54,6 +54,8 @@ function ledger(holdDelivery?: string) {
           expect(args.within_days).toBe(400);
           return { data: due.cooling.filter(r => !accepted.has("cooling_off/" + r.key)) };
         case "kwn_due_optin": return { data: [] };
+        // Read only once the declined-payment wording is approved: no renewal here was declined, so none are due.
+        case "kwn_due_payment_failed": return { data: [] };
         case "kwn_claim": return { data: [{ id: args.what + "/" + args.send_key, basis_at: args.at }] };
         case "kwn_finish":
           if (args.outcome === "sent") accepted.set(args.provider, offset);

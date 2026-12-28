@@ -12,10 +12,17 @@ import { GUIDE_CHECK_DATES_APPROVAL, guideCheckDatesApproved } from "../../lib/t
 const launch = readFileSync("lib/launch.ts", "utf8");
 const valid = { astraRun: "roll-31/Q01", verdict: "PASS", commit: "0123abcd", passedOn: "2027-01-10", benAgreedOn: "2027-01-11" };
 
-it("is coded on and locked: the switch on, no approval, so nothing open", () => {
+it("is coded on, and open exactly when a valid named approval is recorded", () => {
   expect(launch).toMatch(/^const GUIDE_CHECK_DATES_SWITCH: boolean = true;$/m);
-  expect(GUIDE_CHECK_DATES_APPROVAL).toBeNull();
-  expect(GUIDE_CHECK_DATES_OPEN).toBe(false);
+  if (GUIDE_CHECK_DATES_APPROVAL === null) {
+    // Locked: the switch on, no approval, so nothing open.
+    expect(GUIDE_CHECK_DATES_OPEN).toBe(false);
+  } else {
+    // Open: only with a complete record, naming the Astra run and a PASS, with Ben's agreement on or after it.
+    expect(guideCheckDatesApproved(GUIDE_CHECK_DATES_APPROVAL)).toBe(true);
+    expect(GUIDE_CHECK_DATES_APPROVAL).toEqual(expect.objectContaining({ verdict: "PASS", astraRun: expect.stringMatching(/^roll-\d+\/Q\d+$/) }));
+    expect(GUIDE_CHECK_DATES_OPEN).toBe(true);
+  }
 });
 
 it("opens only with the switch on and a valid named approval, and never stops the build", () => {

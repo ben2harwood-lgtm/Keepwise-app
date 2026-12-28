@@ -14,6 +14,8 @@ import { COURSE_SESSIONS } from "../../lib/course/sessions";
 import { claims } from "../../content/claims/register.json";
 import { checkRenderedClaims } from "../../scripts/gate/rendered-claims.mjs";
 import { isLaunchPath } from "../../lib/launch";
+import ServedPaper from "../../app/course/[session]/paper/page";
+import { COURSE_OPEN, waitingOrApproved } from "../helpers/switch-state";
 
 // The three practice steps sit just before "A week later", whatever follows it (contacts, teach-back, if-then plan, ending).
 const extras = (steps: readonly Step[]) => {
@@ -31,12 +33,16 @@ for (const { number, id, title } of COURSE_SESSIONS.filter(s => [2, 3, 4, 5, 6, 
 
     it("ships neither the extra steps nor their paper keys by default", async () => {
       expect(withInteractions(number, routes)).toBe(routes);
-      expect(isLaunchPath(`/course/${id}`)).toBe(false);
+      expect(isLaunchPath(`/course/${id}`)).toBe(COURSE_OPEN);
       const draft = paper(false);
       const path = `/course/${id}/paper`;
       const response = middleware(new NextRequest(new URL(path, "https://example.invalid")));
-      expect(response.status).toBe(404);
-      const html = await response.text();
+      // Closed, the paper is a 404. Open, the middleware lets it through and the page itself is what visitors get,
+      // so the same checks below run on the served paper page.
+      expect(response.status).toBe(COURSE_OPEN ? 200 : 404);
+      if (COURSE_OPEN) expect(response.headers.get("x-middleware-next")).toBe("1");
+      const html = COURSE_OPEN ? renderToStaticMarkup(await ServedPaper({ params: Promise.resolve({ session: id }) })) : await response.text();
+      if (COURSE_OPEN) expect(text(html)).toContain(title);
       // The private paper already carries the pending practice notice. No additional claims may appear.
       // Sessions 5, 8 and 9 carry their own pending claims (CLM-2700 to 2702, CLM-8417, CLM-2750, CLM-2800) and the PR 349 repair wording (CLM-2913 to 3146, CLM-6000 to 6399 and CLM-8417 to 8485); Only pending-ben lines are let through, so a withdrawn or rejected one still fails. CLM-232 (the full course copy) and CLM-2628 show up because the check also reads each claim's scenes. CLM-2014 is the scam checker's own pending heading "Do this now" (PR 312), which the course's "Already happened? Do this now." also contains. CLM-3484 "Requested" and CLM-6439 "Pretend only." are member tools' own pending labels (PR 384) that the course text also contains. Remove each from this list once it is approved. Everything else must match the practice notice.
       const own = (list: string[]) => list.filter((line) => !/CLM-(232|2628|270[0-2]|2750|2800|291[3-9]|29[2-4]\d|296[1-9]|29[7-9]\d|30[0-4]\d|3050|3059|30[6-9]\d|312[1-9]|31[3-4]\d|6[0-3]\d\d|84[0-8]\d|349-\d{3}|2014|3484|6439) is pending-ben\b/.test(line));
@@ -55,8 +61,11 @@ for (const { number, id, title } of COURSE_SESSIONS.filter(s => [2, 3, 4, 5, 6, 
       for (const step of extras(withInteractions(number, routes, true)[0].steps)) {
         if (!("lead" in step)) throw Error("Missing exercise prompt");
         const entry = claims.find(c => c.wording === step.lead);
-        expect(entry?.status).toBe("pending-ben");
-        expect(problems.join()).toContain(entry!.id);
+        // Waiting for Ben while the course is closed, so the check reports it; approved once it opens, so it doesn't.
+        expect(entry?.status).toBe(COURSE_OPEN ? "approved" : "pending-ben");
+        expect(waitingOrApproved(entry)).toBe(true);
+        if (COURSE_OPEN) expect(problems.join()).not.toContain(entry!.id);
+        else expect(problems.join()).toContain(entry!.id);
       }
       withInteractions(number, routes, true).forEach(({ steps, name, id }, index) => {
         // Hard cases skips the primary-school rounds in sessions 4 and 5 (15-18 age-group review, 21 Dec).

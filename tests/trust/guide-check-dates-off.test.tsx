@@ -25,6 +25,13 @@ import { CHECK_RULE } from "../../lib/trust/check-rule";
 
 vi.mock("../../components/Mdx", () => ({ Mdx: () => null }));
 vi.mock("next/server", () => ({ connection: vi.fn() }));
+// This file checks the locked state: pin the approval record to null whatever the build holds, so it is checked
+// the same way before and after the dates open. tests/trust/guide-check-dates-unlocked.test.tsx checks a valid record,
+// and tests/trust/guide-check-dates-lock.test.ts checks the record the build actually holds.
+vi.mock("../../lib/trust/guide-check-dates-approval.mjs", async (load) => ({
+  ...(await load<typeof import("../../lib/trust/guide-check-dates-approval.mjs")>()),
+  GUIDE_CHECK_DATES_APPROVAL: null,
+}));
 afterEach(() => vi.restoreAllMocks());
 
 const DATED = "2026-12-01";

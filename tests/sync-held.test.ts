@@ -11,9 +11,19 @@ vi.mock("../lib/db", () => ({ getDb: () => ({}) }));
 vi.mock("../lib/sync/server", async (original) => ({
   ...await original<typeof import("../lib/sync/server")>(), handleSync: vi.fn(async () => ({ status: 200, body: { ok: true } })),
 }));
+// The held state is pinned here whatever the build holds, so it is checked the same way before and after sharing opens.
+// "the open build" below checks the hold the build really has against its launch line, and what opens with it.
+const hold = vi.hoisted(() => ({ pinned: true }));
+vi.mock("../lib/sync/held", async (original) => {
+  const real = await original<typeof import("../lib/sync/held")>();
+  return { ...real, sharingHeld: () => hold.pinned || real.sharingHeld(), realSharingHeld: real.sharingHeld };
+});
 import { handleSync, newInviteToken, readSyncRequest } from "../lib/sync/server";
 import { importHouseholdKey, makeDeviceKeys, makeHouseholdKey, sealKeyLink, sealRecord, wrapForDevice } from "../lib/sync/crypto";
-import { sharingHeld } from "../lib/sync/held";
+import * as held from "../lib/sync/held";
+import { pendingOpen } from "./helpers/switch-state";
+const { sharingHeld } = held;
+const realSharingHeld = (held as unknown as { realSharingHeld: () => boolean }).realSharingHeld;
 import { syncDisclosed, syncLive, syncPaused } from "../lib/sync/switch";
 import { POST as sync } from "../app/api/sync/route";
 
@@ -50,7 +60,7 @@ const OPENING: Array<Record<string, string>> = [
   { LAUNCH_ALL: "1", KEEPWISE_RELEASE: "r1", KEEPWISE_DASHBOARD_COPY: "notice,sharing-details,w3-birthday,w3-school,w3-homes,w3-learn" },
   { LAUNCH_ALL: "1", KEEPWISE_STUDY: "1" }, { LAUNCH_ALL: "1", KEEPWISE_PREVIEW: "1" },
 ];
-afterEach(() => { vi.unstubAllEnvs(); vi.clearAllMocks(); });
+afterEach(() => { vi.unstubAllEnvs(); vi.clearAllMocks(); hold.pinned = true; });
 const set = (env: Record<string, string>) => { vi.unstubAllEnvs(); vi.stubEnv("APP_URL", ORIGIN); for (const [k, v] of Object.entries(env)) vi.stubEnv(k, v); };
 
 describe("sharing is held off in this build", () => {
@@ -94,4 +104,45 @@ describe("sharing is held off in this build", () => {
     expect(html).not.toMatch(/Start sharing|Ask to join/);
   });
 
+});
+
+describe("the open build", () => {
+  it("holds sharing exactly while its launch line is off", () => {
+    expect(realSharingHeld()).toBe(!pendingOpen("/api/sync"));
+  });
+
+  it("once the hold is off, serves sharing only on the members site, never on the free or preview site", async () => {
+    if (realSharingHeld()) return; // still held: the describe above is the whole check
+    hold.pinned = false;
+    for (const env of [{}, { KEEPWISE_RELEASE: "r1" }, { KEEPWISE_RELEASE: "r0m" }] as Array<Record<string, string>>) {
+      set(env);
+      expect(syncLive(), JSON.stringify(env)).toBe(true);
+      expect(syncPaused()).toBe(false);
+      expect(syncDisclosed()).toBe(true);
+      for (const body of await everyAction()) expect((await call(body)).status, String(body.action)).toBe(200);
+    }
+    expect(handleSync).toHaveBeenCalledTimes(3 * (await everyAction()).length);
+    vi.clearAllMocks();
+    for (const env of [{ KEEPWISE_RELEASE: "r0" }, { LAUNCH_ALL: "1", KEEPWISE_PREVIEW: "1" }, { SYNC_PAUSED: "1", KEEPWISE_RELEASE: "r0" }] as Array<Record<string, string>>) {
+      set(env);
+      expect(syncLive(), JSON.stringify(env)).toBe(false);
+      expect(syncDisclosed()).toBe(false);
+      for (const body of await everyAction()) expect((await call(body)).status, String(body.action)).toBe(404);
+    }
+    expect(handleSync).not.toHaveBeenCalled();
+    // SYNC_PAUSED is the leave-only mode for a build where sharing is not live (lib/sync/switch.ts); while live it changes nothing.
+    set({ SYNC_PAUSED: "1" });
+    expect(syncLive()).toBe(true);
+    expect(syncPaused()).toBe(false);
+  });
+
+  it("once the hold is off, the Sharing page offers to start or join sharing instead of the switched-off screen", async () => {
+    if (realSharingHeld()) return;
+    hold.pinned = false;
+    set({ KEEPWISE_RELEASE: "r1" });
+    const { default: SharingPage } = await import("../app/library/household/sharing/page");
+    const html = renderToStaticMarkup(await SharingPage());
+    expect(html).not.toContain("Sharing the plan between adults is being tested and isn’t switched on yet.");
+    expect(html).toMatch(/Start sharing|Ask to join/);
+  });
 });
