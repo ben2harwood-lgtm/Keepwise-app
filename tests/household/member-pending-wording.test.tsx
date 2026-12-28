@@ -321,8 +321,10 @@ describe("member pages with today's open groups", () => {
     }
   });
 
-  it("show no wording that is still waiting for Ben", async () => {
-    const markup = await memberMarkup(OPEN);
+  // Both as they stood on 22 December and with every group the register really opens, so a later group can't bring in an unsigned line.
+  it.each([...new Set([OPEN, REAL_OPEN.join(",")])])("show no wording that is still waiting for Ben (%s)", async (groups) => {
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", groups);
+    const markup = await memberMarkup(groups);
     expect(normalise(markup)).toContain("Your family dashboard");
     // The older lines' sources, rendered with the same open groups and homes.
     vi.spyOn(member, "useMember").mockReturnValue(stateFor(homes.family) as unknown as ReturnType<typeof member.useMember>);

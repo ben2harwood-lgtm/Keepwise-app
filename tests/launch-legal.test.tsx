@@ -7,6 +7,7 @@ import { SiteHeader } from "../components/SiteHeader";
 import { companyDisclosure } from "./helpers/company";
 import { configureTestSales } from "./setup/legal-sales";
 // Describes the legal pages as they will be once the sharing pull request lifts the hold (lib/sync/held.ts).
+import { COURSE_OPEN } from "./helpers/switch-state";
 import { stubSender } from "./helpers/sender-env";
 import { SUBSCRIPTION_BILLING_READY } from "../lib/account-release.mjs";
 import { syncLive } from "../lib/sync/switch";
@@ -84,6 +85,12 @@ const paragraphs = (html: string) => {
   return [...main.matchAll(/<(h[12]|p|li)\b[^>]*>(.*?)<\/\1>/gs)].map(match => text(match[2]));
 };
 
+/**
+ * The notice without its section about the phone app. That section says what the app keeps on the phone, on every release,
+ * because the app has no other notice (AppPrivacy in app/privacy/page.tsx; tests/privacy-additions.test.tsx checks its words).
+ */
+const withoutApp = (html: string) => html.replace(/<section id="app">[\s\S]*?<\/section>/, "");
+
 describe("legal notices by release", () => {
   it("isolates the sales quote so store readers keep the renewal notice", async () => {
     fixture();
@@ -107,11 +114,12 @@ describe("legal notices by release", () => {
     for (const html of [terms, privacy]) {
       expect(html).toContain("notices@fixture.example");
       expect(html).not.toMatch(/support@fixture|Stripe|Cloudflare|Fixture Hosting|Supabase|Resend|adequacy|United States|six years|log exports|request logs/i);
-      expect(html).not.toMatch(/Nothing on .* is for a child to use|family course|certificate|Mark session finished/);
+      expect(html).not.toMatch(/Nothing on .* is for a child to use/);
+      if (release === "r0" || !COURSE_OPEN) expect(withoutApp(html)).not.toMatch(/family course|certificate|Mark session finished/);
     }
     expect(privacy).toContain('id="children"');
     if (release === "r0") {
-      expect(terms + privacy).not.toMatch(/£|membership|checkout|refund|renewal|purchase|sign-in code|your account|household-sharing|href="\/(account|pricing|library)/i);
+      expect(withoutApp(terms + privacy)).not.toMatch(/£|membership|checkout|refund|renewal|purchase|sign-in code|your account|household-sharing|href="\/(account|pricing|library)/i);
       expect(terms).toContain("we take no payments");
       expect(privacy).toContain("Clear my answers from this device");
       expect(privacy).toContain("callback card");
@@ -351,7 +359,7 @@ describe("legal notices by release", () => {
     vi.stubEnv("LAUNCH_ALL", "1");
     vi.stubEnv("KEEPWISE_STUDY", "1");
     const { terms, privacy } = await notices();
-    expect(terms + privacy).not.toMatch(/family course|membership|Stripe|sign-in code|renewal|certificate|household-sharing|our database/i);
+    expect(withoutApp(terms + privacy)).not.toMatch(/family course|membership|Stripe|sign-in code|renewal|certificate|household-sharing|our database/i);
     expect(account.session).not.toHaveBeenCalled();
     expect(privacy).toContain("Cloudflare");
     expect(privacy).toContain('id="children"');

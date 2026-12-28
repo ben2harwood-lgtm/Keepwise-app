@@ -343,8 +343,8 @@ function AccountPrivacy({ checked, running, membership, course, email }: { check
         {membership && approved("CLM-1001") && <p>When we delete your account, we also remove Plus interest requests, quiz responses and enquiries matching your account email address. If you schedule deletion, we keep your request until you cancel it or we delete your account after your membership ends and billing is settled.</p>}
         <h3>Your account</h3>
         <p>You can ask us to delete your account at any time. We can also close an account under our terms.</p>
-        {/* Only while the deletion page itself offers both (app/account/delete/page.tsx). */}
-        {membership && ["CLM-400-120", "CLM-400-123"].every(claimSignedOff) && <Added line="deleteNow" />}
+        {/* Only while the deletion page itself offers both (app/account/delete/page.tsx). It names Stripe, so it waits for the provider checks too. */}
+        {membership && checked && ["CLM-400-120", "CLM-400-123"].every(claimSignedOff) && <Added line="deleteNow" />}
         {membership && applePays() && claimSignedOff("CLM-400-121") && <Added line="deleteApple" />}
         {!running && <p><strong>Automatic deletion is not running yet.</strong> We will update this notice when it starts.</p>}
         <p>{running ? "We keep" : "We plan to keep"} your account while your own membership or a household membership covers you.</p>

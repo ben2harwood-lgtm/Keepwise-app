@@ -24,8 +24,9 @@ export function releaseWalk(release: string | undefined, env: Record<string, str
     assert.equal(open.includes(path), served(path), path);
   }
 
-  const closed = new Set(["/family-pact", "/course", "/library/academy", "/library/playbooks/grooming",
-    "/checkout/stay-current", "/api/events", "/admin"]);
+  const closed = new Set(["/family-pact", "/library/playbooks/grooming", "/checkout/stay-current", "/api/events", "/admin"]);
+  // The course and the academy close until their own launch switch opens them (lib/launch.ts, lib/academy/open.mjs), and always on r0.
+  for (const path of ["/course", "/library/academy"]) if (free || !isLaunchPath(path)) closed.add(path);
   if (free) {
     for (const path of [...routes, ...LAUNCH_PATHS, "/auth/request"]) {
       if (!isFreeSitePath(path)) closed.add(path);

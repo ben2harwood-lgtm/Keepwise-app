@@ -1,5 +1,4 @@
 import { claimSignedOff } from "../lib/trust/claims";
-import { SUBSCRIPTION_BILLING_READY } from "../lib/account-release.mjs";
 import { REMINDERS_APPROVED } from "./helpers/switch-state";
 import { createHash } from "node:crypto";
 import { stubSender } from "./helpers/sender-env";
@@ -359,13 +358,6 @@ describe("live checkout waits for subscription billing", () => {
     vi.stubEnv("NODE_ENV", "production"); vi.stubEnv("BILLING_MODE", "live"); vi.stubEnv("STRIPE_SECRET_KEY", "sk_live_fixture");
     vi.mocked(getDb).mockReturnValue(f.db);
     expect(stripeConfig()?.mode).toBe("live");
-    if (SUBSCRIPTION_BILLING_READY) {
-      // Ready: the subscription-billing gate no longer refuses first; the sale goes on to record its intent in the database.
-      // (What the provider step does with this test-mode fixture in live mode is written up separately, not checked here.)
-      expect((await POST(nativePost())).status).toBe(303);
-      expect(f.rpc.mock.calls.map(([name]) => name)[0]).toBe("kws_create_intent");
-      return;
-    }
     expectRefused(await POST(nativePost()));
     expect(vi.mocked(f.db.rpc)).not.toHaveBeenCalled();
     expect(f.fetcher).not.toHaveBeenCalled();

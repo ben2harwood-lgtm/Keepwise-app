@@ -1,3 +1,5 @@
+import { COURSE_OPEN } from "../helpers/switch-state";
+import { academyOpens } from "../../lib/academy/open.mjs";
 import { resolve } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it, vi } from "vitest";
@@ -56,7 +58,11 @@ it("keeps the signed-out R1 privacy notice free of the member stack's seller set
 it.each(["r0", "r0m", "r1"])("walks the %s sitemap and checks the right exclusions", release => {
   const { open, closed } = releaseWalk(release, { ...flags, KEEPWISE_RELEASE: release }, manifest);
   expect(open).toEqual(expect.arrayContaining([...sitemapPaths(release === "r1"), "/plan"]));
-  expect(closed).toEqual(expect.arrayContaining(["/course", "/library/academy", "/family-pact"]));
+  expect(closed).toContain("/family-pact");
+  // Each is closed until its own switch opens it, and always closed on the free site.
+  expect(closed.includes("/course")).toBe(release === "r0" || !COURSE_OPEN);
+  expect(closed.includes("/library/academy")).toBe(release === "r0" || !academyOpens("/library/academy"));
+  expect(open.includes("/course")).toBe(release !== "r0" && COURSE_OPEN);
   expect(open.filter(path => closed.includes(path))).toEqual([]);
   expect(release === "r1" ? open : closed).toEqual(expect.arrayContaining(["/pricing", "/checkout/system", "/gift"]));
   expect(release === "r0" ? closed : open).toEqual(expect.arrayContaining(["/sign-in"]));

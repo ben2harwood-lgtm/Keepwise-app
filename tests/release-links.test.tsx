@@ -13,6 +13,7 @@ import { syncDisclosed, syncLive } from "../lib/sync/switch";
 import type { CapabilityManifest } from "../contracts/capability";
 import { capabilityVisible } from "../features/_shell/catalogue";
 import { academyOpens } from "../lib/academy/open.mjs";
+import { dashboardApprovals } from "../lib/household/approval.mjs";
 import { COURSE_OPEN } from "./helpers/switch-state";
 import { brand } from "../lib/brand";
 import { byType } from "../lib/content";
@@ -73,6 +74,8 @@ afterAll(() => vi.unstubAllGlobals());
 
 beforeEach(() => {
   for (const key of ["KEEPWISE_RELEASE", "KEEPWISE_PREVIEW", "LAUNCH_ALL", "KEEPWISE_STUDY"]) vi.stubEnv(key, "");
+  // The groups the build opens (next.config.mjs), so a page that waits for its group answers as it would once built.
+  vi.stubEnv("KEEPWISE_DASHBOARD_COPY", dashboardApprovals());
 });
 afterEach(() => vi.unstubAllEnvs());
 
