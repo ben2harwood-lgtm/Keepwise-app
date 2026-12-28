@@ -150,7 +150,7 @@ export const tools: Tool[] = [
     needs: {
       time: { status: "yes", text: "On Windows, Android, iPhone and iPad." },
       apps: { status: "part", text: "On Android and Windows, not on iPhone or iPad." },
-      web: { status: "yes", text: "On Windows, Android, iPhone and iPad. On phones, Norton suggests using its own browser." },
+      web: { status: "yes", text: "On Windows, Android, iPhone and iPad. For web monitoring on iPhone and iPad, use Norton Family’s browser. Norton recommends it on Android too. Search and YouTube reports need Norton’s browser on mobile or its browser extension on Windows." },
       location: { status: "yes", text: "An approximate location for your child’s device." },
       messages: { status: "no", text: "Norton says text message supervision is currently switched off." },
     },

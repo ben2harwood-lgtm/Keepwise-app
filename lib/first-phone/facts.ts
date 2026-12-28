@@ -1423,7 +1423,7 @@ export const apps: AppFact[] = [
       { label: "Meta's Family Centre page for Instagram", url: "https://familycenter.meta.com/uk/our-products/instagram/" }, // C9
     ],
     // C9 parent tool
-    parentNote: "Supervision is for a teen aged 13 to 17 and a parent over 18. Both must agree, and there is one supervising parent per teen.",
+    parentNote: "Supervision is for teens aged 13 to 17 and an eligible parent or guardian. Both must agree. Only one parent or guardian can supervise each account at a time.",
     notSaid: null,
     source: "https://help.instagram.com/581066165581870", // C9
     otherSources: ["https://help.instagram.com/995996839195964"], // C9
