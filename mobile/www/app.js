@@ -156,15 +156,11 @@
     return;
   }
 
-  async function pending() {
-    const { notifications } = await notes.getPending();
+  // J01-4: only reminders still to come. getPending() can also return reminders that have already fired (Android
+  // keeps their records), which can never be cancelled away; those are left alone in the notification shade.
+  async function scheduled() {
+    const { notifications } = await notes.getAll({ state: "SCHEDULED" });
     return notifications.map(n => Number(n.id)).filter(id => ids.includes(id));
-  }
-
-  async function clear(existing) {
-    if (!existing.length) return;
-    await notes.cancel({ notifications: existing.map(id => ({ id })) });
-    if ((await pending()).length) throw new Error("Cancellation incomplete");
   }
 
   function matches(value, existing) {
@@ -183,7 +179,6 @@
     const previous = saved === "monthly" || saved === "quarterly" ? saved : "off";
     let value = request || previous;
     let message;
-    let scheduling = false;
     try {
       if (value !== "off") {
         const permission = request ? await notes.requestPermissions() : await notes.checkPermissions();
@@ -192,35 +187,32 @@
           message = denied;
         }
       }
-      const existing = await pending();
+      // J01-4: the family's choice is kept from here on, whatever happens below, so a failed or interrupted change
+      // is tried again when the app next opens or comes back.
+      localStorage.setItem(key, value);
+      const existing = await scheduled();
       // Resume can also follow a permission dialog. Leave a complete batch undisturbed.
       if (resume && value !== "off" && matches(value, existing)) return [value, describe(value), true];
-      await clear(existing);
-      // Once the old dates are gone, never resurrect that choice after a failed replacement.
-      if (value !== "off") {
-        localStorage.removeItem(key);
-        const notifications = window.KWLogic.reminderDates(value, new Date()).map((at, i) => ({
-          id: ids[i],
-          title: "Family check-in",
-          body: "Ten minutes together: anything new on phones, apps or messages this month?",
-          schedule: { at, allowWhileIdle: true },
-        }));
-        scheduling = true;
-        await notes.schedule({ notifications });
-        if (!matches(value, await pending())) throw new Error("Schedule incomplete");
-      }
-      localStorage.setItem(key, value);
-      return [value, message || describe(value), scheduling];
+      const wanted = window.KWLogic.reminderDates(value, new Date()).map((at, i) => ({
+        id: ids[i],
+        title: "Family check-in",
+        body: "Ten minutes together: anything new on phones, apps or messages this month?",
+        // J01-7: never ask for exact alarms (the manifest removes that permission); timing can vary.
+        schedule: { at, allowWhileIdle: true },
+        isExactNotification: false,
+      }));
+      // J01-4: the new dates replace the old ones under the same ids. Only reminders the new choice doesn't use
+      // are cancelled, after the new ones are scheduled, so a failure never leaves the family with none.
+      if (wanted.length) await notes.schedule({ notifications: wanted });
+      const extra = existing.filter(id => !wanted.some(n => n.id === id));
+      if (extra.length) await notes.cancel({ notifications: extra.map(id => ({ id })) });
+      if (!matches(value, await scheduled())) throw new Error("Schedule incomplete");
+      return [value, message || describe(value), value !== "off"];
     } catch {
-      // A rejection can happen after a partial native write. Only restore a verified state.
-      if (scheduling) await clear(await pending());
-      const remaining = await pending();
-      if (!remaining.length) {
-        localStorage.setItem(key, "off");
-        return ["off", retry];
-      }
+      // A rejection can happen after a partial native write. Only show a verified state.
+      const remaining = await scheduled();
+      if (!remaining.length) return ["off", retry];
       if (matches(previous, remaining)) return [previous, retry];
-      localStorage.removeItem(key);
       return [null, unknown];
     }
   }

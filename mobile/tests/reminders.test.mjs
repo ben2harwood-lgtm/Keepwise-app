@@ -14,11 +14,17 @@ function home(saved = "off", overrides = {}, App) {
     value, addEventListener(name, fn) { this[name] = fn; },
   }));
   const pending = new Map([[22, { id: 22 }]]);
+  // Like the Android plugin: a reminder that has fired keeps its record, so getPending() still lists it and
+  // cancel() can't remove it. getAll({ state: "SCHEDULED" }) lists only the ones still to come.
+  const delivered = new Map();
   const plugin = {
     addListener: listen,
     requestPermissions: async () => ({ display: "granted" }),
     checkPermissions: async () => ({ display: "granted" }),
-    getPending: async () => ({ notifications: [...pending.values()] }),
+    getPending: async () => ({ notifications: [...pending.values(), ...delivered.values()] }),
+    getAll: async ({ state } = {}) => ({
+      notifications: state === "SCHEDULED" ? [...pending.values()] : [...pending.values(), ...delivered.values()],
+    }),
     async cancel({ notifications }) { notifications.forEach(n => pending.delete(n.id)); },
     async schedule({ notifications }) { notifications.forEach(n => pending.set(n.id, n)); },
     ...overrides,
@@ -39,7 +45,7 @@ function home(saved = "off", overrides = {}, App) {
     vm.runInContext(read("www/" + file), context);
   }
   return {
-    context, plugin, pending, events, elements,
+    context, plugin, pending, delivered, events, elements,
     saved: () => saved,
     status: () => elements["remind-status"].textContent,
     choose(value) {
@@ -98,15 +104,18 @@ test("rejected cancellation cannot report Off over an existing schedule", async 
   app.plugin.cancel = reject;
   app.choose("off");
   await settle();
-  app.check("monthly", 12);
+  // The radio shows what is still in force; the family's Off stays saved, so the next open tries again.
+  assert.equal(app.saved(), "off");
+  assert.equal(app.pending.size - 1, 12);
   assert.match(app.status(), /try again/i);
   app.plugin.cancel = async () => {};
   app.choose("off");
   await settle();
-  app.check("monthly", 12);
+  assert.equal(app.saved(), "off");
+  assert.equal(app.pending.size - 1, 12);
 });
 
-test("failed reschedule cleans up partial dates and allows retry", async () => {
+test("failed reschedule keeps the old batch and the family's choice, and a retry completes it", async () => {
   const app = home("monthly");
   await settle();
   const schedule = app.plugin.schedule;
@@ -116,7 +125,9 @@ test("failed reschedule cleans up partial dates and allows retry", async () => {
   };
   app.choose("quarterly");
   await settle();
-  app.check("off", 0);
+  // J01-4: nothing was cancelled before the new batch was in place, and the choice is still saved for a retry.
+  assert.equal(app.pending.size - 1, 12);
+  assert.equal(app.saved(), "quarterly");
   assert.match(app.status(), /try again/i);
   app.plugin.schedule = schedule;
   app.choose("quarterly");
@@ -209,7 +220,7 @@ test("a native resume checks for revocation without relying on browser visibilit
   app.check("off", 0);
 });
 
-test("unverified partial reminders never leave a stored Off after failed cleanup", async () => {
+test("unverified partial reminders never leave a stored Off, and keep the family's choice", async () => {
   const app = home();
   await settle();
   const schedule = app.plugin.schedule;
@@ -218,19 +229,19 @@ test("unverified partial reminders never leave a stored Off after failed cleanup
   app.choose("monthly");
   await settle();
   assert.match(app.status(), /may still arrive/);
-  assert.equal(app.saved(), null);
+  assert.equal(app.saved(), "monthly");
   assert.equal(app.pending.size, 3);
 });
 
 test("failed inspection does not claim success and a retry reconciles", async () => {
   const app = home("monthly");
   await settle();
-  const getPending = app.plugin.getPending;
-  app.plugin.getPending = reject;
+  const getAll = app.plugin.getAll;
+  app.plugin.getAll = reject;
   app.choose("off");
   await settle();
   assert.match(app.status(), /may still arrive/);
-  app.plugin.getPending = getPending;
+  app.plugin.getAll = getAll;
   app.choose("off");
   await settle();
   app.check("off", 0);
@@ -287,5 +298,49 @@ test("the ring counts calendar days to the first verified reminder and clears on
     await settle();
     assert.equal(app.elements["ring-count"].textContent, "");
     assert.equal(app.elements["ring-unit"].textContent, "");
+  }
+});
+
+test("J01-4: a reminder that has fired and is still in the shade doesn't stop the top-up", async () => {
+  const app = home("monthly");
+  await settle();
+  app.check("monthly", 12);
+  // The first reminder fires and stays unread: Android keeps its record, outside the scheduled ones.
+  app.delivered.set(1001, app.pending.get(1001));
+  app.pending.delete(1001);
+  app.plugin.cancel = async ({ notifications }) => {
+    assert.ok(notifications.every(n => !app.delivered.has(n.id)), "never tries to cancel a delivered reminder");
+    notifications.forEach(n => app.pending.delete(n.id));
+  };
+  app.events.visibilitychange();
+  await settle();
+  app.check("monthly", 12);
+  assert.equal(app.status(), "12 monthly reminders scheduled. Timing can vary.");
+  assert.ok(app.delivered.has(1001), "the unread reminder stays where it is");
+});
+
+test("J01-4: the old batch is cancelled only after the new one is scheduled, and only the ids it no longer uses", async () => {
+  const app = home("monthly");
+  await settle();
+  const calls = [];
+  const { schedule, cancel } = app.plugin;
+  app.plugin.schedule = async args => { calls.push(["schedule", args.notifications.map(n => n.id)]); await schedule(args); };
+  app.plugin.cancel = async args => { calls.push(["cancel", args.notifications.map(n => n.id)]); await cancel(args); };
+  app.choose("quarterly");
+  await settle();
+  app.check("quarterly", 8);
+  assert.equal(JSON.stringify(calls), JSON.stringify([
+    ["schedule", [1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008]],
+    ["cancel", [1009, 1010, 1011, 1012]],
+  ]));
+});
+
+test("J01-7: every reminder is scheduled as inexact, so Android never opens the exact-alarm settings", async () => {
+  for (const choice of ["monthly", "quarterly"]) {
+    const app = home(choice);
+    await settle();
+    const ours = [...app.pending.values()].filter(n => n.id !== 22);
+    assert.ok(ours.length > 0);
+    for (const n of ours) assert.equal(n.isExactNotification, false);
   }
 });

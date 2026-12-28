@@ -20,6 +20,7 @@ function home(saved, Widgets, extra = {}) {
     requestPermissions: async () => ({ display: "granted" }),
     checkPermissions: async () => ({ display: "granted" }),
     getPending: async () => ({ notifications: [...pending.values()] }),
+    getAll: async () => ({ notifications: [...pending.values()] }),
     async cancel({ notifications }) { notifications.forEach(n => pending.delete(n.id)); },
     async schedule({ notifications }) { notifications.forEach(n => pending.set(n.id, n)); },
   };
