@@ -6,6 +6,8 @@
 	<false/>
 	<key>NSPrivacyTrackingDomains</key>
 	<array/>
+	<!-- TODO: NSPrivacyCollectedDataTypes waits for the owner's attestation of the App Privacy answers
+	     (docs/mobile/STORE-PACK-V1.md, section 4). Fill it with the attested types before the store archive. -->
 	<key>NSPrivacyCollectedDataTypes</key>
 	<array/>
 	<key>NSPrivacyAccessedAPITypes</key>
