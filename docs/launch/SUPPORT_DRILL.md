@@ -163,8 +163,8 @@ delete their account themselves at [`/account`](../../app/account/page.tsx). Don
 
 1. The proof must come from outside the inbox, and from something a partner wouldn't have. A reply, a code sent to the inbox, the joining date and an invitation
    aren't enough, even together. Never ask for a passport or for details about children.
-2. Agree with the account holder a safe way to hear from us, and a day when it's safe to delete, because the change can be noticed. Tell them that any free year or
-   unused gift code ends with the account.
+2. Agree with the account holder a safe way to hear from us, and a day when it's safe to delete, because the change can be noticed. Tell them that any free year ends
+   with the account, and any gift whose code was never downloaded is cancelled and refunded.
 3. Ben decides every time. He writes down the case number, what proved it, the safe way to write and the day.
 4. If there's no such proof, stop, delete nothing and hand it to Ben. Never guess. If they say they didn't ask, close the case.
 5. If they asked for only part of it to go, such as one form message, don't use the script. Tell Ben.

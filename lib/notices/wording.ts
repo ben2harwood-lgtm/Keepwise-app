@@ -18,8 +18,8 @@ const ACCOUNT = ["100", "101", "102", "103"].map(n => `CLM-400-${n}`);
 export const requiredEmailWordingReady = () => [...REQUIRED_EMAIL_CLAIMS, ...ACCOUNT].every(claimSignedOff);
 
 /** The corrected lines a gift buyer reads. They read as one, so until all are approved the earlier words show. */
-export const GIFT = Array.from({ length: 13 }, (_, i) => `CLM-400-${160 + i}`);
+export const GIFT = [...Array.from({ length: 13 }, (_, i) => 160 + i), 205, 206, 207, 208, 209, 210, 213].map(n => `CLM-400-${n}`);
 export const giftWordingReady = () => GIFT.every(claimSignedOff);
 /** Gift lines already in use that Ben has not approved yet. With those above, no gift is sold for real money until he has. */
-export const GIFT_SALE = ["024", "036", "037", "038", "039", "040", "041", "042", "043", "044", "045", "060", "061"].map(n => `CLM-400-${n}`);
+export const GIFT_SALE = ["024", "036", "037", "038", "039", "040", "041", "042", "043", "044", "045", "060", "061", "173", "174", "211", "212"].map(n => `CLM-400-${n}`);
 export const giftSaleWordingReady = () => giftWordingReady() && GIFT_SALE.every(claimSignedOff);

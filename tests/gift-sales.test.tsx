@@ -1,4 +1,5 @@
 /** Gift buying has its own switch. Memberships can be on sale while it is off, and nothing a gift holder needs depends on it. */
+import { readFileSync } from "node:fs";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -17,6 +18,8 @@ vi.mock("../components/SiteHeader", () => ({ SiteHeader: () => null }));
 vi.mock("../components/SiteFooter", () => ({ SiteFooter: () => null }));
 import GiftPage from "../app/gift/page";
 import { POST } from "../app/api/billing/gift/route";
+import { GIFT_DELIVERY, GIFT_OFFER } from "../lib/billing/gift";
+import { paymentMethod, supplyLimits } from "../lib/legal";
 import * as release from "../lib/account-release.mjs";
 import { paymentsAvailable, giftSalesAvailable } from "../lib/billing/available";
 import { prepareCheckout, startNowWording, type CheckoutIo } from "../lib/checkout";
@@ -62,8 +65,21 @@ describe("the gift switch", () => {
     expect(await post(`action=redeem&code=${"a".repeat(32)}&start_now=${startNowWording().version}`)).toBe("/library");
     expect(await post(`action=refund&intent=${intent}`)).toBe("/gift?result=refund");
     expect(fetch).toHaveBeenCalledTimes(1);
-    expect(await post(`action=issue&intent=${intent}`)).toBeNull(); // The code itself, not a redirect.
+    expect(await post(`action=issue&intent=${intent}&version=0`)).toBeNull(); // The code itself, not a redirect.
     expect(f.rpc).toHaveBeenCalledWith("kws_issue_gift", expect.objectContaining({ intent }));
+  });
+
+  it("says what is included, how to pay and how the code arrives before the order button", async () => {
+    f.gifts = true;
+    const html = await page();
+    const order = html.indexOf('value="buy"');
+    for (const part of [GIFT_OFFER, GIFT_DELIVERY, paymentMethod, supplyLimits]) {
+      expect(html).toContain(part);
+      expect(html.indexOf(part)).toBeLessThan(order);
+    }
+    // Checkout itself is limited to cards for every tier.
+    expect(paymentMethod).toContain("card payments only");
+    expect(readFileSync("lib/billing/fulfilment.ts", "utf8")).toContain('"allowed_payment_method_types[0]": "card"');
   });
 
   it("opens the page and the POST together, only where payments are open", async () => {

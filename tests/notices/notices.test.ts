@@ -605,7 +605,10 @@ describe("the gift buyer's confirmation email", () => {
     expect(sent).toHaveLength(1);
     expect(sent[0].text).toContain(`On 13 January 2027 you asked us to cancel your KeepWise gift. Reference: ${reference}.`);
     expect(sent[0].text).toContain("the full £99 to the card you paid with");
-    expect(sent[0].text).not.toMatch(/membership/i);
+    // Nothing about a membership of the buyer's own. The gift contract comes after, because no purchase email was sent.
+    const [outcome, contract] = sent[0].text.split("The contract as it stood when you paid, for your records:");
+    expect(outcome).not.toMatch(/membership/i);
+    expect(contract).toContain("I hereby give notice");
   });
 
   it("carries the whole contract, the least refund time and the next step, and never a code or a release date", () => {

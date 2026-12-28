@@ -9,12 +9,13 @@
 import { expectedPence, gbpPence, plans, type Plan } from "../pricing";
 import { giftContract, legal, libraryRequirements, MEMBERSHIP_INCLUDES, paymentMethod, sellerDisclosure, supplyLimits, syncLive } from "../legal";
 import { followingRenewal, cancelDeadlines, underDmcc, startOfUkDay, DMCC_SUBSCRIPTIONS_START } from "../billing/subscription";
-import { GIFT_CANCEL_LAW, GIFT_CANCEL_SENT, GIFT_TERMS, giftRefunds } from "../billing/gift";
+import { GIFT_CANCEL_LAW, GIFT_CANCEL_SENT, GIFT_TERMS, giftContractRecord, giftRefunds } from "../billing/gift";
 import { ukDate } from "../billing/uk-days.mjs";
 import { CANCEL_NOTICE, MINIMUM_COMMITMENT, PRICE_CHANGES, START_NOW_VERSIONS } from "../checkout";
 import { MONTHLY_REMINDERS, yearlyReminderTiming } from "./schedule";
 import { MONTHLY_BILLING, offer } from "../offer";
 import { RECHECK_EMAIL } from "../recheck/copy";
+import { appOrigin } from "../auth/policy";
 import { claimSignedOff } from "../trust/claims";
 import { giftWordingReady, UPGRADE_REFUND_CLAIMS } from "./wording";
 
@@ -421,13 +422,17 @@ export function acknowledgement(f: {
   ], foot);
 }
 
-/** The record of a gift cancelled from the gift page. Its key names the purchase; there is no membership to describe. */
+/**
+ * The record of a cancelled gift. Its key names the purchase; there is no membership to describe. The contract comes with it,
+ * because a gift cancelled early never gets its purchase email (reg 16).
+ */
 export function giftCancelled(f: { reference: string; askedAt: Date; pence: number | null }): Rendered {
   if (f.pence === null) throw new Error("notices_refund_amount");
   return render("KeepWise: your gift is cancelled", "We received your cancellation", [
     { p: `On ${ukDay(f.askedAt)} you asked us to cancel your KeepWise gift. Reference: ${f.reference}. The gift code can’t be used.`, strong: true },
     { p: giftWordingReady() ? `We have accepted your request for a full refund of ${gbpPence(f.pence)} to your original card. This email confirms your request. Once issued, refunds usually take 5 to 10 working days to appear.`
       : `We are refunding the full ${gbpPence(f.pence)} to the card you paid with. Once issued, refunds usually take 5 to 10 working days to arrive.` },
+    ...giftContractRecord({ seller: sellerDisclosure, ...giftContract(), origin: appOrigin() }).map(p => ({ p })),
   ], footer("Please keep this email as a record of your cancellation."));
 }
 

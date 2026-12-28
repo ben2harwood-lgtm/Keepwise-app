@@ -17,12 +17,14 @@ const digest = (code: string) => createHash("sha256").update(code).digest("hex")
 
 export async function POST(request: Request): Promise<Response> {
   if (!SUBSCRIPTION_BILLING_READY) return new Response("Not found", { status: 404, headers: AUTH_HEADERS });
+  const receivedAt = new Date();
   if (!sameOriginPost(request)) return new Response("Forbidden", { status: 403, headers: AUTH_HEADERS });
   const invalid = () => new Response("Invalid gift request", { status: 400, headers: AUTH_HEADERS });
   try {
     const form = await readAuthForm(request);
     const action = form.get("action");
-    const fields = action === "buy" ? [START_NOW_FIELD] : action === "redeem" ? [START_NOW_FIELD, "code"] : ["intent"];
+    const fields = action === "buy" ? [START_NOW_FIELD] : action === "redeem" ? [START_NOW_FIELD, "code"]
+      : action === "saved" ? ["intent", "day"] : action === "issue" || action === "replace" ? ["intent", "version"] : ["intent"];
     if (!action || !["buy", "redeem", "issue", "replace", "refund", "confirm", "saved"].includes(action) ||
         form.size !== fields.length + 1 || fields.some(key => form.getAll(key).length !== 1)) return invalid();
 
@@ -61,15 +63,21 @@ export async function POST(request: Request): Promise<Response> {
       });
     }
     // Pressed once the file is there: a download can break off, and the refund time must not start without the copy.
-    if (action === "saved") return redirect(await giftConfirmationSaved(db, buyer, intent, mode) ? "/gift" : "/gift?result=held");
+    if (action === "saved") {
+      const day = form.get("day") ?? "";
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !Number.isFinite(Date.parse(day))) return invalid();
+      return redirect(await giftConfirmationSaved(db, buyer, intent, mode, day) ? "/gift" : "/gift?result=nofile");
+    }
     if (action === "refund") {
-      await requestGiftRefund(db, buyer, intent, config);
+      await requestGiftRefund(db, buyer, intent, config, receivedAt);
       return redirect("/gift?result=refund");
     }
     // The code is worth a year's membership to whoever holds it.
     if (!recentlyProved(session.signedInAt, PAY_FRESH_SECONDS)) return redirect("/sign-in?reason=pay&next=%2Fgift");
+    const version = form.get("version") ?? "";
+    if (!/^\d{1,6}$/.test(version)) return invalid();
     const code = randomBytes(16).toString("hex");
-    const { error } = await db.rpc("kws_issue_gift", { buyer, intent, mode, digest: digest(code), replacing: action === "replace" });
+    const { error } = await db.rpc("kws_issue_gift", { buyer, intent, mode, digest: digest(code), replacing: action === "replace", version: Number(version) });
     if (error) return redirect("/gift?result=held");
     // Deliver once, outside URLs, React page payloads, cookies and browser storage.
     return new Response(`A year of ${brand.name} for your household\n\n${code.match(/.{4}/g)!.join("-")}\n\nSign in at ${origin}/gift and use this code once to start your 365 days. No card needed. It never renews.\n`, {
