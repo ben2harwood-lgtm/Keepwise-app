@@ -7,7 +7,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { sliceReaders } from "../../features/_shell/generated-state";
 import { getMemberSchema } from "../../lib/member/content";
 import { SLICE } from "../../lib/household/state";
-import { addPerson, markDone, startMap as untaggedStart, splitHousehold, tagEveryone } from "../../lib/household/state";
+import { addPerson, markDone, startMap as newPlan, splitHousehold, tagEveryone } from "../../lib/household/state";
+/** A plan made before 28 December 2026, when people from the first questions had no tag. */
+const untaggedStart = (...args: Parameters<typeof newPlan>) => { const m = newPlan(...args); return { ...m, people: m.people.map(({ k: _, ...person }) => person) }; };
 // Shared plans always tag everyone (lib/sync/client.ts readContents), as startHousehold does.
 const startMap = (...args: Parameters<typeof untaggedStart>) => { const m = untaggedStart(...args); return { ...m, people: tagEveryone(m).people }; };
 import { importHouseholdKey, makeDeviceKeys, makeHouseholdKey, openRecord, sealRecord } from "../../lib/sync/crypto";

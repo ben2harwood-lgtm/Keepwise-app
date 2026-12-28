@@ -37,8 +37,8 @@ afterEach(() => {
 });
 
 describe("legacy trusted grown-ups", () => {
-  function legacy(trusted: NonNullable<HouseholdMap["people"][number]["trusted"]>) {
-    const map = family();
+  function legacy(trusted: NonNullable<HouseholdMap["people"][number]["trusted"]>, plan = family()) {
+    const map = structuredClone(plan);
     map.people[2].trusted = trusted;
     return map;
   }
@@ -64,10 +64,11 @@ describe("legacy trusted grown-ups", () => {
   });
 
   it("drops a removed grown-up from every list, locally and in a shared-plan merge", () => {
-    const map = legacy(["p4", "teacher"]);
+    const plan = family();
+    const map = legacy(["p4", "teacher"], plan);
     expect(removePerson(map, "p4").people[2].trusted).toEqual(["teacher"]);
     expect("trusted" in removePerson(legacy(["p4"]), "p4").people[2]).toBe(false);
-    const merged = mergeHousehold(pack(map), pack(removePerson(map, "p4")), pack(legacy(["p4", "teacher", "p2"])));
+    const merged = mergeHousehold(pack(map), pack(removePerson(map, "p4")), pack(legacy(["p4", "teacher", "p2"], plan)));
     // Both sides changed the child, so theirs is kept (as for any clash), without the grown-up who was removed.
     expect(merged.value.map.people.find(p => p.id === "p3")?.trusted).toEqual(["teacher", "p2"]);
   });
