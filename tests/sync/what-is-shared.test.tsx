@@ -7,7 +7,7 @@ import { portableMap, type Person, type StoredMap } from "../../lib/household/st
 const TOLD: Record<keyof Person, string | null> = {
   id: null, k: null, trusted: null, routine: null,
   role: "Everyone on the map by role", relation: "Everyone on the map by role", ageBand: "age band", devices: "what devices", apps: "apps and AI tools", ai: "apps and AI tools", account: "main account type",
-  bandOn: "when you last confirmed their age band", swapped: "when it was last replaced", charge: "where their phone charges", away: "phone times",
+  bandOn: "when you last confirmed their age band", swapped: "when it was last replaced", charge: "where their phone stays overnight", away: "phone times",
   schoolAi: "the school’s AI and device rules", schoolHome: "the school’s AI and device rules", spend: "spending rules", homes: "whether they live across two homes",
   recovery: "Who can get each person back into their accounts", checksWith: "who each person checks with",
 };

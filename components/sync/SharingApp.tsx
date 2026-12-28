@@ -71,7 +71,7 @@ export function WhatIsShared() {
     <ul className={styles.points}>
       {approved("times") && <li>Everyone you approve can see and change the family’s phone times and phone-free places. Changes made while sharing is paused will be sent when it resumes.</li>}
       <li>Everyone on the map by role and age band, what devices, apps and AI tools each person uses, and their main account type.</li>
-      <li>For each child: when you last confirmed their age band, where their phone charges, when it was last replaced, the school’s AI and device rules, spending rules, and whether they live across two homes.</li>
+      <li>For each child: when you last confirmed their age band, where their phone stays overnight, when it was last replaced, the school’s AI and device rules, spending rules, and whether they live across two homes.</li>
       <li>Who can get each person back into their accounts, and who each person checks with before acting on an urgent request.</li>
       <li>Which steps are done or set aside, and on which day; the dates of household check-ins; and a short list of recent steps, some linked to a person.</li>
       <li>Every adult and browser that has access or has asked to join: a partly hidden email, a short code for the browser, whether it is approved or still waiting, and the date they joined or asked.</li>

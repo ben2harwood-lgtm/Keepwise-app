@@ -53397,7 +53397,7 @@
     },
     {
       "id": "CLM-7823",
-      "wording": "Every approved adult also sees what the map says about each child: their age band and when you last confirmed it, devices, apps and AI tools, what kind of main account they have, who can get them back into it, who they check with, phone times and where their phone charges, when their phone was last replaced, the school’s AI and device rules, spending rules, and whether they live across two homes.",
+      "wording": "Every approved adult also sees what the map says about each child: their age band and when you last confirmed it, devices, apps and AI tools, what kind of main account they have, who can get them back into it, who they check with, phone times and where their phone stays overnight, when their phone was last replaced, the school’s AI and device rules, spending rules, and whether they live across two homes.",
       "sources": [
         "app/privacy/page.tsx"
       ],
@@ -53413,7 +53413,7 @@
     },
     {
       "id": "CLM-7824",
-      "wording": "The household map can hold, for each child, fixed choices you pick: an age band and when you last confirmed it, devices, apps and AI tools, phone times and where their phone charges, when their phone was last replaced, the school’s rules on AI and devices at home, spending rules, and whether they live across two homes. It has no space for names, dates of birth, schools or addresses. It stays in your browser",
+      "wording": "The household map can hold, for each child, fixed choices you pick: an age band and when you last confirmed it, devices, apps and AI tools, phone times and where their phone stays overnight, when their phone was last replaced, the school’s rules on AI and devices at home, spending rules, and whether they live across two homes. It has no space for names, dates of birth, schools or addresses. It stays in your browser",
       "sources": ["app/privacy/page.tsx"],
       "surfaces": ["/privacy"],
       "kind": "privacy",
@@ -160329,7 +160329,7 @@
     },
     {
       "id": "CLM-1227-064",
-      "wording": "For each child: when you last confirmed their age band, where their phone charges, when it was last replaced, the school’s AI and device rules, spending rules, and whether they live across two homes.",
+      "wording": "For each child: when you last confirmed their age band, where their phone stays overnight, when it was last replaced, the school’s AI and device rules, spending rules, and whether they live across two homes.",
       "sources": [
         "components/sync/SharingApp.tsx"
       ],
