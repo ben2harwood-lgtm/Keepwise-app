@@ -3,7 +3,6 @@ import { createElement, type ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import EmergencyPage from "../../app/emergency/page";
-import FirstHourPage from "../../app/first-hour/page";
 import { manifest } from "../../features/something-happened/manifest";
 import { capabilityVisible } from "../../features/_shell/catalogue";
 import { addMonths, addWorkingDays } from "../../features/something-happened/logic/days";
@@ -18,7 +17,9 @@ import { spending } from "../../features/something-happened/ui/spending";
 import { Path } from "../../features/something-happened/ui/frame";
 import { opened } from "../../features/something-happened/logic/book";
 import { makeContact, refProblem } from "../../features/something-happened/logic/shared";
-import { HELP_PAGE_LINES } from "../../lib/safety/help-page-lines";
+import { FirstHourHelp } from "../../app/first-hour/FirstHourHelp";
+import { FIRST_HOUR_LINES } from "../../lib/safety/help-page-lines";
+import { EMERGENCY_CARDS, plain, REPORT } from "../../lib/safety/help-pages";
 import { isLaunchPath } from "../../lib/launch";
 import { pendingOpen } from "../helpers/switch-state";
 import { BULLYING_HELP, PICTURE_HELP, pictureHelpHeld } from "../../lib/safety/picture-help";
@@ -32,7 +33,7 @@ import * as bullyingWords from "../../features/something-happened/words-bullying
 const { CRIMES, SHARED } = sharedWords;
 const called = { on: "2027-01-11", ref: "AB 123" };
 const firstDay: PathRecord = {
-  ...emptyRecord, contacts: { bank: called, report: called }, secure: ["password", "code", "card", "device"], keep: ["messages", "numbers", "payment"],
+  ...emptyRecord, contacts: { bank: called, report: called }, secure: ["password", "code", "card", "device"], keep: ["details", "papers"],
 };
 const waiting: PathRecord = { ...firstDay, payment: "transfer", who: "child", checkIns: ["today"] };
 
@@ -297,12 +298,16 @@ describe("wording", () => {
     .replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\s+/g, " ");
   const guideText = (slug: string) => read(`content/guides/${slug}.mdx`).replace(/\*\*/g, "").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/\s+/g, " ");
   const emergency = page(EmergencyPage);
-  // The corrections count too, because they reach /first-hour and this feature in the same release.
-  const urgent = `${page(FirstHourPage)} ${emergency} ${HELP_PAGE_LINES.join(" ")}`;
+  // The rebuilt pages, whether or not they are switched on yet: this feature opens in the same release as them.
+  const rebuilt = `${page(FirstHourHelp)} ${EMERGENCY_CARDS().flatMap(({ blocks }) => blocks.map(plain)).join(" ")}`;
+  const urgent = `${rebuilt} ${emergency}`;
   const guide = guideText("cyberbullying");
 
   it.each(Object.entries({ ...APPROVED, ...accountWords.ACCOUNT_COPIED }))("%s matches the live page word for word", (_, line) => {
     expect(urgent).toContain(line);
+  });
+  it.each(["watched", "stillHappening", "courier", "landline", "scotland", "ongoing", "englandScam", "niScam", "ni101", "vulnerable", "theft", "theftLater"] as const)("scams and phones: %s matches the rebuilt pages word for word", (id) => {
+    expect(rebuilt).toContain(SHARED[id]);
   });
   it.each(Object.entries(bullyingWords.BULLYING_COPIED))("%s matches the live page or guide word for word", (_, line) => {
     expect(`${urgent} ${guide}`).toContain(line);
@@ -311,7 +316,8 @@ describe("wording", () => {
     expect(`${emergency} ${guideText("picture-help")}`).toContain(line);
   });
   it.each(Object.entries(phoneWords.PHONE_COPIED))("phone: %s matches the live page or guide word for word", (_, line) => {
-    expect(`${urgent} ${guideText("hacked-account-or-lost-phone")}`).toContain(line);
+    // The rebuilt /first-hour says "your own phone", and a plan here may be for a child's, so two lines keep the fuller words.
+    expect(`${urgent} ${FIRST_HOUR_LINES.LOCK} ${FIRST_HOUR_LINES.SIM} ${guideText("hacked-account-or-lost-phone")}`).toContain(line);
   });
   const shown = <R,>(plan: { empty: R }, record: Partial<R> = {}) =>
     renderToStaticMarkup(createElement(Path as never, { plan, day: "2027-01-11", initial: { ...plan.empty, ...record } } as never))
@@ -340,7 +346,7 @@ describe("wording", () => {
     const html = shown(picture, { talk: ["listened"], kind: "sexual", pressure: "no", advice: "no" });
     expect(text(html).split(SHARED.warning).length).toBeGreaterThan(3);
     expect(JSON.stringify(pictureWords)).not.toMatch(/screenshot|download|take a photo/i);
-    for (const [plan, first] of [[money, APPROVED.keepFirst], [bullying, bullyingWords.KEEP_WORDS.messages]] as const) {
+    for (const [plan, first] of [[money, APPROVED.details], [bullying, bullyingWords.KEEP_WORDS.messages]] as const) {
       const page = text(shown(plan as { empty: object }));
       inOrder(page, SHARED.warning, SHARED.alreadyHave, first);
     }
@@ -373,7 +379,7 @@ describe("wording", () => {
     inOrder(page, SHARED.watched, SHARED.device, SHARED.landline);
     inOrder(page, SHARED.watched, "Do this next");
     inOrder(page, SHARED.watched, SHARED.landline, accountWords.ACCOUNT.bankNow, APPROVED.callBank);
-    inOrder(text(shown(money)), SHARED.urgent, SHARED.stillHappening, "Do this next", APPROVED.stop, SHARED.watched, APPROVED.screen, SHARED.landline, APPROVED.callBank);
+    inOrder(text(shown(money)), SHARED.urgent, SHARED.stillHappening, SHARED.ongoing, "Do this next", SHARED.watched, APPROVED.stop, APPROVED.screen, SHARED.landline, APPROVED.callBank);
     const secure = text(shown(money, { contacts: { bank: called } }));
     inOrder(secure, "Do this next", SHARED.watched, APPROVED.password);
   });
@@ -422,9 +428,10 @@ describe("wording", () => {
   });
   it("puts the police exceptions before Report Fraud", () => {
     for (const plan of [money, account]) {
-      const ni = text(shown(plan as { empty: object }, { nation: "ni" } as object)), england = text(shown(plan as { empty: object }, { nation: "england-wales" } as object));
-      inOrder(ni, SHARED.niScam, SHARED.scotland, "Otherwise, use Report Fraud online");
-      inOrder(england, SHARED.englandScam, SHARED.scotland, "Otherwise, use Report Fraud online");
+      const report = (nation: string) => text(step(shown(plan as { empty: object }, { nation } as object), `${plan.problem}-report`));
+      const ni = report("ni"), england = report("england-wales");
+      inOrder(ni, SHARED.scotland, SHARED.ongoing, SHARED.niScam, REPORT.OTHERWISE);
+      inOrder(england, SHARED.scotland, SHARED.ongoing, SHARED.englandScam, REPORT.OTHERWISE);
     }
   });
   it("mentions Report Remove only for a sexual picture", () => {

@@ -22,6 +22,8 @@ export type Plan<R, Step extends string, Id extends string> = Slot<R> & {
   notThis: ReactNode;
   /** Anything more to know before keeping this kind of record. */
   keepNote?: string;
+  /** What on this page is never kept, said beside the answer that the rest is. */
+  neverKept?: string;
   steps: readonly Step[];
   stepWords: Record<Step, { title: string; done: string }>;
   bodies: Record<Step, (part: Part<R>) => ReactElement>;

@@ -310,7 +310,7 @@ describe("a plan each", () => {
     expect(keepIn(slot, [plan(record, true), plan(theirs, true, SECOND)], "2027-01-29").endsOn).toBe("2027-02-28");
   });
   it("tells the dashboard about the soonest step in anyone's plan that is still open", () => {
-    const over: PathRecord = { ...record, who: "me", contacts: { ...record.contacts, report: record.contacts.bank }, outcome: "refunded", secure: ["password", "code", "card", "device"], keep: ["messages", "numbers", "payment"], checkIns: ["today", "week", "month"] };
+    const over: PathRecord = { ...record, who: "me", contacts: { ...record.contacts, report: record.contacts.bank }, outcome: "refunded", secure: ["password", "code", "card", "device"], keep: ["details", "papers"], checkIns: ["today", "week", "month"] };
     keep(over, "2027-01-11", true);
     expect(openProblem("2027-01-12")).toBeNull();
     keepIn(slot, [plan(over, true), plan(record, false, SECOND)]);

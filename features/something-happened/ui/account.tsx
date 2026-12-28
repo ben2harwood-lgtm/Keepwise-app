@@ -26,7 +26,7 @@ const first = <div className={`${styles.warning} ${styles.stack}`}>
 </div>;
 
 const callBank = <>
-  <P><strong>{SHARED.watched}</strong></P>
+  <Watched />
   <P>{SHARED.landline}</P>
   <P className={styles.lead}>{ACCOUNT.bankNow}</P>
   <P>{APPROVED.callBank}</P>
@@ -43,7 +43,7 @@ function Money(part: AccountPart) {
       onChange={(money) => change({ money })} />
     {record.money === "yes" && <>
       {callBank}
-      <P>{APPROVED.about159}</P>
+      <P>{APPROVED.evenIf}</P>
       <ContactForm id="bank" words={CONTACT_WORDS.bank} part={part} />
       <P>{ACCOUNT.tricked}</P>
     </>}
@@ -101,14 +101,13 @@ function Report(part: AccountPart) {
     <P>{SHARED.ni101}</P>
     <P>{ACCOUNT.report}</P>
     <P>{ACCOUNT.close}</P>
+    <P>{SHARED.scotland}</P>
     <P>{SHARED.ongoing}</P>
     <Choice legend="Where do you live?" options={NATIONS} words={NATION_WORDS} value={record.nation} onChange={(nation) => change({ nation })} />
-    {record.nation === "scotland" && <P className={styles.lead}>{SHARED.scotland}</P>}
     {record.nation === "england-wales" && <P>{SHARED.englandScam}</P>}
     {record.nation === "ni" && <P>{SHARED.niScam}</P>}
-    {record.nation && record.nation !== "scotland" && <P>{SHARED.scotland}</P>}
     {record.nation && record.nation !== "scotland" && <P className={styles.lead}>
-      Otherwise, use <Outside href="https://www.reportfraud.police.uk/">Report Fraud</Outside> online, or call 0300 123 2040.
+      Otherwise use <Outside href="https://www.reportfraud.police.uk/">Report Fraud</Outside> online or call 0300 123 2040.
     </P>}
     {record.nation && !record.noReport && <ContactForm id="report" words={CONTACT_WORDS.report} part={part} />}
     {!record.contacts.report && <Tick checked={record.noReport} onChange={() => change({ noReport: !record.noReport })}>I’m not recording a report here.</Tick>}

@@ -9,6 +9,7 @@ const { outputFiles } = await build({
     import "./app/globals.css";
     import { createRoot } from "react-dom/client";
     import { BrowserGate } from "./components/household/BrowserBoundary";
+    import { LeaveNow } from "./features/something-happened/ui/leave";
     import { SomethingHappened } from "./features/something-happened/ui/path";
     const check = async () => {
       if (/slow=/.test(document.cookie)) await new Promise((done) => setTimeout(done, 250));
@@ -17,7 +18,7 @@ const { outputFiles } = await build({
     };
     if (!history.state) history.replaceState({}, "");
     createRoot(document.getElementById("root")).render(<BrowserGate checkAction={check}>
-      {location.pathname.startsWith("/library/x") ? <SomethingHappened /> : <p id="other">Other page</p>}
+      {location.pathname.startsWith("/library/x") ? <><LeaveNow /><SomethingHappened /></> : <p id="other">Other page</p>}
       <form action="/auth/sign-out" method="post"><button>Sign out now</button></form>
     </BrowserGate>);
   ` },

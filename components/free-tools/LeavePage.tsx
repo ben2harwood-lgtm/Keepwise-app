@@ -25,7 +25,8 @@ export function LeavePage({ className, to, children }: { className?: string; to?
   useEffect(() => {
     if (window.kwEarlyLeave) document.removeEventListener("click", window.kwEarlyLeave);
     const jump = (event: MouseEvent) => {
-      const target = jumpTarget(event);
+      // A link the page has already dealt with itself, such as one that only moves the focus, is left alone.
+      const target = event.defaultPrevented ? null : jumpTarget(event);
       if (!target) return;
       event.preventDefault();
       // Replacing the address clears the state Next keeps for this page. Without it, Back from another page changes only the address.

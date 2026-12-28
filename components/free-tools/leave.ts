@@ -8,6 +8,33 @@ export const LEAVE_TO = "https://www.bbc.co.uk/weather";
 export const STALLED_LINK = "Open another page";
 
 /**
+ * The history state key a page uses when it adds steps to the tab for its own screens: how many there are below this one.
+ * Leaving goes back over them first. Otherwise Back, or Forward, from the neutral page would return to one of them.
+ */
+export const STEPS_KEY = "kwSteps";
+
+/**
+ * Goes back to the page's first step, gives it the address of KeepWise's first page, and opens `next` after it. That clears
+ * the steps ahead too, which replacing the address can't do. Called on the prototype, because Next changes its own copy.
+ */
+function leaveOver(steps: number, next: string) {
+  let done = false;
+  const out = () => {
+    if (done) return;
+    done = true;
+    // Opening the address a page already has replaces it and keeps the steps ahead, so in the apps this one differs by "?".
+    History.prototype.replaceState.call(window.history, null, "", next === "/" ? "/?" : "/");
+    window.location.assign(next);
+  };
+  // Back may bring this cleared page out of the browser's memory. It then loads what its address says.
+  window.addEventListener("pageshow", (event) => { if (event.persisted) window.location.reload(); });
+  if (!steps) { out(); return; }
+  window.addEventListener("popstate", out, { once: true });
+  setTimeout(out, 500);
+  window.history.go(-steps);
+}
+
+/**
  * Puts one plain link in place of everything on the screen, then a neutral page in this one's place in the tab, so Back
  * doesn't return here. The link is there in case that page is slow or never comes. The words that were here are taken off
  * the page: if the page's own scripts arrive late and draw them again, they are taken off before the screen changes.
@@ -38,5 +65,7 @@ export function leaveNow(to?: string) {
   };
   show();
   new MutationObserver(show).observe(document, { childList: true, characterData: true, subtree: true });
-  window.location.replace(to ?? next);
+  const steps: unknown = window.history?.state?.[STEPS_KEY];
+  if (typeof steps === "number") leaveOver(steps, to ?? next);
+  else window.location.replace(to ?? next);
 }

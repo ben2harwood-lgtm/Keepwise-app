@@ -13,7 +13,7 @@ import { CHECK_INS, NATIONS, PEOPLE, validContact, type Contact } from "./shared
 export const PAYMENTS = ["transfer", "transfer-outside", "not-agreed", "card", "other", "unsure"] as const;
 export const OUTCOMES = ["refunded", "agreed", "part", "refused"] as const;
 export const SECURE = ["password", "code", "card", "device"] as const;
-export const KEEP = ["messages", "numbers", "payment"] as const;
+export const KEEP = ["details", "papers"] as const;
 export const CONTACTS = ["bank", "report", "complaint", "ombudsman"] as const;
 
 export type ContactId = (typeof CONTACTS)[number];

@@ -7,7 +7,7 @@ export const PICTURE_COPIED = {
   say: "Say: \"I'm glad you told me. You're not in trouble with me. Even if you sent a photo, replied or paid, the person threatening you or using your picture is responsible for that. We'll get help together.\"",
   listen: "Listen without asking them to prove what happened. Explain who you need to tell and why.",
   secret: "Don't promise to keep it secret.",
-  neverSeen: "You can report the threat even if you have never seen the image or video.",
+  neverSeen: "You can report what happened without seeing or copying the picture or video.",
   note: "Note the platform, username, time, any link already available and the words of any threat.",
   button: "Report the post or account using the app's report button, whether the picture or video is sexual or otherwise abusive. If reporting it would mean opening a suspected sexual picture or video of a child, report the account instead or ask the police for help. Don't reopen the material.",
   sit: "They can report a link they already have instead of a copy. ID is optional: without it, images can still be removed, but from fewer places, and under-13s skip the ID step.",

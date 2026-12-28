@@ -6,7 +6,7 @@ import { shownDay } from "../../../lib/household/server-day";
 import { another, answered, describe, MAX_PLANS, newBook, onShow, opened, redacted, turnTo, untouched, type Book, type Entry } from "../logic/book";
 import { longDay } from "../logic/days";
 import type { Person } from "../logic/shared";
-import { NEW, START } from "../words";
+import { KEEP_NOTES, NEW, START } from "../words";
 import { SHARED } from "../words-shared";
 import { KeepPanel, useCanPrint, useKept } from "./keep";
 import { P, type Draft, type Part } from "./parts";
@@ -168,6 +168,17 @@ export function Path<R extends object, Step extends string, Id extends string>({
     panel?.closest("section")?.scrollIntoView?.({ block: "start" });
   }}>{label}</a>;
   const offer = started && kept.state === "off";
+  /** The step "Keep this on this device" was pressed in. Its answer shows there, and takes the focus once the button has gone. */
+  const [keptIn, setKeptIn] = useState<Step | null>(null);
+  const answer = useRef<HTMLParagraphElement>(null);
+  const toldOnce = useRef(false);
+  useEffect(() => {
+    if (!keptIn || kept.state !== "on" || toldOnce.current) return;
+    toldOnce.current = true;
+    answer.current?.focus({ preventScroll: true });
+  }, [keptIn, kept.state]);
+  // It stays until another step opens. Taking it away as the focus leaves would move the page under the press that did it.
+  useEffect(() => setKeptIn(null), [open]);
 
   return <div className={styles.path}>
     {/* Where the reader lands, so nothing below is reached before the lines about danger and being watched. */}
@@ -221,8 +232,8 @@ export function Path<R extends object, Step extends string, Id extends string>({
       {kept.behind ? <strong>{NEW.notKept}</strong> : START.kept} {toKeep(undefined, keepTitle)}
     </P>}
     {(kept.state === "elsewhere" || kept.state === "unreadable") && <P>{toKeep(undefined, keepTitle)}</P>}
-    {/* Offered as soon as there is something to lose. The panel says who could see it before anything is kept. */}
-    {offer && <P>{NEW.keepSoon} {NEW.keepWho} {toKeep("button button-secondary", keepTitle)}</P>}
+    {/* While a step is open the offer is in it, beside what has just been put in. */}
+    {offer && open === null && <P>{NEW.keepSoon} {NEW.keepWho} {toKeep("button button-secondary", keepTitle)}</P>}
 
     <ol className={styles.steps}>
       {steps.map((id, index) => {
@@ -241,13 +252,21 @@ export function Path<R extends object, Step extends string, Id extends string>({
           <div id={`${problem}-${id}`} className={styles.body} hidden={!isOpen}>
             <Body key={`${clears}-${planId}`} record={record} change={change} today={today} typing={typing} drafts={drafts.current.get(planId)!} asking={asking} another={room ? start : null} />
             {/* Beside whatever is being typed, so it never pushes the first step down. */}
-            {isOpen && kept.state !== "on" && <P className={styles.privacy}>{kept.state === "unavailable" ? NEW.notSaved : NEW.notKeptYet}</P>}
+            {isOpen && kept.state !== "on" && <>
+              {/* Said before there is anything to lose, with the button as soon as there is something to keep. */}
+              {offer ? <div className={`${styles.warning} ${styles.ask}`}>
+                <P><strong>{NEW.gone}</strong> {NEW.keepWho}{plan.keepNote && ` ${plan.keepNote}`}</P>
+                <button type="button" className="button button-primary" onClick={() => { toldOnce.current = false; setKeptIn(id); kept.keep(); }}>Keep this on this device</button>
+              </div> : <P>{NEW.gone}{(kept.state === "elsewhere" || kept.state === "unreadable") && started && <> {toKeep(undefined, keepTitle)}</>}</P>}
+              <P className={styles.privacy}>{kept.state === "unavailable" ? NEW.notSaved : NEW.notKeptYet}</P>
+            </>}
+            {isOpen && keptIn === id && kept.note && <p ref={answer} tabIndex={-1} className={styles.note}>{KEEP_NOTES[kept.note]}{kept.note === "kept" && plan.neverKept && ` ${plan.neverKept}`}{kept.state === "on" && typed && ` ${NEW.unsaved}`}</p>}
           </div>
         </li>;
       })}
     </ol>
 
-    <KeepPanel problem={problem} keepNote={plan.keepNote} kept={kept} started={started} touched={touched} finished={!othersOpen && onShow(book).done} prints={prints} title={keepTitle} waiting={waiting} onOpen={go} onClear={clear} />
+    <KeepPanel problem={problem} keepNote={plan.keepNote} kept={{ ...kept, keep() { setKeptIn(null); kept.keep(); }, remove(version) { setKeptIn(null); kept.remove(version); } }} started={started} touched={touched} finished={!othersOpen && onShow(book).done} prints={prints} title={keepTitle} waiting={waiting} onOpen={go} onClear={clear} />
     {started && !held && <section className={styles.copy}>
       <h2>Dates and references</h2>
       <P>Printed {today && longDay(today)}. {NEW.printKeep}</P>

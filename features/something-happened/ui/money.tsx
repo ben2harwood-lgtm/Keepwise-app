@@ -17,8 +17,8 @@ type MoneyPart = Part<PathRecord>;
 
 /** The number is never a button, and never appears before the lines about someone watching, a controlled screen and a held landline. */
 const callBank = <>
-  <P className={styles.lead}>{APPROVED.stop}</P>
   <Watched />
+  <P className={styles.lead}>{APPROVED.stop}</P>
   <P>{APPROVED.screen}</P>
   <P>{SHARED.landline}</P>
   <P className={styles.lead}>{APPROVED.callBank}</P>
@@ -28,7 +28,7 @@ function Bank(part: MoneyPart) {
   const { record, change } = part;
   return <>
     {callBank}
-    <P>{APPROVED.about159}</P>
+    <P>{APPROVED.evenIf}</P>
     <P>{APPROVED.askBank}</P>
     <P>{NEW.giftCard}</P>
     <h4>When you’ve called</h4>
@@ -42,18 +42,20 @@ function Secure({ record, change }: MoneyPart) {
   return <>
     <Watched />
     <P>Tick each one when it’s done, or if it doesn’t apply.</P>
-    {SECURE.map((id) => <Tick key={id} checked={record.secure.includes(id)}
-      onChange={() => change({ secure: toggled(record.secure, id) })}>{SECURE_WORDS[id]}</Tick>)}
+    {SECURE.map((id) => <React.Fragment key={id}>
+      <Tick checked={record.secure.includes(id)} onChange={() => change({ secure: toggled(record.secure, id) })}>{SECURE_WORDS[id]}</Tick>
+      {id === "code" && <P>{APPROVED.otherPasswords}</P>}
+    </React.Fragment>)}
+    <P>{APPROVED.noBanking}</P>
   </>;
 }
 
 const SECURE_WORDS = { password: APPROVED.password, code: APPROVED.code, card: APPROVED.card, device: NEW.remote };
-const KEEP_WORDS = { messages: APPROVED.keepMessages, numbers: APPROVED.keepNumbers, payment: APPROVED.keepPayment };
+const KEEP_WORDS = { details: APPROVED.details, papers: NEW.papers };
 
 function Keep({ record, change }: MoneyPart) {
   return <>
     <P className={styles.warning}><strong>{SHARED.warning}</strong> {SHARED.alreadyHave}</P>
-    <P>{APPROVED.keepFirst}</P>
     <P>Keep these yourself, not on this page. Tick each one when it’s done, or if it doesn’t apply.</P>
     {KEEP.map((id) => <Tick key={id} checked={record.keep.includes(id)}
       onChange={() => change({ keep: toggled(record.keep, id) })}>{KEEP_WORDS[id]}</Tick>)}
@@ -65,15 +67,14 @@ function Report(part: MoneyPart) {
   return <>
     <P>{SHARED.ni101}</P>
     <P className={styles.warning}>{SHARED.stillHappening}</P>
-    <P>{APPROVED.reportWhy}</P>
+    <P>{SHARED.scotland}</P>
+    <P>{SHARED.ongoing}</P>
     <Choice legend="Where do you live?" options={NATIONS} words={NATION_WORDS} value={record.nation}
       onChange={(nation) => change({ nation })} />
-    {record.nation === "scotland" && <P className={styles.lead}>{SHARED.scotland}</P>}
     {record.nation === "england-wales" && <P>{SHARED.englandScam}</P>}
     {record.nation === "ni" && <P>{SHARED.niScam}</P>}
-    {record.nation && record.nation !== "scotland" && <P>{SHARED.scotland}</P>}
     {record.nation && record.nation !== "scotland" && <P className={styles.lead}>
-      Otherwise, use <a href="https://www.reportfraud.police.uk/" target="_blank" rel="noopener noreferrer">Report Fraud</a> online, or call 0300 123 2040.
+      Otherwise use <a href="https://www.reportfraud.police.uk/" target="_blank" rel="noopener noreferrer">Report Fraud</a> online or call 0300 123 2040.
     </P>}
     {record.nation && !record.noReport && <ContactForm id="report" words={CONTACT_WORDS.report} part={part} />}
     {!record.contacts.report && <Tick checked={record.noReport} onChange={() => change({ noReport: !record.noReport })}>I’m not recording a report here.</Tick>}
@@ -166,12 +167,12 @@ function After(part: MoneyPart) {
   const { record, change, today } = part;
   const { who, nation } = record;
   return <>
+    <P className={styles.warning}><strong>{APPROVED.lifeAtRisk}</strong></P>
     <P>{APPROVED.tell}</P>
     <P>{APPROVED.low}</P>
     <P>{APPROVED.crisis}</P>
     <Choice legend="Who did it happen to?" options={PEOPLE} words={PEOPLE_WORDS} value={who} onChange={(next) => change({ who: next })} />
     <OtherPerson asking={part.asking} />
-    {who && who !== "me" && <P className={styles.warning}><strong>{APPROVED.lifeAtRisk}</strong></P>}
     {who && <CheckIns ids={CHECK_INS} words={CHECK_IN_WORDS[who]} dateFor={(id) => checkInDate(record, id)} ticked={record.checkIns} today={today }
       onToggle={(id) => change({ checkIns: toggled(record.checkIns, id) })} />}
     {(who === "child" || who === "shared") && <P>{NEW.childTalk}</P>}
@@ -201,7 +202,7 @@ function rows(record: PathRecord, today: string): Row[] {
 }
 
 export const money: Plan<PathRecord, (typeof STEPS)[number], keyof typeof NEXT_WORDS> = {
-  problem: "money", parse: parseRecord, empty: emptyRecord, changed, first: <P className={styles.urgent}>{SHARED.stillHappening}</P>, notThis: <><Threats /> {SHARED.threatsMoney}</>,
+  problem: "money", parse: parseRecord, empty: emptyRecord, changed, first: <><P className={styles.urgent}>{SHARED.stillHappening}</P><P>{SHARED.ongoing}</P><P>{SHARED.courier}</P></>, notThis: <><Threats /> {SHARED.threatsMoney}</>,
   begin: (startedOn) => ({ startedOn }),
   steps: STEPS, stepWords: STEP_WORDS, done: stepDone, answered: stepAnswered, next: nextAction, nextWords: NEXT_WORDS,
   actions: { bank: callBank },

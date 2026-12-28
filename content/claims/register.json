@@ -19442,11 +19442,18 @@
     },
     {
       "id": "CLM-9822",
-      "wording": "These lines are free, and open day and night unless they say otherwise.",
-      "sources": ["features/something-happened/words.ts"],
-      "surfaces": ["/library/x/something-happened"],
+      "wording": "These domestic abuse helplines are free, and open day and night unless they say otherwise.",
+      "lines": [
+        "Use a device they can't check."
+      ],
+      "sources": [
+        "features/something-happened/words.ts"
+      ],
+      "surfaces": [
+        "/library/x/something-happened"
+      ],
       "kind": "sources",
-      "evidence": "Reworded 26 December 2026 after the outside check asked for changes. Marked: emergency. Numbers, cost and hours from the services' own pages, read 22 December 2026 through a tool that summarises pages: Refuge, the Scottish helpline's leaflet, gov.wales, nidirect and the Men's Advice Line (project files emergency-pages/abuse-at-home/draft-2026-12-22.md and dashboard/helpline-numbers-review-2026-12-22.md). The page doesn't list these sources. Two GOV.UK pages give another number for Wales (0808 80 10 100), and GOV.UK gives the Men's Advice Line as 9am to 8pm. An older gov.wales page says some mobile networks may charge for the Wales line. A separate Claude reviewer found the same Wales number, and the Men's Advice Line hours, on the services' own pages again on 25 December 2026, and Ofcom says 0808 numbers are free from every phone. A person should still confirm the Wales number before this opens. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "evidence": "Reworded 26 December 2026 after the outside check asked for changes. Marked: emergency. Numbers, cost and hours from the services' own pages, read 22 December 2026 through a tool that summarises pages: Refuge, the Scottish helpline's leaflet, gov.wales, nidirect and the Men's Advice Line (project files emergency-pages/abuse-at-home/draft-2026-12-22.md and dashboard/helpline-numbers-review-2026-12-22.md). The page doesn't list these sources. Two GOV.UK pages give another number for Wales (0808 80 10 100), and GOV.UK gives the Men's Advice Line as 9am to 8pm. An older gov.wales page says some mobile networks may charge for the Wales line. A separate Claude reviewer found the same Wales number, and the Men's Advice Line hours, on the services' own pages again on 25 December 2026, and Ofcom says 0808 numbers are free from every phone. A person should still confirm the Wales number before this opens. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it. On 28 December 2026 it gained what the lines are for, because the line above it now says only \"Get help privately\".",
       "scope": "Something's happened (KW077), Someone got into an account: step 2, helplines for abuse at home. Some lines also show in other problems. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
@@ -20611,15 +20618,19 @@
     },
     {
       "id": "CLM-9871",
-      "wording": "Could someone who hurts or controls you be watching this device or your accounts? If you're afraid of them, don't change anything yet. Use a device they can't check and get domestic abuse advice first.",
+      "wording": "Could a call or change alert someone you fear? Stop here. Get help privately before non-emergency calls, blocking or changes.",
       "lines": [
         "Otherwise, if money or bank details may be at risk, call your bank now.",
         "Use a phone or computer you trust, that the person you're worried about can't see or control."
       ],
-      "sources": ["features/something-happened/words-shared.ts"],
-      "surfaces": ["/library/x/something-happened"],
+      "sources": [
+        "features/something-happened/words-shared.ts"
+      ],
+      "surfaces": [
+        "/library/x/something-happened"
+      ],
       "kind": "sources",
-      "evidence": "Marked: emergency and child safety. Shared word for word with /emergency and the guides, from the list the emergency pages keep, written on 26 December 2026 after the outside check asked for changes. Its sources are on that list. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "evidence": "Marked: emergency and child safety. Shared word for word with /emergency and the guides, from the list the emergency pages keep, written on 26 December 2026 after the outside check asked for changes. Its sources are on that list. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it. Reworded 28 December 2026, word for word from the rebuilt /first-hour and /emergency (lib/safety/help-pages.ts), whose own rows hold the sources. A test compares them. The new words are not yet passed by the outside check, and Ben has not read them.",
       "scope": "Something's happened (KW077), shared lines on someone close to the family may be watching. They show in more than one problem. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
@@ -20827,19 +20838,25 @@
     },
     {
       "id": "CLM-9882",
-      "wording": "If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don't hand anything over. In Scotland, call 999 if the scam is happening right now, even if the scammer isn't there with you. In England, Wales or Northern Ireland, if the scam is still happening and it isn't an emergency, call the police on 101.",
+      "wording": "Danger, threats of violence or can't stay safe? Scammer there or someone coming for cash, cards or valuables? Get away if you can and call 999 now. Don't risk injury to protect valuables. Live in Scotland or did it happen there? Call 999 now if the scam is happening right now. Use another line if possible. Hang up on the scammer if safe. Can't get through or still connected? If safe, ask someone nearby to call 999.",
       "lines": [
-        "In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the victim may be vulnerable, or if the police could preserve evidence or prevent a loss.",
-        "If you live in Scotland or it happened there, and it isn't happening now, call Police Scotland on 101 from Scotland or 0300 426 0101 from elsewhere in the UK.",
-        "Hang up. Use a different phone line if you can. If you call your bank on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes after hanging up, because the scammer may still be connected.",
-        "Tell your bank if your circumstances made you vulnerable. For eligible UK bank transfers through Faster Payments or CHAPS, if that made it significantly harder to protect yourself from this scam when you paid, your bank can't deduct any excess (up to £100) or refuse your claim for gross negligence.",
-        "For non-emergencies in England and Wales, call 101 if the victim is vulnerable, the suspect is known or easily identified in the UK, or a crime is about to happen.",
-        "Call 999 in an emergency, including if a crime is happening now or a serious crime is about to happen. In Scotland, also call 999 if the scam is happening right now. Elsewhere, for other ongoing scams, call 101."
+        "Your bank or the police will never come to your home to collect money or your card. If safe, don't hand anything over.",
+        "Live in Scotland or did it happen there? Call 999 if the scam is happening right now, even if the scammer isn't there with you. Otherwise call Police Scotland on 101 in Scotland or 0300 426 0101 elsewhere in the UK.",
+        "Elsewhere call 101 for ongoing non-emergency scams.",
+        "England and Wales. Also call 101 if a crime is about to happen, the suspect is known or easily identified in the UK, or someone may be vulnerable.",
+        "Northern Ireland. Also call 101 if it happened in the last 24 hours, you know the suspect and they live there, someone may be vulnerable or police could preserve evidence or prevent loss.",
+        "Hang up. Try another line. Calling your bank on the landline the scammer rang? They may still be connected. Call someone else whose voice you know first to check, or wait at least 10 to 15 minutes after hanging up. Never wait to call 999.",
+        "Tell your bank what made it harder to protect yourself when you paid. For eligible UK bank transfers through Faster Payments or CHAPS, if that made it significantly harder to protect yourself from this scam when you paid, your bank can't deduct any excess (up to £100) or refuse your claim for gross negligence.",
+        "Otherwise use Report Fraud online or call 0300 123 2040."
       ],
-      "sources": ["features/something-happened/words-shared.ts"],
-      "surfaces": ["/library/x/something-happened"],
+      "sources": [
+        "features/something-happened/words-shared.ts"
+      ],
+      "surfaces": [
+        "/library/x/something-happened"
+      ],
       "kind": "sources",
-      "evidence": "Marked: emergency and child safety. Shared word for word with /emergency and the guides, from the list the emergency pages keep, written on 26 December 2026 after the outside check asked for changes. Its sources are on that list. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
+      "evidence": "Marked: emergency and child safety. Shared word for word with /emergency and the guides, from the list the emergency pages keep, written on 26 December 2026 after the outside check asked for changes. Its sources are on that list. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it. Reworded 28 December 2026, word for word from the rebuilt /first-hour and /emergency (lib/safety/help-pages.ts), whose own rows hold the sources. A test compares them. The new words are not yet passed by the outside check, and Ben has not read them.",
       "scope": "Something's happened (KW077), shared lines on reporting a scam. They show in more than one problem. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
@@ -20994,6 +21011,130 @@
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
+    },
+    {
+      "id": "CLM-9892",
+      "wording": "Leave this page now",
+      "sources": [
+        "lib/safety/home-abuse-help.ts"
+      ],
+      "surfaces": [
+        "/library/x/something-happened"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked: emergency and child safety. The same words as the quick exit on /emergency (CLM-8541), added here 28 December 2026 after the second launch rehearsal. What it does is tested in tests/free-tools/leave-page.mjs and tests/something-happened/browser.mjs. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), at the top of the first page and all six problems. Switched off: members can't see it yet.",
+      "owner": "KW077 / Something's happened",
+      "status": "pending-ben",
+      "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
+    },
+    {
+      "id": "CLM-9893",
+      "wording": "If you refresh or close this page, you'll lose what you've put in.",
+      "sources": [
+        "features/something-happened/words.ts"
+      ],
+      "surfaces": [
+        "/library/x/something-happened"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 28 December 2026 after the second launch rehearsal, where a refresh lost everything without warning. Shown only while nothing is kept. Tested in tests/something-happened/browser.mjs. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), in each open step, beside the button that keeps the plan on this device. Switched off: members can't see it yet.",
+      "owner": "KW077 / Something's happened",
+      "status": "pending-ben",
+      "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
+    },
+    {
+      "id": "CLM-9894",
+      "wording": "Family next steps",
+      "lines": [
+        "Family app guide"
+      ],
+      "sources": [
+        "lib/member/tab-titles.ts"
+      ],
+      "surfaces": [
+        "/library/x/something-happened",
+        "/library/x/monitoring-apps"
+      ],
+      "kind": "boundary",
+      "evidence": "Browser tab titles, 28 December 2026. Other people can see a tab and the browser history, so these don't say what the page is about. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "The browser tab for Something's happened (KW077) and the guide to monitoring apps. Both are switched off: members can't see them yet.",
+      "owner": "KW077 / Something's happened",
+      "status": "pending-ben",
+      "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
+    },
+    {
+      "id": "CLM-9895",
+      "wording": "If safe, hang up and stop replying. Don't send money or codes.",
+      "lines": [
+        "Can the scammer see or control your screen, or did you install an app they suggested? Keep a way to get help. If safe, disconnect that device now. Turn off its Wi-Fi and mobile data. Unplug any network cable from that device. Don't bank on it.",
+        "From a trusted phone call the number on your card or statement. Ignore numbers callers give you. Or dial 159 yourself. It covers most UK current accounts. Charges vary by provider. If unsuccessful, use your card or statement. 159 never calls you.",
+        "Call even if nothing's missing. Mention unfamiliar payments, shared details or codes.",
+        "On a trusted device, change exposed passwords, email first. Could they have a sign-in code?",
+        "If you can still get in, change the password if there is one, then sign out all other devices. If you can't, start the service's own account recovery now. Type its address yourself.",
+        "Then change banking passwords, then anything that uses the same password. Turn on 2-step verification wherever you can.",
+        "That looks like a card number. Put the reference the bank or police gave you instead.",
+        "Don't use online banking on a device the scammer may have reached until it has been checked.",
+        "If private, note what happened, when, who called and where the money went. No screenshot needed.",
+        "Watch for a second scam. Don't trust anyone who contacts you offering a refund or to get your money back, by any route, even if they don't ask for a fee. It's very likely another scam.",
+        "If safe, tell someone you trust and warn people at risk. Skip anyone you fear. A code word and callback rule are optional.",
+        "Keep emails, receipts and bank statements together.",
+        "Start with your email account."
+      ],
+      "sources": [
+        "features/something-happened/words.ts"
+      ],
+      "surfaces": [
+        "/library/x/something-happened"
+      ],
+      "kind": "sources",
+      "evidence": "Marked: emergency and child safety. Copied word for word on 28 December 2026 from the rebuilt /first-hour (lib/safety/help-pages.ts), whose own rows hold the sources. A test compares them. \"Keep emails, receipts and bank statements together.\" is from the page it replaces. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Money was sent to a scammer, and the bank and email steps of Someone got into an account. Switched off: members can't see it yet.",
+      "owner": "KW077 / Something's happened",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The page it is copied from, the feature, or a phone number, opening time or rule it relies on changes."
+    },
+    {
+      "id": "CLM-9896",
+      "wording": "Call 999 now for a serious injury or possible overdose, even if the person seems well. Call 999 if you can't keep yourself or someone else safe.",
+      "lines": [
+        "If safe, stay with the child until help takes over. Alone? Ask someone safe to stay. If you're worried about self-harm but safe for now, get urgent help now from a GP, out-of-hours team or the services below. Calls and visits may show on this device."
+      ],
+      "sources": [
+        "features/something-happened/words.ts"
+      ],
+      "surfaces": [
+        "/library/x/something-happened"
+      ],
+      "kind": "sources",
+      "evidence": "Marked: emergency and child safety. Copied word for word on 28 December 2026 from the rebuilt /emergency (lib/safety/help-pages.ts), whose own rows hold the sources. A test compares them. The mental health lines for each nation always come straight after. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), on self-harm: the bullying and picture paths, and the last step of Money was sent to a scammer. Switched off: members can't see it yet.",
+      "owner": "KW077 / Something's happened",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The page it is copied from, the feature, or a phone number, opening time or rule it relies on changes."
+    },
+    {
+      "id": "CLM-9897",
+      "wording": "You can report what happened without seeing or copying the picture or video.",
+      "lines": [
+        "For ordinary bullying messages, you can screenshot text if the whole screen is free of nude or sexual pictures, videos, thumbnails and previews. If you're unsure, write down the details instead."
+      ],
+      "sources": [
+        "features/something-happened/words-picture.ts"
+      ],
+      "surfaces": [
+        "/library/x/something-happened"
+      ],
+      "kind": "sources",
+      "evidence": "Marked: emergency and child safety. Copied word for word on 28 December 2026 from the guides picture-help and cyberbullying, whose own rows hold the sources. A test compares them. The rule against opening, saving or copying a nude or sexual picture or video of anyone under 18 always comes first on the same step. Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), the police lines of the picture path, and step 3 of the bullying path. Switched off: members can't see it yet.",
+      "owner": "KW077 / Something's happened",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The page it is copied from, the feature, or a phone number, opening time or rule it relies on changes."
     },
     {
       "id": "CLM-2051",

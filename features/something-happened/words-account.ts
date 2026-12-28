@@ -2,7 +2,7 @@ import type { AccountContact, AccountNextId, AccountRecord, AccountStep } from "
 
 /** Already on /first-hour, word for word. Tested like APPROVED. */
 export const ACCOUNT_COPIED = {
-  emailFirst: "Once you've dealt with the bank, secure your email first, because it can be used to reset many other accounts. Then banking, then anything that uses the same password.",
+  emailFirst: "Start with your email account.",
   twostep: "Turn on 2-step verification wherever you can.",
   recovery: "On a device you trust, start recovery in the service's own app or type its website address yourself. Don't use links from unexpected messages. If the service sends a reset link you just requested, check it's genuine before using it.",
 } as const;

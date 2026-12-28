@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
+import { STEPS_KEY } from "../../../components/free-tools/leave";
 import { exclusive, keptProblems, SWEPT } from "../browser";
 import { PROBLEMS, type Problem } from "../key";
 import { NEW, START } from "../words";
@@ -32,6 +33,8 @@ export function SomethingHappened({ start = null, day }: { start?: Problem | nul
   const heading = useRef<HTMLHeadingElement>(null);
   const moved = useRef(false);
   const marks = useRef(new Map<string, Problem | null>());
+  /** The mark and count of the step the tab is on. */
+  const here = useRef<{ mark?: string; steps: number } | null>(null);
 
   function show(chosen: Problem | null) {
     moved.current = true;
@@ -45,13 +48,25 @@ export function SomethingHappened({ start = null, day }: { start?: Problem | nul
     if (chosen) setVisited((list) => list.includes(chosen) ? list : [...list, chosen]);
   }
 
+  /** Next writes the tab's state afresh when it refreshes the page, which loses the mark and the count. */
+  function putBack() {
+    const now = here.current, state = window.history.state;
+    if (!now || window.kwLeaving || (state?.mark === now.mark && state?.[STEPS_KEY] === now.steps)) return;
+    window.history.replaceState({ ...state, mark: now.mark, [STEPS_KEY]: now.steps }, "");
+  }
+
   // The browser's own back button returns to the question instead of leaving the page and losing what was typed. Its
   // history holds only a random mark. What the mark means stays in this open page, so nobody else can read it there.
+  // It also counts these steps, so "Leave this page now" can go back over them (leave.tsx here).
   function choose(chosen: Problem | null, saved = false) {
     try {
       const mark = String(Math.random());
-      window.history.pushState({ ...window.history.state, mark }, "");
+      putBack();
+      const state = window.history.state, steps = Number(state?.[STEPS_KEY] ?? 0);
+      window.history.replaceState({ ...state, [STEPS_KEY]: steps }, "");
+      window.history.pushState({ ...state, mark, [STEPS_KEY]: steps + 1 }, "");
       marks.current.set(mark, chosen);
+      here.current = { mark, steps: steps + 1 };
     } catch { /* the buttons still work */ }
     show(chosen);
     setResume(saved ? chosen : null);
@@ -71,13 +86,25 @@ export function SomethingHappened({ start = null, day }: { start?: Problem | nul
     window.addEventListener("pageshow", back);
     return () => { window.removeEventListener("pagehide", leaving); window.removeEventListener("pageshow", back); };
   }, []);
+  // After a reload the tab still holds the count, and a refresh can lose it before anything is chosen.
+  useEffect(() => {
+    const state = window.history.state;
+    if (!here.current && typeof state?.[STEPS_KEY] === "number") here.current = { mark: state.mark, steps: state[STEPS_KEY] };
+  }, []);
+  useEffect(putBack);
   const showNow = useRef(show);
   useEffect(() => { showNow.current = show; });
   useEffect(() => {
     // A link within the page also lands here, with no state at all. That isn't a move back.
-    const back = (event: PopStateEvent) => { if (event.state) showNow.current(marks.current.get(event.state.mark) ?? null); };
+    const back = (event: PopStateEvent) => {
+      if (!event.state) return;
+      here.current = { mark: event.state.mark, steps: Number(event.state[STEPS_KEY] ?? 0) };
+      showNow.current(marks.current.get(event.state.mark) ?? null);
+    };
+    // Before "Leave this page now" hears the same press.
+    document.addEventListener("click", putBack, true);
     window.addEventListener("popstate", back);
-    return () => window.removeEventListener("popstate", back);
+    return () => { document.removeEventListener("click", putBack, true); window.removeEventListener("popstate", back); };
   }, []);
 
   const look = () => exclusive(() => setKept(keptProblems()), () => undefined);
