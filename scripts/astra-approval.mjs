@@ -16,8 +16,7 @@
  *     Code: 1a2b3c4d5e6f                        the start of the SHA-256 of everything below "## The claims"
  *     ...
  *     ## The claims
- *     ### C1
- *     Claim: "CLM-1234"
+ *     ### CLM-1234
  *     Pages: ["/guides/x","/guides/y"]
  *     Scope: "..."
  *     Words 1: "The exact words"
@@ -26,38 +25,41 @@
  * THE ANSWER (<name>.answer.md), and nothing else in it. "FAILED 1, 3" says which of the claim's words are wrong:
  *     JOB F01 1a2b3c4d5e6f
  *     VERDICT: FIX FIRST                        CLEAN only when every claim passed; or INCOMPLETE
- *     FINDINGS                                  "none", or paragraphs that each start with the number of a claim that didn't pass
- *     C2 - blocker - ...
+ *     FINDINGS                                  "none", or paragraphs that each start with the id of a claim that didn't pass
+ *     CLM-1235 - blocker - ...
  *     RECORD                                    every claim, once, in order
- *     C1 PASSED
- *     C2 FAILED 1, 3
- *     C3 NOT CHECKED
- * If an answer breaks this in any way, every claim in its job counts as failed. A claim that FINDINGS names, or that stands between
- * two it names in one paragraph, isn't passed, whatever RECORD says.
+ *     CLM-1234 PASSED
+ *     CLM-1235 FAILED 1, 3
+ *     CLM-1236 NOT CHECKED
+ * If an answer breaks this in any way, every claim in its job counts as failed. A claim isn't passed, whatever RECORD says, when a
+ * paragraph in FINDINGS holds the last number of its id anywhere, however it is written, or when it stands between two claims that
+ * the paragraph names, in the job or by number. Doubt put any other way ("and those after it") is for the reviewer's "doubts", below.
  *
  * THE RECORD (docs/astra/<name>.json) ties the two together:
  *     { "checker": "Astra", "model": "gpt-6.3-astra", "answeredAt": "2026-12-28T22:10:00Z",
  *       "sent": { "file": "docs/astra/originals/<name>.sent.md", "sha256": "..." }, "answer": { "file": "...answer.md", "sha256": "..." },
  *       "log": { "file": "docs/astra/originals/<name>.log.json", "sha256": "..." },
- *       "compared": { "by": "Claude reviewer B", "writer": "Claude writer A", "at": "2026-12-28T23:00:00Z", "doubts": ["C4"] } }
+ *       "compared": { "by": "Claude reviewer B", "writer": "Claude writer A", "at": "2026-12-28T23:00:00Z", "doubts": ["CLM-1237"] } }
  * The program that asked Astra writes the log: { "runs": [{ "run": "F01", "sent": "<sha256>", "answer": "<sha256>", "answeredAt": "..." }] }.
- * Every finished run in it needs a record, so a failing answer can't be left out. "compared" names a reviewer who set both files
+ * Every finished run in it needs a record, so a failing answer can't be left out. A job may be sent again: each answer has its own record, and the newest counts. "compared" names a reviewer who set both files
  * beside the log and read the whole answer. "doubts" lists any other claim that its words cast doubt on, or is empty.
  *
  * THE NEWEST ANSWER COUNTS. A claim is passed when the newest answer about it passed it, and its words, pages and scope are still
  * exactly those. Answers from before this layout aren't kept here and count for nothing, good or bad.
  *
  * THE SAME WORDS IN ANOTHER CLAIM. Astra read every passed claim whole, so this is a second net, for one sentence judged both ways.
- * - If a claim holds the whole of a text that Astra failed in another claim, it waits for a later pass, whoever approved it.
- *   Marks and capitals don't matter, and a gap such as [price] stands for whatever a page puts there.
+ * - If a claim holds the whole of a text that Astra failed, in any claim, it waits for a later pass, whoever approved it. A text of one or
+ *   two words counts when it is the whole of one of the claim's texts or sentences. Marks and capitals don't matter. A gap such as
+ *   [price] stands for up to six words, as long as three others are the same, or two when nothing else differs.
  * - If it shares six words in a row with one, it waits for a later pass, or for a named reviewer who has read Astra's finding and says
  *   that the fault isn't in those words. docs/astra/shared/<name>.json: { "by": "Claude reviewer C", "at": "...",
- *   "clear": [{ "claim": "CLM-1234", "block": "<blockCode>", "failed": "F01 C2" }] }
+ *   "clear": [{ "claim": "CLM-1234", "block": "<blockCode>", "failed": "F01 CLM-1235 2026-12-28T22:10:00Z" }] }
  *
  * WHO READS IT. Two named reviewers each mark every claim, in docs/astra/readers/<name>.json: { "by": "Claude reviewer D", "at": "...",
  * "marks": { "CLM-1234": ["<blockCode>", "ordinary"] } }. The other marks are "Ben" and "ordinary number", which means ordinary, and
- * the digits in it aren't a number to ring or message. A claim with three digits or more needs that one. Astra may approve a
- * line only when both have marked these exact words ordinary, and one "Ben" is enough to send it to Ben. BEN_READS is a net under
+ * the digits in it aren't a number to ring or message. A claim needs that one when three digits stand in it with no
+ * letter between them. Astra may approve a
+ * line only when both have marked these exact words ordinary. One "Ben" is enough to send it to Ben, and it still needs Astra's pass. BEN_READS is a net under
  * them. It can only add to Ben's lines, never clear one, and "reader": "Ben" in the register does the same.
  *
  * Ben's approvals from before this rule are in docs/astra-before.json, with a fingerprint of their words, their pages and
@@ -91,8 +93,8 @@ const sha256 = (text) => createHash("sha256").update(text).digest("hex");
 /** One value on one line. Anything but everyday characters is written as its code, so nothing hidden or look-alike goes unseen. */
 const quoted = (value) => JSON.stringify(value).replace(/[^\x20-\x7e\u00a3\u00d7\u00e9\u2013\u2014\u2018\u2019\u201c\u201d\u2026\u2192]/g, (one) => `\\u${one.charCodeAt(0).toString(16).padStart(4, "0")}`);
 /** A claim as Astra is shown it, and as it is compared: everything the claim lets a page show, where, and what it covers. */
-export const claimBlock = (claim) => [`Claim: ${quoted(claim.id)}`, `Pages: ${quoted(claim.surfaces)}`, `Scope: ${quoted(claim.scope)}`,
-  ...claimText(claim).map((words, i) => `Words ${i + 1}: ${quoted(words)}`)].join("\n");
+export const claimBlock = (claim) => [`### ${claim.id}`, `Pages: ${quoted(claim.surfaces ?? null)}`, `Scope: ${quoted(claim.scope ?? null)}`,
+  ...claimText(claim).map((words, i) => `Words ${i + 1}: ${quoted(words ?? null)}`)].join("\n");
 /** A short name for one exact block, used where a reviewer's mark must stay tied to it. */
 export const blockCode = (claim) => sha256(claimBlock(claim)).slice(0, 16);
 const START = "\n## The claims\n";
@@ -100,7 +102,9 @@ const START = "\n## The claims\n";
 export function astraJob(run, title, above, claims) {
   if (new Set(claims.map(({ id }) => id)).size !== claims.length || !claims.length) throw new Error("A job holds each claim once");
   if (claims.some((claim) => claim.courseCopyFile)) throw new Error("A claim whose words are in another file can't be sent like this");
-  const part = claims.map((claim, i) => `### C${i + 1}\n${claimBlock(claim)}\n`).join("");
+  const role = /\((?:safety|teaching)\)$/.test(title);
+  if (!role && claims.some((claim) => claim.audienceReviews)) throw new Error('Course and Academy claims go in jobs whose titles end "(safety)" or "(teaching)"');
+  const part = claims.map((claim) => `${claimBlock(claim)}\n`).join("");
   const text = `# Run ${run}: ${title}\nCode: ${sha256(part).slice(0, 12)}\n${above}\n${START}${part}`;
   const { problem } = sentJob(text);
   if (problem) throw new Error(`The job ${problem}`);
@@ -110,23 +114,26 @@ export function astraJob(run, title, above, claims) {
 function sentJob(text) {
   const [, run, title, code] = /^# Run ([A-Z]+\d+): (.+)\nCode: ([\da-f]{12})\n/.exec(text) ?? [];
   if (!run) return { problem: 'must start "# Run F01: what it is", then its code', items: [] };
+  if (text.includes("\r")) return { problem: "has Windows line endings", items: [] };
   const [above, part, more] = text.split(START);
   if (part === undefined || more !== undefined) return { problem: 'must have "## The claims" once', items: [] };
-  if (/^### C\d/m.test(above)) return { problem: 'has a numbered claim above "## The claims"', items: [] };
+  if (/^\s*(?:#+\s*CLM-|#+\s*The claims|(?:Words \d+|Pages|Scope):)/im.test(above)) return { problem: 'has something that looks like a claim above "## The claims"', items: [] };
   if (sha256(part).slice(0, 12) !== code) return { problem: "has claims that don't fit its code", items: [] };
   const items = [];
   let rest = part;
   while (rest) {
-    const found = /^### C(\d+)\n(Claim: (".+")\nPages: \[.*\]\nScope: ".*"(?:\nWords \d+: .+)+)\n/.exec(rest);
-    if (!found || +found[1] !== items.length + 1 || !/^"CLM-\d+(?:-\d+)?"$/.test(found[3])) return { problem: `can't be read at C${items.length + 1}`, items: [] };
+    const found = /^(### (CLM-\d+(?:-\d+)?)\nPages: \[.*\]\nScope: ".*"(?:\nWords \d+: .+)+)\n/.exec(rest);
+    const problem = `can't be read at claim ${items.length + 1}`;
+    if (!found) return { problem, items: [] };
     let words;
-    try { words = [...found[2].matchAll(/^Words \d+: (.+)$/gm)].map(([, one]) => JSON.parse(one)); } catch { return { problem: `can't be read at C${items.length + 1}`, items: [] }; }
-    items.push({ id: JSON.parse(found[3]), block: found[2], words });
+    try { words = [...found[1].matchAll(/^Words \d+: (.+)$/gm)].map(([, one]) => JSON.parse(one)); } catch { return { problem, items: [] }; }
+    items.push({ id: found[2], block: found[1], words });
     rest = rest.slice(found[0].length);
   }
   if (!items.length || new Set(items.map(({ id }) => id)).size !== items.length) return { problem: "must hold each claim once", items: [] };
   return { run, code, items, role: /\(safety\)$/.test(title) ? "safety" : /\(teaching\)$/.test(title) ? "teaching" : null };
 }
+const lastNumber = (id) => /\d+$/.exec(id)[0];
 /** What the answer says about each claim, in order: { passed, failed: [the words that are wrong] }. Null when it isn't in the layout. */
 function verdicts(answer, { run, code, items }) {
   const text = answer.replace(/\r/g, "").replace(/\*\*/g, "").replace(/^#+ +/gm, "").replace(/[ \t]+$/gm, "").trim();
@@ -135,28 +142,36 @@ function verdicts(answer, { run, code, items }) {
   const rows = record.split(/\n+/);
   if (rows.length !== items.length) return null;
   const out = rows.map((row, i) => {
-    const [, n, said, list] = /^C(\d+) (PASSED|NOT CHECKED|FAILED (\d+(?:, \d+)*))$/.exec(row) ?? [];
+    const [, id, said, list] = /^(CLM-[\d-]+) (PASSED|NOT CHECKED|FAILED (\d+(?:, \d+)*))$/.exec(row) ?? [];
     const failed = list?.split(", ").map(Number) ?? [];
-    return +n === i + 1 && failed.every((one) => one >= 1 && one <= items[i].words.length) ? { passed: said === "PASSED", failed } : null;
+    return id === items[i].id && failed.every((one) => one >= 1 && one <= items[i].words.length) ? { passed: said === "PASSED", failed } : null;
   });
   if (out.includes(null) || (verdict === "CLEAN") !== out.every(({ passed }) => passed)) return null;
-  const paragraphs = /^none\.?$/i.test(findings) ? [] : findings.split(/\n(?=\s*C\d+\b)/);
+  const paragraphs = /^none\.?$/i.test(findings) ? [] : findings.split(/\n(?=\s*CLM-\d)/);
   const named = new Set();
   for (const one of paragraphs) {
-    const numbers = [...one.matchAll(/\bC\s?(\d+)\b/gi)].map(([, n]) => +n).concat(items.flatMap(({ id }, i) => (new RegExp(`\\b${id}(?![\\d-])`).test(one) ? [i + 1] : []))).filter((n) => n >= 1 && n <= items.length);
-    if (!/^\s*C\d+\b/.test(one) || !numbers.length) return null;
-    for (let n = Math.min(...numbers); n <= Math.max(...numbers); n += 1) named.add(n);
+    if (!/^\s*CLM-\d/.test(one)) return null;
+    // By number alone, so that no way of writing an id, a list or a range hides one. It can take back a pass it needn't, never less.
+    const plain = one.normalize("NFKC").replace(/\p{Cf}/gu, "");
+    const numbers = new Set(plain.match(/\d+/g));
+    const [first, last] = [Math.min, Math.max].map((end) => end(...items.flatMap(({ id }, i) => (numbers.has(lastNumber(id)) && plain.includes(id) ? [i] : []))));
+    const ids = [...plain.matchAll(/CLM\W?(?:(\d+)\W)?(\d+)/gi)].map(([, group = "", n]) => [group, +n]);
+    for (const [i, { id }] of items.entries()) {
+      const [group, n] = [/^CLM-(\d+)-/.exec(id)?.[1] ?? "", +lastNumber(id)];
+      const near = ids.filter((other) => other[0] === group).map((other) => other[1]);
+      if (numbers.has(lastNumber(id)) || (i >= first && i <= last) || (n >= Math.min(...near) && n <= Math.max(...near))) named.add(i);
+    }
   }
   // Every claim that failed has its finding, so a reader can tell what is wrong.
-  if (out.some(({ failed }, i) => failed.length && !named.has(i + 1))) return null;
-  return out.map((one, i) => (named.has(i + 1) ? { ...one, passed: false } : one));
+  if (out.some(({ failed }, i) => failed.length && !named.has(i))) return null;
+  return out.map((one, i) => (named.has(i) ? { ...one, passed: false } : one));
 }
 
 /* Who must read it. */
 
 /** To change what Ben reads, change this list. It errs towards Ben. It can't judge meaning, so people must too. */
 export const BEN_READS = [
-  { why: "emergency wording", words: /\b(?:999|112|(?<!lesson |unit |part )101|111|159|116\W{0,3}\d{3}|080[08][\d ]*|nine nine nine|9\W9\W9|emergenc\w*|ambulance|police|childline|samaritans|shout|nspcc|ceop|stop it now|report remove|report fraud|report harmful content|helplines?|crisis|in danger|immediate (?:danger|harm)|happening now|first hour|not breathing|(?:stop(?:s|ped)?|isn.?t|can.?t|cannot) breath\w*|chok(?:es|ed|ing)|seizures?|collaps(?:es|ed|ing)|difficulty breathing|(?:struggling|trouble) (?:to )?breath\w*|unconscious|poison\w*|a ?& ?e|(?:go|get|take \w+) (?:straight |back )?to (?:the |a )?hospital|silent solution|(?:5|five) twice|(?:press|dial|tap)\b[^.\n]{0,20}\b55|missing (?:child(?:ren)?|person|people|teen\w*)|(?:run|ran|running) away|runaway\w*|(?:child|son|daughter|teen\w*)\b[^.\n]{0,20}\bmissing|report\w*\b[^.\n]{0,40}\bmissing)\b/i },
+  { why: "emergency wording", words: /\b(?:999|112|(?<!lesson |unit |part )101|111|159|116\W{0,3}\d{3}|080[08][\d ]*|nine nine nine|9\W9\W9|emergenc\w*|ambulance|police|childline|samaritans|shout|nspcc|ceop|stop it now|report remove|report fraud|report harmful content|help\W?lines?|crisis|in danger|immediate (?:danger|harm)|happening now|first hour|not breathing|(?:stop(?:s|ped)?|isn.?t|can.?t|cannot) breath\w*|chok(?:es|ed|ing)|seizures?|collaps(?:es|ed|ing)|difficulty breathing|(?:struggling|trouble) (?:to )?breath\w*|unconscious|poison\w*|a ?& ?e|(?:go|get|take \w+) (?:straight |back )?to (?:the |a )?hospital|silent solution|(?:5|five) twice|(?:press|dial|tap)\b[^.\n]{0,20}\b55|missing (?:child(?:ren)?|person|people|teen\w*)|(?:run|ran|running) away|runaway\w*|(?:child|son|daughter|teen\w*)\b[^.\n]{0,20}\bmissing|report\w*\b[^.\n]{0,40}\bmissing)\b/i },
   { why: "child-safety wording", words: /\b(?:abus\w*|groom\w*|sextort\w*|blackmail\w*|nudes?|naked|sexual\w*|sext\w*|intimate|porn\w*|nudif\w*|suicid\w*|self\W*harm\w*|hurt(?:ing)? (?:yourself|themselves|himself|herself)|harm (?:young people|children|a child|your child)|end (?:your|their|my) life|undress\w*|indecent\w*|(?:not|isn.?t) (?:your|their|the child.?s) fault|(?:not|won.?t be) in trouble|done nothing wrong|meet(?:ing)? (?:them|up)|(?:private|sexy|fake) (?:pictures?|photos?|videos?|images?)|more (?:pictures?|photos?|images?)|adult you trust|trusted adult|overdos\w*|kill\w*|violen\w*|threat\w*|exploit\w*|radicali\w*|safeguard\w*|(?:cyber)?bull(?:y|ies|ied|ying)|predator\w*|traffick\w*|weapons?|eating disorder\w*|strangers?|(?:partner|ex)\b[^.\n]{0,30}\blive with|(?:afraid|scared|frightened) of (?:them|him|her|someone|a person|your|their)|unsafe|harass\w*|stalk\w*|knife|knives|stab(?:bed|bing)?|drinks? spiked|spiked drinks?|hurt(?:ing)? (?:you|them|someone)|hurt at home|coerc\w*|private from|secret (?:chats?|friend\w*|messages?|conversations?)|(?:keep|kept|keeping)\b[^.\n]{0,60}\b(?:secret|between (?:us|you)))\b/i,
     // Guides and scripts on these subjects, whatever words a line uses. A test holds every guide on a safety topic to this list.
     places: /(?:^|\/)[\w-]*(?:nudif|deepfake|sextort|sexting|groom|self-harm|suicid|bullying|disclosure|pornograph|radicali|doxx|livestream|abuse|running-away|runaway|missing|stalk|exploit|coerci|violence)[\w-]*(?:\.\w+|\/|$|[?#])/i },
@@ -173,24 +188,18 @@ export const BEN_READS = [
 ];
 
 
-/** Raised and lowered text, marked so that "2<sup>3</sup>" and "2\u00b3" match each other but never "23". */
-const RAISED = "\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079";
-const LOWERED = "\u2080\u2081\u2082\u2083\u2084\u2085\u2086\u2087\u2088\u2089";
-const digits = (from, mark) => (run) => `${mark}${[...run].map((one) => from.indexOf(one)).join("")}${mark}`;
-const marked = (text) => text.replace(/<sup\b[^>]*>(.*?)<\/sup>/gis, "^$1^").replace(/<sub\b[^>]*>(.*?)<\/sub>/gis, "~$1~")
-  .replace(new RegExp(`[${RAISED}]+`, "g"), digits(RAISED, "^")).replace(new RegExp(`[${LOWERED}]+`, "g"), digits(LOWERED, "~"));
 /** Without invisible characters and odd spaces, which would hide a word or make identical lines look different. */
 const clean = (text) => String(text ?? "").normalize("NFKC").replace(/\p{Cf}/gu, "").replace(/\s+/g, " ").trim();
 const ENTITIES = { quot: "\"", apos: "'", lsquo: "\u2018", rsquo: "\u2019", ldquo: "\u201c", rdquo: "\u201d", ndash: "\u2013", mdash: "\u2014", hellip: "\u2026", pound: "\u00a3", nbsp: " ", ensp: " ", emsp: " ", thinsp: " ", zwnj: "", zwj: "", shy: "", lt: "<", gt: ">", amp: "&" };
 const decoded = (text) => text.replace(/&(?:#(\d+)|#x([\da-f]+)|([a-z]+));/gi, (all, n, hex, name) => name ? ENTITIES[name] ?? all : String.fromCodePoint(n ? +n : parseInt(hex, 16)));
 /** As a page shows it: no tags, the number in a <Tel n="999" /> link, and "9&#57;9" reads as 999. */
-const rendered = (text) => marked(String(text ?? "")).replace(/<Tel n="([\d ]+)" ?\/>/g, "$1").replace(/<\/?(?:br|div|h\d|li|ol|p|ul)\b[^>]*>/gi, " ").replace(/<\/?(?:a|b|em|i|span|strong|u)\b[^>]*>/gi, "")
+const rendered = (text) => String(text ?? "").replace(/<Tel n="([\d ]+)" ?\/>/g, "$1").replace(/<\/?(?:br|div|h\d|li|ol|p|ul)\b[^>]*>/gi, " ").replace(/<\/?(?:a|b|em|i|span|strong|u)\b[^>]*>/gi, "")
   .replace(/[\s\S]+/, decoded);
 /** Keeps each answer, because every approved claim is compared with every line Astra failed. */
 const remember = (make) => { const kept = new Map(); return (text) => { if (!kept.has(text)) kept.set(text, make(text)); return kept.get(text); }; };
 const shown = remember((text) => clean(rendered(text)));
 /** The words people see, however they are written: no tags, link addresses, codes or marks for bold. Failures and Ben's rules are matched on these. */
-const plainly = remember((text) => shown(String(text ?? "").replace(/\{\s*(["'`])\s*\1\s*\}/g, " ").replace(/\[([^[\]]+)\]\([^)]*\)/g, "$1").replace(/ <(?:[/#]|https?:|sms:|tel:|mailto:)[^<> ]*>/g, "")).replace(/<[^>]*>/g, " ").replace(/&#?\w+;/g, " ").replace(/[*_`~\\]+/g, "").replace(/\s+/g, " ").trim());
+const plainly = remember((text) => shown(String(text ?? "").replace(/\{\s*(["'`])\s*\1\s*\}/g, " ").replace(/\[([^[\]]+)\]\([^)]*\)/g, "$1").replace(/ <(?:[/#]|https?:|sms:|tel:|mailto:)[^<> ]*>/g, "")).replace(/<[a-z/!][^>]*>/gi, " ").replace(/&#?\w+;/g, " ").replace(/[*_`~\\]+/g, "").replace(/\s+/g, " ").trim());
 
 
 /** Whether a decision says who made it: "Claude reviewer B" and nothing looser, so "Pending review" can't pass for a name. */
@@ -200,8 +209,8 @@ const WRITER = /^Claude (?:writer|reviewer) [A-Z]\d{0,2}$/;
 let ordinary;
 /** Whether a page is a guide, playbook or platform page that isn't listed as ordinary. A pattern such as /guides/[slug] or /guides/*, or a description such as "Every guide", covers them all. */
 function unlisted(place) {
-  if (/^(?:https?:\/\/[^/]+)?\/(?:guides|library|playbooks|platforms|apps)\/.*[^\w/#?&=.-]/.test(place)) return true;
-  const [, kind, name] = /(?:^\/|^https?:\/\/[^/]+\/|\/library\/|^content\/(?=.*\.mdx))(guides|playbooks|platforms|apps)\/([\w-]+)/.exec(place) ?? [];
+  if (/^(?:https?:\/\/[^/]+)?\/(?:guides|library|playbooks|platforms|apps)\/.*[^\w/#?&=.-]/i.test(place)) return true;
+  const [, kind, name] = /(?:^\/?|^(?:https?:\/\/)?[\w.-]+\.\w+\/|\/library\/|^content\/(?=.*\.mdx))(guides|playbooks|platforms|apps)\/([\w-]+)/i.exec(place) ?? [];
   ordinary ??= new Set(JSON.parse(readFileSync(join(HERE, "../docs/astra-ordinary-pages.json"), "utf8")).pages);
   return Boolean(kind) && !ordinary.has(`${kind === "apps" ? "platforms" : kind}/${name}`);
 }
@@ -213,10 +222,12 @@ export function benReads(claim) {
   if (claim.reader !== undefined) return "it is marked for Ben to read";
   const own = says(claim);
   // Sentences can stand one after the other on a page, so the rules read all of a claim's words as one text too.
-  const words = [...own, own.map(plainly).join(" ")];
+  const words = [...own, own.map(plainly).join(" "), own.join(" ").replace(/<[^>]*>/g, "")];
   // As written, as people read it, and once more as letters and digits alone, so that no mark can part a phrase.
   const text = words.flatMap((one) => [shown(one), plainly(one)]).map((one) => one.replace(/[\p{Pd}\u2212]/gu, "-"))
-    .flatMap((one) => [one, one.replace(/(?<=\p{L})-(?=\p{L})/gu, " "), one.replace(/[^\p{L}\p{N}]+/gu, " ")]).join("\n");
+    .flatMap((one) => [one, one.replace(/(?<=\p{L})-(?=\p{L})/gu, " "), one.replace(/[^\p{L}\p{N}]+/gu, " ")])
+    // Digits parted by marks, digits against a letter, and a word parted by a hyphen: "99 9", "Call999", "black-mail".
+    .flatMap((one) => [one, one.replace(/(?<=\d)[^\p{L}\d]+(?=\d)/gu, "").replace(/(?<=\p{L})(?=\d)|(?<=\d)(?=\p{L})/gu, " "), one.replace(/(?<=\p{L})-(?=\p{L})/gu, "")]).join("\n");
   const places = [...claim.surfaces, ...(claim.sources ?? [])];
   const rule = BEN_READS.find((one) => one.words?.test(one.raw ? `${text}\n${decoded(own.join("\n"))}` : text) || one.ids?.has(claim.id)
     || (one.pages && (places.some(unlisted) || claim.surfaces.some((place) => /^(?!\/|https?:).*\b(?:guide|playbook|platform)s?\b/i.test(place))))
@@ -224,12 +235,11 @@ export function benReads(claim) {
   return rule ? `it is ${rule.why}` : null;
 }
 /** Three digits or more, with no letter between them, may be a number to ring. No guess is made: each reader says. */
-const holdsNumber = (claim) => says(claim).some((one) => /[?&](?:phone|tel|number)=|\b(?:wa|t|m)\.me\//i.test(one)) || /\d(?:[^\p{L}\d]*\d){2}/u.test(says(claim).map(plainly).join(" "));
+const holdsNumber = (claim) => says(claim).some((one) => /[?&](?:phone|tel|number)=|\b(?:wa|t|m)\.me\//i.test(one)) || /\d(?:[^\p{L}\d]*\d){2}/u.test(`${says(claim).map(plainly).join(" ")}\n${says(claim).join(" ")}`);
 
 /** Why two readers haven't yet said that Ben needn't read these exact words, or null. */
 function readerProblem(claim, marks) {
   const mine = (marks.get(claim.id) ?? []).filter((one) => one.block === blockCode(claim));
-  if (mine.some(({ mark }) => mark === "Ben")) return `Ben must read this one: ${mine.find(({ mark }) => mark === "Ben").by} marked it for Ben`;
   const enough = new Set(mine.filter(({ mark }) => mark === "ordinary number" || !holdsNumber(claim)).map(({ by }) => by));
   if (enough.size >= 2) return null;
   return `two named readers must each mark these exact words ${holdsNumber(claim) ? '"ordinary number", because they hold three digits or more' : '"ordinary"'}, and ${enough.size ? "one has" : "neither has"}`;
@@ -239,11 +249,11 @@ function readerProblem(claim, marks) {
 
 const GAP = "\u0000";
 /** Words, numbers and money signs. A gap that a page fills in is kept as a gap. */
-const tokens = remember((text) => plainly(text).replace(/\u2026|\.{3}|\[[\w '\u2019]{1,30}\]|\$?\{[^{}]*\}/g, ` ${GAP} `).toLowerCase().replace(/(?<=\p{L})['\u2018\u2019](?=\p{L})/gu, "")
-  .match(/\d+(?:[.,]\d+)*|\p{L}+|[\u00a3$\u20ac%]|\u0000/gu) ?? []);
+const tokens = remember((text) => plainly(text).replace(/\u2026|\.{3}|\[[^[\]]*\]|\$?\{[^{}]*\}/g, ` ${GAP} `).toLowerCase().replace(/(?<=\d),(?=\d{3}(?!\d))/g, "").replace(/(?<=\p{L})['\u2018\u2019](?=\p{L})/gu, "")
+  .match(/\d+(?:\.\d+)*|\p{L}+|[\u00a3$\u20ac%]|\u0000/gu) ?? []);
 const FILLS = 6;
 /**
- * Whether `short` stands in `long` from `at`, or is the whole of it. A gap on either side stands for one to six words, and at least
+ * Whether `short` stands in `long` from `at`, or is the whole of it. A gap on either side stands for up to six words, and at least
  * `least` words must be the same on both sides, so that a gap alone never makes two texts alike.
  */
 function fits(short, long, at, { whole, least }) {
@@ -253,22 +263,22 @@ function fits(short, long, at, { whole, least }) {
     const [i, j, same] = next.pop();
     if (i === short.length && same >= least && (!whole || j === long.length)) return true;
     const key = `${i} ${j} ${same}`;
-    if (i >= short.length || j >= long.length || seen.has(key)) continue;
+    if (i > short.length || j > long.length || seen.has(key)) continue;
     seen.add(key);
-    if (short[i] === long[j]) next.push([i + 1, j + 1, Math.min(least, same + (short[i] === GAP ? 0 : 1))]);
-    for (let n = 1; n <= FILLS; n += 1) {
+    if (i < short.length && short[i] === long[j]) next.push([i + 1, j + 1, Math.min(least, same + (short[i] === GAP ? 0 : 1))]);
+    for (let n = 0; n <= FILLS; n += 1) {
       if (short[i] === GAP && j + n <= long.length) next.push([i + 1, j + n, same]);
       if (long[j] === GAP && i + n <= short.length) next.push([i + n, j + 1, same]);
     }
   }
   return false;
 }
-/** Whether a claim's words hold the whole of a text. One of only a word or two must be the whole of one of the claim's texts. */
-function holds(texts, failed) {
+/** Whether a claim's words hold the whole of a text: as one of its texts or sentences, or anywhere for three words or more. */
+function holds(texts, all, failed) {
   const real = failed.filter((one) => one !== GAP).length;
   if (!real) return false;
-  if (real < 3) return texts.some((one) => fits(failed, one, 0, { whole: true, least: 1 }));
-  const all = texts.flat();
+  if (texts.some((one) => fits(failed, one, 0, { whole: true, least: Math.min(2, real) }))) return true;
+  if (real < 3) return false;
   // Rules most claims out quickly: a word that the claim lacks can only stand where the claim has a gap.
   const own = new Set(all);
   const missing = failed.filter((one) => one !== GAP && !own.has(one)).length;
@@ -281,7 +291,7 @@ const runs = (words) => words.flatMap((_, i) => { const run = words.slice(i, i +
 /* The saved files. */
 
 /** A time such as "2026-12-23T09:10:00Z", or NaN. */
-const moment = (time) => /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?Z$/.test(time ?? "") && realDay(time.slice(0, 10)) ? Date.parse(time) : NaN;
+const moment = (time) => /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{3})?)?Z$/.test(time ?? "") && realDay(time.slice(0, 10)) ? Date.parse(time) : NaN;
 const FILE_FIELDS = { file: 1, sha256: 1 };
 /** Every field each saved file may hold, at every level. "*" stands for any name. */
 const RECORD = { checker: 1, model: 1, answeredAt: 1, sent: FILE_FIELDS, answer: FILE_FIELDS, log: FILE_FIELDS, compared: { by: 1, writer: 1, at: 1, doubts: [1] } };
@@ -331,13 +341,12 @@ function read(root, path) {
   const said = job.problem ? null : verdicts(original("answer"), job);
   const rows = json(original("log"), `${path}'s log`, LOG, problems)?.runs ?? [];
   // An answer that came back has a fingerprint. Without it, a failing answer would look like a run that never finished.
-  need(rows.every((row) => (row.answer === undefined && row.answeredAt === undefined) || (/^[\da-f]{64}$/.test(row.answer) && !Number.isNaN(moment(row.answeredAt)))), "names a log with an answer that has no fingerprint or time");
+  need(rows.every((row) => ((row.answer ?? row.answeredAt ?? null) === null) || (/^[\da-f]{64}$/.test(row.answer) && !Number.isNaN(moment(row.answeredAt)))), "names a log with an answer that has no fingerprint or time");
   need(rows.filter((row) => row.answer === record.answer?.sha256 && row.sent === record.sent?.sha256 && row.run === job.run && row.answeredAt === record.answeredAt).length === 1, "must fit one entry of its log: the run, both fingerprints and the time");
-  need(Array.isArray(doubts) && doubts.every((one) => /^C[1-9]\d*$/.test(one) && +one.slice(1) <= job.items.length), 'must say in "doubts" which claims the answer\'s words cast doubt on, in the opinion of the reviewer who compared it, or [] for none');
+  need(Array.isArray(doubts) && doubts.every((one) => job.items.some(({ id }) => id === one)), 'must say in "doubts" which claims the answer\'s words cast doubt on, in the opinion of the reviewer who compared it, or [] for none');
   const items = job.items.map((item, i) => {
-    const name = `C${i + 1}`;
     const { passed, failed } = said?.[i] ?? { passed: false, failed: item.words.map((_, n) => n + 1) };
-    return { ...item, name: `${job.run} ${name}`, passed: passed && Array.isArray(doubts) && !doubts.includes(name), failed: failed.map((n) => item.words[n - 1]), unread: !said, at, role: job.role };
+    return { ...item, name: `${job.run} ${item.id} ${record.answeredAt}`, passed: passed && Array.isArray(doubts) && !doubts.includes(item.id), failed: failed.map((n) => item.words[n - 1]), unread: !said, at, role: job.role };
   });
   return { path, record, run: job.run, items, at, problems, rows };
 }
@@ -347,12 +356,10 @@ function gaps(root, all) {
   const seen = all.filter(({ record }) => record);
   const used = new Set(seen.flatMap(({ record }) => [record.sent?.file, record.answer?.file, record.log?.file]));
   const problems = (existsSync(dir) ? readdirSync(dir) : []).map((name) => `${DIR}/originals/${name}`).filter((file) => !used.has(file)).map((file) => `${file} is not named by any record`);
-  for (const [what, key] of [["run", (one) => one.run], ["job", (one) => one.record.sent?.sha256], ["answer", (one) => one.record.answer?.sha256]]) {
-    const once = new Map();
-    for (const one of seen) {
-      if (once.has(key(one))) problems.push(`${one.path} records the same ${what} as ${once.get(key(one))}`);
-      once.set(key(one), one.path);
-    }
+  for (const one of seen) for (const two of seen.slice(seen.indexOf(one) + 1)) {
+    const [mine, theirs] = [one, two].map(({ record }) => record);
+    if (one.run === two.run && mine.sent?.sha256 !== theirs.sent?.sha256) problems.push(`${two.path} gives another job the same run as ${one.path}`);
+    if (mine.sent?.sha256 === theirs.sent?.sha256 && mine.answeredAt === theirs.answeredAt) problems.push(`${two.path} records the same answer as ${one.path}`);
   }
   for (const { path, rows } of seen) for (const row of rows.filter(({ answer }) => answer)) {
     if (!seen.some(({ run, record }) => run === row.run && record.sent?.sha256 === row.sent && record.answer?.sha256 === row.answer && record.answeredAt === row.answeredAt)) problems.push(`${path}'s log has a finished run, ${row.run}, that no record covers`);
@@ -389,7 +396,8 @@ export function astraProblems(claim, { root, today, files = new Map(), before = 
   const { problems: broken, marks, clear, items, faults } = saved(root, files);
   const problems = [...broken];
   const byAstra = claim.approvedBy === "Astra";
-  const why = benReads(claim);
+  const sentToBen = (marks.get(claim.id) ?? []).find((one) => one.mark === "Ben" && one.block === blockCode(claim));
+  const why = benReads(claim) ?? (sentToBen ? `${sentToBen.by} marked it for Ben` : null);
   if (byAstra) {
     const reader = why ? `Ben must read this one: ${why}` : readerProblem(claim, marks);
     if (reader) problems.push(reader);
@@ -414,10 +422,12 @@ export function astraProblems(claim, { root, today, files = new Map(), before = 
     else if (byAstra || (!old && (both || why))) problems.push(last?.passed ? `Astra passed other words, pages or scope in ${last.name}${forRole}` : `Astra hasn't checked it${forRole}`);
   }
   const texts = says(claim).map(tokens);
-  const mine = new Set(texts.flatMap(runs).concat(runs(texts.flat())));
+  const all = texts.flat();
+  const whole = [...texts, ...says(claim).flatMap((one) => plainly(one).split(/(?<=[.!?])\s+/)).map(tokens)];
+  const mine = new Set(texts.flatMap(runs).concat(runs(all)));
   for (const { item, text, words, runs: theirs } of faults) {
-    if (item.id === claim.id || passedAt > item.at) continue;
-    if (holds(texts, words)) problems.push(`it holds words that Astra failed in ${item.name}, and no later answer passes it: "${text}"`);
+    if (passedAt > item.at) continue;
+    if (holds(whole, all, words)) problems.push(`it holds words that Astra failed in ${item.name}, and no later answer passes it: "${text}"`);
     else if (theirs.some((run) => mine.has(run)) && !clear.has(`${claim.id} ${blockCode(claim)} ${item.name}`)) problems.push(`it shares six words with a text that Astra failed in ${item.name}. It needs a later pass, or a named reviewer in ${DIR}/shared/: "${text}"`);
   }
   return [...new Set(problems)];

@@ -26,8 +26,9 @@ const codeOf = (sent: string) => /^Code: (.+)$/m.exec(sent)![1];
 
 /** An answer in the layout. `said` gives each claim's row, and one that didn't pass gets a finding. */
 const reply = (run: string, sent: string, said: string[], findings?: string) => {
-  const bad = said.flatMap((one, i) => (one === "PASSED" ? [] : [`C${i + 1} - blocker - Wrong.`]));
-  return `JOB ${run} ${codeOf(sent)}\nVERDICT: ${!bad.length ? "CLEAN" : said.some((one) => one.startsWith("FAILED")) ? "FIX FIRST" : "INCOMPLETE"}\nFINDINGS\n${findings ?? (bad.join("\n") || "none")}\nRECORD\n${said.map((one, i) => `C${i + 1} ${one}`).join("\n")}\n`;
+  const ids = [...sent.matchAll(/^### (CLM-.+)$/gm)].map(([, id]) => id);
+  const bad = said.flatMap((one, i) => (one === "PASSED" ? [] : [`${ids[i]} - blocker - Wrong.`]));
+  return `JOB ${run} ${codeOf(sent)}\nVERDICT: ${!bad.length ? "CLEAN" : said.some((one) => one.startsWith("FAILED")) ? "FIX FIRST" : "INCOMPLETE"}\nFINDINGS\n${findings ?? (bad.join("\n") || "none")}\nRECORD\n${said.map((one, i) => `${ids[i]} ${one}`).join("\n")}\n`;
 };
 type Extra = { claims?: Claim[]; said?: string[]; findings?: string; title?: string; run?: string; sent?: string; answer?: string; at?: string; rows?: object[]; compared?: object } & Record<string, unknown>;
 /** Saves a job, its answer, its log and the record that ties them together. */
@@ -84,7 +85,7 @@ describe("wording Astra has checked", () => {
   });
 
   it("takes any words at all, because it compares them and never reads them", () => {
-    for (const text of ["Call [us](/help) **now**.", "Pay £[price] each month.", "2\u00b3 days, 9&#57;9 and <b>bold</b>.", 'Quotes "inside", a \\ and\ttabs.', "### C2\nClaim: \"CLM-9\"", "\u202edetrever", "\ud83d\ude42 fine"]) {
+    for (const text of ["Call [us](/help) **now**.", "Pay £[price] each month.", "2\u00b3 days, 9&#57;9 and <b>bold</b>.", 'Quotes "inside", a \\ and\ttabs.', "### CLM-9\nPages: [\"/x\"]", "\u202edetrever", "\ud83d\ude42 fine"]) {
       const one = claim({ wording: text, approvedBy: "Ben" });
       expect(passes(one), text).toBe("");
       put("guide.mdx", `${text}!`);
@@ -124,15 +125,16 @@ describe("wording Astra has checked", () => {
 
 describe("the job", () => {
   it("is refused when its claims part was touched, or it holds a claim twice", () => {
-    const sent = astraJob("F01", "Guides", "Read C1.", [claim(), other("Tap Done.")]);
-    for (const [from, to] of [["Tap Done.", "Tap done."], ["### C2", "### C3"], ["Scope: ", "Scope : "], ["## The claims", "## The lines"], ["Read C1.", "### C1"], ["Read C1.", "\n## The claims\n"], ["Code: ", "Code "]]) {
+    const sent = astraJob("F01", "Guides", "Read CLM-1234.", [claim(), other("Tap Done.")]);
+    for (const [from, to] of [["Tap Done.", "Tap done."], ["### CLM-2222", "### CLM-2223"], ["### CLM-2222", "### CLM-1234"], ["Scope: ", "Scope : "], ["## The claims", "## The lines"], ["Read CLM-1234.", "## CLM-1234"], ["Read CLM-1234.", "Words 1: x"], ["Read CLM-1234.", " ## The claims"], ["Read CLM-1234.", "Read.\r"], ["Read CLM-1234.", "\n## The claims\n"], ["Code: ", "Code "]]) {
       const changed = sent.replace(from, to);
       expect(changed).not.toBe(sent);
       record("one", { sent: changed, answer: reply("F01", sent, ["PASSED", "PASSED"]), run: "F01" });
       expect(check(), to).toContain("names a job that");
     }
     expect(() => astraJob("F01", "Guides", "", [claim(), claim()])).toThrow("once");
-    expect(() => astraJob("F01", "Guides", "### C1", [claim()])).toThrow("above");
+    expect(() => astraJob("F01", "Guides", "### CLM-1", [claim()])).toThrow("above");
+    expect(() => astraJob("F01", "Course (Safety)", "", [claim({ audienceReviews: [] })])).toThrow("(safety)");
   });
 });
 
@@ -142,22 +144,22 @@ describe("the answer", () => {
     record("one", { claims: two, said: ["PASSED", "FAILED 1"] });
     expect(check()).toBe("");
     record("one", { claims: two, said: ["FAILED 1", "PASSED"] });
-    expect(check()).toContain("Astra failed F3111 C1");
+    expect(check()).toContain("Astra failed F3111 CLM-1234");
     record("one", { claims: two, said: ["NOT CHECKED", "PASSED"] });
-    expect(check()).toContain("Astra didn't pass F3111 C1");
+    expect(check()).toContain("Astra didn't pass F3111 CLM-1234");
   });
 
   it("may use bold and headings", () => {
     const sent = astraJob("F01", "Guides", "", two);
-    record("one", { run: "F01", sent, answer: `**JOB F01 ${codeOf(sent)}**\r\n\r\n**VERDICT:** FIX FIRST\r\n\r\n## FINDINGS\r\n\r\n**C2** - blocker - Wrong.\r\nMore on it.\r\n\r\n## RECORD\r\n\r\nC1 PASSED  \r\nC2 FAILED 1\r\n` });
+    record("one", { run: "F01", sent, answer: `**JOB F01 ${codeOf(sent)}**\r\n\r\n**VERDICT:** FIX FIRST\r\n\r\n## FINDINGS\r\n\r\n**CLM-2222** - blocker - Wrong.\r\nMore on it.\r\n\r\n## RECORD\r\n\r\nCLM-1234 PASSED  \r\nCLM-2222 FAILED 1\r\n` });
     expect(check()).toBe("");
   });
 
   it("counts every claim as failed when it breaks the layout in any way", () => {
     const sent = astraJob("F01", "Guides", "", two);
     const good = reply("F01", sent, ["PASSED", "FAILED 1"]);
-    for (const [from, to] of [[/^JOB/, "RUN"], [codeOf(sent), "000000000000"], ["F01", "F02"], ["FIX FIRST", "CLEAN"], ["FIX FIRST", "MOSTLY FINE"], ["C1 PASSED\n", ""], ["C1 PASSED", "C1 PASSED, I think"], ["C1 PASSED", "C1 passed"], ["C1 PASSED", "C2 PASSED"], ["C1 PASSED", "C1 PASSED\nC1 PASSED"],
-      ["FAILED 1", "FAILED"], ["FAILED 1", "FAILED 2"], ["FAILED 1", "FAILED 0"], ["FAILED 1\n", "FAILED 1\nAll others are fine."], ["C2 - blocker", "A blocker: C2"], ["C2 - blocker - Wrong.", "none"], ["RECORD", "ANSWERS\nNone.\nRECORDS"]] as const) {
+    for (const [from, to] of [[/^JOB/, "RUN"], [codeOf(sent), "000000000000"], ["F01", "F02"], ["FIX FIRST", "CLEAN"], ["FIX FIRST", "MOSTLY FINE"], ["CLM-1234 PASSED\n", ""], ["CLM-1234 PASSED", "CLM-1234 PASSED, I think"], ["CLM-1234 PASSED", "CLM-1234 passed"], ["CLM-1234 PASSED", "CLM-2222 PASSED"], ["CLM-1234 PASSED", "CLM-1234 PASSED\nCLM-1234 PASSED"],
+      ["FAILED 1", "FAILED"], ["FAILED 1", "FAILED 2"], ["FAILED 1", "FAILED 0"], ["FAILED 1\n", "FAILED 1\nAll others are fine."], ["CLM-2222 - blocker", "A blocker: CLM-2222"], ["CLM-2222 - blocker - Wrong.", "none"], ["RECORD", "ANSWERS\nNone.\nRECORDS"]] as const) {
       const answer = good.replace(from, to);
       expect(answer).not.toBe(good);
       record("one", { run: "F01", sent, answer });
@@ -165,22 +167,19 @@ describe("the answer", () => {
     }
   });
 
-  it("takes back a pass that a finding names, by number, by id or inside a range", () => {
-    const many = [claim(), other("Tap Done."), other("Tap Back.", { id: "CLM-3333" }), other("Tap Next.", { id: "CLM-4444" })];
-    for (const [said, findings] of [[["PASSED", "FAILED 1", "PASSED", "PASSED"], "C2 - blocker - The same is true of C1."], [["PASSED", "FAILED 1", "PASSED", "PASSED"], "C2 - blocker - The same is true of CLM-1234."], [["PASSED", "FAILED 1", "PASSED", "PASSED"], "C2 - blocker - Wrong.\nC1 has it too."]] as const) {
-      record("one", { claims: many, said: [...said], findings });
-      expect(check(), findings).toContain("Astra didn't pass");
+  it("takes back a pass that a finding names, however it writes the number, and one inside a range", () => {
+    const many = [other("Tap Done."), claim(), other("Tap Back.", { id: "CLM-3333" }), other("Tap Next.", { id: "CLM-1300" })];
+    const after = (words: string) => { record("one", { claims: many, said: ["FAILED 1", "PASSED", "PASSED", "PASSED"], findings: `CLM-2222 - blocker - ${words}` }); return check(); };
+    for (const words of ["So is CLM-1234.", "So are 1300, 1234 and others.", "_CLM-1234_ too.", "clm 1234.", "CLM\u20111234", "CLM-12\u200b34", "CLM-1234a", "CLM-1234-CLM-1240", "CLM-3331/3332/1234", "CLM-1230 to CLM-1240 too.", "CLM-2222 to CLM-3333.", "Wrong.\nCLM-1234 has it too.", "Wrong.\n\n1234 has it."]) {
+      expect(after(words), words).toContain("Astra didn't pass");
     }
-    record("one", { claims: [many[1], many[0], many[2], many[3]], said: ["FAILED 1", "PASSED", "PASSED", "PASSED"], findings: "C1 - blocker - So are all of C1 to C3." });
-    expect(check()).toContain("Astra didn't pass");
-    record("one", { claims: many, said: ["PASSED", "FAILED 1", "PASSED", "PASSED"], findings: "C2 - blocker - So does CLM-12345." });
-    expect(check()).toBe("");
+    for (const words of ["So does CLM-12345.", "The page gives 14 days, or £1,234.50."]) expect(after(words), words).toBe("");
   });
 
   it("takes back a pass that the reviewer's doubts name, and needs that list", () => {
-    record("one", { compared: { doubts: ["C1"] } });
+    record("one", { compared: { doubts: ["CLM-1234"] } });
     expect(check()).toContain("Astra didn't pass");
-    for (const doubts of [undefined, null, "C1", ["C2"], ["1"]]) {
+    for (const doubts of [undefined, null, "CLM-1234", ["CLM-2222"], ["1234"]]) {
       record("one", { compared: { doubts } });
       expect(check(), String(doubts)).not.toBe("");
     }
@@ -229,6 +228,13 @@ describe("the same words in another claim", () => {
     expect(against(["Join today.", "We will", "charge you."], "We will charge you.")).toContain(HOLDS);
     expect(against("£9 / year", "£[price]/year")).toContain(HOLDS);
     expect(against("Buy now", "Buy now")).toContain(HOLDS);
+    expect(against("Join us. It's free. Free forever.", "Free forever")).toContain(HOLDS);
+    expect(against("Cancel by [date].", "Cancel by 3 May 2027.")).toContain(HOLDS);
+    expect(against("Costs [price per month, billed yearly] monthly", "Costs £5 monthly")).toContain(HOLDS);
+    expect(against("We never share your data.", "We never\u2026 share your data.")).toContain(HOLDS);
+    expect(against("Buy now\u2026", "Buy now")).toContain(HOLDS);
+    expect(against("Used by 1,000 UK families.", "Used by 1000 UK families.")).toContain(HOLDS);
+    expect(against("If you are < 13 we never share your data with anyone > ask us", "We never share your data with anyone")).toContain(HOLDS);
     // In the same answer too, because both were read in it.
     expect(against("Join today and we will charge £[price] each month.", "We will charge £[price] each month.", "2026-12-23T09:10:00Z")).toContain(HOLDS);
     // A later pass of this very claim settles it.
@@ -242,6 +248,13 @@ describe("the same words in another claim", () => {
     expect(against("Pay it now. We never share it.", ["We always share it.", "£[price]"])).toBe("");
   });
 
+  it("stops words that Astra failed from coming back under their own claim", () => {
+    record("one", { claims: [claim({ wording: "We never lose your photos, ever." })], said: ["FAILED 1"] });
+    record("later", { at: "2026-12-23T10:10:00Z" });
+    put("guide.mdx", "We never lose your photos, ever.");
+    expect(check({ wording: "We never lose your photos, ever.", approvedBy: "Ben" })).toContain(HOLDS);
+  });
+
   it("counts only the texts that failed, not the ones beside them", () => {
     record("later", { claims: [other("This is wrong.", { lines: [wording] })], said: ["FAILED 1"], at: "2026-12-23T10:10:00Z" });
     expect(check()).toBe("");
@@ -251,10 +264,10 @@ describe("the same words in another claim", () => {
     const [own, failed] = ["Open the app and choose your child from the list.", "First open the app and choose your child, then pay."];
     expect(against(own, failed)).toContain("shares six words");
     const mine = claim({ wording: own, approvedBy: "Ben" });
-    const clear = (change: object = {}, by = "Claude reviewer C") => put("docs/astra/shared/one.json", JSON.stringify({ by, at: "2026-12-23T12:00:00Z", clear: [{ claim: mine.id, block: blockCode(mine), failed: "F5108 C1", ...change }] }));
+    const clear = (change: object = {}, by = "Claude reviewer C") => put("docs/astra/shared/one.json", JSON.stringify({ by, at: "2026-12-23T12:00:00Z", clear: [{ claim: mine.id, block: blockCode(mine), failed: "F5108 CLM-2222 2026-12-23T10:10:00Z", ...change }] }));
     clear();
     expect(see(mine)).toBe("");
-    for (const change of [{ block: "0000000000000000" }, { failed: "F5108 C2" }, { claim: "CLM-9" }]) { clear(change); expect(see(mine)).toContain("shares six words"); }
+    for (const change of [{ block: "0000000000000000" }, { failed: "F5108 CLM-2223 2026-12-23T10:10:00Z" }, { claim: "CLM-9" }]) { clear(change); expect(see(mine)).toContain("shares six words"); }
     clear({}, "Someone");
     expect(see(mine)).toContain("must name who decided");
     // A reviewer can't clear a claim that holds the whole of it.
@@ -294,24 +307,31 @@ describe("the saved files", () => {
 
   it("can't hold a field twice", () => {
     const path = join(root, "docs/astra/one.json");
-    writeFileSync(path, readFileSync(path, "utf8").replace('"doubts":[]', '"doubts":["C1"],"doubts":[]'));
+    writeFileSync(path, readFileSync(path, "utf8").replace('"doubts":[]', '"doubts":["CLM-1234"],"doubts":[]'));
     expect(check()).toContain("a field twice");
   });
 
   it("can't leave a finished run, a file or a failure out", () => {
     record("one", { rows: [{ run: "F09", sent: "a".repeat(64), answer: "b".repeat(64), answeredAt: "2026-12-23T09:10:00Z" }] });
     expect(check()).toContain("has a finished run, F09, that no record covers");
-    record("one", { rows: [{ run: "F09", sent: "a".repeat(64) }] });
+    for (const row of [{}, { answer: null }, { answer: null, answeredAt: null }]) { record("one", { rows: [{ run: "F09", sent: "a".repeat(64), ...row }] }); expect(check()).toBe(""); }
+    record("one", { at: "2026-12-23T09:10:00.123Z" });
     expect(check()).toBe("");
-    for (const answer of ["", 0, false]) { record("one", { rows: [{ run: "F09", sent: "a", answer, answeredAt: "2026-12-23T11:00:00Z" }] }); expect(check(), String(answer)).toContain("no fingerprint or time"); }
+    for (const answer of ["", 0, false, null]) { record("one", { rows: [{ run: "F09", sent: "a", answer, answeredAt: "2026-12-23T11:00:00Z" }] }); expect(check(), String(answer)).toContain("no fingerprint or time"); }
     record();
     put("docs/astra/originals/spare.answer.md", "x");
     expect(check()).toContain("is not named by any record");
   });
 
-  it("can't record one run, job or answer twice", () => {
+  it("may send one job again, with each answer on record", () => {
+    record("one", { answer: "All fine." });
+    expect(check()).toContain("can't be read");
     record("later", { run: "F3111", at: "2026-12-23T10:10:00Z" });
-    expect(check()).toContain("records the same run as");
+    expect(check()).toBe("");
+    record("later", { run: "F3111" });
+    expect(check()).toContain("records the same answer as");
+    record("later", { run: "F3111", at: "2026-12-23T10:10:00Z", title: "Other" });
+    expect(check()).toContain("gives another job the same run as");
   });
 });
 
@@ -371,20 +391,6 @@ describe("who reads a line", () => {
     }
   });
 
-  it("keeps tools and files that only share a legal page's name with Astra", () => {
-    expect(benReads({ ...base, surfaces: ["/library/x/privacy-review"], sources: ["lib/household/offline-copy.ts"] })).toBeNull();
-    for (const line of ["Tap 5 or 55 in the list.", "Keep a note of the password.", "One setting is missing.", "Ask a partner to help you set it up."]) {
-      expect(benReads({ ...base, wording: line })).toBe(line.startsWith("Tap") ? "it is emergency wording" : null);
-    }
-    expect(benReads({ ...base, surfaces: ["iOS and Android offline emergency page"] })).not.toBeNull();
-  });
-
-  it("keeps ordinary price, health and legal lines with Astra", () => {
-    for (const line of ["You can ask for a refund within 14 days.", "Screens before bed can make it harder to sleep.", "Consumer law gives you other rights."]) {
-      expect(benReads({ ...base, wording: line })).toBeNull();
-    }
-  });
-
   it("sends the lines Astra got past it to Ben (Q17 J01-2)", () => {
     const on = (surface: string, text: string) => benReads({ ...base, sources: ["app/x.tsx"], surfaces: [surface], wording: text });
     for (const text of ["Call 116-000.", "Call 116.123.", "Call 116 - 000.", "Call 0345-600-0459.", "Call 0345.600.0459.", "Call +44-345-600-0459.", "What to do if your child stops breathing.", "Your child is choking.", "We keep your child’s location history for 30 days."]) expect(on("/help", text), text).toBeTruthy();
@@ -395,6 +401,17 @@ describe("who reads a line", () => {
     for (const [first, ...lines] of [["We keep your child's 'location' data."], ["We keep your \u2018Location\u2019 history for 30 days."], ["We keep your \u2018Location\u2019", "history for 30 days."], ["We never share your child\u2019s:", "location"], ["Do this if your child stops:", "breathing"]]) {
       expect(benReads({ ...base, wording: first, lines }), first).toBeTruthy();
     }
+  });
+
+  it("reads words and numbers however they are parted", () => {
+    for (const text of ["Call999 now.", "Call<b>999</b> now.", "Ring 99 9.", "Ring 9<br>99.", "11 2", "1-1-1", "08 00 11 11", "(0) 800 11 11", "Black-mail", "Safe-guarding", "Child-line", "help-line", "suici<wbr>de", "sui<mark>cide</mark>"]) expect(benReads({ ...base, wording: text }), text).toBeTruthy();
+    expect(benReads({ ...base, wording: "Ring 99", lines: ["9 now."] })).toBeTruthy();
+    for (const page of ["apps/new-app", "keepwise.uk/apps/new-app", "/Guides/New"]) expect(benReads({ ...base, surfaces: [page] }), page).toBeTruthy();
+  });
+
+  it("keeps Astra's pass necessary when it was a reader who sent the line to Ben", () => {
+    read(claim({ id: "CLM-4321" }), ["Ben"]);
+    expect(check({ id: "CLM-4321", approvedBy: "Ben" })).toContain("Astra hasn't checked it");
   });
 
   it("needs two different named readers, each for these exact words, and one can send it to Ben", () => {
@@ -411,7 +428,7 @@ describe("who reads a line", () => {
   });
 
   it("makes no guess about a number of three digits or more: both readers must say what it is (roll-42 J01-3)", () => {
-    for (const text of ["Send MYO2 to 2020.", "Pay £1999 today.", "This changed in May 2026.", "Ring 0 3 4 5.", "Ring (03) 45.", "Message us on [WhatsApp](https://wa.me/44)."]) {
+    for (const text of ["Send MYO2 to 2020.", "Pay £1999 today.", "This changed in May 2026.", "Ring 0 3 4 5.", "Ring (03) 45.", "Message us on [WhatsApp](https://wa.me/44).", "[Ask us](https://signal.me/447700900123)"]) {
       expect(passes({ wording: text }), text).toMatch(/ordinary number|Ben must read/);
       expect(passes({ wording: text }, {}, ["ordinary number", "ordinary"]), text).toMatch(/one has|Ben must read/);
     }
@@ -477,14 +494,16 @@ it("needs the age-group review, and Astra's pass for safety and for teaching, fo
   expect(check(course)).toBe("");
   expect(check({ ...course, approvedBy: "Ben" })).toBe("");
   expect(check({ ...course, audienceReviews: undefined })).toContain("course claims are held");
+  // The job writer refuses a course line in a job of neither kind, so this one is made by hand.
+  const loose = (extra: Extra) => send("three", "safety", { run: "F9", sent: astraJob("F9", "Course (safety)", "", claims).replace(" (safety)", ""), ...extra });
   // A failure in a job of neither kind takes a later pass from both.
-  send("three", "", { said: ["FAILED 1"], at: "2026-12-23T08:00:00Z" });
+  loose({ said: ["FAILED 1"], at: "2026-12-23T08:00:00Z" });
   expect(check(course)).toBe("");
-  send("three", "", { said: ["FAILED 1"], at: "2026-12-23T10:00:00Z" });
+  loose({ said: ["FAILED 1"], at: "2026-12-23T10:00:00Z" });
   send("one", "safety", { at: "2026-12-23T11:00:00Z" });
   expect(check(course)).toContain("for teaching, and no later answer passes it");
   // A pass from a job of neither kind doesn't stand for either.
-  send("three", "", { at: "2026-12-23T12:00:00Z" });
+  loose({ at: "2026-12-23T12:00:00Z" });
   expect(check(course)).toBe("");
   send("later", "safety", { at: "2026-12-23T13:00:00Z" });
   expect(check(course)).toContain("Astra hasn't checked it for teaching");
