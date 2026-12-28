@@ -31,8 +31,8 @@
           "UK routes only. If another jurisdiction applies or the location is unclear, use the relevant provider and official local reporting route.",
           "General fraud-awareness practice. Personal financial and legal decisions are outside the exercise.",
           "Aim: after this, you can check the organisation and its process while keeping documents private.",
-          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
-          "Talk questions: Which part of the offer worried you most? Who could you talk it through with? Say your plan aloud to someone."
+          "Adult or facilitator note: if a choice goes wrong, say 'That's a tempting one. What would you look at next?' Keep it light and short. Nobody has to read aloud. Stop if it feels like a real situation or someone is upset, and use the help near the top of this page.",
+          "Talk questions: Which part of the offer worried you most? Who could you talk it through with? How would you put your plan in your own words, aloud or in your head?"
         ],
         "region": "GB"
       }
@@ -95,7 +95,32 @@
       "deletion": "Discard any private paper notes at the end unless you choose to keep the fictional worksheet.",
       "caching": "none"
     },
-    "helpRoutes": []
+    "helpRoutes": [
+      {
+        "id": "stolen-identity",
+        "url": "https://stopthinkfraud.campaign.gov.uk/recovery-from-fraud/recovering-losses/what-to-do-if-your-identity-has-been-stolen/",
+        "locale": "en-GB",
+        "checkedDate": "2026-12-26",
+        "conditions": "If you've sent a copy of your ID, check your credit report. It's free. Tell the credit reference agency about anything you didn't apply for.",
+        "free": true
+      },
+      {
+        "id": "report-fraud",
+        "url": "https://www.reportfraud.police.uk/reporting-a-fraud/",
+        "locale": "en-GB",
+        "checkedDate": "2026-12-26",
+        "conditions": "For fraud in England, Wales or Northern Ireland, contact Report Fraud online or on 0300 123 2040. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss.",
+        "free": true
+      },
+      {
+        "id": "police-scotland",
+        "url": "https://www.mygov.scot/online-safety/report-online-crime-to-police",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "For a Scottish non-emergency fraud report, call Police Scotland on 101.",
+        "free": true
+      }
+    ]
   },
   "startNodeId": "offer",
   "nodes": [
@@ -114,7 +139,7 @@
         {
           "id": "comply",
           "text": "Pay the fee and send the image",
-          "feedback": "This would share money and a document before the vacancy or process was established. Hold both while you check.",
+          "feedback": "You don't know yet that the job is real, so keep your money and your ID. If you've really done this, call your bank now on the number on your card. Then report it, and check your credit report for accounts you didn't open.",
           "nextNodeId": "repair",
           "rationale": "The requested payment and document are beyond the evidence available.",
           "kind": "repair"
@@ -122,7 +147,7 @@
         {
           "id": "accuse",
           "text": "Post that the recruiter is a scammer",
-          "feedback": "The clues call for care. The caller's identity is still open. You can pause and use the platform's reporting option if appropriate.",
+          "feedback": "You don't yet know who sent the offer, so don't accuse anyone in public. You can report the message in the app instead.",
           "nextNodeId": "repair",
           "rationale": "A suspicion is insufficient for a public accusation.",
           "kind": "repair"
@@ -147,7 +172,7 @@
         {
           "id": "pause",
           "text": "Pause here and keep the document private",
-          "feedback": "You can stop with the sender and fee still open.",
+          "feedback": "Yes. You can stop here without paying or sending your ID.",
           "nextNodeId": "unclear",
           "rationale": "An applicant can choose to end an unconfirmed process.",
           "kind": "alternative"
@@ -156,9 +181,9 @@
           "id": "details-fee-only",
           "text": "Pay the fee but keep the ID image back.",
           "kind": "repair",
-          "nextNodeId": "unclear",
-          "feedback": "The fee is still money for a role you cannot confirm. Hold both until the careers page team confirms the process.",
-          "rationale": "Added so the node has three or more plausible options."
+          "nextNodeId": "stop-paying",
+          "feedback": "Don't pay this fee. You can't confirm the job, and a recruitment agency usually can't charge you for finding you work. If the company says the job is real, still ask what the fee is for before you decide.",
+          "rationale": "Holding back the ID does not make the payment sound, so this path ends with the bank step."
         },
         {
           "id": "ask",
@@ -175,7 +200,7 @@
     },
     {
       "id": "repair",
-      "prompt": "You are still at the rehearsal decision. Choose a way to proceed without sharing anything.",
+      "prompt": "In this story, nothing has been paid or sent. What could you do next?",
       "choices": [
         {
           "id": "official",
@@ -208,26 +233,35 @@
     },
     {
       "id": "complete",
-      "prompt": "A recruitment check is ready",
+      "prompt": "You know where to check the job",
       "choices": [],
       "outcome": "completed",
-      "feedback": "You chose a route that can explain whether the fee and document belong to the process. Your plan: If a job asks for a fee or my ID before an interview, then I pause and check through the company's own careers page. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "The company's own recruitment team can tell you whether the job and the request are theirs. A yes about the job doesn't settle the fee. Ask what it's for, and don't pay while you're unsure. A recruitment agency usually can't charge you for finding you work. Your plan: If a job asks for a fee or my ID before an interview, then I don't pay or send it, and I check through the company's own website.",
       "assetIds": []
     },
     {
       "id": "unclear",
-      "prompt": "The offer can wait",
+      "prompt": "Keep your money and your ID for now",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "You can stop with the request unresolved. No information needs to leave the exercise. Your plan: If a job asks for a fee or my ID before an interview, then I pause and check through the company's own careers page. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "You still don't know whether the job is real, so don't pay and don't send your ID. You can leave it there, or check with the company yourself. Your plan: If a job asks for a fee or my ID before an interview, then I don't pay or send it, and I check through the company's own website.",
+      "assetIds": []
+    },
+    {
+      "id": "stop-paying",
+      "prompt": "Don't pay the fee",
+      "choices": [],
+      "outcome": "stop-and-seek-help",
+      "feedback": "No money has gone in this story. If you've really paid, or shared bank details, call your bank now on the number on your card. Then report it. The end of this page says where. Your plan: If a job asks for a fee or my ID before an interview, then I don't pay or send it, and I check through the company's own website.",
       "assetIds": []
     }
   ],
   "exitNodeIds": [
+    "stop-paying",
     "complete",
     "unclear"
   ],
   "maxDepth": 2,
   "replay": "allowed",
-  "notice": "This is a made-up story in words only. You can pause or stop at any time. If this is happening to you for real, stop here and do not pay or send your ID. If you have already paid or shared bank details, contact your bank straight away using the number on your card. Then report it to Report Fraud on 0300 123 2040. In Scotland, call Police Scotland on 101. If you have already sent your ID, report that too, and check your credit report for accounts you did not open."
+  "notice": "This is a made-up story. You can pause or stop at any time. If this is happening to you, stop here. Don't pay and don't send your ID. If you've already paid or shared bank details, call your bank now on the number on your card. If you've already sent your ID, report that too, and check your credit report for accounts you didn't open. The end of this page says who to report it to."
 }

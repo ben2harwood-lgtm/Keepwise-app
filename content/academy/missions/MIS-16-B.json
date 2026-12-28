@@ -12,8 +12,8 @@
       "mis-16-b-objective"
     ],
     "behaviours": [
-      "Record the intended audience, predicted sharing scope and a next check for one chosen fictional item.",
-      "Tell a named person an if-then plan at a set time."
+      "Decide who should be able to open a made-up album or worksheet, who else might, and what to check.",
+      "Make an if-then plan, which can stay private."
     ],
     "prerequisites": [],
     "expectedTime": null,
@@ -29,8 +29,8 @@
         "region": "GB",
         "limits": [
           "An inert card based on one fictional album or file. All selected changes remain proposals.",
-          "Adult or facilitator note: if someone gets stuck, say 'Many people find this step hard. What would you look at next?' Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.",
-          "Talk questions: Who did you want to see the album? What could a forwarded link change?"
+          "Adult or facilitator note: Take your time. Ask “What would I look at next?” You can use paper, talk it through or stop. Stop if it feels like a real situation, or if anyone is upset.",
+          "Talk questions: Who did you want to open it? What could happen if someone forwards the link?"
         ]
       }
     ],
@@ -91,34 +91,51 @@
       "deletion": "Keep the rehearsal in this session. Discard your paper notes or delete any sample copy you chose to keep when finished.",
       "caching": "none"
     },
-    "helpRoutes": []
+    "helpRoutes": [
+      {
+        "id": "help-16-google-photos-album",
+        "url": "https://support.google.com/photos/answer/9789702?hl=en-GB",
+        "locale": "en-GB",
+        "checkedDate": "2026-12-27",
+        "conditions": "Google Photos albums: who can open a shared album, and how to turn its link off.",
+        "free": true
+      },
+      {
+        "id": "help-16-google-drive-sharing",
+        "url": "https://support.google.com/drive/answer/7166529?hl=en-GB",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-10",
+        "conditions": "Google Drive files: who can open a file, and who can share it with others.",
+        "free": true
+      }
+    ]
   },
   "actionId": "KW131",
   "steps": [
     {
       "id": "choose-item",
-      "instruction": "Choose the invented ‘Project album’ or ‘Practice worksheet’. State why it is being shared and choose a named viewer or a broader audience if the purpose calls for it.",
+      "instruction": "Choose the made-up ‘Project album’ or ‘Practice worksheet’. Why are you sharing it? Who should be able to open it? Use a made-up name, such as Viewer A.",
       "alternative": null
     },
     {
       "id": "predict-scope",
-      "instruction": "Pick the exercise setting: public, anyone with the link or named recipients. Say what you expect a forwarded link to do and why.",
+      "instruction": "Choose a setting: everyone, anyone with the link, or only people you invite. What do you think happens if someone forwards the link? Now check your answer. With ‘anyone with the link’, the next person can open it too. With ‘only people you invite’, the link alone shouldn’t open it for anyone else. But the people you invite may be able to invite others, or keep a copy. If you’re not sure, don’t share it yet.",
       "alternative": null
     },
     {
       "id": "review-one-thing",
-      "instruction": "Write one selected audience or invitation to check later. Example: ‘Owner to check whether Viewer A is the only invited role and whether a link is enabled’. Mark the result ‘preview only’.",
-      "alternative": "If the sharing mode is unclear, write ‘Access unclear’ and use the provider's official help to identify the relevant setting. No sign-in is needed for the exercise."
+      "instruction": "Note one or two things to check later. For example: ‘Is Viewer A the only person invited? Is a link switched on?’ Don’t invite anyone or change anything now.",
+      "alternative": "If you’re not sure who could open it, write or think ‘Not sure yet’. The help links at the end explain the settings. You don’t need to sign in."
     },
     {
       "id": "if-then-plan",
-      "instruction": "Make a real plan. Pick one person: the person who owns the album, or the friend you share with. Say their name aloud; do not write it down. Pick one time: the next time you share an album. Tell them your plan: “If I share an album, then I check who can open it and whether a link is on before I send it.” Then ask them to say it back to you.",
-      "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
+      "instruction": "Make a plan for yourself: “If I share an album, then I check who can open it and whether a link is on before I send it”. Say it, write it or keep it in your head. You don’t have to tell anyone.",
+      "alternative": null
     }
   ],
-  "expectedOutput": "One private permission card with purpose, intended audience, predicted scope, unknown and next check. One if-then plan told to a named person at a set time.",
+  "expectedOutput": "A card for one made-up album or worksheet: why you’re sharing it, who should open it, who else might and what to check. And a plan you can keep to yourself.",
   "safeStop": "Stop when the card records a next check. Leave real permissions unchanged and skip any screen that asks for a live link or account details.",
   "evidence": "read-reflect",
   "checkId": null,
-  "privacyBoundary": "Use viewer roles only. No invitation, revocation, real link, recipient details or upload."
+  "privacyBoundary": "Use made-up viewers only. Don’t invite or remove anyone, upload anything, or use a real link or anyone’s real details."
 }

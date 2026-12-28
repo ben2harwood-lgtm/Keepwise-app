@@ -12,8 +12,8 @@
       "MIS-11-B.prepare-a-minimal-route-list"
     ],
     "behaviours": [
-      "Make an offline list of provider and reporting routes and two information categories for any later report.",
-      "Tell a named person an if-then plan at a set time."
+      "Make a short list of who to contact and what they may ask you, on paper or in your head.",
+      "Make an if-then plan for yourself. Sharing it is optional."
     ],
     "prerequisites": [],
     "expectedTime": null,
@@ -31,7 +31,7 @@
           "Fictional practice for adults. Real payments, accounts and personal records stay outside the exercise.",
           "UK routes only. If another jurisdiction applies or the location is unclear, use the relevant provider and official local reporting route.",
           "General fraud-awareness practice. Personal financial and legal decisions are outside the exercise.",
-          "Adult or facilitator note: if someone gets stuck, say 'Many people find this step hard. What would you look at next?' Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.",
+          "Adult or facilitator note: say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.",
           "Talk questions: Which route would you use first? What two things would you have ready?"
         ],
         "region": "GB"
@@ -139,7 +139,7 @@
         "url": "https://www.reportfraud.police.uk/reporting-a-fraud/",
         "locale": "en-GB",
         "checkedDate": "2026-11-27",
-        "conditions": "For suspected fraud in England, Wales or Northern Ireland. Scotland routes to Police Scotland.",
+        "conditions": "Report suspected fraud in England and Wales. You can use it in Northern Ireland too. But there, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss. In Scotland, call Police Scotland on 101.",
         "free": true
       },
       {
@@ -156,37 +156,37 @@
   "steps": [
     {
       "id": "use-example",
-      "instruction": "A fictional adult sees a payment they do not recognise in Northern Ireland. On paper or aloud, start with the labels ‘bank or payment provider’, ‘official reporting’ and ‘affected account provider’.",
+      "instruction": "Picture an adult in Northern Ireland who sees a payment from this morning that they don’t recognise. On paper or in your head, use three labels: ‘bank or payment provider’, ‘reporting’ and ‘any other account affected’.",
       "alternative": "Use the three labels already printed here and point to the first one."
     },
     {
       "id": "set-first-contact",
-      "instruction": "For the bank or payment provider, write where you would find an independent contact: known app, official site or the number on the back of the card. Start with this route when money or access is at risk.",
+      "instruction": "The bank or payment provider comes first, straight away. You don’t have to wait until you’re sure money has gone. Choose where you’d find a contact you trust: your usual app, the official website or the number on the back of your card. For any other account, choose that provider’s own recovery page.",
       "alternative": "Say your chosen route aloud. Leave out any real number or account information."
     },
     {
       "id": "map-jurisdiction",
-      "instruction": "For official reporting, pair Northern Ireland, England and Wales with Report Fraud. Pair Scotland with Police Scotland on 101 for a non-emergency. If a crime is happening now or anyone is in danger, the call is 999. If the fictional location is unclear, use the official routing guidance.",
-      "alternative": "Read both pairings aloud or point to them on this page."
+      "instruction": "Next, reporting. If anyone is in immediate danger or someone is threatening violence, call 999 now. In England, Wales and Northern Ireland, use Report Fraud on 0300 123 2040. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss. In Scotland, call Police Scotland on 101. The payment in this story was this morning, so this adult calls 101.",
+      "alternative": "Point to the line that fits this story: Northern Ireland, in the last 24 hours, so 101."
     },
     {
       "id": "choose-categories",
       "instruction": "List two categories to have ready if the relevant provider or official service requests them, such as when it happened and how the payment was made. Use placeholder words only.",
-      "alternative": "Say ‘time’ and ‘payment method’ aloud, then stop."
+      "alternative": "Say ‘when it happened’ and ‘how it was paid’. Leave out real details. Then go to the next step."
     },
     {
       "id": "read-back",
       "instruction": "Check that your list still makes sense when you are away from your usual device. Keep or discard the fictional list yourself.",
-      "alternative": "Read the list with a partner and leave the page blank."
+      "alternative": "Read the list on your own, or go over it in your head."
     },
     {
       "id": "if-then-plan",
-      "instruction": "Make a real plan. Pick one person: a trusted friend or family member who lives apart. Say their name aloud; do not write it down. Pick one time: within two weeks, on a date you pick. Tell them your plan: “If I see a payment I do not recognise, then I call my bank on the number on the back of my card, and I tell you.” Then ask them to say it back to you.",
-      "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
+      "instruction": "Make a plan for yourself: “If I see a payment I don’t recognise, then I contact my bank straight away, using the number on my card.” Say it, write it or keep it in your head. You don’t have to tell anyone.",
+      "alternative": "You can share your plan or keep it to yourself. Both count as finished."
     }
   ],
-  "expectedOutput": "A short private or spoken list of official route categories and preparation tasks. One if-then plan told to a named person at a set time.",
-  "safeStop": "If anyone is in danger now, call 999. If a loss is real, end this rehearsal and contact your bank or payment provider straight away on a number you trust. Then report it to Report Fraud on 0300 123 2040. In Scotland, call Police Scotland on 101.",
+  "expectedOutput": "A short list of who to contact and what they may ask, on paper or in your head. A plan for yourself. Sharing it is up to you.",
+  "safeStop": "Have you seen a payment you don’t recognise, shared bank details, or think someone can get into your account? Stop here. If you’re afraid of someone who may be watching your accounts, open the help at the top of this page first. Otherwise, contact your bank or payment provider now, using the number on your card. You don’t have to wait until money has gone. Then report it. In England, Wales and Northern Ireland, use Report Fraud on 0300 123 2040. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss. In Scotland, call Police Scotland on 101.",
   "evidence": "adult-confirmed",
   "checkId": null,
   "privacyBoundary": "Use paper or spoken practice only. Leave out financial credentials, codes, transactions, personal details and screenshots."

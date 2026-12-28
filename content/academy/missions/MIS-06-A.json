@@ -12,8 +12,8 @@
       "mis-06-a-reopen-epic-setting"
     ],
     "behaviours": [
-      "Choose one available Epic voice setting and reopen the same account control to confirm the displayed choice.",
-      "Tell a named person an if-then plan at a set time."
+      "Work out who a made-up player could talk to in a game. Checking a real Epic setting is optional.",
+      "Make an if-then plan for yourself. Sharing it is optional."
     ],
     "prerequisites": [],
     "expectedTime": null,
@@ -35,8 +35,8 @@
         "region": "GB",
         "limits": [
           "Adult-authorised Epic account with existing Parental Controls PIN. Epic controls have separate scopes from consoles and external apps. Use the dated provider guidance.",
-          "Adult or facilitator note: if someone gets stuck, say 'Many people find this step hard. What would you look at next?' Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.",
-          "Talk questions: What was the goal for voice on the account? Who will check it again, and when?"
+          "Adult or facilitator note: say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.",
+          "Talk questions: Who could Sam talk to with each choice? What could you do if a voice chat made you uncomfortable?"
         ]
       }
     ],
@@ -94,7 +94,7 @@
         "url": "https://safety.epicgames.com/parental-controls",
         "locale": "en-GB",
         "checkedDate": "2026-11-27",
-        "conditions": "Official scope and controls for an adult-managed Epic account.",
+        "conditions": "Epic’s own guide to its parental controls. Read it before you change anything.",
         "free": true
       }
     ]
@@ -103,38 +103,38 @@
   "steps": [
     {
       "id": "scope",
-      "instruction": "Adult only. Use the official Epic Account Portal in a browser for an account you are authorised to manage and whose Epic Parental Controls PIN is already configured. Start with a voice goal: no Epic voice, or voice with eligible friends.",
-      "alternative": "If no eligible account or PIN is available, say aloud which you would choose: no Epic voice, or voice with eligible friends."
+      "instruction": "Start with a made-up player called Sam, who plays an Epic game. Sam can choose to talk to nobody, or only to people on Sam’s friends list. Which would you choose for Sam, and why? Talking to nobody is always a good choice. Being on a friends list doesn’t mean you know someone in real life.",
+      "alternative": "Say it, point to it or think it. You can do this whole mission with Sam. You don’t need an account or a PIN."
     },
     {
       "id": "read",
-      "instruction": "Open Parental Controls, enter the PIN only into Epic’s own account screen, then locate the Epic voice options in Social Permissions. Read the dated Epic source before changing anything.",
-      "alternative": "If screens differ, return to Epic’s current guide and leave the step open."
+      "instruction": "Now Sam wants to talk to nobody, but the voice setting still says friends. What needs to change? How could you check that the change worked?",
+      "alternative": "One answer: change the setting, leave the page, then open it again and read what it says."
     },
     {
       "id": "choose",
-      "instruction": "Select the option offered for the account that fits the agreed goal. Use the screen’s own save control if shown. Leave text, friend requests and other settings alone.",
-      "alternative": "If the goal is already selected, keep it and mark the step as checked by you rather than changed."
+      "instruction": "This step and the next one are optional. Only the adult who manages a real Epic account does them, in private. Read Epic’s guide first. It’s linked further down this page. Epic can send emails about changes to an account. If someone finding out could put anyone at risk, don’t open the account. If it’s fine to go on, open Parental Controls from Epic’s own website. Find the voice setting and remember what it says now. If it already does what you want, leave it alone.",
+      "alternative": "No account, no PIN or not sure? Skip this step and the next one. You haven’t missed anything."
     },
     {
       "id": "reopen",
-      "instruction": "Leave and reopen the same page for the same account. Compare the displayed voice option with your choice. If it differs or is unavailable, leave the step open.",
-      "alternative": "With no account, say what you would look for on Epic's settings screen. That is only a practice."
+      "instruction": "Only change the setting if you know how to put it back. Don’t let more people in just to practise. Save it if the page asks, then open the page again to check. To undo it, pick the old choice, save and check again. If you can’t tell what it’s set to, don’t use voice chat until you’ve checked with Epic’s help. A console’s own voice chat has separate controls.",
+      "alternative": "Go back to Sam, and say what you’d look for when you opened the page again."
     },
     {
       "id": "record",
-      "instruction": "On paper, keep only Epic voice, the date of Epic's page, and adult-confirmed or open. Pick a change to the account, device or service as the reason to check again.",
+      "instruction": "If you want a reminder, write ‘Epic voice’, today’s date and ‘checked’ or ‘still to check’. Leave out the setting, the account and the PIN. If you only did it with Sam, there’s nothing to write.",
       "alternative": null
     },
     {
       "id": "if-then-plan",
-      "instruction": "Make a real plan. Pick one person: another adult who shares care of the account, such as a partner or co-parent. Say their name aloud; do not write it down. Pick one time: within the next week. Tell them your plan: “If a setting or the account changes, then we check this voice setting again and tell each other what we see.” Then ask them to say it back to you.",
-      "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
+      "instruction": "Make a plan for yourself: “If someone in a voice chat makes me uncomfortable, then I leave the chat and tell an adult I trust.” Say it, write it or keep it in your head. You can keep the plan to yourself. If something has worried you, tell an adult you trust now.",
+      "alternative": "You can share your plan or keep it to yourself. Both count as finished."
     }
   ],
-  "expectedOutput": "One dated paper note with the chosen setting and an adult-confirmed or open mark. One if-then plan told to a named person at a set time.",
-  "safeStop": "Stop if account authority, PIN, relevant menu or intended choice is unclear. No chat test with strangers, no test purchase and no change to age or account permissions to make the guide fit.",
+  "expectedOutput": "A choice you made for Sam, and a way to check it. A plan for yourself. Sharing it is up to you.",
+  "safeStop": "You can stop at any time. Stay with Sam if you don’t manage the account, don’t have the PIN or the page looks different. Don’t try out voice chat with strangers, buy anything, or change an age or another permission. If something in a chat has worried you, stop now and tell an adult you trust. You can tell them what happened. You don’t have to show them. A different adult, such as a teacher, is fine too.",
   "evidence": "adult-confirmed",
   "checkId": null,
-  "privacyBoundary": "Keep the category, date and status only. Keep passwords, PINs, identifiers, screenshots and conversation content out of the Academy."
+  "privacyBoundary": "Nobody has to say who they play with or talk to. Don’t show the account, its settings or the PIN to anyone doing the activity. If an under-18 uses Epic voice chat, their device keeps the last five minutes of sound. It can be sent to Epic if someone reports a problem."
 }

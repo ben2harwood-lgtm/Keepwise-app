@@ -7,9 +7,11 @@ import { MemberFrame } from "../../../../../lib/member/ui";
 import { SessionPlayer } from "../../../../../components/course/SessionPlayer";
 import { SessionData, summaries } from "../../../../../components/course/SessionData";
 import { ActivityDone } from "../../../../../components/academy/AcademyProgress";
+import { DoneNote } from "../../../../../components/academy/DoneNote";
+import { HelpFirst } from "../../../../../components/academy/HelpFirst";
 import { PaperActivity } from "../../../../../components/academy/PaperActivity";
 import { SomethingReal } from "../../../../../components/academy/SomethingReal";
-import { relatedTo } from "../../../../../lib/academy/practice-library";
+import { openPractice, relatedTo } from "../../../../../lib/academy/practice-library";
 import { PILLARS, activityRoute, findActivity } from "../../../../../lib/academy/tracks";
 import styles from "../../../../../components/academy/academy.module.css";
 
@@ -23,10 +25,11 @@ export default async function ActivityPage({ params }: { params: Promise<{ track
   if (!found) notFound();
   const { track, activity } = found;
   const route = activityRoute(track, activity);
-  const related = relatedTo(track.id, activity.id);
+  const related = relatedTo(await openPractice(), track.id, activity.id);
   return <MemberFrame title={activity.title}>
     <div className={styles.stack}>
       <p className={styles.small} style={{ margin: 0 }}><a href={`/library/academy/${track.id}`}>{track.name}</a> · {PILLARS[activity.pillar]} · about {activity.minutes} minutes</p>
+      <HelpFirst track={track.id} />
       <div className={`${styles.row} ${styles.noPrint}`}>
         <a className={`button button-primary ${styles.button}`} href="#mission">Your mission · {activity.mission.title}</a>
         <span className={styles.small}>
@@ -42,7 +45,6 @@ export default async function ActivityPage({ params }: { params: Promise<{ track
           <li><strong>To keep it easy:</strong> {track.adult.easy}</li>
           <li><strong>When to stop:</strong> {track.adult.stop}</li>
         </ul>
-        {track.id !== "adults" && <p className={styles.small} style={{ margin: "var(--kw-space-3) 0 0" }}><a href="#if-something-real">If a child tells you about something real</a></p>}
       </section>
       <div id="practice" tabIndex={-1} className={styles.noPrint}>
         <SessionData id="activity-data" routes={[route]} />
@@ -57,10 +59,10 @@ export default async function ActivityPage({ params }: { params: Promise<{ track
       <section className={styles.glass} aria-labelledby="talk-title">
         <h2 id="talk-title" className={styles.h2}>Talk about it</h2>
         <ul className={styles.steps}>{activity.talk.map((q, i) => <li key={i}>{q}</li>)}</ul>
-        <p className={styles.small} style={{ margin: "var(--kw-space-3) 0 0" }}>Anyone can skip a question. Every case here is made up.</p>
+        <p className={styles.small} style={{ margin: "var(--kw-space-3) 0 0" }}>Anyone can skip a question. Nobody has to say who they would tell. Every case here is made up.</p>
         <SomethingReal />
       </section>
-      <div className={styles.noPrint}><ActivityDone baseSchema={getMemberSchema()} track={track.id} activity={activity.id} /></div>
+      <div className={styles.noPrint}><DoneNote track={track.id} /><ActivityDone baseSchema={getMemberSchema()} track={track.id} activity={activity.id} /></div>
       {related.length > 0 && <section className={`${styles.glass} ${styles.noPrint}`} aria-labelledby="related-title">
         <h2 id="related-title" className={styles.h2}>Keep going</h2>
         <ul className={styles.steps}>{related.map(({ href, title, kind }) => <li key={href}>{kind}: <Link href={href}>{title}</Link></li>)}</ul>

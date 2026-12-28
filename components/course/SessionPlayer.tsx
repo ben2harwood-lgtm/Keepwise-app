@@ -10,6 +10,7 @@ import { CONSEQUENCE_HEADING, TOGETHER, type Message, type Option, type Route, t
 import { PhoneSurface } from "./PhoneSurface";
 import { ArrangeStep, arrangementSpeech } from "./ArrangeStep";
 import { TrackSession } from "./TrackSession";
+import { StartLine } from "../academy/StartLine";
 import { readCourseProgress, writeCourseProgress } from "../../lib/course/progress";
 import styles from "./SessionPlayer.module.css";
 
@@ -36,6 +37,11 @@ function stepFeedback(step: Step, picked: Picked, misses: number) {
   const label = playerLabel(answer);
   const action = label.startsWith("“") ? label : `“${label}”`;
   return `One way to do it. ${action} ${step.answerReason ?? answer.feedback}`;
+}
+
+/** On a small phone the next step, or the reply to a choice, can sit outside the screen. Older browsers just stay put. */
+function bringIntoView(element: Element | null | undefined, block: ScrollLogicalPosition) {
+  element?.scrollIntoView?.({ block, behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
 
 function localVoice(synth: SpeechSynthesis) {
@@ -256,7 +262,8 @@ export function SessionPlayer({
   useEffect(() => {
     // Move focus to the new step's heading, but not on first page load.
     if (!started.current) return;
-    heading.current?.focus();
+    heading.current?.focus({ preventScroll: true });
+    bringIntoView(heading.current?.closest("section"), "start");
   }, [route, index, changing, reviewing]);
 
   function chooseRoute(next: typeof route) {
@@ -368,7 +375,7 @@ export function SessionPlayer({
       <section className={styles.panel} aria-labelledby="choose-route">
         {controls}
         <h2 id="choose-route" ref={heading} tabIndex={-1} className={styles.stepTitle}>
-          {changing ? "Restart this session?" : preferred ? "Ready to start?" : question}
+          {changing ? "Restart this session?" : preferred || !course ? "Ready to start?" : question}
         </h2>
         {changing && route ? (
           <>
@@ -387,7 +394,7 @@ export function SessionPlayer({
           }}>
             Choose a different age route
           </button>
-        ) : !offersSample && (
+        ) : course && !offersSample && (
           <p className={styles.text}>Pick the route that fits the youngest person taking part. You can switch at any time.</p>
         )}
         {!showAgesFirst && guidance}
@@ -396,7 +403,7 @@ export function SessionPlayer({
           {(preferred ? [preferred] : routes).map((option) => (
             <li key={option.id}>
               <button type="button" className={styles.routeButton} onClick={() => chooseRoute(loadRoute(dataId, option.id))}>
-                <span className={styles.routeName}>{changing ? "Restart on " : preferred ? "Start " : ""}{option.name}</span>
+                <span className={styles.routeName}>{!course ? "Start" : changing ? "Restart on " : preferred ? "Start " : ""}{course && option.name}</span>
                 <span className={styles.routeAges}>{option.ages}</span>
                 <span className={styles.routeHow}>{option.how}</span>
               </button>
@@ -405,17 +412,18 @@ export function SessionPlayer({
         </ul>
         {showAgesFirst && guidance}
         <div className={styles.before}>
+          {!course && <StartLine />}
           {offersSample && (
             <p>Let the youngest player choose first, then talk it through together. You can switch routes at any time.</p>
           )}
           <p>
             <strong>Before you start:</strong> any of you can skip a step or stop at any time. Every message is made up.
           </p>
-          <p>
+          {course && <p>
             If something real comes up, stop and talk. Children can call Childline free on{" "}
             <span className={styles.nowrap}>0800 1111</span>. If someone is in danger now,{" "}
             <a href="/emergency">see what to do now</a>.
-          </p>
+          </p>}
           <p>
             <strong>Read together</strong> on screen. <strong>Listen</strong> {reading.available
               ? "by choosing Read aloud on each step to hear this device read it"
@@ -486,11 +494,7 @@ export function SessionPlayer({
               Skip this step
             </button>
           )}
-          {routes.length === 1 ? (
-            <button type="button" className={styles.textButton} onClick={() => chooseRoute(null)}>
-              Change route
-            </button>
-          ) : !sample && !practice && step.kind !== "end" && (
+          {course && !sample && !practice && step.kind !== "end" && (
             <button type="button" className={styles.textButton} onClick={() => setChanging(true)}>
               Change route or restart
             </button>
@@ -555,11 +559,11 @@ export function SessionPlayer({
           )}
           <div className={styles.actions}>
             <button type="button" className={styles.textButton} onClick={() => chooseRoute(route)}>
-              {sample || practice ? "Play again" : "Play this route again"}
+              {sample || practice || !course ? "Play again" : "Play this route again"}
             </button>
-            <button type="button" className={styles.textButton} onClick={() => chooseRoute(null)}>
+            {course && <button type="button" className={styles.textButton} onClick={() => chooseRoute(null)}>
               {sample || practice ? "Choose a full session route" : "Try another route"}
-            </button>
+            </button>}
           </div>
           {!sample && !practice && <TrackSession sessionId={sessionId} />}
           {practiceOffer}
@@ -597,6 +601,13 @@ function StepBody({
   onNext: () => void;
 }) {
   const group = useRef<HTMLDivElement>(null);
+  const reply = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    // The buttons row under the reply, or the reply itself while there is no button to show.
+    const row = reply.current;
+    if (feedback !== undefined || revealed) bringIntoView(row?.childElementCount ? row : row?.previousElementSibling, "nearest");
+  }, [feedback, revealed]);
 
   if (step.kind === "read" || step.kind === "end") {
     return (
@@ -632,7 +643,7 @@ function StepBody({
             </div>
           )}
         </div>
-        <div className={styles.actions}>
+        <div ref={reply} className={styles.actions}>
           {revealed ? (
             <button type="button" className="button button-primary" onClick={onNext}>
               {nextLabel}
@@ -730,7 +741,7 @@ function StepBody({
         )}
       </div>
 
-      <div className={styles.actions}>
+      <div ref={reply} className={styles.actions}>
         {showRewind && picked?.option.outcome === "retry" && (
           <button type="button" className="button button-secondary" onClick={retry}>
             Rewind and try again

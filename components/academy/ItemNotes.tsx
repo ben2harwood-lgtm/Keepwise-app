@@ -12,7 +12,7 @@ export function BeforeYouStart({ item }: { item: Item<unknown> }) {
       <li><strong>The aim:</strong> {item.aim}</li>
       <li><strong>If someone gets stuck:</strong> {item.ifStuck}</li>
     </ul>
-    <p className={styles.small} style={{ margin: "var(--kw-space-3) 0 0" }}><a href="#if-something-real">If a child tells you about something real</a></p>
+    <p className={styles.small} style={{ margin: "var(--kw-space-3) 0 0" }}>Anyone can skip a question, make up an answer or keep it to themselves.</p>
   </section>;
 }
 
@@ -20,7 +20,7 @@ export function TalkAboutIt({ item }: { item: Item<unknown> }) {
   return <section className={styles.glass} aria-labelledby="talk-title">
     <h2 id="talk-title" className={styles.h2}>Talk about it</h2>
     <ul className={styles.steps}>{item.talk.map((question) => <li key={question}>{question}</li>)}</ul>
-    <p className={styles.small} style={{ margin: "var(--kw-space-3) 0 0" }}>Anyone can skip a question.</p>
+    <p className={styles.small} style={{ margin: "var(--kw-space-3) 0 0" }}>Anyone can skip a question. Nobody has to say who they would tell.</p>
     <SomethingReal />
   </section>;
 }
@@ -29,9 +29,9 @@ export function TalkAboutIt({ item }: { item: Item<unknown> }) {
 export function OfficialHelp({ routes }: { routes: LearningContent["helpRoutes"] }) {
   if (!routes.length) return null;
   return <section className={styles.glass} aria-labelledby="official-title">
-    <h2 id="official-title" className={styles.h2}>If it happens for real</h2>
+    <h2 id="official-title" className={styles.h2}>Official help and guides</h2>
     <ul className={styles.steps}>{routes.map(({ id, url, conditions, checkedDate }) => <li key={id}>
-      {conditions} <a href={url} rel="noreferrer">Open {new URL(url).hostname.replace(/^www\./, "")}</a>{" "}
+      {conditions} <a href={url} rel="noreferrer" aria-label={`Open ${new URL(url).hostname.replace(/^www\./, "")}: ${conditions}`}>Open {new URL(url).hostname.replace(/^www\./, "")}</a>{" "}
       <span className={styles.small}>(link checked <time dateTime={checkedDate}>{new Date(`${checkedDate}T00:00:00Z`)
         .toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time>)</span>
     </li>)}</ul>

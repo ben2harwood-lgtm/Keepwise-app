@@ -142,7 +142,7 @@ describe("dashboard row (w3-due and w3-lesson)", () => {
     expect(text(later)).toContain(text(LESSON_REASONS.started));
     vi.stubEnv("LAUNCH_ALL", "1");
     const open = text(card());
-    expect(open).toContain("Suggested next lesson Who sees where you are Ages 11 to 12 · about 10 min");
+    expect(open).toContain("Suggested next lesson Who sees where you are Ages 11 to 12 · about 9 min");
     expect(open).toContain(LESSON_REASONS.programme);
     vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,w3-due,w3-look-closer");
     expect(card()).toBe("");
@@ -180,6 +180,7 @@ describe("look closer rounds", () => {
       expect(activity.pillar).toBe("spot");
       expect(activity.practice).toContain(card.step);
       expect(card.step.options.some(o => o.outcome === "next")).toBe(true);
+      expect(card.step.lead ?? "").not.toMatch(/last activity/);
     }
     expect(CARD_TRACKS.map(t => t.id)).not.toContain("adults");
     expect(cardsFor("17-18").every(c => c.track === "17-18")).toBe(true);
@@ -195,8 +196,13 @@ describe("look closer rounds", () => {
 
   it("frames the practice as slowing down and checking the source, and stores nothing", () => {
     const html = text(renderToStaticMarkup(<LookCloser />));
-    expect(html).toContain("Card 1 of 3");
-    expect(html).toContain("All ages");
+    // Cards belong to one age group, so none is dealt until an age is picked.
+    expect(html).not.toContain("Card 1 of");
+    expect(html).not.toContain("All ages");
+    for (const track of CARD_TRACKS) {
+      expect(html).toContain(track.name);
+      expect(cardsFor(track.id).every(card => card.track === track.id)).toBe(true);
+    }
     const page = readFileSync("app/library/academy/look-closer/page.tsx", "utf8");
     expect(page).toContain("approved(\"w3-look-closer\")");
     expect(page).toContain("check where it came from");

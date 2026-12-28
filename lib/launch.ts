@@ -1,3 +1,4 @@
+import { academyOpens } from "./academy/open.mjs";
 import { accountPathAllowed } from "./account-release.mjs";
 import { GUIDE_CHECK_DATES_APPROVAL, guideCheckDatesApproved } from "./trust/guide-check-dates-approval.mjs";
 // One build-time opt-in for the invitation and its exact destination in both releases.
@@ -74,6 +75,7 @@ export function isLaunchPath(pathname: string): boolean {
   if (/^\/fonts\/[a-z0-9-]+\.woff2$/.test(path)) return true; // Version B type (public/fonts)
   if (/^\/images\/[a-z0-9-]+\/[a-z0-9-]+\.(webp|jpg|png)$/.test(path)) return true; // design pictures (public/images)
   if (!/^\/[a-zA-Z0-9/_-]*$/.test(path)) return false;
+  if (academyOpens(path)) return true; // approved academy pages, one address at a time
   return LAUNCH_PATHS.some((p) =>
     path === p || (!EXACT_ONLY.includes(p) && path.startsWith(`${p}/`)));
 }

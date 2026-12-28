@@ -30,8 +30,8 @@
           "Household digital resilience. For UK adults aged 18 or over.",
           "Read or have the fictional material read aloud. Pause, skip or leave without entering personal details.",
           "Aim: after this, you can complete a harmless task from a scoped handover or defer it when required authority is missing.",
-          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
-          "Talk questions: What was the handover and when did it end? Who do you ask about anything bigger? Say your plan aloud to someone."
+          "Adult or facilitator note: if a choice goes wrong, say 'That's a tempting one. What would you look at next?' Keep it light and short. Nobody has to read aloud. Stop if it feels like a real situation or someone is upset, and use the help near the top of this page.",
+          "Talk questions: What was the handover and when did it end? Who do you ask about anything bigger? How would you put your plan in your own words, aloud or in your head?"
         ]
       }
     ],
@@ -90,12 +90,12 @@
   "nodes": [
     {
       "id": "start",
-      "prompt": "Recall first: what was the task you were handed, and when does it end? The household organiser is temporarily away. They left a short handover: set out the printed puzzle sheet for the afternoon, then put it away. An online puzzle version asks for the organiser’s code. What do you choose?",
+      "prompt": "Recall first: what would you want to know before you take over a job for an afternoon? The household organiser is temporarily away. They left a short handover: set out the printed puzzle sheet for the afternoon, then put it away. An online puzzle version asks for the organiser’s code. What do you choose?",
       "choices": [
         {
           "id": "ask-code",
           "text": "Ask someone to send the organiser’s code",
-          "feedback": "Keep the code private. A code gives access beyond putting out a puzzle. Return to the printed copy or ask the organiser about another option later.",
+          "feedback": "Don't ask for the code or pass it on. It opens much more than a puzzle. Use the printed sheet. If a real code has already been shared, the account's owner should change it now.",
           "nextNodeId": "next",
           "rationale": "Sharing access credentials would widen access beyond the agreed task.",
           "kind": "repair"
@@ -138,7 +138,7 @@
           "text": "Let the guest set it up so it is easier next time.",
           "kind": "repair",
           "nextNodeId": "unclear",
-          "feedback": "Changes to settings belong to the account owner. Leave them and note 'ask owner later'.",
+          "feedback": "Today's job doesn't include giving anyone lasting access, so leave the settings alone. If this has really happened, tell the account's owner now, so they can check who can get in and remove access they don't want.",
           "rationale": "Added so the node has three or more plausible options."
         },
         {
@@ -159,15 +159,15 @@
       "prompt": "Practice complete",
       "choices": [],
       "outcome": "completed",
-      "feedback": "You used the short, time-limited handover and ended it with the printed task. Your plan: If I am helping while the usual organiser is away, then I do only the task I was given and leave settings alone. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "You used the short, time-limited handover and ended it with the printed task. Your plan: If I am helping while the usual organiser is away, then I do only the task I was given and leave settings alone.",
       "assetIds": []
     },
     {
       "id": "unclear",
-      "prompt": "Question still open",
+      "prompt": "Leave the settings to the owner",
       "choices": [],
-      "outcome": "inconclusive",
-      "feedback": "Authority for the online action is still open. The account and credentials stay with the owner. Your plan: If I am helping while the usual organiser is away, then I do only the task I was given and leave settings alone. Tell one person your plan this week, and try it again on a new example next time.",
+      "outcome": "completed",
+      "feedback": "The printed sheet is enough for today. Changes to the account are for its owner to decide. If someone has really been given access, the owner should check it now. Your plan: If I am helping while the usual organiser is away, then I do only the task I was given and leave settings alone.",
       "assetIds": []
     }
   ],
@@ -177,5 +177,5 @@
   ],
   "maxDepth": 2,
   "replay": "allowed",
-  "notice": "This is a fictional text exercise. Options stay inside the practice. You can pause, skip or stop at any time."
+  "notice": "This is a made-up story. Nothing you choose here changes a real account. You can pause or stop at any time."
 }

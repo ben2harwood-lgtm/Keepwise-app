@@ -34,8 +34,8 @@
         "limits": [
           "UK English offline exercise. No service or account required.",
           "Aim: after this, you can read the charge, renewal and cancellation terms before agreeing to a fictional purchase.",
-          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
-          "Talk questions: What did 'renews monthly' mean for the cost? Who in your home decides about purchases like this? Say your plan aloud to someone."
+          "Adult or facilitator note: if a choice goes wrong, say ‘Thanks for giving it a go. What would you look at next?’ Keep it light and short, and read aloud if that is easier. Stop if it feels like a real situation or someone is upset. They don’t have to say why.",
+          "Talk questions: What did ‘renews monthly’ mean for the cost? Who looks after payments in this story? You can say your plan, point to it or just think it."
         ]
       }
     ],
@@ -92,12 +92,12 @@
   "nodes": [
     {
       "id": "checkout",
-      "prompt": "Recall first: what two numbers should you look for on a checkout page? Fictional checkout: “Club Pass — £6 today. Renews monthly.” The family expected a one-off item. No payment is possible here. What is the next step?",
+      "prompt": "Recall first: what would you check about today’s price and the next payment? Fictional checkout: “Club Pass. £6 today. Renews monthly.” The family expected a one-off item. No payment is possible here. What is the next step?",
       "choices": [
         {
           "id": "terms",
-          "text": "Read when it renews and which store manages it.",
-          "feedback": "That identifies both the ongoing cost and where future changes would be made.",
+          "text": "Check the next price, when it’s due and which store takes the payment.",
+          "feedback": "Good place to look. You know it renews each month. You still need the next price and the name of the store.",
           "nextNodeId": "review",
           "rationale": "Purchase terms distinguish a recurring payment from a one-off.",
           "kind": "preferred"
@@ -105,15 +105,15 @@
         {
           "id": "complete",
           "text": "Approve because £6 is within the limit today.",
-          "feedback": "The charge today tells only part of the story. It repeats under these terms. Pause and read the next line.",
+          "feedback": "That’s a tempting one, because £6 looks small. But there will be another payment next month. Find out how much before anyone agrees.",
           "nextNodeId": "review",
           "rationale": "A one-time limit does not settle a recurring commitment.",
           "kind": "repair"
         },
         {
           "id": "adult",
-          "text": "Pause and ask the adult responsible for this store to review.",
-          "feedback": "The adult can check the terms and the household’s purchasing rules with you.",
+          "text": "Wait and ask the person who pays for this account to check with me.",
+          "feedback": "Good choice. You can read the details together before anyone pays.",
           "nextNodeId": "review",
           "rationale": "The responsible adult can assess both scope and permission.",
           "kind": "alternative"
@@ -133,20 +133,20 @@
     },
     {
       "id": "review",
-      "prompt": "The fictional terms now say £6 every month until cancelled through the purchase store. The household has no rule for recurring purchases. What next?",
+      "prompt": "The details now say £6 every month until you cancel through the store where you bought it. The family has not agreed a rule for payments that repeat. What next?",
       "choices": [
         {
           "id": "unresolved",
-          "text": "Pause because I have not found the purchasing store.",
-          "feedback": "It is fine to leave the details open and stop. Ask the account owner to identify the store independently.",
+          "text": "Wait, because I don’t know which store takes the money.",
+          "feedback": "Waiting is a good choice. The person whose account it is can check which store takes the payment.",
           "nextNodeId": "unresolved",
           "rationale": "Cancellation scope remains unknown without the purchasing store.",
           "kind": "uncertain"
         },
         {
           "id": "decline",
-          "text": "Decline this purchase and agree the rule first.",
-          "feedback": "You identified a recurring commitment and deferred until there is a family decision.",
+          "text": "Don’t buy it. Agree a rule first.",
+          "feedback": "Not buying is always a right answer. You noticed that it costs £6 every month.",
           "nextNodeId": "understood",
           "rationale": "This respects the stated household uncertainty.",
           "kind": "preferred"
@@ -156,7 +156,7 @@
           "text": "Agree, because £6 is a small amount.",
           "kind": "repair",
           "nextNodeId": "unresolved",
-          "feedback": "£6 repeating every month adds up, and the household has no rule yet. Pause and agree the rule with the adult who manages the store.",
+          "feedback": "£6 every month adds up to £72 in a year, and the family has no rule yet. Wait, and agree a rule with the person who pays.",
           "rationale": "Added so the node has three or more plausible options."
         }
       ],
@@ -166,18 +166,18 @@
     },
     {
       "id": "understood",
-      "prompt": "Renewal understood",
+      "prompt": "You decided to wait",
       "choices": [],
       "outcome": "completed",
-      "feedback": "You distinguished today’s price from future charges and identified where the cancellation terms belong. Your plan: If a checkout says 'renews', then I read when and how much and ask the adult who manages the store before I agree. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "The pass costs £6 today and £6 every month after that. Before anyone agrees, check how to cancel. Nothing was bought in this story. Your plan: If a checkout says ‘renews’, I check the next price, when it’s due and how to cancel. If someone else looks after buying, I ask them before I tap, even if it’s my own money. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
       "assetIds": []
     },
     {
       "id": "unresolved",
-      "prompt": "Purchase details unresolved",
+      "prompt": "You don’t have to buy it",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "Nothing was bought in this story. Before deciding on a real purchase, find the store that takes the payment and read its current terms. Your plan: If a checkout says 'renews', then I read when and how much and ask the adult who manages the store before I agree. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "Nothing was bought in this story. Waiting is fine, and so is not buying. You still don’t know which store takes the payment. Already agreed for real? Look at the receipt with the person who pays, and cancel through the store that charged them. Your plan: If a checkout says ‘renews’, I check the next price, when it’s due and how to cancel. If someone else looks after buying, I ask them before I tap, even if it’s my own money. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
       "assetIds": []
     }
   ],
@@ -187,5 +187,5 @@
   ],
   "maxDepth": 2,
   "replay": "allowed",
-  "notice": null
+  "notice": "This is a made-up story and nothing can be bought here. Already agreed to a payment like this for real? Check the receipt with the person who pays, and find out how to cancel. If anyone sees a payment they don’t recognise, the person whose card it is should call the bank now."
 }

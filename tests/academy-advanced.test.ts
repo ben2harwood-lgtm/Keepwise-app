@@ -98,7 +98,7 @@ describe("advanced library content", () => {
     if (end.kind !== "end") throw new Error("Missing end");
     expect(end.body).toEqual([s.recall, s.back, advancedCopy.end]);
     expect(s.recall).toMatch(/^Without scrolling up, /);
-    expect(s.back).toMatch(/^Come back .+Nothing is stored\.$/);
+    expect(s.back).toMatch(/^Come back .+Your practice answers aren’t saved\.$/);
   });
 
   it.each(everySession)("$at: has a changed case and one where the answer is yes", ({ s }) => {

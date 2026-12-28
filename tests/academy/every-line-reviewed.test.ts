@@ -7,9 +7,17 @@ import { academyPages, componentProps, componentWords, passedLines, unreviewed }
 const passed = passedLines();
 const tsx = (dir: string) => readdirSync(dir, { recursive: true, encoding: "utf8" }).filter((file) => file.endsWith(".tsx")).map((file) => `${dir}/${file}`);
 
+/** The help boxes, each with the ages who meet it. HelpFirst and the longer sessions choose between them. */
+const ADULT_HELP = "components/academy/AdultHelp.tsx";
+const CHILD_HELP = "components/academy/ChildHelp.tsx";
+
+/** What marking a lesson done saves. DoneNote gives ages 8 to 10 the plainer words. */
+const DONE = "components/academy/DoneNote.tsx";
+const DONE_YOUNGER = "components/academy/DoneNoteYounger.tsx";
+
 /** Every file that puts its own words on an academy page: buttons, headings, status lines, paper and spoken labels. */
 const SHARED = [
-  ...tsx("components/academy"), ...tsx("app/library/academy"), ...tsx("features/academy/sim/ui"),
+  ...tsx("components/academy").filter((file) => ![ADULT_HELP, CHILD_HELP, DONE, DONE_YOUNGER].includes(file)), ...tsx("app/library/academy"), ...tsx("features/academy/sim/ui"),
   "components/course/SessionPlayer.tsx", "lib/academy/steps.ts", "lib/member/ui.tsx", "lib/member/browser.ts",
 ];
 /** Only a parent with a teenager and adults see the longer sessions. */
@@ -17,7 +25,8 @@ const LONGER = tsx("app/library/advanced");
 
 /** Not words a reader meets: code, and errors that stay in the code. */
 const CODE = ["use client", "button button-primary", "button button-secondary",
-  "Invalid saved choices", "Invalid backup", "Invalid backup account", "Invalid choice", "Saved choices changed", "Account changed"];
+  "Invalid saved choices", "Invalid backup", "Invalid backup account", "Invalid choice", "Saved choices changed", "Account changed",
+  "Browser storage did not change", "Could not put saved choices back", "Could not read saved choices", "Saved choices were cleared"];
 
 /** In the shared player, but shown only by the course, which has several routes, a sample, hints, return cards and tells. */
 const COURSE_ONLY = [
@@ -56,6 +65,20 @@ describe("every line the academy can show has an age-group review", () => {
 
   it("in the buttons, headings, status lines, paper versions and spoken labels", () => {
     expect(missing(SHARED, TRACK_IDS)).toEqual([]);
+    expect(missing([ADULT_HELP], ["17-18", "adults"])).toEqual([]);
+    // Under the threats question, which the youngest box leaves out.
+    const older = "In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.";
+    const help = readFileSync(CHILD_HELP, "utf8");
+    expect(help.slice(help.indexOf("{!younger &&"), help.indexOf("Already paid, sent a code"))).toContain(older);
+    expect(help.split(older)).toHaveLength(2);
+    expect(missing([CHILD_HELP], TRACK_IDS).filter((line) => !line.endsWith(older))).toEqual([]);
+    expect(missing([CHILD_HELP], TRACK_IDS.filter((id) => id !== "8-10"))).toEqual([]);
+    expect(missing([DONE_YOUNGER], ["8-10"])).toEqual([]);
+    expect(missing([DONE], TRACK_IDS.filter((id) => id !== "8-10"))).toEqual([]);
+    expect(readFileSync(DONE, "utf8")).toContain('if (track === "8-10") return <DoneNoteYounger />;');
+    for (const file of tsx("app/library/academy")) expect(readFileSync(file, "utf8"), file).not.toMatch(/<(AdultHelp|ChildHelp)\b/);
+    expect(readFileSync("components/academy/HelpFirst.tsx", "utf8").match(/if \(track === "(adults|17-18)"\) return <AdultHelp/g)).toHaveLength(2);
+    for (const use of readFileSync("app/library/advanced/[track]/[session]/page.tsx", "utf8").match(/.*<AdultHelp\b.*/g) ?? []) expect(use).toContain('track.id === "teens" ? <ChildHelp');
     expect(missing(LONGER, ["13-14", "15-16", "17-18", "adults"])).toEqual([]);
   });
 

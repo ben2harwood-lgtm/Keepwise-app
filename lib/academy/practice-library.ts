@@ -1,6 +1,9 @@
 import type { LearningContent } from "../../contracts/learning-content";
 import { parseMission, type Mission } from "../../contracts/mission";
 import { parseSimulation, type Simulation } from "../../contracts/simulation";
+import { currentAcademy } from "../../content/_schema/catalogue";
+import { openCatalogue } from "../../content/_schema/read-catalogue";
+import { servedPath } from "../release";
 import { MISSION_FILES, SIMULATION_FILES, readDrafts } from "./practice-content";
 import { DISPLAY, RELATED, TOPICS, type Display } from "./practice-display";
 import { TRACK_IDS, findTrack, type TrackId } from "./tracks";
@@ -15,9 +18,9 @@ export const PARKED = [
 
 export const isParked = (id: string) => PARKED.some((parked) => id === parked || id.startsWith(`${parked}-`));
 
-/** Only an unheld draft outside the safeguarding tier, off the parked list, is shown. Anything else is a 404. */
+/** Only an unheld draft or published record outside the safeguarding tier, off the parked list, is shown. Anything else is a 404. */
 function admitted({ id, status, holds, riskTier, replacement }: LearningContent) {
-  return status === "draft" && holds.length === 0 && riskTier !== "safeguarding" && replacement === null && !isParked(id);
+  return (status === "draft" || status === "published") && holds.length === 0 && riskTier !== "safeguarding" && replacement === null && !isParked(id);
 }
 
 /** What an adult needs from the notes kept with the content. */
@@ -94,14 +97,31 @@ export const itemPath = (kind: "practice" | "missions", track: TrackId, slug: st
 export const admitSimulations = (records: readonly unknown[]) => admit<Simulation>(records, parseSimulation);
 export const admitMissions = (records: readonly unknown[]) => admit<Mission>(records, parseMission);
 
+/** Every item on the list that is still a draft on disk. Empty in a hosted build. */
 export const SIMULATIONS = admitSimulations(readDrafts("sims", SIMULATION_FILES));
 export const MISSIONS = admitMissions(readDrafts("missions", MISSION_FILES));
 
-/** Null unless the item is written for the track in the address. */
-const find = <T extends Item<unknown>>(items: readonly T[], track: string, slug: string) =>
+export interface PracticeLibrary { simulations: readonly Item<Simulation>[]; missions: readonly Item<Mission>[] }
+
+/** What a member can open now: published records, and drafts where the server has them. A closed address is left out. */
+export async function openPractice(day = new Date().toISOString().slice(0, 10)): Promise<PracticeLibrary> {
+  const published = (await openCatalogue()).academy.filter(({ content }) => currentAcademy(content, day));
+  const together = <T extends Item<unknown>>(kind: "practice" | "missions", ready: T[], drafts: readonly T[]) =>
+    [...ready, ...drafts.filter(({ id }) => !ready.some((item) => item.id === id))]
+      .flatMap((item) => {
+        const tracks = item.tracks.filter((track) => servedPath(itemPath(kind, track, item.slug)));
+        return tracks.length ? [{ ...item, tracks, home: tracks.includes(item.home) ? item.home : tracks[0] }] : [];
+      })
+      .sort((a, b) => a.id.localeCompare(b.id));
+  return {
+    simulations: together("practice", admitSimulations(published.filter(({ content }) => content.id.startsWith("SIM-"))), SIMULATIONS),
+    missions: together("missions", admitMissions(published.filter(({ content }) => content.id.startsWith("MIS-"))), MISSIONS),
+  };
+}
+
+/** Undefined unless the item is written for the track in the address. */
+export const findItem = <T extends Item<unknown>>(items: readonly T[], track: string, slug: string) =>
   items.find((item) => item.slug === slug && (item.tracks as readonly string[]).includes(track));
-export const findSimulation = (track: string, slug: string) => find(SIMULATIONS, track, slug);
-export const findMission = (track: string, slug: string) => find(MISSIONS, track, slug);
 
 /** The index: topics in order, leaving out the empty ones. */
 export function byTopic<T extends Display>(items: readonly T[]) {
@@ -120,12 +140,12 @@ export function forBrowser({ content, ...story }: Simulation): Simulation {
 export interface RelatedLink { href: string; title: string; kind: "Practice" | "Mission" }
 
 /** Practice and missions that follow on from an activity, where the ages fit too. */
-export function relatedTo(trackId: TrackId, activityId: string): RelatedLink[] {
+export function relatedTo({ simulations, missions }: PracticeLibrary, trackId: TrackId, activityId: string): RelatedLink[] {
   return (RELATED[`${trackId}/${activityId}`] ?? []).flatMap((id): RelatedLink[] => {
     const slug = id.toLowerCase();
-    const sim = findSimulation(trackId, slug);
+    const sim = findItem(simulations, trackId, slug);
     if (sim) return [{ href: itemPath("practice", trackId, slug), title: sim.title, kind: "Practice" }];
-    const mission = findMission(trackId, slug);
+    const mission = findItem(missions, trackId, slug);
     return mission ? [{ href: itemPath("missions", trackId, slug), title: mission.title, kind: "Mission" }] : [];
   });
 }

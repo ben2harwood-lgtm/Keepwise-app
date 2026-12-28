@@ -31,8 +31,8 @@
           "UK routes only. If another jurisdiction applies or the location is unclear, use the relevant provider and official local reporting route.",
           "General fraud-awareness practice. Personal financial and legal decisions are outside the exercise.",
           "Aim: after this, you can keep the transfer on hold until the change is independently checked.",
-          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
-          "Talk questions: What was different about this invoice? Who would you tell at work or at home if the supplier did not answer? Say your plan aloud to someone."
+          "Adult or facilitator note: if a choice goes wrong, say ‘It’s fine to change your mind. What would you look at next?’ Keep it light and short, and read aloud if that is easier. Stop if it feels like a real situation or someone is upset.",
+          "Talk questions: What was different about this invoice? What could the person in the story do if the supplier did not answer? You can say your plan, point to it or just think it."
         ],
         "region": "GB"
       }
@@ -97,7 +97,7 @@
         {
           "id": "pay",
           "text": "Pay using the new instruction",
-          "feedback": "The expected invoice leaves the change unresolved. Pause the transfer before using any new payment details.",
+          "feedback": "No money moves in this story. You expected the bill, but not the new account. Keep the payment on hold until you have checked. Already paid for real? Call your bank now, using the number on your card. If it’s a work bill, tell the payment team next.",
           "nextNodeId": "repair",
           "rationale": "The recipient account is the part that requires its own check.",
           "kind": "repair"
@@ -105,7 +105,7 @@
         {
           "id": "reply",
           "text": "Ask in the same thread whether it is genuine",
-          "feedback": "The reply would come through the same route as the instruction. Try a route that was established earlier.",
+          "feedback": "Someone else may be reading and answering that email account. Call the supplier on a number you trusted before this email arrived. Keep the payment on hold.",
           "nextNodeId": "repair",
           "rationale": "A second message in the thread leaves the source unchanged.",
           "kind": "repair"
@@ -120,8 +120,8 @@
         },
         {
           "id": "verdict",
-          "text": "Ask the checker to decide if I can pay",
-          "feedback": "A checker can help organise observations. The supplier and the usual approvals process are the people and procedures that can confirm the instruction.",
+          "text": "Ask a scam-checking tool if I can pay",
+          "feedback": "A checking tool can’t confirm a supplier’s bank details. Don’t put a real invoice or bank details into one. Call the supplier on a number you trusted before this email arrived.",
           "nextNodeId": "repair",
           "rationale": "A message analysis alone cannot establish the payee or account destination.",
           "kind": "uncertain"
@@ -133,7 +133,7 @@
     },
     {
       "id": "repair",
-      "prompt": "The transfer is still paused. Choose your next move.",
+      "prompt": "No money has moved in this story. Choose your next move.",
       "choices": [
         {
           "id": "defer",
@@ -148,13 +148,13 @@
           "text": "Forward the email to a colleague so they can pay it.",
           "kind": "repair",
           "nextNodeId": "unclear",
-          "feedback": "Forwarding passes on an unchecked instruction. Hold the payment and call the number you already have.",
+          "feedback": "That passes on an instruction nobody has checked. Hold the payment. Already forwarded one for real? If anyone has paid, call the bank first. Then call your colleague and ask them to stop.",
           "rationale": "Added so the node has three or more plausible options."
         },
         {
           "id": "switch",
-          "text": "Try the existing supplier contact",
-          "feedback": "Use the contact you already had and ask about the change before following the normal payment process.",
+          "text": "Call the supplier on a number I trusted before this email",
+          "feedback": "Good choice. Don’t use a number from the email. Ask about both the old and the new account details. Keep the payment on hold until the supplier confirms.",
           "nextNodeId": "complete",
           "rationale": "Changing the route addresses the evidence gap.",
           "kind": "preferred"
@@ -170,8 +170,8 @@
       "choices": [
         {
           "id": "team",
-          "text": "Use the normal finance escalation route",
-          "feedback": "Tell the payment team what changed and ask it to use its existing supplier record.",
+          "text": "Ask the person responsible for payments to check",
+          "feedback": "Ask them to check with the supplier, using a phone number already in the records. If it’s your own bill, keep it on hold and try the number you trust again.",
           "nextNodeId": "complete",
           "rationale": "Normal independent approvals preserve the separation between request and check.",
           "kind": "alternative"
@@ -189,7 +189,7 @@
           "text": "Pay the old account as usual and tell the sender.",
           "kind": "repair",
           "nextNodeId": "unclear",
-          "feedback": "The old details are known to you, but the change is still unexplained. Hold the payment and tell the payment team about the request first.",
+          "feedback": "You know the old details, but nobody has explained the change. Hold the payment until the supplier tells you which account is right. If you have already paid an account you’re not sure about, call your bank now.",
           "rationale": "Added so the node has three or more plausible options."
         }
       ],
@@ -199,18 +199,18 @@
     },
     {
       "id": "complete",
-      "prompt": "Independent route chosen",
+      "prompt": "You chose how to check",
       "choices": [],
       "outcome": "completed",
-      "feedback": "You identified a separate route before any payment. An actual payment would still follow the usual approvals. Your plan: If an invoice asks for a new bank account, then I hold the payment and call the number I already have. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "The payment is still on hold. It stays on hold until the supplier confirms the change and any usual payment checks are done. Your plan: If a bill has new bank details, I hold the payment. I call the supplier on a number I trusted before the message arrived, and wait until they confirm. If I have already paid, I call my bank now. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
       "assetIds": []
     },
     {
       "id": "unclear",
-      "prompt": "The change is still open",
+      "prompt": "The new account is still unconfirmed",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "You can end the practice with the invoice held. The missing evidence is independent confirmation from the supplier. Your plan: If an invoice asks for a new bank account, then I hold the payment and call the number I already have. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "You can stop here with the invoice on hold. The supplier still has to confirm the change. Already paid for real? Call your bank now, using the number on your card. Your plan: If a bill has new bank details, I hold the payment. I call the supplier on a number I trusted before the message arrived, and wait until they confirm. If I have already paid, I call my bank now. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
       "assetIds": []
     }
   ],
@@ -220,5 +220,5 @@
   ],
   "maxDepth": 2,
   "replay": "allowed",
-  "notice": "This is a made-up story in words only. You can pause or stop at any time. If this is happening to you for real, stop here and do not pay. If you have already paid, contact your bank straight away using the number on your card, then report it to Report Fraud on 0300 123 2040. In Scotland, call Police Scotland on 101."
+  "notice": "This story is made up. If it’s real, don’t pay. Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. In Scotland, also call 999 if the scam is happening right now, even if the scammer isn’t there with you. Already paid or shared bank details? Contact your bank now, using the number on your card. Then report it. In England, Wales or Northern Ireland, if the scam is still happening and it isn’t an emergency, call the police on 101. If you live in Scotland or it happened there, and it isn’t happening now, call Police Scotland on 101 from Scotland or 0300 426 0101 from elsewhere in the UK. In Northern Ireland, also call the police on 101 if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person targeted may be vulnerable, or if the police could preserve evidence or prevent a loss. Otherwise, call Report Fraud on 0300 123 2040. You can stop at any time."
 }

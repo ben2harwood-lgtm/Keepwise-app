@@ -41,9 +41,9 @@
           "Adults, including adult-facilitated adult groups. Fictional activities with a low-reading-load path.",
           "Fictional QR encoded as a non-link plain-text training grid and matching preview. Runtime visual rendering still needs checking.",
           "Reporting routes apply only in the stated UK jurisdictions.",
-          "Aim: after this, you can compare a printed menu claim with the proposed action in a decoded preview.",
-          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
-          "Talk questions: What did the label promise and what did the preview say? How would a person who cannot scan get the menu? Say your plan aloud to someone."
+          "Aim: after this, you can check if a menu code really leads to a menu, or get the menu another way.",
+          "Adult or facilitator note: if a choice goes wrong, say ‘It’s fine to change your mind. What would you look at next?’ Keep it light and short, and read aloud if that is easier. Stop if it feels like a real situation or someone is upset.",
+          "Talk questions: What would you do if a sign says ‘View menu’ but the code says ‘Pay’? How would a person who cannot scan get the menu? You can say your plan, point to it or just think it."
         ]
       }
     ],
@@ -169,7 +169,7 @@
   "nodes": [
     {
       "id": "qr-start",
-      "prompt": "Recall first: what would you want to read before opening anything a code shows you? A display in a fictional café says “View menu”. Pick how you would check the training card. The supplied grid encodes plain text. It has no link or payment action. For text-only or read-aloud practice, skip the grid and choose the text preview below.\n███████░█░█░█░░░░██░░░███████\n█░░░░░█░░░░██░░░██░██░█░░░░░█\n█░███░█░░██░░█░████░█░█░███░█\n█░███░█░█░░░░░███░█░░░█░███░█\n█░███░█░████░██░█░░░░░█░███░█\n█░░░░░█░█░██░███░░░██░█░░░░░█\n███████░█░█░█░█░█░█░█░███████\n░░░░░░░░█░█░░░█░░█░░░░░░░░░░░\n█░░░█░███░░░░█████████████░░█\n░█░░█░░██░███░░░░░█░█░█░███░█\n██░██░█░██░░████░█░░░████░░██\n░██░██░██░█░░█░███░█░█████░░█\n░░█░█░██░░░░██░░░█░█░█░█░█░░█\n░░░░░░░██░█████░███░░░█░█░███\n██░██████░█░█░░░██░░███░░█░░█\n██░█░█░███░░░░█░░██░█░░░░█░░█\n░██░█░██░█░░████░█░███░░░░░░░\n█░░█░█░█░░██░░░░░██░░░████░░█\n░░░░███░░░██░████░█░████░░░░█\n░░░░░█░██░░███░█░█░░░░█░██░██\n█████░████░░██░░░█░░██████░░░\n░░░░░░░░███░█████░░██░░░████░\n███████░█░░██░░█░░███░█░██░░█\n█░░░░░█░░██░░░████░██░░░██░██\n█░███░█░█░██████░█░███████░░░\n█░███░█░░█░░█░░██░████░░░░░░█\n█░███░█░░░░█░█████░░█░░░░█░██\n█░░░░░█░░░██░███░██░████░█░██\n███████░█░█░░░██░█░░███░█░░█░",
+      "prompt": "Recall first: what would you want to read before opening anything a code shows you? A display in a fictional café says “View menu”. Pick how you would check the training card. The supplied grid encodes plain text. It has no link or payment action. You can use the written choices without scanning anything.\n███████░█░█░█░░░░██░░░███████\n█░░░░░█░░░░██░░░██░██░█░░░░░█\n█░███░█░░██░░█░████░█░█░███░█\n█░███░█░█░░░░░███░█░░░█░███░█\n█░███░█░████░██░█░░░░░█░███░█\n█░░░░░█░█░██░███░░░██░█░░░░░█\n███████░█░█░█░█░█░█░█░███████\n░░░░░░░░█░█░░░█░░█░░░░░░░░░░░\n█░░░█░███░░░░█████████████░░█\n░█░░█░░██░███░░░░░█░█░█░███░█\n██░██░█░██░░████░█░░░████░░██\n░██░██░██░█░░█░███░█░█████░░█\n░░█░█░██░░░░██░░░█░█░█░█░█░░█\n░░░░░░░██░█████░███░░░█░█░███\n██░██████░█░█░░░██░░███░░█░░█\n██░█░█░███░░░░█░░██░█░░░░█░░█\n░██░█░██░█░░████░█░███░░░░░░░\n█░░█░█░█░░██░░░░░██░░░████░░█\n░░░░███░░░██░████░█░████░░░░█\n░░░░░█░██░░███░█░█░░░░█░██░██\n█████░████░░██░░░█░░██████░░░\n░░░░░░░░███░█████░░██░░░████░\n███████░█░░██░░█░░███░█░██░░█\n█░░░░░█░░██░░░████░██░░░██░██\n█░███░█░█░██████░█░███████░░░\n█░███░█░░█░░█░░██░████░░░░░░█\n█░███░█░░░░█░█████░░█░░░░█░██\n█░░░░░█░░░██░███░██░████░█░██\n███████░█░█░░░██░█░░███░█░░█░",
       "choices": [
         {
           "id": "qr-ask-staff",
@@ -182,7 +182,7 @@
         {
           "id": "qr-open-first",
           "text": "Choose to open what the code offers before reading it.",
-          "feedback": "Nothing opens in the exercise. In a real setting, you can inspect the proposed action first or use another route.",
+          "feedback": "Nothing opens in the exercise. Some phones open things as soon as they scan a code. If you can’t check where a code leads, leave it alone and ask staff. Already paid or entered card details for real? Call your bank now, using the number on your card.",
           "nextNodeId": "qr-repair",
           "rationale": "Repairs the choice to launch without seeing what it does.",
           "kind": "repair"
@@ -197,8 +197,8 @@
         },
         {
           "id": "qr-read-preview",
-          "text": "View the decoded text preview.",
-          "feedback": "This supplies exactly the information a preview reader would show for the training card.",
+          "text": "Read what the code contains.",
+          "feedback": "Good choice. Next, you’ll see the words stored in this practice code.",
           "nextNodeId": "qr-preview",
           "rationale": "Inspection or equivalent text preview separates looking from acting.",
           "kind": "preferred"
@@ -233,7 +233,7 @@
           "text": "Open it in a different scanning app to compare.",
           "kind": "repair",
           "nextNodeId": "qr-preview",
-          "feedback": "Nothing opens here. In a real shop, opening is the step to hold back on, so read the decoded text instead.",
+          "feedback": "Nothing opens here. Another app might open a real code straight away. If you can’t check where it leads first, leave it alone and ask staff. The story gives you the words in this one.",
           "rationale": "Added so the node has three or more plausible options."
         }
       ],
@@ -266,7 +266,7 @@
           "text": "It is the shop's code, so I would pay.",
           "kind": "repair",
           "nextNodeId": "qr-inconclusive",
-          "feedback": "The label and the text disagree. Ask staff about the menu before you pay anything.",
+          "feedback": "The sign says menu, but the code says pay. Don’t pay through it. Ask staff for the menu another way. Already paid or entered card details for real? Call your bank now, using the number on your card.",
           "rationale": "Added so the node has three or more plausible options."
         }
       ],
@@ -280,8 +280,8 @@
       "choices": [
         {
           "id": "qr-cant-check",
-          "text": "If staff are unavailable, wait or use the venue’s usual menu page.",
-          "feedback": "Without a separate answer you can leave the original code unresolved.",
+          "text": "Wait before deciding what to do about the first card.",
+          "feedback": "That’s fine. You can leave that card alone and use the paper menu.",
           "nextNodeId": "qr-inconclusive",
           "rationale": "Preserves an explicit option when the route is unavailable.",
           "kind": "uncertain"
@@ -297,7 +297,7 @@
         {
           "id": "qr-paper",
           "text": "Use the paper menu and leave the original card alone.",
-          "feedback": "Your need is met. The answer applies to the paper menu and counter card, and the original card’s purpose stays open.",
+          "feedback": "You have the menu. You don’t need either code.",
           "nextNodeId": "qr-done",
           "rationale": "Completes the task through a known route.",
           "kind": "preferred"
@@ -312,7 +312,7 @@
       "prompt": "You found another route to the menu.",
       "choices": [],
       "outcome": "completed",
-      "feedback": "You checked the purpose and chose the known route. There was no payment or site visit. Your plan: If a code in a shop asks for a payment, then I read what it says first and ask staff for the menu another way. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "You got the menu from staff. No payment was made. Your plan: If a menu code asks me to pay, or I can’t check where it leads, I stop and ask staff for the menu another way. If I have already paid or shared card details, I call my bank now. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
       "assetIds": []
     },
     {
@@ -320,15 +320,15 @@
       "prompt": "The code stays unexplained.",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "You can wait or ask staff. You do not need a verdict to leave an unexpected action alone. Your plan: If a code in a shop asks for a payment, then I read what it says first and ask staff for the menu another way. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "You don’t have to know what a code is for to leave it alone. Ask staff for the menu. If you have already paid or entered card details for real, don’t wait. Call your bank now, using the number on your card. Your plan: If a menu code asks me to pay, or I can’t check where it leads, I stop and ask staff for the menu another way. If I have already paid or shared card details, I call my bank now. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
       "assetIds": []
     },
     {
       "id": "qr-help",
-      "prompt": "You stopped and asked for the menu another way.",
+      "prompt": "You got the menu in a way that works for you.",
       "choices": [],
-      "outcome": "stop-and-seek-help",
-      "feedback": "A paper menu, read-aloud menu or usual venue page can let you continue with your original task. Your plan: If a code in a shop asks for a payment, then I read what it says first and ask staff for the menu another way. Tell one person your plan this week, and try it again on a new example next time.",
+      "outcome": "completed",
+      "feedback": "A paper menu, read-aloud menu or usual venue page can let you continue with your original task. Your plan: If a menu code asks me to pay, or I can’t check where it leads, I stop and ask staff for the menu another way. If I have already paid or shared card details, I call my bank now. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
       "assetIds": []
     }
   ],
@@ -339,5 +339,5 @@
   ],
   "maxDepth": 4,
   "replay": "use-unseen-variant-first",
-  "notice": "A made-up menu and payment choice. You do not need to scan anything, because the story gives the words in the code. You can pause or stop at any time."
+  "notice": "A made-up menu and payment choice. You do not need to scan anything, because the story gives the words in the code. You can pause or stop at any time. Has this happened for real? Don’t pay or enter any details through the code. Already paid or entered card details? Call your bank now, using the number on your card."
 }

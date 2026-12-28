@@ -32,9 +32,9 @@
         "region": "GB",
         "limits": [
           "UK English offline exercise. No service or account required.",
-          "Aim: after this, you can interpret the advertising and selection cues in a fictional feed and choose what to do next.",
-          "Adult or facilitator note: sit beside them and read aloud if they prefer. If a choice goes wrong, say 'Good one to try. What would you look at next?' Keep it light, praise the pause, and stop if they are upset or if it matches something real.",
-          "Talk questions: What did the clips leave out? Who could you talk to if a feed leaves you feeling low? Say your plan aloud to someone."
+          "Aim: after this, you can spot an ad, think about what a clip leaves out and choose what to watch next.",
+          "Adult or facilitator note: sit beside them and read aloud if they like. If a choice goes wrong, say ‘Thanks for thinking it through. What might happen next?’ Keep it light. Stop if they are upset or if it matches something real. They don’t have to say why.",
+          "Talk questions: What might have been outside the camera shot? What could someone do if a feed leaves them feeling low? You can say your plan, point to it or just think it."
         ]
       }
     ],
@@ -106,7 +106,7 @@
         {
           "id": "mute",
           "text": "Keep a useful update and skip or mute clips they prefer to see less.",
-          "feedback": "That is a proportionate feed choice and the character can change it later.",
+          "feedback": "Good choice. They can keep the posts they like and skip the ones they don’t. They can change it later.",
           "nextNodeId": "chosen",
           "rationale": "Managing attention can serve the immediate goal.",
           "kind": "alternative"
@@ -114,7 +114,7 @@
         {
           "id": "attack",
           "text": "Post an angry message to the creator.",
-          "feedback": "A personal attack would leave the comparison unresolved. The character can change what they watch or privately reflect on the context.",
+          "feedback": "An angry message won’t help them feel better about their own room. They could take a break or choose something else to watch.",
           "nextNodeId": "context",
           "rationale": "A response can address the experience without directing anger at someone.",
           "kind": "repair"
@@ -122,7 +122,7 @@
         {
           "id": "inspect",
           "text": "Look for the Ad label and ask what the framing leaves out.",
-          "feedback": "That separates the sales cue and visual choices from the character’s own experience.",
+          "feedback": "They noticed the ad and thought about what was outside the shot.",
           "nextNodeId": "context",
           "rationale": "A visible disclosure and selected framing can be considered separately.",
           "kind": "preferred"
@@ -134,11 +134,11 @@
     },
     {
       "id": "context",
-      "prompt": "The Ad label is visible on one post. There is no disclosure on another post. What can the character tell from these clues?",
+      "prompt": "One post says ‘Ad’. Another post has no ad label. What can the character tell from that?",
       "choices": [
         {
           "id": "scope",
-          "text": "The labelled post signals advertising. The other post’s arrangement remains unclear.",
+          "text": "One post is an ad. I can’t tell if the other one is.",
           "feedback": "That uses the visible cue without filling in missing information.",
           "nextNodeId": "chosen",
           "rationale": "A cue is useful within its scope.",
@@ -146,8 +146,8 @@
         },
         {
           "id": "defer",
-          "text": "Leave the second post unresolved and take a break.",
-          "feedback": "That leaves the uncertainty open and can be a reasonable choice for the character.",
+          "text": "Accept that I don’t know, and take a break.",
+          "feedback": "Good choice. It’s fine to stop without working it out.",
           "nextNodeId": "open",
           "rationale": "The character does not need to settle an unknown commercial relationship.",
           "kind": "uncertain"
@@ -157,7 +157,7 @@
           "text": "Unfollow everyone in the feed.",
           "kind": "uncertain",
           "nextNodeId": "open",
-          "feedback": "Unfollowing can help your own feed. Try keeping the people who help you and mute the ones that leave you low.",
+          "feedback": "That’s fine if it helps. You could also mute just the ones that leave you feeling low.",
           "rationale": "Added so the node has three or more plausible options."
         }
       ],
@@ -167,18 +167,18 @@
     },
     {
       "id": "chosen",
-      "prompt": "A feed choice made",
+      "prompt": "You thought about what you saw",
       "choices": [],
       "outcome": "completed",
-      "feedback": "You used a visible cue or chose what to give attention to while allowing for a selected view of somebody’s day. Your plan: If a post makes me feel I am behind, then I look for the Ad label and remember it shows a chosen moment. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "A clip shows a moment that someone picked. You can choose what you watch. Your plan: If a post makes me feel bad about myself, I can stop and take a break. It shows one chosen moment. If I feel low, I can talk to an adult I trust, any time. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
       "assetIds": []
     },
     {
       "id": "open",
-      "prompt": "Context remains open",
+      "prompt": "We still don’t know",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "You left the unclear context unresolved and gave yourself a chance to step away. Your plan: If a post makes me feel I am behind, then I look for the Ad label and remember it shows a chosen moment. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "The other post might be an ad, or it might not. You don’t have to find out. It’s fine to take a break. Your plan: If a post makes me feel bad about myself, I can stop and take a break. It shows one chosen moment. If I feel low, I can talk to an adult I trust, any time. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
       "assetIds": []
     }
   ],
@@ -188,5 +188,5 @@
   ],
   "maxDepth": 2,
   "replay": "allowed",
-  "notice": null
+  "notice": "This is a made-up story. If what you see online leaves you feeling low, you can stop here. You could talk to an adult you trust, such as a teacher. If you’re under 19, you can call Childline free on 0800 1111."
 }

@@ -1,0 +1,728 @@
+Reviewer: Claude Opus 5.6 reviewer VV
+Author: Claude writers, Academy thread
+Date: 2026-12-27
+
+- CLM-9190 approved for Academy adults: Say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.
+- CLM-9190 approved for Academy adults: Where could you check a rule you’re not sure about?
+- CLM-9190 approved for Academy adults: Four short lines, on paper or in your head: a first use, what to leave out, a rule for schoolwork or work, and who to ask. A time to look at them again. A plan for yourself. Sharing it is up to you.
+- CLM-9190 approved for Academy adults: If you’re not sure AI is allowed for a task, don’t use it until you’ve checked with the teacher or the person who set the task. Another adult can’t give permission for them. If real work comes up, switch to a made-up example.
+- CLM-9190 approved for Academy adults: Shorten it to ‘Made-up details only. No real names, private messages or account details.’
+- CLM-9190 approved for Academy adults: Choose a first step for schoolwork. Try one part without AI, or check the school’s rule for that task and the tool’s age rule before you use it. If you’re not sure, ask the teacher. Add ‘Follow the task’s rules about saying how AI was used.’ No schoolwork at home? Use a work task instead.
+- CLM-9190 approved for Academy adults: Practise the question aloud or in your head: ‘Can AI be used for this task?’
+- CLM-9190 approved for Academy adults: Make a plan for yourself: “If I want to use AI for a task, then I use made-up details and check the rule for that task first.” Say it, write it or keep it in your head. You don’t have to tell anyone.
+- CLM-9191 approved for Academy adults: Say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.
+- CLM-9191 approved for Academy adults: Three lines: what the answer said, what the records show and what you still don’t know. A plan for yourself. Sharing it is up to you.
+- CLM-9191 approved for Academy adults: Read the three records one at a time, aloud or in your head. Match each date to what happened.
+- CLM-9191 approved for Academy adults: Use three headings: Claim, Evidence, Conclusion. Compare the claim with the three records first, then decide. Now check your answer. The programme supports public opening in 2014. The index doesn’t list the review the answer named. We don’t know if the hall opened every day, because the programme only covers the opening weekend. Which dated record could tell you?
+- CLM-9191 approved for Academy adults: Give the same three parts aloud or in your head. A dated timetable is one place to look next.
+- CLM-9191 approved for Academy adults: Make a plan for yourself: “If an answer gives me a date or a source, then I find the original record before I say it’s right.” Say it, write it or keep it in your head. You don’t have to tell anyone.
+- CLM-9192 approved for Academy adults: Practise what to do when an urgent call asks for money: pause, end the call and check another way.
+- CLM-9192 approved for Academy adults: Say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.
+- CLM-9192 approved for Academy adults: What would you say to end the call?
+- CLM-9192 approved for Academy adults: How could you check if nobody answers?
+- CLM-9192 approved for Academy adults: A routine you can remember: pause, end the call, check another way, and don’t pay if you can’t check. A plan for yourself. Sharing it is up to you.
+- CLM-9192 approved for Academy adults: Picture this made-up call. A voice that sounds like someone in your family says they need money right now for a journey. Practise saying ‘I’ll check first’, then ending the call.
+- CLM-9192 approved for Academy adults: Say it in your head, or write it down.
+- CLM-9192 approved for Academy adults: Now check another way. Practise saying ‘I’ll use a number I already had.’ Don’t use a number the caller gives you, or the one that shows on your screen. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.
+- CLM-9192 approved for Academy adults: Think of where you’d find that number, such as your own address book. You don’t have to say whose it is.
+- CLM-9192 approved for Academy adults: Add ‘If I can’t check it, I don’t send money.’ A voice you know doesn’t prove who is calling. If you think anyone is in immediate danger, call 999.
+- CLM-9192 approved for Academy adults: Say the line aloud or in your head.
+- CLM-9192 approved for Academy adults: A private check phrase is optional, and anyone can say no to one. Someone knowing it doesn’t prove a request is real. Don’t agree one if sharing it could put anyone at risk. Keep it out of your notes.
+- CLM-9192 approved for Academy adults: Skip the phrase and use a number you already had.
+- CLM-9192 approved for Academy adults: Make a plan for yourself: “If someone calls and wants money in a hurry, then I end the call and check with a number I already had.” Say it, write it or keep it in your head. You don’t have to tell anyone.
+- CLM-9193 approved for Academy adults: Say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.
+- CLM-9193 approved for Academy adults: Three lines: what the caption says, what the records show and what you still don’t know. A plan for yourself. Sharing it is up to you.
+- CLM-9193 approved for Academy adults: Compare the made-up records. The local bulletin put up the same clip on 12 June and credited the venue. The venue’s log, dated 10 June, describes a room-move rehearsal that matches the clip. Its notice, dated 18 June, gives weekday opening times but says nothing about 19 June.
+- CLM-9193 approved for Academy adults: Use three headings: Caption, Evidence, Conclusion. Compare the records first, then decide. Now check your answer. The clip was already online on 12 June, so it wasn’t filmed on 19 June. The log points to the 10 June rehearsal, but doesn’t prove the exact day. These records don’t tell you whether the hall closed on 19 June. A current notice from the venue is the next thing to look for.
+- CLM-9193 approved for Academy adults: Say the same three parts aloud or in your head. Use ‘unknown’ where the records don’t tell you.
+- CLM-9193 approved for Academy adults: Make a plan for yourself: “If a clip says something happened today, then I look for its date and a current notice before I share it.” Say it, write it or keep it in your head. You don’t have to tell anyone.
+- CLM-9194 approved for Academy adults: Say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.
+- CLM-9194 approved for Academy adults: What a card asked for, what you still don’t know and your own way to check. A plan for yourself. Sharing it is up to you.
+- CLM-9194 approved for Academy adults: Use only the made-up cards on this page. Leave out personal messages, files, sender details and account details. Do it aloud, on paper or in your head. KeepWise doesn’t save what you do in a mission.
+- CLM-9194 approved for Academy adults: Say the words ‘pay the redelivery fee’. The message is asking for money. Don’t pay. Check your order separately.
+- CLM-9194 approved for Academy adults: Card C stands for an attachment you can’t see. Example response: “Couldn’t analyse.” That tells you nothing about what’s in it. Leave an attachment like this unopened. Don’t wait for the sender to send it again. Check your order another way.
+- CLM-9194 approved for Academy adults: Look back at the cards you read. One card is enough. Now choose a shop or delivery company app you already use to check from. If it doesn’t give you an answer, don’t pay or open anything. End with the routine: pause, name the request, use a separate route.
+- CLM-9194 approved for Academy adults: Make a plan for yourself: “If a message asks me to pay or open something, then I pause and check my order myself.” Say it, write it or keep it in your head. You don’t have to tell anyone.
+- CLM-9195 approved for Academy adults: Choose where you’d start if something went wrong with money, an account, a parcel or a device.
+- CLM-9195 approved for Academy adults: Choose where you’d start for help with money, an account, a parcel or a device. Write it down or remember it.
+- CLM-9195 approved for Academy adults: Say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.
+- CLM-9195 approved for Academy adults: Which kind of help was hardest to find?
+- CLM-9195 approved for Academy adults: When will you check it again?
+- CLM-9195 approved for Academy adults: At least one way to get help that you can find yourself, and a time to check it again. A plan for yourself. Sharing it is up to you.
+- CLM-9195 approved for Academy adults: Leave out bank details, passwords, codes, messages, names and numbers. Someone else may find a note or a bookmark, so only keep one if that’s all right for you. KeepWise doesn’t save what you do in a mission.
+- CLM-9195 approved for Academy adults: Report fraud online in England and Wales, after you’ve contacted your bank or payment provider. You can use it in Northern Ireland too. But there, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going.
+- CLM-9195 approved for Academy adults: Choose how you’ll remember where to start: a paper note, a bookmark or your memory. Use these headings: money and payments, online accounts, parcels and shopping, device support. List types of help only. Leave out names, numbers and account details.
+- CLM-9195 approved for Academy adults: Bookmarks are optional. Only save a public help page if you’re happy for anyone who uses that browser to see it. A bookmark can also show up on other devices signed in to the same account. Remembering where to go counts just as much.
+- CLM-9195 approved for Academy adults: Keep a note somewhere you choose, or don’t keep one.
+- CLM-9195 approved for Academy adults: Practise with a made-up story. A text asks for a fee, and a later message asks for payment details. Where would you start, instead of replying? If payment details have already gone, the bank comes first. Then report it. In England, Wales and Northern Ireland, use Report Fraud on 0300 123 2040. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going. In Scotland, call Police Scotland on 101.
+- CLM-9195 approved for Academy adults: Point to a line, say it aloud or think it through.
+- CLM-9195 approved for Academy adults: Choose when you’ll check it again, such as after you change your bank or your phone. You’re done when you know at least one way to get help. A note and bookmarks are optional. There’s nothing to tick on this page.
+- CLM-9195 approved for Academy adults: Say it, or go over it in your head. That counts as finished.
+- CLM-9195 approved for Academy adults: Make a plan for yourself: “If I get a problem with money, an account, a parcel or a device, then I start from the help I chose, not from the message.” Say it, write it or keep it in your head. You don’t have to tell anyone.
+- CLM-9196 approved for Academy 8-10: Choose who a made-up player can talk to. Checking a real Epic setting is optional.
+- CLM-9196 approved for Academy 8-10: Work out who a made-up player could talk to in a game. Checking a real Epic setting is optional.
+- CLM-9196 approved for Academy 8-10: Say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.
+- CLM-9196 approved for Academy 8-10: Who could Sam talk to with each choice?
+- CLM-9196 approved for Academy 8-10: What could you do if a voice chat made you uncomfortable?
+- CLM-9196 approved for Academy 8-10: A choice you made for Sam, and a way to check it. A plan for yourself. Sharing it is up to you.
+- CLM-9196 approved for Academy 8-10: You can stop at any time. Stay with Sam if you don’t manage the account, don’t have the PIN or the page looks different. Don’t try out voice chat with strangers, buy anything, or change an age or another permission. If something in a chat has worried you, stop now and tell an adult you trust. You can tell them what happened. You don’t have to show them. A different adult, such as a teacher, is fine too.
+- CLM-9196 approved for Academy 8-10: Nobody has to say who they play with or talk to. Don’t show the account, its settings or the PIN to anyone doing the activity. If an under-18 uses Epic voice chat, their device keeps the last five minutes of sound. It can be sent to Epic if someone reports a problem.
+- CLM-9196 approved for Academy 8-10: Epic’s own guide to its parental controls. Read it before you change anything.
+- CLM-9196 approved for Academy 8-10: Start with a made-up player called Sam, who plays an Epic game. Sam can choose to talk to nobody, or only to people on Sam’s friends list. Which would you choose for Sam, and why? Talking to nobody is always a good choice. Being on a friends list doesn’t mean you know someone in real life.
+- CLM-9196 approved for Academy 8-10: Say it, point to it or think it. You can do this whole mission with Sam. You don’t need an account or a PIN.
+- CLM-9196 approved for Academy 8-10: Now Sam wants to talk to nobody, but the voice setting still says friends. What needs to change? How could you check that the change worked?
+- CLM-9196 approved for Academy 8-10: One answer: change the setting, leave the page, then open it again and read what it says.
+- CLM-9196 approved for Academy 8-10: No account, no PIN or not sure? Skip this step and the next one. You haven’t missed anything.
+- CLM-9196 approved for Academy 8-10: Only change the setting if you know how to put it back. Don’t let more people in just to practise. Save it if the page asks, then open the page again to check. To undo it, pick the old choice, save and check again. If you can’t tell what it’s set to, don’t use voice chat until you’ve checked with Epic’s help. A console’s own voice chat has separate controls.
+- CLM-9196 approved for Academy 8-10: Go back to Sam, and say what you’d look for when you opened the page again.
+- CLM-9196 approved for Academy 8-10: If you want a reminder, write ‘Epic voice’, today’s date and ‘checked’ or ‘still to check’. Leave out the setting, the account and the PIN. If you only did it with Sam, there’s nothing to write.
+- CLM-9196 approved for Academy 11-12: Choose who a made-up player can talk to. Checking a real Epic setting is optional.
+- CLM-9196 approved for Academy 11-12: Work out who a made-up player could talk to in a game. Checking a real Epic setting is optional.
+- CLM-9196 approved for Academy 11-12: Say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.
+- CLM-9196 approved for Academy 11-12: Who could Sam talk to with each choice?
+- CLM-9196 approved for Academy 11-12: What could you do if a voice chat made you uncomfortable?
+- CLM-9196 approved for Academy 11-12: A choice you made for Sam, and a way to check it. A plan for yourself. Sharing it is up to you.
+- CLM-9196 approved for Academy 11-12: You can stop at any time. Stay with Sam if you don’t manage the account, don’t have the PIN or the page looks different. Don’t try out voice chat with strangers, buy anything, or change an age or another permission. If something in a chat has worried you, stop now and tell an adult you trust. You can tell them what happened. You don’t have to show them. A different adult, such as a teacher, is fine too.
+- CLM-9196 approved for Academy 11-12: Nobody has to say who they play with or talk to. Don’t show the account, its settings or the PIN to anyone doing the activity. If an under-18 uses Epic voice chat, their device keeps the last five minutes of sound. It can be sent to Epic if someone reports a problem.
+- CLM-9196 approved for Academy 11-12: Epic’s own guide to its parental controls. Read it before you change anything.
+- CLM-9196 approved for Academy 11-12: Start with a made-up player called Sam, who plays an Epic game. Sam can choose to talk to nobody, or only to people on Sam’s friends list. Which would you choose for Sam, and why? Talking to nobody is always a good choice. Being on a friends list doesn’t mean you know someone in real life.
+- CLM-9196 approved for Academy 11-12: Say it, point to it or think it. You can do this whole mission with Sam. You don’t need an account or a PIN.
+- CLM-9196 approved for Academy 11-12: Now Sam wants to talk to nobody, but the voice setting still says friends. What needs to change? How could you check that the change worked?
+- CLM-9196 approved for Academy 11-12: One answer: change the setting, leave the page, then open it again and read what it says.
+- CLM-9196 approved for Academy 11-12: No account, no PIN or not sure? Skip this step and the next one. You haven’t missed anything.
+- CLM-9196 approved for Academy 11-12: Only change the setting if you know how to put it back. Don’t let more people in just to practise. Save it if the page asks, then open the page again to check. To undo it, pick the old choice, save and check again. If you can’t tell what it’s set to, don’t use voice chat until you’ve checked with Epic’s help. A console’s own voice chat has separate controls.
+- CLM-9196 approved for Academy 11-12: Go back to Sam, and say what you’d look for when you opened the page again.
+- CLM-9196 approved for Academy 11-12: If you want a reminder, write ‘Epic voice’, today’s date and ‘checked’ or ‘still to check’. Leave out the setting, the account and the PIN. If you only did it with Sam, there’s nothing to write.
+- CLM-9196 approved for Academy 13-14: Choose who a made-up player can talk to. Checking a real Epic setting is optional.
+- CLM-9196 approved for Academy 13-14: Work out who a made-up player could talk to in a game. Checking a real Epic setting is optional.
+- CLM-9196 approved for Academy 13-14: Say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.
+- CLM-9196 approved for Academy 13-14: Who could Sam talk to with each choice?
+- CLM-9196 approved for Academy 13-14: What could you do if a voice chat made you uncomfortable?
+- CLM-9196 approved for Academy 13-14: A choice you made for Sam, and a way to check it. A plan for yourself. Sharing it is up to you.
+- CLM-9196 approved for Academy 13-14: You can stop at any time. Stay with Sam if you don’t manage the account, don’t have the PIN or the page looks different. Don’t try out voice chat with strangers, buy anything, or change an age or another permission. If something in a chat has worried you, stop now and tell an adult you trust. You can tell them what happened. You don’t have to show them. A different adult, such as a teacher, is fine too.
+- CLM-9196 approved for Academy 13-14: Nobody has to say who they play with or talk to. Don’t show the account, its settings or the PIN to anyone doing the activity. If an under-18 uses Epic voice chat, their device keeps the last five minutes of sound. It can be sent to Epic if someone reports a problem.
+- CLM-9196 approved for Academy 13-14: Epic’s own guide to its parental controls. Read it before you change anything.
+- CLM-9196 approved for Academy 13-14: Start with a made-up player called Sam, who plays an Epic game. Sam can choose to talk to nobody, or only to people on Sam’s friends list. Which would you choose for Sam, and why? Talking to nobody is always a good choice. Being on a friends list doesn’t mean you know someone in real life.
+- CLM-9196 approved for Academy 13-14: Say it, point to it or think it. You can do this whole mission with Sam. You don’t need an account or a PIN.
+- CLM-9196 approved for Academy 13-14: Now Sam wants to talk to nobody, but the voice setting still says friends. What needs to change? How could you check that the change worked?
+- CLM-9196 approved for Academy 13-14: One answer: change the setting, leave the page, then open it again and read what it says.
+- CLM-9196 approved for Academy 13-14: No account, no PIN or not sure? Skip this step and the next one. You haven’t missed anything.
+- CLM-9196 approved for Academy 13-14: Only change the setting if you know how to put it back. Don’t let more people in just to practise. Save it if the page asks, then open the page again to check. To undo it, pick the old choice, save and check again. If you can’t tell what it’s set to, don’t use voice chat until you’ve checked with Epic’s help. A console’s own voice chat has separate controls.
+- CLM-9196 approved for Academy 13-14: Go back to Sam, and say what you’d look for when you opened the page again.
+- CLM-9196 approved for Academy 13-14: If you want a reminder, write ‘Epic voice’, today’s date and ‘checked’ or ‘still to check’. Leave out the setting, the account and the PIN. If you only did it with Sam, there’s nothing to write.
+- CLM-9196 approved for Academy 15-16: Choose who a made-up player can talk to. Checking a real Epic setting is optional.
+- CLM-9196 approved for Academy 15-16: Work out who a made-up player could talk to in a game. Checking a real Epic setting is optional.
+- CLM-9196 approved for Academy 15-16: Say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.
+- CLM-9196 approved for Academy 15-16: Who could Sam talk to with each choice?
+- CLM-9196 approved for Academy 15-16: What could you do if a voice chat made you uncomfortable?
+- CLM-9196 approved for Academy 15-16: A choice you made for Sam, and a way to check it. A plan for yourself. Sharing it is up to you.
+- CLM-9196 approved for Academy 15-16: You can stop at any time. Stay with Sam if you don’t manage the account, don’t have the PIN or the page looks different. Don’t try out voice chat with strangers, buy anything, or change an age or another permission. If something in a chat has worried you, stop now and tell an adult you trust. You can tell them what happened. You don’t have to show them. A different adult, such as a teacher, is fine too.
+- CLM-9196 approved for Academy 15-16: Nobody has to say who they play with or talk to. Don’t show the account, its settings or the PIN to anyone doing the activity. If an under-18 uses Epic voice chat, their device keeps the last five minutes of sound. It can be sent to Epic if someone reports a problem.
+- CLM-9196 approved for Academy 15-16: Epic’s own guide to its parental controls. Read it before you change anything.
+- CLM-9196 approved for Academy 15-16: Start with a made-up player called Sam, who plays an Epic game. Sam can choose to talk to nobody, or only to people on Sam’s friends list. Which would you choose for Sam, and why? Talking to nobody is always a good choice. Being on a friends list doesn’t mean you know someone in real life.
+- CLM-9196 approved for Academy 15-16: Say it, point to it or think it. You can do this whole mission with Sam. You don’t need an account or a PIN.
+- CLM-9196 approved for Academy 15-16: Now Sam wants to talk to nobody, but the voice setting still says friends. What needs to change? How could you check that the change worked?
+- CLM-9196 approved for Academy 15-16: One answer: change the setting, leave the page, then open it again and read what it says.
+- CLM-9196 approved for Academy 15-16: No account, no PIN or not sure? Skip this step and the next one. You haven’t missed anything.
+- CLM-9196 approved for Academy 15-16: Only change the setting if you know how to put it back. Don’t let more people in just to practise. Save it if the page asks, then open the page again to check. To undo it, pick the old choice, save and check again. If you can’t tell what it’s set to, don’t use voice chat until you’ve checked with Epic’s help. A console’s own voice chat has separate controls.
+- CLM-9196 approved for Academy 15-16: Go back to Sam, and say what you’d look for when you opened the page again.
+- CLM-9196 approved for Academy 15-16: If you want a reminder, write ‘Epic voice’, today’s date and ‘checked’ or ‘still to check’. Leave out the setting, the account and the PIN. If you only did it with Sam, there’s nothing to write.
+- CLM-9196 approved for Academy 17-18: Choose who a made-up player can talk to. Checking a real Epic setting is optional.
+- CLM-9196 approved for Academy 17-18: Work out who a made-up player could talk to in a game. Checking a real Epic setting is optional.
+- CLM-9196 approved for Academy 17-18: Say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.
+- CLM-9196 approved for Academy 17-18: Who could Sam talk to with each choice?
+- CLM-9196 approved for Academy 17-18: What could you do if a voice chat made you uncomfortable?
+- CLM-9196 approved for Academy 17-18: A choice you made for Sam, and a way to check it. A plan for yourself. Sharing it is up to you.
+- CLM-9196 approved for Academy 17-18: You can stop at any time. Stay with Sam if you don’t manage the account, don’t have the PIN or the page looks different. Don’t try out voice chat with strangers, buy anything, or change an age or another permission. If something in a chat has worried you, stop now and tell an adult you trust. You can tell them what happened. You don’t have to show them. A different adult, such as a teacher, is fine too.
+- CLM-9196 approved for Academy 17-18: Nobody has to say who they play with or talk to. Don’t show the account, its settings or the PIN to anyone doing the activity. If an under-18 uses Epic voice chat, their device keeps the last five minutes of sound. It can be sent to Epic if someone reports a problem.
+- CLM-9196 approved for Academy 17-18: Epic’s own guide to its parental controls. Read it before you change anything.
+- CLM-9196 approved for Academy 17-18: Start with a made-up player called Sam, who plays an Epic game. Sam can choose to talk to nobody, or only to people on Sam’s friends list. Which would you choose for Sam, and why? Talking to nobody is always a good choice. Being on a friends list doesn’t mean you know someone in real life.
+- CLM-9196 approved for Academy 17-18: Say it, point to it or think it. You can do this whole mission with Sam. You don’t need an account or a PIN.
+- CLM-9196 approved for Academy 17-18: Now Sam wants to talk to nobody, but the voice setting still says friends. What needs to change? How could you check that the change worked?
+- CLM-9196 approved for Academy 17-18: One answer: change the setting, leave the page, then open it again and read what it says.
+- CLM-9196 approved for Academy 17-18: No account, no PIN or not sure? Skip this step and the next one. You haven’t missed anything.
+- CLM-9196 approved for Academy 17-18: Only change the setting if you know how to put it back. Don’t let more people in just to practise. Save it if the page asks, then open the page again to check. To undo it, pick the old choice, save and check again. If you can’t tell what it’s set to, don’t use voice chat until you’ve checked with Epic’s help. A console’s own voice chat has separate controls.
+- CLM-9196 approved for Academy 17-18: Go back to Sam, and say what you’d look for when you opened the page again.
+- CLM-9196 approved for Academy 17-18: If you want a reminder, write ‘Epic voice’, today’s date and ‘checked’ or ‘still to check’. Leave out the setting, the account and the PIN. If you only did it with Sam, there’s nothing to write.
+- CLM-9196 approved for Academy adults: Choose who a made-up player can talk to. Checking a real Epic setting is optional.
+- CLM-9196 approved for Academy adults: Work out who a made-up player could talk to in a game. Checking a real Epic setting is optional.
+- CLM-9196 approved for Academy adults: Say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.
+- CLM-9196 approved for Academy adults: Who could Sam talk to with each choice?
+- CLM-9196 approved for Academy adults: What could you do if a voice chat made you uncomfortable?
+- CLM-9196 approved for Academy adults: A choice you made for Sam, and a way to check it. A plan for yourself. Sharing it is up to you.
+- CLM-9196 approved for Academy adults: You can stop at any time. Stay with Sam if you don’t manage the account, don’t have the PIN or the page looks different. Don’t try out voice chat with strangers, buy anything, or change an age or another permission. If something in a chat has worried you, stop now and tell an adult you trust. You can tell them what happened. You don’t have to show them. A different adult, such as a teacher, is fine too.
+- CLM-9196 approved for Academy adults: Nobody has to say who they play with or talk to. Don’t show the account, its settings or the PIN to anyone doing the activity. If an under-18 uses Epic voice chat, their device keeps the last five minutes of sound. It can be sent to Epic if someone reports a problem.
+- CLM-9196 approved for Academy adults: Epic’s own guide to its parental controls. Read it before you change anything.
+- CLM-9196 approved for Academy adults: Start with a made-up player called Sam, who plays an Epic game. Sam can choose to talk to nobody, or only to people on Sam’s friends list. Which would you choose for Sam, and why? Talking to nobody is always a good choice. Being on a friends list doesn’t mean you know someone in real life.
+- CLM-9196 approved for Academy adults: Say it, point to it or think it. You can do this whole mission with Sam. You don’t need an account or a PIN.
+- CLM-9196 approved for Academy adults: Now Sam wants to talk to nobody, but the voice setting still says friends. What needs to change? How could you check that the change worked?
+- CLM-9196 approved for Academy adults: One answer: change the setting, leave the page, then open it again and read what it says.
+- CLM-9196 approved for Academy adults: No account, no PIN or not sure? Skip this step and the next one. You haven’t missed anything.
+- CLM-9196 approved for Academy adults: Only change the setting if you know how to put it back. Don’t let more people in just to practise. Save it if the page asks, then open the page again to check. To undo it, pick the old choice, save and check again. If you can’t tell what it’s set to, don’t use voice chat until you’ve checked with Epic’s help. A console’s own voice chat has separate controls.
+- CLM-9196 approved for Academy adults: Go back to Sam, and say what you’d look for when you opened the page again.
+- CLM-9196 approved for Academy adults: If you want a reminder, write ‘Epic voice’, today’s date and ‘checked’ or ‘still to check’. Leave out the setting, the account and the PIN. If you only did it with Sam, there’s nothing to write.
+- CLM-9197 approved for Academy 8-10: Help a made-up family decide what an app is for, then choose to try it or say not yet.
+- CLM-9197 approved for Academy 8-10: Compare two ways to watch videos for a made-up family. Then choose to try one, or not yet.
+- CLM-9197 approved for Academy 8-10: Say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.
+- CLM-9197 approved for Academy 8-10: What did the made-up family want the app for?
+- CLM-9197 approved for Academy 8-10: What would make them stop early?
+- CLM-9197 approved for Academy 8-10: Two choices compared for a made-up family, ‘try’ or ‘not yet’, and a day to talk again. A plan for yourself. Sharing it is up to you.
+- CLM-9197 approved for Academy 8-10: You can stop at any time. Stay with the made-up family if you’re not sure you’re allowed to use an app, or whether it works on your phone or tablet. If a video worries you, stop it now and tell a grown-up you trust. You can tell them what happened. You don’t have to show them. A different adult, such as a teacher, is fine too.
+- CLM-9197 approved for Academy 8-10: Leave out real names, ages, accounts and what anyone watches. A real app may remember what you watch. If someone seeing that could cause trouble, stay with the made-up family.
+- CLM-9197 approved for Academy 8-10: Google’s own page on YouTube Kids and supervised accounts, and what can be deleted. Read it before you change anything.
+- CLM-9197 approved for Academy 8-10: Google’s own page on Search in YouTube Kids, and how turning it off clears the history.
+- CLM-9197 approved for Academy 8-10: Meet a made-up family. Priya is 9. She wants to watch short videos about drawing, and her dad wants to choose with her. Say what they want the app for. They have two choices: YouTube Kids, or YouTube with an account a parent supervises.
+- CLM-9197 approved for Academy 8-10: Pick another reason, such as watching a video they already know, or looking around together.
+- CLM-9197 approved for Academy 8-10: The adult reads this part. YouTube Kids is made for children. A parent can choose the level of videos it shows, and turn Search on or off. A supervised account lets a child under 13 use YouTube with limits a parent sets. Know this before you change anything real. Turning off Search in YouTube Kids clears the watch and search history for that child’s profile. Adding supervision to an account a child already has can delete things, such as playlists and videos they’ve bought.
+- CLM-9197 approved for Academy 8-10: Choose for the made-up family: try one, or not yet. Not yet is always a good answer. If your own family wants to try, the adult picks one video they already know, on an app you already use. Stay together. Don’t change Search, add supervision, make a new account or allow anything new. Anyone can stop at any time.
+- CLM-9197 approved for Academy 8-10: Not sure what works on your phone or tablet? Choose not yet. You can do the whole mission with the made-up family.
+- CLM-9197 approved for Academy 8-10: Pick a day for the made-up family to talk about it. Did it do what they wanted? What was awkward? It’s fine if they stop early.
+- CLM-9197 approved for Academy 8-10: If you want a reminder, write what the app was for, ‘try’ or ‘not yet’, and the day. You don’t have to write anything.
+- CLM-9197 approved for Academy 11-12: Help a made-up family decide what an app is for, then choose to try it or say not yet.
+- CLM-9197 approved for Academy 11-12: Compare two ways to watch videos for a made-up family. Then choose to try one, or not yet.
+- CLM-9197 approved for Academy 11-12: Say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.
+- CLM-9197 approved for Academy 11-12: What did the made-up family want the app for?
+- CLM-9197 approved for Academy 11-12: What would make them stop early?
+- CLM-9197 approved for Academy 11-12: Two choices compared for a made-up family, ‘try’ or ‘not yet’, and a day to talk again. A plan for yourself. Sharing it is up to you.
+- CLM-9197 approved for Academy 11-12: You can stop at any time. Stay with the made-up family if you’re not sure you’re allowed to use an app, or whether it works on your phone or tablet. If a video worries you, stop it now and tell a grown-up you trust. You can tell them what happened. You don’t have to show them. A different adult, such as a teacher, is fine too.
+- CLM-9197 approved for Academy 11-12: Leave out real names, ages, accounts and what anyone watches. A real app may remember what you watch. If someone seeing that could cause trouble, stay with the made-up family.
+- CLM-9197 approved for Academy 11-12: Google’s own page on YouTube Kids and supervised accounts, and what can be deleted. Read it before you change anything.
+- CLM-9197 approved for Academy 11-12: Google’s own page on Search in YouTube Kids, and how turning it off clears the history.
+- CLM-9197 approved for Academy 11-12: Meet a made-up family. Priya is 9. She wants to watch short videos about drawing, and her dad wants to choose with her. Say what they want the app for. They have two choices: YouTube Kids, or YouTube with an account a parent supervises.
+- CLM-9197 approved for Academy 11-12: Pick another reason, such as watching a video they already know, or looking around together.
+- CLM-9197 approved for Academy 11-12: The adult reads this part. YouTube Kids is made for children. A parent can choose the level of videos it shows, and turn Search on or off. A supervised account lets a child under 13 use YouTube with limits a parent sets. Know this before you change anything real. Turning off Search in YouTube Kids clears the watch and search history for that child’s profile. Adding supervision to an account a child already has can delete things, such as playlists and videos they’ve bought.
+- CLM-9197 approved for Academy 11-12: Choose for the made-up family: try one, or not yet. Not yet is always a good answer. If your own family wants to try, the adult picks one video they already know, on an app you already use. Stay together. Don’t change Search, add supervision, make a new account or allow anything new. Anyone can stop at any time.
+- CLM-9197 approved for Academy 11-12: Not sure what works on your phone or tablet? Choose not yet. You can do the whole mission with the made-up family.
+- CLM-9197 approved for Academy 11-12: Pick a day for the made-up family to talk about it. Did it do what they wanted? What was awkward? It’s fine if they stop early.
+- CLM-9197 approved for Academy 11-12: If you want a reminder, write what the app was for, ‘try’ or ‘not yet’, and the day. You don’t have to write anything.
+- CLM-9197 approved for Academy adults: Help a made-up family decide what an app is for, then choose to try it or say not yet.
+- CLM-9197 approved for Academy adults: Compare two ways to watch videos for a made-up family. Then choose to try one, or not yet.
+- CLM-9197 approved for Academy adults: Say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.
+- CLM-9197 approved for Academy adults: What did the made-up family want the app for?
+- CLM-9197 approved for Academy adults: What would make them stop early?
+- CLM-9197 approved for Academy adults: Two choices compared for a made-up family, ‘try’ or ‘not yet’, and a day to talk again. A plan for yourself. Sharing it is up to you.
+- CLM-9197 approved for Academy adults: You can stop at any time. Stay with the made-up family if you’re not sure you’re allowed to use an app, or whether it works on your phone or tablet. If a video worries you, stop it now and tell a grown-up you trust. You can tell them what happened. You don’t have to show them. A different adult, such as a teacher, is fine too.
+- CLM-9197 approved for Academy adults: Leave out real names, ages, accounts and what anyone watches. A real app may remember what you watch. If someone seeing that could cause trouble, stay with the made-up family.
+- CLM-9197 approved for Academy adults: Google’s own page on YouTube Kids and supervised accounts, and what can be deleted. Read it before you change anything.
+- CLM-9197 approved for Academy adults: Google’s own page on Search in YouTube Kids, and how turning it off clears the history.
+- CLM-9197 approved for Academy adults: Meet a made-up family. Priya is 9. She wants to watch short videos about drawing, and her dad wants to choose with her. Say what they want the app for. They have two choices: YouTube Kids, or YouTube with an account a parent supervises.
+- CLM-9197 approved for Academy adults: Pick another reason, such as watching a video they already know, or looking around together.
+- CLM-9197 approved for Academy adults: The adult reads this part. YouTube Kids is made for children. A parent can choose the level of videos it shows, and turn Search on or off. A supervised account lets a child under 13 use YouTube with limits a parent sets. Know this before you change anything real. Turning off Search in YouTube Kids clears the watch and search history for that child’s profile. Adding supervision to an account a child already has can delete things, such as playlists and videos they’ve bought.
+- CLM-9197 approved for Academy adults: Choose for the made-up family: try one, or not yet. Not yet is always a good answer. If your own family wants to try, the adult picks one video they already know, on an app you already use. Stay together. Don’t change Search, add supervision, make a new account or allow anything new. Anyone can stop at any time.
+- CLM-9197 approved for Academy adults: Not sure what works on your phone or tablet? Choose not yet. You can do the whole mission with the made-up family.
+- CLM-9197 approved for Academy adults: Pick a day for the made-up family to talk about it. Did it do what they wanted? What was awkward? It’s fine if they stop early.
+- CLM-9197 approved for Academy adults: If you want a reminder, write what the app was for, ‘try’ or ‘not yet’, and the day. You don’t have to write anything.
+- CLM-9198 approved for Academy 8-10: Find two clues in a made-up post, then write a copy without them.
+- CLM-9198 approved for Academy 8-10: Say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.
+- CLM-9198 approved for Academy 8-10: Which two clues did you take out?
+- CLM-9198 approved for Academy 8-10: What might a real photo tell someone that you can’t see in it?
+- CLM-9198 approved for Academy 8-10: A practice copy with only the boat sentence, on paper or in your head. A plan for yourself. Sharing it is up to you.
+- CLM-9198 approved for Academy 8-10: You can stop at any time. Keep real photos out of this. If someone is pushing you to send a picture, don’t send it. If that has happened, or you’ve shared a picture and it worries you, stop now and tell an adult you trust. You can tell them what happened. You don’t have to show them. A different adult, such as a teacher, is fine too.
+- CLM-9198 approved for Academy 8-10: Use only the made-up post. This activity doesn’t need your photos, your camera or your location, and there’s nothing to upload.
+- CLM-9198 approved for Academy 8-10: Here’s a made-up post. You can copy it onto paper or just read it. Caption: We finished the toy boat. Sign in the picture: Fictional Workshop C. Hidden in the photo file: the place it was taken.
+- CLM-9198 approved for Academy 8-10: Read the three lines aloud, or have someone read them to you.
+- CLM-9198 approved for Academy 8-10: You only want to tell people about the boat. Which two lines give away more than that? Take a new sheet and write only the words you’d keep. Don’t just cover the other words up, because people may still be able to read them.
+- CLM-9198 approved for Academy 8-10: Read your new sheet from start to finish. It should only say ‘We finished the toy boat.’ The sign and the place should both be gone.
+- CLM-9198 approved for Academy 8-10: Have someone read it to you, or check it in your head.
+- CLM-9198 approved for Academy 8-10: You’ve taken two clues out of a practice copy. A real photo can hold hidden details too, such as where it was taken. Changing the caption doesn’t take those out. Finding one clue doesn’t mean you’ve found them all.
+- CLM-9198 approved for Academy 8-10: Keep the practice sheet or throw it away. There’s nothing to share. Not sharing a picture is always a good answer.
+- CLM-9198 approved for Academy 8-10: Make a plan for yourself: “If I’m not sure what a picture gives away, or the people in it haven’t said yes, then I don’t share it.” Say it, write it or keep it in your head. You don’t have to tell anyone.
+- CLM-9198 approved for Academy 11-12: Find two clues in a made-up post, then write a copy without them.
+- CLM-9198 approved for Academy 11-12: Say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.
+- CLM-9198 approved for Academy 11-12: Which two clues did you take out?
+- CLM-9198 approved for Academy 11-12: What might a real photo tell someone that you can’t see in it?
+- CLM-9198 approved for Academy 11-12: A practice copy with only the boat sentence, on paper or in your head. A plan for yourself. Sharing it is up to you.
+- CLM-9198 approved for Academy 11-12: You can stop at any time. Keep real photos out of this. If someone is pushing you to send a picture, don’t send it. If that has happened, or you’ve shared a picture and it worries you, stop now and tell an adult you trust. You can tell them what happened. You don’t have to show them. A different adult, such as a teacher, is fine too.
+- CLM-9198 approved for Academy 11-12: Use only the made-up post. This activity doesn’t need your photos, your camera or your location, and there’s nothing to upload.
+- CLM-9198 approved for Academy 11-12: Here’s a made-up post. You can copy it onto paper or just read it. Caption: We finished the toy boat. Sign in the picture: Fictional Workshop C. Hidden in the photo file: the place it was taken.
+- CLM-9198 approved for Academy 11-12: Read the three lines aloud, or have someone read them to you.
+- CLM-9198 approved for Academy 11-12: You only want to tell people about the boat. Which two lines give away more than that? Take a new sheet and write only the words you’d keep. Don’t just cover the other words up, because people may still be able to read them.
+- CLM-9198 approved for Academy 11-12: Read your new sheet from start to finish. It should only say ‘We finished the toy boat.’ The sign and the place should both be gone.
+- CLM-9198 approved for Academy 11-12: Have someone read it to you, or check it in your head.
+- CLM-9198 approved for Academy 11-12: You’ve taken two clues out of a practice copy. A real photo can hold hidden details too, such as where it was taken. Changing the caption doesn’t take those out. Finding one clue doesn’t mean you’ve found them all.
+- CLM-9198 approved for Academy 11-12: Keep the practice sheet or throw it away. There’s nothing to share. Not sharing a picture is always a good answer.
+- CLM-9198 approved for Academy 11-12: Make a plan for yourself: “If I’m not sure what a picture gives away, or the people in it haven’t said yes, then I don’t share it.” Say it, write it or keep it in your head. You don’t have to tell anyone.
+- CLM-9198 approved for Academy 13-14: Find two clues in a made-up post, then write a copy without them.
+- CLM-9198 approved for Academy 13-14: Say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.
+- CLM-9198 approved for Academy 13-14: Which two clues did you take out?
+- CLM-9198 approved for Academy 13-14: What might a real photo tell someone that you can’t see in it?
+- CLM-9198 approved for Academy 13-14: A practice copy with only the boat sentence, on paper or in your head. A plan for yourself. Sharing it is up to you.
+- CLM-9198 approved for Academy 13-14: You can stop at any time. Keep real photos out of this. If someone is pushing you to send a picture, don’t send it. If that has happened, or you’ve shared a picture and it worries you, stop now and tell an adult you trust. You can tell them what happened. You don’t have to show them. A different adult, such as a teacher, is fine too.
+- CLM-9198 approved for Academy 13-14: Use only the made-up post. This activity doesn’t need your photos, your camera or your location, and there’s nothing to upload.
+- CLM-9198 approved for Academy 13-14: Here’s a made-up post. You can copy it onto paper or just read it. Caption: We finished the toy boat. Sign in the picture: Fictional Workshop C. Hidden in the photo file: the place it was taken.
+- CLM-9198 approved for Academy 13-14: Read the three lines aloud, or have someone read them to you.
+- CLM-9198 approved for Academy 13-14: You only want to tell people about the boat. Which two lines give away more than that? Take a new sheet and write only the words you’d keep. Don’t just cover the other words up, because people may still be able to read them.
+- CLM-9198 approved for Academy 13-14: Read your new sheet from start to finish. It should only say ‘We finished the toy boat.’ The sign and the place should both be gone.
+- CLM-9198 approved for Academy 13-14: Have someone read it to you, or check it in your head.
+- CLM-9198 approved for Academy 13-14: You’ve taken two clues out of a practice copy. A real photo can hold hidden details too, such as where it was taken. Changing the caption doesn’t take those out. Finding one clue doesn’t mean you’ve found them all.
+- CLM-9198 approved for Academy 13-14: Keep the practice sheet or throw it away. There’s nothing to share. Not sharing a picture is always a good answer.
+- CLM-9198 approved for Academy 13-14: Make a plan for yourself: “If I’m not sure what a picture gives away, or the people in it haven’t said yes, then I don’t share it.” Say it, write it or keep it in your head. You don’t have to tell anyone.
+- CLM-9198 approved for Academy 15-16: Find two clues in a made-up post, then write a copy without them.
+- CLM-9198 approved for Academy 15-16: Say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.
+- CLM-9198 approved for Academy 15-16: Which two clues did you take out?
+- CLM-9198 approved for Academy 15-16: What might a real photo tell someone that you can’t see in it?
+- CLM-9198 approved for Academy 15-16: A practice copy with only the boat sentence, on paper or in your head. A plan for yourself. Sharing it is up to you.
+- CLM-9198 approved for Academy 15-16: You can stop at any time. Keep real photos out of this. If someone is pushing you to send a picture, don’t send it. If that has happened, or you’ve shared a picture and it worries you, stop now and tell an adult you trust. You can tell them what happened. You don’t have to show them. A different adult, such as a teacher, is fine too.
+- CLM-9198 approved for Academy 15-16: Use only the made-up post. This activity doesn’t need your photos, your camera or your location, and there’s nothing to upload.
+- CLM-9198 approved for Academy 15-16: Here’s a made-up post. You can copy it onto paper or just read it. Caption: We finished the toy boat. Sign in the picture: Fictional Workshop C. Hidden in the photo file: the place it was taken.
+- CLM-9198 approved for Academy 15-16: Read the three lines aloud, or have someone read them to you.
+- CLM-9198 approved for Academy 15-16: You only want to tell people about the boat. Which two lines give away more than that? Take a new sheet and write only the words you’d keep. Don’t just cover the other words up, because people may still be able to read them.
+- CLM-9198 approved for Academy 15-16: Read your new sheet from start to finish. It should only say ‘We finished the toy boat.’ The sign and the place should both be gone.
+- CLM-9198 approved for Academy 15-16: Have someone read it to you, or check it in your head.
+- CLM-9198 approved for Academy 15-16: You’ve taken two clues out of a practice copy. A real photo can hold hidden details too, such as where it was taken. Changing the caption doesn’t take those out. Finding one clue doesn’t mean you’ve found them all.
+- CLM-9198 approved for Academy 15-16: Keep the practice sheet or throw it away. There’s nothing to share. Not sharing a picture is always a good answer.
+- CLM-9198 approved for Academy 15-16: Make a plan for yourself: “If I’m not sure what a picture gives away, or the people in it haven’t said yes, then I don’t share it.” Say it, write it or keep it in your head. You don’t have to tell anyone.
+- CLM-9198 approved for Academy 17-18: Find two clues in a made-up post, then write a copy without them.
+- CLM-9198 approved for Academy 17-18: Say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.
+- CLM-9198 approved for Academy 17-18: Which two clues did you take out?
+- CLM-9198 approved for Academy 17-18: What might a real photo tell someone that you can’t see in it?
+- CLM-9198 approved for Academy 17-18: A practice copy with only the boat sentence, on paper or in your head. A plan for yourself. Sharing it is up to you.
+- CLM-9198 approved for Academy 17-18: You can stop at any time. Keep real photos out of this. If someone is pushing you to send a picture, don’t send it. If that has happened, or you’ve shared a picture and it worries you, stop now and tell an adult you trust. You can tell them what happened. You don’t have to show them. A different adult, such as a teacher, is fine too.
+- CLM-9198 approved for Academy 17-18: Use only the made-up post. This activity doesn’t need your photos, your camera or your location, and there’s nothing to upload.
+- CLM-9198 approved for Academy 17-18: Here’s a made-up post. You can copy it onto paper or just read it. Caption: We finished the toy boat. Sign in the picture: Fictional Workshop C. Hidden in the photo file: the place it was taken.
+- CLM-9198 approved for Academy 17-18: Read the three lines aloud, or have someone read them to you.
+- CLM-9198 approved for Academy 17-18: You only want to tell people about the boat. Which two lines give away more than that? Take a new sheet and write only the words you’d keep. Don’t just cover the other words up, because people may still be able to read them.
+- CLM-9198 approved for Academy 17-18: Read your new sheet from start to finish. It should only say ‘We finished the toy boat.’ The sign and the place should both be gone.
+- CLM-9198 approved for Academy 17-18: Have someone read it to you, or check it in your head.
+- CLM-9198 approved for Academy 17-18: You’ve taken two clues out of a practice copy. A real photo can hold hidden details too, such as where it was taken. Changing the caption doesn’t take those out. Finding one clue doesn’t mean you’ve found them all.
+- CLM-9198 approved for Academy 17-18: Keep the practice sheet or throw it away. There’s nothing to share. Not sharing a picture is always a good answer.
+- CLM-9198 approved for Academy 17-18: Make a plan for yourself: “If I’m not sure what a picture gives away, or the people in it haven’t said yes, then I don’t share it.” Say it, write it or keep it in your head. You don’t have to tell anyone.
+- CLM-9198 approved for Academy adults: Find two clues in a made-up post, then write a copy without them.
+- CLM-9198 approved for Academy adults: Say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.
+- CLM-9198 approved for Academy adults: Which two clues did you take out?
+- CLM-9198 approved for Academy adults: What might a real photo tell someone that you can’t see in it?
+- CLM-9198 approved for Academy adults: A practice copy with only the boat sentence, on paper or in your head. A plan for yourself. Sharing it is up to you.
+- CLM-9198 approved for Academy adults: You can stop at any time. Keep real photos out of this. If someone is pushing you to send a picture, don’t send it. If that has happened, or you’ve shared a picture and it worries you, stop now and tell an adult you trust. You can tell them what happened. You don’t have to show them. A different adult, such as a teacher, is fine too.
+- CLM-9198 approved for Academy adults: Use only the made-up post. This activity doesn’t need your photos, your camera or your location, and there’s nothing to upload.
+- CLM-9198 approved for Academy adults: Here’s a made-up post. You can copy it onto paper or just read it. Caption: We finished the toy boat. Sign in the picture: Fictional Workshop C. Hidden in the photo file: the place it was taken.
+- CLM-9198 approved for Academy adults: Read the three lines aloud, or have someone read them to you.
+- CLM-9198 approved for Academy adults: You only want to tell people about the boat. Which two lines give away more than that? Take a new sheet and write only the words you’d keep. Don’t just cover the other words up, because people may still be able to read them.
+- CLM-9198 approved for Academy adults: Read your new sheet from start to finish. It should only say ‘We finished the toy boat.’ The sign and the place should both be gone.
+- CLM-9198 approved for Academy adults: Have someone read it to you, or check it in your head.
+- CLM-9198 approved for Academy adults: You’ve taken two clues out of a practice copy. A real photo can hold hidden details too, such as where it was taken. Changing the caption doesn’t take those out. Finding one clue doesn’t mean you’ve found them all.
+- CLM-9198 approved for Academy adults: Keep the practice sheet or throw it away. There’s nothing to share. Not sharing a picture is always a good answer.
+- CLM-9198 approved for Academy adults: Make a plan for yourself: “If I’m not sure what a picture gives away, or the people in it haven’t said yes, then I don’t share it.” Say it, write it or keep it in your head. You don’t have to tell anyone.
+- CLM-9199 approved for Academy 8-10: Work out who can see a made-up album, and agree to ask before sharing a picture.
+- CLM-9199 approved for Academy 8-10: Work out who could see a made-up shared album, then agree to ask before sharing a picture.
+- CLM-9199 approved for Academy 8-10: Say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.
+- CLM-9199 approved for Academy 8-10: Who could see the made-up album?
+- CLM-9199 approved for Academy 8-10: What could the adult do if someone asked for a picture to come down?
+- CLM-9199 approved for Academy 8-10: Who could see the made-up album, a rule about asking first and one promise from the adult. A plan for yourself. Sharing it is up to you.
+- CLM-9199 approved for Academy 8-10: You can stop at any time. Stay with the made-up album if you’re not sure who owns a real one. If changing an album could alert someone you’re afraid of, leave it alone and get help first. If a picture of you has been shared and it worries you, stop now and tell an adult you trust. You can tell them what happened. You don’t have to show them. A different adult, such as a teacher, is fine too.
+- CLM-9199 approved for Academy 8-10: Leave out real names, links, accounts and photos. Nobody has to say who is in an album or who they share with.
+- CLM-9199 approved for Academy 8-10: Google’s own guide to who can see a shared album, for the album’s owner on Android.
+- CLM-9199 approved for Academy 8-10: Picture a made-up album of craft photos. Two people were invited: Aunt Jo and Grandpa Lee. Link sharing is on. Someone sends the link to a third person. Could that person see the photos too?
+- CLM-9199 approved for Academy 8-10: Say it, point to it or think it.
+- CLM-9199 approved for Academy 8-10: Yes, they could. When link sharing is on, anyone with the link can see the photos, even if nobody invited them. Turning the link off later doesn’t take back copies people have already saved.
+- CLM-9199 approved for Academy 8-10: This step is optional. Only the adult who owns a Google Photos album does it, on their own Android phone. Do it in private, because names and pictures may show. Open the album, then More, then Sharing. Look, but don’t change anything. Are the people listed the ones you expected? Is link sharing on? Don’t send the link to test it.
+- CLM-9199 approved for Academy 8-10: No album, or nowhere private? Skip this step. The made-up album is enough. If the menu looks different, stop and check Google’s guide.
+- CLM-9199 approved for Academy 8-10: Agree what happens before anyone shares a picture of someone else. The person in the picture decides, so ask them and say who could see it. No, not sure or no reply means don’t share it. A yes can be taken back. For a younger child, ask a parent too. If the child says no, the picture still isn’t shared.
+- CLM-9199 approved for Academy 8-10: The adult chooses one promise, such as ‘If you ask me to take down a picture of you, I will.’ Pick a day to check how it’s going. You can check sooner if something changes. If you want a reminder, write only the promise and the day.
+- CLM-9199 approved for Academy 8-10: Make a plan for yourself: “If I want to share a picture of someone, then I ask them first and tell them who could see it. If they don’t say yes, I don’t share it.” Say it, write it or keep it in your head. You don’t have to tell anyone.
+- CLM-9199 approved for Academy 11-12: Work out who can see a made-up album, and agree to ask before sharing a picture.
+- CLM-9199 approved for Academy 11-12: Work out who could see a made-up shared album, then agree to ask before sharing a picture.
+- CLM-9199 approved for Academy 11-12: Say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.
+- CLM-9199 approved for Academy 11-12: Who could see the made-up album?
+- CLM-9199 approved for Academy 11-12: What could the adult do if someone asked for a picture to come down?
+- CLM-9199 approved for Academy 11-12: Who could see the made-up album, a rule about asking first and one promise from the adult. A plan for yourself. Sharing it is up to you.
+- CLM-9199 approved for Academy 11-12: You can stop at any time. Stay with the made-up album if you’re not sure who owns a real one. If changing an album could alert someone you’re afraid of, leave it alone and get help first. If a picture of you has been shared and it worries you, stop now and tell an adult you trust. You can tell them what happened. You don’t have to show them. A different adult, such as a teacher, is fine too.
+- CLM-9199 approved for Academy 11-12: Leave out real names, links, accounts and photos. Nobody has to say who is in an album or who they share with.
+- CLM-9199 approved for Academy 11-12: Google’s own guide to who can see a shared album, for the album’s owner on Android.
+- CLM-9199 approved for Academy 11-12: Picture a made-up album of craft photos. Two people were invited: Aunt Jo and Grandpa Lee. Link sharing is on. Someone sends the link to a third person. Could that person see the photos too?
+- CLM-9199 approved for Academy 11-12: Say it, point to it or think it.
+- CLM-9199 approved for Academy 11-12: Yes, they could. When link sharing is on, anyone with the link can see the photos, even if nobody invited them. Turning the link off later doesn’t take back copies people have already saved.
+- CLM-9199 approved for Academy 11-12: This step is optional. Only the adult who owns a Google Photos album does it, on their own Android phone. Do it in private, because names and pictures may show. Open the album, then More, then Sharing. Look, but don’t change anything. Are the people listed the ones you expected? Is link sharing on? Don’t send the link to test it.
+- CLM-9199 approved for Academy 11-12: No album, or nowhere private? Skip this step. The made-up album is enough. If the menu looks different, stop and check Google’s guide.
+- CLM-9199 approved for Academy 11-12: Agree what happens before anyone shares a picture of someone else. The person in the picture decides, so ask them and say who could see it. No, not sure or no reply means don’t share it. A yes can be taken back. For a younger child, ask a parent too. If the child says no, the picture still isn’t shared.
+- CLM-9199 approved for Academy 11-12: The adult chooses one promise, such as ‘If you ask me to take down a picture of you, I will.’ Pick a day to check how it’s going. You can check sooner if something changes. If you want a reminder, write only the promise and the day.
+- CLM-9199 approved for Academy 11-12: Make a plan for yourself: “If I want to share a picture of someone, then I ask them first and tell them who could see it. If they don’t say yes, I don’t share it.” Say it, write it or keep it in your head. You don’t have to tell anyone.
+- CLM-9199 approved for Academy 13-14: Work out who can see a made-up album, and agree to ask before sharing a picture.
+- CLM-9199 approved for Academy 13-14: Work out who could see a made-up shared album, then agree to ask before sharing a picture.
+- CLM-9199 approved for Academy 13-14: Say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.
+- CLM-9199 approved for Academy 13-14: Who could see the made-up album?
+- CLM-9199 approved for Academy 13-14: What could the adult do if someone asked for a picture to come down?
+- CLM-9199 approved for Academy 13-14: Who could see the made-up album, a rule about asking first and one promise from the adult. A plan for yourself. Sharing it is up to you.
+- CLM-9199 approved for Academy 13-14: You can stop at any time. Stay with the made-up album if you’re not sure who owns a real one. If changing an album could alert someone you’re afraid of, leave it alone and get help first. If a picture of you has been shared and it worries you, stop now and tell an adult you trust. You can tell them what happened. You don’t have to show them. A different adult, such as a teacher, is fine too.
+- CLM-9199 approved for Academy 13-14: Leave out real names, links, accounts and photos. Nobody has to say who is in an album or who they share with.
+- CLM-9199 approved for Academy 13-14: Google’s own guide to who can see a shared album, for the album’s owner on Android.
+- CLM-9199 approved for Academy 13-14: Picture a made-up album of craft photos. Two people were invited: Aunt Jo and Grandpa Lee. Link sharing is on. Someone sends the link to a third person. Could that person see the photos too?
+- CLM-9199 approved for Academy 13-14: Say it, point to it or think it.
+- CLM-9199 approved for Academy 13-14: Yes, they could. When link sharing is on, anyone with the link can see the photos, even if nobody invited them. Turning the link off later doesn’t take back copies people have already saved.
+- CLM-9199 approved for Academy 13-14: This step is optional. Only the adult who owns a Google Photos album does it, on their own Android phone. Do it in private, because names and pictures may show. Open the album, then More, then Sharing. Look, but don’t change anything. Are the people listed the ones you expected? Is link sharing on? Don’t send the link to test it.
+- CLM-9199 approved for Academy 13-14: No album, or nowhere private? Skip this step. The made-up album is enough. If the menu looks different, stop and check Google’s guide.
+- CLM-9199 approved for Academy 13-14: Agree what happens before anyone shares a picture of someone else. The person in the picture decides, so ask them and say who could see it. No, not sure or no reply means don’t share it. A yes can be taken back. For a younger child, ask a parent too. If the child says no, the picture still isn’t shared.
+- CLM-9199 approved for Academy 13-14: The adult chooses one promise, such as ‘If you ask me to take down a picture of you, I will.’ Pick a day to check how it’s going. You can check sooner if something changes. If you want a reminder, write only the promise and the day.
+- CLM-9199 approved for Academy 13-14: Make a plan for yourself: “If I want to share a picture of someone, then I ask them first and tell them who could see it. If they don’t say yes, I don’t share it.” Say it, write it or keep it in your head. You don’t have to tell anyone.
+- CLM-9199 approved for Academy 15-16: Work out who can see a made-up album, and agree to ask before sharing a picture.
+- CLM-9199 approved for Academy 15-16: Work out who could see a made-up shared album, then agree to ask before sharing a picture.
+- CLM-9199 approved for Academy 15-16: Say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.
+- CLM-9199 approved for Academy 15-16: Who could see the made-up album?
+- CLM-9199 approved for Academy 15-16: What could the adult do if someone asked for a picture to come down?
+- CLM-9199 approved for Academy 15-16: Who could see the made-up album, a rule about asking first and one promise from the adult. A plan for yourself. Sharing it is up to you.
+- CLM-9199 approved for Academy 15-16: You can stop at any time. Stay with the made-up album if you’re not sure who owns a real one. If changing an album could alert someone you’re afraid of, leave it alone and get help first. If a picture of you has been shared and it worries you, stop now and tell an adult you trust. You can tell them what happened. You don’t have to show them. A different adult, such as a teacher, is fine too.
+- CLM-9199 approved for Academy 15-16: Leave out real names, links, accounts and photos. Nobody has to say who is in an album or who they share with.
+- CLM-9199 approved for Academy 15-16: Google’s own guide to who can see a shared album, for the album’s owner on Android.
+- CLM-9199 approved for Academy 15-16: Picture a made-up album of craft photos. Two people were invited: Aunt Jo and Grandpa Lee. Link sharing is on. Someone sends the link to a third person. Could that person see the photos too?
+- CLM-9199 approved for Academy 15-16: Say it, point to it or think it.
+- CLM-9199 approved for Academy 15-16: Yes, they could. When link sharing is on, anyone with the link can see the photos, even if nobody invited them. Turning the link off later doesn’t take back copies people have already saved.
+- CLM-9199 approved for Academy 15-16: This step is optional. Only the adult who owns a Google Photos album does it, on their own Android phone. Do it in private, because names and pictures may show. Open the album, then More, then Sharing. Look, but don’t change anything. Are the people listed the ones you expected? Is link sharing on? Don’t send the link to test it.
+- CLM-9199 approved for Academy 15-16: No album, or nowhere private? Skip this step. The made-up album is enough. If the menu looks different, stop and check Google’s guide.
+- CLM-9199 approved for Academy 15-16: Agree what happens before anyone shares a picture of someone else. The person in the picture decides, so ask them and say who could see it. No, not sure or no reply means don’t share it. A yes can be taken back. For a younger child, ask a parent too. If the child says no, the picture still isn’t shared.
+- CLM-9199 approved for Academy 15-16: The adult chooses one promise, such as ‘If you ask me to take down a picture of you, I will.’ Pick a day to check how it’s going. You can check sooner if something changes. If you want a reminder, write only the promise and the day.
+- CLM-9199 approved for Academy 15-16: Make a plan for yourself: “If I want to share a picture of someone, then I ask them first and tell them who could see it. If they don’t say yes, I don’t share it.” Say it, write it or keep it in your head. You don’t have to tell anyone.
+- CLM-9199 approved for Academy 17-18: Work out who can see a made-up album, and agree to ask before sharing a picture.
+- CLM-9199 approved for Academy 17-18: Work out who could see a made-up shared album, then agree to ask before sharing a picture.
+- CLM-9199 approved for Academy 17-18: Say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.
+- CLM-9199 approved for Academy 17-18: Who could see the made-up album?
+- CLM-9199 approved for Academy 17-18: What could the adult do if someone asked for a picture to come down?
+- CLM-9199 approved for Academy 17-18: Who could see the made-up album, a rule about asking first and one promise from the adult. A plan for yourself. Sharing it is up to you.
+- CLM-9199 approved for Academy 17-18: You can stop at any time. Stay with the made-up album if you’re not sure who owns a real one. If changing an album could alert someone you’re afraid of, leave it alone and get help first. If a picture of you has been shared and it worries you, stop now and tell an adult you trust. You can tell them what happened. You don’t have to show them. A different adult, such as a teacher, is fine too.
+- CLM-9199 approved for Academy 17-18: Leave out real names, links, accounts and photos. Nobody has to say who is in an album or who they share with.
+- CLM-9199 approved for Academy 17-18: Google’s own guide to who can see a shared album, for the album’s owner on Android.
+- CLM-9199 approved for Academy 17-18: Picture a made-up album of craft photos. Two people were invited: Aunt Jo and Grandpa Lee. Link sharing is on. Someone sends the link to a third person. Could that person see the photos too?
+- CLM-9199 approved for Academy 17-18: Say it, point to it or think it.
+- CLM-9199 approved for Academy 17-18: Yes, they could. When link sharing is on, anyone with the link can see the photos, even if nobody invited them. Turning the link off later doesn’t take back copies people have already saved.
+- CLM-9199 approved for Academy 17-18: This step is optional. Only the adult who owns a Google Photos album does it, on their own Android phone. Do it in private, because names and pictures may show. Open the album, then More, then Sharing. Look, but don’t change anything. Are the people listed the ones you expected? Is link sharing on? Don’t send the link to test it.
+- CLM-9199 approved for Academy 17-18: No album, or nowhere private? Skip this step. The made-up album is enough. If the menu looks different, stop and check Google’s guide.
+- CLM-9199 approved for Academy 17-18: Agree what happens before anyone shares a picture of someone else. The person in the picture decides, so ask them and say who could see it. No, not sure or no reply means don’t share it. A yes can be taken back. For a younger child, ask a parent too. If the child says no, the picture still isn’t shared.
+- CLM-9199 approved for Academy 17-18: The adult chooses one promise, such as ‘If you ask me to take down a picture of you, I will.’ Pick a day to check how it’s going. You can check sooner if something changes. If you want a reminder, write only the promise and the day.
+- CLM-9199 approved for Academy 17-18: Make a plan for yourself: “If I want to share a picture of someone, then I ask them first and tell them who could see it. If they don’t say yes, I don’t share it.” Say it, write it or keep it in your head. You don’t have to tell anyone.
+- CLM-9199 approved for Academy adults: Work out who can see a made-up album, and agree to ask before sharing a picture.
+- CLM-9199 approved for Academy adults: Work out who could see a made-up shared album, then agree to ask before sharing a picture.
+- CLM-9199 approved for Academy adults: Say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.
+- CLM-9199 approved for Academy adults: Who could see the made-up album?
+- CLM-9199 approved for Academy adults: What could the adult do if someone asked for a picture to come down?
+- CLM-9199 approved for Academy adults: Who could see the made-up album, a rule about asking first and one promise from the adult. A plan for yourself. Sharing it is up to you.
+- CLM-9199 approved for Academy adults: You can stop at any time. Stay with the made-up album if you’re not sure who owns a real one. If changing an album could alert someone you’re afraid of, leave it alone and get help first. If a picture of you has been shared and it worries you, stop now and tell an adult you trust. You can tell them what happened. You don’t have to show them. A different adult, such as a teacher, is fine too.
+- CLM-9199 approved for Academy adults: Leave out real names, links, accounts and photos. Nobody has to say who is in an album or who they share with.
+- CLM-9199 approved for Academy adults: Google’s own guide to who can see a shared album, for the album’s owner on Android.
+- CLM-9199 approved for Academy adults: Picture a made-up album of craft photos. Two people were invited: Aunt Jo and Grandpa Lee. Link sharing is on. Someone sends the link to a third person. Could that person see the photos too?
+- CLM-9199 approved for Academy adults: Say it, point to it or think it.
+- CLM-9199 approved for Academy adults: Yes, they could. When link sharing is on, anyone with the link can see the photos, even if nobody invited them. Turning the link off later doesn’t take back copies people have already saved.
+- CLM-9199 approved for Academy adults: This step is optional. Only the adult who owns a Google Photos album does it, on their own Android phone. Do it in private, because names and pictures may show. Open the album, then More, then Sharing. Look, but don’t change anything. Are the people listed the ones you expected? Is link sharing on? Don’t send the link to test it.
+- CLM-9199 approved for Academy adults: No album, or nowhere private? Skip this step. The made-up album is enough. If the menu looks different, stop and check Google’s guide.
+- CLM-9199 approved for Academy adults: Agree what happens before anyone shares a picture of someone else. The person in the picture decides, so ask them and say who could see it. No, not sure or no reply means don’t share it. A yes can be taken back. For a younger child, ask a parent too. If the child says no, the picture still isn’t shared.
+- CLM-9199 approved for Academy adults: The adult chooses one promise, such as ‘If you ask me to take down a picture of you, I will.’ Pick a day to check how it’s going. You can check sooner if something changes. If you want a reminder, write only the promise and the day.
+- CLM-9199 approved for Academy adults: Make a plan for yourself: “If I want to share a picture of someone, then I ask them first and tell them who could see it. If they don’t say yes, I don’t share it.” Say it, write it or keep it in your head. You don’t have to tell anyone.
+- CLM-9200 approved for Academy 8-10: Choose one small change, agree how to undo it and try it for seven days if you want to.
+- CLM-9200 approved for Academy 8-10: Say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.
+- CLM-9200 approved for Academy 8-10: Which change could help?
+- CLM-9200 approved for Academy 8-10: What might get in the way?
+- CLM-9200 approved for Academy 8-10: One small change, a way to undo it and a day to talk about it. Or a made-up family you talked through. A plan for yourself. Sharing it is up to you.
+- CLM-9200 approved for Academy 8-10: Stop the change straight away if it gets in the way of an important call, health, care, or anything someone needs a phone for. Put things back as they were. Nobody needs permission to stop or to get help.
+- CLM-9200 approved for Academy 8-10: Nobody has to say who they talk to, show their phone or say how much they use it.
+- CLM-9200 approved for Academy 8-10: Start with a made-up family. Their game keeps running into dinner, so they choose a last round before they sit down. Would that work? What might get in the way? If you want to, choose one small change of your own, such as a last game start, or your own phone face down at dinner. Saying no is fine. So is stopping after the made-up family.
+- CLM-9200 approved for Academy 8-10: Choose something with no phone or setting in it, such as a paper note on the table.
+- CLM-9200 approved for Academy 8-10: Everyone keeps their own phone. Nobody has to hand it in, unlock it or say who they need to hear from. Agree how to undo the change before you start. Keep calls open for help, care, work, health and access needs. If you’re not sure important calls will still get through, leave alerts alone.
+- CLM-9200 approved for Academy 8-10: Choose a change that doesn’t touch phones or alerts.
+- CLM-9200 approved for Academy 8-10: Pick a day to start, and a day to talk about it seven days later. Try it on the days that suit you. Anyone can stop straight away. They don’t have to say why.
+- CLM-9200 approved for Academy 8-10: When the day comes, ask what helped and what got in the way. You can keep it, change it, stop it or take more time. There are no scores.
+- CLM-9200 approved for Academy 8-10: If you want a reminder, write only the change and the day. Leave out names, reasons and how long anyone was on a phone.
+- CLM-9200 approved for Academy 8-10: Make a plan for yourself: “If our change gets in the way of something important, then I stop it straight away.” Say it, write it or keep it in your head. You don’t have to tell anyone.
+- CLM-9200 approved for Academy 11-12: Choose one small change, agree how to undo it and try it for seven days if you want to.
+- CLM-9200 approved for Academy 11-12: Say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.
+- CLM-9200 approved for Academy 11-12: Which change could help?
+- CLM-9200 approved for Academy 11-12: What might get in the way?
+- CLM-9200 approved for Academy 11-12: One small change, a way to undo it and a day to talk about it. Or a made-up family you talked through. A plan for yourself. Sharing it is up to you.
+- CLM-9200 approved for Academy 11-12: Stop the change straight away if it gets in the way of an important call, health, care, or anything someone needs a phone for. Put things back as they were. Nobody needs permission to stop or to get help.
+- CLM-9200 approved for Academy 11-12: Nobody has to say who they talk to, show their phone or say how much they use it.
+- CLM-9200 approved for Academy 11-12: Start with a made-up family. Their game keeps running into dinner, so they choose a last round before they sit down. Would that work? What might get in the way? If you want to, choose one small change of your own, such as a last game start, or your own phone face down at dinner. Saying no is fine. So is stopping after the made-up family.
+- CLM-9200 approved for Academy 11-12: Choose something with no phone or setting in it, such as a paper note on the table.
+- CLM-9200 approved for Academy 11-12: Everyone keeps their own phone. Nobody has to hand it in, unlock it or say who they need to hear from. Agree how to undo the change before you start. Keep calls open for help, care, work, health and access needs. If you’re not sure important calls will still get through, leave alerts alone.
+- CLM-9200 approved for Academy 11-12: Choose a change that doesn’t touch phones or alerts.
+- CLM-9200 approved for Academy 11-12: Pick a day to start, and a day to talk about it seven days later. Try it on the days that suit you. Anyone can stop straight away. They don’t have to say why.
+- CLM-9200 approved for Academy 11-12: When the day comes, ask what helped and what got in the way. You can keep it, change it, stop it or take more time. There are no scores.
+- CLM-9200 approved for Academy 11-12: If you want a reminder, write only the change and the day. Leave out names, reasons and how long anyone was on a phone.
+- CLM-9200 approved for Academy 11-12: Make a plan for yourself: “If our change gets in the way of something important, then I stop it straight away.” Say it, write it or keep it in your head. You don’t have to tell anyone.
+- CLM-9200 approved for Academy 13-14: Choose one small change, agree how to undo it and try it for seven days if you want to.
+- CLM-9200 approved for Academy 13-14: Say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.
+- CLM-9200 approved for Academy 13-14: Which change could help?
+- CLM-9200 approved for Academy 13-14: What might get in the way?
+- CLM-9200 approved for Academy 13-14: One small change, a way to undo it and a day to talk about it. Or a made-up family you talked through. A plan for yourself. Sharing it is up to you.
+- CLM-9200 approved for Academy 13-14: Stop the change straight away if it gets in the way of an important call, health, care, or anything someone needs a phone for. Put things back as they were. Nobody needs permission to stop or to get help.
+- CLM-9200 approved for Academy 13-14: Nobody has to say who they talk to, show their phone or say how much they use it.
+- CLM-9200 approved for Academy 13-14: Start with a made-up family. Their game keeps running into dinner, so they choose a last round before they sit down. Would that work? What might get in the way? If you want to, choose one small change of your own, such as a last game start, or your own phone face down at dinner. Saying no is fine. So is stopping after the made-up family.
+- CLM-9200 approved for Academy 13-14: Choose something with no phone or setting in it, such as a paper note on the table.
+- CLM-9200 approved for Academy 13-14: Everyone keeps their own phone. Nobody has to hand it in, unlock it or say who they need to hear from. Agree how to undo the change before you start. Keep calls open for help, care, work, health and access needs. If you’re not sure important calls will still get through, leave alerts alone.
+- CLM-9200 approved for Academy 13-14: Choose a change that doesn’t touch phones or alerts.
+- CLM-9200 approved for Academy 13-14: Pick a day to start, and a day to talk about it seven days later. Try it on the days that suit you. Anyone can stop straight away. They don’t have to say why.
+- CLM-9200 approved for Academy 13-14: When the day comes, ask what helped and what got in the way. You can keep it, change it, stop it or take more time. There are no scores.
+- CLM-9200 approved for Academy 13-14: If you want a reminder, write only the change and the day. Leave out names, reasons and how long anyone was on a phone.
+- CLM-9200 approved for Academy 13-14: Make a plan for yourself: “If our change gets in the way of something important, then I stop it straight away.” Say it, write it or keep it in your head. You don’t have to tell anyone.
+- CLM-9200 approved for Academy 15-16: Choose one small change, agree how to undo it and try it for seven days if you want to.
+- CLM-9200 approved for Academy 15-16: Say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.
+- CLM-9200 approved for Academy 15-16: Which change could help?
+- CLM-9200 approved for Academy 15-16: What might get in the way?
+- CLM-9200 approved for Academy 15-16: One small change, a way to undo it and a day to talk about it. Or a made-up family you talked through. A plan for yourself. Sharing it is up to you.
+- CLM-9200 approved for Academy 15-16: Stop the change straight away if it gets in the way of an important call, health, care, or anything someone needs a phone for. Put things back as they were. Nobody needs permission to stop or to get help.
+- CLM-9200 approved for Academy 15-16: Nobody has to say who they talk to, show their phone or say how much they use it.
+- CLM-9200 approved for Academy 15-16: Start with a made-up family. Their game keeps running into dinner, so they choose a last round before they sit down. Would that work? What might get in the way? If you want to, choose one small change of your own, such as a last game start, or your own phone face down at dinner. Saying no is fine. So is stopping after the made-up family.
+- CLM-9200 approved for Academy 15-16: Choose something with no phone or setting in it, such as a paper note on the table.
+- CLM-9200 approved for Academy 15-16: Everyone keeps their own phone. Nobody has to hand it in, unlock it or say who they need to hear from. Agree how to undo the change before you start. Keep calls open for help, care, work, health and access needs. If you’re not sure important calls will still get through, leave alerts alone.
+- CLM-9200 approved for Academy 15-16: Choose a change that doesn’t touch phones or alerts.
+- CLM-9200 approved for Academy 15-16: Pick a day to start, and a day to talk about it seven days later. Try it on the days that suit you. Anyone can stop straight away. They don’t have to say why.
+- CLM-9200 approved for Academy 15-16: When the day comes, ask what helped and what got in the way. You can keep it, change it, stop it or take more time. There are no scores.
+- CLM-9200 approved for Academy 15-16: If you want a reminder, write only the change and the day. Leave out names, reasons and how long anyone was on a phone.
+- CLM-9200 approved for Academy 15-16: Make a plan for yourself: “If our change gets in the way of something important, then I stop it straight away.” Say it, write it or keep it in your head. You don’t have to tell anyone.
+- CLM-9200 approved for Academy 17-18: Choose one small change, agree how to undo it and try it for seven days if you want to.
+- CLM-9200 approved for Academy 17-18: Say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.
+- CLM-9200 approved for Academy 17-18: Which change could help?
+- CLM-9200 approved for Academy 17-18: What might get in the way?
+- CLM-9200 approved for Academy 17-18: One small change, a way to undo it and a day to talk about it. Or a made-up family you talked through. A plan for yourself. Sharing it is up to you.
+- CLM-9200 approved for Academy 17-18: Stop the change straight away if it gets in the way of an important call, health, care, or anything someone needs a phone for. Put things back as they were. Nobody needs permission to stop or to get help.
+- CLM-9200 approved for Academy 17-18: Nobody has to say who they talk to, show their phone or say how much they use it.
+- CLM-9200 approved for Academy 17-18: Start with a made-up family. Their game keeps running into dinner, so they choose a last round before they sit down. Would that work? What might get in the way? If you want to, choose one small change of your own, such as a last game start, or your own phone face down at dinner. Saying no is fine. So is stopping after the made-up family.
+- CLM-9200 approved for Academy 17-18: Choose something with no phone or setting in it, such as a paper note on the table.
+- CLM-9200 approved for Academy 17-18: Everyone keeps their own phone. Nobody has to hand it in, unlock it or say who they need to hear from. Agree how to undo the change before you start. Keep calls open for help, care, work, health and access needs. If you’re not sure important calls will still get through, leave alerts alone.
+- CLM-9200 approved for Academy 17-18: Choose a change that doesn’t touch phones or alerts.
+- CLM-9200 approved for Academy 17-18: Pick a day to start, and a day to talk about it seven days later. Try it on the days that suit you. Anyone can stop straight away. They don’t have to say why.
+- CLM-9200 approved for Academy 17-18: When the day comes, ask what helped and what got in the way. You can keep it, change it, stop it or take more time. There are no scores.
+- CLM-9200 approved for Academy 17-18: If you want a reminder, write only the change and the day. Leave out names, reasons and how long anyone was on a phone.
+- CLM-9200 approved for Academy 17-18: Make a plan for yourself: “If our change gets in the way of something important, then I stop it straight away.” Say it, write it or keep it in your head. You don’t have to tell anyone.
+- CLM-9200 approved for Academy adults: Choose one small change, agree how to undo it and try it for seven days if you want to.
+- CLM-9200 approved for Academy adults: Say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.
+- CLM-9200 approved for Academy adults: Which change could help?
+- CLM-9200 approved for Academy adults: What might get in the way?
+- CLM-9200 approved for Academy adults: One small change, a way to undo it and a day to talk about it. Or a made-up family you talked through. A plan for yourself. Sharing it is up to you.
+- CLM-9200 approved for Academy adults: Stop the change straight away if it gets in the way of an important call, health, care, or anything someone needs a phone for. Put things back as they were. Nobody needs permission to stop or to get help.
+- CLM-9200 approved for Academy adults: Nobody has to say who they talk to, show their phone or say how much they use it.
+- CLM-9200 approved for Academy adults: Start with a made-up family. Their game keeps running into dinner, so they choose a last round before they sit down. Would that work? What might get in the way? If you want to, choose one small change of your own, such as a last game start, or your own phone face down at dinner. Saying no is fine. So is stopping after the made-up family.
+- CLM-9200 approved for Academy adults: Choose something with no phone or setting in it, such as a paper note on the table.
+- CLM-9200 approved for Academy adults: Everyone keeps their own phone. Nobody has to hand it in, unlock it or say who they need to hear from. Agree how to undo the change before you start. Keep calls open for help, care, work, health and access needs. If you’re not sure important calls will still get through, leave alerts alone.
+- CLM-9200 approved for Academy adults: Choose a change that doesn’t touch phones or alerts.
+- CLM-9200 approved for Academy adults: Pick a day to start, and a day to talk about it seven days later. Try it on the days that suit you. Anyone can stop straight away. They don’t have to say why.
+- CLM-9200 approved for Academy adults: When the day comes, ask what helped and what got in the way. You can keep it, change it, stop it or take more time. There are no scores.
+- CLM-9200 approved for Academy adults: If you want a reminder, write only the change and the day. Leave out names, reasons and how long anyone was on a phone.
+- CLM-9200 approved for Academy adults: Make a plan for yourself: “If our change gets in the way of something important, then I stop it straight away.” Say it, write it or keep it in your head. You don’t have to tell anyone.
+- CLM-9201 approved for Academy 8-10: The adult chooses one promise about their own phone, and a day to talk about it again.
+- CLM-9201 approved for Academy 8-10: Say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.
+- CLM-9201 approved for Academy 8-10: What did the adult promise?
+- CLM-9201 approved for Academy 8-10: When might they need to do something different?
+- CLM-9201 approved for Academy 8-10: One promise from the adult and a day to talk about it again, or a decision to wait. A plan for yourself. Sharing it is up to you.
+- CLM-9201 approved for Academy 8-10: Anyone can stop at any time. Drop any rule straight away, old or new, if it gets in the way of help, important calls, care, health, work or access needs. Nobody needs permission to get help.
+- CLM-9201 approved for Academy 8-10: Write only the adult’s promise and the day. Leave out names and anything a child said.
+- CLM-9201 approved for Academy 8-10: This mission is about the adult, not the children. Start with a made-up promise: ‘I’ll put my own phone face down at dinner.’ Would that help? When would it be hard to keep? Anyone can pass.
+- CLM-9201 approved for Academy 8-10: Try a different one: ‘I’ll tell you when I’m nearly finished on my phone.’
+- CLM-9201 approved for Academy 8-10: If the adult has made a promise before, they can say whether it worked. They don’t have to explain private reasons. If there’s no earlier promise, go to the next step.
+- CLM-9201 approved for Academy 8-10: The adult chooses one small promise about their own phone. They can keep the phone nearby, and keep calls on for work, care, health or help. For example, they answer a call they were expecting, then put the phone down again.
+- CLM-9201 approved for Academy 8-10: Pick a day to talk about it again. If you want a reminder, write only the adult’s promise and the day.
+- CLM-9201 approved for Academy 8-10: The adult says the promise in their own words. If it’s hard to choose, leave it for another day. Nobody else has to promise anything.
+- CLM-9201 approved for Academy 8-10: Make a plan for yourself: “If a promise I made isn’t working, then I can change it or stop.” Say it, write it or keep it in your head. You don’t have to tell anyone.
+- CLM-9201 approved for Academy 11-12: The adult chooses one promise about their own phone, and a day to talk about it again.
+- CLM-9201 approved for Academy 11-12: Say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.
+- CLM-9201 approved for Academy 11-12: What did the adult promise?
+- CLM-9201 approved for Academy 11-12: When might they need to do something different?
+- CLM-9201 approved for Academy 11-12: One promise from the adult and a day to talk about it again, or a decision to wait. A plan for yourself. Sharing it is up to you.
+- CLM-9201 approved for Academy 11-12: Anyone can stop at any time. Drop any rule straight away, old or new, if it gets in the way of help, important calls, care, health, work or access needs. Nobody needs permission to get help.
+- CLM-9201 approved for Academy 11-12: Write only the adult’s promise and the day. Leave out names and anything a child said.
+- CLM-9201 approved for Academy 11-12: This mission is about the adult, not the children. Start with a made-up promise: ‘I’ll put my own phone face down at dinner.’ Would that help? When would it be hard to keep? Anyone can pass.
+- CLM-9201 approved for Academy 11-12: Try a different one: ‘I’ll tell you when I’m nearly finished on my phone.’
+- CLM-9201 approved for Academy 11-12: If the adult has made a promise before, they can say whether it worked. They don’t have to explain private reasons. If there’s no earlier promise, go to the next step.
+- CLM-9201 approved for Academy 11-12: The adult chooses one small promise about their own phone. They can keep the phone nearby, and keep calls on for work, care, health or help. For example, they answer a call they were expecting, then put the phone down again.
+- CLM-9201 approved for Academy 11-12: Pick a day to talk about it again. If you want a reminder, write only the adult’s promise and the day.
+- CLM-9201 approved for Academy 11-12: The adult says the promise in their own words. If it’s hard to choose, leave it for another day. Nobody else has to promise anything.
+- CLM-9201 approved for Academy 11-12: Make a plan for yourself: “If a promise I made isn’t working, then I can change it or stop.” Say it, write it or keep it in your head. You don’t have to tell anyone.
+- CLM-9201 approved for Academy 13-14: The adult chooses one promise about their own phone, and a day to talk about it again.
+- CLM-9201 approved for Academy 13-14: Say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.
+- CLM-9201 approved for Academy 13-14: What did the adult promise?
+- CLM-9201 approved for Academy 13-14: When might they need to do something different?
+- CLM-9201 approved for Academy 13-14: One promise from the adult and a day to talk about it again, or a decision to wait. A plan for yourself. Sharing it is up to you.
+- CLM-9201 approved for Academy 13-14: Anyone can stop at any time. Drop any rule straight away, old or new, if it gets in the way of help, important calls, care, health, work or access needs. Nobody needs permission to get help.
+- CLM-9201 approved for Academy 13-14: Write only the adult’s promise and the day. Leave out names and anything a child said.
+- CLM-9201 approved for Academy 13-14: This mission is about the adult, not the children. Start with a made-up promise: ‘I’ll put my own phone face down at dinner.’ Would that help? When would it be hard to keep? Anyone can pass.
+- CLM-9201 approved for Academy 13-14: Try a different one: ‘I’ll tell you when I’m nearly finished on my phone.’
+- CLM-9201 approved for Academy 13-14: If the adult has made a promise before, they can say whether it worked. They don’t have to explain private reasons. If there’s no earlier promise, go to the next step.
+- CLM-9201 approved for Academy 13-14: The adult chooses one small promise about their own phone. They can keep the phone nearby, and keep calls on for work, care, health or help. For example, they answer a call they were expecting, then put the phone down again.
+- CLM-9201 approved for Academy 13-14: Pick a day to talk about it again. If you want a reminder, write only the adult’s promise and the day.
+- CLM-9201 approved for Academy 13-14: The adult says the promise in their own words. If it’s hard to choose, leave it for another day. Nobody else has to promise anything.
+- CLM-9201 approved for Academy 13-14: Make a plan for yourself: “If a promise I made isn’t working, then I can change it or stop.” Say it, write it or keep it in your head. You don’t have to tell anyone.
+- CLM-9201 approved for Academy 15-16: The adult chooses one promise about their own phone, and a day to talk about it again.
+- CLM-9201 approved for Academy 15-16: Say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.
+- CLM-9201 approved for Academy 15-16: What did the adult promise?
+- CLM-9201 approved for Academy 15-16: When might they need to do something different?
+- CLM-9201 approved for Academy 15-16: One promise from the adult and a day to talk about it again, or a decision to wait. A plan for yourself. Sharing it is up to you.
+- CLM-9201 approved for Academy 15-16: Anyone can stop at any time. Drop any rule straight away, old or new, if it gets in the way of help, important calls, care, health, work or access needs. Nobody needs permission to get help.
+- CLM-9201 approved for Academy 15-16: Write only the adult’s promise and the day. Leave out names and anything a child said.
+- CLM-9201 approved for Academy 15-16: This mission is about the adult, not the children. Start with a made-up promise: ‘I’ll put my own phone face down at dinner.’ Would that help? When would it be hard to keep? Anyone can pass.
+- CLM-9201 approved for Academy 15-16: Try a different one: ‘I’ll tell you when I’m nearly finished on my phone.’
+- CLM-9201 approved for Academy 15-16: If the adult has made a promise before, they can say whether it worked. They don’t have to explain private reasons. If there’s no earlier promise, go to the next step.
+- CLM-9201 approved for Academy 15-16: The adult chooses one small promise about their own phone. They can keep the phone nearby, and keep calls on for work, care, health or help. For example, they answer a call they were expecting, then put the phone down again.
+- CLM-9201 approved for Academy 15-16: Pick a day to talk about it again. If you want a reminder, write only the adult’s promise and the day.
+- CLM-9201 approved for Academy 15-16: The adult says the promise in their own words. If it’s hard to choose, leave it for another day. Nobody else has to promise anything.
+- CLM-9201 approved for Academy 15-16: Make a plan for yourself: “If a promise I made isn’t working, then I can change it or stop.” Say it, write it or keep it in your head. You don’t have to tell anyone.
+- CLM-9201 approved for Academy 17-18: The adult chooses one promise about their own phone, and a day to talk about it again.
+- CLM-9201 approved for Academy 17-18: Say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.
+- CLM-9201 approved for Academy 17-18: What did the adult promise?
+- CLM-9201 approved for Academy 17-18: When might they need to do something different?
+- CLM-9201 approved for Academy 17-18: One promise from the adult and a day to talk about it again, or a decision to wait. A plan for yourself. Sharing it is up to you.
+- CLM-9201 approved for Academy 17-18: Anyone can stop at any time. Drop any rule straight away, old or new, if it gets in the way of help, important calls, care, health, work or access needs. Nobody needs permission to get help.
+- CLM-9201 approved for Academy 17-18: Write only the adult’s promise and the day. Leave out names and anything a child said.
+- CLM-9201 approved for Academy 17-18: This mission is about the adult, not the children. Start with a made-up promise: ‘I’ll put my own phone face down at dinner.’ Would that help? When would it be hard to keep? Anyone can pass.
+- CLM-9201 approved for Academy 17-18: Try a different one: ‘I’ll tell you when I’m nearly finished on my phone.’
+- CLM-9201 approved for Academy 17-18: If the adult has made a promise before, they can say whether it worked. They don’t have to explain private reasons. If there’s no earlier promise, go to the next step.
+- CLM-9201 approved for Academy 17-18: The adult chooses one small promise about their own phone. They can keep the phone nearby, and keep calls on for work, care, health or help. For example, they answer a call they were expecting, then put the phone down again.
+- CLM-9201 approved for Academy 17-18: Pick a day to talk about it again. If you want a reminder, write only the adult’s promise and the day.
+- CLM-9201 approved for Academy 17-18: The adult says the promise in their own words. If it’s hard to choose, leave it for another day. Nobody else has to promise anything.
+- CLM-9201 approved for Academy 17-18: Make a plan for yourself: “If a promise I made isn’t working, then I can change it or stop.” Say it, write it or keep it in your head. You don’t have to tell anyone.
+- CLM-9201 approved for Academy adults: The adult chooses one promise about their own phone, and a day to talk about it again.
+- CLM-9201 approved for Academy adults: Say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.
+- CLM-9201 approved for Academy adults: What did the adult promise?
+- CLM-9201 approved for Academy adults: When might they need to do something different?
+- CLM-9201 approved for Academy adults: One promise from the adult and a day to talk about it again, or a decision to wait. A plan for yourself. Sharing it is up to you.
+- CLM-9201 approved for Academy adults: Anyone can stop at any time. Drop any rule straight away, old or new, if it gets in the way of help, important calls, care, health, work or access needs. Nobody needs permission to get help.
+- CLM-9201 approved for Academy adults: Write only the adult’s promise and the day. Leave out names and anything a child said.
+- CLM-9201 approved for Academy adults: This mission is about the adult, not the children. Start with a made-up promise: ‘I’ll put my own phone face down at dinner.’ Would that help? When would it be hard to keep? Anyone can pass.
+- CLM-9201 approved for Academy adults: Try a different one: ‘I’ll tell you when I’m nearly finished on my phone.’
+- CLM-9201 approved for Academy adults: If the adult has made a promise before, they can say whether it worked. They don’t have to explain private reasons. If there’s no earlier promise, go to the next step.
+- CLM-9201 approved for Academy adults: The adult chooses one small promise about their own phone. They can keep the phone nearby, and keep calls on for work, care, health or help. For example, they answer a call they were expecting, then put the phone down again.
+- CLM-9201 approved for Academy adults: Pick a day to talk about it again. If you want a reminder, write only the adult’s promise and the day.
+- CLM-9201 approved for Academy adults: The adult says the promise in their own words. If it’s hard to choose, leave it for another day. Nobody else has to promise anything.
+- CLM-9201 approved for Academy adults: Make a plan for yourself: “If a promise I made isn’t working, then I can change it or stop.” Say it, write it or keep it in your head. You don’t have to tell anyone.
+- CLM-9202 approved for Academy adults: Say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.
+- CLM-9202 approved for Academy adults: Three lines: what you saw, what you don’t know and what you’d check next. Deciding not to buy counts. A plan for yourself. Sharing it is up to you.
+- CLM-9202 approved for Academy adults: This is practice, so don’t contact a seller, open a payment page or use real seller details. You can finish with a question still open. Has this really happened to you? Stop here. If you’re afraid of someone who may be watching your accounts, open the help at the top of this page first. Otherwise, if money or bank details may be at risk, call your bank now, using the number on your card.
+- CLM-9202 approved for Academy adults: Picture opening Help in the marketplace app you usually use. What would you ask about paying outside the app?
+- CLM-9202 approved for Academy adults: Read the lines back. A rating doesn’t prove who the seller is, or that the mixer will arrive. So don’t make the separate bank transfer. Pay only in the way the marketplace recommends, on its own app or website, or walk away. Not buying is a good answer.
+- CLM-9202 approved for Academy adults: If you like, try another made-up offer. A message offers two concert tickets and asks for a bank transfer today. What have you seen, what don’t you know and what would you check? If you can’t check it, don’t pay.
+- CLM-9202 approved for Academy adults: Make a plan for yourself: “If a seller asks for a separate bank transfer, then I don’t send it.” Say it, write it or keep it in your head. You don’t have to tell anyone.
+- CLM-9203 approved for Academy adults: A short list for next time. If it has already happened, stop and get help first.
+- CLM-9203 approved for Academy adults: Make a short list of who to contact and what they may ask you, on paper or in your head.
+- CLM-9203 approved for Academy adults: Say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.
+- CLM-9203 approved for Academy adults: A short list of who to contact and what they may ask, on paper or in your head. A plan for yourself. Sharing it is up to you.
+- CLM-9203 approved for Academy adults: Have you seen a payment you don’t recognise, shared bank details, or think someone can get into your account? Stop here. If you’re afraid of someone who may be watching your accounts, open the help at the top of this page first. Otherwise, contact your bank or payment provider now, using the number on your card. You don’t have to wait until money has gone. Then report it. In England, Wales and Northern Ireland, use Report Fraud on 0300 123 2040. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going. In Scotland, call Police Scotland on 101.
+- CLM-9203 approved for Academy adults: Report suspected fraud in England and Wales. You can use it in Northern Ireland too. But there, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going. In Scotland, call Police Scotland on 101.
+- CLM-9203 approved for Academy adults: Picture an adult in Northern Ireland who sees a payment from this morning that they don’t recognise. On paper or in your head, use three labels: ‘bank or payment provider’, ‘reporting’ and ‘any other account affected’.
+- CLM-9203 approved for Academy adults: The bank or payment provider comes first, straight away. You don’t have to wait until you’re sure money has gone. Choose where you’d find a contact you trust: your usual app, the official website or the number on the back of your card. For any other account, choose that provider’s own recovery page.
+- CLM-9203 approved for Academy adults: Next, reporting. If anyone is in immediate danger or someone is threatening violence, call 999 now. In England, Wales and Northern Ireland, use Report Fraud on 0300 123 2040. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going. In Scotland, call Police Scotland on 101. The payment in this story was this morning, so this adult calls 101.
+- CLM-9203 approved for Academy adults: Point to the line that fits this story: Northern Ireland, in the last 24 hours, so 101.
+- CLM-9203 approved for Academy adults: Say ‘when it happened’ and ‘how it was paid’. Leave out real details. Then go to the next step.
+- CLM-9203 approved for Academy adults: Read the list on your own, or go over it in your head.
+- CLM-9203 approved for Academy adults: Make a plan for yourself: “If I see a payment I don’t recognise, then I contact my bank straight away, using the number on my card.” Say it, write it or keep it in your head. You don’t have to tell anyone.
+- CLM-9204 approved for Academy adults: Make a card or a spoken plan: what to check, where to turn if your usual helper is away, and when to look at it again.
+- CLM-9204 approved for Academy adults: Take your time. Ask “What would I look at next?” You can use paper, talk it through or stop. Stop if it feels like a real situation, or if anyone is upset.
+- CLM-9204 approved for Academy adults: Without naming anyone, which backup would you try first?
+- CLM-9204 approved for Academy adults: A one-page card, or a plan you can say: what to check first, what to do if your usual helper is away, and when to look again. And a plan you can keep to yourself.
+- CLM-9204 approved for Academy adults: Under Pause, write ‘Stop before replying or paying’. Under Check, write ‘Use the company’s usual app, or a number on a bill I already have’. If you help someone else with their phone, you can add a promise, such as ‘I’ll ask before looking at your screen’.
+- CLM-9204 approved for Academy adults: Say or think each line. If you’re making the card with another adult, let them choose their own words.
+- CLM-9204 approved for Academy adults: Under If the usual helper is away, write ‘The company’s own help’. If you have someone else you trust, add ‘someone else I trust’, without their name. Now imagine your usual phone is missing. Which could you still use?
+- CLM-9204 approved for Academy adults: Point to the one you’d try first, or just think of it.
+- CLM-9204 approved for Academy adults: Choose a later date to read the card again. You can do that alone or with someone else. You can change the words, keep the card or throw it away.
+- CLM-9204 approved for Academy adults: Make a plan for yourself: “If my usual helper is away, then I use the card and the company’s own help”. Say it, write it or keep it in your head. You don’t have to tell anyone.
+- CLM-9205 approved for Academy adults: Make a short note: who the project is for, what to leave out and who handles replies.
+- CLM-9205 approved for Academy adults: Take your time. Ask “What would I look at next?” You can use paper, talk it through or stop. Stop if it feels like a real situation, or if anyone is upset.
+- CLM-9205 approved for Academy adults: A short note about the made-up video: what it shows, who it’s for, what you left out, what happens with comments and where you’d report a copycat. And a plan you can keep to yourself.
+- CLM-9205 approved for Academy adults: Stop and keep the project offline if you’re not sure who could see it, what to leave out or who’ll check the comments. Don’t use a real account or a real project here.
+- CLM-9205 approved for Academy adults: YouTube video privacy: who can watch private, unlisted and public videos.
+- CLM-9205 approved for Academy adults: YouTube comment settings: how to turn comments off, or hold them all for checking.
+- CLM-9205 approved for Academy adults: Impersonation on YouTube: what to do if a channel pretends to be yours.
+- CLM-9205 approved for Academy adults: Choose who can watch: nobody yet (keep it offline), only people you invite, anyone with the link, or everyone. On YouTube, anyone with an unlisted link can watch the video and pass the link on. Then check the picture, sound, caption, profile and file details for anything viewers don’t need.
+- CLM-9205 approved for Academy adults: Decide what to do about comments. You could turn them off, or hold all of them until you or someone you choose has checked them. If nobody has time to check, keep them off. If a channel pretends to be yours, you can report it to YouTube. The link is at the end of this page.
+- CLM-9205 approved for Academy adults: Keep the project offline, so there are no comments to check. For a copycat channel, the answer is ‘Report it to YouTube’.
+- CLM-9205 approved for Academy adults: Look back at your note. Does it say who the video is for, who can watch, what you left out and what happens with comments? If you’re still not sure who could see it, write ‘Stays offline for now’.
+- CLM-9205 approved for Academy adults: Say, point to or think of four things: who it’s for, who can watch, what you left out, and what you’d do about comments or a copycat.
+- CLM-9205 approved for Academy adults: Make a plan for yourself: “If I want to share a project, then I first choose who can see it and take out what they don’t need”. Say it, write it or keep it in your head. You don’t have to tell anyone.
+- CLM-9206 approved for Academy adults: Plan how you’d check a job offer, and decide what would make you stop.
+- CLM-9206 approved for Academy adults: Take your time. Ask “What would I look at next?” You can use paper, talk it through or stop. If this is happening to you for real, stop practising and go to “When to stop” below.
+- CLM-9206 approved for Academy adults: What did they want first, and what did they ask for later?
+- CLM-9206 approved for Academy adults: Where could someone get help if this happened to them?
+- CLM-9206 approved for Academy adults: A plan for checking a job offer: where you’d look, two questions to ask and what would make you stop. And a plan you can keep to yourself.
+- CLM-9206 approved for Academy adults: Use only the made-up offer. Leave out real messages, screenshots, bank details and job application details. Keep any paper notes where other people can’t see them.
+- CLM-9206 approved for Academy adults: Report Fraud’s guidance on job scams. In immediate danger, call 999 first. If you’ve shared bank details, or money has gone out or come in, call your bank now on the number on your card. Don’t send any of the money on. Then report it: “When to stop” above says where, for each part of the UK.
+- CLM-9206 approved for Academy adults: Use this made-up offer: a job editing a catalogue. First they ask for two sample captions. Later they ask you to pay a fee. What did they want first? What did they want later?
+- CLM-9206 approved for Academy adults: Say it or think it: “They asked for editing, then asked me to pay.”
+- CLM-9206 approved for Academy adults: Find the employer yourself, without using a link or number in the message. Plan two questions to ask them: do you know this recruiter, and is this job real? Even if the answers sound right, don’t pay to get the job.
+- CLM-9206 approved for Academy adults: Use these made-up labels: ‘company’s own jobs page’ and ‘company’s main phone number’. You don’t need to search for anything.
+- CLM-9206 approved for Academy adults: Choose what would make you stop. Stop if they ask you to pay a fee, buy something first, cash a cheque, pass on money or let anyone use your bank account. You don’t have to reply or explain. You can ask someone you trust for help. You don’t need to say who.
+- CLM-9206 approved for Academy adults: Say it or think it: “I’ll stop until I’ve checked the employer myself. I won’t pay, and I won’t move money for anyone.”
+- CLM-9206 approved for Academy adults: Your plan is ready when you know how you’d check and what would make you stop. If you can’t confirm the offer, don’t go ahead. One check that looks fine doesn’t prove the job is real.
+- CLM-9206 approved for Academy adults: Make a plan for yourself: “If a job asks me for money or the use of my bank account, then I stop, and I don’t pay or move any money”. Say it, write it or keep it in your head. You don’t have to tell anyone.
+- CLM-9207 approved for Academy adults: Look at what a made-up AI account keeps. Choose one thing to look into, and notice what you still don’t know.
+- CLM-9207 approved for Academy adults: Take your time. Ask “What would I look at next?” You can use paper, talk it through or stop. Stop if it feels like a real situation, or if anyone is upset.
+- CLM-9207 approved for Academy adults: Which item was hardest to work out?
+- CLM-9207 approved for Academy adults: What still needs checking?
+- CLM-9207 approved for Academy adults: A short list of what the made-up account keeps, one thing to look into and one thing you still don’t know. And a plan you can keep to yourself.
+- CLM-9207 approved for Academy adults: Stop if work, school or someone else manages the account, if the instructions don’t match what you see, or if a change could delete something you need. This is only a plan. Nothing has to change today.
+- CLM-9207 approved for Academy adults: Data controls in ChatGPT: chat history, and whether chats are used for training. These six pages are for adults looking at their own ChatGPT account.
+- CLM-9207 approved for Academy adults: Memory in ChatGPT: what it has saved about you.
+- CLM-9207 approved for Academy adults: How long ChatGPT keeps chats and files.
+- CLM-9207 approved for Academy adults: Custom instructions in ChatGPT.
+- CLM-9207 approved for Academy adults: Shared links in ChatGPT: links you’ve made to a conversation.
+- CLM-9207 approved for Academy adults: Connected apps in ChatGPT: how to check or disconnect them.
+- CLM-9207 approved for Academy adults: Choose two things to practise with, such as the archived chat and the connected app. You can do the others later.
+- CLM-9207 approved for Academy adults: Take one at a time. You can leave any of them as ‘unknown’.
+- CLM-9207 approved for Academy adults: Choose one thing you might want to change, such as stopping the connected app from getting anything new. Find the help link for it at the end of this page. Then name one thing that change might not touch, such as old chats. This is only a plan, so don’t change anything.
+- CLM-9207 approved for Academy adults: Use the connected app. Its help link starts with ‘Connected apps’. The old conversation needs its own check.
+- CLM-9207 approved for Academy adults: You can stop here. If you ever look at your own account, do it in private, on a device only you control. Work and school accounts can be different, so check which kind you have first. Keep what you plan to change separate from what you’ve seen change. Stop if a change could put you at risk or let someone know.
+- CLM-9207 approved for Academy adults: Make a plan for yourself: “If I want to change what an AI service keeps, then I check its official help page for that setting first”. Say it, write it or keep it in your head. You don’t have to tell anyone.
+- CLM-9208 approved for Academy adults: Use a made-up phone, email and spare device to see what could lock you out.
+- CLM-9208 approved for Academy adults: Draw which ways back into an account depend on each other. Then choose one thing to check.
+- CLM-9208 approved for Academy adults: Take your time. Ask “What would I look at next?” You can use paper, talk it through or stop. Stop if it feels like a real situation, or if anyone is upset.
+- CLM-9208 approved for Academy adults: What could the person in the example check next?
+- CLM-9208 approved for Academy adults: A simple drawing of the made-up phone, email and spare device, one thing to check and one thing you don’t know. And a plan you can keep to yourself.
+- CLM-9208 approved for Academy adults: Stop before you type a password or code, change how you sign in, or sign out. Keep to the made-up example. If someone may be watching your account, get advice from a device they can’t check before you change anything. A change can alert them.
+- CLM-9208 approved for Academy adults: You can do this without writing anything down. If you draw the example, use only the words phone, email and spare device. Don’t draw your own ways back in. Leave out passwords, codes, phone numbers, account names and addresses.
+- CLM-9208 approved for Academy adults: Use a made-up phone, recovery email and spare device. In this example, replacing the phone needs a code from the recovery email, and opening that email needs approval on the phone. Nobody has checked the spare device yet.
+- CLM-9208 approved for Academy adults: Draw an arrow from the phone to the email it needs. Draw another from the email back to the phone. Now imagine the phone is missing. Can you still open the email? What don’t you know?
+- CLM-9208 approved for Academy adults: Say or think the two links. Which one sends you back to the start?
+- CLM-9208 approved for Academy adults: Choose one thing to check. For example: ‘Does the spare device work without the phone or the email? What does the company’s own help page say?’
+- CLM-9208 approved for Academy adults: If that isn’t clear, choose ‘Find the company’s own help page’ and leave the spare device as ‘not checked’.
+- CLM-9208 approved for Academy adults: Remember that one thing to check. Leave your real sign-in methods alone. A drawing can’t prove you’d get back in, or how long it would take.
+- CLM-9208 approved for Academy adults: Make a plan for yourself: “If I can’t get in, then I use a way back in that I’ve checked myself, or the company’s official help”. Say it, write it or keep it in your head. You don’t have to tell anyone.
+- CLM-9209 approved for Academy adults: Take your time. Ask “What would I look at next?” You can use paper, talk it through or stop. Stop if it feels like a real situation, or if anyone is upset.
+- CLM-9209 approved for Academy adults: A copy without the private part, and a note of what you checked and what you didn’t. If you used words only, two descriptions and a note that no files were checked. And a plan you can keep to yourself.
+- CLM-9209 approved for Academy adults: In an offline image editor, make a white canvas with a circle on the left and the fictional label ‘Practice Room, 6 pm’ on the right. Save it as ‘practice-original.png’ in a folder that doesn’t copy itself to the cloud. If you’re not sure, do it the other way.
+- CLM-9209 approved for Academy adults: Write it or think it: ‘Original: a circle on the left. Practice Room, 6 pm, on the right.’ You don’t need an image editor.
+- CLM-9209 approved for Academy adults: Write it or think it: ‘Copy: a circle only.’ Keep both descriptions. Add ‘Words only. No files or location details checked.’
+- CLM-9209 approved for Academy adults: Compare your two descriptions. What is missing from the copy? You can then skip step 4, because it’s about files.
+- CLM-9209 approved for Academy adults: Note whether you opened both files again and what you saw. If your editor can show the copy’s location details offline, note only ‘location there’, ‘no location’ or ‘not checked’. Never copy a location into your notes. This doesn’t check everything a file can hold.
+- CLM-9209 approved for Academy adults: Make a plan for yourself: “If I share a picture, then I check the copy I’m sending, not just the original”. Say it, write it or keep it in your head. You don’t have to tell anyone.
+- CLM-9210 approved for Academy adults: Make a card for a made-up album or worksheet, and plan one thing to check.
+- CLM-9210 approved for Academy adults: Decide who should be able to open a made-up album or worksheet, who else might, and what to check.
+- CLM-9210 approved for Academy adults: Take your time. Ask “What would I look at next?” You can use paper, talk it through or stop. Stop if it feels like a real situation, or if anyone is upset.
+- CLM-9210 approved for Academy adults: Who did you want to open it?
+- CLM-9210 approved for Academy adults: What could happen if someone forwards the link?
+- CLM-9210 approved for Academy adults: A card for one made-up album or worksheet: why you’re sharing it, who should open it, who else might and what to check. And a plan you can keep to yourself.
+- CLM-9210 approved for Academy adults: Use made-up viewers only. Don’t invite or remove anyone, upload anything, or use a real link or anyone’s real details.
+- CLM-9210 approved for Academy adults: Google Photos albums: who can open a shared album, and how to turn its link off.
+- CLM-9210 approved for Academy adults: Google Drive files: who can open a file, and who can share it with others.
+- CLM-9210 approved for Academy adults: Choose the made-up ‘Project album’ or ‘Practice worksheet’. Why are you sharing it? Who should be able to open it? Use a made-up name, such as Viewer A.
+- CLM-9210 approved for Academy adults: Choose a setting: everyone, anyone with the link, or only people you invite. What do you think happens if someone forwards the link? Now check your answer. With ‘anyone with the link’, the next person can open it too. With ‘only people you invite’, the link alone shouldn’t open it for anyone else. But the people you invite may be able to invite others, or keep a copy. If you’re not sure, don’t share it yet.
+- CLM-9210 approved for Academy adults: Note one or two things to check later. For example: ‘Is Viewer A the only person invited? Is a link switched on?’ Don’t invite anyone or change anything now.
+- CLM-9210 approved for Academy adults: If you’re not sure who could open it, write or think ‘Not sure yet’. The help links at the end explain the settings. You don’t need to sign in.
+- CLM-9210 approved for Academy adults: Make a plan for yourself: “If I share an album, then I check who can open it and whether a link is on before I send it”. Say it, write it or keep it in your head. You don’t have to tell anyone.
+- CLM-9211 approved for Academy adults: Work out what you’d really pay, what’s left over and what you still don’t know.
+- CLM-9211 approved for Academy adults: Take your time. Ask “What would I look at next?” You can use paper, talk it through or stop. Stop if it feels like a real situation, or if anyone is upset.
+- CLM-9211 approved for Academy adults: A short sum showing what you’d pay, what’s left over or how long it covers, and what you still don’t know. And a plan you can keep to yourself.
+- CLM-9211 approved for Academy adults: Stop when you have the total, or when you can see what’s missing. You don’t have to write anything down. You aren’t choosing whether to buy, and not buying is always a fine answer.
+- CLM-9211 approved for Academy adults: For coins: how many more do you need? Compare the packs. What does each cost, and how many coins would be left? For the monthly payments: add the £2 setup fee to the four payments of £5. What does that total cover?
+- CLM-9211 approved for Academy adults: Check your answer. You need 300 more coins. The £3 pack leaves none. The £6.50 pack leaves 400. So £3 is the least you’d pay for this item now. Four payments of £5 make £20, and the £2 setup fee makes it £22. That covers four months. We don’t know what happens after that.
+- CLM-9211 approved for Academy adults: Make a plan for yourself: “If a shop shows a clock or a ‘last chance’, then I work out the full price in pounds before I decide”. Say it, write it or keep it in your head. You don’t have to tell anyone.
+- CLM-9212 approved for Academy adults: See who bills you, and what to find out before the trial ends.
+- CLM-9212 approved for Academy adults: Work out what you’d need to check before a free trial ends.
+- CLM-9212 approved for Academy adults: Take your time. Ask “What would I look at next?” You can use paper, talk it through or stop. Stop if it feels like a real situation, or if anyone is upset.
+- CLM-9212 approved for Academy adults: Who bills the trial?
+- CLM-9212 approved for Academy adults: What do you still need to find out?
+- CLM-9212 approved for Academy adults: A note of who bills you, which dates you still need to find, and a reminder if you want one. And a plan you can keep to yourself.
+- CLM-9212 approved for Academy adults: Google Play: how to see or cancel a subscription.
+- CLM-9212 approved for Academy adults: Apple: how to see or cancel a subscription. If you don’t want a trial to renew, Apple says to cancel at least 24 hours before it ends.
+- CLM-9212 approved for Academy adults: Use the made-up ‘Drawing trial’. Its receipt says Google Play and gives no renewal date. So your first job is to find the date you’d start paying and the last day you can cancel.
+- CLM-9212 approved for Academy adults: Who bills you? In this example, the receipt says Google Play, so that’s where you’d check. For a real trial, look at your own receipt. If it doesn’t say, leave it as ‘not sure yet’ and find out soon. To stop a trial, you have to cancel with whoever bills you, then check that it says cancelled. Deleting an app may not cancel it.
+- CLM-9212 approved for Academy adults: The example gives no date, so you can’t pick a good reminder day yet. With a real trial, find the last day to cancel first. If you’d like a reminder, choose a day well before that. Keep the label general, such as ‘Review renewal’. A reminder doesn’t cancel anything.
+- CLM-9212 approved for Academy adults: You don’t need a reminder. For a real trial, you can check the dates on the day you start.
+- CLM-9212 approved for Academy adults: Make a plan for yourself: “If I start a free trial, then I check that day who bills me, when I’d start paying and the last day to cancel”. Say it, write it or keep it in your head. You don’t have to tell anyone.
+- CLM-9213 approved for Academy adults: Use two made-up cards to work out what the next person could see, and what you still don’t know.
+- CLM-9213 approved for Academy adults: Take your time. Ask “What would I look at next?” You can use paper, talk it through or stop. Stop if it feels like a real situation, or if anyone is upset.
+- CLM-9213 approved for Academy adults: Which two things did the second card show you?
+- CLM-9213 approved for Academy adults: Which two things still need checking?
+- CLM-9213 approved for Academy adults: A short routine for handing over a device, and a note of what the cards showed and what they didn’t. And a plan you can keep to yourself.
+- CLM-9213 approved for Academy adults: Stop if a real account, file or message appears. Don’t read it. Go back to the cards. If you’re afraid of someone who uses the device, get advice first, from a device they can’t check. This practice can’t tell you what has been removed from a real device.
+- CLM-9213 approved for Academy adults: Plan how the first person on the card would finish. They save their drawing, close their own tab, then sign out or switch user. Who might still see the drawing file, or the reminder on the lock screen? This is only practice, so you don’t need a real device.
+- CLM-9213 approved for Academy adults: The cards leave two things unknown: the reminder and the downloaded file. How could you check your own before you hand over a device? If someone else’s private things ever appear, stop. Don’t open them, read on, copy them or pass them on.
+- CLM-9213 approved for Academy adults: Make a plan for yourself: “If I hand over a shared device, then I save my work first and sign out of my own account, or switch user”. Say it, write it or keep it in your head. You don’t have to tell anyone.
+- CLM-9214 approved for Academy adults: Take your time. Ask “What would I look at next?” You can use paper, talk it through or stop. Stop if it feels like a real situation, or if anyone is upset.
+- CLM-9214 approved for Academy adults: What will the helper do when asked?
+- CLM-9214 approved for Academy adults: A card with the activity, the step you still do together, the help they chose, how to stop, what to do about two problems and when to look again. And a plan you can keep to yourself.
+- CLM-9214 approved for Academy adults: Let the person trying the task choose the help they want: one step at a time, an example first, or someone nearby if they ask. Agree what the helper will do, such as wait to be asked, then help with one step. Before the first try, agree how to pause. They can say it, point or use a signal they choose. They can stop at any time, without giving a reason.
+- CLM-9214 approved for Academy adults: Practising alone? Plan both parts yourself. Think what help you’d want with the puzzle, and how you’d ask to stop.
+- CLM-9214 approved for Academy adults: Practise two problems. You can talk, act them out or think them through. If the finish button is confusing, use the help they chose. If something new asks for permission, pause and look at it together. Stopping is always a good answer.
+- CLM-9214 approved for Academy adults: Make a plan for yourself: “If they pause or want to stop, then I stop straight away and offer to do it together again”. Say it, write it or keep it in your head. You don’t have to tell anyone.

@@ -5,8 +5,11 @@ import { MemberFrame } from "../../../../../lib/member/ui";
 import { SessionPlayer } from "../../../../../components/course/SessionPlayer";
 import { SessionData, summaries } from "../../../../../components/course/SessionData";
 import { SomethingReal } from "../../../../../components/academy/SomethingReal";
+import { AdultHelp } from "../../../../../components/academy/AdultHelp";
+import { ChildHelp } from "../../../../../components/academy/ChildHelp";
 import { PaperActivity } from "../../../../../components/academy/PaperActivity";
 import { advancedCopy, advancedLibraryEnabled, findAdvancedSession, sessionRoute, sessionSteps } from "../../../../../lib/academy/advanced";
+import { academyOpens } from "../../../../../lib/academy/open.mjs";
 import styles from "../../../../../components/academy/academy.module.css";
 
 export const dynamic = "force-dynamic";
@@ -27,12 +30,12 @@ export default async function AdvancedSessionPage({ params }: { params: Promise<
   return <MemberFrame title={session.title}>
     <div className={styles.stack}>
       <p className={styles.small} style={{ margin: 0 }}><a href={`/library/advanced/${track.id}`}>{track.name}</a> · about {session.minutes} minutes, then a family action</p>
-      <p className={styles.small} style={{ margin: 0 }}>{advancedCopy.draft}</p>
+      {!academyOpens("/library/advanced") && <p className={styles.small} style={{ margin: 0 }}>{advancedCopy.draft}</p>}
       <p className={styles.lede}>{session.aim}</p>
+      {track.id === "teens" ? <ChildHelp /> : <AdultHelp child={family ? "script" : undefined} />}
       <section className={styles.glass} aria-labelledby="facilitator-title">
         <h2 id="facilitator-title" className={styles.h2}>Before you start</h2>
         <p style={{ margin: 0 }}>{session.facilitator}</p>
-        {family && <p className={styles.small} style={{ margin: "var(--kw-space-3) 0 0" }}><a href="#if-something-real">If a child tells you about something real</a></p>}
       </section>
       <div id="practice" tabIndex={-1} className={styles.noPrint}>
         <SessionData id="advanced-data" routes={[route]} />

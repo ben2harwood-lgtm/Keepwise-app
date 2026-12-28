@@ -1,0 +1,156 @@
+Reviewer: Claude Opus 5.6 reviewer OO
+Author: Claude writers, Academy thread
+Date: 2026-12-27
+
+- CLM-9101 approved for Academy 8-10: After this, you can stop when a box pops up in a game. You can say what it wants, and ask a grown-up you trust to check it.
+- CLM-9101 approved for Academy 8-10: Stop, and ask a grown-up you trust
+- CLM-9101 approved for Academy 8-10: Yes. You stopped first. Now there’s time to work out what the box wants.
+- CLM-9101 approved for Academy 8-10: Press the first little X you can see
+- CLM-9101 approved for Academy 8-10: You don’t want what’s in the box, and that’s fine. But it’s easy to press the wrong thing. If you’re not sure, leave the box alone and ask a grown-up you trust. What could you do before you press anything?
+- CLM-9101 approved for Academy 8-10: The rule: stop, say what the box wants, then ask a grown-up you trust to check it with you.
+- CLM-9101 approved for Academy 8-10: If you’ve already tapped or bought something, tell a grown-up you trust now. If they don’t help, tell a different one, like a teacher.
+- CLM-9101 approved for Academy 8-10: A friend can tell you if it’s fast. But the box wants money. Even if it’s your own money, who do you ask before you tap?
+- CLM-9101 approved for Academy 8-10: It’s a great scooter, and £4.99 can look small. It’s still real money. Even if it’s your own money, ask the grown-up who looks after buying before you tap.
+- CLM-9101 approved for Academy 8-10: Ask the grown-up who looks after buying
+- CLM-9101 approved for Academy 8-10: Yes. You spotted what the box wants: real money. The grown-up may say yes or no. You can also decide you don’t want it. Asking first is right every time.
+- CLM-9101 approved for Academy 8-10: Yes. You had agreed it, you opened the app store yourselves, and you checked the name. Those are good reasons to say yes. Go, penguins!
+- CLM-9101 approved for Academy 8-10: Yes. You can always wait, and you can ask again another day. If you do want it, you have good clues. You opened the app store yourselves, and you agreed this on Saturday.
+- CLM-9101 approved for Academy 8-10: You like your cousin, so it feels fine. The box says it’s from your cousin, but that doesn’t prove it. If you’ve already opened a box like this, tell a grown-up you trust now. What could you do before you tap?
+- CLM-9101 approved for Academy 8-10: That’s a good thing to check. Ask your cousin a way you already know, like on the phone, and not through the box. The box may still want something from you. How could you find out what?
+- CLM-9101 approved for Academy 8-10: Leave it alone, and ask a grown-up you trust before you tap
+- CLM-9101 approved for Academy 8-10: Yes. You stopped, and you’ll ask first. The gift can wait, even for a very long song. The answer may be yes or no. If you’ve already opened a box like this, tell a grown-up you trust now.
+- CLM-9101 approved for Academy 8-10: What do you do when a box pops up? Say it, point to it or think it. Then finish this: “If a box pops up in my game, then I ...”
+- CLM-9101 approved for Academy 8-10: Example: “If a box pops up in my game, then I stop, say what it wants, and ask a grown-up I trust to check it with me.”
+- CLM-9101 approved for Academy 8-10: What to do next
+- CLM-9101 approved for Academy 8-10: Come back in a week and try the penguin game again. Your practice answers aren’t saved.
+- CLM-9101 approved for Academy 8-10: Your mission: check the penguin shop, and find out which purchases need a grown-up’s OK. Find the steps under “Mission” on this page.
+- CLM-9101 approved for Academy 8-10: Check which purchases need a grown-up’s OK
+- CLM-9101 approved for Academy 8-10: Start with the made-up penguin shop. A button says: “Golden scooter, only £4.99. Buy now!” What does it want? What would you do? Say it, point to it or think it. You can stop here if you like.
+- CLM-9101 approved for Academy 8-10: For the grown-up, only if you’d like to check for real: do this by yourself, on your own device. Look for the setting that asks you to approve what your child buys. Apple calls it Ask to Buy. In Google’s Family Link, look for Purchases & download approvals. Stop if a change could put anyone at risk.
+- CLM-9101 approved for Academy 8-10: For the grown-up: check what the setting covers, and who gets the requests. It won’t cover every way of paying. Google’s one only covers buying through Google Play’s own payment system. You don’t need to buy anything to check.
+- CLM-9101 approved for Academy 8-10: For Apple devices: open the Screen Time guide
+- CLM-9101 approved for Academy 8-10: Grown-up: if they pick a tricky one, say “That one is tempting. What does the box want?” If they tell you they once tapped something, say “Thank you for telling me. You did the right thing.” Stop there. Check what happened by yourself, in the official app or website and not through the box. If money or bank details may be at risk, whoever the account belongs to should call the bank now, using the number on their card. If something was bought by mistake, look for the app store’s own refund page.
+- CLM-9102 approved for Academy 8-10: After this, you can find clues in a photo and in its words. Then you can choose if anyone sees it, with help from a grown-up you trust.
+- CLM-9102 approved for Academy 8-10: Imagine a photo. Kit is made up. Kit is standing by their own front door in school uniform, holding a cake shaped like a hedgehog. You can read the school badge. You can read the big number 14 on the door too. What could a stranger work out?
+- CLM-9102 approved for Academy 8-10: Yes, the badge can tell them that. There’s one more clue in the story. What was on the door?
+- CLM-9102 approved for Academy 8-10: The hedgehog does grab your eye first! Now think about the rest of the story. What was on Kit’s uniform? What was on the door?
+- CLM-9102 approved for Academy 8-10: Kit’s school, and Kit’s door number
+- CLM-9102 approved for Academy 8-10: Yes. You thought about more than the cake and found both clues. One clue is small. Two clues together tell people more.
+- CLM-9102 approved for Academy 8-10: The rule: look for clues, ask everyone in the photo, then choose if you share it at all. If anyone says no, isn’t sure or doesn’t answer, don’t share it. For children, a parent or carer needs to say yes too.
+- CLM-9102 approved for Academy 8-10: If someone has already shared a photo of you and you don’t like it, tell a grown-up you trust now. A teacher is fine too.
+- CLM-9102 approved for Academy 8-10: Anyone who gets a photo can pass it on. A photo can also have the place saved inside it. A grown-up you trust can help you check.
+- CLM-9102 approved for Academy 8-10: Kit’s grandad loves hedgehogs. He would love to see that cake. Kit thinks it might be nice to send him a photo. Kit’s parent says that’s fine. What could Kit do?
+- CLM-9102 approved for Academy 8-10: Take a new photo by a plain wall with no badge, and send it just to Grandad
+- CLM-9102 approved for Academy 8-10: Yes. No badge and no door number. Kit wanted to send it, and Kit’s parent said yes. They can check there’s no place saved in the photo, and ask Grandad not to pass it on.
+- CLM-9102 approved for Academy 8-10: Grandad might find it. So might lots of people Kit doesn’t know. Kit doesn’t have to post anything. What could Kit do instead?
+- CLM-9102 approved for Academy 8-10: Yes. Nobody has to send a photo, and Kit can change their mind. Kit could tell Grandad all about the hedgehog instead.
+- CLM-9102 approved for Academy 8-10: You checked for a badge and a number. Now think about the words. What do they tell people?
+- CLM-9102 approved for Academy 8-10: Yes. The clue was in the words this time. Grown-ups can miss clues too. Kit can also say, “Please don’t post it.” That’s fine too.
+- CLM-9102 approved for Academy 8-10: It is a great photo, and Sam is a good friend. You can still say no to a friend. What does the wall tell those 30 people? If a photo like this has already been sent, tell a grown-up you trust now.
+- CLM-9102 approved for Academy 8-10: Good spotting. That hides the words on the wall. The photo still goes to 30 people, and any of them could pass it on. You can say no, even to a friend. What could you say to Sam?
+- CLM-9102 approved for Academy 8-10: Say, “Please don’t send it,” and ask a grown-up you trust to help
+- CLM-9102 approved for Academy 8-10: Yes. You get a say about photos of you. “No” is enough, and so is “I’m not sure”. You can change your mind too. If a photo like this has already been sent, tell a grown-up you trust now.
+- CLM-9102 approved for Academy 8-10: What were the two clues in the story of Kit’s first photo? Say it, point to it or think it. Then finish this: “If we want to share a photo, then first I ...”
+- CLM-9102 approved for Academy 8-10: Example: “If we want to share a photo, then first I look for clues and ask everyone in it. If anyone says no or isn’t sure, we don’t share it.”
+- CLM-9102 approved for Academy 8-10: What to do next
+- CLM-9102 approved for Academy 8-10: Come back in a week and be a detective with one new made-up photo. Your practice answers aren’t saved.
+- CLM-9102 approved for Academy 8-10: Your mission: make up three photos and find the clues. Find the steps under “Mission” on this page.
+- CLM-9102 approved for Academy 8-10: On that day, make up three photos, or draw them. One could be a dog in a garden. Nobody needs to open a real photo. If the grown-up would like to use real ones, they pick three ordinary pictures by themselves first.
+- CLM-9102 approved for Academy 8-10: Agree that everyone asks before they share a photo of you. You can say no, and you can change your mind.
+- CLM-9102 approved for Academy 8-10: Agree one if-then: “If we want to share a photo, then we check for clues and ask everyone in it first.”
+- CLM-9102 approved for Academy 8-10: Everyone should ask before they share a photo of you. What could you say if you don’t want them to?
+- CLM-9102 approved for Academy 8-10: Grown-up: if they miss a clue, say “Good thinking. What do the words say?” If they don’t like a photo you have shared, say “Thank you for telling me. I’ll stop sharing it, and take down what I can now.” Do it now. Don’t promise that every copy is gone. If it shows something private or could put anyone at risk, get help with that now. They can stop and rest while you do it.
+- CLM-9103 approved for Academy 8-10: After this, you can say no when anyone asks for your password. Then you can tell a grown-up you trust what happened.
+- CLM-9103 approved for Academy 8-10: Jo sounds kind, and sharing crisps is great. A password is different. Once someone knows it, they know it. If you’ve already told someone yours, tell a grown-up you trust now. How could Jo help without it?
+- CLM-9103 approved for Academy 8-10: “I’ll ask a grown-up I trust first”
+- CLM-9103 approved for Academy 8-10: Yes. You didn’t give it away, and asking for help is always right. You can also say no straight away, all by yourself.
+- CLM-9103 approved for Academy 8-10: Yes. You kept your password private, and you still asked Jo for help. Saying no is fine, even if a friend gets cross.
+- CLM-9103 approved for Academy 8-10: A password is a bit like a door key. You use it to get in to your games and your things.
+- CLM-9103 approved for Academy 8-10: The rule: your password is private, even from friends. You don’t have to tell it to anyone who asks. A grown-up you trust can help you sign in or get back in.
+- CLM-9103 approved for Academy 8-10: If you’ve already told someone your password, tell a grown-up you trust now. A teacher is fine too.
+- CLM-9103 approved for Academy 8-10: Did a parent or carer set up your account? They may look after the sign-in. That’s fine.
+- CLM-9103 approved for Academy 8-10: You’re in the library with a new tablet. A grown-up you trust put your game on it from the tablet’s own app store. You open the game together, and it shows its usual sign-in page. The page asks for your password. What do you do?
+- CLM-9103 approved for Academy 8-10: Check the page together, then type it in where nobody can see
+- CLM-9103 approved for Academy 8-10: Yes. You opened the game yourselves and checked it together. That’s the place to sign in. A message or a chat is not. If you’re ever unsure, you can wait.
+- CLM-9103 approved for Academy 8-10: Yes. You can always wait. If you do want to sign in, use the game’s own sign-in page, never a message or a chat.
+- CLM-9103 approved for Academy 8-10: Other people would hear it, even the man asleep by the maps. How could you put it in quietly?
+- CLM-9103 approved for Academy 8-10: Your grown-up is outside with the bins. You’re playing an online game with a friend. A player called GAME TEAM asks for your password in the chat. They say you need to do it to keep your account. What do you do? If this has really happened and you typed it in, tell a grown-up you trust now.
+- CLM-9103 approved for Academy 8-10: It’s good to ask someone. Your friend may not know, though. A grown-up you trust can help you. What could you do with the chat until then?
+- CLM-9103 approved for Academy 8-10: Type nothing, and tell a grown-up you trust
+- CLM-9103 approved for Academy 8-10: Yes. A name doesn’t prove who someone is. Never put a password in a chat. If you already have, tell a grown-up you trust now. They can help you change it.
+- CLM-9103 approved for Academy 8-10: That sounds urgent, but you can leave it. A name doesn’t prove who someone is. If you’ve already typed your password, tell a grown-up you trust now. What could you do instead of typing it?
+- CLM-9103 approved for Academy 8-10: Wanting to be fair is kind. But Jo telling you doesn’t mean you have to swap. If you’ve already told a friend yours, tell a grown-up you trust now. What could you say that is kind and still a no?
+- CLM-9103 approved for Academy 8-10: Yes. Saying no was the big bit, and ducks are always a good subject. Don’t use Jo’s password. Tell a grown-up you trust now too, so Jo can get help to change it.
+- CLM-9103 approved for Academy 8-10: Say, “No, it’s private,” and tell a grown-up you trust now
+- CLM-9103 approved for Academy 8-10: Yes. You said no, and you got help. Don’t use Jo’s password or tell it to other children. A grown-up can help Jo change it. Then you can both go back to the duck.
+- CLM-9103 approved for Academy 8-10: Grown-up, pretend to be a friend who wants a password. Use a silly voice. Child, say no in your own words. Never use a real password. Say it, point to it or think it. Then finish this: “If anyone asks for my password, then I ...” Think of a grown-up you trust. You can keep their name to yourself.
+- CLM-9103 approved for Academy 8-10: Example: “If anyone asks for my password, then I say ‘No thanks, it’s private,’ and I tell a grown-up I trust.”
+- CLM-9103 approved for Academy 8-10: What to do next
+- CLM-9103 approved for Academy 8-10: Without scrolling up, can you say what you do if someone asks for your password?
+- CLM-9103 approved for Academy 8-10: Come back in a week and try the silly voice again. Your practice answers aren’t saved.
+- CLM-9103 approved for Academy 8-10: Your mission: work out what to do if you can’t get in to a made-up account. Find the steps under “Mission” on this page.
+- CLM-9103 approved for Academy 8-10: What to do if you can’t get in
+- CLM-9103 approved for Academy 8-10: Does someone else know one of your real passwords? Tell a grown-up you trust now. Don’t wait for this mission. They can help you change it. Telling is the right thing to do.
+- CLM-9103 approved for Academy 8-10: Pick a grown-up you trust, and pick a day this week.
+- CLM-9103 approved for Academy 8-10: On that day, make up an account for a game about ducks. You’ve forgotten the password. What could you do? One good answer: ask a grown-up you trust, and look at the game’s own help page together.
+- CLM-9103 approved for Academy 8-10: You don’t need to open a real account, make a list or say a password. If someone keeps asking for yours, tell a different grown-up you trust, like a teacher.
+- CLM-9103 approved for Academy 8-10: Agree one if-then: “If anyone asks for my password, then I say no and tell a grown-up I trust.”
+- CLM-9104 approved for Academy 8-10: If a video scares or upsets you, turn it off and tell a grown-up you trust now. A teacher is fine too.
+- CLM-9104 approved for Academy 8-10: You wanted to stop, and that’s good. The show will carry on without you, though. You can turn it off. If a video scares you, tell a grown-up you trust now. Which button would help?
+- CLM-9104 approved for Academy 8-10: Why does it help to pick a stopping point first? Choose one for next time. Say it, point to it or think it. Then finish this: “If a new video starts by itself, then I ...”
+- CLM-9104 approved for Academy 8-10: What to do next
+- CLM-9104 approved for Academy 8-10: Come back in a week and say which stopping point was easiest to keep. Your practice answers aren’t saved.
+- CLM-9104 approved for Academy 8-10: Your mission: agree your stopping point, and see if autoplay can be switched off. Find the steps under “Mission” on this page.
+- CLM-9104 approved for Academy 8-10: Agree your stopping point
+- CLM-9104 approved for Academy 8-10: On that day, practise with the hamster story. Your two videos are over and a third one starts. What would you do? Say it, point to it or think it.
+- CLM-9104 approved for Academy 8-10: Choose your stopping point for next time. Say it, draw it or write it down.
+- CLM-9105 approved for Academy 8-10: After this, you can do two things when game chat turns unkind: stop replying, and tell a grown-up you trust. You can also be kind to someone it happens to.
+- CLM-9105 approved for Academy 8-10: This story has an unkind message in it. You can skip it. You’re building a castle in a made-up block game. It looks a bit like a shoe, but you like it. Then another player types this. What do you do?
+- CLM-9105 approved for Academy 8-10: that castle looks silly. I don’t want to play with you
+- CLM-9105 approved for Academy 8-10: It’s normal to feel angry. But then they may type something back, and it goes on. How could you stop the chat and get help?
+- CLM-9105 approved for Academy 8-10: Leave the chat, and try to sort it out all by yourself
+- CLM-9105 approved for Academy 8-10: Leaving the chat was a strong first move. It can still hurt, and you don’t have to handle it alone. Think of a grown-up you trust. You can keep their name to yourself. What could you tell them?
+- CLM-9105 approved for Academy 8-10: Stop replying, and tell a grown-up you trust
+- CLM-9105 approved for Academy 8-10: Yes. That’s two good moves. The words were not your fault, and you don’t have to fix it alone. If the first grown-up doesn’t help, tell a different one, like a teacher.
+- CLM-9105 approved for Academy 8-10: You did two things. You stopped replying, and you told a grown-up you trust.
+- CLM-9105 approved for Academy 8-10: If that grown-up doesn’t help, or you’re afraid of them, tell a different one you trust, like a teacher.
+- CLM-9105 approved for Academy 8-10: That’s a kind idea. Mo may not know why you did it, though. What else could help put the words right?
+- CLM-9105 approved for Academy 8-10: Tell a grown-up you trust, and say sorry if you see Mo in the game again
+- CLM-9105 approved for Academy 8-10: Yes. You owned up, and that takes courage. A grown-up can help you find the words. You don’t need to go looking for Mo. If Mo doesn’t want to talk, give Mo some space.
+- CLM-9105 approved for Academy 8-10: Next day, you’re playing with Finn from school. Another player tells Finn to leave the game. Then they tell you to leave too. They aren’t kind about it. Your grown-up is at work till six. What do you do?
+- CLM-9105 approved for Academy 8-10: Leave the game, and check that Finn is OK
+- CLM-9105 approved for Academy 8-10: Yes. Leaving is a good way to stop it, and you were kind to Finn. Now tell a grown-up you trust too. You don’t have to wait till six.
+- CLM-9105 approved for Academy 8-10: Don’t reply. Leave the chat, and tell a grown-up you trust now
+- CLM-9105 approved for Academy 8-10: Yes. You don’t have to wait till six. You could tell a teacher, or another grown-up you trust. You can be kind to Finn too, away from the other player.
+- CLM-9105 approved for Academy 8-10: What are the two things to do when chat turns unkind? Say it, point to it or think it. Then finish this: “If someone is unkind in a game, then I ...” Think of a grown-up you trust. You can keep their name to yourself.
+- CLM-9105 approved for Academy 8-10: Example: “If someone is unkind in a game, then I stop replying and I tell a grown-up I trust, like my teacher.”
+- CLM-9105 approved for Academy 8-10: What to do next
+- CLM-9105 approved for Academy 8-10: Come back in a week and think of one kind thing to say to Finn. Your practice answers aren’t saved.
+- CLM-9105 approved for Academy 8-10: Your mission: think of two grown-ups you trust, and find out what a mute button does. Find the steps under “Mission” on this page.
+- CLM-9105 approved for Academy 8-10: What to do if chat turns unkind
+- CLM-9105 approved for Academy 8-10: Is someone being unkind to you now? Tell a grown-up you trust now. Don’t wait for this mission.
+- CLM-9105 approved for Academy 8-10: Think of two grown-ups you trust. One could be somewhere else, like school. You can keep their names to yourself.
+- CLM-9105 approved for Academy 8-10: Think of one kind thing to say to a friend who is sad about a game. You can say it, or just think it.
+- CLM-9105 approved for Academy 8-10: Agree one if-then: “If someone is unkind in a game, then I stop replying and tell a grown-up I trust.”
+- CLM-9106 approved for Academy 8-10: In a made-up game, you have a pet frog and no coins. The frog wants a hat. The hat costs 300 coins. This shop sells coins in bags of 100, and each bag costs £1. How much real money would you pay?
+- CLM-9106 approved for Academy 8-10: You turned coins into pounds. It can be hard to see the real price when it’s in coins, so it helps to say it in pounds.
+- CLM-9106 approved for Academy 8-10: The rule: say it in pounds, count what’s left over, then ask the grown-up who looks after buying. Ask even if it’s your own money. Not buying is always fine.
+- CLM-9106 approved for Academy 8-10: If you’ve already bought something without asking, tell a grown-up you trust now. If they don’t help, tell a different one, like a teacher.
+- CLM-9106 approved for Academy 8-10: Now the frog wants a skateboard from a different shop. It costs 600 coins. You have no coins. This shop only sells coins in bags of 500, and each bag costs £5. What would you pay, and what would be left over?
+- CLM-9106 approved for Academy 8-10: This is a new game with new coins. For weeks, you and a friend have wanted to play in its sea world. It costs 200 shells. Shells come in bags of 100, and each bag costs £2. You have no shells. You have birthday money. You and your grown-up agreed you could spend up to £5 on this, or nothing at all. What do you say to your grown-up?
+- CLM-9106 approved for Academy 8-10: “Let’s not get it.”
+- CLM-9106 approved for Academy 8-10: Yes. Not buying is always a fine answer, and you don’t need a reason. If you’d like to do the sum, two bags would cost £4.
+- CLM-9106 approved for Academy 8-10: “It’s £4 for two bags. I’d like it. What do you think?”
+- CLM-9106 approved for Academy 8-10: Yes. Two bags cost £4, and you’d use all 200 shells. That’s £1 under your limit. You did the sum, and you asked before you tapped. The grown-up can say yes or no. You can still change your mind.
+- CLM-9106 approved for Academy 8-10: Here’s a new shop. You have no coins. Bags of 100 coins cost £1 each. A sofa for a frog costs 200 coins. How much would you pay? Say it, point to it or think it. Then finish this: “If I want something in a game, then I ...”
+- CLM-9106 approved for Academy 8-10: You need two bags of 100 coins. They cost £2 altogether.
+- CLM-9106 approved for Academy 8-10: Example: “If I want something in a game, then I say it in pounds, count what’s left over, and ask before I tap.”
+- CLM-9106 approved for Academy 8-10: What to do next
+- CLM-9106 approved for Academy 8-10: Come back in a week and turn one more made-up price into pounds. Your practice answers aren’t saved.
+- CLM-9106 approved for Academy 8-10: Your mission: find the real price of one thing in a made-up shop. Find the steps under “Mission” on this page.
+- CLM-9106 approved for Academy 8-10: Pick a grown-up you trust, and pick a day this week.
+- CLM-9106 approved for Academy 8-10: On that day, make up a game shop. Draw it if you like. Say how many coins are in a bag, and what a bag costs. You don’t need to open a real game, and nobody buys anything.
+- CLM-9106 approved for Academy 8-10: Choose one thing from your shop. Work out how many bags you would need, what they cost, and what is left over.
+- CLM-9106 approved for Academy 8-10: Would it be worth it to you? “No” is a fine answer. If you’d both like to, agree how much you can spend in games each month. It can be nothing.
+- CLM-9106 approved for Academy 8-10: Agree one if-then: “If I want something in a game, then I say it in pounds and ask before I tap.”
+- CLM-9106 approved for Academy 8-10: What might make something in a game worth buying, or worth leaving?

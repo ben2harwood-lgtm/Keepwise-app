@@ -13,7 +13,7 @@
     ],
     "behaviours": [
       "Extract one claim, compare it with a primary record and explain what remains open.",
-      "Tell a named person an if-then plan at a set time."
+      "Make an if-then plan for yourself. Sharing it is optional."
     ],
     "prerequisites": [],
     "expectedTime": null,
@@ -28,7 +28,7 @@
         ],
         "limits": [
           "Adult-led fictional practice.",
-          "Adult or facilitator note: if someone gets stuck, say 'Many people find this step hard. What would you look at next?' Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.",
+          "Adult or facilitator note: say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.",
           "Talk questions: Which record answered the opening year? What was still unknown at the end?"
         ]
       }
@@ -106,20 +106,20 @@
     {
       "id": "compare",
       "instruction": "Use this fictional source pack. The complete exercise archive index lists Reviews 12 and 13 only. The hall’s public opening programme records 2014 and lists opening-weekend events. The planning register records design approval in 2012. Match each date to its event.",
-      "alternative": "Ask another adult to read the three cards and repeat each matching pair."
+      "alternative": "Read the three records one at a time, aloud or in your head. Match each date to what happened."
     },
     {
       "id": "conclude",
-      "instruction": "Use three headings on paper. Claim, Evidence, Conclusion. Decide before comparing. The programme supports public opening in 2014. The exercise index does not contain the cited review. Daily opening remains unknown because the programme covers only the opening weekend. Identify which dated record could answer the daily-opening question.",
-      "alternative": "Give the same three parts aloud and name a dated timetable as a possible next source."
+      "instruction": "Use three headings: Claim, Evidence, Conclusion. Compare the claim with the three records first, then decide. Now check your answer. The programme supports public opening in 2014. The index doesn’t list the review the answer named. We don’t know if the hall opened every day, because the programme only covers the opening weekend. Which dated record could tell you?",
+      "alternative": "Give the same three parts aloud or in your head. A dated timetable is one place to look next."
     },
     {
       "id": "if-then-plan",
-      "instruction": "Make a real plan. Pick one person: a friend, a colleague or someone at home. Say their name aloud; do not write it down. Pick one time: within three days, on a claim you both have seen. Tell them your plan: “If an answer gives me a date or a source, then I find the original record before I say it is right.” Then ask them to say it back to you.",
-      "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
+      "instruction": "Make a plan for yourself: “If an answer gives me a date or a source, then I find the original record before I say it’s right.” Say it, write it or keep it in your head. You don’t have to tell anyone.",
+      "alternative": "You can share your plan or keep it to yourself. Both count as finished."
     }
   ],
-  "expectedOutput": "One three-part corroboration worksheet giving the match, date mismatch and remaining unknown. One if-then plan told to a named person at a set time.",
+  "expectedOutput": "Three lines: what the answer said, what the records show and what you still don’t know. A plan for yourself. Sharing it is up to you.",
   "safeStop": "If the supplied sources do not answer a claim, leave it open and write or say what evidence would help. You can finish with an unresolved item.",
   "evidence": "read-reflect",
   "checkId": null,

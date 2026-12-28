@@ -30,8 +30,8 @@
           "Fictional practice for adults. Real payments, accounts and personal records stay outside the exercise.",
           "Voluntary support between adults. Formal authority, care decisions and account access are outside this exercise.",
           "Aim: after this, you can offer a useful check while the adult chooses how much to show.",
-          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
-          "Talk questions: How did the adult stay in charge? What would you say if they changed their mind? Say your plan aloud to someone."
+          "Adult or facilitator note: if a choice goes wrong, say 'That's a tempting one. What would you look at next?' Keep it light and short. Nobody has to read aloud. Stop if it feels like a real situation or someone is upset, and use the help near the top of this page.",
+          "Talk questions: How did the adult stay in charge? What would you say if they changed their mind? How would you put your plan in your own words, aloud or in your head?"
         ],
         "region": "GB"
       }
@@ -112,8 +112,8 @@
         "id": "report-suspicious-text",
         "url": "https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-text-message",
         "locale": "en-GB",
-        "checkedDate": "2026-11-27",
-        "conditions": "For a suspected scam SMS in the UK. Check the NCSC options and use your phone provider's reporting route if 7726 is unavailable.",
+        "checkedDate": "2026-12-26",
+        "conditions": "Already paid, or shared bank details or a code? Call the bank first, on the number on the card. To report a scam text in the UK, forward it to 7726. Only forward it if it has no pictures or videos. It is free. If 7726 doesn't work, ask your phone provider how to report it.",
         "free": true
       }
     ]
@@ -127,7 +127,7 @@
         {
           "id": "ask",
           "text": "Ask if they want to show only the relevant words",
-          "feedback": "A small excerpt or a description can be enough. Let them choose.",
+          "feedback": "They can read you a few words, or tell you what the message asks for. They can leave out names, addresses, links and codes. Let them choose.",
           "nextNodeId": "scope",
           "rationale": "This respects the adult's stated boundary.",
           "kind": "preferred"
@@ -176,10 +176,10 @@
         {
           "id": "scope-screenshot",
           "text": "Ask them to send me a screenshot to look at later.",
-          "kind": "alternative",
+          "kind": "repair",
           "nextNodeId": "unclear",
-          "feedback": "They chose to read it aloud and leave details out. A screenshot could show those details and make another copy. Read it together instead.",
-          "rationale": "Added so the node has three or more plausible options."
+          "feedback": "They chose to read it aloud and leave details out. A screenshot could show those details and make another copy. Let them read out just the words they choose. You don't need to see the screen.",
+          "rationale": "A screenshot goes past what the adult chose to share."
         },
         {
           "id": "check",
@@ -199,15 +199,15 @@
       "prompt": "A small, chosen check",
       "choices": [],
       "outcome": "completed",
-      "feedback": "The adult controlled the excerpt and the next step. For a real suspicious SMS the adult can choose the official reporting option. Your plan: If someone asks me to look at a suspicious text, then I ask what they want to show me and let them decide. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "The adult controlled the excerpt and the next step. For a real suspicious SMS the adult can choose the official reporting option. Your plan: If someone asks me to look at a suspicious text, then I ask what they want to show me and let them decide.",
       "assetIds": []
     },
     {
       "id": "unclear",
-      "prompt": "Help can wait",
+      "prompt": "It's their choice",
       "choices": [],
-      "outcome": "inconclusive",
-      "feedback": "The inbox stays private. The adult can return to the checking routine whenever they choose. Your plan: If someone asks me to look at a suspicious text, then I ask what they want to show me and let them decide. Tell one person your plan this week, and try it again on a new example next time.",
+      "outcome": "completed",
+      "feedback": "They choose what to show you and when to talk. You don't need to see the inbox or keep a copy. If they've already paid, or shared bank details or a code, that can't wait. Offer to help them call their bank now. Your plan: If someone asks me to look at a suspicious text, then I ask what they want to show me and let them decide.",
       "assetIds": []
     }
   ],
@@ -217,5 +217,5 @@
   ],
   "maxDepth": 2,
   "replay": "allowed",
-  "notice": "Fictional text-only practice. You can skip or stop. If the topic feels close to a real situation, use the official route instead of entering details."
+  "notice": "This is a made-up story. You can pause or stop at any time. If this is a real text, don't tap its links or reply. If you've already paid or shared bank details or a code, call your bank now on the number on your card. If it happened to someone else, they make the call. You can help if they want you to."
 }

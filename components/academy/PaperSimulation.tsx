@@ -17,7 +17,8 @@ export function PaperSimulation({ title, simulation }: { title: string; simulati
   return <details id="on-paper" className={styles.glass} data-print-open>
     <summary className={styles.summary}>The practice story on paper</summary>
     <h2 className={styles.h2}>{title}: on paper</h2>
-    <p>One person reads a scene aloud. Pick a letter, then find it under “What happens next”. You can stop at any scene.</p>
+    <p>Read a scene aloud or to yourself. Pick a letter, then find it under “What happens next”. You can stop at any scene.</p>
+    {simulation.notice && <p>{simulation.notice}</p>}
     <ol className={styles.list}>{scenes.map(({ id, prompt, choices }, index) => <li key={id} className={styles.scene}>
       <h3 className={styles.h3}>Scene {index + 1}</h3>
       <Prompt prompt={prompt} />

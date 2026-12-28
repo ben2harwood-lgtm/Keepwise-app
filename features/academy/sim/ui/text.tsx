@@ -10,10 +10,10 @@ export function splitPrompt(prompt: string) {
   return { recall: recall ? recall[1].charAt(0).toUpperCase() + recall[1].slice(1) : null, story: recall ? recall[2] : words, code: lines.filter(isCode) };
 }
 
-/** An ending finishes with an if-then plan to say aloud. */
+/** An ending finishes with an if-then plan to say, or to keep to yourself. */
 export function splitEnding(feedback: string) {
   const [result, plan] = feedback.split(" Your plan: ");
-  const next = plan?.indexOf(" Tell one person") ?? -1;
+  const next = plan?.search(/ (Tell one person|You can keep your practice answer)/) ?? -1;
   return { result, plan: plan && next > 0 ? plan.slice(0, next) : plan ?? null, next: next > 0 ? plan.slice(next + 1) : null };
 }
 
@@ -35,7 +35,7 @@ export function Ending({ id, prompt, feedback }: { id?: string; prompt: string; 
   return <div id={id} className={styles.prompt}>
     <p><strong>{prompt}</strong></p>
     <p>{result}</p>
-    {plan && <p className={styles.message}><strong>Say it aloud:</strong> {plan}</p>}
+    {plan && <p className={styles.message}><strong>Your plan:</strong> {plan}</p>}
     {next && <p>{next}</p>}
   </div>;
 }
