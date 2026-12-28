@@ -19,6 +19,10 @@ async function load(groups: string) {
   const html = renderToStaticMarkup(await Page()).replace(/&#x27;/g, "'");
   return { journeys, WORDS, HELPLINES, html };
 }
+/** The text a reader sees: tags removed, with a line break at each paragraph or list item. */
+const visible = (html: string) => html.replace(/<\/?(?:p|li|div|h[1-6]|summary|section|details|ul|ol)\b[^>]*>/g, "\n").replace(/<[^>]+>/g, "");
+/** A line as the page marks it up: each full UK number (not 999, 101 or 159) a link that dials it. */
+const dialling = (line: string) => line.replace(/\b(0\d{2,3}(?: \d{2,4}){1,3}|116 123)\b/g, (n) => `<a href="tel:${n.replace(/ /g, "")}">${n}</a>`);
 const choice = (journeys: Awaited<ReturnType<typeof load>>["journeys"], id: number, label: string) =>
   journeys.find((j) => j.id === id)!.choices.find((c) => c.label === label)!;
 /** Signed by Ben for other pages, so they show while the group is closed. */
@@ -58,7 +62,14 @@ describe("closed", () => {
 describe("open", () => {
   it("shows every new line", async () => {
     const { WORDS, HELPLINES, html } = await load("worries-help");
-    for (const line of [...Object.entries(WORDS).filter(([key]) => key !== "screen").map(([, line]) => line), ...HELPLINES.split("\n")]) expect(html, line).toContain(line);
+    for (const line of [...Object.entries(WORDS).filter(([key]) => key !== "screen").map(([, line]) => line), ...HELPLINES.split("\n")]) {
+      // Word for word as the reader sees it (each full phone number dials, components/safety/Dial.tsx), and in the
+      // markup with every full number as its own tel: link to that number.
+      expect(visible(html), line).toContain(line);
+      expect(html, line).toContain(dialling(line));
+    }
+    // The Northern Ireland line in full, with 028 9065 0222 dialling that number.
+    expect(html).toContain('In Northern Ireland, Tesco Mobile and giffgaff customers should call <a href="tel:02890650222">028 9065 0222</a> instead of 101.');
   });
   it("puts 999 first wherever a crime or danger may be happening", async () => {
     const { journeys, WORDS } = await load("worries-help");
