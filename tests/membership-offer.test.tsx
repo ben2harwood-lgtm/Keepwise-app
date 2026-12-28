@@ -232,7 +232,9 @@ describe("KW-A1 membership offer", () => {
       // These lines from the outside check say "safe" about a reader's own safety or a promise not made, never about KeepWise.
       const t = ["Where it is safe to do so, we will explain why we closed the account", "We may change these terms to keep the service accurate, safe or lawful.",
         "tell the other person where it is safe and appropriate to do so.", "On a shared device, a download may not be safe either.", "from an address that is safe for you",
-        "or guarantee anyone’s safety"].reduce((t, line) => t.split(line).join(""), text(html));
+        "or guarantee anyone’s safety",
+        // Shown on /privacy once Something's happened is open.
+        "Avoid saving a record on a device that isn’t safe, and check that deleting it worked."].reduce((t, line) => t.split(line).join(""), text(html));
       // The emergency signpost legitimately names blackmail, sextortion and so on, so it gets the banned-word list only.
       const res = html === emergencyHtml ? banned : [...dead, ...banned];
       for (const re of res) {
