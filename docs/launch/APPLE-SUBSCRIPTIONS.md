@@ -69,6 +69,8 @@ which our server can't stop. Its description must say what it really includes on
 - No buy button shows until every line of the UK information is approved (CLM-393-021, CLM-393-022, CLM-400-243 to 249), except on the preview.
   They also wait for the Apple paragraph on /terms (CLM-1227-059), which the screen links to. They show together, straight before the plans. The prices in them come from Apple. A yearly plan also needs its monthly figure, which the app
   works out from Apple's price (`monthlyPrice`), so an app built before that can't sell the yearly plan.
+- /terms shows the membership terms to anyone who may buy through Apple, or has, even while our own payments are closed (`noticeDetails` in `lib/legal.ts`).
+  Its first paragraph (CLM-1227-059) says which parts are only for memberships bought on the website.
 - Don't switch on promoted purchases, offer codes or win-back offers in App Store Connect without a legal view: people could then buy without seeing our screen.
 - Apple's UK terms (9 December 2026) say Apple sends the renewal reminders and handles the 14-day right to withdraw. Check them again before
   selling opens: if they change, these lines are wrong.

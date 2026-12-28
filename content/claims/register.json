@@ -160763,16 +160763,12 @@
     },
     {
       "id": "CLM-1227-059",
-      "wording": "If you pay through Apple, Apple takes your payments, renews your membership and sends its own messages about it. We don’t send renewal reminders for those payments. Cancel in your Apple subscriptions settings, and ask Apple for any refund. The rest of this section, section 6 (including our own 14-day refund promise) and the purchase and renewal emails in section 7 are for memberships bought on keepwise.uk. The rest of these terms still apply to you, including our promises in sections 11 and 12. Nothing here takes away your legal rights, whether against us or Apple.",
-      "sources": [
-        "lib/privacy-app-words.ts"
-      ],
-      "surfaces": [
-        "/terms"
-      ],
+      "wording": "If you pay through Apple, Apple takes your payments, renews your membership, tells you about price rises and sends the renewal reminders. We don’t send renewal reminders for those payments. Cancel in your Apple subscriptions settings, and ask Apple for any refund. These parts of the terms are only for memberships bought on keepwise.uk: “Payment and commitment” and “Renewal” just below, sections 4, 5 and 6 (including our own 14-day refund promise), the purchase and renewal emails in section 7, and the billing dates at the end. The rest of these terms still apply to you, including our promises in sections 11 and 12. Nothing here takes away your legal rights, whether against us or Apple.",
+      "sources": ["lib/privacy-app-words.ts"],
+      "surfaces": ["/terms"],
       "kind": "privacy",
-      "evidence": "docs/launch/APPLE-SUBSCRIPTIONS.md; Apple alone bills, cancels and refunds App Store subscriptions: https://support.apple.com/en-gb/118428 and https://support.apple.com/en-gb/118223. The legal answer on reminders is still open: change this line if it changes.",
-      "scope": "Terms, section 5, only while memberships can be bought through Apple and once approved. From the outside check roll-46 Q06 and a fresh review. Renumber to the real pull request.",
+      "evidence": "docs/launch/APPLE-SUBSCRIPTIONS.md; Apple alone bills, cancels and refunds App Store subscriptions: https://support.apple.com/en-gb/118428 and https://support.apple.com/en-gb/118223. Apple's UK terms (apple.com/uk/legal/internet-services/itunes/uk/terms.html, updated 9 December 2026) say Apple sends the renewal reminders and tells people about price rises. Whether any duty stays with us is still a legal question: change this line if the answer changes. Reworded and moved to the top of the page on 28 December 2026, because the card there and section 4 also describe only our own payments.",
+      "scope": "Terms, first on the page, only while memberships can be bought through Apple and once approved. From the outside check roll-46 Q06 and a fresh review. Renumber to the real pull request.",
       "owner": "Project review",
       "status": "pending-ben",
       "withdrawWhen": "What the notice describes changes."
