@@ -1,12 +1,13 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import Link from "next/link";
 import { BuyBox } from "./BuyBox";
 import { answersKept, besideKept, clearAnswersFrom, keepAnswersFrom, keptOnDevice, keptRecord, markShown, readAnswers, sameChoices, savedUnreadable, setTabAnswers, shownRecord } from "../lib/first-phone/browser";
 import { KEEP_ANSWERS } from "../lib/first-phone/keep-switch";
 import { inTurn } from "../lib/first-phone/lock";
-import { onStoredChange } from "../lib/first-phone/stored-change";
+import { onLeaving, onStoredChange } from "../lib/first-phone/stored-change";
 import { answersInFile, BAD_FILE_MESSAGE, DEVICE_ONLY_LINE, STORAGE_PROBLEM, UNREAD_FILE_MESSAGE } from "./FirstPhoneQuestions";
 import {
   assemblePlan,
@@ -348,7 +349,15 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote
     look();
     // Another tab cleared or changed the answers, or the page came back from the browser's history.
     const stop = onStoredChange(look, [STORAGE_KEY]);
-    return () => { stop(); loading.current++; };
+    // While answers can't be kept, a page brought back by Back or Forward shows no plan, as after a reload: these answers
+    // may have been cleared since. Drawn at once, because the browser may set the page aside straight after this
+    // (Astra roll-29 Q03 J01-2).
+    const stay = KEEP_ANSWERS ? undefined : onLeaving(() => {
+      loading.current++;
+      showing.current = null;
+      flushSync(() => { setPlan(null); setMessage(null); });
+    });
+    return () => { stop(); stay?.(); loading.current++; };
   }, [look]);
 
   function download() {

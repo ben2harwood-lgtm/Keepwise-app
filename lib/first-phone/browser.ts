@@ -63,6 +63,10 @@ function dropTemporary() {
   temporaryFor = [];
 }
 
+// While answers can't be kept, they never outlive the visit: a page brought back by Back or Forward has none, as after a
+// reload, whichever page it was (Astra roll-29 Q03 J01-2).
+if (!KEEP_ANSWERS && typeof window !== "undefined") window.addEventListener?.("pagehide", dropTemporary);
+
 type Stored = { state: "none" | "damaged" | "blocked"; raw: string | null }
   | { state: "withdrawn"; raw: string; asked: boolean }
   | { state: "kept"; raw: string; choices: FirstPhoneChoices; children: number[] };

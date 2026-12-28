@@ -4,8 +4,9 @@ import { useRouter } from "next/navigation";
 import { answersNow, changeAnswers, markShown, setTabAnswers } from "../lib/first-phone/browser";
 import { KEEP_ANSWERS } from "../lib/first-phone/keep-switch";
 import { inTurn } from "../lib/first-phone/lock";
-import { onStoredChange } from "../lib/first-phone/stored-change";
+import { onLeaving, onStoredChange } from "../lib/first-phone/stored-change";
 import React, { useEffect, useReducer, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { OFFLINE_QUESTIONS } from "./OfflineNote";
 import {
   AGE_BANDS,
@@ -272,6 +273,8 @@ export function FirstPhoneQuestions({ tabNote, unreadFile }: { tabNote?: React.R
   const settling = useRef(false);
   function act(action: QuestionsAction) {
     if (settling.current) return;
+    // Answering by hand replaces a file that is still being read.
+    loading.current++;
     if (MOVES.has(action.type)) {
       settling.current = true;
       window.setTimeout(() => { settling.current = false; }, SETTLE_MS);
@@ -286,7 +289,17 @@ export function FirstPhoneQuestions({ tabNote, unreadFile }: { tabNote?: React.R
   const filled = useRef(false);
   // The newest file chosen. An older one, or one still being read when the parent goes on without it, is dropped.
   const loading = useRef(0);
-  useEffect(() => () => { loading.current++; }, []);
+  useEffect(() => {
+    // While answers can't be kept, a page brought back by Back or Forward starts empty, as after a reload. Drawn at once,
+    // because the browser may set the page aside straight after this (Astra roll-29 Q03 J01-2).
+    const stop = KEEP_ANSWERS ? undefined : onLeaving(() => {
+      loading.current++;
+      filled.current = false;
+      started.current = null;
+      flushSync(() => { dispatch({ type: "forget" }); setProblem(null); });
+    });
+    return () => { stop?.(); loading.current++; };
+  }, []);
 
   // Start from the answers already kept on this device, if there are any.
   useEffect(() => {
