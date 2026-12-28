@@ -317,3 +317,20 @@ test("Q03 J01-7: a full page load while the page still has the hand-over ends it
   // The old one-look probe is gone.
   assert.doesNotMatch(swift + java + main, /__kwShareLost|lostProbe|LOST_PROBE/);
 });
+
+// Q03: leaving the checker (or the app's page load landing elsewhere) before it said ready drops the share as before,
+// and the "couldn't check" note shows once on the next Home or return, through shareFailed (text gets its line).
+test("Q03: a share lost before the checker was ready is reported once on the next Home or return, on both apps", () => {
+  const pending = readFileSync(new URL("../android/app/src/main/java/uk/keepwise/app/PendingShare.java", import.meta.url), "utf8");
+  assert.match(pending, /enum Outcome \{ DELIVER, FAILED, LOST, NOTHING \}/);
+  // iOS: .lost is recorded, never shown over the page the person went to.
+  assert.match(swift, /case \.lost:\s*stopPolling\(\)\s*if let id = request \?\? ShareRequest\.current\(\)\?\.id \{ lostShare\.lost\(id, text: shareIsText\) \}/);
+  assert.match(swift, /private func reportLostShare\(_ webView: WKWebView\) \{\s*guard let text = lostShare\.take\(newestRequest: ShareRequest\.current\(\)\?\.id\) else \{ return \}\s*shareIsText = text\s*shareFailed\(webView\)/);
+  assert.match(swift, /func openPendingShare\(\) \{[\s\S]{0,400}reportLostShare\(webView\)/);
+  assert.match(swift, /if let home = self\.bridge\?\.config\.appStartServerURL, CheckerPage\.isPlainHome\(webView\.url, start: home\) \{\s*self\.reportLostShare\(webView\)/);
+  // Android: the same, by share generation (a newer share moves it on).
+  assert.match(main, /case LOST: lostGeneration = reads\.shareGeneration; lostWasText = shareIsText; break;/);
+  assert.match(main, /if \(bridge != null && ShareImage\.isPlainHome\(view\.getUrl\(\), bridge\.getLocalUrl\(\)\)\) reportLostShare\(\);/);
+  assert.match(main, /public void onResume\(\) \{[\s\S]{0,400}reportLostShare\(\);/);
+  assert.match(main, /private void reportLostShare\(\) \{\s*int lost = lostGeneration;\s*lostGeneration = -1;\s*if \(lost < 0 \|\| lost != reads\.shareGeneration \|\| bridge == null \|\| isFinishing\(\)\) return;\s*shareIsText = lostWasText;\s*shareFailed\(\);/);
+});

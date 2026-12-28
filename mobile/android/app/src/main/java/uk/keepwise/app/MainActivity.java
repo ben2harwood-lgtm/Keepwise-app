@@ -50,6 +50,12 @@ public class MainActivity extends BridgeActivity {
     private ShareHold held = null;
     /** Whether the newest share is text (typed or shared), for the right "couldn't check" note. */
     private boolean shareIsText = false;
+    /**
+     * Q03: a share lost before the checker loaded (PendingShare LOST), reported once on the next Home or return: the
+     * share generation it belonged to (-1 for none) and whether it was text. A newer share moves the generation on.
+     */
+    private int lostGeneration = -1;
+    private boolean lostWasText = false;
     /** Q03 J01-7 (second reading): a hand-over the checker page still has (HandOverWatch). */
     private final HandOverWatch handOverWatch = new HandOverWatch();
     private android.app.AlertDialog shareQuestion = null;
@@ -159,8 +165,12 @@ public class MainActivity extends BridgeActivity {
                     case DELIVER: runHandOver(view, pending.takeDeliveredScript()); break;
                     // Too late: say the picture wasn't checked rather than dropping it silently.
                     case FAILED: shareFailed(); break;
+                    // Left before the checker was there: said on the next Home or return, not over the page they went to.
+                    case LOST: lostGeneration = reads.shareGeneration; lostWasText = shareIsText; break;
                     default: break;
                 }
+                // Q03: back on Home (with no note of its own) after a share was lost.
+                if (bridge != null && ShareImage.isPlainHome(view.getUrl(), bridge.getLocalUrl())) reportLostShare();
             }
         });
 
@@ -231,6 +241,7 @@ public class MainActivity extends BridgeActivity {
         if (pending.resumed(SystemClock.elapsedRealtime()) == PendingShare.Outcome.FAILED && bridge != null) {
             shareFailed();
         }
+        reportLostShare();
     }
 
     // A6: sign-in that stays. Write the site's sign-in cookie to disk when the app leaves the screen, so closing the
@@ -589,6 +600,15 @@ public class MainActivity extends BridgeActivity {
                 }
             });
         }, ShareImage.WATCH_EVERY_MS);
+    }
+
+    /** Q03: a share lost before the checker loaded is reported once, only if no newer share has started since. */
+    private void reportLostShare() {
+        int lost = lostGeneration;
+        lostGeneration = -1;
+        if (lost < 0 || lost != reads.shareGeneration || bridge == null || isFinishing()) return;
+        shareIsText = lostWasText;
+        shareFailed();
     }
 
     /** The share wasn't checked: the home screen's "couldn't check" note (text has its own line, ShareHold). */

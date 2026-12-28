@@ -30,6 +30,12 @@ final class ShareImage {
     static final int MAX_INPUT_BYTES = 40 * 1024 * 1024;
     /** A sharing app that hasn't handed over the whole picture by then is cut off (a cloud photo that never loads). */
     static final long READ_TIMEOUT_MS = 15_000L;
+    /** Q03: the bundled Home with no #note of its own (index.html, or the start page itself). */
+    static boolean isPlainHome(String url, String local) {
+        if (url == null || local == null) return false;
+        return url.equals(local) || url.equals(local + "/") || url.equals(local + "/index.html");
+    }
+
     /** Q03 J01-7 (second reading): evaluateJavascript's JSON answer when a hand-over script ran on an unexpected page. */
     static boolean handOverFailed(String value) {
         return "\"failed\"".equals(value);

@@ -29,6 +29,8 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     private var handOverTimer: Timer?
     /// Whether the newest share is text (typed or shared), for the right "couldn't check" note.
     private var shareIsText = false
+    /// Q03: a share lost before the checker was ready (ShareDelivery.Outcome.lost), reported once on the next Home.
+    private var lostShare = LostShare()
     let rules = StoreRulesPlugin()
     private var urlObserver: NSKeyValueObservation?
     /// N6: sits in front of Capacitor's navigation delegate to see failed or stalled loads of the site.
@@ -167,6 +169,10 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
             guard let self, !webView.isLoading, let site = self.site else { return }
             self.rules.checkVisiblePage(webView, finished: true)
             self.act(on: self.delivery.pageFinished(url: webView.url, site: site, newestRequest: ShareRequest.current()?.id, now: ShareClock.now()), webView)
+            // Q03: back on Home (with no note of its own) after leaving the checker before it was ready.
+            if let home = self.bridge?.config.appStartServerURL, CheckerPage.isPlainHome(webView.url, start: home) {
+                self.reportLostShare(webView)
+            }
         }
     }
 
@@ -191,6 +197,7 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         // Back from the background: a picture that missed its deadline is dropped, never delivered late.
         guard ready, let webView, site != nil else { return }
         if delivery.resumed(now: ShareClock.now()) == .failed { stopPolling(); shareFailed(webView) }
+        reportLostShare(webView)
         if failedWhileAway {
             failedWhileAway = false
             cancelWaitingHandOver(webView)
@@ -336,6 +343,10 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         // Too late: say the picture wasn't checked rather than dropping it silently.
         case .failed: stopPolling(); shareFailed(webView)
         case .dropped: stopPolling()
+        // Left the checker before it was ready: said on the next Home or return, not over the page they went to.
+        case .lost:
+            stopPolling()
+            if let id = request ?? ShareRequest.current()?.id { lostShare.lost(id, text: shareIsText) }
         case .nothing: break
         }
     }
@@ -424,6 +435,13 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
                 }
             }
         }
+    }
+
+    /// Q03: a share lost before the checker was ready is reported once, only while it is still the newest request.
+    private func reportLostShare(_ webView: WKWebView) {
+        guard let text = lostShare.take(newestRequest: ShareRequest.current()?.id) else { return }
+        shareIsText = text
+        shareFailed(webView)
     }
 
     private func stopWatching() {
@@ -630,6 +648,26 @@ final class KeyActivity: NSObject, WKScriptMessageHandler {
     }
 }
 
+/// Q03: a share that was lost before the checker said it was ready (the person went to another page, or a new load
+/// started). Dropped at once; reported once, with the "couldn't check" note, on their next Home or return to the
+/// app, and only while its request is still the newest (a newer share replaces it). Unit-tested.
+struct LostShare {
+    private var request: String?
+    private var text = false
+
+    mutating func lost(_ request: String, text: Bool) {
+        self.request = request
+        self.text = text
+    }
+
+    /// Whether it was text, if a lost share is waiting to be reported and is still the newest; once.
+    mutating func take(newestRequest: String?) -> Bool? {
+        guard let lost = request else { return nil }
+        request = nil
+        return lost == newestRequest ? text : nil
+    }
+}
+
 /// Q03 J01-7 (second reading): a hand-over the checker page still has. Ends when the page says it was delivered,
 /// gave up (and showed its own note) or was cancelled, or after `until`. A page that stopped being the checker
 /// ("failed"), or a main-frame load while it is watched, ends it with the "couldn't check" note. Unit-tested.
@@ -738,8 +776,11 @@ struct ShareDelivery {
         case poll
         /// It missed its deadline: tell the person it wasn't checked.
         case failed
-        /// A newer share or another page took over: drop it quietly.
+        /// A newer share took over: drop it quietly.
         case dropped
+        /// Q03: the person left the checker (another page, or a new load) before it said it was ready. Dropped now;
+        /// they are told it wasn't checked on their next Home or return to the app (LostShare).
+        case lost
         case nothing
     }
 
@@ -789,14 +830,14 @@ struct ShareDelivery {
         if onPageUntil != nil {
             // Navigated again after the checker had loaded: the picture never follows.
             cancel()
-            return .dropped
+            return .lost
         }
         if now > expires { cancel(); return .failed }
-        guard let owner = request, owner == newestRequest,
-              CheckerPage.matches(url, site: site, needFragment: true),
+        guard let owner = request, owner == newestRequest else { cancel(); return .dropped }
+        guard CheckerPage.matches(url, site: site, needFragment: true),
               url.flatMap({ URLComponents(url: $0, resolvingAgainstBaseURL: false)?.percentEncodedFragment }) == waiting.marker else {
             cancel()
-            return .dropped
+            return .lost
         }
         onPageUntil = min(expires, now.addingTimeInterval(Self.readyWindow))
         return .poll
@@ -816,8 +857,8 @@ struct ShareDelivery {
 
     mutating func tick(pageReady: Bool, url: URL?, site: String, newestRequest: String?, now: Date) -> Outcome {
         guard let waiting = payload, let until = onPageUntil else { return .nothing }
-        guard let owner = request, owner == newestRequest,
-              CheckerPage.matches(url, site: site, needFragment: false) else { cancel(); return .dropped }
+        guard let owner = request, owner == newestRequest else { cancel(); return .dropped }
+        guard CheckerPage.matches(url, site: site, needFragment: false) else { cancel(); return .lost }
         if now > until { cancel(); return .failed }
         guard pageReady else { return .poll }
         cancel()
@@ -864,6 +905,13 @@ enum CheckerPage {
     /// second, tried every 500 ms).
     static let watchEvery: TimeInterval = 0.25
     static let watchFor: TimeInterval = 1.5
+
+    /// Q03: the bundled Home with no #note of its own (index.html or the start page itself).
+    static func isPlainHome(_ url: URL?, start: URL) -> Bool {
+        guard let url, url.scheme == start.scheme, url.host == start.host, url.port == start.port,
+              url.fragment == nil || url.fragment == "" else { return false }
+        return url.path == "/index.html" || url.path == "/" || url.path.isEmpty
+    }
 
     /// Q03: Home's note for a share that wasn't checked. Text has its own line, only while shares are open.
     static func failureNote(text: Bool, sharesOpen: Bool) -> String {

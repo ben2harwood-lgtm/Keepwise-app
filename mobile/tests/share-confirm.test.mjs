@@ -193,7 +193,7 @@ test("Android J01-8: text and pictures are held, asked about, then handed over i
   assert.match(show, /ShareLink\.handOverScript\(textHandOverTemplate, site, share\.content, share\.cut, deadline\)/);
   assert.match(show, /deliverShare\(site, script, SystemClock\.elapsedRealtime\(\) \+ ShareImage\.DELIVERY_WINDOW_MS, share\.fragment\(\)\)/);
   assert.match(main, /pending\.await\(script, expires, fragment\);\s*String checker = site \+ ShareImage\.CHECK_PATH \+ "#" \+ fragment;/);
-  assert.match(javaFile("PendingShare"), /if \(!ShareImage\.isCheckerPage\(url, site, marker\)\) return Outcome\.DROPPED;/);
+  assert.match(javaFile("PendingShare"), /if \(!ShareImage\.isCheckerPage\(url, site, marker\)\) return Outcome\.LOST;/);
   assert.match(javaFile("ShareLink"), /static final String FRAGMENT = "share-text";/);
 });
 

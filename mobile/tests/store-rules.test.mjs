@@ -207,7 +207,8 @@ test("screenshot sharing: images go to the checker in memory, never in the URL",
   assert.match(main, /switch \(pending\.pageFinished\(view\.getUrl\(\), getString\(R\.string\.keepwise_site\), SystemClock\.elapsedRealtime\(\)\)\) \{\s*case DELIVER: runHandOver\(view, pending\.takeDeliveredScript\(\)\)/);
   assert.match(bridge, /self\.act\(on: self\.delivery\.pageFinished\(url: webView\.url, site: site, newestRequest: ShareRequest\.current\(\)\?\.id, now: ShareClock\.now\(\)\), webView\)/);
   // Q02 J01-8: and opened with this share's own marker (#share-image or #share-text).
-  assert.match(bridge, /guard let owner = request, owner == newestRequest,\s*CheckerPage\.matches\(url, site: site, needFragment: true\),\s*url\.flatMap\(\{ URLComponents\(url: \$0, resolvingAgainstBaseURL: false\)\?\.percentEncodedFragment \}\) == waiting\.marker else \{\s*cancel\(\)\s*return \.dropped\s*\}/);
+  // Q03: a newer request drops it quietly; any other page means the person left before it was ready (.lost).
+  assert.match(bridge, /guard let owner = request, owner == newestRequest else \{ cancel\(\); return \.dropped \}\s*guard CheckerPage\.matches\(url, site: site, needFragment: true\),\s*url\.flatMap\(\{ URLComponents\(url: \$0, resolvingAgainstBaseURL: false\)\?\.percentEncodedFragment \}\) == waiting\.marker else \{\s*cancel\(\)\s*return \.lost\s*\}/);
   // iOS keeps the picture in the app until the checker says it is ready, then re-checks the request, page and
   // deadline at that moment (Astra B3): no picture ever waits inside the page.
   assert.match(bridge, /delivery\.wait\(held\.payload, expires: expires, request: held\.request\)/);
@@ -237,7 +238,7 @@ test("screenshot sharing: images go to the checker in memory, never in the URL",
   // delivered, including on the page-load path.
   assert.match(inbox, /try \(tag \+ jpeg\)\.write\(to: url, options: \[\.atomic, \.completeFileProtection\]\)/);
   assert.match(bridge, /guard let newest = ShareRequest\.current\(\), newest\.id == request else \{ return \}/);
-  assert.match(bridge, /guard let owner = request, owner == newestRequest,\s*CheckerPage\.matches\(url, site: site, needFragment: false\) else \{ cancel\(\); return \.dropped \}/);
+  assert.match(bridge, /guard let owner = request, owner == newestRequest else \{ cancel\(\); return \.dropped \}\s*guard CheckerPage\.matches\(url, site: site, needFragment: false\) else \{ cancel\(\); return \.lost \}/);
   assert.match(bridge, /guard ShareRequest\.current\(\)\?\.id == shared\.request else \{ return \}/);
   // An unusable (too old) picture is reported, not dropped silently.
   assert.match(bridge, /case \.unusable\?:[\s\S]{0,120}loadHomeNote\(webView, "share-failed"\)/);
