@@ -275,7 +275,7 @@ export default function EmergencyPage() {
               </p>
               {!pictureHelpHeld() && <>
                 <p>{COPY.ALREADY_HAVE}</p>
-                <p><strong><Tappable line={PICTURE_HELP.POLICE.lead} /></strong> {PICTURE_HELP.POLICE.rest}</p>
+                <p><strong><Tappable line={PICTURE_HELP.POLICE.lead} /></strong> <Tappable line={PICTURE_HELP.POLICE.rest} /></p>
                 <p><Tappable line={PICTURE_HELP.ADVICE} /></p>
                 <p><strong>{PICTURE_HELP.YOU.lead}</strong> {PICTURE_HELP.YOU.rest}</p>
                 <p><Tappable line={PICTURE_HELP.STAFF} /></p>
@@ -300,7 +300,7 @@ export default function EmergencyPage() {
                 <p><Tappable line={BULLYING_HELP.SELF_HARM.ask} /> <a href="#distress">{BULLYING_HELP.SELF_HARM.link}</a></p>
                 <p>{BULLYING_HELP.BLACKMAIL.ask} <a href="#child-threatened">{BULLYING_HELP.BLACKMAIL.link}</a></p>
                 <p><Tappable line={BULLYING_HELP.YOU} /></p>
-                <p><strong><Tappable line={BULLYING_HELP.POLICE.lead} /></strong> {BULLYING_HELP.POLICE.rest}</p>
+                <p><strong><Tappable line={BULLYING_HELP.POLICE.lead} /></strong> <Tappable line={BULLYING_HELP.POLICE.rest} /></p>
                 <p><Tappable line={BULLYING_HELP.ADULT} /></p>
                 <p>{BULLYING_HELP.CHILD}</p>
                 <p><strong>{BULLYING_HELP.SEXUAL.ask}</strong> <a href="#image-shared">{BULLYING_HELP.SEXUAL.link}</a></p>
@@ -318,11 +318,13 @@ export default function EmergencyPage() {
                 <p><strong><Tappable line={NEW.GROOMING_NOW} /></strong></p>
                 <p><Tappable line={NEW.ARE_YOU_THE_CHILD} /></p>
               </>}
-              <p>
-                <strong>If a child is in immediate danger, call <Tel n="999" /> now.</strong>{" "}
-                To report suspected abuse to the police when there is no immediate
-                danger, call <Tel n="101" />.
-              </p>
+              {fixed ? <p><strong><Tappable line={NEW.GROOMING_POLICE} /></strong></p> : (
+                <p>
+                  <strong>If a child is in immediate danger, call <Tel n="999" /> now.</strong>{" "}
+                  To report suspected abuse to the police when there is no immediate
+                  danger, call <Tel n="101" />.
+                </p>
+              )}
               <p>
                 You can also report to{" "}
                 <a href="https://www.ceop.police.uk/ceop-reporting/">CEOP</a>.{" "}
@@ -404,11 +406,13 @@ export default function EmergencyPage() {
             <article id="school" className="emergency-card">
               <h3>A concern connected to school</h3>
               <p>{pictureHelpHeld() ? "Peer-on-peer abuse, image-sharing among classmates, bullying." : <Tappable line={BULLYING_HELP.SCHOOL_KINDS} />}</p>
-              <p>
-                If a child is in immediate danger, call <Tel n="999" />. Report blackmail,
-                sexual pressure or suspected abuse to the police (<Tel n="101" /> when
-                there&apos;s no immediate danger) without waiting for school.
-              </p>
+              {fixed ? <p><Tappable line={NEW.SCHOOL_POLICE} /></p> : (
+                <p>
+                  If a child is in immediate danger, call <Tel n="999" />. Report blackmail,
+                  sexual pressure or suspected abuse to the police (<Tel n="101" /> when
+                  there&apos;s no immediate danger) without waiting for school.
+                </p>
+              )}
               {!pictureHelpHeld() && <p><Tappable line={PICTURE_HELP.SCHOOL_STAFF} /></p>}
               <p>
                 {pictureHelpHeld()

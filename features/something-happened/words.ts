@@ -10,7 +10,7 @@ import type { Problem } from "./key";
  * is brought into line. Never reword one here.
  */
 export const APPROVED = {
-  screen: "Can someone see or control your screen, or did you install an app they told you to? Disconnect that device from the internet now: turn off its Wi-Fi and mobile data, or unplug its network cable. Then use a different phone if you can.",
+  screen: "Can someone see or control your screen, or did you install an app they told you to? Disconnect that device from the internet now. Turn off Wi-Fi and mobile data and unplug any network cable. Then use a different phone if you can.",
   stop: "Hang up, stop replying, and don't send any more money.",
   callBank: "Use a different phone if you can. Call your bank on the number on your card or statement, or dial 159 yourself.",
   about159: "159 connects you to your own bank and covers most UK current accounts. If it doesn't work for your bank or phone, use the number on your card or statement. Your phone provider sets the call charge. 159 will never call you. Don't use a number a caller gives you. The sooner the bank knows, the more it may be able to do.",

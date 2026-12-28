@@ -37,6 +37,6 @@ export function leaveNow(to?: string) {
     }
   };
   show();
-  new MutationObserver(show).observe(document, { childList: true, subtree: true });
+  new MutationObserver(show).observe(document, { childList: true, characterData: true, subtree: true });
   window.location.replace(to ?? next);
 }

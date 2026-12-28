@@ -41,6 +41,8 @@ export const EMERGENCY_LINES = {
   // The other cards.
   GROOMING_NOW: "Is the abuse happening now, or is your child going to meet them, already with them, or missing? Call 999 now. Don't confront the person, and don't arrange a meeting yourself.",
   ARE_YOU_THE_CHILD,
+  GROOMING_POLICE: "If you suspect abuse, call the police. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now.",
+  SCHOOL_POLICE: "If you suspect abuse, blackmail or sexual pressure, call the police. Don't wait for the school. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now.",
   SCAM_STOP: "Hang up, stop replying and don't send any more money.",
   WATCHED,
   ABUSE_LINES,
@@ -49,9 +51,9 @@ export const EMERGENCY_LINES = {
   SCAM_PHONE: `On a call with them? ${LANDLINE}`,
   SCOTLAND,
   NI_POLICE,
-  HARM_FIRST: "If someone is threatening a child, or may be abusing one, contact the police first: 999 if anyone is in immediate danger, 101 if not. Have you come across what looks like a sexual picture or video of a child? Don't open, save or share it. If you already know the public web address, report it to the Internet Watch Foundation at iwf.org.uk/report. Don't search for it or open it to find the address. If you don't have the address, report the account in the app. You can still tell the police without a link or a copy.",
+  HARM_FIRST: "If someone is threatening a child, or may be abusing one, contact the police first. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now. Have you come across what looks like a sexual picture or video of a child? Don't open, save or share it. If you already know the public web address, report it to the Internet Watch Foundation at iwf.org.uk/report. Don't search for it or open it to find the address. If you don't have the address, report the account in the app. You can still tell the police without a link or a copy.",
   HARM_OTHER: "For anything else, report it to the platform first.",
-  NIGHT: "If a child may be unsafe, don't wait for a helpline to open. Call 999 if they're in immediate danger. Otherwise call the police on 101, or contact children's social services where the child lives. In Northern Ireland, that's the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times.",
+  NIGHT: "If a child may be unsafe, don't wait for a helpline to open. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now, or contact children's social services where the child lives. In Northern Ireland, that's the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times.",
 } as const;
 
 /** A situation the page had no card for. It opens with the lines above. */
@@ -65,7 +67,7 @@ export const HURT_CHILD_HELP = {
 
 export const FIRST_HOUR_LINES = {
   STILL_HAPPENING,
-  SCREEN: "Can someone see or control your screen, or did you install an app they told you to? Disconnect that device from the internet now: turn off its Wi-Fi and mobile data, or unplug its network cable. Then use a different phone if you can.",
+  SCREEN: "Can someone see or control your screen, or did you install an app they told you to? Disconnect that device from the internet now. Turn off Wi-Fi and mobile data and unplug any network cable. Then use a different phone if you can.",
   PAID_BY_CARD: "Paid by card? Call your card provider in the same way.",
   WATCHED,
   ABUSE_LINES,
@@ -92,11 +94,11 @@ export const FIRST_HOUR_LINES = {
   LOCK: "From another device you trust, try to lock the phone. Open Find My for an iPhone or Find Hub for Android and mark the phone as lost.",
   PHONE_BANK: "If the missing phone has banking apps or payment cards on it, or a bank card was with it, contact each bank, card and payment provider linked to it straight away, whether the phone was lost or stolen. Use another phone and the number on your card or statement. Ask them to secure banking access on the missing phone and suspend its wallet payments. If a physical card is missing too, report it lost or stolen and ask them to block it. Report any payment you don't recognise. Don't wait for the lock to work.",
   /** Many accounts are tied only to the number. */
-  PHONE_CODES: "Contact any other bank or payment provider linked to the phone or its number too, such as one that sends codes to it.",
+  PHONE_CODES: "Contact every bank or other financial provider linked to the phone or its number straight away, even if it only sends you codes.",
   SIM: "Call your mobile network to block the SIM even if you couldn't lock the phone. Then change your email and banking passwords.",
   THEFT_REPORT: "For a theft that isn't an emergency, call 101 or report it on your police force's website. Don't go to a place shown on the map yourself.",
   // The easy-read version.
-  EASY_DISCONNECT: "Can they see or control your phone or computer? Did you install an app they asked you to use? If the answer to either is yes, and nobody who might hurt you is watching the device, disconnect it from the internet now. Turn off its Wi-Fi and mobile data, or unplug its network cable.",
+  EASY_DISCONNECT: "Can they see or control your phone or computer? Did you install an app they asked you to use? If the answer to either is yes, and nobody who might hurt you is watching the device, disconnect it from the internet now. Turn off its Wi-Fi and mobile data. Unplug any network cable.",
   EASY_COLLECT: "Is the scammer there now? Is someone coming to collect cash, a card or valuables? If yes to either question, hang up on the scammer. Use another phone line if you can. Phone 999 now. Do not give them anything.",
   EASY_WATCHED: "Could someone who hurts you or controls you check your phone, computer or online accounts? If yes, do not change anything yet. Use a phone or computer they can't check. Get domestic abuse advice first.",
   EASY_IMAGE: "Never open, screenshot, record, save or send a nude or sexual picture or video of anyone who may have been under 18 when it was taken. That includes fakes. Do not do it even as proof.",
