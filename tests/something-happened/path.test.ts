@@ -384,7 +384,7 @@ describe("wording", () => {
     const page = text(shown(account, { money: "yes" }));
     inOrder(page, SHARED.watched, SHARED.device, SHARED.landline);
     inOrder(page, SHARED.watched, "Do this next");
-    inOrder(page, SHARED.watched, SHARED.landline, SHARED.thenBank, APPROVED.callBank);
+    inOrder(page, SHARED.watched, SHARED.landline, accountWords.ACCOUNT.bankNow, APPROVED.callBank);
     inOrder(text(shown(money)), SHARED.urgent, SHARED.stillHappening, "Do this next", APPROVED.stop, SHARED.watched, APPROVED.screen, SHARED.landline, APPROVED.callBank);
     const secure = text(shown(money, { contacts: { bank: called } }));
     inOrder(secure, "Do this next", SHARED.watched, APPROVED.password);

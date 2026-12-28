@@ -17693,6 +17693,18 @@
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
+      "id": "CLM-9890",
+      "wording": "If money or bank details may be at risk, call your bank now.",
+      "sources": ["features/something-happened/words-account.ts"],
+      "surfaces": ["/library/x/something-happened"],
+      "kind": "boundary",
+      "evidence": "New on 28 December 2026 for the smaller opening version, after the outside check (roll-31). Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), Someone got into an account: the top card and step 1. Switched off: members can't see it yet.",
+      "owner": "KW077 / Something's happened",
+      "status": "pending-ben",
+      "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
+    },
+    {
       "id": "CLM-2051",
       "wording": "Keep the messages, but don't save, screenshot or forward any picture or video in them.",
       "sources": ["components/check-anything/CheckAnything.tsx"],

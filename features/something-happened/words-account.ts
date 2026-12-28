@@ -9,6 +9,7 @@ export const ACCOUNT_COPIED = {
 
 /** New wording, not yet read by Ben. */
 export const ACCOUNT = {
+  bankNow: "If money or bank details may be at risk, call your bank now.",
   money: "Once any urgent call is made, look for payments, orders or game purchases you don't recognise, in the account itself and in your bank app.",
   moneyAsk: "You don't need to check payments first. If you're not sure, choose Yes.",
   try: "If you're afraid someone close to you could be watching the account, get domestic abuse advice first from a device they can't check. Trying to sign in could alert them and show roughly where you are. When it's safe, use a device you trust. Open the service's app, or type its address yourself, then try to sign in. Don't use links from unexpected messages.",

@@ -153,7 +153,7 @@ describe("what must stay on show", () => {
   it("urgent warnings before whatever they are about", () => {
     const report = text(step(shown(picture, { ...shared }), "picture-remove"));
     inOrder(report, BULLYING.police, "Report Remove");
-    inOrder(text(step(shown(account, { money: "yes" }), "account-money")), SHARED.watched, SHARED.landline, SHARED.thenBank);
+    inOrder(text(step(shown(account, { money: "yes" }), "account-money")), SHARED.watched, SHARED.landline, ACCOUNT.bankNow);
     inOrder(text(step(shown(bullying, { ...bullied, stopped: "no" }), "bullying-school")), BULLYING.involved, COMPLAIN.wales);
     inOrder(text(step(shown(picture, shared), "picture-school")), BULLYING.involved, COMPLAIN.england);
     inOrder(text(step(shown(account), "account-report")), SHARED.ni101, ACCOUNT.close);

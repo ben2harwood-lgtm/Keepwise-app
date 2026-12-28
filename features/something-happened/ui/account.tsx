@@ -28,7 +28,7 @@ const first = <div className={`${styles.warning} ${styles.stack}`}>
 const callBank = <>
   <P><strong>{SHARED.watched}</strong></P>
   <P>{SHARED.landline}</P>
-  <P className={styles.lead}>{SHARED.thenBank}</P>
+  <P className={styles.lead}>{ACCOUNT.bankNow}</P>
   <P>{APPROVED.callBank}</P>
 </>;
 
