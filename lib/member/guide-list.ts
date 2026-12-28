@@ -83,7 +83,7 @@ export const GUIDE_LIST: Record<string, Listing> = {
  * No link where nobody could open the page to check it (Amazon's help, 26 Dec 2026): the words say what to look for.
  */
 export const MAKER_HELP: Record<string, { name: string; href?: string; words: string }> = {
-  "kindle-e-reader": { name: "Kindle e-reader: search Amazon’s help for “Create a Child Profile on Your Kindle E-Reader”.", words: "kindle kids ereader paperwhite colorsoft scribe" },
+  "kindle-e-reader": { name: "Kindle e-reader: search Amazon’s help for “Create a Child Profile on Your Kindle E-Reader”.", words: "amazon kindle kids ereader paperwhite colorsoft scribe" },
   "epic-account": { name: "Epic Games account (Epic’s help)", href: "https://safety.epicgames.com/parental-controls", words: "epic games account store rocket league fall guys" },
 };
 
@@ -113,15 +113,23 @@ const MAKER = /^(apple|google|amazon|microsoft)$/;
 
 /** Said by someone who wants help, not the name of anything. */
 const PLEA = /\b(i |we )?(need |want )?help( me| us)?( with| on)?\b/;
+/** Someone typing an emergency number wants the help, never a guide that happens to mention calls. */
+const EMERGENCY = /\b(9 ?9 ?9|112|911|101|111|0800)\b/;
+const PHONE = /\b(android|samsung|galaxy|pixel|iphone|ipad)\b/;
+const MODEL = /\d|^(fe|edge|xl|nord|ce|lite|open|xcover|gen|generation|z|fold|flip|note)$/;
 const SAFETY = /^(safe|safer|safety|internet|stay|staying|keep|keeping)$/;
 
 /** Words people add around a name: "tiktok app", "iphone 15 pro", "how to set up roblox". Dropped only if nothing matches. */
 const EXTRA = /^(\d+|a|an|the|my|our|for|on|in|to|how|set|up|setup|app|apps|game|games|guide|settings|pro|max|mini|plus|air|new|old|child|childs|son|sons|daughter|daughters|kid|kids|children|childrens|online|what|are|is|and|ultra|[as]\d+|\d+e)$/;
 
 export function findGuides(slugs: readonly string[], query: string): string[] {
+  if (EMERGENCY.test(plain(query))) return [];
   // "Roblox parental controls" means the Roblox guide. Without a name ("my kids parental controls"), or with only a
   // maker's ("Apple parental controls"), it means the phone, tablet and computer settings.
-  const words = plain(query).replace(PLEA, " ").replace(/\bvideo (?=games?\b)/, "").replace(/\bone ?plus\b/, "android phone").split(" ").filter(Boolean);
+  const said = plain(query).replace(PLEA, " ").replace(/\bvideo (?=games?\b)/, "").replace(/\bone ?plus\b/, "android phone")
+    .replace(/\bz (fold|flip)\b/, "galaxy").replace(/\b(iphone|ipad|pixel|galaxy)(?=\d)/, "$1 ").split(" ").filter(Boolean);
+  // "Galaxy A55 5G" and "Pixel 8a" are any Galaxy and any Pixel: every phone of a make has the same settings.
+  const words = PHONE.test(said.join(" ")) ? said.filter((word) => !MODEL.test(word)) : said;
   const named = words.join(" ").replace(CONTROLS, " ").split(" ").filter(Boolean);
   const none = noGuide(query);
   if (none) return slugs.filter((slug) => slug === none.general);
@@ -149,8 +157,11 @@ const PC_GAMES = /\b(pc|computer|laptop) (games?|gaming)\b|\b(games?|gaming) (on
  */
 const PLAYED = [...Object.keys(GUIDE_LIST).filter((slug) => GUIDE_LIST[slug].group === GAMES), "discord", "twitch"];
 const NOT_A_GAME = /^(accounts?|settings?|consoles?|controls?|parental|connect|store|overview|games?|gaming|play|playing|switch|battle|royale|stars?|league|series|beach|guys|fall|video)$/;
+const WHOLE_NAMES = /\b(fall guys|rocket league|boom beach|brawl stars|clash royale|clash of clans|hay day)\b/;
 function namedGame(query: string): string | undefined {
   if (!PC_GAMES.test(plain(query))) return undefined;
+  const whole = WHOLE_NAMES.exec(plain(query));
+  if (whole) return whole[0];
   const game = plain(query).split(" ").filter((word) => (word.length > 3 || word === "ea") && !NOT_A_GAME.test(word) && !EXTRA.test(word) &&
     match(PLAYED, word).some((slug) => slug !== "kindle-e-reader")).join(" ");
   return game && match(PLAYED, game).length ? game : undefined;
@@ -158,7 +169,7 @@ function namedGame(query: string): string | undefined {
 
 /** A voice assistant can be on a speaker, a phone or a tablet, so that is asked too. */
 const VOICE = /\b(voice|google) assistants?\b/;
-export const askWhich = (query: string) => noGuide(query) ? undefined : VOICE.test(plain(query)) ? ASK_WHICH["voice-assistant"]
+export const askWhich = (query: string) => noGuide(query) || EMERGENCY.test(plain(query)) ? undefined : VOICE.test(plain(query)) ? ASK_WHICH["voice-assistant"]
   : PC_GAMES.test(plain(query)) && !namedGame(query) ? ASK_WHICH["pc-games"] : undefined;
 
 /**
@@ -167,7 +178,7 @@ export const askWhich = (query: string) => noGuide(query) ? undefined : VOICE.te
  */
 const NO_GUIDE: { is: RegExp; name: string; general?: string }[] = [
   { is: /\bgoogle ?pay\b|\bg ?pay\b/, name: "Google Pay" },
-  { is: /\bgoogle ?voice\b/, name: "Google Voice" },
+  { is: /\bgoogle ?voice\b(?! assist)/, name: "Google Voice" },
   { is: /\bsky ?kids\b/, name: "Sky Kids" },
   { is: /\bapple ?tv ?(app\b|plus\b|\+)/, name: "the Apple TV app" },
   { is: /\bpc ?game ?pass\b|\bgame ?pass (on |for )?(a |the |my )?(pc|computer|laptop)\b/, name: "PC Game Pass", general: "windows-family-safety" },
@@ -181,8 +192,15 @@ const NO_GUIDE: { is: RegExp; name: string; general?: string }[] = [
   { is: /\bconnect ?(4|four)\b/, name: "Connect 4" },
 ];
 export function noGuide(query: string) {
+  if (EMERGENCY.test(plain(query))) return undefined;
   const asked = plain(query).split(" ").map((word) => nearly(word, "perplexity") ? "perplexity" : word).join(" ");
   return NO_GUIDE.find(({ is }) => is.test(asked));
+}
+
+/** Only a guide's own name is sure to be what they meant. Any other answer is a guess, and must not hide the help. */
+export function isGuideName(query: string): boolean {
+  const asked = squeezed(plain(query).replace(CONTROLS, " "));
+  return Object.keys(GUIDE_LIST).some((slug) => squeezed(GUIDE_LIST[slug].name) === asked);
 }
 
 function search(slugs: readonly string[], query: string): string[] {
