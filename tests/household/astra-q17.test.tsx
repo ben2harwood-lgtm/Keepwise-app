@@ -85,7 +85,7 @@ describe("J01-7: selections follow the adult's account id and the household map"
     const programmes = readFileSync("components/programmes/ProgrammesApp.tsx", "utf8");
     expect(programmes).toContain("const ready = memberReady && loaded && aimTaken;");
     expect(programmes).toContain("const aimed = takePersonTarget(map ?? undefined);");
-    expect(programmes).toContain('if (aimed === "unknown" || isPersonId(aimed)) setPerson(aimed);');
+    expect(programmes).toContain("if (aimed === \"unknown\" || isPersonId(aimed)) setAim({ person: aimed, on });");
     const home = readFileSync("components/household/MapHome.tsx", "utf8");
     expect(home.match(/aimAtPerson\([^)]*, map\)/g)).toHaveLength(2);
     expect(home).toContain("takeStepTarget(map)");

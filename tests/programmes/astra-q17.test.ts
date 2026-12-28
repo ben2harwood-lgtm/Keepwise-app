@@ -50,9 +50,9 @@ describe("J01-8: every programme callback comes after Ben's signed landline line
       expect(step.why).not.toContain("check on a number you already have");
       for (const line of step.steps) if (!line.startsWith("Ask")) expect(line).not.toMatch(CALLBACK);
     }
-    // The relative still keeps the landline precaution on its own.
-    expect(steps("relative-online", "p4").find((s) => s.id === "numbers")!.steps.join(" ")).toContain("wait at least 10 to 15 minutes");
-    expect(steps("relative-online", "p4", undefined, "p4").find((s) => s.id === "numbers")!.steps.join(" ")).toContain("wait at least 10 to 15 minutes");
+    // Roll-44 Q06 J01-6: with no callback shown, the old "only phone" precaution is gone too (no landline line at all).
+    expect(steps("relative-online", "p4").flatMap((s) => s.steps).join(" ")).not.toMatch(/landline/i);
+    expect(steps("relative-online", "p4", undefined, "p4").flatMap((s) => s.steps).join(" ")).not.toMatch(/landline/i);
   });
 
   it("never puts the wait before a 999 line", () => {
@@ -72,9 +72,10 @@ describe("J01-11: the travel programme gives Northern Ireland's alternative numb
     expect(plan()[0]).toMatch(/^Child missing\? Call 999 now/);
     expect(plan()[1]).toBe(NI_101);
   });
-  it("closed: as before", () => {
+  it("closed: no 101 without the exception (roll-44 Q06 J01-7)", () => {
     expect(plan()).not.toContain(NI_101);
     expect(plan()[0]).toMatch(/^Child missing\? Call 999 now/);
+    expect(plan().join(" ")).not.toContain("101");
   });
 });
 

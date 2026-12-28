@@ -51137,7 +51137,7 @@
         "/library/programmes"
       ],
       "kind": "boundary",
-      "evidence": "Reworded 28 Dec to Astra roll-44 Q01 J01-1 (the same words as /code-word CLM-422-488, roll-41 J01-1): PROGRAMME_LANDLINE in lib/programmes/catalogue.ts. Earlier: Ben's signed landline line (CLM-3635, approved 22 Dec for the relative's view), reused from its shared source (LANDLINE in lib/free-tools/code-word-fixes.ts), never retyped, before every instruction to call back in the programmes: new device's numbers step, and both versions of the relative going online's numbers step (callBack in lib/programmes/catalogue.ts). The reasons no longer tell anyone to call back. Astra Q17 J01-8 (28 Dec, blocker; Police.uk, North Wales Police: the scammer can stay on the line). Its own row because /library/programmes is a new place for it. Group programme-landline; closed, no callback instruction shows, so none comes before the precaution. No step that calls back has a 999 line, so the wait never comes before one. tests/programmes/astra-q17.test.ts.",
+      "evidence": "28 Dec, Astra roll-44 Q06 J01-6 (blocker; Police.uk: a different phone line; BT: handsets can join an existing call): also before calling the bank back in both versions of the relative going online's bank-call rule (BANK_CALL in lib/programmes/catalogue.ts), after \"If a call says it’s the bank, hang up.\" Closed, the bank rule shows only that line, with no instruction to call back, and no step shows the old \"only phone\" precaution (CLM-499-746 withdrawn). tests/programmes/astra-roll44-q06.test.ts. Reworded 28 Dec to Astra roll-44 Q01 J01-1 (the same words as /code-word CLM-422-488, roll-41 J01-1): PROGRAMME_LANDLINE in lib/programmes/catalogue.ts. Earlier: Ben's signed landline line (CLM-3635, approved 22 Dec for the relative's view), reused from its shared source (LANDLINE in lib/free-tools/code-word-fixes.ts), never retyped, before every instruction to call back in the programmes: new device's numbers step, and both versions of the relative going online's numbers step (callBack in lib/programmes/catalogue.ts). The reasons no longer tell anyone to call back. Astra Q17 J01-8 (28 Dec, blocker; Police.uk, North Wales Police: the scammer can stay on the line). Its own row because /library/programmes is a new place for it. Group programme-landline; closed, no callback instruction shows, so none comes before the precaution. No step that calls back has a 999 line, so the wait never comes before one. tests/programmes/astra-q17.test.ts.",
       "scope": "Member programmes page, numbers steps. Adult-held.",
       "owner": "KW-352/programme-landline",
       "status": "pending-ben",
@@ -51153,7 +51153,7 @@
         "/library/programmes"
       ],
       "kind": "boundary",
-      "evidence": "Shared words item 4 (emergency thread, 28 Dec), word for word, after the travel programme's missing-child line, which keeps the 999 instruction first. Only 028 9065 0222 is a link (tel:02890650222, components/programmes/ProgrammesApp.tsx StepLine); 101 stays plain text. Astra Q17 J01-11 (28 Dec; NI Direct reporting crime). Group travel-ni; closed, the travel plan reads as before. tests/programmes/astra-q17.test.ts.",
+      "evidence": "28 Dec, Astra roll-44 Q06 J01-7: 101 and this line show together, both behind travel-ni (MISSING_CHILD in lib/programmes/catalogue.ts), with the 999 instruction first. Closed, neither shows: the missing-child line keeps its 999 instruction without 101 (CLM-422-508). tests/programmes/astra-roll44-q06.test.ts. Shared words item 4 (emergency thread, 28 Dec), word for word, after the travel programme's missing-child line, which keeps the 999 instruction first. Only 028 9065 0222 is a link (tel:02890650222, components/programmes/ProgrammesApp.tsx StepLine); 101 stays plain text. Astra Q17 J01-11 (28 Dec; NI Direct reporting crime). Group travel-ni. tests/programmes/astra-q17.test.ts.",
       "scope": "Member programmes page, travel programme, plan step. Adult-held.",
       "owner": "KW-352/travel-ni",
       "status": "pending-ben",
@@ -66705,10 +66705,10 @@
       "sources": ["lib/programmes/catalogue.ts"],
       "surfaces": ["/library/programmes"],
       "kind": "boundary",
-      "evidence": "Words from the outside check B19, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
+      "evidence": "Withdrawn 28 Dec: Astra roll-44 Q06 J01-6 (blocker) found the \"only phone\" precaution leaves a landline risk, since two handsets can share a line. With programme-landline closed the relative going online's numbers step now shows no callback and no landline line; open, PROGRAMME_LANDLINE (CLM-422-475) comes before the callback. The same sentence on /code-word keeps its own row, CLM-422-511. Withdrawn 28 Dec: Astra roll-44 Q06 J01-6 (blocker) found the \"only phone\" precaution leaves a landline risk, since two handsets can share a line. With programme-landline closed the relative going online's numbers step now shows no callback and no landline line; open, PROGRAMME_LANDLINE (CLM-422-475) comes before the callback. Words from the outside check B19, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
       "scope": "Members' pages and the steps they share, before sign-in opens.",
       "owner": "KW-MEMBER-LINES",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -67694,10 +67694,10 @@
       "sources": ["components/programmes/ProgrammesApp.tsx"],
       "surfaces": ["/library/programmes"],
       "kind": "boundary",
-      "evidence": "Shown when a saved link names someone who is no longer on the map. Nobody is chosen (Astra R38 J01-8).",
+      "evidence": "Withdrawn 28 Dec: replaced by CLM-422-510 (Astra roll-44 Q06 J01-5), because a map replaced in another tab can still hold the linked person. Shown when a saved link names someone who is no longer on the map. Nobody is chosen (Astra R38 J01-8).",
       "scope": "Members' pages and the steps they share, before sign-in opens.",
       "owner": "KW-MEMBER-LINES",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The source or what the page does changes."
     },
     {
@@ -90200,6 +90200,86 @@
       "owner": "Project review: home page words",
       "status": "pending-ben",
       "withdrawWhen": "The page, the service named or the behaviour described changes."
+    },
+    {
+      "id": "CLM-422-507",
+      "wording": "A text or WhatsApp message from a “new number” asks for money? Don’t use that number to check. Call the person’s saved number or someone else you trust before sending anything.",
+      "sources": [
+        "lib/programmes/catalogue.ts"
+      ],
+      "surfaces": [
+        "/library/programmes"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra roll-44 Q06 J01-6 (28 Dec, blocker): the travel programme told families to call a trusted number without the landline precaution, and not only for requests received by text. Astra's second fix: the instruction is limited to messages, so the phone that rang is never the one used to check (Police.uk banking fraud: a different phone line). NEW_NUMBER in lib/programmes/catalogue.ts. Group travel-message; closed, the line keeps only its warning with no instruction to call (CLM-422-509). tests/programmes/astra-roll44-q06.test.ts.",
+      "scope": "Member programmes page, travel programme, plan step. Adult-held.",
+      "owner": "KW-352/travel-message",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-508",
+      "wording": "Child missing? Call 999 now if they’re a young child, may be in danger, or you’re not sure. You don’t have to wait 24 hours. Abroad, use the local emergency number.",
+      "sources": [
+        "lib/programmes/catalogue.ts"
+      ],
+      "surfaces": [
+        "/library/programmes"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra roll-44 Q06 J01-7 (28 Dec; NI Direct reporting crime): with travel-ni closed, 101 showed without Northern Ireland's 028 9065 0222 exception. Closed, the travel plan's missing-child line now keeps shared words item 12's 999 instruction first and leaves out 101, so 101 never shows without the exception; open, the full line with 101 and the exception (CLM-422-476) show together. Every sentence is the existing line's (CLM-499-770 and the item 12 words), none added. MISSING_CHILD in lib/programmes/catalogue.ts. tests/programmes/astra-roll44-q06.test.ts.",
+      "scope": "Member programmes page, travel programme, plan step. Adult-held.",
+      "owner": "KW-MEMBER-LINES",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-509",
+      "wording": "A “new number” asks for money? Don’t use that number to check.",
+      "sources": [
+        "lib/programmes/catalogue.ts"
+      ],
+      "surfaces": [
+        "/library/programmes"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra roll-44 Q06 J01-6 (28 Dec, blocker): with travel-message closed, the travel programme keeps the warning (CLM-499-773, 774) and leaves out the instruction to call a trusted number, so no call back shows without the landline precaution. Open, CLM-422-507. NEW_NUMBER in lib/programmes/catalogue.ts. tests/programmes/astra-roll44-q06.test.ts.",
+      "scope": "Member programmes page, travel programme, plan step. Adult-held.",
+      "owner": "KW-MEMBER-LINES",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-510",
+      "wording": "Your household map has changed since you followed that link. Choose who this is for.",
+      "sources": [
+        "components/programmes/ProgrammesApp.tsx"
+      ],
+      "surfaces": [
+        "/library/programmes"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra roll-44 Q06 J01-5 (28 Dec): a person chosen through a household map link is bound to the map it was chosen on (selectionKey in lib/household/concern.ts). Shown when that map has since been replaced, here or in another tab, even by one that looks the same, or the person is no longer on it: nobody is chosen for the adult. Replaces CLM-499-829, which said the person wasn't on the map, untrue when another tab's map holds someone with the same id. tests/household/astra-roll44-q06.test.tsx.",
+      "scope": "Members' pages and the steps they share, before sign-in opens.",
+      "owner": "KW-MEMBER-LINES",
+      "status": "pending-ben",
+      "withdrawWhen": "The source or what the page does changes."
+    },
+    {
+      "id": "CLM-422-511",
+      "wording": "If the landline they rang is your only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes.",
+      "sources": [
+        "app/code-word/page.tsx"
+      ],
+      "surfaces": [
+        "/code-word"
+      ],
+      "kind": "boundary",
+      "evidence": "Registration only, 28 Dec: this sentence on the code word page (held voice-clone answer) was covered by CLM-499-746, a programmes row withdrawn for Astra roll-44 Q06 J01-6. The code word page's own wording belongs to its thread (roll-41); this row only keeps the existing sentence on the register, unchanged, until that thread rewords or withdraws it.",
+      "scope": "Code word page, held quiz answer. Adult-held.",
+      "owner": "KW-tools/code-word",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     }
   ]
 }

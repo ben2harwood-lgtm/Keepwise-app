@@ -35,9 +35,37 @@ const callBack = (step: string): string[] => approved("programme-landline") ? [P
 
 /**
  * Shared words item 4 (28 Dec), word for word, after the missing-child line, keeping the emergency instruction first
- * (Astra Q17 J01-11). CLM-422-476, group travel-ni, pending; closed, the travel plan reads as before.
+ * (Astra Q17 J01-11). CLM-422-476, group travel-ni, pending; closed, neither it nor 101 shows (MISSING_CHILD, roll-44 Q06 J01-7).
  */
 export const NI_101 = "In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.";
+
+/**
+ * The bank-call rule, both versions (Astra roll-44 Q06 J01-6): hang up, then the shared landline line (PROGRAMME_LANDLINE,
+ * CLM-422-475, never retyped) before calling the bank back, because two handsets can share the line they rang. Closed,
+ * only "hang up" shows: no instruction to call back comes without the precaution.
+ */
+export const BANK_CALL = (): string[] => [
+  "If a call says it’s the bank, hang up.",
+  ...callBack("Then call the number on the back of the card, or dial 159 yourself if your bank takes part. Your provider may charge for 159."),
+];
+
+/**
+ * The travel plan's missing-child line (Astra roll-44 Q06 J01-7). 101 and Northern Ireland's exception (NI_101) only ever
+ * show together, both behind travel-ni, with the 999 instruction first. Closed, the line keeps its 999 instruction and
+ * leaves out 101, so nobody is given 101 without the exception (CLM-422-508).
+ */
+export const MISSING_CHILD = (): string[] => approved("travel-ni")
+  ? ["Child missing? Call 999 now if they’re a young child, may be in danger, or you’re not sure. Otherwise call 101 now. You don’t have to wait 24 hours. Abroad, use the local emergency number.", NI_101]
+  : ["Child missing? Call 999 now if they’re a young child, may be in danger, or you’re not sure. You don’t have to wait 24 hours. Abroad, use the local emergency number."];
+
+/**
+ * A "new number" asking for money (Astra roll-44 Q06 J01-6): the instruction to call a trusted number is limited to
+ * messages, so nobody is told to call back on a landline the scammer may still hold (CLM-422-507, group travel-message).
+ * Closed, the line keeps only its warning, with no instruction to call (CLM-422-509).
+ */
+export const NEW_NUMBER = (): string => approved("travel-message")
+  ? "A text or WhatsApp message from a “new number” asks for money? Don’t use that number to check. Call the person’s saved number or someone else you trust before sending anything."
+  : "A “new number” asks for money? Don’t use that number to check.";
 
 export const PROGRAMME_IDS = ["new-device", "first-ai-app", "secondary-school", "relative-online", "travel", "new-console"] as const;
 export type ProgrammeId = (typeof PROGRAMME_IDS)[number];
@@ -486,9 +514,8 @@ function relativeOnline(context: Context): ProgrammeStep[] {
     why: "Caller ID and voices can be faked.",
     steps: [
       "Save family numbers under names they recognise.",
+      // Closed, neither the callback nor any landline line shows: the old "only phone" precaution is gone (roll-44 Q06 J01-6).
       ...callBack("Agree: if anyone asks for money, hang up and call back on a number you already trust."),
-      // Closed, the precaution stays on its own; open, the landline line above holds it.
-      ...(approved("programme-landline") ? [] : ["Tell them: “If the landline they rang is your only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes.”"]),
       "Never give a caller a password, PIN or sign-in code.",
       "Leave the card by the phone.",
     ],
@@ -499,9 +526,7 @@ function relativeOnline(context: Context): ProgrammeStep[] {
     why: "Calls that claim to be the bank or the police are a common way people are talked into moving money.",
     steps: [
       "A bank or the police will never ask you to move money to a “safe account”.",
-      "If a call says it’s the bank, hang up. Use a different phone if you can.",
-      "If the landline they rang is your only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes.",
-      "Then call the number on the back of the card, or dial 159 yourself if your bank takes part. Your provider may charge for 159.",
+      ...BANK_CALL(),
     ],
     link: { href: "/first-hour", label: "Open the first-hour steps" },
   }, {
@@ -564,7 +589,6 @@ function relativeOnlineSelf(older: boolean): ProgrammeStep[] {
     steps: [
       "Save family numbers under names you recognise.",
       ...callBack("Keep to the rule: if anyone asks for money, hang up and call back on a number you already trust."),
-      ...(approved("programme-landline") ? [] : ["If the landline they rang is your only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes."]),
       "Never give a caller your password, PIN or sign-in code.",
       "Keep the card by the phone.",
     ],
@@ -575,9 +599,7 @@ function relativeOnlineSelf(older: boolean): ProgrammeStep[] {
     why: "Calls that claim to be the bank or the police are a common way people are talked into moving money.",
     steps: [
       "A bank or the police will never ask you to move money to a “safe account”.",
-      "If a call says it’s the bank, hang up. Use a different phone if you can.",
-      "If the landline they rang is your only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes.",
-      "Then call the number on the back of the card, or dial 159 yourself if your bank takes part. Your provider may charge for 159.",
+      ...BANK_CALL(),
     ],
     link: { href: "/first-hour", label: "Open the first-hour steps" },
   }, {
@@ -626,11 +648,10 @@ function travel(): ProgrammeStep[] {
     title: "Agree what to do if someone gets separated or a phone is lost",
     why: "A plan made calmly at home is easier to follow than one made in a crowd.",
     steps: [
-      "Child missing? Call 999 now if they’re a young child, may be in danger, or you’re not sure. Otherwise call 101 now. You don’t have to wait 24 hours. Abroad, use the local emergency number.",
-      ...(approved("travel-ni") ? [NI_101] : []),
+      ...MISSING_CHILD(),
       "Pick a meeting point for each busy place. Agree to ask staff or a trusted adult for help.",
       "If a phone is lost or stolen, tell the mobile provider and lock it if you can. If it has banking apps or payment cards on it, contact each bank or card provider straight away.",
-      "A “new number” asks for money? Don’t use that number to check. Call the person’s saved number or someone else you trust before sending anything.",
+      NEW_NUMBER(),
     ],
     link: { href: "/code-word", label: "Check your callback card" },
   }, {
