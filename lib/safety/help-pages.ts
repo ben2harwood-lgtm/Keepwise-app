@@ -58,7 +58,7 @@ export const NO_VOICE_HELP = {
 /** Where to report a scam, in one order everywhere. Each condition is its own paragraph or bullet. */
 export const REPORT = {
   EMERGENCY: "Emergency? Call 999 now.",
-  SCOTLAND: { lead: "Live in Scotland or did it happen there?", rest: "Call Police Scotland on 101 in Scotland or 0300 426 0101 elsewhere in the UK." },
+  SCOTLAND: { lead: "Live in Scotland or did it happen there?", rest: "Call 999 if the scam is happening right now, even if the scammer isn't there with you. Otherwise call Police Scotland on 101 in Scotland or 0300 426 0101 elsewhere in the UK." },
   ONGOING: "Elsewhere call 101 for ongoing non-emergency scams.",
   ENGLAND_WALES: { lead: "England and Wales.", rest: "Also call 101 if a crime is about to happen, the suspect is known or easily identified in the UK, or someone may be vulnerable." },
   NI: { lead: "Northern Ireland.", rest: "Also call 101 if it happened in the last 24 hours, you know the suspect and they live there, someone may be vulnerable or police could preserve evidence or prevent loss." },
@@ -141,7 +141,7 @@ export const FIRST_HOUR_PAGE = {
   VULNERABLE: "Tell the bank if illness, grief, fear, pressure or anything else made it harder to protect yourself when you paid.",
   NOTE: "If private, note when, who and any reference.",
   ANOTHER_ADULT: "Worried about another adult's money? Get help here.",
-  ONGOING: "Ongoing non-emergency scam? Call police now. See reporting numbers.",
+  ONGOING: "Scam still happening? Call police now. See reporting numbers.",
   PASSWORDS: "On a trusted device, change exposed passwords, email first. Could they have a sign-in code?",
   SIGN_IN: "If you can still get in, change the password if there is one, then sign out all other devices. If you can't, start the service's own account recovery now. Type its address yourself.",
   NO_BANKING: "Don't use online banking on a device the scammer may have reached until it has been checked.",

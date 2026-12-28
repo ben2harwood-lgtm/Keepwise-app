@@ -70174,7 +70174,7 @@
     },
     {
       "id": "CLM-1227-018",
-      "wording": "Reporting a scam: Emergency? Call 999 now. Live in Scotland or did it happen there? Call Police Scotland on 101 in Scotland or 0300 426 0101 elsewhere in the UK. Elsewhere call 101 for ongoing non-emergency scams. England and Wales. Also call 101 if a crime is about to happen, the suspect is known or easily identified in the UK, or someone may be vulnerable. Northern Ireland. Also call 101 if it happened in the last 24 hours, you know the suspect and they live there, someone may be vulnerable or police could preserve evidence or prevent loss. On Tesco Mobile or giffgaff in Northern Ireland use 028 9065 0222 instead of 101. Otherwise use Report Fraud online or call 0300 123 2040. Report Fraud: reportfraud.police.uk.",
+      "wording": "Reporting a scam: Emergency? Call 999 now. Live in Scotland or did it happen there? Call 999 if the scam is happening right now, even if the scammer isn’t there with you. Otherwise call Police Scotland on 101 in Scotland or 0300 426 0101 elsewhere in the UK. Elsewhere call 101 for ongoing non-emergency scams. England and Wales. Also call 101 if a crime is about to happen, the suspect is known or easily identified in the UK, or someone may be vulnerable. Northern Ireland. Also call 101 if it happened in the last 24 hours, you know the suspect and they live there, someone may be vulnerable or police could preserve evidence or prevent loss. On Tesco Mobile or giffgaff in Northern Ireland use 028 9065 0222 instead of 101. Otherwise use Report Fraud online or call 0300 123 2040. Report Fraud: reportfraud.police.uk.",
       "sources": ["lib/safety/printed-pack-lines.ts"],
       "surfaces": ["/library/first-phone/pack"],
       "kind": "boundary",
@@ -92590,7 +92590,7 @@
       "id": "CLM-423-220",
       "wording": "Live in Scotland or did it happen there?",
       "lines": [
-        "Call Police Scotland on 101 in Scotland or 0300 426 0101 elsewhere in the UK."
+        "Call 999 if the scam is happening right now, even if the scammer isn't there with you. Otherwise call Police Scotland on 101 in Scotland or 0300 426 0101 elsewhere in the UK."
       ],
       "sources": [
         "lib/safety/help-pages.ts"
@@ -93691,7 +93691,7 @@
     },
     {
       "id": "CLM-423-288",
-      "wording": "Ongoing non-emergency scam? Call police now. See reporting numbers.",
+      "wording": "Scam still happening? Call police now. See reporting numbers.",
       "sources": [
         "lib/safety/help-pages.ts"
       ],
