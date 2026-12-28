@@ -114,7 +114,10 @@ const MAKER = /^(apple|google|amazon|microsoft)$/;
 /** Said by someone who wants help, not the name of anything. */
 const PLEA = /\b(i |we )?(need |want )?help( me| us)?( with| on)?\b/;
 /** Someone typing an emergency number wants the help, never a guide that happens to mention calls. */
-const EMERGENCY = /\b(9 ?9 ?9|112|911|101|111|0800)\b/;
+const EMERGENCY = /(^| )(999|9 9 9|112|1 1 2|911|101|111|116 ?123|0[38]\d\d+)( |$)/;
+/** Read from what was typed, before punctuation goes, so "999/112" and "08001111" count. Arabic and Persian digits too. */
+const isEmergency = (query: string) => query.includes("🆘") || EMERGENCY.test(query.normalize("NFKD")
+  .replace(/[\u0660-\u0669\u06f0-\u06f9]/g, (digit) => String(digit.charCodeAt(0) % 16)).replace(/\D+/g, " "));
 const PHONE = /\b(android|samsung|galaxy|pixel|iphone|ipad)\b/;
 const MODEL = /\d|^(fe|edge|xl|nord|ce|lite|open|xcover|gen|generation|z|fold|flip|note)$/;
 const SAFETY = /^(safe|safer|safety|internet|stay|staying|keep|keeping)$/;
@@ -123,7 +126,7 @@ const SAFETY = /^(safe|safer|safety|internet|stay|staying|keep|keeping)$/;
 const EXTRA = /^(\d+|a|an|the|my|our|for|on|in|to|how|set|up|setup|app|apps|game|games|guide|settings|pro|max|mini|plus|air|new|old|child|childs|son|sons|daughter|daughters|kid|kids|children|childrens|online|what|are|is|and|ultra|[as]\d+|\d+e)$/;
 
 export function findGuides(slugs: readonly string[], query: string): string[] {
-  if (EMERGENCY.test(plain(query))) return [];
+  if (isEmergency(query)) return [];
   // "Roblox parental controls" means the Roblox guide. Without a name ("my kids parental controls"), or with only a
   // maker's ("Apple parental controls"), it means the phone, tablet and computer settings.
   const said = plain(query).replace(PLEA, " ").replace(/\bvideo (?=games?\b)/, "").replace(/\bone ?plus\b/, "android phone")
@@ -169,7 +172,7 @@ function namedGame(query: string): string | undefined {
 
 /** A voice assistant can be on a speaker, a phone or a tablet, so that is asked too. */
 const VOICE = /\b(voice|google) assistants?\b/;
-export const askWhich = (query: string) => noGuide(query) || EMERGENCY.test(plain(query)) ? undefined : VOICE.test(plain(query)) ? ASK_WHICH["voice-assistant"]
+export const askWhich = (query: string) => noGuide(query) || isEmergency(query) ? undefined : VOICE.test(plain(query)) ? ASK_WHICH["voice-assistant"]
   : PC_GAMES.test(plain(query)) && !namedGame(query) ? ASK_WHICH["pc-games"] : undefined;
 
 /**
@@ -192,15 +195,9 @@ const NO_GUIDE: { is: RegExp; name: string; general?: string }[] = [
   { is: /\bconnect ?(4|four)\b/, name: "Connect 4" },
 ];
 export function noGuide(query: string) {
-  if (EMERGENCY.test(plain(query))) return undefined;
+  if (isEmergency(query)) return undefined;
   const asked = plain(query).split(" ").map((word) => nearly(word, "perplexity") ? "perplexity" : word).join(" ");
   return NO_GUIDE.find(({ is }) => is.test(asked));
-}
-
-/** Only a guide's own name is sure to be what they meant. Any other answer is a guess, and must not hide the help. */
-export function isGuideName(query: string): boolean {
-  const asked = squeezed(plain(query).replace(CONTROLS, " "));
-  return Object.keys(GUIDE_LIST).some((slug) => squeezed(GUIDE_LIST[slug].name) === asked);
 }
 
 function search(slugs: readonly string[], query: string): string[] {

@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GuideFinderView, whoIsLooking } from "../components/GuideFinder";
 import { getPlatformCatalogue } from "../lib/catalogue";
 import { claims } from "../content/claims/register.json";
-import { askWhich, findGuides, isGuideName, noGuide, FREE_GUIDES, guideHref, GUIDE_GROUPS, GUIDE_LIST, guidesFor } from "../lib/member/guide-list";
+import { askWhich, findGuides, noGuide, FREE_GUIDES, guideHref, GUIDE_GROUPS, GUIDE_LIST, guidesFor } from "../lib/member/guide-list";
 import { AI_TOOLS, APPS, DEVICES, keys } from "../lib/household/catalogue";
 import { startMap, updatePerson } from "../lib/household/state";
 
@@ -109,8 +109,9 @@ describe("finding a guide by name", () => {
   });
 
   it("doesn't take a call for help as the name of a product", () => {
-    for (const query of ["help", "help me", "I need help", "search", "child", "999", "call 999", "help me call 999", "call 112", "999!", "call 9 9 9", "call 0800 1111", "online safety", "child safety", "safety", "i message"]) expect(findGuides(slugs, query), query).toEqual([]);
+    for (const query of ["help", "help me", "I need help", "search", "child", "999", "call 999", "help me call 999", "call 112", "999!", "call 9 9 9", "call 0800 1111", "call 08001111", "call 999/112", "9-9-9", "Roblox 🆘", "Roblox ٩٩٩", "call 116 123", "online safety", "child safety", "safety", "i message"]) expect(findGuides(slugs, query), query).toEqual([]);
     expect(findGuides(slugs, "help with roblox")).toEqual(["roblox"]);
+    expect(findGuides(slugs, "minecraft 1.12")).toEqual(["minecraft"]);
   });
 
   it("knows device models by name", () => {
@@ -140,11 +141,6 @@ describe("finding a guide by name", () => {
     expect(findGuides(slugs, "galaxy s24 ultra")).toEqual(["google-family-link"]);
   });
 
-  it("treats only a guide's own name as sure, so any other answer keeps the help in view", () => {
-    for (const query of ["Roblox", "roblox parental controls", "Google Play", "you tube", "Disney+"]) expect(isGuideName(query), query).toBe(true);
-    for (const query of ["", "call", "messages", "robolx", "roblox chat", "kindle", "help"]) expect(isGuideName(query), query).toBe(false);
-  });
-
   it("shows both kinds of phone when the maker isn't named", () => {
     for (const query of ["phone", "phones", "my sons phone", "phone parental controls"])
       expect(findGuides(slugs, query), query).toEqual(expect.arrayContaining(["apple-screen-time", "google-family-link"]));
@@ -155,14 +151,12 @@ describe("finding a guide by name", () => {
   it("knows when someone else is looking, but not from a page still loading", () => {
     const map = {} as never;
     const keys = [{ view: "map", map, viewer: null }, { view: "map", map, viewer: "p2" }, { view: "empty" }, { view: "cleared" }, { view: "waiting" }, { view: "choose", adults: [] }]
-      .map((display) => whoIsLooking(display as Parameters<typeof whoIsLooking>[0], true));
+      .map((display) => whoIsLooking(display as Parameters<typeof whoIsLooking>[0]));
     expect(new Set(keys).size).toBe(6);
     expect(keys).not.toContain(undefined);
-    expect(whoIsLooking({ view: "checking" }, true)).toBeUndefined();
+    expect(whoIsLooking({ view: "checking" })).toBeUndefined();
     // Neither may keep what the last person typed.
-    for (const view of ["starting", "error"] as const) expect(whoIsLooking({ view }, true)).toBe(view);
-    // Without sharing nobody has said who they are, so it never counts as the same known adult.
-    expect(whoIsLooking({ view: "map", map, viewer: null }, false)).toBe("map");
+    for (const view of ["starting", "error"] as const) expect(whoIsLooking({ view })).toBe(view);
   });
 
   it("finds every guide in the catalogue by its full title", () => {
