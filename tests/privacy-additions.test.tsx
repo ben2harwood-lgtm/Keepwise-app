@@ -35,12 +35,12 @@ describe("lines the outside check asked the privacy notice to add", () => {
   it("shows the app's lines on their own approval, and nothing about Apple or sharing while those are off", async () => {
     const html = await notice([...all.map(({ id }) => id), "CLM-400-238", "CLM-400-121"]);
     for (const name of ["app", "appReminders", "appLock", "appRemoval", "appAccount", "fetchedAgain"] as const) expect(has(html, NOTICE_ADDITIONS[name].id), name).toBe(true);
-    for (const name of [...APPLE, "sharingLater", "sharingLinks", "sharingChild"] as const) expect(has(html, NOTICE_ADDITIONS[name].id), name).toBe(false);
+    for (const name of [...APPLE, "sharingLater", "sharingLinks", "sharingChild", "sharingRecovery", "sharingInvites", "sharingPage"] as const) expect(has(html, NOTICE_ADDITIONS[name].id), name).toBe(false);
   });
 
   it("shows Apple's lines once memberships can be bought through Apple, and sharing's while sharing is on", async () => {
     const html = await notice([...all.map(({ id }) => id), "CLM-400-238", "CLM-400-120", "CLM-400-121", "CLM-400-123"], { sharing: true, apple: true });
-    for (const name of ["applePays", "appleRecords", "appleEmails", "deleteApple", "deleteNow", "sharingLater", "sharingLinks", "sharingChild"] as const) expect(has(html, NOTICE_ADDITIONS[name].id), name).toBe(true);
+    for (const name of ["applePays", "appleRecords", "appleEmails", "deleteApple", "deleteNow", "sharingLater", "sharingLinks", "sharingChild", "sharingRecovery", "sharingInvites", "sharingPage"] as const) expect(has(html, NOTICE_ADDITIONS[name].id), name).toBe(true);
     // The child's line sits in the part written for children.
     expect(html.indexOf(NOTICE_ADDITIONS.sharingChild.lines[0])).toBeGreaterThan(html.indexOf('id="children"'));
   });

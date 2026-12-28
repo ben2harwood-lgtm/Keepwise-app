@@ -250,6 +250,7 @@ function AccountPrivacy({ checked, running, membership, course, email }: { check
         <h2>If you share your household plan.</h2>
         {!sharingOn() && <p><strong>Sharing is paused.</strong> Nothing new is shared and no library access comes from a household. If sharing resumes, a browser still in a household sends the changes made on it while paused, so leave first if you don&apos;t want that. We keep what is listed below until you leave (from your account page), delete your account, or we delete it.</p>}
         <p>Sharing is optional. When you turn it on, your household plan is locked on your device before it is sent, together with the keys needed to share it. We cannot read the plan, and it is padded to a fixed size so its length gives nothing away. We can see which accounts share a household, how many browsers each adult has and when each was added, when the plan was made and last changed, and how often sharing requests are made.</p>
+        <Added line="sharingPage" />
         <Added line="sharingLinks" />
         <p>We store:</p>
         <ul>
@@ -259,6 +260,8 @@ function AccountPrivacy({ checked, running, membership, course, email }: { check
           <li>invitations: a scrambled form of the code, which household it is for, which account made it, when it expires (24 hours after it is made) and when it was used. An invitation is deleted when it is cancelled, when a new invitation is made after it has expired or been used, when the household key changes, or when the household is deleted. If the account that made it is deleted, the invitation no longer records who made it;</li>
           <li>a count of your recent sharing requests and when the current ten-minute count started, to stop misuse. It is overwritten as you use sharing and deleted with your account.</li>
         </ul>
+        <Added line="sharingRecovery" />
+        <Added line="sharingInvites" />
         <p><strong>What other adults see.</strong> Every approved adult in a household can see and change the whole shared plan, including who can recover each person&apos;s accounts, who people check with, and dated marks and check-ins. Every approved adult can invite, approve and remove others; there is no administrator. Each approved adult sees every other adult&apos;s email address partly hidden (its first letter and the part after the @), which browsers belong to each adult, and each browser&apos;s join date and short code. When you ask to join, the approved adults see your partly hidden email, request date and short code straight away, before anyone approves you. You see none of theirs until you are approved.</p>
         <Added line="sharingLater" />
         {sharingDetails() && <p>Every approved adult also sees what the map says about each child: their age band and when you last confirmed it, devices, apps and AI tools, what kind of main account they have, who can get them back into it, who they check with, phone times and where their phone charges, when their phone was last replaced, the school’s AI and device rules, spending rules, and whether they live across two homes.</p>}

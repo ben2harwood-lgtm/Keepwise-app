@@ -77,6 +77,18 @@ export const NOTICE_ADDITIONS = {
     id: "CLM-1227-059",
     lines: ["If you pay through Apple, Apple takes your payments, renews your membership and sends its own messages about it. We don’t send renewal reminders for those payments. Cancel in your Apple subscriptions settings, and ask Apple for any refund. The rest of this section, section 6 (including our own 14-day refund promise) and the purchase and renewal emails in section 7 are for memberships bought on keepwise.uk. The rest of these terms still apply to you, including our promises in sections 11 and 12. Nothing here takes away your legal rights, whether against us or Apple."],
   },
+  sharingRecovery: {
+    id: "CLM-1227-060",
+    lines: ["If your household has a recovery code, we also keep when the current one was made and which account made it. Every approved adult sees the date, and whether they or another adult made it. Any of them can make a new code, and then the old one stops working. We delete this record with the code. If the account that made the code is deleted, we no longer hold who made it."],
+  },
+  sharingInvites: {
+    id: "CLM-1227-061",
+    lines: ["The browser that invites someone makes the invitation code. We receive the code itself only when someone uses the invitation, and we don’t keep it."],
+  },
+  sharingPage: {
+    id: "CLM-1227-062",
+    lines: ["Your plan is locked by the KeepWise page your browser loads from us, so you are trusting that page as well as the lock."],
+  },
 } as const;
 
 /** The lines of one addition once its claim is approved, and nothing before. */

@@ -1,6 +1,6 @@
 # Children's privacy assessment for the January 2027 launch
 
-**Draft until Ben signs it.** Not legal advice. This replaces the drafts for a smaller opening on 3 January. Ben decided on 28 December that everything opens together, in full, once the iPhone app is through. So this covers the free site, sign-in, buying, the family course, the academy and the phone apps as one launch. If a later build changes anything in section 2, read section 8 before opening.
+**Draft until Ben signs it.** Not legal advice. This replaces the drafts for a smaller opening on 3 January. Ben decided on 28 December that everything opens together, in full, once the iPhone app is through. So this covers the free site, sign-in, buying, sharing a household plan between adults, the family course, the academy and the phone apps as one launch. If a later build changes anything in section 2, read section 8 before opening.
 
 It answers the outside checks of 25 to 28 December (A16, roll-11, roll-12 and roll-30) and follows the seven steps in the ICO's Children's Code.
 
@@ -64,6 +64,16 @@ The course and academy rows come from today's code. Their final versions aren't 
 
 Cloudflare and Resend may handle information in the United States, and Supabase's support staff can be in other countries. The privacy notice names the protections. Where Zoho keeps our inbox is not yet proved.
 
+### Sharing a household plan between adults
+
+Sharing is off until an adult turns it on. Up to six adults can share one plan, on up to twelve browsers. The plan is locked in the adult's browser before it is sent, and we can't read it.
+
+| What | What is involved | Who can see it | How long |
+| --- | --- | --- | --- |
+| The shared plan | The whole household map. For each numbered child: age band, devices, apps and AI tools, account type, who can recover the account and who they check with, phone times and where the phone charges, school AI and device rules, spending rules, and whether they live across two homes. No names | Every approved adult can see and change all of it, and can approve more adults. We hold only the locked copy | On our server until the last approved browser leaves. On each adult's devices until they remove it. Anything an adult copied or printed stays with them |
+| Records about sharing | Which accounts share a household, their browsers and dates, who made each invitation or recovery code, how often the plan and its key have changed, and a count of recent requests | Us and Supabase. Each approved adult sees the others' partly hidden email addresses and dates | Until the adult leaves or deletes their account, or the household ends. Invitations last 24 hours, and the record of one goes as the notice says |
+| A printed recovery code | A code that can add a browser again, used with the account of an adult still in the household | Whoever has the paper | Until a new code is made, or someone leaves |
+
 ### The iPhone and Android apps
 
 The apps show the same site to an adult who has signed in. On top of the above:
@@ -81,7 +91,7 @@ The apps show the same site to an adult who has signed in. On top of the above:
 
 ### Not in this launch, and not covered here
 
-Sharing a household between adults, the scam checker, screenshots, visitor counting and optional email reminders that need a separate yes. Each needs its own look first.
+The scam checker, screenshots, visitor counting and optional email reminders that need a separate yes. Each needs its own look first.
 
 ## 3. Who we have asked
 
@@ -99,7 +109,7 @@ We have no data protection officer. We are a very small company and don't watch 
 - **Sensitive details.** We don't ask for health or other sensitive details. We use the safeguarding condition only where necessary to protect a child or a qualifying adult at risk, necessary for substantial public interest, and consent cannot be given, cannot reasonably be obtained or would undermine protection. We record the reason. The required policy document is the section "Someone may be in danger" in [how we handle people's information](PRIVACY_PROCEDURES.md). It covers each data protection principle, with how we separate what someone told us from what is known, correct mistakes and limit who can open a record. An adult qualifies where we have reasonable cause to suspect that they need care and support, that they are experiencing or at risk of neglect or harm, and that they can't protect themselves because of those needs. We act on that suspicion and don't wait for proof. The condition is Schedule 1, paragraph 18 of the Data Protection Act 2018. If sensitive details are needed for a legal claim, we rely on the legal claims condition. Otherwise we delete them, or obtain explicit consent before using them. Information about someone who may have committed an offence follows the same paragraph and goes only to the police or children's services.
 - **Extra care for children.** The law asks online services likely to be used by children to think about their higher need for protection when a service is designed. Sections 5 and 6 do that. Younger children may not understand what a device remembers. Older children may deliberately seek help without someone at home knowing. We assess the danger to children whose devices are monitored separately, as risks 1a and 1b.
 - **Why it is needed.** No page can be delivered without an internet address. First-phone answers, the callback card and guide reminders stay with the reader. Emails reach us, and Cloudflare keeps records of visits. An adult's account needs an email address, and a purchase needs the records tax law asks for. The course and the academy need nothing from a child.
-- **Less would not work.** An adult's household plan saves by itself, because it is built over many visits and a parent who lost it each time could not use it. The notice says so before sign-in and on the page. We considered keeping household plans on our servers, so they could be recovered. We chose not to, because we would then hold information about children. The cost is that a lost phone can mean a lost plan. The site says so.
+- **Less would not work.** An adult's household plan saves by itself, because it is built over many visits and a parent who lost it each time could not use it. The notice says so before sign-in and on the page. We considered keeping household plans on our servers, so they could be recovered. We chose not to, because we would then hold information about children. The cost is that a lost phone can mean a lost plan. The site says so. If an adult turns on sharing, our server holds a locked copy that we can't read, because the other adults' browsers have to fetch it from somewhere.
 - **Not used for anything else.** No adverts, no profiles, no selling, no automatic decisions about anyone, no location and no training of AI models with visitors' information.
 
 ## 5. The fifteen standards
@@ -114,7 +124,7 @@ We have no data protection officer. We are a very small company and don't watch 
 | 6. Keep our own promises | Unapproved words and unproved facts keep the notice in Draft | The company facts in section 7 |
 | 7. Private by default | First-phone answers and finished course sessions are kept only if someone presses to keep them. An adult's plans save in the browser because that is what the tool is for | Shared devices, risks 1 and 1a |
 | 8. Collect little | Age bands, numbered children, no names | Free writing in emails, risk 4 |
-| 9. Don't share | Only the companies that run the site and email. Others only for the law or safety | None known |
+| 9. Don't share | Only the companies that run the site and email. Others only for the law or safety. A household plan goes to other adults only if a parent turns on sharing and each new adult is approved | A child isn't asked before a parent shares (risk 13) |
 | 10. Location | Never asked for or used by us. An internet address can suggest a rough area to Cloudflare | None known |
 | 11. Parental controls | Some guides tell parents to explain any monitoring to their child. KeepWise itself monitors nobody | None known |
 | 12. Profiling | None | None |
@@ -132,7 +142,7 @@ We have no data protection officer. We are a very small company and don't watch 
 | 1a | A child whose phone is watched, or who lives with someone controlling or abusive, is found out through their browser history, a call log, a finished course session or a saved "Something's happened" record | All | Medium, very serious | Beside sensitive help we say, before anything else on the page: "If you're in immediate danger, call 999. Someone who checks this device may see pages you visit or calls you make. If you can, use a device they can't check. If you're under 19, you can call Childline free on 0800 1111, day or night." It must show even when the page is reached directly. The children's part of the notice says the same. We don't tell a child to delete history, because someone controlling may notice. Opening a page directly is a separate risk, 1b. Links to other sites pass on only our address. Help for abuse at home has a button to leave quickly, and tells people what it can't hide. The site doesn't open until that way out has worked on a real iPhone and a real Android phone. A problem is saved only if the adult chooses, and the dashboard doesn't name it | **Medium.** The harm would be very serious. We think it is unlikely that our pages are what gives a child away, because the same is true of every website, the warning comes first, and what we keep in the browser never says what the worry is. We accept it because the alternative is that the child finds no route to 999 or Childline here. If the warning isn't live, or the way out hasn't been proved, this risk is high and we don't open |
 | 1b | The same child opens a guide directly, from a search or a link, and its name is in the browser history before they can read the warning | Anyone | Medium, very serious | The warning can't undo this, so we don't count it here. What helps is that the address and the tab title say little. /guides/nudify-apps becomes /guides/ai-photo-apps, called "AI photo apps". /guides/deepfake-of-your-child becomes /guides/picture-help, called "Picture help". The same plain names go into link previews and calendar reminders. /emergency, /first-hour and /topics/online-harms don't say what happened. /guides/cyberbullying names bullying, and is written to parents. No page with an address or tab title that says a child has been abused, threatened or pictured opens, and that includes course and academy sessions | **Medium.** The harm would be very serious. With plain names, the history shows that someone read a family website, or a guide about bullying or an app, and not what happened. A search made to get here still shows in the history, and we can't change that. If either plain name isn't live, those two guides stay closed |
 | 2 | Page visits are linked to a child, or show a private worry | Anyone | Low, serious | No request logs of our own, no visitor counting, no adverts, no outside scripts. Links to other sites pass on only our address, not the page | Low, once Cloudflare's own visitor counting is checked as off. Its other hosting figures stay on, and hold no names |
-| 3 | A parent's household map identifies a child, or is used to control them | Adults | Medium, moderate | Numbers and fixed choices, not names. It never leaves the browser. Sharing is closed. Guides ask parents to agree settings with their child | Low to medium |
+| 3 | A parent's household map identifies a child, or is used to control them | Adults | Medium, moderate | Numbers and fixed choices, not names. It leaves the browser only if the adult shares it (risk 13) or makes a file or printout. Guides ask parents to agree settings with their child | Low to medium |
 | 4 | A parent or child writes something very sensitive in an email | Anyone | Medium, serious | The notice asks people to leave children's details out and says we aren't an emergency service. Written steps cover danger, safe replies and a 12-month clear-out | **Medium** until the inbox routine has started, then low. Ben is asked to accept it as medium, because it won't have run for long when we open |
 | 5 | A child in danger waits for our reply | Anyone | Low, very serious | We say the inbox isn't an emergency service. Every help page puts 999 and real services first | Low |
 | 6 | A child signs in by pretending to be an adult, or buys something | Adults | Medium, minor | The tick says adults only. The account holds an email address, dates and any purchase or free-year record. Buying is never offered in the course or the academy, and a purchase can be cancelled and refunded as the terms say. We delete a child's account when we learn of it (a new step in the procedures) | Low |
@@ -143,6 +153,7 @@ We have no data protection officer. We are a very small company and don't watch 
 | 10 | A course or academy session upsets a child, or makes a child who is being hurt feel at fault | Children | Medium, serious | Each session is reviewed for its age group and for safeguarding. Hard subjects are said plainly and without detail, tell the child it isn't their fault, and end with Childline, a trusted adult outside the home, and 999. A parent can read any session first | Low to medium, once the reviews are done and the family trials have found nothing that says otherwise |
 | 11 | A brother, sister or parent sees which sessions a child marked finished | Children | Medium, minor to serious | Nothing is kept unless the button is pressed. The list shows session names, which are plain. One button forgets it all | Low |
 | 12 | A reminder on a phone's lock screen shows a private worry | Adults | Low, moderate | Reminders use one plain sentence that names no child and no problem | Low |
+| 13 | An adult who hurts or controls someone in the family uses a shared plan to see a child's phone times, apps, who the child checks with and where the child lives, or notices when someone leaves or removes them | Adults | Medium, very serious | Sharing is off until an adult turns it on. Before starting, joining, inviting, approving, removing or stopping, the page asks "Could someone who hurts or controls you be watching this device or your accounts?" and gives domestic abuse numbers and Childline. A new adult needs an invitation that lasts 24 hours, a code compared in person or on a call, and a yes from an approved adult. Removing someone changes the lock, so they can't open later changes. The plan has no names, addresses or messages. We send no email about leaving. The children's part of the notice says that other adults may see what the plan says about them | **Medium.** The harm would be very serious. We can't undo what an adult has already seen or copied, any approved adult can let in another, and the others see the list change when someone leaves. Leaving can also end another adult's library access at once, which could give it away. The account page's "Leave shared households" button doesn't ask the same question yet. **Until it does, this risk is high and sharing doesn't open** |
 
 **Is any high risk left?** We think not, if everything in section 7 is done first. Finishing the list isn't enough on its own. On the day Ben signs, they look at each risk again as it then stands. If any is still high, we don't open, and we ask the ICO first, even if every item on the list is done.
 
@@ -168,7 +179,7 @@ We have no data protection officer. We are a very small company and don't watch 
 **Accounts and buying**
 
 9. Automatic deletion is on and has worked once on a made-up account. The steps for deleting an account by email have been rehearsed.
-10. Two made-up households have used the same browser, one after the other, and neither saw the other's plan or records. The same test is repeated after a sign-in has run out, after the browser is closed and opened again, when switching straight from one account to another, and in the app.
+10. Two made-up households have used the same browser, one after the other, and neither saw the other's plan or records. The same test is repeated after a sign-in has run out, after the browser is closed and opened again, when switching straight from one account to another, and in the app. Three made-up adults have shared a plan. One was removed, one left and one used a recovery code, and neither of the first two could open anything saved afterwards.
 11. A made-up purchase, renewal reminder, cancellation and refund have been rehearsed.
 
 **The families**
@@ -178,7 +189,7 @@ We have no data protection officer. We are a very small company and don't watch 
 
 ## 8. When we look again
 
-- Before any of these opens: sharing between adults, the scam checker, screenshots, visitor counting, optional email reminders, or a course or academy session on a new subject.
+- Before any of these opens: the scam checker, screenshots, visitor counting, optional email reminders, or a course or academy session on a new subject.
 - When a company we use changes, or a child or parent tells us something was unclear or went wrong.
 - In any case by 3 April 2027, and then every year.
 
