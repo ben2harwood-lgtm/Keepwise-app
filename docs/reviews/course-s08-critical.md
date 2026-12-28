@@ -19,9 +19,9 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-6305 approved for course 8-11: A photo or ID? Tell a trusted adult now.
 - CLM-349-009 approved for course 8-11, 12-14, 15-18: A stranger wants the sign-in code from your phone to unlock a bonus track.
 - CLM-349-009 approved for course 8-11, 12-14, 15-18: Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use a pretend sign-in card. If a person asks for the code, share nothing and get help. Try a different made-up case before looking at the answer.
-- CLM-349-072 approved for course 12-14: You reach the account on your own terms.
-- CLM-349-072 approved for course 12-14: The link could collect your login.
-- CLM-349-074 approved for course 15-18: The next message might ask you to move money.
-- CLM-349-074 approved for course 15-18: Don’t move the money. Get help now if already involved.
-- CLM-349-074 approved for course 15-18: Call the bank to check it
-- CLM-349-074 approved for course 15-18: If someone asks for a sign-in code, I keep it private. If they want to move money through my account, I stop contact and get help.
+- CLM-349-075 approved for course 12-14: You reach the account on your own terms.
+- CLM-349-075 approved for course 12-14: The link could collect your login.
+- CLM-349-077 approved for course 15-18: The next message might ask you to move money.
+- CLM-349-077 approved for course 15-18: Don’t move the money. Get help now if already involved.
+- CLM-349-077 approved for course 15-18: Call the bank to check it
+- CLM-349-077 approved for course 15-18: If someone asks for a sign-in code, I keep it private. If they want to move money through my account, I stop contact and get help.

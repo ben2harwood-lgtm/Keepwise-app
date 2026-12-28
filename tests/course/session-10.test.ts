@@ -76,7 +76,7 @@ describe("session 10 capstone", () => {
     const page = text(renderToStaticMarkup(await SessionPage({ params })));
     expect(page).not.toMatch(/Send neither|call Ravi|check with Ravi/i);
     expect(stepSpeech(first, false)).not.toMatch(/saved|call Ravi|scam|pause/i);
-    expect(steps[steps.indexOf(first) + 2]).toMatchObject({ kind: "read", title: "What you just did" });
+    expect(steps[steps.indexOf(first) + 2]).toMatchObject({ kind: "read", title: "What to remember" });
     for (const route of routes) expect(route.steps.some((s) => s.kind === "say" && s.title === "Look back")).toBe(true);
   });
 

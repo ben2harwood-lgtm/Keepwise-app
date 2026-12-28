@@ -143,10 +143,15 @@ it("checks only complete attempts, reads changes in order and allows repairs wit
   choose(2, "Don’t reply. Get help.");
   expect(controls(sort).at(-1)?.props.disabled).toBe(true);
   expect(stepSpeech(sort, false, undefined, draft)).toContain("Chosen. Don’t reply. Get help.");
-  choose(0, "Don’t reply. Get help.");
-  choose(1, "Don’t reply. Get help.");
+  // A less careful answer is sent back; checking first or getting help is never wrong (Astra CO47, CO49, CO52, CO55).
+  choose(0, "Go ahead");
+  choose(1, "Go ahead");
   controls(sort).at(-1)?.props.onClick();
   expect(feedback).toMatchObject({ outcome: "stay" });
+  expect((feedback as { feedback?: string } | undefined)?.feedback).toMatch(/^Try message 1 again\./);
+  sort.messages.forEach((_, i) => choose(i, "Don’t reply. Get help."));
+  controls(sort).at(-1)?.props.onClick();
+  expect(feedback).toMatchObject({ outcome: "next" });
   sort.messages.forEach((m, i) => choose(i, m.action));
   expect(feedback).toBeUndefined();
   controls(sort).at(-1)?.props.onClick();

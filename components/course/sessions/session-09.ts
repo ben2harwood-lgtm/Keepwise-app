@@ -90,9 +90,9 @@ export const ROUTES: readonly Route[] = [
       ...OPENING,
       {
         kind: "read",
-        title: "What you just did",
+        title: "What to remember",
         body: [
-          "You didn’t know who wrote the message, and you didn’t guess. You asked someone you trust. That is the rule.",
+          "Nobody could tell who wrote the message, and guessing doesn’t help. One good way is to ask someone you trust. That is the rule.",
           "Sometimes we just can't tell. That's OK. Then we ask someone we trust.",
           "Grown-up, in your own words: you're glad when they ask you. And if you're not the right person, or not around, there are other people they can ask too.",
         ],
@@ -212,9 +212,9 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "read",
-        title: "What you just did",
+        title: "What to remember",
         body: [
-          "You didn’t pay and you didn’t guess. You asked someone you already knew. That is the rule: when you can’t tell, ask someone you trust, on a channel you already have.",
+          "One good way: don’t pay and don’t guess. Ask someone you already know. That is the rule: when you can’t tell, ask someone you trust, on a channel you already have.",
           "Next: five messages. Some are real. Decide each one before the hint.",
         ],
       },
@@ -398,9 +398,9 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "read",
-        title: "What you just did",
+        title: "What to remember",
         body: [
-          "You kept the key. You checked with the owner on the number you already had, and the owner said there was no collection. Only the owner, or someone they authorise, can change the handover. That is the habit: when you can’t tell, ask on a channel you already have.",
+          "One good way: keep the key and check with the owner on the number you already had. Here the owner said there was no collection. Only the owner, or someone they authorise, can change the handover. That is the habit: when you can’t tell, ask on a channel you already have.",
           "Now you are the one being asked. The adult plays each family member.",
         ],
       },

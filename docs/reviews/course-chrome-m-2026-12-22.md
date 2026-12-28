@@ -17,19 +17,19 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-004 approved for course 8-11, 12-14, 15-18, adults: Made up
 - CLM-349-007 approved for course 8-11, 12-14, 15-18, adults: Clue card
 - CLM-349-007 approved for course 8-11, 12-14, 15-18, adults: Trail
-- CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: Adult, listen for what changed, why it matters and what they would do next.
-- CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: A deadline
-- CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: A secret
-- CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: An ask
-- CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: Check my choices
-- CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: Check my choices.
-- CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: Check my order
-- CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: Check my order.
-- CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: Contacts
-- CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: Down
-- CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: Made-up message
-- CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: Trouble
-- CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: Try message 1 again.
-- CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: Up
-- CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: Use Up and Down to put the steps in order.
-- CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: What happens next in this story?
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Adult, listen for what changed, why it matters and what they would do next.
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: A deadline
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: A secret
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: An ask
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Check my choices
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Check my choices.
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Check my order
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Check my order.
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Contacts
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Down
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Made-up message
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Trouble
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Try message 1 again.
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Up
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: Use Up and Down to put the steps in order.
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: What happens next in this story?

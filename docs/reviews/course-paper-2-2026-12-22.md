@@ -95,24 +95,20 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-007 approved for course 8-11, 12-14, 15-18, adults: The pond picture
 - CLM-349-007 approved for course 8-11, 12-14, 15-18, adults: Club chat (made up)
 - CLM-349-007 approved for course 8-11, 12-14, 15-18, adults: Session 6 · Seven days later · Neighbourhood page (made up)
-- CLM-349-046 approved for course adults: 2. Go ahead. That’s a fun question with nothing private in it. Pick an animal.
-- CLM-349-046 approved for course adults: · A bedroom photo can still show private things. What could stand in for it?
-- CLM-349-046 approved for course adults: · The story still works, and nothing private goes in.
-- CLM-349-052 approved for course adults: · The teacher allows AI for ideas only, with a note saying how you used it. Write the answer yourself.
-- CLM-349-052 approved for course adults: 2. Check first. Ask the teacher what help is allowed for this poster.
-- CLM-349-052 approved for course adults: · That could break the rule for this task. Who sets the rule?
-- CLM-349-052 approved for course adults: · Changed words are still AI work handed in as yours. What does the teacher allow for this task?
-- CLM-349-057 approved for course adults: · Use a nickname for the character and leave your personal details out. If the game is checking your age, stop and ask an adult. Never invent a birthday. Continue.
-- CLM-349-057 approved for course adults: 2. Check first. Three copies can come from one photo. Ask the organiser on a number you already have.
-- CLM-349-057 approved for course adults: 3. Go ahead. You saw the drawing being made. It’s fine to tell the artist what you like.
-- CLM-349-057 approved for course adults: · Check the game’s explanation with an adult. Leave unnecessary details out, and try a nickname. Try again.
-- CLM-349-057 approved for course adults: · Read both dates aloud. Do they match? Try again.
-- CLM-349-057 approved for course adults: · You can ring Nell on her saved number and help her find the music without giving anyone your login. Continue.
-- CLM-349-057 approved for course adults: · That could help later. Right now you can ring Nell on her saved number and help her find the music. Try again.
-- CLM-349-057 approved for course adults: · Who would be doing the remembering if you asked the question? Try again.
-- CLM-349-057 approved for course adults: · Your partner gets to remember the name. That’s the practice your teacher agreed to. Continue.
-- CLM-349-057 approved for course adults: · The same fox could appear more than once. Who made the picture? Try again.
-- CLM-349-057 approved for course adults: · Noor says she copied one fox to make a puzzle. Ask first. If we can show it, add a label saying how it was made. Continue.
-- CLM-349-057 approved for course adults: · A label helps, but you’d still be showing it before you know how it was made. Ask Noor first. Try again.
-- CLM-349-057 approved for course adults: · Others may still pass it on as true. Can you check first?
-- CLM-349-057 approved for course adults: · Possible isn’t the same as here and today. Where else could you look?
+- CLM-349-049 approved for course adults: · A bedroom photo can still show private things. What could stand in for it?
+- CLM-349-049 approved for course adults: · The story still works, and nothing private goes in.
+- CLM-349-055 approved for course adults: · The teacher allows AI for ideas only, with a note saying how you used it. Write the answer yourself.
+- CLM-349-055 approved for course adults: · That could break the rule for this task. Who sets the rule?
+- CLM-349-055 approved for course adults: · Changed words are still AI work handed in as yours. What does the teacher allow for this task?
+- CLM-349-061 approved for course adults: · Use a nickname for the character and leave your personal details out. If the game is checking your age, stop and ask an adult. Never invent a birthday. Continue.
+- CLM-349-061 approved for course adults: · Check the game’s explanation with an adult. Leave unnecessary details out, and try a nickname. Try again.
+- CLM-349-061 approved for course adults: · Read both dates aloud. Do they match? Try again.
+- CLM-349-061 approved for course adults: · You can ring Nell on her saved number and help her find the music without giving anyone your login. Continue.
+- CLM-349-061 approved for course adults: · That could help later. Right now you can ring Nell on her saved number and help her find the music. Try again.
+- CLM-349-061 approved for course adults: · Who would be doing the remembering if you asked the question? Try again.
+- CLM-349-061 approved for course adults: · Your partner gets to remember the name. That’s the practice your teacher agreed to. Continue.
+- CLM-349-061 approved for course adults: · The same fox could appear more than once. Who made the picture? Try again.
+- CLM-349-061 approved for course adults: · Noor says she copied one fox to make a puzzle. Ask first. If we can show it, add a label saying how it was made. Continue.
+- CLM-349-061 approved for course adults: · A label helps, but you’d still be showing it before you know how it was made. Ask Noor first. Try again.
+- CLM-349-061 approved for course adults: · Others may still pass it on as true. Can you check first?
+- CLM-349-061 approved for course adults: · Possible isn’t the same as here and today. Where else could you look?

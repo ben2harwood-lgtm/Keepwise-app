@@ -59,115 +59,113 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-004 approved for course 8-11: The list says paint for the mural team. Change the poster so it names that team.
 - CLM-349-004 approved for course 8-11: The craft club chat
 - CLM-349-004 approved for course 8-11: A friend says the hall plan gives every stall a sink. Can you put that on the sign?
-- CLM-349-004 approved for course 8-11: Read the hall plan with an adult. Which stalls have sinks?
 - CLM-349-004 approved for course 8-11: Your partner beside you sends two sketches as agreed. Shall we use the round sign or the square one?
-- CLM-349-004 approved for course 8-11: You planned this together. You can pick a shape.
 - CLM-349-004 approved for course 8-11: An unknown account says to copy their prize claim onto every stall sign and hide who wrote it.
-- CLM-349-032 approved for course 8-11: It's a trick
-- CLM-349-035 approved for course 8-11: Fresh case
-- CLM-349-035 approved for course 8-11: Yes
-- CLM-349-039 approved for course 8-11: Wait
-- CLM-349-043 approved for course 8-11: If a post gives me a link, I leave it alone. My grown-up and I find the source ourselves and look for the words that back the story. If I can find only a repost, I hold the claim. I can say what I still need.
-- CLM-349-043 approved for course 8-11, adults: Last time, a chatbot gave us a fact and a book. What did we do before we used the fact? Say it, point or write it. The grown-up listens.
-- CLM-349-043 approved for course 8-11, adults: Grown-up: if they can't remember, say "Here's a clue: we didn't use it until we'd found it."
-- CLM-349-043 approved for course 8-11: Example: "We found it before we used it. We looked for the book."
-- CLM-349-043 approved for course 8-11: A notice for the swap table
-- CLM-349-043 approved for course 8-11: Your grown-up is about to post this in the family group. What do you say?
-- CLM-349-043 approved for course 8-11: Swap table chat
-- CLM-349-043 approved for course 8-11: Bring any toy to the swap. It says so on the stall list!
-- CLM-349-043 approved for course 8-11: “Tell everyone to bring toys.”
-- CLM-349-043 approved for course 8-11: Which toys does the list actually mention?
-- CLM-349-043 approved for course 8-11: Someone might bring a bag of soft toys.
-- CLM-349-043 approved for course 8-11: Pause the post and check which toys count.
-- CLM-349-043 approved for course 8-11: “Tell them the swap is off.”
-- CLM-349-043 approved for course 8-11: Nothing here says the event is off.
-- CLM-349-043 approved for course 8-11: Families might miss the swap.
-- CLM-349-043 approved for course 8-11: Check the list before calling it off.
-- CLM-349-043 approved for course 8-11: “Hold on before you post.”
-- CLM-349-043 approved for course 8-11: You’ve got time to find the exact words on the list.
-- CLM-349-043 approved for course 8-11: The post stays on the screen.
-- CLM-349-043 approved for course 8-11: You have time to check the toy list.
-- CLM-349-043 approved for course 8-11: Where will you ask?
-- CLM-349-043 approved for course 8-11: Your grown-up wants to hear the stall list. Pick a contact.
-- CLM-349-043 approved for course 8-11: The person who posted in the chat
-- CLM-349-043 approved for course 8-11: They’ve told you what they think it means. Who wrote the list?
-- CLM-349-043 approved for course 8-11: The same words come back in the chat.
-- CLM-349-043 approved for course 8-11: Try the person running the table.
-- CLM-349-043 approved for course 8-11: A parent who went last year
-- CLM-349-043 approved for course 8-11: Asking can help, and they may remember. This year's list may differ. Who wrote it?
-- CLM-349-043 approved for course 8-11: They remember a different list.
-- CLM-349-043 approved for course 8-11: Swap organiser
-- CLM-349-043 approved for course 8-11: The organiser reads, “Toy stall for wooden puzzles only.” Tell the family they can bring wooden puzzles. Other toys aren’t on this list.
-- CLM-349-043 approved for course 8-11: The organiser unfolds the list.
-- CLM-349-043 approved for course 8-11: You can hear which toys are on it.
-- CLM-349-043 approved for course 8-11: The pair plan to share.
-- CLM-349-043 approved for course 8-11: Two people expect separate chairs.
-- CLM-349-043 approved for course 8-11: The team brings extra chairs.
-- CLM-349-043 approved for course 8-11: Open the book
-- CLM-349-043 approved for course 8-11: If a post gives me a link, I leave it alone. My grown-up and I find the source ourselves and look for the words that back the story.
-- CLM-349-043 approved for course 8-11: A post about snails
-- CLM-349-043 approved for course 8-11: Scientists say a snail can sleep for 10 years! (link: Garden Animal Facts)
-- CLM-349-043 approved for course 8-11: Share it with the class
-- CLM-349-043 approved for course 8-11: Let’s try that choice again. Leave the link alone. Find the supplied snail card with your grown-up.
-- CLM-349-043 approved for course 8-11: A friend might repeat the story about years.
-- CLM-349-043 approved for course 8-11: Find the snail card ourselves
-- CLM-349-043 approved for course 8-11: You use the practice card.
-- CLM-349-043 approved for course 8-11: Your finger lands on a word about time.
-- CLM-349-043 approved for course 8-11: Waiting is good. What could we look at?
-- CLM-349-043 approved for course 8-11: The class is still wondering.
-- CLM-349-043 approved for course 8-11: Find the part about rest.
-- CLM-349-043 approved for course 8-11: What the page says
-- CLM-349-043 approved for course 8-11: Garden Animal Facts (made up for practice)
-- CLM-349-043 approved for course 8-11: Some snails can rest for a long time, for months, when the weather is very dry.
-- CLM-349-043 approved for course 8-11: Does the page say 10 years?
-- CLM-349-043 approved for course 8-11: No. It says months
-- CLM-349-043 approved for course 8-11: The class changes the caption.
-- CLM-349-043 approved for course 8-11: It now says how long the snail can rest.
-- CLM-349-043 approved for course 8-11: It doesn't say, but it could still be true
-- CLM-349-043 approved for course 8-11: Read it again together. Find the words about how long.
-- CLM-349-043 approved for course 8-11: Your poster could say years.
-- CLM-349-043 approved for course 8-11: Point to the word ‘months’.
-- CLM-349-043 approved for course 8-11: School newsletter
-- CLM-349-043 approved for course 8-11: Sports day is on Friday (see the school calendar).
-- CLM-349-043 approved for course 8-11: School calendar
-- CLM-349-043 approved for course 8-11: Sports day: this Friday.
-- CLM-349-043 approved for course 8-11: Ask the school to say it again
-- CLM-349-043 approved for course 8-11: That works. It’s fine to check again. The newsletter points to the school’s own calendar, which says Friday.
-- CLM-349-043 approved for course 8-11: Someone at school says yes, Friday.
-- CLM-349-043 approved for course 8-11: You can mark sports day now.
-- CLM-349-043 approved for course 8-11: It matches
-- CLM-349-043 approved for course 8-11: Yes. Use the school’s current calendar. The newsletter points to the same record. It’s fine to check again.
-- CLM-349-043 approved for course 8-11: Both cards point to Friday.
-- CLM-349-043 approved for course 8-11: You can mark sports day together.
-- CLM-349-043 approved for course 8-11: Checking is good, and this one checks out. The calendar says the same.
-- CLM-349-043 approved for course 8-11: You might miss sports day.
-- CLM-349-043 approved for course 8-11: Check the two days side by side.
-- CLM-349-043 approved for course 8-11: Your grown-up has a pen ready to write the headline for your club magazine. What do you suggest?
-- CLM-349-043 approved for course 8-11: Garden group post
-- CLM-349-043 approved for course 8-11: Every seed in the club garden grew! See the gardeners’ notebook.
-- CLM-349-043 approved for course 8-11: “Leave space for the headline.”
-- CLM-349-043 approved for course 8-11: You can choose the words once you know what the gardeners counted.
-- CLM-349-043 approved for course 8-11: The headline can wait.
-- CLM-349-043 approved for course 8-11: “Write ‘Most seeds grew!’”
-- CLM-349-043 approved for course 8-11: Readers picture most pots full.
-- CLM-349-043 approved for course 8-11: Find where the notebook says how many.
-- CLM-349-043 approved for course 8-11: “Write ‘Every seed grew!’”
-- CLM-349-043 approved for course 8-11: Does the notebook cover the whole garden?
-- CLM-349-043 approved for course 8-11: Readers might think every pot was full.
-- CLM-349-043 approved for course 8-11: Who will you ask about the seeds?
-- CLM-349-043 approved for course 8-11: Where should your grown-up ask to hear the notebook entry?
-- CLM-349-043 approved for course 8-11: Replies under the garden post
-- CLM-349-043 approved for course 8-11: More people repeating a headline won’t tell you what the notebook says.
-- CLM-349-043 approved for course 8-11: People talk about different pots.
-- CLM-349-043 approved for course 8-11: Find the person who kept the notes.
-- CLM-349-043 approved for course 8-11: Club gardener
-- CLM-349-043 approved for course 8-11: The gardener reads, “Every bean in the blue pot grew.” That’s a headline you can use. The entry says nothing about the other pots.
-- CLM-349-043 approved for course 8-11: The gardener opens the notebook.
-- CLM-349-043 approved for course 8-11: You can check which pot they watched.
-- CLM-349-043 approved for course 8-11: Another club member
-- CLM-349-043 approved for course 8-11: A club member may have seen the garden, but not the notebook entry. Who wrote it?
-- CLM-349-043 approved for course 8-11: They remember a few full pots.
-- CLM-349-043 approved for course 8-11: Tell your grown-up what we do when something has a link. Then show them how we checked the snail post. You can use your notes or point.
-- CLM-349-043 approved for course 8-11, adults: Grown-up, ask one question: "What did the page really say?"
-- CLM-349-043 approved for course 8-11: Finish this plan. Say it, point, write or pass: "If a post says 'a study shows' and has a link, then I ..."
-- CLM-349-043 approved for course 8-11: Check the source says what the answer says
+- CLM-349-035 approved for course 8-11: It's a trick
+- CLM-349-038 approved for course 8-11: Fresh case
+- CLM-349-038 approved for course 8-11: Yes
+- CLM-349-042 approved for course 8-11: Wait
+- CLM-349-046 approved for course 8-11: If a post gives me a link, I leave it alone. My grown-up and I find the source ourselves and look for the words that back the story. If I can find only a repost, I hold the claim. I can say what I still need.
+- CLM-349-046 approved for course 8-11, adults: Last time, a chatbot gave us a fact and a book. What did we do before we used the fact? Say it, point or write it. The grown-up listens.
+- CLM-349-046 approved for course 8-11, adults: Grown-up: if they can't remember, say "Here's a clue: we didn't use it until we'd found it."
+- CLM-349-046 approved for course 8-11: Example: "We found it before we used it. We looked for the book."
+- CLM-349-046 approved for course 8-11: A notice for the swap table
+- CLM-349-046 approved for course 8-11: Your grown-up is about to post this in the family group. What do you say?
+- CLM-349-046 approved for course 8-11: Swap table chat
+- CLM-349-046 approved for course 8-11: Bring any toy to the swap. It says so on the stall list!
+- CLM-349-046 approved for course 8-11: “Tell everyone to bring toys.”
+- CLM-349-046 approved for course 8-11: Which toys does the list actually mention?
+- CLM-349-046 approved for course 8-11: Someone might bring a bag of soft toys.
+- CLM-349-046 approved for course 8-11: Pause the post and check which toys count.
+- CLM-349-046 approved for course 8-11: “Tell them the swap is off.”
+- CLM-349-046 approved for course 8-11: Nothing here says the event is off.
+- CLM-349-046 approved for course 8-11: Families might miss the swap.
+- CLM-349-046 approved for course 8-11: Check the list before calling it off.
+- CLM-349-046 approved for course 8-11: “Hold on before you post.”
+- CLM-349-046 approved for course 8-11: You’ve got time to find the exact words on the list.
+- CLM-349-046 approved for course 8-11: The post stays on the screen.
+- CLM-349-046 approved for course 8-11: You have time to check the toy list.
+- CLM-349-046 approved for course 8-11: Where will you ask?
+- CLM-349-046 approved for course 8-11: Your grown-up wants to hear the stall list. Pick a contact.
+- CLM-349-046 approved for course 8-11: The person who posted in the chat
+- CLM-349-046 approved for course 8-11: They’ve told you what they think it means. Who wrote the list?
+- CLM-349-046 approved for course 8-11: The same words come back in the chat.
+- CLM-349-046 approved for course 8-11: Try the person running the table.
+- CLM-349-046 approved for course 8-11: A parent who went last year
+- CLM-349-046 approved for course 8-11: Asking can help, and they may remember. This year's list may differ. Who wrote it?
+- CLM-349-046 approved for course 8-11: They remember a different list.
+- CLM-349-046 approved for course 8-11: Swap organiser
+- CLM-349-046 approved for course 8-11: The organiser reads, “Toy stall for wooden puzzles only.” Tell the family they can bring wooden puzzles. Other toys aren’t on this list.
+- CLM-349-046 approved for course 8-11: The organiser unfolds the list.
+- CLM-349-046 approved for course 8-11: You can hear which toys are on it.
+- CLM-349-046 approved for course 8-11: The pair plan to share.
+- CLM-349-046 approved for course 8-11: Two people expect separate chairs.
+- CLM-349-046 approved for course 8-11: The team brings extra chairs.
+- CLM-349-046 approved for course 8-11: Open the book
+- CLM-349-046 approved for course 8-11: If a post gives me a link, I leave it alone. My grown-up and I find the source ourselves and look for the words that back the story.
+- CLM-349-046 approved for course 8-11: A post about snails
+- CLM-349-046 approved for course 8-11: Scientists say a snail can sleep for 10 years! (link: Garden Animal Facts)
+- CLM-349-046 approved for course 8-11: Share it with the class
+- CLM-349-046 approved for course 8-11: Let’s try that choice again. Leave the link alone. Find the supplied snail card with your grown-up.
+- CLM-349-046 approved for course 8-11: A friend might repeat the story about years.
+- CLM-349-046 approved for course 8-11: Find the snail card ourselves
+- CLM-349-046 approved for course 8-11: You use the practice card.
+- CLM-349-046 approved for course 8-11: Your finger lands on a word about time.
+- CLM-349-046 approved for course 8-11: Waiting is good. What could we look at?
+- CLM-349-046 approved for course 8-11: The class is still wondering.
+- CLM-349-046 approved for course 8-11: Find the part about rest.
+- CLM-349-046 approved for course 8-11: What the page says
+- CLM-349-046 approved for course 8-11: Garden Animal Facts (made up for practice)
+- CLM-349-046 approved for course 8-11: Some snails can rest for a long time, for months, when the weather is very dry.
+- CLM-349-046 approved for course 8-11: Does the page say 10 years?
+- CLM-349-046 approved for course 8-11: No. It says months
+- CLM-349-046 approved for course 8-11: The class changes the caption.
+- CLM-349-046 approved for course 8-11: It now says how long the snail can rest.
+- CLM-349-046 approved for course 8-11: It doesn't say, but it could still be true
+- CLM-349-046 approved for course 8-11: Read it again together. Find the words about how long.
+- CLM-349-046 approved for course 8-11: Your poster could say years.
+- CLM-349-046 approved for course 8-11: Point to the word ‘months’.
+- CLM-349-046 approved for course 8-11: School newsletter
+- CLM-349-046 approved for course 8-11: Sports day is on Friday (see the school calendar).
+- CLM-349-046 approved for course 8-11: School calendar
+- CLM-349-046 approved for course 8-11: Sports day: this Friday.
+- CLM-349-046 approved for course 8-11: Ask the school to say it again
+- CLM-349-046 approved for course 8-11: That works. It’s fine to check again. The newsletter points to the school’s own calendar, which says Friday.
+- CLM-349-046 approved for course 8-11: Someone at school says yes, Friday.
+- CLM-349-046 approved for course 8-11: You can mark sports day now.
+- CLM-349-046 approved for course 8-11: It matches
+- CLM-349-046 approved for course 8-11: Yes. Use the school’s current calendar. The newsletter points to the same record. It’s fine to check again.
+- CLM-349-046 approved for course 8-11: Both cards point to Friday.
+- CLM-349-046 approved for course 8-11: You can mark sports day together.
+- CLM-349-046 approved for course 8-11: Checking is good, and this one checks out. The calendar says the same.
+- CLM-349-046 approved for course 8-11: You might miss sports day.
+- CLM-349-046 approved for course 8-11: Check the two days side by side.
+- CLM-349-046 approved for course 8-11: Your grown-up has a pen ready to write the headline for your club magazine. What do you suggest?
+- CLM-349-046 approved for course 8-11: Garden group post
+- CLM-349-046 approved for course 8-11: Every seed in the club garden grew! See the gardeners’ notebook.
+- CLM-349-046 approved for course 8-11: “Leave space for the headline.”
+- CLM-349-046 approved for course 8-11: You can choose the words once you know what the gardeners counted.
+- CLM-349-046 approved for course 8-11: The headline can wait.
+- CLM-349-046 approved for course 8-11: “Write ‘Most seeds grew!’”
+- CLM-349-046 approved for course 8-11: Readers picture most pots full.
+- CLM-349-046 approved for course 8-11: Find where the notebook says how many.
+- CLM-349-046 approved for course 8-11: “Write ‘Every seed grew!’”
+- CLM-349-046 approved for course 8-11: Does the notebook cover the whole garden?
+- CLM-349-046 approved for course 8-11: Readers might think every pot was full.
+- CLM-349-046 approved for course 8-11: Who will you ask about the seeds?
+- CLM-349-046 approved for course 8-11: Where should your grown-up ask to hear the notebook entry?
+- CLM-349-046 approved for course 8-11: Replies under the garden post
+- CLM-349-046 approved for course 8-11: More people repeating a headline won’t tell you what the notebook says.
+- CLM-349-046 approved for course 8-11: People talk about different pots.
+- CLM-349-046 approved for course 8-11: Find the person who kept the notes.
+- CLM-349-046 approved for course 8-11: Club gardener
+- CLM-349-046 approved for course 8-11: The gardener reads, “Every bean in the blue pot grew.” That’s a headline you can use. The entry says nothing about the other pots.
+- CLM-349-046 approved for course 8-11: The gardener opens the notebook.
+- CLM-349-046 approved for course 8-11: You can check which pot they watched.
+- CLM-349-046 approved for course 8-11: Another club member
+- CLM-349-046 approved for course 8-11: A club member may have seen the garden, but not the notebook entry. Who wrote it?
+- CLM-349-046 approved for course 8-11: They remember a few full pots.
+- CLM-349-046 approved for course 8-11: Tell your grown-up what we do when something has a link. Then show them how we checked the snail post. You can use your notes or point.
+- CLM-349-046 approved for course 8-11, adults: Grown-up, ask one question: "What did the page really say?"
+- CLM-349-046 approved for course 8-11: Finish this plan. Say it, point, write or pass: "If a post says 'a study shows' and has a link, then I ..."
+- CLM-349-046 approved for course 8-11: Check the source says what the answer says

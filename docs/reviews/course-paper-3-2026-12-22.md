@@ -185,45 +185,40 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-011 approved for course 8-11, 12-14, 15-18, adults: If a site wants ID I can't see a need for, then I ______________________________
 - CLM-349-011 approved for course 8-11, 12-14, 15-18, adults: If a shared answer key would stand in for my own work, then I ______________________________
 - CLM-349-011 approved for course 8-11, 12-14, 15-18, adults: If a clip or photo claims to be happening now, then I ______________________________
-- CLM-349-063 approved for course adults: · The first copy is from another bakery’s opening last year. Don’t share it as today’s.
-- CLM-349-063 approved for course adults: 1. Go ahead. This matches your swimming timetable. Pack your towel.
-- CLM-349-063 approved for course adults: 2. Check first. Check the council or the park’s own page before believing it.
-- CLM-349-063 approved for course adults: · The clip might be old. When did it first appear?
-- CLM-349-063 approved for course adults: · Someone may know, but who posted it first?
-- CLM-349-069 approved for course adults: · Already shared it? Tell a trusted adult now. Show which service sent the code. Use Help now to get the account back. Someone could use it to sign in. How could you reach the centre another way?
-- CLM-349-069 approved for course adults: 1. Go ahead. This is the question you expected. You can choose a song.
-- CLM-349-069 approved for course adults: 3. Check first. Ask the band leader using their saved number before passing on the change.
-- CLM-349-069 approved for course adults: · A reply goes to the same sender, and the code is still at risk. Which number do you already have for the centre?
-- CLM-349-069 approved for course adults: · You call the centre. Staff confirm your original slot. Never read out or send a sign-in code.
-- CLM-349-076 approved for course adults: 3. Check first. Show your teacher or group leader. Stay with them. They use the contact details they hold. Only leave when staff confirm who can collect you. If nobody answers, stay with staff while they follow the collection plan.
-- CLM-349-076 approved for course adults: 1. Go ahead. You can say ‘Looking forward to it’ or leave it for later.
-- CLM-349-076 approved for course adults: · A friend can’t tell you what your account says. Open the game the way you usually do, with an adult. Try again.
-- CLM-349-076 approved for course adults: · You can look for a warning inside the game, with an adult, without using the link. Continue.
-- CLM-349-076 approved for course adults: · Look at the request again. What would you be giving away by saying yes or no? Try again.
-- CLM-349-076 approved for course adults: · When did the paper print this picture? Try again.
-- CLM-349-076 approved for course adults: · A note helps, but the newspaper shows the picture is at least three years old. Look for a current update first. Try again.
-- CLM-349-076 approved for course adults: · An old photo can show a real flood. It can’t tell you what the park looks like today, so look for a current update. Continue.
-- CLM-349-076 approved for course adults: · You can ask a trusted adult for help getting the case back without telling a stranger where you live. Continue.
-- CLM-349-076 approved for course adults: · Waiting is fine, but you may still want the case. A trusted adult can help you without anyone being told where you live. Try again.
-- CLM-349-076 approved for course adults: · The news is for tonight. Does it ask you to send anything in a rush? Try again.
-- CLM-349-076 approved for course adults: · The club has changed a plan. There’s nothing to send and no new link to follow. Continue.
-- CLM-349-076 approved for course adults: · That’s a fair question, but nothing here asks for a reply. The club’s usual site will say more. Try again.
-- CLM-349-076 approved for course adults: · The club page, opened separately, confirms it. You’d miss training. What would you agree with your grown-up?
-- CLM-349-082 approved for course adults: If a caller asks for a sign-in code or my date of birth, then I hang up and ring the organisation on a number I find myself, from another phone, or after waiting at least 10 to 15 minutes.
-- CLM-349-082 approved for course adults: If someone asks me for a code or my school name, then I don’t reply, and ask a grown-up to check on a number we already had.
-- CLM-349-082 approved for course adults: If a chatbot tells me about my own work or place, then I check with my teacher or a book, then write my own words.
-- CLM-349-082 approved for course adults: If a post says more than its page says, then I say only what the page says.
-- CLM-349-082 approved for course adults: If a message wants money or a tap on its link, then I leave it and ask a grown-up for help.
-- CLM-349-082 approved for course adults: If a summary and the real page don't match, then I check who wrote the page, when it was updated and what it actually says, and ask an adult if we’re unsure.
-- CLM-349-082 approved for course adults: If an AI answer sounds sure but I can't find where it came from, then I look for the real record first, then write my own words.
-- CLM-349-082 approved for course adults: If a poster says more than the page behind it, then I pass on only what the page says.
-- CLM-349-082 approved for course adults: If a clip comes with a link to give money, then I leave the link and tell a trusted adult if I’m worried.
-- CLM-349-082 approved for course adults: If a site asks for ID or a photo I don't think it needs, then I stop and ask the school or an adult.
-- CLM-349-082 approved for course adults: If a group wants to share AI work as our own, then I say I'd like to write mine, and ask the teacher what's allowed.
-- CLM-349-082 approved for course adults: If I can't tell whether a picture is real, then I say "can't tell yet" and look for who had it first.
-- CLM-349-082 approved for course adults: If an AI answer adds details I can't trace, then I cut them, and write only what I can show.
-- CLM-349-082 approved for course adults: If an AI summary goes further than the page it cites, then I explain only what the source supports in my own words and cite it.
-- CLM-349-082 approved for course adults: If a shared screenshot comes with a link to act on, then I go to the organisation's own site instead.
-- CLM-349-082 approved for course adults: If a site wants ID I can't see a need for, then I pause, look up the company, and ask an adult.
-- CLM-349-082 approved for course adults: If a shared answer key would stand in for my own work, then I leave it unread and ask my teacher what's allowed.
-- CLM-349-082 approved for course adults: If a clip or photo claims to be happening now, then I leave it unshared if I can’t verify its date and place.
+- CLM-349-066 approved for course adults: · The first copy is from another bakery’s opening last year. Don’t share it as today’s.
+- CLM-349-066 approved for course adults: · The clip might be old. When did it first appear?
+- CLM-349-066 approved for course adults: · Someone may know, but who posted it first?
+- CLM-349-072 approved for course adults: · Already shared it? Tell a trusted adult now. Show which service sent the code. Use Help now to get the account back. Someone could use it to sign in. How could you reach the centre another way?
+- CLM-349-072 approved for course adults: · A reply goes to the same sender, and the code is still at risk. Which number do you already have for the centre?
+- CLM-349-072 approved for course adults: · You call the centre. Staff confirm your original slot. Never read out or send a sign-in code.
+- CLM-349-079 approved for course adults: 3. Check first. Show your teacher or group leader. Stay with them. They use the contact details they hold. Only leave when staff confirm who can collect you. If nobody answers, stay with staff while they follow the collection plan.
+- CLM-349-079 approved for course adults: · A friend can’t tell you what your account says. Open the game the way you usually do, with an adult. Try again.
+- CLM-349-079 approved for course adults: · You can look for a warning inside the game, with an adult, without using the link. Continue.
+- CLM-349-079 approved for course adults: · Look at the request again. What would you be giving away by saying yes or no? Try again.
+- CLM-349-079 approved for course adults: · When did the paper print this picture? Try again.
+- CLM-349-079 approved for course adults: · A note helps, but the newspaper shows the picture is at least three years old. Look for a current update first. Try again.
+- CLM-349-079 approved for course adults: · An old photo can show a real flood. It can’t tell you what the park looks like today, so look for a current update. Continue.
+- CLM-349-079 approved for course adults: · You can ask a trusted adult for help getting the case back without telling a stranger where you live. Continue.
+- CLM-349-079 approved for course adults: · Waiting is fine, but you may still want the case. A trusted adult can help you without anyone being told where you live. Try again.
+- CLM-349-079 approved for course adults: · The news is for tonight. Does it ask you to send anything in a rush? Try again.
+- CLM-349-079 approved for course adults: · The club has changed a plan. There’s nothing to send and no new link to follow. Continue.
+- CLM-349-079 approved for course adults: · That’s a fair question, but nothing here asks for a reply. The club’s usual site will say more. Try again.
+- CLM-349-079 approved for course adults: · The club page, opened separately, confirms it. You’d miss training. What would you agree with your grown-up?
+- CLM-349-085 approved for course adults: If a caller asks for a sign-in code or my date of birth, then I hang up and ring the organisation on a number I find myself, from another phone, or after waiting at least 10 to 15 minutes.
+- CLM-349-085 approved for course adults: If someone asks me for a code or my school name, then I don’t reply, and ask a grown-up to check on a number we already had.
+- CLM-349-085 approved for course adults: If a chatbot tells me about my own work or place, then I check with my teacher or a book, then write my own words.
+- CLM-349-085 approved for course adults: If a post says more than its page says, then I say only what the page says.
+- CLM-349-085 approved for course adults: If a message wants money or a tap on its link, then I leave it and ask a grown-up for help.
+- CLM-349-085 approved for course adults: If a summary and the real page don't match, then I check who wrote the page, when it was updated and what it actually says, and ask an adult if we’re unsure.
+- CLM-349-085 approved for course adults: If an AI answer sounds sure but I can't find where it came from, then I look for the real record first, then write my own words.
+- CLM-349-085 approved for course adults: If a poster says more than the page behind it, then I pass on only what the page says.
+- CLM-349-085 approved for course adults: If a clip comes with a link to give money, then I leave the link and tell a trusted adult if I’m worried.
+- CLM-349-085 approved for course adults: If a site asks for ID or a photo I don't think it needs, then I stop and ask the school or an adult.
+- CLM-349-085 approved for course adults: If a group wants to share AI work as our own, then I say I'd like to write mine, and ask the teacher what's allowed.
+- CLM-349-085 approved for course adults: If I can't tell whether a picture is real, then I say "can't tell yet" and look for who had it first.
+- CLM-349-085 approved for course adults: If an AI answer adds details I can't trace, then I cut them, and write only what I can show.
+- CLM-349-085 approved for course adults: If an AI summary goes further than the page it cites, then I explain only what the source supports in my own words and cite it.
+- CLM-349-085 approved for course adults: If a shared screenshot comes with a link to act on, then I go to the organisation's own site instead.
+- CLM-349-085 approved for course adults: If a site wants ID I can't see a need for, then I pause, look up the company, and ask an adult.
+- CLM-349-085 approved for course adults: If a shared answer key would stand in for my own work, then I leave it unread and ask my teacher what's allowed.
+- CLM-349-085 approved for course adults: If a clip or photo claims to be happening now, then I leave it unshared if I can’t verify its date and place.

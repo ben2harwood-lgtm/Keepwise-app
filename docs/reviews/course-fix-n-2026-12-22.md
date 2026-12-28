@@ -63,17 +63,16 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-8426 approved for course 8-11, 12-14: This is pretend. Keep the app closed. Your group is making a poster about rivers. What would you do with each message?
 - CLM-2920 approved for course 8-11, 12-14, 15-18, adults: Let’s try that choice again.
 - CLM-2924 approved for course 8-11, 12-14, 15-18, adults: Print the questions, and print the adult answer sheet separately if you have no second screen.
-- CLM-349-016 approved for course 8-11, 12-14, 15-18, adults: Someone could use that code to sign in. How could Mum reach Grandma another way?
-- CLM-349-017 approved for course 8-11, 12-14, 15-18, adults: Keep every digit private. How can Mum check another way?
-- CLM-349-018 approved for course 8-11, 12-14, 15-18: They know a bit about it, but they didn’t set this up. Who did?
-- CLM-349-019 approved for course 8-11, 12-14: Your address is on the never-goes-in list. Close the box and show your grown-up.
-- CLM-349-020 approved for course 8-11, 12-14: Your cousin beside you asks which animal should star in your story.
-- CLM-349-021 approved for course 8-11, 12-14: That’s a fun question with nothing private in it. Pick an animal.
-- CLM-349-022 approved for course 8-11, 12-14: Write a story about winter. Use the class app to practise. Hand it in on Friday.
-- CLM-349-023 approved for course 8-11, 12-14: Write a story about winter.
-- CLM-349-024 approved for course 8-11, 12-14: Use the class app to practise.
-- CLM-349-025 approved for course 8-11, 12-14: Hand it in on Friday.
-- CLM-349-026 approved for course 8-11, 12-14: A group member asks if you can get AI to write the poster title.
-- CLM-349-027 approved for course 8-11, 12-14: Someone you don’t know offers to make the whole poster for you, for money.
-- CLM-349-028 approved for course 8-11, 12-14, 15-18, adults: That would give away where you go to school. What could you leave out?
-- CLM-349-029 approved for course 8-11, 12-14, 15-18, adults: The message would choose where you sign in. How do you usually open the game?
+- CLM-349-020 approved for course 8-11, 12-14, 15-18, adults: Someone could use that code to sign in. How could Mum reach Grandma another way?
+- CLM-349-021 approved for course 8-11, 12-14, 15-18, adults: Keep every digit private. How can Mum check another way?
+- CLM-349-022 approved for course 8-11, 12-14, 15-18: They know a bit about it, but they didn’t set this up. Who did?
+- CLM-349-023 approved for course 8-11, 12-14: Your address is on the never-goes-in list. Close the box and show your grown-up.
+- CLM-349-024 approved for course 8-11, 12-14: Your cousin beside you asks which animal should star in your story.
+- CLM-349-025 approved for course 8-11, 12-14: Write a story about winter. Use the class app to practise. Hand it in on Friday.
+- CLM-349-026 approved for course 8-11, 12-14: Write a story about winter.
+- CLM-349-027 approved for course 8-11, 12-14: Use the class app to practise.
+- CLM-349-028 approved for course 8-11, 12-14: Hand it in on Friday.
+- CLM-349-029 approved for course 8-11, 12-14: A group member asks if you can get AI to write the poster title.
+- CLM-349-030 approved for course 8-11, 12-14: Someone you don’t know offers to make the whole poster for you, for money.
+- CLM-349-031 approved for course 8-11, 12-14, 15-18, adults: That would give away where you go to school. What could you leave out?
+- CLM-349-032 approved for course 8-11, 12-14, 15-18, adults: The message would choose where you sign in. How do you usually open the game?

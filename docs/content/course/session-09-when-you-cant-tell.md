@@ -99,9 +99,9 @@ Already in the phone before today: Another club member and Club leader.
 
 **After the check.** The leader says, “I don’t know who set up that group. I’ll ask at the club.” You can leave the question open and keep the card private.
 
-**What you just did**
+**What to remember**
 
-You didn’t know who wrote the message, and you didn’t guess. You asked someone you trust. That is the rule.
+Nobody could tell who wrote the message, and guessing doesn’t help. One good way is to ask someone you trust. That is the rule.
 
 Sometimes we just can't tell. That's OK. Then we ask someone we trust.
 
@@ -235,9 +235,9 @@ Already in the phone before today: A teammate beside you and Team manager.
 
 **After the check.** The manager says, “Stay together in the hall. I’ll come in and take everyone to the bus. There’s no seat fee.” Show the manager the message when they arrive.
 
-**What you just did**
+**What to remember**
 
-You didn’t pay and you didn’t guess. You asked someone you already knew. That is the rule: when you can’t tell, ask someone you trust, on a channel you already have.
+One good way: don’t pay and don’t guess. Ask someone you already know. That is the rule: when you can’t tell, ask someone you trust, on a channel you already have.
 
 Next: five messages. Some are real. Decide each one before the hint.
 
@@ -396,7 +396,7 @@ Already in the phone before today: The flat next door and Flat owner.
 
 **After the check.** The owner says, “I haven’t arranged a collection. Keep the key for our usual handover tomorrow.” Follow that plan and leave the message unanswered.
 
-**What you just did**
+**What to remember**
 
 You didn’t hand over access until someone you already had a way to reach said so. That is the habit: when you can’t tell, ask on a channel you already have.
 

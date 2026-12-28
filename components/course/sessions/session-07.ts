@@ -1,6 +1,6 @@
 import { exemplarSteps } from "../exemplar-steps";
 import { CORRECT, PRESSURE } from "../recovery";
-import { help } from "../hints";
+import { because, help } from "../hints";
 import { ifThen, teachBack } from "../habit";
 import { ALONGSIDE, HARD_CASES, TOGETHER, fine, hmm, no, ok, type Route, type Step } from "../types";
 
@@ -42,7 +42,7 @@ const OPENING: Step[] = [
 const WEEK_LATER: Step[] = [
   {
     kind: "choice",
-    ...help.trace,
+    ...because(help.trace, "We don’t know which village the bridge is in. Check the walkers’ original caption."),
     title: "A week later",
     lead: "Pretend a week has passed. Your grown-up wants to put this clip on the village page. What do you say?",
     message: { from: "A video in a walking group", text: "Look at the new rope bridge over our stream! Film by Pine Path Walks." },
@@ -88,9 +88,9 @@ export const ROUTES: readonly Route[] = [
       ...OPENING,
       {
         kind: "read",
-        title: "What you just did",
+        title: "What the check shows",
         body: [
-          "You didn’t pass it on. You asked when it first appeared. That is the rule: trace it back before you share it on.",
+          "One good way: don’t pass it on yet, and ask when it first appeared. That is the rule: trace it back before you share it on.",
           "Sometimes a real picture gets a wrong label. Like a photo of snow from years ago, shared today saying \"look outside!\".",
         ],
       },
@@ -124,7 +124,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
-        ...help.trace,
+        ...because(help.trace, "The school itself posted the closure today."),
         title: "Fresh case",
         message: { from: "The school’s own page · today at 7am", text: "Snow day! School closed today. (with a photo of the playground)" },
         options: [
@@ -200,9 +200,9 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "read",
-        title: "What you just did",
+        title: "What the check shows",
         body: [
-          "You didn’t go by how many people had the screenshot. You asked who posted it first and when.",
+          "Lots of copies can come from one post. Check who posted the original notice and when.",
           "That is the rule: trace it back. A new caption on old footage is an easy trick to pull.",
         ],
       },
@@ -288,7 +288,7 @@ export const ROUTES: readonly Route[] = [
         title: "Where did the clip start?",
         lead: "Who can show you the first upload?",
         contacts: [
-          ok("Pebble Branch librarian", "The librarian shows you the branch’s original post from this morning. It names your branch and gives today’s swap time as four. Point people to that official post or give the checked facts. Leave the clip out unless you have permission.",
+          ok("Pebble Branch librarian", "The librarian shows you the clip’s first upload, posted by the branch this morning. It names your branch and gives today’s swap time as four. Point people to that official post or give the checked facts. Leave the clip out unless you have permission.",
             ["The librarian checks the branch notice.", "You can ask about today’s swap."]),
           hmm("Reader who added the music", "They made a version of the clip. Who announced the event?",
             ["The reader remembers the music alone.", "Ask the branch about the event."]),
@@ -358,9 +358,9 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "read",
-        title: "What you just did",
+        title: "What the check shows",
         body: [
-          "You kept your shift until you knew which Saturday the advert meant. That is tracing it back: the first post and its date.",
+          "The theatre’s original advert was for last summer. You can keep your shift. Finding the first post and checking its date is how you trace it back.",
           "Next case: a clip with subtitles. Work it out before any hint.",
         ],
       },

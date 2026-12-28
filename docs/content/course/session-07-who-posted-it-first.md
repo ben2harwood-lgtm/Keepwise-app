@@ -95,9 +95,9 @@ Already in the phone before today: A neighbour who also got the appeal and Hall 
 
 **After the check.** The committee finds last June’s appeal and the update that evening, “Banner found!” There’s no search to pass on today.
 
-**What you just did**
+**What the check shows**
 
-You didn’t pass it on. You asked when it first appeared. That is the rule: trace it back before you share it on.
+One good way: don’t pass it on yet, and ask when it first appeared. That is the rule: trace it back before you share it on.
 
 Sometimes a real picture gets a wrong label. Like a photo of snow from years ago, shared today saying "look outside!".
 
@@ -229,9 +229,9 @@ Already in the phone before today: A cast member who was at the last rehearsal a
 
 **After the check.** The director finds last Tuesday’s post about a dress rehearsal. Today’s cast list still says studio. Send the current notice to the cast.
 
-**What you just did**
+**What the check shows**
 
-You didn’t go by how many people had the screenshot. You asked who posted it first and when.
+Lots of copies can come from one post. Check who posted the original notice and when.
 
 That is the rule: trace it back. A new caption on old footage is an easy trick to pull.
 
@@ -440,9 +440,9 @@ Already in the phone before today: A friend who works at the theatre café and M
 
 **After the check.** The office opens its original advert. It was for last summer’s festival and the posts are filled. Keep your shift.
 
-**What you just did**
+**What the check shows**
 
-You kept your shift until you knew which Saturday the advert meant. That is tracing it back: the first post and its date.
+The theatre’s original advert was for last summer. You can keep your shift. Finding the first post and checking its date is how you trace it back.
 
 Next case: a clip with subtitles. Work it out before any hint.
 

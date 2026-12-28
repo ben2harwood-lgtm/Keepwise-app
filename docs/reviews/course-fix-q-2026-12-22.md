@@ -155,4 +155,4 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-6347 approved for course 8-11, adults: Adult reads aloud. Two sittings, with a break halfway. You can stop after any step.
 - CLM-2931 approved for course 8-11, 12-14, 15-18, adults: Continue without an example
 - CLM-2932 approved for course 8-11, 12-14, 15-18, adults: Practise a pretend week now
-- CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: For the adult: if a child tells you something worrying, stop the activity and say, “${DISCLOSURE_SAY}”
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: For the adult: if a child tells you something worrying, stop the activity and say, “${DISCLOSURE_SAY}”
