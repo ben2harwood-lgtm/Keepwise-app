@@ -44051,6 +44051,30 @@
       "withdrawWhen": "The app no longer falls back to the bundled Home when the site can't be reached."
     },
     {
+      "id": "CLM-414-001",
+      "wording": "Save as PDF to print",
+      "sources": ["mobile/android/app/src/main/java/uk/keepwise/app/StoreRulesPlugin.java"],
+      "surfaces": ["Android app, KeepWise site pages the household lock protects"],
+      "kind": "access",
+      "evidence": "Store app A8 (J01-4). On pages the household lock protects, while the lock is on, Android print is off; StoreRulesPlugin.savePdf saves the page as a PDF into a new document in the family's chosen folder, checked against the page, the tap time and the lock. fileSupport hands this label to the website (pdfLabel) only when SAVE_AS_PDF_APPROVED is true. See docs/mobile/SAVE-PRINT-A8.md and mobile/tests/store-rules.test.mjs. Real-device checks outstanding.",
+      "scope": "Android store app only, as the label for Save as PDF on protected pages while the household lock is on. Not offered in any build until approved (SAVE_AS_PDF_APPROVED in StoreRulesPlugin.java).",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "Save as PDF is removed, or Android print returns on protected pages."
+    },
+    {
+      "id": "CLM-414-002",
+      "wording": "Choose a folder for your KeepWise files. Next time they’ll save there.",
+      "sources": ["mobile/android/app/src/main/java/uk/keepwise/app/StoreRulesPlugin.java"],
+      "surfaces": ["Android app, before the system folder picker opens the first time"],
+      "kind": "access",
+      "evidence": "Store app A8 (J01-5). The first save asks for a folder with the system folder picker and keeps the grant; later saves go straight to that folder (StoreRulesPlugin.chooseFolder, savedFolder). Shown only when FOLDER_LINE_APPROVED is true; until then the picker opens with no app text. See docs/mobile/SAVE-PRINT-A8.md. Real-device checks outstanding.",
+      "scope": "Android store app only, once, before the folder picker for the first save. Not shown in any build until approved (FOLDER_LINE_APPROVED in StoreRulesPlugin.java).",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "Saving no longer remembers a folder, or a way to change the folder is added that this line doesn't describe."
+    },
+    {
       "id": "CLM-418-002",
       "wording": "You're offline. Website links need a connection. If money or a child is at risk, use the routes under \"Something happening now?\".",
       "sources": [

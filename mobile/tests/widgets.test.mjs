@@ -223,7 +223,7 @@ test("the code word widget has no word to show, and Who to contact shows no name
   assert.match(plugin, /Integer page = received\.remove\(call\.getCallbackId\(\)\);\s*if \(page == null\) \{\s*call\.reject\("Not available here"\);\s*return;/);
   assert.match(plugin, /if \(!mainFrameOnlyBridge\(\) \|\| page != pages\)/);
   assert.match(plugin, /if \(Looper\.myLooper\(\) != Looper\.getMainLooper\(\) \|\| !"Widgets"\.equals\(message\.getString\("pluginId"\)\)\) return;\s*String id = message\.getString\("callbackId"\);\s*if \(id != null\) received\.put\(id, pages\);/);
-  assert.match(java("MainActivity"), /bridge\.registerInterceptor\("message", message -> \{\s*WidgetsPlugin\.received\(message\);\s*calls\.intercept\(message\);/);
+  assert.match(java("MainActivity"), /bridge\.registerInterceptor\("message", message -> \{\s*WidgetsPlugin\.received\(message\);\s*(StoreRulesPlugin\.received\(message\);\s*)?calls\.intercept\(message\);/);
   assert.match(java("MainActivity"), /super\.onPageStarted\(view, url, icon\);\s*WidgetsPlugin\.pageStarted\(\);/);
 });
 

@@ -258,4 +258,109 @@ final class HouseholdLockTests: XCTestCase {
         lock.resume(now.advanced(by: .seconds(300)))
         XCTAssertFalse(lock.unlocked)
     }
+
+    func testFiveMinutesInFrontWithNoTouchReLocks() {
+        var lock = HouseholdLock()
+        let now = ContinuousClock.now
+        XCTAssertFalse(lock.idle(now.advanced(by: .seconds(1000))), "locked: nothing to re-lock")
+        lock.unlock()
+        lock.touched(now)
+        XCTAssertFalse(lock.idle(now.advanced(by: .seconds(299))))
+        lock.touched(now.advanced(by: .seconds(200)))
+        XCTAssertFalse(lock.idle(now.advanced(by: .seconds(499))), "a touch starts the five minutes again")
+        XCTAssertTrue(lock.idle(now.advanced(by: .seconds(500))))
+        XCTAssertFalse(lock.unlocked)
+        // Time away is not idle time in front: it starts again on return.
+        var away = HouseholdLock()
+        away.unlock()
+        away.touched(now)
+        away.leave(now.advanced(by: .seconds(200)))
+        away.resume(now.advanced(by: .seconds(400)))
+        XCTAssertTrue(away.unlocked)
+        XCTAssertFalse(away.idle(now.advanced(by: .seconds(699))))
+        XCTAssertTrue(away.idle(now.advanced(by: .seconds(700))))
+    }
+
+    private func token(_ sub: String, _ iat: Int) -> String {
+        func url(_ text: String) -> String {
+            Data(text.utf8).base64EncodedString().replacingOccurrences(of: "+", with: "-")
+                .replacingOccurrences(of: "/", with: "_").replacingOccurrences(of: "=", with: "")
+        }
+        return url("{}") + "." + url("{\"sub\":\"\(sub)\",\"iat\":\(iat)}") + ".sig\(iat)"
+    }
+
+    func testAccountChangesAreNoticedAndRenewalsAreNot() {
+        var watch = SignInWatch()
+        XCTAssertFalse(watch.changed(session: nil, renew: nil), "the first look is the starting point")
+        XCTAssertTrue(watch.changed(session: token("adult-a", 1), renew: nil), "signed in")
+        XCTAssertFalse(watch.changed(session: token("adult-a", 3601), renew: "renew-2"), "an hourly renewal")
+        XCTAssertFalse(watch.changed(session: nil, renew: "renew-2"), "only the renewal cookie: nothing can be told")
+        XCTAssertTrue(watch.changed(session: token("adult-b", 2), renew: nil), "another adult")
+        XCTAssertTrue(watch.changed(session: nil, renew: nil), "signed out")
+        let hash = SignInWatch.account(session: token("adult-a", 1), renew: nil)
+        XCTAssertEqual(hash?.count, 64)
+        XCTAssertFalse(hash?.contains("adult-a") ?? true)
+        XCTAssertEqual(SignInWatch.subject(token("adult-a", 1)), "adult-a")
+        XCTAssertNil(SignInWatch.subject("not-a-token"))
+    }
+
+    func testNoSessionToSessionAndSessionToNoSessionAreBothChanges() {
+        var watch = SignInWatch()
+        _ = watch.changed(session: nil, renew: nil)
+        XCTAssertTrue(watch.changed(session: token("adult-a", 1), renew: nil), "sign-in: no session to session")
+        XCTAssertTrue(watch.changed(session: nil, renew: nil), "sign-out or expiry: session to no session")
+        XCTAssertTrue(watch.changed(session: token("adult-a", 2), renew: "renew-1"), "signed in again")
+        XCTAssertTrue(watch.changed(session: nil, renew: nil), "a kept sign-in signed out (both cookies cleared)")
+        var fromSignedIn = SignInWatch()
+        _ = fromSignedIn.changed(session: token("adult-a", 1), renew: nil)
+        XCTAssertTrue(fromSignedIn.changed(session: nil, renew: nil))
+        var cleared = SignInWatch()
+        _ = cleared.changed(session: token("adult-a", 1), renew: "renew-1")
+        XCTAssertTrue(cleared.changed(session: "", renew: ""), "empty values count as no session")
+    }
+
+    private func cookie(_ name: String, _ value: String, domain: String = "keepwise.uk", path: String = "/",
+                        httpOnly: Bool = true) -> HTTPCookie {
+        var properties: [HTTPCookiePropertyKey: Any] = [.name: name, .value: value, .domain: domain, .path: path]
+        if httpOnly { properties[HTTPCookiePropertyKey("HttpOnly")] = "TRUE" }
+        return HTTPCookie(properties: properties)!
+    }
+
+    func testOnlyTheSitesOwnSignInCookiesCount() {
+        let real = cookie(SignInWatch.session, "real")
+        XCTAssertTrue(real.isHTTPOnly)
+        XCTAssertEqual(SignInWatch.pick([real], host: "keepwise.uk").session, "real")
+        // A cookie a page script wrote (not HttpOnly) can't hide a sign-out, nor one for another host or path.
+        let forged = cookie(SignInWatch.session, "forged", httpOnly: false)
+        XCTAssertNil(SignInWatch.pick([forged], host: "keepwise.uk").session)
+        XCTAssertEqual(SignInWatch.pick([forged, real], host: "keepwise.uk").session, "real")
+        XCTAssertNil(SignInWatch.pick([cookie(SignInWatch.session, "x", domain: "www.keepwise.uk")], host: "keepwise.uk").session)
+        XCTAssertNil(SignInWatch.pick([cookie(SignInWatch.session, "x", path: "/library")], host: "keepwise.uk").session)
+        XCTAssertEqual(SignInWatch.pick([cookie(SignInWatch.renew, "r", domain: ".keepwise.uk")], host: "keepwise.uk").renew, "r")
+        XCTAssertNil(SignInWatch.pick([real], host: nil).session)
+    }
+
+    private final class Page {
+        let url: URL
+        init(_ address: String) { url = URL(string: address)! }
+    }
+
+    func testPagesFromBeforeAnAccountChangeAreNeverShownAgain() {
+        var pages = LastAccountPages<Page> { [$0.url] }
+        let account = Page("https://keepwise.uk/account")
+        let plan = Page("https://keepwise.uk/plan")
+        let later = Page("https://keepwise.uk/library")
+        XCTAssertFalse(pages.holds(account))
+        pages.record([account, plan])
+        XCTAssertTrue(pages.holds(account))
+        XCTAssertTrue(pages.holds(plan))
+        XCTAssertFalse(pages.holds(later), "a page opened after the change is the new adult's")
+        XCTAssertFalse(pages.holds(nil))
+        XCTAssertTrue(pages.holds(url: URL(string: "https://keepwise.uk/plan")))
+        XCTAssertFalse(pages.holds(url: URL(string: "https://keepwise.uk/library")))
+        XCTAssertTrue(pages.anyIn([later, plan]), "swiping stays off while any is left")
+        XCTAssertFalse(pages.anyIn([later]))
+        pages.record([])
+        XCTAssertFalse(pages.holds(account))
+    }
 }

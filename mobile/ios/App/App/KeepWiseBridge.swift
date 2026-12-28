@@ -1,4 +1,5 @@
 import UIKit
+import UIKit.UIGestureRecognizerSubclass
 import LocalAuthentication
 import WebKit
 import Network
@@ -25,6 +26,10 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     private var readyPoll: Timer?
     /// A picture was dropped because the app went into the background; say so when it comes back.
     private var failedWhileAway = false
+    /// Q02: sees every touch in the window, for the idle re-lock.
+    private var touchWatcher: TouchWatcher?
+    /// The web view keeps its navigation delegate weakly.
+    private let signInResponses = SignInResponseWatch()
     private var site: String? { Bundle.main.object(forInfoDictionaryKey: "KWSite") as? String }
     /// Written by scripts/configure.mjs: true only once /library/check is live on the release site.
     var checkerLive: Bool { (Bundle.main.object(forInfoDictionaryKey: "KWCheckerLive") as? Bool) ?? false }
@@ -33,6 +38,8 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         super.capacitorDidLoad()
         bridge?.registerPluginInstance(rules)
         bridge?.registerPluginInstance(WidgetsPlugin())
+        // A8 (J08-3): save and print only from the main frame on the KeepWise site.
+        if let capacitor = bridge as? CapacitorBridge { FileCallGate.install(on: capacitor, site: site) }
     }
 
     /// N5: the page a Home Screen widget tap asked for (WidgetData.page), until the web view is ready to open it.
@@ -65,6 +72,8 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         super.viewDidLoad()
         KeepWiseBridgeViewController.current = self
         SharedInbox.dropIfStale()
+        // A8: a file left behind by a share sheet open when the app was killed.
+        FileSheets.shared.sweep()
         pathMonitor.pathUpdateHandler = { [weak self] path in
             DispatchQueue.main.async { self?.online = path.status == .satisfied }
         }
@@ -84,9 +93,23 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
                 self.loadHomeNote(view, SiteUnreachable.note)
             }
         }
+        // Q02 J01-1: the site's sign-in cookies are watched natively; the first read is the starting point.
+        if let cookies = webView?.configuration.websiteDataStore.httpCookieStore {
+            cookies.add(rules)
+            rules.readSignIn(cookies)
+            // A site page is shown only once the cookies its response set have been read (a sign-in that redirects).
+            signInResponses.inner = webView?.navigationDelegate
+            webView?.navigationDelegate = signInResponses
+            signInResponses.check = { [weak self] view, url, answer in
+                guard let self else { return answer(true) }
+                self.rules.readSignIn(cookies) { answer(self.rules.mayShow(url)) }
+            }
+        }
         // Redirects and in-document history changes can bypass the action delegate.
         urlObserver = webView?.observe(\.url, options: [.new]) { [weak self] view, _ in
             self?.rules.checkVisiblePage(view)
+            // J01-12: every address change, in the page (pushState, #fragment) or a new page, moves the generation.
+            self?.rules.moved()
         }
         if let file = Bundle.main.url(forResource: "lock-navigation", withExtension: "js", subdirectory: "public"),
            let source = try? String(contentsOf: file, encoding: .utf8) {
@@ -108,6 +131,8 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         // Hand a shared screenshot over once the checker page has loaded. Whatever finished loading, the waiting
         // picture is used once or dropped: only the checker on our own site, opened with #share-image, gets it.
         loadingObserver = webView?.observe(\.isLoading, options: [.new]) { [weak self] webView, _ in
+            // J01-12: a main-frame load starting moves the generation, a reload of the same address too.
+            if webView.isLoading { self?.rules.moved() }
             guard let self, !webView.isLoading, let site = self.site else { return }
             self.rules.checkVisiblePage(webView, finished: true)
             self.act(on: self.delivery.pageFinished(url: webView.url, site: site, newestRequest: ShareRequest.current()?.id, now: Date()), webView)
@@ -117,6 +142,11 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         ready = webView != nil
+        if touchWatcher == nil, let window = view.window {
+            let watcher = TouchWatcher { [weak self] in self?.rules.touched() }
+            window.addGestureRecognizer(watcher)
+            touchWatcher = watcher
+        }
         openPendingShare()
         openPendingWidget()
     }
@@ -186,6 +216,12 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         } else {
             loadHomeNote(webView, "offline-share")
         }
+    }
+
+    /// Q02 J01-1: the account changed, so a picture waiting for the checker (here or in the page) is dropped.
+    func dropWaitingShare() {
+        guard let webView else { return }
+        cancelWaitingHandOver(webView)
     }
 
     /// A new share replaces any picture still waiting, in the app or already in the page.
@@ -336,6 +372,28 @@ final class SiteLoadWatch: NSObject, WKNavigationDelegate {
         inner?.webView?(webView, didFailProvisionalNavigation: navigation, withError: error)
         failed?(webView, error)
     }
+}
+
+/// Q02: sees every touch in the window (for the idle re-lock) without taking part in it or delaying it.
+final class TouchWatcher: UIGestureRecognizer, UIGestureRecognizerDelegate {
+    private let onTouch: () -> Void
+
+    init(onTouch: @escaping () -> Void) {
+        self.onTouch = onTouch
+        super.init(target: nil, action: nil)
+        cancelsTouchesInView = false
+        delaysTouchesBegan = false
+        delaysTouchesEnded = false
+        delegate = self
+    }
+
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent) {
+        onTouch()
+        state = .failed
+    }
+
+    func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer,
+                           shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer) -> Bool { true }
 }
 
 /// A shared picture waiting to be handed to the checker, in memory only. Pure logic, unit-tested (AppTests).
@@ -566,7 +624,12 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "setPlanSaved", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "planSaved", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "courseResume", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "forgetCourse", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "forgetCourse", returnType: CAPPluginReturnPromise),
+        // A8: save, share and print, for the KeepWise site only (FileSave.swift).
+        CAPPluginMethod(name: "fileSupport", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "fileTicket", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "saveFile", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "print", returnType: CAPPluginReturnPromise)
     ]
 
     @objc func openHome(_ call: CAPPluginCall) {
@@ -653,6 +716,16 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
     private var lockLoad = 0
     // The page shown when the last load finished: tells Back from Forward when arriving on a spent lock screen.
     private weak var lastPage: WKBackForwardListItem?
+    /// J01-12, J01-13: one ticket per tap for save and print (FileTickets).
+    var tickets = FileTickets()
+    /// J01-4: covers an open share sheet or print preview (they sit above the hidden web view) while the app is away.
+    private var sheetCover: UIView?
+    /// Q02 J01-1: who is signed in (a SHA-256 only, in memory).
+    var signIn = SignInWatch()
+    /// Q02 J01-1: Back and Forward pages from before the last account change.
+    private var lastAccountPages = LastAccountPages<WKBackForwardListItem> { [$0.url, $0.initialURL] }
+    /// Q02: checks every 30 seconds, while unlocked, for five minutes in front with no touch.
+    private var idleTimer: Timer?
 
     private var available: Bool {
         var error: NSError?
@@ -680,9 +753,31 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
         view.isHidden = covered || (HouseholdLock.requiresUnlock(view.url) && !session.unlocked && enabled)
     }
 
+    /// A8 (J08-3): no save or print while the app is covered, the lock screen is up or on its way, an unlock
+    /// prompt is open, or a locked page is on screen.
+    var filesBlocked: Bool {
+        guard let view = bridge?.webView else { return true }
+        return covered || awaitingLockPage || prompt != nil || view.isHidden ||
+            (HouseholdLock.requiresUnlock(view.url) && !session.unlocked && enabled)
+    }
+
+    /// J01-12, J01-13: the generation moves on. Every file ticket is dropped and an open print preview is closed.
+    func moved() {
+        tickets.bump()
+        FileSheets.shared.closeOnMove?()
+    }
+
     func cover() {
         covered = true
+        moved()
         bridge?.webView?.isHidden = true
+        if FileSheets.shared.isOpen, sheetCover == nil, let window = bridge?.viewController?.view.window {
+            let shield = UIView(frame: window.bounds)
+            shield.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+            shield.backgroundColor = .systemBackground
+            window.addSubview(shield)
+            sheetCover = shield
+        }
     }
 
     func leave() {
@@ -693,10 +788,88 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     func resume() {
+        let wasUnlocked = session.unlocked
         session.resume(.now)
+        watchIdle()
+        // Q02 J01-1: the cookies may have changed while away (a sign-in or sign-out elsewhere, or expiry).
+        if let store = bridge?.webView?.configuration.websiteDataStore.httpCookieStore { readSignIn(store) }
+        if wasUnlocked && !session.unlocked {
+            // J01-4: re-locked. Close any open share sheet or print preview before the cover comes off.
+            moved()
+            FileSheets.shared.closeForLock?()
+        }
+        sheetCover?.removeFromSuperview()
+        sheetCover = nil
         covered = false
         guard let view = bridge?.webView else { return }
         checkVisiblePage(view)
+    }
+
+    /// Q02 J01-1: someone signed in, signed out or another adult signed in. Everything that belonged to the last one
+    /// stops at once: the household re-locks, a Face ID or passcode prompt is cancelled, file tickets are dropped and
+    /// an open share sheet or print preview is closed, a picture waiting for the checker is dropped, the account's
+    /// preferences are cleared (plan saved, course resume, and the lock-off choice goes back to on), and a protected
+    /// page on screen is covered and replaced by a new load of Home. Back onto a protected page then meets the lock.
+    func accountChanged() {
+        session.unlocked = false
+        prompt?.invalidate()
+        prompt = nil
+        moved()
+        FileSheets.shared.closeForLock?()
+        KeepWiseBridgeViewController.current?.dropWaitingShare()
+        UserDefaults.standard.removeObject(forKey: "kw.planSaved")
+        CourseResume.save(0)
+        UserDefaults.standard.removeObject(forKey: preference)
+        guard let bridge, let view = bridge.webView else { return }
+        // WKWebView history can't be cleared: every page in Back and Forward is recorded instead and never shown
+        // again (shouldOverrideLoad, checkVisiblePage), and swiping stays off while any is left.
+        let history = view.backForwardList
+        lastAccountPages.record(history.backList + history.forwardList)
+        view.allowsBackForwardNavigationGestures = false
+        if HouseholdLock.requiresUnlock(view.url) {
+            supersedeQueuedLock()
+            view.isHidden = true
+            view.load(URLRequest(url: bridge.config.appStartServerURL.appendingPathComponent("index.html")))
+        }
+    }
+
+    /// Q02 J01-1: a site page may be shown now that the sign-in cookies are read: not a protected page once the account
+    /// change has re-locked (its own lock screen is opened instead).
+    func mayShow(_ url: URL) -> Bool {
+        guard HouseholdLock.requiresUnlock(url), !session.unlocked, enabled else { return true }
+        DispatchQueue.main.async { [weak self] in _ = self?.intercept(url) }
+        return false
+    }
+
+    /// Q02 J01-1: a page from before the account change was reached (Back, Forward, a back-forward cache restore, or
+    /// the site's own Back link): Home instead.
+    private func leaveLastAccountPage(_ view: WKWebView) {
+        guard let home = bridge?.config.appStartServerURL else { return }
+        supersedeQueuedLock()
+        view.isHidden = true
+        view.load(URLRequest(url: home.appendingPathComponent("index.html")))
+    }
+
+    /// Q02: a touch anywhere in the window while the app is in front.
+    func touched() {
+        session.touched(.now)
+    }
+
+    private func watchIdle() {
+        idleTimer?.invalidate()
+        idleTimer = nil
+        guard session.unlocked else { return }
+        idleTimer = Timer.scheduledTimer(withTimeInterval: 30, repeats: true) { [weak self] _ in self?.checkIdle() }
+    }
+
+    /// Q02: five minutes in front with no touch while unlocked re-locks, as five minutes away does.
+    private func checkIdle() {
+        guard session.unlocked else { return watchIdle() }
+        guard !covered, session.idle(.now) else { return }
+        watchIdle()
+        moved()
+        FileSheets.shared.closeForLock?()
+        if let view = bridge?.webView { checkVisiblePage(view) }
     }
 
     func checkVisiblePage(_ view: WKWebView, finished: Bool = false) {
@@ -715,6 +888,7 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
             guard finished, bundled(view.url, "lock.html") else { return }
             awaitingLockPage = false
         }
+        if lastAccountPages.holds(view.backForwardList.currentItem) { return leaveLastAccountPage(view) }
         if intercept(view.url) { return }
         // Back, Forward (or a swipe) onto a lock screen whose unlock already happened: its destination is spent, so
         // Unlock could only fail. Keep going the way the family was going: on Back, past it to the page before (or
@@ -734,8 +908,9 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
         if finished { lastPage = view.backForwardList.currentItem }
         // A swipe can show a cached snapshot before its navigation is checked.
         let history = view.backForwardList
-        view.allowsBackForwardNavigationGestures = session.unlocked ||
-            !(history.backList + history.forwardList).contains { HouseholdLock.requiresUnlock($0.url) } || !enabled
+        let around = history.backList + history.forwardList
+        view.allowsBackForwardNavigationGestures = !lastAccountPages.anyIn(around) && (session.unlocked ||
+            !around.contains { HouseholdLock.requiresUnlock($0.url) } || !enabled)
         view.isHidden = covered
     }
 
@@ -748,6 +923,7 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
               url.absoluteString.hasPrefix(site + "/"), !StoreRules.isBlocked(url) else { return true }
         pending = url
         awaitingLockPage = true
+        moved()
         view.isHidden = true
         let target = bridge.config.appStartServerURL.appendingPathComponent("lock.html")
         lockLoad += 1
@@ -762,6 +938,11 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
     override func shouldOverrideLoad(_ navigationAction: WKNavigationAction) -> NSNumber? {
         let url = navigationAction.request.url
         if StoreRules.isBlocked(url) { return true }
+        if navigationAction.navigationType == .backForward, navigationAction.targetFrame?.isMainFrame != false,
+           lastAccountPages.holds(url: url), let view = bridge?.webView {
+            DispatchQueue.main.async { [weak self] in self?.leaveLastAccountPage(view) }
+            return true
+        }
         // J01-6: a sub-frame (or a new window) never drives the main page. A protected address is cancelled there,
         // without changing the main page and without queuing it.
         guard navigationAction.targetFrame?.isMainFrame == true else {
@@ -824,12 +1005,15 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
                 guard success, view.url == page else { return call.resolve(["success": false]) }
                 if changing {
                     UserDefaults.standard.set(self.enabled, forKey: self.preference)
+                    if self.session.unlocked { self.moved() }
                     self.session.unlocked = false
                     view.allowsBackForwardNavigationGestures = !self.enabled
                 } else if page.fragment != "card" {
                     guard let destination = self.pending else { return call.resolve(["success": false]) }
                     self.pending = nil
                     self.session.unlock()
+                    self.session.touched(.now)
+                    self.watchIdle()
                     view.allowsBackForwardNavigationGestures = true
                     view.load(URLRequest(url: destination))
                 }

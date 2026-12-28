@@ -58,11 +58,13 @@ public class MainActivity extends BridgeActivity {
         EdgeToEdge.enable(this);
         smallestWidth = getResources().getConfiguration().smallestScreenWidthDp;
 
-        // J01-10: note which Widgets calls came through the main-frame listener (WidgetsPlugin.received).
+        // J01-10, J01-1: note which Widgets calls and which file calls came through the main-frame listener
+        // (WidgetsPlugin.received, StoreRulesPlugin.received).
         MessageHandler.Interceptor calls = bridge.getCallInterceptor("message");
         if (calls != null) {
             bridge.registerInterceptor("message", message -> {
                 WidgetsPlugin.received(message);
+                StoreRulesPlugin.received(message);
                 calls.intercept(message);
             });
         }
@@ -164,6 +166,25 @@ public class MainActivity extends BridgeActivity {
             smallestWidth = config.smallestScreenWidthDp;
             Widgets.refresh(this);
         }
+    }
+
+    /** Q02: the idle re-lock counts touches anywhere in the app, and key and D-pad presses (below). */
+    @Override
+    public boolean dispatchTouchEvent(android.view.MotionEvent event) {
+        if (rules != null) rules.touched();
+        return super.dispatchTouchEvent(event);
+    }
+
+    @Override
+    public boolean dispatchKeyEvent(android.view.KeyEvent event) {
+        if (rules != null) rules.touched();
+        return super.dispatchKeyEvent(event);
+    }
+
+    /** Q02 J01-1: the account changed, so a shared picture waiting for the checker (here or in the page) is dropped. */
+    void dropWaitingShare() {
+        pending.cancel();
+        reads.replace(bridge == null ? null : bridge.getWebView());
     }
 
     @Override

@@ -172,7 +172,7 @@ test("Android: a share that only changes the #fragment never leaves the web view
   assert.match(source("android/app/src/main/java/uk/keepwise/app/HouseholdLock.java"),
     /return navigating && lockedHere && sinceStart >= 0 && sinceStart < 2_000;/);
   // J01-2: stays covered until the share's page is drawn, never lifted on a timer.
-  assert.match(resume, /- shareAt\)\) \{\s*(\/\/[^\n]*\n\s*)*coverUntilDrawn\(\);\s*\/\/ When merged with PR 414: its acceptPickedSave\(\) goes here, between coverUntilDrawn\(\) and the return\.\s*return;/);
+  assert.match(resume, /- shareAt\)\) \{\s*(\/\/[^\n]*\n\s*)*coverUntilDrawn\(\);\s*\/\/ J01-4: a destination chosen while away may be written to only after the lock check \(PR 414\)\.\s*acceptPickedSave\(\);\s*return;/);
   assert.doesNotMatch(resume, /postDelayed/);
   assert.match(plugin, /private boolean lockedHere\(\) \{\s*return HouseholdLock\.requiresUnlock\(view\(\)\.getUrl\(\)\) && !session\.unlocked && enabled\(\);/);
   const history = body(plugin, "void checkHistory(");

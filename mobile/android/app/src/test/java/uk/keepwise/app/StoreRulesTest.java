@@ -1,5 +1,6 @@
 package uk.keepwise.app;
 
+import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
@@ -100,6 +101,125 @@ public class StoreRulesTest {
         assertFalse(StoreRules.isSite("https://localhost/index.html"));
         assertFalse(StoreRules.isSite("not a url"));
         assertFalse(StoreRules.isSite(null));
+    }
+
+    // A8: save sheet rules (mirrored by FileRulesTests on iOS).
+
+    @Test
+    public void fileNamesAndTypesThatAreAllowed() {
+        assertEquals("text/plain", StoreRules.fileMimeType("KeepWise recovery code.txt", "text/plain"));
+        assertEquals("text/plain", StoreRules.fileMimeType("notes.txt", "text/plain;charset=utf-8"));
+        assertEquals("text/calendar", StoreRules.fileMimeType("reminders.ics", "text/calendar"));
+        assertEquals("application/json", StoreRules.fileMimeType("household-backup_2026-12-22.json", "application/json"));
+        assertEquals("image/png", StoreRules.fileMimeType("card.png", "IMAGE/PNG"));
+        assertEquals("audio/wav", StoreRules.fileMimeType("code-word.wav", "audio/wav"));
+        assertEquals("audio/wav", StoreRules.fileMimeType("code-word.wav", "audio/x-wav"));
+        assertEquals("application/pdf", StoreRules.fileMimeType("plan.pdf", "application/pdf"));
+        StringBuilder longest = new StringBuilder();
+        for (int i = 0; i < 96; i++) longest.append('a');
+        assertEquals("text/plain", StoreRules.fileMimeType(longest + ".txt", "text/plain"));
+    }
+
+    @Test
+    public void fileNamesThatAreRefused() {
+        StringBuilder tooLong = new StringBuilder();
+        for (int i = 0; i < 97; i++) tooLong.append('a');
+        String[] refused = {
+            null, "", ".txt", ".hidden.txt", "a..txt", "..", "notes", "notes.", "notes.exe", "notes.TXT",
+            "notes.txt.pdf", "backup.2026.json", "../notes.txt", "a/b.txt", "a\\b.txt", "caf\u00e9.txt", "notes\n.txt",
+            "notes.txt ", "notes:txt.txt", "notes%2e.txt", tooLong + ".txt",
+        };
+        for (String name : refused) assertNull(String.valueOf(name), StoreRules.fileMimeType(name, "text/plain"));
+    }
+
+    @Test
+    public void extraDotsAreRefusedEvenWithTheRightTypeForTheLastExtension() {
+        // J08-12: with the matching type, only the name rule can refuse these, so a broken dot check would show.
+        assertNull(StoreRules.fileMimeType("notes.txt.pdf", "application/pdf"));
+        assertNull(StoreRules.fileMimeType("backup.2026.json", "application/json"));
+        assertNull(StoreRules.fileMimeType("card.exe.png", "image/png"));
+        assertNull(StoreRules.fileMimeType("a..txt", "text/plain"));
+    }
+
+    @Test
+    public void fileTypeMustMatchTheExtension() {
+        assertNull(StoreRules.fileMimeType("notes.txt", "application/json"));
+        assertNull(StoreRules.fileMimeType("plan.pdf", "text/plain"));
+        assertNull(StoreRules.fileMimeType("card.png", "image/jpeg"));
+        assertNull(StoreRules.fileMimeType("notes.txt", "audio/x-wav"));
+        assertNull(StoreRules.fileMimeType("notes.txt", ""));
+        assertNull(StoreRules.fileMimeType("notes.txt", null));
+        assertNull(StoreRules.fileMimeType("notes.txt", "text/plainx"));
+    }
+
+    @Test
+    public void fileSizeIsCappedBeforeDecoding() {
+        assertEquals(5, StoreRules.base64FileSize("aGVsbG8="));
+        assertArrayEquals("hello".getBytes(java.nio.charset.StandardCharsets.US_ASCII), StoreRules.decodeFile("aGVsbG8="));
+        assertEquals(1, StoreRules.base64FileSize("QQ=="));
+        assertEquals(3, StoreRules.base64FileSize("QUJD"));
+        // Exactly 10 MB is allowed; one byte more is refused without decoding.
+        byte[] max = new byte[StoreRules.MAX_FILE_BYTES];
+        String atLimit = java.util.Base64.getEncoder().encodeToString(max);
+        assertEquals(StoreRules.MAX_FILE_BYTES, StoreRules.base64FileSize(atLimit));
+        assertEquals(StoreRules.MAX_FILE_BYTES, StoreRules.decodeFile(atLimit).length);
+        String over = java.util.Base64.getEncoder().encodeToString(new byte[StoreRules.MAX_FILE_BYTES + 1]);
+        assertEquals(-1, StoreRules.base64FileSize(over));
+        assertNull(StoreRules.decodeFile(over));
+        StringBuilder huge = new StringBuilder();
+        for (int i = 0; i < StoreRules.MAX_BASE64_CHARS + 4; i++) huge.append('A');
+        assertEquals(-1, StoreRules.base64FileSize(huge.toString()));
+    }
+
+    @Test
+    public void badBase64IsRefused() {
+        String[] bad = { null, "", "aGVsbG8", "aGVsbG8=\n", "aGV sbG8=", "aGVs*G8=", "aGVsbG8-", "aGVsbG8_",
+            "a===", "aG=sbG8=", "====", "QQ=Q" };
+        for (String value : bad) {
+            assertEquals(String.valueOf(value), -1, StoreRules.base64FileSize(value));
+            assertNull(String.valueOf(value), StoreRules.decodeFile(value));
+        }
+    }
+
+    @Test
+    public void savesOnlyIntoAFolderThatCanCreateANewDocument() {
+        int create = android.provider.DocumentsContract.Document.FLAG_DIR_SUPPORTS_CREATE;
+        assertTrue(StoreRules.canCreateIn(create));
+        assertTrue(StoreRules.canCreateIn(create | 1));
+        // J01-5: a folder whose provider can't create documents, or won't say: refused, nothing written.
+        assertFalse(StoreRules.canCreateIn(0));
+        assertFalse(StoreRules.canCreateIn(~create));
+        assertFalse(StoreRules.canCreateIn(null));
+    }
+
+    @Test
+    public void savesOnlyToAGrantedDocumentFromAnotherApp() {
+        java.util.Set<String> own = new java.util.HashSet<>(java.util.Arrays.asList("uk.keepwise.app.fileprovider"));
+        String downloads = "com.android.providers.downloads.documents";
+        assertTrue(StoreRules.isSaveTarget("content", downloads, true, true, own));
+        // Not content://, not a document, no write grant, or no provider named.
+        assertFalse(StoreRules.isSaveTarget("file", "", true, true, own));
+        assertFalse(StoreRules.isSaveTarget("file", null, true, true, own));
+        assertFalse(StoreRules.isSaveTarget("CONTENT", downloads, true, true, own));
+        assertFalse(StoreRules.isSaveTarget(null, downloads, true, true, own));
+        assertFalse(StoreRules.isSaveTarget("content", downloads, false, true, own));
+        assertFalse(StoreRules.isSaveTarget("content", downloads, true, false, own));
+        assertFalse(StoreRules.isSaveTarget("content", "", true, true, own));
+        // The app's own provider: its own access would apply, whatever the picker said.
+        assertFalse(StoreRules.isSaveTarget("content", "uk.keepwise.app.fileprovider", true, true, own));
+        // Can't tell which providers are the app's own: refuse.
+        assertFalse(StoreRules.isSaveTarget("content", downloads, true, true, null));
+    }
+
+    @Test
+    public void aPrintWithNoFinalCallbackIsStillAnswered() {
+        // The job has moved on (queued, printing, cancelled, failed): answer at once.
+        assertTrue(StoreRules.settlePrintNow(false, 1));
+        // Still only created: check again, but never for ever.
+        assertFalse(StoreRules.settlePrintNow(true, 1));
+        assertFalse(StoreRules.settlePrintNow(true, StoreRules.PRINT_CHECKS - 1));
+        assertTrue(StoreRules.settlePrintNow(true, StoreRules.PRINT_CHECKS));
+        assertTrue(StoreRules.settlePrintNow(true, StoreRules.PRINT_CHECKS + 1));
     }
 
     @Test
