@@ -23,7 +23,8 @@ export type AppleStore = {
   products(options: { ids: readonly string[] }): Promise<{ products: StoreProduct[] }>;
   purchase(options: { productId: string; appAccountToken: string }): Promise<Purchase>;
   restore(): Promise<{ signedTransactions: string[] }>;
-  unfinished(): Promise<{ signedTransactions: string[]; unverified: number }>;
+  /** waiting: products bought with Ask to Buy that no parent has answered yet (at most 7 days; older app builds: absent). */
+  unfinished(): Promise<{ signedTransactions: string[]; unverified: number; waiting?: string[] }>;
   finish(options: { signedTransaction: string }): Promise<{ finished: boolean }>;
   manageSubscriptions(): Promise<void>;
   /** The App Store's signed record of this app (AppTransaction.shared). Missing from app builds made before it. */

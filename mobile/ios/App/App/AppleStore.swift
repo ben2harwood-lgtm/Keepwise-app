@@ -26,6 +26,9 @@ final class AppleStorePlugin: CAPPlugin, CAPBridgedPlugin {
 
     private var updates: Task<Void, Never>?
 
+    /// Ask to Buy purchases still waiting for a parent, by product (see AskToBuyMarks).
+    static var waiting = AskToBuyMarks(defaults: .standard)
+
     /// Native build switch, written by scripts/configure.mjs (--apple-iap). False by default: the plugin is not
     /// registered, and if it were, every method rejects and no transaction listener starts.
     static var enabled: Bool { (Bundle.main.object(forInfoDictionaryKey: "KWAppleIAP") as? Bool) ?? false }
@@ -42,6 +45,7 @@ final class AppleStorePlugin: CAPPlugin, CAPBridgedPlugin {
         guard Self.enabled else { return }
         updates = Task.detached { [weak self] in
             for await result in Transaction.updates {
+                Self.waiting.clear(result.unsafePayloadValue.productID)
                 guard case .verified = result else { continue }
                 self?.notifyListeners("transaction", data: ["signedTransaction": result.jwsRepresentation], retainUntilConsumed: true)
             }
@@ -99,6 +103,7 @@ final class AppleStorePlugin: CAPPlugin, CAPBridgedPlugin {
                 }
                 switch try await product.purchase(options: [.appAccountToken(token)]) {
                 case .success(let result):
+                    Self.waiting.clear(productId)
                     // Not finished here: see the finishing rule above.
                     guard case .verified = result else {
                         call.resolve(["status": "purchased-unverified"])
@@ -106,6 +111,8 @@ final class AppleStorePlugin: CAPPlugin, CAPBridgedPlugin {
                     }
                     call.resolve(["status": "purchased-verified", "signedTransaction": result.jwsRepresentation])
                 case .pending:
+                    // Not in Transaction.unfinished until a parent answers: remembered here so the screen never offers it again meanwhile.
+                    Self.waiting.mark(productId)
                     call.resolve(["status": "pending"])
                 case .userCancelled:
                     call.resolve(["status": "cancelled"])
@@ -131,6 +138,7 @@ final class AppleStorePlugin: CAPPlugin, CAPBridgedPlugin {
             }
             var signed: [String] = []
             for await result in Transaction.currentEntitlements {
+                Self.waiting.clear(result.unsafePayloadValue.productID)
                 if case .verified = result { signed.append(result.jwsRepresentation) }
             }
             call.resolve(["signedTransactions": signed])
@@ -139,16 +147,18 @@ final class AppleStorePlugin: CAPPlugin, CAPBridgedPlugin {
 
     /// J01-7: transactions StoreKit still holds unfinished (bought, renewed or redelivered, but not yet accepted by
     /// the KeepWise server). The website asks at app start, after sign-in and on reconnect, wherever it is, and sends
-    /// each verified one to the server. Unverified ones are counted, never sent.
+    /// each verified one to the server. Unverified ones are counted, never sent. "waiting": products bought with Ask to
+    /// Buy that no parent has answered yet, for at most seven days (AskToBuyMarks).
     @objc func unfinished(_ call: CAPPluginCall) {
         if refuseWhenOff(call) { return }
         Task {
             var signed: [String] = []
             var unverified = 0
             for await result in Transaction.unfinished {
+                Self.waiting.clear(result.unsafePayloadValue.productID)
                 if case .verified = result { signed.append(result.jwsRepresentation) } else { unverified += 1 }
             }
-            call.resolve(["signedTransactions": signed, "unverified": unverified])
+            call.resolve(["signedTransactions": signed, "unverified": unverified, "waiting": Self.waiting.products()])
         }
     }
 
@@ -214,5 +224,43 @@ final class AppleStorePlugin: CAPPlugin, CAPBridgedPlugin {
                 call.reject("Unavailable")
             }
         }
+    }
+}
+
+/// A7 (Ask to Buy): a purchase that returned .pending is in neither Transaction.unfinished nor currentEntitlements until a
+/// parent answers, so the purchase screen would offer it again. This small note on the phone (product id and when) says
+/// it is waiting. It goes when a transaction for that product arrives (bought, approved, listed unfinished or restored),
+/// or after seven days, when Apple has long since let the request lapse. It holds no account and no payment details.
+struct AskToBuyMarks {
+    static let key = "KWAskToBuyWaiting"
+    static let maxAge: TimeInterval = 7 * 24 * 60 * 60
+    let defaults: UserDefaults
+
+    private func read() -> [String: Date] {
+        (defaults.dictionary(forKey: Self.key) ?? [:]).compactMapValues { $0 as? Date }
+    }
+
+    private func write(_ marks: [String: Date]) {
+        if marks.isEmpty { defaults.removeObject(forKey: Self.key) } else { defaults.set(marks, forKey: Self.key) }
+    }
+
+    func mark(_ productId: String, at now: Date = Date()) {
+        var marks = read()
+        marks[productId] = now
+        write(marks)
+    }
+
+    func clear(_ productId: String) {
+        var marks = read()
+        guard marks.removeValue(forKey: productId) != nil else { return }
+        write(marks)
+    }
+
+    /// The products still waiting, oldest marks dropped. A mark from the future (the clock moved back) counts as fresh.
+    func products(now: Date = Date()) -> [String] {
+        let marks = read()
+        let fresh = marks.filter { now.timeIntervalSince($0.value) <= Self.maxAge }
+        if fresh.count != marks.count { write(fresh) }
+        return fresh.keys.sorted()
     }
 }

@@ -39,6 +39,7 @@ final class AppleStoreTests: XCTestCase {
         session.disableDialogs = true
         session.askToBuyEnabled = false
         session.clearTransactions()
+        AppleStorePlugin.waiting = AskToBuyMarks(defaults: testDefaults())
         plugin = AppleStorePlugin()
         storeKitReady = probeSession()
     }
@@ -64,6 +65,13 @@ final class AppleStoreTests: XCTestCase {
         }
         wait(for: [done], timeout: 15)
         return ready
+    }
+
+    /// A fresh store for the Ask to Buy notes, so no test reads the app's own.
+    func testDefaults() -> UserDefaults {
+        let name = "AppleStoreTests"
+        UserDefaults().removePersistentDomain(forName: name)
+        return UserDefaults(suiteName: name)!
     }
 
     func requireStoreKit() throws {
@@ -210,6 +218,27 @@ final class AppleStoreTests: XCTestCase {
         XCTAssertEqual(outcome.data?["status"] as? String, "pending")
         let held = await entitled()
         XCTAssertTrue(held.isEmpty)
+        // Not unfinished, but the phone remembers it is waiting, so the screen offers nothing over it.
+        let listed = await unfinished()
+        XCTAssertEqual((listed.data?["signedTransactions"] as? [String])?.count, 0)
+        XCTAssertEqual(listed.data?["waiting"] as? [String], [Self.monthly])
+    }
+
+    /// The note itself: product and time, gone when that product's transaction arrives or after seven days.
+    func testAskToBuyNoteClearsOnItsTransactionOrAfterSevenDays() {
+        let marks = AskToBuyMarks(defaults: testDefaults())
+        let now = Date()
+        XCTAssertEqual(marks.products(now: now), [])
+        marks.mark(Self.monthly, at: now)
+        marks.mark(Self.family, at: now.addingTimeInterval(-6 * 24 * 60 * 60))
+        XCTAssertEqual(marks.products(now: now), [Self.monthly, Self.family])
+        marks.clear(Self.plus) // Another product's transaction leaves them.
+        XCTAssertEqual(marks.products(now: now), [Self.monthly, Self.family])
+        marks.clear(Self.monthly)
+        XCTAssertEqual(marks.products(now: now), [Self.family])
+        XCTAssertEqual(marks.products(now: now.addingTimeInterval(24 * 60 * 60 + 1)), [], "older than seven days: dropped")
+        XCTAssertEqual(marks.products(now: now), [], "and gone for good")
+        XCTAssertNil(marks.defaults.object(forKey: AskToBuyMarks.key))
     }
 
     /// J01-6: Apple took the payment but the transaction failed verification on the phone. Never "failed".

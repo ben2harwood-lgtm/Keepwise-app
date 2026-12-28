@@ -52,7 +52,7 @@ function plugin() {
     purchase: vi.fn(async (): Promise<{ status: string; signedTransaction?: string }> =>
       ({ status: "purchased-verified", signedTransaction: "jws.signed.tx" })),
     restore: vi.fn(async (): Promise<{ signedTransactions: string[] }> => ({ signedTransactions: ["jws.restored"] })),
-    unfinished: vi.fn(async (): Promise<{ signedTransactions: string[]; unverified: number }> =>
+    unfinished: vi.fn(async (): Promise<{ signedTransactions: string[]; unverified: number; waiting?: string[] }> =>
       ({ signedTransactions: [], unverified: 0 })),
     finish: vi.fn(async (_options: { signedTransaction: string }) => ({ finished: true })),
     manageSubscriptions: vi.fn(async () => {}),
@@ -514,6 +514,28 @@ it("opened again while an earlier purchase is still waiting, it shows that and n
   }
   page.states = []; store.unfinished.mockResolvedValue({ signedTransactions: [], unverified: 0 });
   expect((await screen(store))().button(copy.subscribe)).toBeDefined();
+});
+
+it("Ask to Buy: opened again while a parent hasn't answered, it shows the confirming line and no buy button", async () => {
+  const store = plugin(); stubDevice(IOS, store);
+  const { sent } = server();
+  store.unfinished.mockResolvedValue({ signedTransactions: [], unverified: 0, waiting: ["uk.keepwise.family.monthly"] });
+  let view = (await screen(store, { gated: GATED_ON }))();
+  expect(view.html).toContain(copy.confirming);
+  expect(view.html).not.toContain(GATED_ON.awaiting);
+  expect(view.html).not.toContain(copy.failed);
+  expect(view.button(copy.subscribe)).toBeUndefined();
+  expect(view.button(copy.restore)).toBeDefined();
+  expect(sent()).toHaveLength(0); // Nothing to send: Apple hasn't made the transaction yet.
+  // Answered (the note is gone), or an app build without the note: buying as usual.
+  for (const waiting of [[], undefined]) {
+    for (const cleanup of page.cleanup.splice(0)) cleanup(); // The earlier screen has gone.
+    page.states = [];
+    store.unfinished.mockResolvedValue({ signedTransactions: [], unverified: 0, waiting });
+    view = (await screen(store))();
+    expect(view.button(copy.subscribe), String(waiting)).toBeDefined();
+    expect(view.html, String(waiting)).not.toContain(copy.confirming);
+  }
 });
 
 it("Restore pressed while the same purchase is on its way is still sent as a restore", async () => {

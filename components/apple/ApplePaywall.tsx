@@ -11,7 +11,8 @@ export { appleStore, sendTransaction, type AppleStore, type StoreProduct } from 
 
 /**
  * What the screen shows (roll-46 J01-5, J01-6, J01-7):
- *  - confirming: bought or restored, and the server has not yet recorded it (5xx, offline): retried with backoff;
+ *  - confirming: bought or restored, and the server has not yet recorded it (5xx, offline): retried with backoff; or
+ *    opened again while an Ask to Buy request still waits for a parent (the phone's note, at most 7 days);
  *  - awaiting: pending (Ask to Buy), or Apple took the payment but the phone could not verify it. Unverified stays
  *    "awaiting" here for good: the phone never sends what it couldn't verify, and the server learns of the purchase
  *    from Apple (its notifications, and the catch-up timer) instead;
@@ -71,12 +72,14 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash = 
     setHasStore(true);
     let stop = false;
     // Bought before and not yet confirmed, then the screen was closed: never show a buy button over it.
-    if (signedIn) store.unfinished().then(({ signedTransactions, unverified }) => {
+    if (signedIn) store.unfinished().then(({ signedTransactions, unverified, waiting }) => {
       if (stop) return;
       if (signedTransactions.length) {
         setStatus("confirming");
         deliver(signedTransactions, false);
       } else if (unverified > 0) setStatus("awaiting");
+      // Ask to Buy still waiting for a parent: not unfinished yet, so only the phone's own note says so.
+      else if (Array.isArray(waiting) && waiting.length > 0) setStatus("confirming");
       setLooked(true);
     }, () => { if (!stop) setStatus("unavailable"); });
     store.products({ ids: productIds }).then(({ products: found }) => {

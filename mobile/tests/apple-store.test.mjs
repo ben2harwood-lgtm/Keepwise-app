@@ -31,7 +31,7 @@ test("a transaction is finished only by finish(), which the website calls after 
   assert.match(source("../components/apple/transactions.ts"),
     /if \(sent\.kind === "recorded"\) \{\s*try \{ await store\.finish\(\{ signedTransaction \}\); \}/);
   // Renewals and redelivered unfinished transactions reach the website, verified ones only.
-  assert.match(plugin, /for await result in Transaction\.updates \{\s*guard case \.verified = result else \{ continue \}/);
+  assert.match(plugin, /for await result in Transaction\.updates \{\s*Self\.waiting\.clear\(result\.unsafePayloadValue\.productID\)\s*guard case \.verified = result else \{ continue \}/);
 });
 
 test("every purchase carries the account id as appAccountToken", () => {
@@ -45,15 +45,15 @@ test("J01-6: a purchase has five distinct outcomes, and only a thrown error is a
   const outcomes = [...purchase.matchAll(/call\.resolve\(\["status": "([\w-]+)"/g)].map(m => m[1]);
   assert.deepEqual([...new Set(outcomes)].sort(), ["cancelled", "failed", "pending", "purchased-unverified", "purchased-verified"]);
   assert.match(purchase, /guard case \.verified = result else \{\s*call\.resolve\(\["status": "purchased-unverified"\]\)/);
-  assert.match(purchase, /case \.pending:\s*call\.resolve\(\["status": "pending"\]\)/);
+  assert.match(purchase, /case \.pending:\s*(?:\/\/[^\n]*\n\s*)?Self\.waiting\.mark\(productId\)\s*call\.resolve\(\["status": "pending"\]\)/);
   assert.match(purchase, /@unknown default:[^\n]*\n[^\n]*\n\s*call\.resolve\(\["status": "pending"\]\)/);
   assert.match(purchase, /\} catch \{\s*call\.resolve\(\["status": "failed"\]\)/);
   assert.doesNotMatch(purchase, /"unknown"|"verified"|"unverified"|Purchase failed/);
 });
 
 test("J01-7: unfinished transactions are listed for the website, verified ones sent, unverified only counted, none finished", () => {
-  assert.match(plugin, /for await result in Transaction\.unfinished \{\s*if case \.verified = result \{ signed\.append\(result\.jwsRepresentation\) \} else \{ unverified \+= 1 \}/);
-  assert.match(plugin, /call\.resolve\(\["signedTransactions": signed, "unverified": unverified\]\)/);
+  assert.match(plugin, /for await result in Transaction\.unfinished \{\s*Self\.waiting\.clear\(result\.unsafePayloadValue\.productID\)\s*if case \.verified = result \{ signed\.append\(result\.jwsRepresentation\) \} else \{ unverified \+= 1 \}/);
+  assert.match(plugin, /call\.resolve\(\["signedTransactions": signed, "unverified": unverified, "waiting": Self\.waiting\.products\(\)\]\)/);
 });
 
 test("A7: the iPhone app opens exactly the two Apple POST routes, only with KWAppleIAP on, nothing else under /api/billing", () => {
@@ -114,4 +114,15 @@ test("the app's signed record comes from AppTransaction.shared only, never refre
   assert.match(method, /call\.resolve\(\["appTransaction": result\.jwsRepresentation\]\)/);
   assert.doesNotMatch(method, /case \.verified|case \.unverified|call\.reject\("(?!Unavailable)/);
   assert.doesNotMatch(plugin, /\.refresh\(/);
+});
+
+test("Ask to Buy: a pending purchase is remembered on the phone by product and time, until its transaction arrives or 7 days pass", () => {
+  const purchase = plugin.match(/@objc func purchase\(_ call: CAPPluginCall\) \{[\s\S]*?\n    \}\n/)[0];
+  assert.equal(count(plugin, /Self\.waiting\.mark\(/g), 1, "marked only when purchase() returns .pending");
+  assert.match(purchase, /case \.success\(let result\):\s*Self\.waiting\.clear\(productId\)/);
+  // Cleared wherever a transaction for the product shows up: updates, unfinished and restore.
+  assert.equal(count(plugin, /Self\.waiting\.clear\(result\.unsafePayloadValue\.productID\)/g), 3);
+  assert.match(plugin, /static let maxAge: TimeInterval = 7 \* 24 \* 60 \* 60/);
+  assert.match(plugin, /let fresh = marks\.filter \{ now\.timeIntervalSince\(\$0\.value\) <= Self\.maxAge \}/);
+  assert.match(plugin, /static var waiting = AskToBuyMarks\(defaults: \.standard\)/);
 });
