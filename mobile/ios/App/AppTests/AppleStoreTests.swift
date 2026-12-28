@@ -252,6 +252,16 @@ final class AppleStoreTests: XCTestCase {
         XCTAssertNil(marks.defaults.object(forKey: AskToBuyMarks.key))
     }
 
+    /// A mark dated in the future (the clock moved back) still counts, but never more than a day ahead.
+    func testAskToBuyNoteFromTooFarAheadIsDropped() {
+        let marks = AskToBuyMarks(defaults: testDefaults())
+        let now = Date(), hour: TimeInterval = 60 * 60
+        marks.mark(Self.monthly, token: UUID(), account: "a", at: now.addingTimeInterval(23 * hour))
+        marks.mark(Self.family, token: UUID(), account: "a", at: now.addingTimeInterval(25 * hour))
+        XCTAssertEqual(marks.list(now: now).map { $0["productId"] ?? "" }, [Self.monthly])
+        XCTAssertEqual(marks.list(now: now).count, 1, "and gone for good")
+    }
+
     /// Changed from many threads at once, no note is lost and none comes back.
     func testAskToBuyNotesSurviveManyThreads() {
         let marks = AskToBuyMarks(defaults: testDefaults())
