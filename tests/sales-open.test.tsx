@@ -168,7 +168,7 @@ const SHARED = ["components/SiteHeader.tsx", "components/TrustNotes.tsx", "compo
 /** Only on buying routes, which middleware closes to everyone (isSalesPath). */
 const BUYING_ONLY = ["lib/plus-interest.ts"];
 /** The helpers themselves, and code that refuses a purchase rather than offering one. */
-const RULES = ["lib/release.ts", "lib/sales-open.ts", "lib/account-release.mjs", "middleware.ts", "lib/billing/available.ts"];
+const RULES = ["lib/release.ts", "lib/sales-open.ts", "lib/account-release.mjs", "middleware.ts", "lib/billing/available.ts", "lib/apple-iap/review.ts"];
 
 /** Not on the launch list, so never served in a release. */
 const NOT_SERVED = ["app/concierge/page.tsx"];

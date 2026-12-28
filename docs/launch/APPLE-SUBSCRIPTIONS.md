@@ -7,7 +7,7 @@ server records what Apple has signed and opens the pages. Nothing is on sale unt
 1. Ben has said yes to selling in the app, and `APPLE_SALES_READY` in `lib/account-release.mjs` is true.
 2. `KEEPWISE_APPLE_IAP=1` and the release is r1.
 3. The keys below are set, and every line in `lib/apple-iap/copy.ts` is approved, with CLM-400-121 and CLM-400-236 to 238.
-4. `/app/membership` is on the launch list (`lib/launch.ts`), and the app has a link to it. It has neither yet.
+4. The app has a link to `/app/membership`, on the account page and the locked members' pages. It is on the launch list already, and `middleware.ts` keeps it closed until 1 and 2.
 5. `kwa_apple.sql` is applied, and the real-phone sandbox tests at the end of this page have passed.
 
 ## Settings
