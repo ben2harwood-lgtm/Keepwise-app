@@ -22,7 +22,8 @@ const exactKeys = (value: Record<string, unknown>, keys: string[]) => Object.key
 
 export type SyncRequest =
   | { action: "create"; household: string; device: string; publicKey: string; wrapped: unknown; iv: string; ct: string; recovery: unknown; recoveryCheck: string | null }
-  | { action: "state" | "invite" | "cancel-invites"; device: string }
+  | { action: "state" | "cancel-invites"; device: string }
+  | { action: "invite"; device: string; tokenHash: string }
   | { action: "recovery" }
   | { action: "recover"; household: string; device: string; publicKey: string; epoch: number; wrapped: unknown; base: number; iv: string; ct: string; proof: string }
   | { action: "put"; device: string; epoch: number; base: number; iv: string; ct: string }
@@ -30,7 +31,8 @@ export type SyncRequest =
   | { action: "approve"; device: string; target: string; epoch: number; wrapped: unknown; base: number; iv: string; ct: string }
   | { action: "decline"; device: string; target: string }
   | { action: "rotate"; device: string; remove: string[]; epoch: number; base: number; iv: string; ct: string; wraps: Record<string, unknown>; recovery: unknown; link: unknown; removeAdults: string[] }
-  | { action: "leave"; device: string; everywhere: boolean };
+  | { action: "leave"; device: string; everywhere: boolean }
+  | { action: "set-recovery"; device: string; epoch: number; recovery: unknown; recoveryCheck: string };
 
 /** Strict reader: exact keys, exact shapes. Anything else is refused before the database is touched. */
 export function readSyncRequest(value: unknown): SyncRequest | null {
@@ -50,7 +52,11 @@ export function readSyncRequest(value: unknown): SyncRequest | null {
         && typeof body.proof === "string" && PROOF.test(body.proof)
         && isUuid(body.device) && isPublicKey(body.publicKey) && isEpoch(body.epoch) && readWrapped(body.wrapped) && isCount(body.base) && sealed()
         ? body as SyncRequest : null;
-    case "state": case "invite": case "cancel-invites":
+    case "invite":
+      // The browser makes the invite code and sends only its SHA-256: the code itself reaches us only when it is used.
+      return exactKeys(body, ["action", "device", "tokenHash"]) && isUuid(body.device) && typeof body.tokenHash === "string"
+        && CHECK.test(body.tokenHash) ? body as SyncRequest : null;
+    case "state": case "cancel-invites":
       return exactKeys(body, ["action", "device"]) && isUuid(body.device) ? body as SyncRequest : null;
     case "put":
       return exactKeys(body, ["action", "device", "epoch", "base", "iv", "ct"]) && isUuid(body.device) && isEpoch(body.epoch)
@@ -77,6 +83,9 @@ export function readSyncRequest(value: unknown): SyncRequest | null {
       // A printed recovery code opens one key only, so a key change ends it.
       return body.recovery === null ? body as SyncRequest : null;
     }
+    case "set-recovery":
+      return exactKeys(body, ["action", "device", "epoch", "recovery", "recoveryCheck"]) && isUuid(body.device) && isEpoch(body.epoch)
+        && !!readRecoveryWrap(body.recovery) && typeof body.recoveryCheck === "string" && CHECK.test(body.recoveryCheck) ? body as SyncRequest : null;
     case "leave":
       return exactKeys(body, ["action", "device", "everywhere"]) && isUuid(body.device) && typeof body.everywhere === "boolean" ? body as SyncRequest : null;
     default:
@@ -127,11 +136,8 @@ export async function handleSync(db: SupabaseClient, user: string, request: Sync
     case "put":
       return ok(await rpc(db, "kwsync_put", { p_user: user, p_device: request.device, p_epoch: request.epoch,
         p_base_version: request.base, p_iv: request.iv, p_ciphertext: request.ct }));
-    case "invite": {
-      const token = newInviteToken();
-      const result = await rpc(db, "kwsync_invite", { p_user: user, p_device: request.device, p_token_hash: tokenHash(token) }) as Record<string, unknown>;
-      return ok({ ...result, token });
-    }
+    case "invite":
+      return ok(await rpc(db, "kwsync_invite", { p_user: user, p_device: request.device, p_token_hash: request.tokenHash }));
     case "cancel-invites":
       await rpc(db, "kwsync_cancel_invites", { p_user: user, p_device: request.device });
       return ok({});
@@ -146,6 +152,9 @@ export async function handleSync(db: SupabaseClient, user: string, request: Sync
     case "rotate":
       return ok(await rpc(db, "kwsync_rotate", { p_user: user, p_device: request.device, p_remove: request.remove, p_epoch: request.epoch,
         p_base_version: request.base, p_iv: request.iv, p_ciphertext: request.ct, p_wraps: request.wraps, p_recovery: request.recovery, p_link: request.link, p_remove_adults: request.removeAdults }));
+    case "set-recovery":
+      return ok(await rpc(db, "kwsync_set_recovery", { p_user: user, p_device: request.device, p_epoch: request.epoch,
+        p_recovery: request.recovery, p_recovery_check: request.recoveryCheck }));
     case "leave":
       // Everywhere: the account-wide leave (kws_household_leave.sql), which never depends on this browser's id still
       // being listed and raises unless none of this adult's browsers remain, so success is never claimed early.

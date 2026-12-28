@@ -9,6 +9,7 @@ import { sliceReaders } from "../../features/_shell/generated-state";
 import { MEMBER_CHANGE_EVENT } from "../../lib/member/change-event";
 import type { MemberSchema } from "../../lib/member/types";
 import { SyncProblem, VIEWER_EVENT, loadDevice, syncNow, type SyncStatus } from "../../lib/sync/client";
+import { listen } from "../../lib/sync/viewer";
 import { noticeText } from "./notices";
 import styles from "./sharing.module.css";
 
@@ -23,6 +24,7 @@ const LASTING: Record<string, string> = {
   key_unverified: "This browser couldn’t check the household’s new key, so it stopped sending changes. Ask an adult in the household to remove this browser, then join again. ",
   not_on_roster: "This browser isn’t on the household’s list of approved browsers, so it stopped sending changes. Ask an adult to remove it, then join again. ",
   rollback: "The shared plan looked older than the copy here, so nothing was changed or sent. ",
+  record_too_large: "The household plan is too large to share, so this change wasn’t sent. It is kept here. Remove something from the plan to send it. ",
   wrong_household: "This browser’s sharing record doesn’t match the household, so nothing was sent. Stop sharing here, then join again. ",
 };
 
@@ -54,7 +56,7 @@ export function HouseholdSync({ baseSchema, enabled }: { baseSchema: MemberSchem
             setNotes((old) => [...new Set([...old, ...added])]);
           }
         }
-      } catch (error) { if (!stopped) setFailed(error instanceof SyncProblem ? error.message : ""); }
+      } catch (error) { if (!stopped) setFailed(error instanceof SyncProblem || (error instanceof Error && error.message === "record_too_large") ? error.message : ""); }
       finally {
         running.current = false;
         if (again.current && !stopped) { again.current = false; void run(); }
@@ -67,9 +69,11 @@ export function HouseholdSync({ baseSchema, enabled }: { baseSchema: MemberSchem
     const changed = () => { void run(); };
     window.addEventListener(MEMBER_CHANGE_EVENT, soon);
     window.addEventListener(VIEWER_EVENT, changed);
+    // Another tab or window started, changed or stopped sharing: look again, so this line never claims sharing after a stop there.
+    const others = listen(changed);
     document.addEventListener("visibilitychange", visible);
     return () => {
-      stopped = true; clearTimeout(timer);
+      stopped = true; clearTimeout(timer); others.close();
       window.removeEventListener(MEMBER_CHANGE_EVENT, soon);
       window.removeEventListener(VIEWER_EVENT, changed);
       document.removeEventListener("visibilitychange", visible);

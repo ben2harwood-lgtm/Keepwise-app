@@ -73,4 +73,5 @@ export const SQL_FILES = [
   "supabase/migrations/kwn_sending_fixes.sql",
   "supabase/migrations/kws_gift_fixes.sql",
   "supabase/migrations/kwa_apple.sql",
+  "supabase/migrations/kwsync_set_recovery.sql",
 ];

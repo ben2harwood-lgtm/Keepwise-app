@@ -43,7 +43,7 @@ const FUNCTIONS = [
   "kwn_member_open", "kwn_set_choices", "kwn_unsubscribe", "kwn_due_gift_confirmations", "kwn_due_renewals", "kwn_renewal_support", "kwn_note_missed", "kwn_missed_alerted", "kwn_due_cooling_off", "kwn_due_optin", "kwn_claim", "kwn_finish", "kwn_late_receipts", "kwn_reword", "kwn_retry_keys", "kwn_not_ready", "kwn_accepted", "kwn_support_place", "kwn_due_confirmations", "kwn_waiting_confirmation", "kwn_confirmation_saved", "kwn_confirmation_downloaded", "kwn_due_payment_failed", "kwn_purchase_copy", "kwn_delivery_event",
   // Team 4 sync (supabase/migrations/kwsync_household.sql).
   "kwsync_create", "kwsync_state", "kwsync_recovery", "kwsync_recover", "kwsync_put", "kwsync_invite", "kwsync_cancel_invites",
-  "kwsync_join", "kwsync_approve", "kwsync_decline", "kwsync_rotate", "kwsync_leave"];
+  "kwsync_join", "kwsync_approve", "kwsync_decline", "kwsync_rotate", "kwsync_leave", "kwsync_set_recovery"];
 const NAME = /^[a-z_][a-z0-9_]*$/;
 const SESSION_SECONDS = 3600;
 

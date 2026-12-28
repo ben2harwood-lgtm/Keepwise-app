@@ -30,7 +30,7 @@ async function everyAction(): Promise<Array<Record<string, unknown>>> {
   const publicKey = keys.publicKey;
   return [
     { action: "create", household: U, device: D, publicKey, wrapped, ...sealed, recovery: null, recoveryCheck: null },
-    { action: "state", device: D }, { action: "invite", device: D }, { action: "cancel-invites", device: D },
+    { action: "state", device: D }, { action: "invite", device: D, tokenHash: "a".repeat(64) }, { action: "cancel-invites", device: D },
     { action: "recovery" },
     { action: "recover", household: U, device: D, publicKey, epoch: 1, wrapped, base: 1, ...sealed, proof: b64(32) },
     { action: "put", device: D, epoch: 1, base: 1, ...sealed },

@@ -30,6 +30,7 @@ import { HouseholdRecord, WhoDoesWhat } from "./WhoDoesWhat";
 import { Fold, SOLO_LEAVE, revealFolds, useSolo } from "./Fold";
 import { afterSave, type Saving } from "../../lib/member/saving";
 import styles from "./household.module.css";
+import { AbuseFirst } from "../sync/AbuseFirst";
 
 type Save = (next: HouseholdMap | null) => Saving;
 /** The step link already opened on this page (a sharing check can remount the map; it must not jump again). */
@@ -327,6 +328,8 @@ export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] 
       {!clearing ? <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => setClearing(true)}>Clear the map from this browser</button>
         : <div className={styles.row}>
           {enrolled ? <div>
+            {/* Leaving shows on the other adults' screens: the shared abuse question first (shared-words.md item 1). */}
+            <AbuseFirst id="clear-watched" />
             <p style={{ marginTop: 0 }}>{pausedHere ? "Sharing is paused, but this browser is still in a shared household, so clearing it here also takes this browser out:" : "This browser shares the plan, so clearing it here also stops sharing on this browser:"}</p>
             <ul className={styles.steps}>
               <li>Its keys are deleted first, so it can’t read or send anything new.</li>

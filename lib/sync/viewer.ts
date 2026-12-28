@@ -6,7 +6,7 @@
 import { useEffect, useState } from "react";
 import type { PersonId } from "../household/state";
 import { MEMBER_CHANGE_EVENT } from "../member/change-event";
-import { RECORD_CHANNEL, SHARING_HINT, VIEWER_EVENT, firstDownloadPending, forgetStaleHint, loadDevice, sharingHint, sharingState } from "./client";
+import { RECORD_CHANNEL, SHARING_HINT, STOP_MARK, VIEWER_EVENT, firstDownloadPending, forgetStaleHint, loadDevice, sharingHint, sharingState } from "./client";
 
 export function useViewer(): PersonId | null {
   const [viewer, setViewer] = useState<PersonId | null>(null);
@@ -22,12 +22,13 @@ export function useViewer(): PersonId | null {
 
 /**
  * Told when another tab or window of this browser starts, changes or stops sharing (lib/sync/client.ts): by
- * BroadcastChannel where there is one, and by the "storage" event on the sharing note either way.
+ * BroadcastChannel where there is one, and by the "storage" event on the sharing note and the stop mark either way
+ * (a Stop or Clear changes the mark first, before its keys are gone).
  */
-function listen(onChange: () => void): { close(): void } {
+export function listen(onChange: () => void): { close(): void } {
   const channel = typeof BroadcastChannel === "undefined" ? null : new BroadcastChannel(RECORD_CHANNEL);
   if (channel) channel.onmessage = onChange;
-  const storage = (event: StorageEvent) => { if (event.key === SHARING_HINT || event.key === null) onChange(); };
+  const storage = (event: StorageEvent) => { if (event.key === SHARING_HINT || event.key === STOP_MARK || event.key === null) onChange(); };
   window.addEventListener("storage", storage);
   return { close() { channel?.close(); window.removeEventListener("storage", storage); } };
 }

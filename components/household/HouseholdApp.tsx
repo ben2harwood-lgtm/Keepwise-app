@@ -18,6 +18,7 @@ import { YEARLY } from "../../lib/household/yearly-copy";
 import { currentAccount } from "../../lib/household/browser-privacy";
 import { markClearedHere, recheckSharing, retryLeave, setViewer, sharingHint, stopSharing, type StopResult } from "../../lib/sync/client";
 import { useSharingHere } from "../../lib/sync/viewer";
+import { AbuseFirst } from "../sync/AbuseFirst";
 import { FirstPhoneStart } from "./FirstPhoneStart";
 import { FirstRun } from "./FirstRun";
 import { ViewerProvider } from "./viewer";
@@ -218,6 +219,8 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
         <p>{shared || clearedHere ? "This browser still shares the household plan, so nothing is sent or brought back until you choose."
           : pausedHere ? "Sharing is paused, but this browser is still in a shared household. Leave first, before you start a new map, or it would replace everyone’s plan if sharing comes back on. Leaving deletes this browser’s sharing keys and takes it off the household list; the other adults will see it go."
           : "We couldn’t check whether this browser shares the household plan. Reload to try again, or stop sharing on the Sharing page before you start a new map."}{shared || pausedHere || clearedHere ? " The other adults keep their copy." : ""}</p>
+        {/* Leaving shows on the other adults' screens: the shared abuse question comes first (shared-words.md item 1). */}
+        {(shared || pausedHere || clearedHere) && <AbuseFirst id="cleared-watched" />}
         <div className={styles.row}>
           {(shared || pausedHere || clearedHere) && <button type="button" className={`button button-primary ${styles.button}`} onClick={() => { void clear(false); }}>{pausedHere ? "Leave the household on this browser" : "Stop sharing on this browser"}</button>}
           <a className={`button button-secondary ${styles.button}`} href="/library/household/sharing">Open Sharing</a>

@@ -11,15 +11,16 @@
  * - A joiner's first key is checked by eight digits both adults compare.
  * - Who gets a new key on rotation comes from the roster inside the encrypted record, never from server rows.
  */
-// Sharing's own writes follow checks they must not be parted from by a wait, so all but the last don't take the household
-// lock. Sharing is closed (lib/sync/held.ts): give each of them the lock, with its checks inside, before it opens.
+// Every write sharing makes to this browser's household record (the plan, its marks and programmes) runs inside the household
+// lock (lib/household/lock.ts), with its last checks inside the lock too: a save, restore or clear in another tab waits for it,
+// and it waits for them. Nothing here asks for the lock while holding it. See `underHouseholdLock`.
 import { readMember, updateMemberHeld, withHouseholdLock } from "../member/browser";
 import { SHARING_HINT } from "./hint-key";
 import type { MemberSchema } from "../member/types";
 import { portableMap, MARKS_SLICE, OUTSIDE_VIEWER, SLICE, SYNC_SLICE, isPersonId, readHouseholdMap, readHouseholdMarks, readHouseholdSync, tagEveryone, type PersonId, type StoredMap } from "../household/state";
 import { EMPTY, PROGRAMMES_SLICE, readProgrammes } from "../programmes/state";
 import {
-  checkDigits, forget, importHouseholdKey, isPublicKey, keyFingerprint, makeDeviceKeys, makeHouseholdKey, makeRecoveryCode,
+  checkDigits, forget, importHouseholdKey, sameKey, toBase64, isPublicKey, keyFingerprint, makeDeviceKeys, makeHouseholdKey, makeRecoveryCode as newRecoveryCode,
   openRecord, recoveryCheck, recoveryProof, safetyCode, sealKeyLink, verifyKeyLink, sealRecord, unwrapForDevice, unwrapWithRecovery,
   wrapForDevice, wrapForRecovery,
 } from "./crypto";
@@ -114,6 +115,14 @@ export function forgetStaleHint(readBegan: number): void {
   const hint = sharingHint();
   if (hint?.state === "shared" && hint.at < readBegan) clearHint();
 }
+/**
+ * Runs a sharing write to this browser's household record holding the household lock, with its checks inside: `work` may
+ * await reads of the sharing record (IndexedDB) first, but must make its last check and its write with nothing awaited
+ * in between. Never called while holding the lock. Without Web Locks it runs at once, as the household page's saves do.
+ */
+async function underHouseholdLock<T>(work: () => Promise<T> | T): Promise<T> {
+  return await withHouseholdLock(work);
+}
 /** Ask every sharing view in this window to look again now. */
 export const recheckSharing = () => { if (typeof window !== "undefined") window.dispatchEvent(new Event(VIEWER_EVENT)); };
 
@@ -191,7 +200,7 @@ let stops = 0;
  * and no keys are kept, so a Stop or Clear reported as done is never undone by an enrolment still in flight.
  * A time and a random number, prefixed with "clear:" when the plan should also be removed.
  */
-const STOP_MARK = "keepwise:sync-stop";
+export const STOP_MARK = "keepwise:sync-stop";
 /** False when it couldn't be saved: then other tabs can't be told, and callers say so rather than claim success. */
 function bumpStopMark(clearPlan: boolean): boolean {
   const mark = `${clearPlan ? "clear:" : ""}${Date.now()}.${Math.random().toString(36).slice(2, 10)}`;
@@ -430,6 +439,8 @@ export interface Member { id: string; status: "pending" | "active"; mine: boolea
 interface ActiveState {
   status: "active"; household: string; epoch: number; version: number; iv: string; ciphertext: string;
   wrapped: unknown; keyEpoch: number; hasRecovery: boolean; rotate: boolean; devices: Member[]; links: Record<string, unknown>;
+  /** When the current printed recovery code was made (YYYY-MM-DD, London) and whether this adult made it. */
+  recoveryMadeOn?: string | null; recoveryMine?: boolean;
 }
 type ServerState = ActiveState | { status: "pending"; household: string } | { status: "none" };
 
@@ -552,14 +563,20 @@ async function startWith(schema: MemberSchema, withRecovery: boolean, held: () =
   // Everyone in a shared plan has a tag (the merge tells people apart by it): people from the first questions
   // get one here, written to this browser's plan before anything is sent.
   const local = { ...found, map: tagEveryone(found.map) };
-  if (local.map !== found.map) writeLocal(schema, local, false);
+  if (local.map !== found.map && !await underHouseholdLock(() => {
+    // Changed in another tab since it was read: nothing is written, and the person starts again.
+    const again = readLocal(schema);
+    if (!again || plain(again) !== plain(found)) return false;
+    writeLocal(schema, local, false);
+    return true;
+  })) throw new SyncProblem("busy");
   const household = crypto.randomUUID(); const device = crypto.randomUUID();
   const keys = await makeDeviceKeys(); const raw = makeHouseholdKey();
   try {
     const key = await importHouseholdKey(raw); const fp = await keyFingerprint(raw, household, 1);
     const wrapped = await wrapForDevice(raw, keys.publicKey, { household, device, epoch: 1 });
     const sealed = await sealRecord(key, contents(local, [{ d: device, k: keys.publicKey }]), { household, epoch: 1, version: 1 });
-    const recoveryCode = withRecovery ? makeRecoveryCode() : null;
+    const recoveryCode = withRecovery ? newRecoveryCode() : null;
     const recovery = recoveryCode ? await wrapForRecovery(raw, recoveryCode, household, 1) : null;
     const check = recoveryCode && recovery ? await recoveryCheck(await recoveryProof(recoveryCode, recovery, household, 1)) : null;
     // The plan sent must still be the plan here: cleared or changed meanwhile, nothing is sent.
@@ -625,6 +642,38 @@ export async function approveDevice(target: Member): Promise<string> {
   }
   throw new SyncProblem("busy");
 }
+/**
+ * A new printed recovery code for the household's current key, replacing any earlier one (which then stops working).
+ * Every key change ends it, so after someone leaves or is removed a household has none until an adult makes a new one.
+ * Changes the key first if someone left since the last change, so the code never opens a key a leaver still holds.
+ */
+export async function makeRecoveryCode(): Promise<string> {
+  const gen = started();
+  for (let attempt = 0; attempt < 4; attempt += 1) {
+    const stored = await loadDevice(); if (!stored) throw new SyncProblem("not_sharing");
+    const ready = () => sharingStill(gen, stored.device);
+    const state = await activeState(stored);
+    const { me, key } = await currentKey(stored, state);
+    const now = await openContents(key, me.household, state);
+    const rogue = rogueDevices(state, now.roster);
+    if (state.rotate || rogue.length) { await rotate(me, state, key, now.household, now.roster, rogue, [], ready); continue; }
+    const raw = await verifiedRaw(me, state);
+    try {
+      const code = newRecoveryCode();
+      const recovery = await wrapForRecovery(raw, code, me.household, state.epoch);
+      const check = await recoveryCheck(await recoveryProof(code, recovery, me.household, state.epoch));
+      // Checked here before anything is sent, without the server learning the code: the new code opens exactly the
+      // current key, and its proof matches the check value stored with it.
+      const opened = await unwrapWithRecovery(recovery, code, me.household, state.epoch);
+      const opens = sameKey(opened, raw); forget(opened);
+      if (!opens || await recoveryCheck(await recoveryProof(code, recovery, me.household, state.epoch)) !== check) throw new SyncProblem("recovery_unchecked");
+      const result = await api<{ ok: boolean }>({ action: "set-recovery", device: me.device, epoch: state.epoch, recovery, recoveryCheck: check });
+      if (!result.ok) continue;
+      return code;
+    } finally { forget(raw); }
+  }
+  throw new SyncProblem("busy");
+}
 export const declineDevice = async (target: string) => {
   const me = await loadDevice(); if (!me) throw new SyncProblem("not_sharing");
   await api({ action: "decline", device: me.device, target });
@@ -650,7 +699,12 @@ export async function confirmJoin(expected: string): Promise<void> {
 
 export async function makeInvite(): Promise<{ token: string; expires: string }> {
   const me = await loadDevice(); if (!me) throw new SyncProblem("not_sharing");
-  return api({ action: "invite", device: me.device });
+  // The code is made here and only its SHA-256 is sent, so the server never has it until someone uses the link.
+  const token = toBase64(globalThis.crypto.getRandomValues(new Uint8Array(32))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const digest = new Uint8Array(await globalThis.crypto.subtle.digest("SHA-256", new TextEncoder().encode(token)));
+  const tokenHash = Array.from(digest, (byte) => byte.toString(16).padStart(2, "0")).join("");
+  const made = await api<{ expires: string }>({ action: "invite", device: me.device, tokenHash });
+  return { token, expires: made.expires };
 }
 export async function cancelInvites(): Promise<void> {
   const me = await loadDevice(); if (!me) throw new SyncProblem("not_sharing");
@@ -696,7 +750,7 @@ export type SyncStatus =
   | { kind: "pending"; code: string }
   | { kind: "confirm"; check: string }
   | { kind: "removed" }
-  | { kind: "synced"; household: string; members: Member[]; hasRecovery: boolean; notices: Notice[]; viewer: PersonId | null; viewerChosen: boolean;
+  | { kind: "synced"; household: string; members: Member[]; hasRecovery: boolean; recoveryMadeOn?: string | null; recoveryMine?: boolean; notices: Notice[]; viewer: PersonId | null; viewerChosen: boolean;
       map: SyncedHousehold["map"]; device: string; checkedAt: string;
       /**
        * False when only looked at (peekNow) and this browser hasn't brought the household's plan in yet (a joiner just
@@ -727,7 +781,8 @@ export async function peekNow(): Promise<SyncStatus> {
   const { me, key } = await currentKey(stored, state);
   const remote = await openContents(key, me.household, state);
   await check();
-  return { kind: "synced", household: me.household, members: state.devices, hasRecovery: state.hasRecovery, notices: [], ...viewerStatus(me, remote.household.map),
+  return { kind: "synced", household: me.household, members: state.devices, hasRecovery: state.hasRecovery,
+    recoveryMadeOn: state.recoveryMadeOn ?? null, recoveryMine: state.recoveryMine === true, notices: [], ...viewerStatus(me, remote.household.map),
     map: remote.household.map, device: me.device, checkedAt: new Date().toISOString(), planHere: me.base !== null };
 }
 
@@ -736,7 +791,7 @@ export async function peekNow(): Promise<SyncStatus> {
  * The stop mark is read last, after the record (nothing awaited after it), so a caller that acts straight after
  * this returns never acts on a mark read before a Stop or Clear that finished while the record was being read.
  */
-async function sharingStill(gen: Start, device: string): Promise<void> {
+async function sharingStill(gen: Start, device: string): Promise<DeviceRecord> {
   if (gen.gen !== stops) throw new SyncProblem("not_sharing");
   let unreadable = false;
   const now = await loadDevice().catch(() => { unreadable = true; return undefined; });
@@ -746,6 +801,7 @@ async function sharingStill(gen: Start, device: string): Promise<void> {
   if (unreadable) throw new SyncProblem("sync_unavailable");
   if (now?.device !== device) throw new SyncProblem("not_sharing");
   if (now.cleared) throw new SyncProblem("cleared_here");
+  return now;
 }
 /** Record a clear: nothing is merged or sent again, and the last synced copy (readable) is dropped from the record. */
 /** Mark this browser's record cleared, and tell open screens (the map's sharing banner reads it). */
@@ -805,18 +861,28 @@ async function finishPending(schema: MemberSchema, device: string, gen: Start): 
     catch (problem) { if (!(problem instanceof SyncProblem && problem.message === "stale")) throw problem; }
     return;
   }
-  // The plan was cleared here meanwhile: never written back.
-  if (!pending.replace && pending.from !== null && readLocal(schema) === null) { await markCleared(device); throw new SyncProblem("cleared_here"); }
-  // The last check, with nothing awaited between it and the write (a first download included).
-  await sharingStill(gen, device);
-  if (!pending.id || appliedId(schema) !== pending.id) applyPending(schema, pending);
+  // Holding the household lock: a save, restore or clear in another tab waits until this write is done, so neither
+  // undoes the other. The checks are made once the lock is held, the last with nothing awaited before the write.
+  const outcome = await underHouseholdLock(async () => {
+    const now = await sharingStill(gen, device);
+    // Another tab finished this result, or stored a newer one, while this waited: nothing is written.
+    if (JSON.stringify(now.pending ?? null) !== JSON.stringify(pending)) return "moved" as const;
+    // The plan was cleared here meanwhile: never written back.
+    if (!pending.replace && pending.from !== null && readLocal(schema) === null) return "cleared" as const;
+    if (!pending.id || appliedId(schema) !== pending.id) applyPending(schema, pending);
+    return "written" as const;
+  });
+  if (outcome === "moved") return;
+  if (outcome === "cleared") { await markCleared(device); throw new SyncProblem("cleared_here"); }
   // Both stop options delete the device. Only undo the write if the plan was also cleared.
   try { await sharingStill(gen, device); }
   catch (problem) {
     if (problem instanceof SyncProblem && (problem.message === "cleared_here" || problem.message === "not_sharing")) {
-      const now = await loadDevice();
-      const mark = readStopMark();
-      if (now?.cleared || (!now && mark !== gen.mark && mark?.startsWith("clear:"))) dropPlan(schema);
+      await underHouseholdLock(async () => {
+        const now = await loadDevice();
+        const mark = readStopMark();
+        if (now?.cleared || (!now && mark !== gen.mark && mark?.startsWith("clear:"))) dropPlan(schema);
+      });
     }
     throw problem;
   }
@@ -862,7 +928,7 @@ export function syncNow(schema: MemberSchema): Promise<SyncStatus> {
  */
 function oneTabAtATime<T>(work: () => Promise<T>): Promise<T> {
   const locks = typeof navigator !== "undefined" ? (navigator as { locks?: LockManager }).locks : undefined;
-  return locks ? (locks.request("keepwise-sync", work) as Promise<T>) : work();
+  return locks ? (locks.request("keepwise-sync", async () => work()) as Promise<T>) : work();
 }
 
 async function syncOnce(schema: MemberSchema): Promise<SyncStatus> {
@@ -909,10 +975,15 @@ async function syncOnce(schema: MemberSchema): Promise<SyncStatus> {
     // A private pre-join plan can have identical people. Don't give it tags that would fool legacyDone().
     if (!firstDownloadPending(me) && local && me.base && !hasDistinctTags(local.map)) {
       const tagged = await tagLocalPeople(local, me);
-      await stillSharing();
-      const latest = readLocal(schema);
-      if (!latest || plain(latest) !== plain(local)) continue;
-      writeLocal(schema, tagged, false);
+      const before = local;
+      const wrote = await underHouseholdLock(async () => {
+        await stillSharing();
+        const latest = readLocal(schema);
+        if (!latest || plain(latest) !== plain(before)) return false;
+        writeLocal(schema, tagged, false);
+        return true;
+      });
+      if (!wrote) continue;
       local = tagged;
     }
     if (me.pending) { await finishPending(schema, me.device, gen); continue; }
@@ -924,8 +995,10 @@ async function syncOnce(schema: MemberSchema): Promise<SyncStatus> {
     // Only when no other tab has moved the base on since it was read (it writes the base before the plan here, so
     // people it already brought in are never taken for this browser's own additions).
     if (renames.length) {
-      const fresh = await loadDevice();
-      if (JSON.stringify(fresh?.base ?? null) === JSON.stringify(me.base ?? null) && !fresh?.pending) renameLocal(schema, renames);
+      await underHouseholdLock(async () => {
+        const fresh = await stillSharing();
+        if (JSON.stringify(fresh.base ?? null) === JSON.stringify(me.base ?? null) && !fresh.pending) renameLocal(schema, renames);
+      });
       continue;
     }
     // Once the server holds `value`, it becomes the base together with a pending local write, in one record update
@@ -972,7 +1045,8 @@ async function syncOnce(schema: MemberSchema): Promise<SyncStatus> {
       version = put.version!;
     }
     if (!await accept({ version, epoch: me.epoch })) continue;
-    return { kind: "synced", household: me.household, members: state.devices, hasRecovery: state.hasRecovery, notices, ...viewerStatus(me, value.map),
+    return { kind: "synced", household: me.household, members: state.devices, hasRecovery: state.hasRecovery,
+      recoveryMadeOn: state.recoveryMadeOn ?? null, recoveryMine: state.recoveryMine === true, notices, ...viewerStatus(me, value.map),
       map: value.map, device: me.device, checkedAt: new Date().toISOString() };
   }
   throw new SyncProblem("busy");
@@ -983,7 +1057,7 @@ async function syncOnce(schema: MemberSchema): Promise<SyncStatus> {
  * change. Server rows that are not on the roster get nothing and are removed. False if the household moved on.
  */
 async function rotate(me: DeviceRecord, state: ActiveState, key: CryptoKey, value: SyncedHousehold, roster: RosterEntry[], remove: string[],
-  removeAdults: string[], ready: () => Promise<void>, pending?: DeviceRecord["pending"]): Promise<boolean> {
+  removeAdults: string[], ready: () => Promise<unknown>, pending?: DeviceRecord["pending"]): Promise<boolean> {
   const gone = (device: Member) => remove.includes(device.id) || removeAdults.includes(device.adultId);
   const active = state.devices.filter((device) => device.status === "active" && !gone(device));
   const keep = roster.filter(({ d, k }) => active.some((device) => device.id === d && device.publicKey === k));
