@@ -27,8 +27,8 @@ const first = <div className={`${styles.warning} ${styles.stack}`}>
 
 const callBank = <>
   <P><strong>{SHARED.watched}</strong></P>
-  <P className={styles.lead}>{SHARED.thenBank}</P>
   <P>{SHARED.landline}</P>
+  <P className={styles.lead}>{SHARED.thenBank}</P>
   <P>{APPROVED.callBank}</P>
 </>;
 
@@ -36,7 +36,7 @@ function Money(part: AccountPart) {
   const { record, change } = part;
   return <>
     <Choice legend="Whose account is it?" options={PEOPLE} words={ACCOUNT_PEOPLE} value={record.who} onChange={(who) => change({ who })} />
-    <OtherPerson record={record} empty={emptyAccount} change={change} />
+    <OtherPerson record={record} empty={emptyAccount} part={part} />
     {(record.who === "child" || record.who === "shared") && <><P>{ACCOUNT.child}</P><P>{NEW.childTalk}</P></>}
     <P>{ACCOUNT.moneyAsk}</P>
     <Choice legend="Could the person who got into the account have taken money, or seen bank or card details?" options={YES_NO} words={ACCOUNT_MONEY_WORDS} value={record.money}
@@ -98,13 +98,14 @@ function Report(part: AccountPart) {
   const { record, change } = part;
   return <>
     <Tick checked={record.warned} onChange={() => change({ warned: !record.warned })}>{WARN}</Tick>
+    <P>{SHARED.ni101}</P>
     <P>{ACCOUNT.report}</P>
     <P>{ACCOUNT.close}</P>
     <P>{SHARED.ongoing}</P>
     <Choice legend="Where do you live?" options={NATIONS} words={NATION_WORDS} value={record.nation} onChange={(nation) => change({ nation })} />
     {record.nation === "scotland" && <P className={styles.lead}>{SHARED.scotland}</P>}
     {record.nation === "england-wales" && <P>{SHARED.englandScam}</P>}
-    {record.nation === "ni" && <P>{SHARED.niScam} {SHARED.ni101}</P>}
+    {record.nation === "ni" && <P>{SHARED.niScam}</P>}
     {record.nation && record.nation !== "scotland" && <P>{SHARED.scotland}</P>}
     {record.nation && record.nation !== "scotland" && <P className={styles.lead}>
       Otherwise, use <Outside href="https://www.reportfraud.police.uk/">Report Fraud</Outside> online, or call 0300 123 2040.

@@ -59,7 +59,7 @@ function Refund(part: SpendingPart) {
         <P>{SPENDING.newClears}</P>
         <button type="button" className="button button-secondary" onClick={() => change(newRequest)}>{SPENDING.newRequest}</button>
       </>}
-      {!other && <ContactForm key={record.shop} id="refund" words={CONTACT_WORDS.refund} max={record.contacts.again?.on} part={{ ...part, typing: noted }} />}
+      {!other && <ContactForm key={record.shop} draft={null} id="refund" words={CONTACT_WORDS.refund} max={record.contacts.again?.on} part={{ ...part, typing: noted }} />}
     </>}
   </>;
 }

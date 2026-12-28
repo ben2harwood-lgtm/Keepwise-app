@@ -1,9 +1,12 @@
 "use client";
 
 import React, { useEffect, useRef, useState, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import { exclusive, keptProblems, SWEPT } from "../browser";
 import { PROBLEMS, type Problem } from "../key";
+import { SWITCHES } from "../switches";
 import { START } from "../words";
+import { OPENING } from "../words-opening";
 import { SHARED } from "../words-shared";
 import { account } from "./account";
 import { bullying } from "./bullying";
@@ -25,6 +28,8 @@ export function SomethingHappened({ start = null, day }: { start?: Problem | nul
   const [kept, setKept] = useState<readonly Problem[]>([]);
   /** What was kept isn't named until the adult asks, in case someone else is looking at the screen. */
   const [showKept, setShowKept] = useState(false);
+  /** Another problem chosen while one is still open. One plan at a time, so the adult is asked before the first is cleared. */
+  const [asked, setAsked] = useState<Problem | null>(null);
   const question = useRef<HTMLHeadingElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const moved = useRef(false);
@@ -38,7 +43,9 @@ export function SomethingHappened({ start = null, day }: { start?: Problem | nul
       if (away.length) { setVisited((list) => list.filter((id) => !away.includes(id))); setResumed((counts) => ({ ...counts, ...Object.fromEntries(away.map((id) => [id, 0])) })); }
     }
     setProblem(chosen);
-    if (chosen) setVisited((list) => list.includes(chosen) ? list : [...list, chosen]);
+    setAsked(null);
+    if (chosen && !SWITCHES.people) setVisited([chosen]);
+    else if (chosen) setVisited((list) => list.includes(chosen) ? list : [...list, chosen]);
   }
 
   // The browser's own back button returns to the question instead of leaving the page and losing what was typed. Its
@@ -52,16 +59,37 @@ export function SomethingHappened({ start = null, day }: { start?: Problem | nul
     show(chosen);
     if (chosen && saved) setResumed((counts) => ({ ...counts, [chosen]: (counts[chosen] ?? 0) + 1 }));
   }
-  const showNow = useRef(show);
-  useEffect(() => { showNow.current = show; });
+  /** From the list. A different problem never replaces one with something on it without asking. */
+  function pick(chosen: Problem) {
+    if (busy(chosen)) setAsked(chosen); else choose(chosen);
+  }
+  const busy = (chosen: Problem) => !SWITCHES.people && visited.some((id) => id !== chosen && !settled.current.get(id)?.());
+  /** Back and Forward ask too. */
+  function move(to: Problem | null) {
+    if (to && busy(to)) { show(null); setAsked(to); } else show(to);
+  }
+
+  // Leaving clears the page, and so does coming back to a copy the browser held on to.
+  useEffect(() => {
+    if (SWITCHES.keep) return;
+    const wipe = () => { marks.current.clear(); setVisited([]); setProblem(null); setAsked(null); };
+    // Now, not at the next turn: the browser may freeze the page as it stands.
+    const leaving = () => flushSync(wipe);
+    const back = (event: PageTransitionEvent) => { if (event.persisted) wipe(); };
+    window.addEventListener("pagehide", leaving);
+    window.addEventListener("pageshow", back);
+    return () => { window.removeEventListener("pagehide", leaving); window.removeEventListener("pageshow", back); };
+  }, []);
+  const moveNow = useRef(move);
+  useEffect(() => { moveNow.current = move; });
   useEffect(() => {
     // A link within the page also lands here, with no state at all. That isn't a move back.
-    const back = (event: PopStateEvent) => { if (event.state) showNow.current(marks.current.get(event.state.mark) ?? null); };
+    const back = (event: PopStateEvent) => { if (event.state) moveNow.current(marks.current.get(event.state.mark) ?? null); };
     window.addEventListener("popstate", back);
     return () => window.removeEventListener("popstate", back);
   }, []);
 
-  const look = () => exclusive(() => setKept(keptProblems()), () => undefined);
+  const look = () => { if (SWITCHES.keep) exclusive(() => setKept(keptProblems()), () => undefined); };
   // A record can go in another tab, or run out, while this list is on show.
   useEffect(() => {
     if (problem !== null) return;
@@ -103,14 +131,24 @@ export function SomethingHappened({ start = null, day }: { start?: Problem | nul
             <strong>{START.carryOn} {START[id].title.replace(/^./, (first) => first.toLowerCase())}</strong>
           </button>)
           : <button type="button" className="button button-secondary" onClick={() => setShowKept(true)}>{START.saved}</button>)}
-        {PROBLEMS.map((id) => <button key={id} type="button" className={styles.problem} onClick={() => choose(id)}>
-          <strong>{START[id].title}</strong>
-          <span>{START[id].text}</span>
-        </button>)}
+        {PROBLEMS.map((id) => <React.Fragment key={id}>
+          <button type="button" className={styles.problem} onClick={() => pick(id)}>
+            <strong>{START[id].title}</strong>
+            <span>{START[id].text}</span>
+          </button>
+          {asked === id && <div className={`${styles.warning} ${styles.ask}`} role="status">
+            <P>{OPENING.otherProblem}</P>
+            <button type="button" className="button button-primary" onClick={() => choose(id)}>{OPENING.newProblem}</button>
+            <button type="button" className="button button-secondary" onClick={() => setAsked(null)}>{OPENING.cancel}</button>
+          </div>}
+        </React.Fragment>)}
       </section>
       {visited.length > 0 && <section className={styles.start}>
-        <P>{START.stillOpen}</P>
-        <button type="button" className="button button-secondary" onClick={() => { setVisited([]); question.current?.focus(); }}>{START.clearOpen}</button>
+        <P>{SWITCHES.keep ? START.stillOpen : OPENING.stillOpen}</P>
+        {!SWITCHES.people && visited.map((id) => <button key={id} type="button" className="button button-secondary" onClick={() => choose(id)}>
+          {OPENING.backTo}
+        </button>)}
+        <button type="button" className="button button-secondary" onClick={() => { setVisited([]); setResumed({}); setAsked(null); question.current?.focus(); }}>{START.clearOpen}</button>
       </section>}
       <P><Threats /></P>
       <P>{START.worried} <a href="/emergency#grooming">{START.help}</a></P>

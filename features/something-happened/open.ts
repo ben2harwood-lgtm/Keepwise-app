@@ -9,11 +9,14 @@ import { nextPicture, parsePicture } from "./logic/picture";
 import { parseRecord } from "./logic/record";
 import { plansBefore, type Next } from "./logic/shared";
 import { nextSpending, parseSpending } from "./logic/spending";
+import { SWITCHES } from "./switches";
 
 const read = <R>(parse: Slot<R>["parse"], next: (record: R, today: string) => Next<string, string>) => (problem: Problem, today: string) => {
   const found = peekRecord({ problem, parse }, today);
   // A finished picture record asks its questions again if it's opened, so what was kept says it's finished.
-  return found.state === "kept" && !found.finished ? [found.record, ...plansBefore(found.record)].map((plan) => next(plan, today)) : [];
+  if (found.state !== "kept" || found.finished) return [];
+  // Everything still open counts, not only what comes first: the soonest day may belong to something shown beside it.
+  return [found.record, ...plansBefore(found.record)].map((plan) => next(plan, today)).flatMap((step) => [step, ...(step.then ?? [])]);
 };
 const PATHS: [Problem, ReturnType<typeof read>][] = [
   ["money", read(parseRecord, nextAction)], ["phone", read(parsePhone, nextPhone)], ["account", read(parseAccount, nextAccount)],
@@ -26,6 +29,7 @@ const PATHS: [Problem, ReturnType<typeof read>][] = [
  * dashboard may be open in front of the child, or whoever it is about.
  */
 export function openProblem(today: string): { on: string | null } | null {
+  if (!SWITCHES.keep) return null;
   const days = PATHS.flatMap(([problem, next]) => next(problem, today))
     .filter((step) => step.id !== "finished")
     .map((step) => step.on && step.on > today ? step.on : null);

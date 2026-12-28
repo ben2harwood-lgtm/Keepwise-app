@@ -6,7 +6,9 @@ import { printPage } from "../../../lib/files/output";
 import { deleteSeen, exclusive, keepRecord, openRecord, readRaw, SWEPT, type Opened, type Slot } from "../browser";
 import { incidentKey, type Problem } from "../key";
 import { longDay } from "../logic/days";
+import { SWITCHES } from "../switches";
 import { KEEP_NOTES, NEW } from "../words";
+import { OPENING } from "../words-opening";
 import styles from "./path.module.css";
 
 export type KeepState = "unavailable" | "off" | "on" | "elsewhere" | "unreadable";
@@ -196,8 +198,8 @@ export function useKept<R>(slot: Slot<R>, { record, finished, dirty, started, to
   };
 }
 
-export function KeepPanel<Step extends string>({ problem, keepNote, kept, started, finished, prints, title, waiting, onOpen, onClear }: {
-  problem: Problem; keepNote?: string; kept: ReturnType<typeof useKept>; started: boolean; finished: boolean; prints: boolean; title: string;
+export function KeepPanel<Step extends string>({ problem, keepNote, kept, started, touched, finished, prints, title, waiting, onOpen, onClear }: {
+  problem: Problem; keepNote?: string; kept: ReturnType<typeof useKept>; started: boolean; touched: boolean; finished: boolean; prints: boolean; title: string;
   /** Steps with something typed that hasn’t been added yet, with their numbers. */
   waiting: readonly { step: Step; number: number }[]; onOpen: (step: Step) => void; onClear: () => void;
 }) {
@@ -263,6 +265,7 @@ export function KeepPanel<Step extends string>({ problem, keepNote, kept, starte
         requestAnimationFrame(() => askButton.current?.focus());
       }}>Don’t delete it</button>
     </div>}
-    {started && !stored && <button type="button" className="button button-secondary" onClick={onClear}>Clear everything on this page</button>}
+    {!SWITCHES.keep && touched && <p>{OPENING.onePlan}</p>}
+    {(SWITCHES.keep ? started : touched) && !stored && <button type="button" className="button button-secondary" onClick={onClear}>Clear everything on this page</button>}
   </section>;
 }

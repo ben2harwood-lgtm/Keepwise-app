@@ -6,7 +6,7 @@ import type { Part } from "./parts";
 
 /** One line on the printed copy. A line with nothing to say is left out. */
 export type Row = [label: string, value: string | null | undefined];
-type Words = { title: string; text: string };
+export type Words = { title: string; text: string };
 
 /** Everything the page needs to walk an adult through one kind of problem. */
 export type Plan<R, Step extends string, Id extends string> = Slot<R> & {

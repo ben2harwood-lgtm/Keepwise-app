@@ -15634,10 +15634,10 @@
       "id": "CLM-9800",
       "wording": "Money was sent to a scammer",
       "lines": [
-        "Or a payment was made that the account holder didn't agree to. Contact your bank or payment provider straight away. For gift cards, contact the company that issued them.",
+        "Or a payment was made that the account holder didn't agree to. Choose this now to see what to do first.",
         "A child is being bullied online",
         "What to do today, what to ask the school, and when to go back to them.",
-        "Call 999 now if the theft is happening or has just happened, the person who took the phone may still be nearby, someone has been hurt or threatened, or anyone feels unsafe. Once safe, try to lock it, protect your money, call the network and report any theft.",
+        "Call 999 now if the theft is happening or has just happened, the person who took the phone may still be nearby, someone has been hurt or threatened, or anyone feels unsafe. If it isn't an emergency, choose this now to see what to do first.",
         "Answered by you",
         "Nude, sexual, fake, embarrassing or shared without permission.",
         "What you typed for another problem is still open on this page. Clear it before you hand this device to someone else. This doesn't delete a record you've kept.",
@@ -15707,7 +15707,7 @@
     },
     {
       "id": "CLM-9804",
-      "wording": "Under these rules, the refund limit is £85,000 per claim. Linked claims share that limit. The bank can take off up to £100 once, but it can't do this if a vulnerability made it harder for you to protect yourself from the scam when you made any of the payments.",
+      "wording": "Under these rules, the refund limit is £85,000 per claim. Linked claims share that limit. The bank can take off up to £100 once, but it can't do this if a vulnerability made it significantly harder for you to protect yourself from the scam when you made any of the payments.",
       "sources": ["features/something-happened/words.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
@@ -15785,7 +15785,7 @@
     },
     {
       "id": "CLM-9807",
-      "wording": "If anyone is in immediate danger or someone is threatening violence, call 999 now. As soon as it's safe, contact your bank or payment provider straight away.",
+      "wording": "If anyone is in immediate danger or someone is threatening violence, call 999 now. As soon as it's safe, read the warnings here, then contact your bank or payment provider straight away.",
       "lines": [
         "Contact the bank or payment provider",
         "Call the bank",
@@ -16200,7 +16200,7 @@
         "Change the email address on every account that used it, starting with your bank.",
         "Check your email account for forwarding rules or filters you didn't set up. They can send your messages to someone else. Write down what you find, then delete them.",
         "Sign out all other devices. Look in the account's settings, under security or privacy.",
-        "If anyone is in immediate danger or someone is threatening violence, call 999 now. If someone close to you could be watching the account, read the warning here before you contact your bank or payment provider. Otherwise, contact your bank or payment provider straight away."
+        "If anyone is in immediate danger or someone is threatening violence, call 999 now. Read the warnings here, then contact your bank or payment provider straight away."
       ],
       "sources": ["features/something-happened/words-account.ts"],
       "surfaces": ["/library/x/something-happened"],
@@ -16230,7 +16230,7 @@
       "id": "CLM-9826",
       "wording": "You can report a hacked account even if no money has gone. If you know about a serious offence or someone may be unsafe, contact the police for advice.",
       "lines": [
-        "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. If it could be a partner, an ex or someone close to you, you can tell the police from a device they can't check. If it isn't an emergency, call the police on 101 as soon as it's safe. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
+        "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. If it could be a partner, an ex or someone close to you, you can tell the police from a device they can't check. If it isn't an emergency, call the police on 101 as soon as it's safe.",
         "Tell people who know the account not to trust messages from it for now, especially ones asking for money or a code."
       ],
       "sources": ["features/something-happened/words-account.ts"],
@@ -16462,7 +16462,7 @@
         "Is there a nude or sexual picture or video of anyone under 18? Don't open it. Go back and choose “A child's picture is being shared or threatened”.",
         "Worried an adult is grooming a child?",
         "If you need to call the police, do that first. If it's safe, write down what happened before you report it in the app. Step 3 shows how.",
-        "If frightening or harassing messages keep coming, you don't need to finish this first. If it isn't an emergency, call 101 now. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
+        "If frightening or harassing messages keep coming, you don't need to finish this first. If it isn't an emergency, call 101 now.",
         "For everyday bullying, that's usually the class teacher, form tutor or head of year.",
         "Keep your reference. Ask when to expect an answer, and follow up if you haven't heard.",
         "Yes, it's been dealt with",
@@ -16479,7 +16479,7 @@
     },
     {
       "id": "CLM-9837",
-      "wording": "Keep reporting new messages in the app, and write each one down. If they keep coming and it isn't an emergency, call 101 for advice. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101. You can still tell your child's school, so an adult there can look out for them.",
+      "wording": "Keep reporting new messages in the app, and write each one down. If they keep coming and it isn't an emergency, call 101 for advice. You can still tell your child's school, so an adult there can look out for them.",
       "lines": [
         "Ask what the school will do, who your child can go to during the day, and which day you'll look at it again together.",
         "Leave talking to the other child or their family to the school.",
@@ -16748,10 +16748,10 @@
         "Your child doesn't have to make that report. Tell them what you're doing and why.",
         "The child in the picture does it, so offer to sit with them. It includes fake ones that look like them. If the picture shows someone else, don't ask your child to open or send it. Call 101 for advice.",
         "Don't contact anyone you suspect of abuse, threats or bullying. If another pupil is involved, leave contact with them or their family to the school.",
-        "If it appears in a new post, report that post in the app. Don't search for it yourself. When you've reported it, change the date above and choose “We don't know yet”.",
+        "If it's posted again, don't search for it or open it. Report the post in the app if you can without opening it. Otherwise report the account. Once reported, change the date above and choose “We don't know yet”.",
         "We suggest three days. That isn't a promise that it will be down.",
         "This only pauses asking for it to be taken down. It doesn't change anything about keeping your child from harm.",
-        "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. Once any urgent calls are made, answer every question in step 2. Don't open the picture to check.",
+        "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. Once any urgent calls are made, answer every question in step 2. Don't open the picture to check.",
         "Your child can tell Report Remove about the new place.",
         "Answer every question in step 2 before you finish this part."
       ],
@@ -16859,7 +16859,7 @@
         "Nothing left to do",
         "Marked complete by you",
         "Look after your child",
-        "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. Otherwise take a few minutes to listen.",
+        "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. If it isn't an emergency, take a few minutes to listen.",
         "Step 4 shows who to tell, and what to do if your child says no or may be unsafe.",
         "Tell the school about anything else new.",
         "You've reached the end of this plan. You can reopen any step if something changes.",
@@ -17178,7 +17178,7 @@
         "I paid another way, such as cash or a gift card.",
         "If you withdrew cash or used a card to buy gift cards for the scammer, contact your bank or card provider straight away. For gift cards, contact the company that issued them too. If no bank or card company was involved, there’s no bank claim to follow up here.",
         "The bank has told me it's still waiting for information.",
-        "That's later than the rules normally allow. The bank can take longer only while it's waiting for information it has asked for. If it has told you that, tick the box below.",
+        "A pause for information can move the deadline. The five-business-day clock resumes when all replies are in. The 35-business-day limit still applies. Tick below only if the bank says it's still waiting.",
         "Check your account for the money. If it hasn't arrived by the day the bank gave you, call the bank again.",
         "We try to delete them when you press delete, when you sign out on this device, or when someone else signs in here. When your sign-in expires, they're hidden but not deleted. If you choose \"Sign out everywhere\" on another device, this browser may still show them until its sign-in expires, normally within an hour. An open page may still be visible. We also try to delete them 30 days after you finish every step, or 12 months after your last change. After that date, we try to delete them the next time someone who is signed in opens the library or account in the same browser and profile. They may stay there longer if nobody signs in.",
         "A printout or saved file is a separate copy. Check who could see it before you make one. It stays until you get rid of it.",
@@ -17256,9 +17256,9 @@
       "lines": [
         "KeepWise can’t contact your bank, the police or a school for you, and can’t see what they decide.",
         "Get step-by-step help if money went to a scammer, a phone is missing, someone got into an account, or a child is being bullied online, has had a picture shared or has spent money without asking.",
-        "The adult ticks steps and types dates and reference numbers. We estimate when to follow up using published time limits. Others are the ones the adult was given.",
+        "The adult ticks steps and types dates and reference numbers. The dates shown are ones the adult gave.",
         "This covers six kinds of problem: a scam where money was sent, a lost or stolen phone, someone getting into an account, a child being bullied online, a picture of a child being shared, and a child spending money without asking. For anything else, use the emergency signpost.",
-        "We estimate when to follow up using published time limits. Your bank’s deadline may be earlier, so ask which date applies. Other response times vary, so check the organisation’s published times and ask when you should hear back. We label any date we suggest ourselves."
+        "We don’t work out deadlines for you. We explain the main time limits, so ask the organisation which date applies to you."
       ],
       "sources": ["features/something-happened/manifest.ts"],
       "surfaces": ["/library/x/something-happened"],
@@ -17271,10 +17271,7 @@
     },
     {
       "id": "CLM-9867",
-      "wording": "We estimate when to follow up using published time limits.",
-      "lines": [
-        "Your bank’s deadline may be earlier, so ask which date applies."
-      ],
+      "wording": "Nothing you type is kept, and there is one plan at a time. The page clears when you leave it.",
       "sources": ["features/something-happened/manifest.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "boundary",
@@ -17384,14 +17381,14 @@
     },
     {
       "id": "CLM-9874",
-      "wording": "If you suspect abuse, blackmail or sexual pressure, call the police. Don't wait for the school. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now.",
+      "wording": "If you suspect abuse, blackmail or sexual pressure, call the police. Don't wait for the school. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now.",
       "lines": [
-        "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened.",
+        "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened.",
         "If it isn't an emergency, call the police on 101 now.",
         "If you suspect abuse, blackmail or sexual pressure, call the police now: 999 in an emergency, or 101 if it isn't one. Don't wait for the school.",
         "Looking for or locking the phone could alert them too.",
         "If a child may be unsafe for another reason and it can't wait, contact the police or children's social services where the child lives. In Northern Ireland, contact the Gateway team at the child's Health and Social Care Trust during office hours. For urgent social work help at other times, call the Regional Emergency Social Work Service on 0800 197 9995.",
-        "If a child may be unsafe, don't wait for a helpline to open. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now, or contact children's social services where the child lives. In Northern Ireland, that's the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times.",
+        "If a child may be unsafe, don't wait for a helpline to open. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now, or contact children's social services where the child lives. In Northern Ireland, that's the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times.",
         "If an adult is doing this, it may be abuse. Don't speak to that person about it. Call the police now: 999 in an emergency, or 101 if it isn't one.",
         "If you're not sure, choose \"Yes, or I'm not sure\".",
         "Report upsetting messages in the app, and talk to your child about telling the school. If they keep coming, call 101 for advice.",
@@ -17422,7 +17419,7 @@
         "If someone who works at the school may be involved, don't tell the school first. Call the police now: 999 in an emergency, or 101 if it isn't one.",
         "If any child may be unsafe, tell the school's safeguarding or child-protection lead today as well, even if your child says no. If that lead may be involved, don't contact them. Ask the police or children's social services who to tell at school instead. Explain who you're telling and why.",
         "If nobody is at risk, your child agrees and the school is closed, email now and follow it up on the first day back.",
-        "If someone who works at the school may be involved, don't speak to that person about it. If you suspect abuse, there are threats, a child may be unsafe, or there may be a nude or sexual picture of a child, call the police first. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now. If none of that applies, tell the head teacher, unless they may be involved. If they may be involved, follow the school's published procedure for reporting concerns about the head teacher. In Scotland, you can also contact your council's education department.",
+        "If someone who works at the school may be involved, don't speak to that person about it. If you suspect abuse, there are threats, a child may be unsafe, or there may be a nude or sexual picture of a child, call the police first. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now. If none of that applies, tell the head teacher, unless they may be involved. If they may be involved, follow the school's published procedure for reporting concerns about the head teacher. In Scotland, you can also contact your council's education department.",
         "If your child is frightened of someone at home or school, find another trusted adult together. Don't tell the person they fear.",
         "Explain that the school may tell the police or social services. In Northern Ireland, the school must seek safeguarding advice if an online incident involves sharing nude or semi-nude pictures, exploitation, coercion or abuse."
       ],
@@ -17472,7 +17469,7 @@
     },
     {
       "id": "CLM-9878",
-      "wording": "If you suspect online child sexual abuse or grooming, call the police. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now.",
+      "wording": "If you suspect online child sexual abuse or grooming, call the police. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now.",
       "lines": [
         "For suspected online child sexual abuse or grooming, you can also report to",
         "If you've already told the police or children's social services, you don't need to tell CEOP as well."
@@ -17566,6 +17563,134 @@
       "status": "pending-ben",
       "reader": "Ben",
       "withdrawWhen": "The shared list, the feature, or a phone number, opening time or rule it relies on changes."
+    },
+    {
+      "id": "CLM-9883",
+      "wording": "This plan is for one person and one problem. For anyone or anything else, clear it and start again. Write down or print what you need first.",
+      "lines": [
+        "Is this for a different person? A plan for them starts blank, so this one is cleared, including anything half-typed. Write down or print what you need first.",
+        "Clear this and start their plan",
+        "It's the same person. I chose the wrong answer before",
+        "Go back without changing anything",
+        "What you typed for another problem is still open on this page. Clear it before you hand this device to someone else.",
+        "Go back to it",
+        "Starting this clears what you typed for the other problem. Write down or print what you need from it first.",
+        "Clear it and start this one",
+        "Check in about three days. That isn't a promise that it will be down.",
+        "Different payments have different rules, so this shows the ones for yours.",
+        "For a bank transfer, the rules may mean it has to be sooner. Step 5 explains."
+      ],
+      "sources": ["features/something-happened/words-opening.ts"],
+      "surfaces": ["/library/x/something-happened"],
+      "kind": "boundary",
+      "evidence": "New on 28 December 2026 for the smaller opening version, after the outside check (roll-31). Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), the opening version: one plan at a time, and lines that take the place of dates. Switched off: members can't see it yet.",
+      "owner": "KW077 / Something's happened",
+      "status": "pending-ben",
+      "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
+    },
+    {
+      "id": "CLM-9884",
+      "wording": "Before you leave this page, print it or write down your dates and reference numbers, because nothing here is kept. The last step says what to look at in a week and in 30 days. You can reopen any step if something changes.",
+      "lines": [
+        "That's everything for now",
+        "Say how the money was paid",
+        "Wait for the bank",
+        "Check the refund has arrived",
+        "Decide whether to go to the ombudsman",
+        "It's free. Send your complaint within 6 months of the date on the bank's final response. If that has passed, ask the ombudsman whether it can still help.",
+        "Ask whether it's stopped",
+        "Ask your child again in about a week. If it hasn't stopped, step 5 shows what else you can do.",
+        "The bank said you'd hear by the day below.",
+        "The bank said the money would arrive by the day below.",
+        "Change your answer in step 5 when it's in the account for good."
+      ],
+      "sources": ["features/something-happened/words-opening.ts"],
+      "surfaces": ["/library/x/something-happened"],
+      "kind": "boundary",
+      "evidence": "New on 28 December 2026 for the smaller opening version, after the outside check (roll-31). Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), the opening version: what the top card says while no day is worked out. Switched off: members can't see it yet.",
+      "owner": "KW077 / Something's happened",
+      "status": "pending-ben",
+      "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
+    },
+    {
+      "id": "CLM-9885",
+      "wording": "If the head teacher, the principal or anyone else you'd complain to may be involved, don't contact them about it. Follow the school's own procedure for a complaint about that person. If a child may be unsafe, ask the police or children's social services who to tell.",
+      "lines": [
+        "Agree a day with the school",
+        "Otherwise, ask the school which day it will look at this again, and put it in step 5. If it doesn't give one, go back to it after a week."
+      ],
+      "sources": ["features/something-happened/words-bullying.ts"],
+      "surfaces": ["/library/x/something-happened"],
+      "kind": "boundary",
+      "evidence": "New on 28 December 2026 for the smaller opening version, after the outside check (roll-31). Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), A child is being bullied online: step 5, the school. The first line also shows in the picture path. Switched off: members can't see it yet.",
+      "owner": "KW077 / Something's happened",
+      "status": "pending-ben",
+      "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
+    },
+    {
+      "id": "CLM-9886",
+      "wording": "Look for a reply in about three days. Don't search for the picture yourself. Then say what you know in step 3.",
+      "lines": [
+        "Agree a day with the school",
+        "Otherwise, ask the school which day it will look at this again, and put it in step 4. If it doesn't give one, go back to it after a week."
+      ],
+      "sources": ["features/something-happened/words-picture.ts"],
+      "surfaces": ["/library/x/something-happened"],
+      "kind": "boundary",
+      "evidence": "New on 28 December 2026 for the smaller opening version, after the outside check (roll-31). Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), A child's picture is being shared: the top card. Switched off: members can't see it yet.",
+      "owner": "KW077 / Something's happened",
+      "status": "pending-ben",
+      "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
+    },
+    {
+      "id": "CLM-9887",
+      "wording": "If the shop gives you a day, put it in step 3. If you haven't heard in about a week, ask again.",
+      "lines": [
+        "Look for an answer"
+      ],
+      "sources": ["features/something-happened/words-spending.ts"],
+      "surfaces": ["/library/x/something-happened"],
+      "kind": "boundary",
+      "evidence": "New on 28 December 2026 for the smaller opening version, after the outside check (roll-31). Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), A child has spent money: the top card. Switched off: members can't see it yet.",
+      "owner": "KW077 / Something's happened",
+      "status": "pending-ben",
+      "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
+    },
+    {
+      "id": "CLM-9888",
+      "wording": "You also told the school on",
+      "lines": [
+        "Tell them about anything new.",
+        "Told the school before"
+      ],
+      "sources": ["features/something-happened/ui/picture.tsx"],
+      "surfaces": ["/library/x/something-happened"],
+      "kind": "boundary",
+      "evidence": "New on 28 December 2026 for the smaller opening version, after the outside check (roll-31). Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), A child's picture is being shared: step 4, the school. Switched off: members can't see it yet.",
+      "owner": "KW077 / Something's happened",
+      "status": "pending-ben",
+      "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
+    },
+    {
+      "id": "CLM-9889",
+      "wording": "Print or clear this",
+      "lines": [
+        "Clear this"
+      ],
+      "sources": ["features/something-happened/ui/frame.tsx"],
+      "surfaces": ["/library/x/something-happened"],
+      "kind": "boundary",
+      "evidence": "New on 28 December 2026 for the smaller opening version, after the outside check (roll-31). Not yet passed by the outside check, and Ben has not read it.",
+      "scope": "Something's happened (KW077), the panel at the end of every problem. Switched off: members can't see it yet.",
+      "owner": "KW077 / Something's happened",
+      "status": "pending-ben",
+      "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
       "id": "CLM-2051",

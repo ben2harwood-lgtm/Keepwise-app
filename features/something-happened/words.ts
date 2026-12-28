@@ -16,7 +16,7 @@ export const APPROVED = {
   about159: "159 connects you to your own bank and covers most UK current accounts. If it doesn't work for your bank or phone, use the number on your card or statement. Your phone provider sets the call charge. 159 will never call you. Don't use a number a caller gives you. The sooner the bank knows, the more it may be able to do.",
   askBank: "Ask the bank to try to stop or recall the payment, block your cards, and check for any other payments or new payees.",
   password: "If you gave away a password, change it now, starting with your email. Use a different device from the one the scammer reached.",
-  code: "Gave away a sign-in code? If you can still get in, change the password and sign out all other devices. If you can't, start the service's own account recovery now. Type its address yourself.",
+  code: "Gave away a sign-in code? If you can still get in, change the password if there is one, then sign out all other devices. If you can't, start the service's own account recovery now. Type its address yourself.",
   card: "If you gave card details, call the bank or card provider and ask them to block the card. Don't use a banking app on a device the scammer may have reached.",
   keepFirst: "Don't delete other evidence yet. Write down what happened while it's fresh.",
   keepMessages: "Only if no image or video is visible, and never an image or video of anyone under 18: screenshot the messages, the profile and any website address.",
@@ -49,7 +49,7 @@ export const NEW = {
   noBank: "I paid another way, such as cash or a gift card.",
   noBankChase: "If you withdrew cash or used a card to buy gift cards for the scammer, contact your bank or card provider straight away. For gift cards, contact the company that issued them too. If no bank or card company was involved, there’s no bank claim to follow up here.",
   paused: "The bank has told me it's still waiting for information.",
-  lateDay: "That's later than the rules normally allow. The bank can take longer only while it's waiting for information it has asked for. If it has told you that, tick the box below.",
+  lateDay: "A pause for information can move the deadline. The five-business-day clock resumes when all replies are in. The 35-business-day limit still applies. Tick below only if the bank says it's still waiting.",
   agreed: "Check your account for the money. If it hasn't arrived by the day the bank gave you, call the bank again. If it came from a chargeback, ask whether it could still be taken back.",
   keepWho: "Anyone using this browser may see this record. Don't save it on a shared or monitored device, or if a scammer may have been able to see or control this device.",
   keepLose: "You'd lose them if this device is lost or its browser data is cleared. Some browsers clear it on their own if you don't visit for a while. So write dates and reference numbers down too.",
@@ -81,7 +81,7 @@ export const NEW = {
   transfer: "For an eligible UK bank transfer scam, you should normally get your money back within 5 working days of your claim. The bank can refuse in some cases.",
   notAgreed: "Tell the bank as soon as you notice, and within 13 months of the payment. It should normally refund a payment you didn't agree to by the end of the next working day. It can refuse in some cases. Credit cards and overdrafts have their own rules, which protect you too, so ask the bank how they apply.",
   covers: "These dates are for bank transfers made in the UK by Faster Payments or CHAPS. They don't cover transfers sent abroad or to an account you control, or payments to or from a credit union, municipal bank or national savings bank. For any of those, choose the second option above.",
-  deductions: "Under these rules, the refund limit is £85,000 per claim. Linked claims share that limit. The bank can take off up to £100 once, but it can't do this if a vulnerability made it harder for you to protect yourself from the scam when you made any of the payments.",
+  deductions: "Under these rules, the refund limit is £85,000 per claim. Linked claims share that limit. The bank can take off up to £100 once, but it can't do this if a vulnerability made it significantly harder for you to protect yourself from the scam when you made any of the payments.",
   pause: "The bank can pause the clock while it gathers information, but it must reach a decision within 35 working days.",
   thirteen: "If more than one payment was made, tell the bank about all of them. The refund rules only cover claims made within 13 months of the last payment.",
   otherPerson: "You chose a different person, so this is a separate plan. Calls, dates and ticks aren't shared between them. Choose the other person again to go back to theirs.",
@@ -104,10 +104,10 @@ export const NEW = {
 export const START = {
   saved: "Open a saved record",
   question: "What happened?",
-  money: { title: "Money was sent to a scammer", text: "Or a payment was made that the account holder didn't agree to. Contact your bank or payment provider straight away. For gift cards, contact the company that issued them." },
+  money: { title: "Money was sent to a scammer", text: "Or a payment was made that the account holder didn't agree to. Choose this now to see what to do first." },
   bullying: { title: "A child is being bullied online", text: "What to do today, what to ask the school, and when to go back to them." },
   picture: { title: "A child's picture is being shared or threatened", text: "Nude, sexual, fake, embarrassing or shared without permission." },
-  phone: { title: "A phone is lost or stolen", text: "Call 999 now if the theft is happening or has just happened, the person who took the phone may still be nearby, someone has been hurt or threatened, or anyone feels unsafe. Once safe, try to lock it, protect your money, call the network and report any theft." },
+  phone: { title: "A phone is lost or stolen", text: "Call 999 now if the theft is happening or has just happened, the person who took the phone may still be nearby, someone has been hurt or threatened, or anyone feels unsafe. If it isn't an emergency, choose this now to see what to do first." },
   spending: { title: "A child has spent money without asking", text: "In a game or app. How to stop more, and ask for it back." },
   account: { title: "Someone got into an account", text: "Email, games, social media or shopping. How to take it back and lock them out." },
   intimate: "An intimate picture or video of an adult?",
@@ -143,7 +143,7 @@ export const STEP_WORDS: Record<StepId, { title: string; done: string }> = {
 };
 
 export const NEXT_WORDS: Record<NextId, { title: string; text: string }> = {
-  bank: { title: "Contact the bank or payment provider", text: "If anyone is in immediate danger or someone is threatening violence, call 999 now. As soon as it's safe, contact your bank or payment provider straight away." },
+  bank: { title: "Contact the bank or payment provider", text: "If anyone is in immediate danger or someone is threatening violence, call 999 now. As soon as it's safe, read the warnings here, then contact your bank or payment provider straight away." },
   secure: { title: "Secure your accounts", text: "Four quick checks. Tick one if it's done or doesn't apply." },
   keep: { title: "Keep what you'll need", text: "The bank and the police may ask for it." },
   report: { title: "Report it", text: "Choose where you live to see who to tell. In Northern Ireland, some scams need a call to the police now." },

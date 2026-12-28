@@ -1,5 +1,5 @@
 import { boolean, nullable, oneOf, readRecord, uniqueTextList, validDay } from "../../../contracts/primitives";
-import { CHECK_INS, checkInOn, forPerson, MAX_EARLIER, NATIONS, PEOPLE, validBefore, validContact, validEarlier, YES_NO, type CheckIn, type Contact, type Next } from "./shared";
+import { addEarlier, CHECK_INS, checkInOn, dueNow, forPerson, NATIONS, toTick, PEOPLE, validBefore, validContact, validEarlier, YES_NO, type CheckIn, type Contact, type Next } from "./shared";
 
 /** Someone else has got into an account. Never keeps which account, a username, an email address or a password. */
 export const ACCESS = ["in", "out", "back", "lost", "untried"] as const;
@@ -63,7 +63,7 @@ export function changedAccount(record: AccountRecord, next: Partial<AccountRecor
     // Locked out again: the old request and its day belong to the last time.
     if (merged.access === "out" && !wasShut && merged.contacts.recovery) {
       const { recovery, ...contacts } = merged.contacts;
-      Object.assign(merged, { contacts, earlier: [...merged.earlier, { ...recovery, answerOn: merged.answerOn }].slice(-MAX_EARLIER), answerOn: null });
+      Object.assign(merged, { contacts, earlier: addEarlier(merged.earlier, { ...recovery, answerOn: merged.answerOn }), answerOn: null });
     }
   }
   return settle(merged);
@@ -107,7 +107,14 @@ export type AccountNext = Next<AccountNextId, AccountStep>;
 /** The first look back is after a week. There is nothing to check on the day itself. */
 export const LOOK_BACK = ["week", "month"] as const satisfies readonly CheckIn[];
 
+/** One thing to do now. Reporting stays beside whatever comes first, because in Northern Ireland it can be urgent. */
 export function nextAccount(record: AccountRecord, today: string): AccountNext {
+  const first = nextStep(record, today);
+  if (record.money === null || record.contacts.report || record.noReport || first.id === "report") return first;
+  return { ...first, then: [{ id: "report", step: "report", on: null }, ...(first.then ?? [])] };
+}
+
+function nextStep(record: AccountRecord, today: string): AccountNext {
   const { access, contacts, money } = record;
   const at = (id: AccountNextId, step: AccountStep, on: string | null = null): AccountNext => ({ id, step, on });
   if (money === null) return at("money", "money");
@@ -129,9 +136,9 @@ export function nextAccount(record: AccountRecord, today: string): AccountNext {
   if (chase) return beside(chase, email);
   if (!contacts.report && !record.noReport) return beside(at("report", "report"), email);
   const wait = access !== "out" ? null : record.answerOn ? at("wait-service", "access", record.answerOn) : at("ask-service", "access");
-  const checkIn = LOOK_BACK.find((id) => !record.checkIns.includes(id));
+  const checkIn = toTick(LOOK_BACK).find((id) => !record.checkIns.includes(id));
   const check = checkIn ? at("check-in", "after", checkInOn(record.startedOn, checkIn)) : null;
-  const checkDue = check !== null && check.on !== null && check.on <= today;
+  const checkDue = check !== null && dueNow(check.on, today);
   if (email) return beside(email, checkDue ? check : null, wait);
   if (check && (!wait || checkDue || (check.on && wait.on && check.on < wait.on))) return beside(check, wait);
   return wait ?? at("finished", "after");
@@ -144,7 +151,7 @@ export function accountDone(record: AccountRecord, step: AccountStep): boolean {
       && (record.access === "lost" || ((record.access === "in" || record.access === "back") && record.lock.length === LOCK.length));
     case "others": return record.others.length === OTHERS.length;
     case "report": return record.warned && (record.noReport || record.contacts.report !== undefined);
-    case "after": return LOOK_BACK.every((id) => record.checkIns.includes(id));
+    case "after": return toTick(LOOK_BACK).length > 0 && LOOK_BACK.every((id) => record.checkIns.includes(id));
   }
 }
 

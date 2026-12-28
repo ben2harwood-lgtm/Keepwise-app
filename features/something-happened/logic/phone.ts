@@ -1,6 +1,6 @@
 import { boolean, nullable, oneOf, readRecord, uniqueTextList, validDay } from "../../../contracts/primitives";
 import { LOOK_BACK } from "./account";
-import { CHECK_INS, checkInOn, forPerson, PEOPLE, validBefore, validContact, YES_NO, type CheckIn, type Contact, type Next } from "./shared";
+import { CHECK_INS, checkInOn, forPerson, PEOPLE, toTick, validBefore, validContact, YES_NO, type CheckIn, type Contact, type Next } from "./shared";
 
 /** A lost or stolen phone. Never keeps its number, its IMEI, where it was or whose it is by name. */
 export const KINDS = ["lost", "stolen"] as const;
@@ -82,10 +82,10 @@ const accountsLeft = (record: PhoneRecord) => ACCOUNTS.some((id) => !record.acco
 export function nextPhone(record: PhoneRecord, today: string): PhoneNext {
   const { contacts, found } = record;
   const at = (id: PhoneNextId, step: PhoneStep, on: string | null = null): PhoneNext => ({ id, step, on });
-  // A phone can come back after someone else has used it, so it never finishes before this is answered.
-  if (found && record.used === null) return at("back", "after");
-  // A missing card can be spent whether or not the phone is locked, so its bank comes before anything else.
+  // A missing card can be spent whether or not the phone is locked, or is back, so its bank comes before anything else.
   if (record.card === "yes" && !contacts.bank) return at("bank", "money");
+  // So does the bank's call after a theft, or if someone could get into the phone.
+  if (found && record.used === null) return bankFirst(record) && !contacts.bank ? { ...at("bank", "money"), then: [at("back", "after")] } : at("back", "after");
   // Locking is quick and also stops the phone being used to pay. If someone may be inside it, the bank comes before the network's queue.
   if (!record.locked && !found) return at("lock", "lock");
   if (callsBank(record) && !contacts.bank) return at("bank", "money");
@@ -101,14 +101,14 @@ export function nextPhone(record: PhoneRecord, today: string): PhoneNext {
   }
   // A theft is still a crime, and may still be insured, once the phone is back.
   if (record.kind === "stolen" && !contacts.police) return at("police", "report");
-  // Cover for a theft is claimed whether or not the phone is back.
+  // Cover for a theft, or for what someone did with the phone, is claimed whether or not it is back.
   const insurance = record.insured === null ? at("insured", "report") : record.insured === "yes" && !contacts.insurer ? at("insurer", "report") : null;
-  if (insurance && (!found || record.kind === "stolen")) return insurance;
+  if (insurance && (!found || record.kind === "stolen" || record.used === "yes")) return insurance;
   if (found) {
     if (!record.told && Object.keys(contacts).length > 0) return at("tell-back", "after");
     return left ? at("sim", "accounts") : at("finished", "after");
   }
-  const checkIn = LOOK_BACK.find((id) => !record.checkIns.includes(id));
+  const checkIn = toTick(LOOK_BACK).find((id) => !record.checkIns.includes(id));
   const on = checkIn && today ? checkInOn(record.startedOn, checkIn) : null;
   if (left && !(on && on <= today)) return at("sim", "accounts");
   return checkIn ? at("check-in", "after", on) : at("finished", "after");
@@ -122,7 +122,7 @@ export function phoneDone(record: PhoneRecord, step: PhoneStep): boolean {
     case "accounts": return !accountsLeft(record);
     case "report": return (record.kind === "lost" || (record.kind === "stolen" && contacts.police !== undefined))
       && (record.insured === "no" || (record.insured === "yes" && contacts.insurer !== undefined));
-    case "after": return record.found ? nextPhone(record, "").id === "finished" : LOOK_BACK.every((id) => record.checkIns.includes(id));
+    case "after": return record.found ? nextPhone(record, "").id === "finished" : toTick(LOOK_BACK).length > 0 && LOOK_BACK.every((id) => record.checkIns.includes(id));
   }
 }
 

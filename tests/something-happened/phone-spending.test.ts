@@ -1,3 +1,4 @@
+import "./full-version";
 import { describe, expect, it } from "vitest";
 import { changedPhone, emptyPhone, nextPhone, parsePhone, phoneAnswered, phoneDone, type PhoneRecord } from "../../features/something-happened/logic/phone";
 import {

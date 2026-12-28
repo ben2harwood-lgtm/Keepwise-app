@@ -2,6 +2,7 @@
 
 import React from "react";
 import { longDay } from "../logic/days";
+import { SWITCHES } from "../switches";
 import { bankDate, canComplain, checkInDate, lastBankDate, nextAction, ombudsmanDate, stepAnswered, stepDone, STEPS } from "../logic/path";
 import { changed, CONTACTS, emptyRecord, KEEP, OUTCOMES, parseRecord, PAYMENTS, SECURE, type PathRecord } from "../logic/record";
 import { CHECK_INS, NATIONS, PEOPLE, toggled } from "../logic/shared";
@@ -63,13 +64,14 @@ function Keep({ record, change }: MoneyPart) {
 function Report(part: MoneyPart) {
   const { record, change } = part;
   return <>
+    <P>{SHARED.ni101}</P>
     <P className={styles.warning}>{SHARED.stillHappening}</P>
     <P>{APPROVED.reportWhy}</P>
     <Choice legend="Where do you live?" options={NATIONS} words={NATION_WORDS} value={record.nation}
       onChange={(nation) => change({ nation })} />
     {record.nation === "scotland" && <P className={styles.lead}>{SHARED.scotland}</P>}
     {record.nation === "england-wales" && <P>{SHARED.englandScam}</P>}
-    {record.nation === "ni" && <P>{SHARED.niScam} {SHARED.ni101}</P>}
+    {record.nation === "ni" && <P>{SHARED.niScam}</P>}
     {record.nation && record.nation !== "scotland" && <P>{SHARED.scotland}</P>}
     {record.nation && record.nation !== "scotland" && <P className={styles.lead}>
       Otherwise, use <a href="https://www.reportfraud.police.uk/" target="_blank" rel="noopener noreferrer">Report Fraud</a> online, or call 0300 123 2040.
@@ -107,8 +109,8 @@ function Chase(part: MoneyPart) {
     {payment && claim && <>
       {outcome !== "agreed" && <DateField label="When did the bank say it would answer your claim? Leave this blank if it didn’t say." value={record.promisedOn} min={claim.on}
         onChange={(promisedOn) => change({ promisedOn })} />}
-      {payment === "transfer" && !outcome && record.promisedOn && due?.from === "rules" && <P>{NEW.lateDay}</P>}
-      {payment === "transfer" && !outcome && <Tick checked={record.paused} onChange={() => change({ paused: !record.paused })}>{NEW.paused}</Tick>}
+      {SWITCHES.dates && payment === "transfer" && !outcome && record.promisedOn && due?.from === "rules" && <P>{NEW.lateDay}</P>}
+      {SWITCHES.dates && payment === "transfer" && !outcome && <Tick checked={record.paused} onChange={() => change({ paused: !record.paused })}>{NEW.paused}</Tick>}
       <Due label={due?.from === "bank" ? "The bank said you’d hear by" : "You should hear by"} on={outcome ? null : due?.on ?? null} context="Bank’s answer" />
       {warned && <P>{NEW.holidays}</P>}
       {payment === "transfer" && !outcome && <Due label="A decision is due no later than" on={lastBankDate(record)} context="Bank’s last date" />}
@@ -148,14 +150,15 @@ const CHECK_IN_WORDS = {
   shared: { today: NEW.adultStart, week: NEW.adultWeek, month: NEW.adultMonth },
 };
 
-function After({ record, change, today }: MoneyPart) {
+function After(part: MoneyPart) {
+  const { record, change, today } = part;
   const { who, nation } = record;
   return <>
     <P>{APPROVED.tell}</P>
     <P>{APPROVED.low}</P>
     <P>{APPROVED.crisis}</P>
     <Choice legend="Who did it happen to?" options={PEOPLE} words={PEOPLE_WORDS} value={who} onChange={(next) => change({ who: next })} />
-    <OtherPerson record={record} empty={emptyRecord} change={change} />
+    <OtherPerson record={record} empty={emptyRecord} part={part} />
     {who && who !== "me" && <P className={styles.warning}><strong>{APPROVED.lifeAtRisk}</strong></P>}
     {who && <CheckIns ids={CHECK_INS} words={CHECK_IN_WORDS[who]} dateFor={(id) => checkInDate(record, id)} ticked={record.checkIns} today={today }
       onToggle={(id) => change({ checkIns: toggled(record.checkIns, id) })} />}

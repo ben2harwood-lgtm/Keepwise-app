@@ -1,5 +1,6 @@
 // Run with node tests/something-happened/browser.mjs (set PLAYWRIGHT_CHROMIUM_EXECUTABLE if needed). Opens the real
-// path inside the real sign-in gate, without a server, and tries every way a kept record can stay, change or go.
+// path inside the real sign-in gate, without a server, and tries every way a kept record can stay, change or go. This is
+// the full version, with every switch on. What members get first is in browser-opening.mjs.
 import { build } from "esbuild";
 import { chromium } from "playwright-core";
 
@@ -11,6 +12,8 @@ const { outputFiles } = await build({
     import { createRoot } from "react-dom/client";
     import { BrowserGate } from "./components/household/BrowserBoundary";
     import { SomethingHappened } from "./features/something-happened/ui/path";
+    import { SWITCHES } from "./features/something-happened/switches";
+    Object.assign(SWITCHES, { keep: true, people: true, dates: true });
     const check = async () => {
       if (/slow=/.test(document.cookie)) await new Promise((done) => setTimeout(done, 250));
       const who = document.cookie.match(/who=(\\w+)/)?.[1];

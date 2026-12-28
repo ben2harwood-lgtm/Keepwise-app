@@ -1,3 +1,4 @@
+import "./full-version";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { createElement, type ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -381,18 +382,18 @@ describe("wording", () => {
   });
   it("warns about a partner before the bank and before anything is changed, wherever money may be watched", () => {
     const page = text(shown(account, { money: "yes" }));
-    inOrder(page, SHARED.watched, SHARED.device, SHARED.thenBank);
+    inOrder(page, SHARED.watched, SHARED.device, SHARED.landline);
     inOrder(page, SHARED.watched, "Do this next");
-    inOrder(page, SHARED.landline, APPROVED.callBank);
+    inOrder(page, SHARED.watched, SHARED.landline, SHARED.thenBank, APPROVED.callBank);
     inOrder(text(shown(money)), SHARED.urgent, SHARED.stillHappening, "Do this next", APPROVED.stop, SHARED.watched, APPROVED.screen, SHARED.landline, APPROVED.callBank);
     const secure = text(shown(money, { contacts: { bank: called } }));
     inOrder(secure, "Do this next", SHARED.watched, APPROVED.password);
   });
   it("puts the urgent step straight after the answer that calls for it, before the next question or form", () => {
     const at = (html: string, id: string) => text(step(html, id));
-    inOrder(at(shown(picture, { pressure: "yes" }), "picture-what"), SHARED.meeting, "Is any of this happening?", SHARED.police999, SHARED.ni101, SHARED.policeShort, "What kind of picture");
-    inOrder(at(shown(picture, { pressure: "no", kind: "sexual", advice: "yes" }), "picture-what"), "Is any of this true?", SHARED.police999, SHARED.ni101, SHARED.policeShort, "I've told the police");
-    inOrder(at(shown(bullying, { crime: "yes" }), "bullying-crime"), SHARED.meeting, "Is any of this happening?", SHARED.police999, SHARED.ni101, SHARED.policeShort, "I've told the police");
+    inOrder(at(shown(picture, { pressure: "yes" }), "picture-what"), SHARED.meeting, SHARED.ni101, "Is any of this happening?", SHARED.police999, SHARED.policeShort, "What kind of picture");
+    inOrder(at(shown(picture, { pressure: "no", kind: "sexual", advice: "yes" }), "picture-what"), SHARED.ni101, "Is any of this true?", SHARED.police999, SHARED.policeShort, "I've told the police");
+    inOrder(at(shown(bullying, { crime: "yes" }), "bullying-crime"), SHARED.meeting, SHARED.ni101, "Is any of this happening?", SHARED.police999, SHARED.policeShort, "I've told the police");
     inOrder(at(shown(account, { money: "yes" }), "account-money"), "Could the person who got into", SHARED.watched, APPROVED.callBank, "I've called the bank");
     inOrder(at(shown(phone), "phone-money"), SHARED.phoneBank, "Was a physical bank card");
     inOrder(at(shown(phone, { kind: "stolen" }), "phone-report"), SHARED.theft, SHARED.theftLater, "Is it insured?");
@@ -418,7 +419,9 @@ describe("wording", () => {
   it("asks about danger first in both paths about a child, and opens at that question", () => {
     for (const [plan, id] of [[picture, "picture-what"], [bullying, "bullying-crime"]] as const) {
       const html = shown(plan as { empty: object });
-      inOrder(text(html), SHARED.urgent, SHARED.ni101, "Do this next", SHARED.meeting);
+      inOrder(text(html), SHARED.urgent, SHARED.ni101, SHARED.meeting, bullyingWords.BULLYING.hurting, "Do this next");
+      // A child already on their way to meet someone comes before every step, including listening.
+      expect(text(step(html, id))).toContain(SHARED.meeting);
       expect(html).toMatch(new RegExp(`aria-expanded="true" aria-controls="${id}"`));
     }
   });

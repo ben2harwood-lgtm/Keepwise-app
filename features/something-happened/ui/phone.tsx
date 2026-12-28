@@ -23,7 +23,7 @@ function Lock(part: PhonePart) {
   const { record, change } = part;
   return <>
     <Choice legend="Whose phone is it?" options={PEOPLE} words={PHONE_PEOPLE} value={record.who} onChange={(who) => change({ who })} />
-    <OtherPerson record={record} empty={emptyPhone} change={change} />
+    <OtherPerson record={record} empty={emptyPhone} part={part} />
     {(record.who === "child" || record.who === "shared") && <P>{PHONE.child}</P>}
     <P>{PHONE.other}</P>
     <P className={styles.lead}>{COPIED.lock}</P>

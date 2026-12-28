@@ -9,22 +9,32 @@ import { BULLYING_HELP } from "../../../lib/safety/picture-help";
 import { APPROVED, CHECK_IN_TITLES, NEW, REF_WORDS } from "../words";
 import { BULLYING } from "../words-bullying";
 import { PICTURE } from "../words-picture";
+import { OPENING } from "../words-opening";
 import { HOME_LINES, SHARED } from "../words-shared";
+import { SWITCHES } from "../switches";
 import styles from "./path.module.css";
 
 /** What a step is given. It starts again from scratch whenever another copy of the record replaces what the page shows. */
 export type Part<R> = {
   record: R; change: (next: Partial<R>) => void; today: string; typing: (id: string, unsaved: boolean) => void;
+  /** What is half-typed in each contact form, so an answer that hides the form never loses it. */
+  drafts: Map<string, Draft>;
+  /** A different person has been chosen, and the adult hasn't said yet what that means for this plan. */
+  asking?: { fresh: () => void; same: () => void; cancel: () => void } | null;
 };
+export type Draft = { on: string | null; ref: string; editing: boolean };
 
 /** Never 159: the phone in their hand may be the one the scammer controls, so that is a number to read and dial. */
 const NUMBER = /\b(999|101|111|116 123|0\d(?: ?\d){6,9})\b/;
 
-/** Turns every phone number in the words into a link that dials it. The words themselves never change. */
+/**
+ * Turns every phone number in the words into a link that dials it. The words themselves never change. A number the reader
+ * is told not to use ("instead of 101") stays plain text.
+ */
 export function numbers(node: ReactNode): ReactNode {
   return Children.map(node, (child) => {
     if (typeof child === "string") {
-      return child.split(NUMBER).map((part, index) => index % 2
+      return child.split(NUMBER).map((part, index, parts) => index % 2 && !parts[index - 1].endsWith("instead of ")
         ? <a key={index} className={styles.tel} href={`tel:${part.replace(/ /g, "")}`}>{part}</a> : part);
     }
     if (!isValidElement(child) || child.type !== "strong") return child;
@@ -61,20 +71,23 @@ export function Tick({ checked, disabled, onChange, children }: {
 }
 
 /** A date and, where someone gives one, a reference. Saved values can be changed, so a mistyped one never sticks. */
-export function ContactForm<C extends string>({ id, words, reference = true, min, max: latest, part }: {
+export function ContactForm<C extends string>({ id, words, reference = true, min, max: latest, draft = id, part }: {
+  /** Names what is half-typed here. Null forgets it whenever the form goes. */
+  draft?: string | null;
   id: C; words: { save: string; saved: string }; reference?: boolean;
   /** The day of the contact this one follows, so its dates can't run backwards. */
   min?: string;
   /** The day of the contact that followed this one. */
   max?: string; part: Part<{ contacts: Partial<Record<C, Contact>> }>;
 }) {
-  const { record, change, today, typing } = part;
+  const { record, change, today, typing, drafts } = part;
   const saved: Contact | undefined = record.contacts[id];
-  const [editing, setEditing] = useState(false);
+  const [before] = useState(() => draft === null ? undefined : drafts.get(draft));
+  const [editing, setEditing] = useState(before?.editing ?? false);
   // Today is only known in the browser, so the field follows it until the adult picks a date.
-  const [picked, setOn] = useState<string | null>(saved?.on ?? null);
+  const [picked, setOn] = useState<string | null>(before ? before.on : saved?.on ?? null);
   const on = picked ?? today;
-  const [ref, setRef] = useState(saved?.ref ?? "");
+  const [ref, setRef] = useState(before?.ref ?? saved?.ref ?? "");
   const [error, setError] = useState("");
   const errorId = useId();
   const max = latest && latest < today ? latest : today;
@@ -91,6 +104,11 @@ export function ContactForm<C extends string>({ id, words, reference = true, min
     typing(id, unsaved);
     return () => typing(id, false);
   }, [id, unsaved, typing]);
+
+  useEffect(() => {
+    if (draft === null) return;
+    if (unsaved) drafts.set(draft, { on: picked, ref, editing }); else drafts.delete(draft);
+  }, [draft, drafts, unsaved, picked, ref, editing]);
 
   if (saved && !editing) return <div className={styles.saved}>
     <P><strong>{words.saved}</strong> {longDay(saved.on)}
@@ -185,6 +203,8 @@ export function CheckIns<T extends CheckIn>({ ids, words, dateFor, ticked, today
   const days = ids.map((id) => {
     const on = dateFor(id);
     const later = id !== "today";
+    // No day is worked out, so there is nothing to tick yet: only what to do then.
+    if (later && !SWITCHES.dates) return <P key={id}><strong>{CHECK_IN_TITLES[id]}</strong><br />{words[id]}</P>;
     const done = ticked.includes(id);
     return <div key={id} className={styles.checkIn}>
       <Tick checked={done} disabled={later && (!on || today < on) && !done} onChange={() => onToggle(id)}>
@@ -201,12 +221,13 @@ function Call({ number }: { number: "999" | "101" }) {
 }
 
 /** The one place that offers a police call: when to ring 999, then everything else, each beside its own button. */
-export function Police({ first = SHARED.police999, children }: { first?: string; children: ReactNode }) {
+export function Police({ first = SHARED.police999, ni = true, children }: { first?: string; ni?: boolean; children: ReactNode }) {
   return <>
     <P className={styles.lead}>{first}</P>
     <Call number="999" />
+    {/* Before the first 101, unless the step has already said it. */}
+    {ni && <P>{SHARED.ni101}</P>}
     {children}
-    <P>{SHARED.ni101}</P>
     <Call number="101" />
   </>;
 }
@@ -216,8 +237,14 @@ export function DontPay({ line }: { line: string }) {
   return <P className={styles.warning}>{line} <a href="/emergency#child-threatened">{BULLYING_HELP.BLACKMAIL.link}</a></P>;
 }
 
-/** Beside the question about who it happened to, once another person's plan has been set aside. */
-export function OtherPerson<R extends Parameters<typeof bringBack>[0]>({ record, empty, change }: { record: R; empty: R; change: (next: Partial<R>) => void }) {
+/** Beside the question about who it happened to, once another person has been chosen. */
+export function OtherPerson<R extends Parameters<typeof bringBack>[0]>({ record, empty, part: { change, asking } }: { record: R; empty: R; part: Part<R> }) {
+  if (asking) return <div className={`${styles.warning} ${styles.ask}`} role="status">
+    <P>{OPENING.otherPerson}</P>
+    <button type="button" className="button button-primary" onClick={asking.fresh}>{OPENING.newPlan}</button>
+    <button type="button" className="button button-secondary" onClick={asking.same}>{OPENING.samePerson}</button>
+    <button type="button" className="button button-secondary" onClick={asking.cancel}>{OPENING.cancel}</button>
+  </div>;
   if (!record.before.length) return null;
   const back = bringBack(record, empty);
   return <div className={styles.warning}>
@@ -268,8 +295,8 @@ export function Watched() {
 /** Who to tell at school. Staff first, then a child who may be unsafe, and only then the everyday route. */
 export function SchoolHelp({ sexual = false }: { sexual?: boolean }) {
   return <>
-    <P className={styles.warning}>{sexual ? SHARED.staffPicture : SHARED.staff}</P>
     <P>{SHARED.ni101}</P>
+    <P className={styles.warning}>{sexual ? SHARED.staffPicture : SHARED.staff}</P>
     <P>{SHARED.frightened}</P>
     <h4>If a child may be unsafe</h4>
     <P>{SHARED.policeFirst}</P>

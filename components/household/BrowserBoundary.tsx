@@ -6,6 +6,7 @@ import { SignOutState, StillSignedIn, saysStillSignedIn, type SignOut } from "./
 import { CheckedAdult } from "./AdultPage";
 import { answersPress, ASK_MS, beginLeaving, CHECK_MS, beginSignOut, beginSignOutEverywhere, inTime, lockBrowser, openBrowser, OWNER_KEY, PENDING_KEY, PENDING_MS, signedOutHere, signOutAnswered, signOutClears, signOutFailed, type CheckSession, type Choice } from "../../lib/household/browser-privacy";
 import { serverTimeKnown, trustServerTime } from "../../lib/household/server-day";
+import { SWITCHES } from "../../features/something-happened/switches";
 import { watchSession } from "../../lib/household/session-watch";
 import type { GateWords } from "../../lib/household/gate-words";
 
@@ -29,6 +30,8 @@ type Props = { children: React.ReactNode; checkAction: CheckSession; words?: Gat
  * it waits for the next sign-in.
  */
 async function dropOldRecord() {
+  // Nothing is kept in the opening version, so there is nothing to clean up.
+  if (!SWITCHES.keep) return;
   try {
     // Loaded for everyone, because asking for it only when a record exists would show our server that one does.
     const { exclusive, sweepRecords } = await import("../../features/something-happened/browser");

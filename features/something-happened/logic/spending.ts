@@ -1,7 +1,8 @@
 import { boolean, nullable, oneOf, readRecord, uniqueTextList, validDay } from "../../../contracts/primitives";
 import { LOOK_BACK } from "./account";
 import { addDays } from "./days";
-import { CHECK_INS, checkInOn, validContact, type CheckIn, type Contact, type Next } from "./shared";
+import { SWITCHES } from "../switches";
+import { CHECK_INS, checkInOn, toTick, validContact, type CheckIn, type Contact, type Next } from "./shared";
 
 /** A child has spent money in a game or app without asking. Never keeps the game, the amount or the card. */
 export const STOP = ["card", "approval"] as const;
@@ -67,7 +68,7 @@ export function parseSpending(value: unknown): SpendingRecord | null {
 export const SPENDING_STEPS = ["stop", "refund", "answer", "child", "after"] as const;
 export type SpendingStep = (typeof SPENDING_STEPS)[number];
 export type SpendingNextId =
-  | "stop" | "shop" | "refund" | "child" | "wait-answer" | "chase-answer" | "wait-refund" | "chase-refund" | "ask-refund" | "again" | "decide" | "check-in" | "finished";
+  | "stop" | "shop" | "refund" | "child" | "look-answer" | "wait-answer" | "chase-answer" | "wait-refund" | "chase-refund" | "ask-refund" | "again" | "decide" | "check-in" | "finished";
 export type SpendingNext = Next<SpendingNextId, SpendingStep>;
 
 /** Apple says 24 to 48 hours for an update, and Google up to four days. The others publish nothing we could check. */
@@ -77,6 +78,7 @@ export function answerDate(record: SpendingRecord): { on: string; from: "shop" |
   const asked = latest(record);
   if (!asked || record.outcome || record.settled) return null;
   if (record.answerOn) return { on: record.answerOn, from: "shop" };
+  if (!SWITCHES.dates) return null;
   const days = record.contacts.again ? undefined : record.askedShop ? DAYS[record.askedShop] : undefined;
   return { on: addDays(asked.on, days ?? OUR_DAYS), from: days ? "published" : "us" };
 }
@@ -90,13 +92,14 @@ function moneyNext(record: SpendingRecord, today: string): SpendingNext | null {
   if (outcome === "agreed") return arrivesOn ? at(today > arrivesOn ? "chase-refund" : "wait-refund", "answer", arrivesOn) : at("ask-refund", "answer");
   if (outcome) return at(contacts.again ? "decide" : "again", "answer");
   const answer = answerDate(record);
-  return answer && at(today > answer.on ? "chase-answer" : "wait-answer", "answer", answer.on);
+  if (!answer) return at("look-answer", "answer");
+  return at(today > answer.on ? "chase-answer" : "wait-answer", "answer", answer.on);
 }
 
 export function nextSpending(record: SpendingRecord, today: string): SpendingNext {
   const money = moneyNext(record, today);
-  const waits = money?.id === "wait-answer" || money?.id === "wait-refund";
-  const id = LOOK_BACK.find((each) => !record.checkIns.includes(each));
+  const waits = money?.id === "look-answer" || money?.id === "wait-answer" || money?.id === "wait-refund";
+  const id = toTick(LOOK_BACK).find((each) => !record.checkIns.includes(each));
   const checkIn: SpendingNext | null = id ? { id: "check-in", step: "after", on: checkInOn(record.startedOn, id) } : null;
   const now: SpendingNext[] = [];
   if (record.stop.length < STOP.length) now.push({ id: "stop", step: "stop", on: null });
@@ -118,7 +121,7 @@ export function spendingDone(record: SpendingRecord, step: SpendingStep): boolea
     case "refund": return record.contacts.refund !== undefined || record.settled;
     case "answer": return record.outcome === "all" || record.settled;
     case "child": return record.talk.length === TALK.length;
-    case "after": return LOOK_BACK.every((id) => record.checkIns.includes(id));
+    case "after": return toTick(LOOK_BACK).length > 0 && LOOK_BACK.every((id) => record.checkIns.includes(id));
   }
 }
 

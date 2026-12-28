@@ -19,7 +19,7 @@ export const PICTURE_COPIED = {
 
 /** New wording, not yet read by Ben. */
 export const PICTURE = {
-  assess: "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. Once any urgent calls are made, answer every question in step 2. Don't open the picture to check.",
+  assess: "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. Once any urgent calls are made, answer every question in step 2. Don't open the picture to check.",
   noSend: "Don't send anyone the picture or video.",
   sayNo: "You can still call 101 for advice.",
   paused: "This only pauses asking for it to be taken down. It doesn't change anything about keeping your child from harm.",
@@ -36,7 +36,7 @@ export const PICTURE = {
   yourReport: "Your child doesn't have to make that report. Tell them what you're doing and why.",
   ask: "Don't contact anyone you suspect of abuse, threats or bullying. If another pupil is involved, leave contact with them or their family to the school.",
   ourReview: "The school hasn't given a day, so we've suggested a week after you told them. Ask the school for its own day.",
-  again: "If it appears in a new post, report that post in the app. Don't search for it yourself. When you've reported it, change the date above and choose “We don't know yet”.",
+  again: "If it's posted again, don't search for it or open it. Report the post in the app if you can without opening it. Otherwise report the account. Once reported, change the date above and choose “We don't know yet”.",
   againRemove: "Your child can tell Report Remove about the new place.",
   unsafeFirst: "Answer every question in step 2 before you finish this part.",
   bullying: "Is the school not doing enough? How to complain",
@@ -79,18 +79,20 @@ export const PICTURE_STEP_WORDS: Record<PictureStep, { title: string; done: stri
 };
 
 export const PICTURE_NEXT: Record<PictureNextId, { title: string; text: string }> = {
-  child: { title: "Stay with your child", text: "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. Otherwise take a few minutes to listen." },
+  child: { title: "Stay with your child", text: "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. If it isn't an emergency, take a few minutes to listen." },
   what: { title: "Say what's happened", text: "Answer the questions in step 2, so we show you the right people to tell. Don't open the picture to check." },
   police: { title: "Tell the police", text: "Do this now. Don't wait for the school." },
   "police-again": { title: "Does your last police call cover this?", text: "Say in step 2 whether the police know about everything that's happening now. If they don't, or you're not sure, call them now: 999 in an emergency, or 101 if it isn't one." },
   "school-knows": { title: "Does the school know about this?", text: "Say in step 4 whether the school knows about everything that's happening now. Don't tell anyone who may be involved." },
   remove: { title: "Ask for it to be taken down", text: "Start with your child beside you." },
+  "look-removal": { title: "Give it time to come down", text: "Look for a reply in about three days. Don't search for the picture yourself. Then say what you know in step 3." },
   "check-removal": { title: "Check whether it's down", text: "Ask your child to look for a reply. Don't search for the picture yourself. Then say what you know in step 3. If there's no way to tell, tick the box there that pauses it." },
   "still-up": { title: "Report it again", text: "Step 3 shows how. If you've done what you can, tick the box there that pauses it." },
   "school-who": { title: "Is anyone from school involved?", text: "Your answer sets the next steps." },
   school: { title: "Tell the school", text: "Step 4 shows who to tell, and what to do if your child says no or may be unsafe." },
   "school-later": { title: "Ask again about telling the school", text: "See how your child feels about it now. Then change your answer in step 4, or tick that part as finished." },
   "wait-removal": { title: "Give it time to come down", text: "Look for a reply on the day below." },
+  "ask-school": { title: "Agree a day with the school", text: `${WORSE} Otherwise, ask the school which day it will look at this again, and put it in step 4. If it doesn't give one, go back to it after a week.` },
   "wait-school": { title: "Give the school until this day", text: `${WORSE} Tell the school about anything else new.` },
   "review-school": { title: "Go back to the school", text: "Ask what's been done. Then tick that part as finished in step 4, or put in the next day you agree." },
   "check-in": { title: "Check in with your child", text: "See step 5 for what to say." },

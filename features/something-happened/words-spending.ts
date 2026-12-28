@@ -91,6 +91,7 @@ export const SPENDING_NEXT: Record<SpendingNextId, { title: string; text: string
   shop: { title: "Find where it was bought", text: "It's often the app shop or console, not the game. Your answer shows how to ask." },
   refund: { title: "Ask for the money back", text: "Step 2 shows where." },
   child: { title: "Talk with your child", text: "A calm talk works better than a long ban." },
+  "look-answer": { title: "Look for an answer", text: "If the shop gives you a day, put it in step 3. If you haven't heard in about a week, ask again." },
   "wait-answer": { title: "Wait for an answer", text: "Look for a reply on the day below." },
   "chase-answer": { title: "Ask what's happening", text: "The day below has passed. Check your email, then ask. Put the answer, or a new day, in step 3." },
   "wait-refund": { title: "Check the refund has arrived", text: "They've agreed to pay it back. Change your answer in step 3 when the money is there." },

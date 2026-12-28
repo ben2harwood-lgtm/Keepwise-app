@@ -1,4 +1,5 @@
 import { readRecord, validDay } from "../../../contracts/primitives";
+import { SWITCHES } from "../switches";
 import { addDays } from "./days";
 
 /** What every path shares: a dated contact with an optional reference, a few fixed choices, and check-ins. */
@@ -14,9 +15,14 @@ export type CheckIn = (typeof CHECK_INS)[number];
 export type Next<Id extends string, Step extends string> = { id: Id; step: Step; on: string | null; then?: Next<Id, Step>[] };
 
 export function checkInOn(start: string | null | undefined, id: CheckIn): string | null {
-  if (!start) return null;
+  if (!start || !SWITCHES.dates) return null;
   return id === "today" ? start : addDays(start, id === "week" ? 7 : 30);
 }
+
+/** The check-ins to tick. With no dates worked out, the later ones are only words to read, so nothing waits for them. */
+export const toTick = <T extends CheckIn>(ids: readonly T[]): readonly T[] => SWITCHES.dates ? ids : ids.filter((id) => id === "today");
+/** Whether a check-in is for now. Without dates, only today's is ever asked for. */
+export const dueNow = (on: string | null, today: string) => on === null ? !SWITCHES.dates : on <= today;
 
 export const MAX_REF = 40;
 
@@ -27,13 +33,15 @@ export const MAX_REF = 40;
 function looksLikeCard(value: string): boolean {
   if (/\d{20}/.test(value)) return true;
   return (value.match(/\d(?:[ ./-]*\d)+/g) ?? []).some((run) => {
-    // More digits than a card has: one may be at either end of them.
+    // A card may sit anywhere among more digits than it has.
     const digits = run.replace(/\D/g, "");
-    if (digits.length > 16 && [digits.slice(0, 16), digits.slice(0, 15), digits.slice(-16), digits.slice(-15)].some(isCard)) return true;
+    if ([...digits].some((_, from) => [15, 16].some((length) => digits.length > length && startsLikeCard(digits.slice(from, from + length))))) return true;
     const parts = run.split(/\D+/);
     return parts.some((_, from) => parts.some((__, to) => to >= from && isCard(parts.slice(from, to + 1).join(""))));
   });
 }
+/** Fifteen digits for American Express, sixteen for the others. Stricter than a number on its own, so few real references are refused. */
+const startsLikeCard = (digits: string) => /^(3[47]\d{13}|(4\d|5[1-5]|2[2-7]|6\d)\d{14})$/.test(digits) && isCard(digits);
 function isCard(digits: string): boolean {
   if (!/^[2-6]\d{12,18}$/.test(digits)) return false;
   const sum = [...digits].reverse().reduce((total, digit, index) => {
@@ -66,8 +74,10 @@ export function validContact(value: unknown): boolean {
   return contact !== null;
 }
 
-/** Earlier contacts, oldest first. More than anyone would make by hand, so a full list only drops one nobody needs. */
+/** Earlier contacts, oldest first. Only a kept list has a limit: a page that keeps nothing never drops one. */
 export const MAX_EARLIER = 12;
+export const addEarlier = <T extends Contact>(list: readonly T[], contact: T): T[] =>
+  [...list, contact].slice(SWITCHES.keep ? -MAX_EARLIER : 0);
 export const validEarlier = (value: unknown, valid: (item: unknown) => boolean = validContact): boolean =>
   Array.isArray(value) && value.length <= MAX_EARLIER && value.every(valid);
 
@@ -76,24 +86,25 @@ export type Covered = "yes" | "no" | null;
 type Policed = { contacts: { police?: Contact }; covered: Covered; earlierPolice: Contact[] };
 
 /**
- * An earlier call may say nothing about something new, and only the adult knows. A call just recorded covers it. A new
- * reason to call asks, and "no" sets the last call aside, with its reference, so the next one is a call of its own.
+ * An earlier call may say nothing about something new, and only the adult knows. A call just recorded covers it. Any new
+ * danger (`worse`) asks, even if there was already a reason to call, and "no" sets the last call aside, with its reference, so the next one is a call of its own.
  * Correcting the day or reference of a call already here answers nothing, so the question stands.
  */
-export function policeChanged<R extends Policed>(record: R, merged: R, calls: (record: R) => boolean): R {
+export function policeChanged<R extends Policed>(record: R, merged: R, worse: (record: R, merged: R) => boolean): R {
   const { police, ...contacts } = merged.contacts;
   const next = { ...merged };
   if (!police) next.covered = null;
   else if (!record.contacts.police) next.covered = "yes";
-  else if (next.covered === "no") Object.assign(next, { contacts, covered: null, earlierPolice: [...next.earlierPolice, police].slice(-MAX_EARLIER) });
-  else if (calls(next) && !calls(record)) next.covered = null;
+  else if (next.covered === "no") Object.assign(next, { contacts, covered: null, earlierPolice: addEarlier(next.earlierPolice, police) });
+  else if (worse(record, next)) next.covered = null;
   return next;
 }
 
 /** A plan that belongs to one person. `before` holds the plans of anyone else chosen first, one each, with none of their own. */
 type Personal = { who: Person | null; contacts: Partial<Record<string, Contact>>; before: Personal[] };
 
-const untouched = <R extends Personal>(record: R, empty: R) =>
+/** Nothing but who it is about has been answered. */
+export const untouched = <R extends Personal>(record: R, empty: R) =>
   JSON.stringify({ ...record, who: null, startedOn: null, before: [] }) === JSON.stringify(empty);
 
 /**
@@ -102,6 +113,7 @@ const untouched = <R extends Personal>(record: R, empty: R) =>
  */
 export function forPerson<R extends Personal>(record: R, who: Person | null, empty: R): R | null {
   if (!record.who || !who || who === record.who) return null;
+  if (!SWITCHES.people) return { ...empty, who };
   const before = (record.before as R[]).filter((plan) => plan.who !== who);
   const theirs = (record.before as R[]).find((plan) => plan.who === who) ?? { ...empty, who };
   return { ...theirs, before: untouched(record, empty) ? before : [...before, { ...record, before: [] }] };

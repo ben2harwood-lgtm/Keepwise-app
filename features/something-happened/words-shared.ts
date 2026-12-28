@@ -7,7 +7,7 @@ import { urgentLine } from "../../lib/safety/line-fixes";
  */
 export const SHARED = {
   urgent: urgentLine(),
-  police999: "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened.",
+  police999: "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened.",
   police101: "If it isn't an emergency, call the police on 101 now.",
   lockAlert: "Looking for or locking the phone could alert them too.",
   watched: "Could someone who hurts or controls you be watching this device or your accounts? If you're afraid of them, don't change anything yet. Use a device they can't check and get domestic abuse advice first.",
@@ -25,12 +25,12 @@ export const SHARED = {
   worse: "If there are threats, violence or anything that makes you suspect abuse, don't wait for the school or for a reply.",
   /** The short form, only where the two sentences above are on the same screen. */
   policeShort: "If you suspect abuse, blackmail or sexual pressure, call the police now: 999 in an emergency, or 101 if it isn't one. Don't wait for the school.",
-  policeFirst: "If you suspect abuse, blackmail or sexual pressure, call the police. Don't wait for the school. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now.",
+  policeFirst: "If you suspect abuse, blackmail or sexual pressure, call the police. Don't wait for the school. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now.",
   otherWorry: "If a child may be unsafe for another reason and it can't wait, contact the police or children's social services where the child lives. In Northern Ireland, contact the Gateway team at the child's Health and Social Care Trust during office hours. For urgent social work help at other times, call the Regional Emergency Social Work Service on 0800 197 9995.",
   tellLead: "If any child may be unsafe, tell the school's safeguarding or child-protection lead today as well, even if your child says no. If that lead may be involved, don't contact them. Ask the police or children's social services who to tell at school instead. Explain who you're telling and why.",
   askChild: "If nobody is at risk, talk to your child first about telling the school.",
   closed: "If nobody is at risk, your child agrees and the school is closed, email now and follow it up on the first day back.",
-  staff: "If someone who works at the school may be involved, don't speak to that person about it. If you suspect abuse, there are threats, a child may be unsafe, or there may be a nude or sexual picture of a child, call the police first. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now. If none of that applies, tell the head teacher, unless they may be involved. If they may be involved, follow the school's published procedure for reporting concerns about the head teacher. In Scotland, you can also contact your council's education department.",
+  staff: "If someone who works at the school may be involved, don't speak to that person about it. If you suspect abuse, there are threats, a child may be unsafe, or there may be a nude or sexual picture of a child, call the police first. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now. If none of that applies, tell the head teacher, unless they may be involved. If they may be involved, follow the school's published procedure for reporting concerns about the head teacher. In Scotland, you can also contact your council's education department.",
   staffPicture: "If someone who works at the school may be involved, don't tell the school first. Call the police now: 999 in an emergency, or 101 if it isn't one.",
   frightened: "If your child is frightened of someone at home or school, find another trusted adult together. Don't tell the person they fear.",
   schoolTells: "Explain that the school may tell the police or social services. In Northern Ireland, the school must seek safeguarding advice if an online incident involves sharing nude or semi-nude pictures, exploitation, coercion or abuse.",
@@ -41,7 +41,7 @@ export const SHARED = {
   threats: "Is someone threatening you or your child, or pushing for money, pictures or anything else?",
   threatsLink: "Get help with threats and blackmail now.",
   threatsMoney: "If money has already gone, also contact your bank or payment provider as soon as you can do that without risk.",
-  beforeCeop: "If you suspect online child sexual abuse or grooming, call the police. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now.",
+  beforeCeop: "If you suspect online child sexual abuse or grooming, call the police. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now.",
   ceop: "For suspected online child sexual abuse or grooming, you can also report to",
   notTwice: "If you've already told the police or children's social services, you don't need to tell CEOP as well.",
   reportRemove: "(Childline + Internet Watch Foundation) can help under-18s remove a sexual image or video of themselves that is online.",
@@ -67,7 +67,7 @@ export const SHARED = {
   landline: "Hang up. Use a different phone line if you can. If you call your bank on the landline they rang, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes after hanging up, because the scammer may still be connected.",
   vulnerable: "Tell your bank if your circumstances made you vulnerable. For eligible UK bank transfers through Faster Payments or CHAPS, if that made it significantly harder to protect yourself from this scam when you paid, your bank can't deduct any excess (up to £100) or refuse your claim for gross negligence.",
   ni101: "In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
-  night: "If a child may be unsafe, don't wait for a helpline to open. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now, or contact children's social services where the child lives. In Northern Ireland, that's the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times.",
+  night: "If a child may be unsafe, don't wait for a helpline to open. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now, or contact children's social services where the child lives. In Northern Ireland, that's the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times.",
 } as const;
 
 /** The answers to choose from, on the same list. */

@@ -1,6 +1,7 @@
 import { addMonths, addWorkingDays } from "./days";
 import { KEEP, SECURE, type PathRecord } from "./record";
-import { CHECK_INS, checkInOn, type Next as NextStep } from "./shared";
+import { SWITCHES } from "../switches";
+import { CHECK_INS, checkInOn, dueNow, toTick, type Next as NextStep } from "./shared";
 
 export const STEPS = ["bank", "secure", "keep", "report", "chase", "after"] as const;
 export type StepId = (typeof STEPS)[number];
@@ -28,7 +29,7 @@ export function bankDate(record: PathRecord): { on: string; from: "bank" | "rule
   const { payment, promisedOn } = record;
   const claim = record.contacts.bank;
   if (!claim) return null;
-  if (payment !== "transfer") return promisedOn ? { on: promisedOn, from: "bank" } : null;
+  if (payment !== "transfer" || !SWITCHES.dates) return promisedOn ? { on: promisedOn, from: "bank" } : null;
   const usual = addWorkingDays(claim.on, LIMITS.transfer), last = lastBankDate(record);
   if (!usual || !last) return null;
   if (promisedOn && promisedOn <= (record.paused ? last : usual)) return { on: promisedOn, from: "bank" };
@@ -38,11 +39,11 @@ export function bankDate(record: PathRecord): { on: string; from: "bank" | "rule
 /** The outside limit for a bank transfer claim, even if the bank paused to ask questions. */
 export function lastBankDate(record: PathRecord): string | null {
   const claim = record.contacts.bank;
-  return claim && record.payment === "transfer" ? addWorkingDays(claim.on, LIMITS.transferLast) : null;
+  return SWITCHES.dates && claim && record.payment === "transfer" ? addWorkingDays(claim.on, LIMITS.transferLast) : null;
 }
 
 export function ombudsmanDate(record: PathRecord): string | null {
-  return record.finalOn ? addMonths(record.finalOn, LIMITS.ombudsmanMonths) : null;
+  return SWITCHES.dates && record.finalOn ? addMonths(record.finalOn, LIMITS.ombudsmanMonths) : null;
 }
 
 /** The adult can complain: about the bank's answer, or the wait for one if its date has passed or it never gave a date. */
@@ -72,7 +73,7 @@ function claimNext(record: PathRecord, today: string): Next | null {
   const last = lastBankDate(record);
   if (last && today > last) return chase("claim-late", last);
   // Outside the years we hold holidays for. No date is better than a wrong one, but it's never left waiting.
-  if (payment === "transfer" && !last) return chase("claim-undated");
+  if (SWITCHES.dates && payment === "transfer" && !last) return chase("claim-undated");
   // A complaint about the wait takes the place of chasing the usual day. The outside limit still stands.
   if (contacts.complaint) return last ? chase("wait-claim", last) : null;
   const due = bankDate(record);
@@ -88,6 +89,7 @@ function complaintNext(record: PathRecord, today: string): Next | null {
   if (!contacts.complaint) return null;
   if (contacts.ombudsman) return chase("wait-ombudsman");
   const last = ombudsmanDate(record);
+  if (record.finalOn && !last) return chase("ombudsman");
   if (last) return chase(today > last ? "ombudsman-late" : "ombudsman", last);
   return replyOn ? chase(today > replyOn ? "chase-complaint" : "wait-complaint", replyOn) : chase("ask-complaint");
 }
@@ -109,9 +111,9 @@ export function nextAction(record: PathRecord, today: string): Next {
   const pressing = money.filter(({ id }) => PRESSING.includes(id));
   // Whatever else is open stays in sight beside whatever comes first. How the money was paid sets the bank's deadline, so that is never hidden.
   const others = money.filter(({ id, on }) => !PRESSING.includes(id) && (on !== null || !WAITING.includes(id)));
-  const checkIn = CHECK_INS.find((id) => !record.checkIns.includes(id));
+  const checkIn = toTick(CHECK_INS).find((id) => !record.checkIns.includes(id));
   const check: Next | null = checkIn ? { id: "check-in", step: "after", on: checkInDate(record, checkIn) } : null;
-  const checkDue = check !== null && check.on !== null && check.on <= today;
+  const checkDue = check !== null && dueNow(check.on, today);
   const due = checkDue ? [check] : [];
   // A scammer may still have a way in, so this comes even before a passed date. The date is shown beside it.
   if (record.secure.length < SECURE.length) return lead({ id: "secure", step: "secure", on: null }, ...pressing, ...report, ...others, ...due);
@@ -132,7 +134,7 @@ export function stepDone(record: PathRecord, step: StepId): boolean {
     case "keep": return record.keep.length === KEEP.length;
     case "report": return record.contacts.report !== undefined || record.noReport;
     case "chase": return record.outcome === "refunded" || record.settled || record.noBank;
-    case "after": return record.checkIns.length === CHECK_INS.length;
+    case "after": return toTick(CHECK_INS).every((id) => record.checkIns.includes(id));
   }
 }
 
