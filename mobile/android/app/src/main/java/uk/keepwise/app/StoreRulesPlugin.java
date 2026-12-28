@@ -393,6 +393,10 @@ public class StoreRulesPlugin extends Plugin {
         }
         leavingBlocked = false;
         siteWait++;
+        if (forgetHistoryAtHome && url != null && url.startsWith(local("index.html"))) {
+            forgetHistoryAtHome = false;
+            view().clearHistory();
+        }
         if (widgetPageArrived(url)) return;
         if (!coveredUntilDrawn || widgetPage != null) return;
         // The locked page itself redrawing: still covered.
@@ -449,6 +453,14 @@ public class StoreRulesPlugin extends Plugin {
     /** J01-12, J01-13: the generation moves on; every file ticket and running print or PDF drawing is dropped. */
     void moved() {
         tickets.bump();
+    }
+
+    // PR 418 review: Home opened with the site-unreachable or offline note is a fresh start. Once it is drawn, the
+    // history behind it (the page that failed) is forgotten, so Back never returns to it and to the note again.
+    private boolean forgetHistoryAtHome;
+
+    void homeNoteRequested(String note) {
+        forgetHistoryAtHome = "site-unreachable".equals(note) || "offline-share".equals(note);
     }
 
     /** N6: any history change (a commit, or a #fragment-only change such as a widget tap) ends the wait. */

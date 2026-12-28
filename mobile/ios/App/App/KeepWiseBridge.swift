@@ -34,6 +34,9 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     /// Written by scripts/configure.mjs: true only once /library/check is live on the release site.
     var checkerLive: Bool { (Bundle.main.object(forInfoDictionaryKey: "KWCheckerLive") as? Bool) ?? false }
 
+    /// The share extension's wake-up: only the exact link, and only while the checker is live (KeepWiseLink).
+    func allowsWake(_ url: URL) -> Bool { KeepWiseLink.route(url, checkerLive: checkerLive) == .wake }
+
     override func capacitorDidLoad() {
         super.capacitorDidLoad()
         bridge?.registerPluginInstance(rules)
@@ -48,7 +51,9 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     /// N5: a widget tap (keepwise://widget/<name>). True if it was one. Opens its fixed bundled page now, or as soon
     /// as the web view is ready (a tap can launch the app).
     static func openWidget(_ url: URL) -> Bool {
-        guard let widget = WidgetData.widget(from: url), let page = WidgetData.page(widget) else { return false }
+        guard case .widget(let widget)? = KeepWiseLink.route(url, checkerLive: false), let page = WidgetData.page(widget) else {
+            return false
+        }
         pendingWidgetPage = page
         current?.openPendingWidget()
         return true
@@ -309,9 +314,28 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         var parts = URLComponents(url: home.appendingPathComponent("index.html"), resolvingAgainstBaseURL: false)
         parts?.fragment = note
         guard let target = parts?.url else { return }
+        rules.homeNoteRequested(note)
         // A lock screen queued on return (App.swift resumes before this) must not overwrite the note.
         rules.supersedeQueuedLock()
         webView.load(URLRequest(url: target))
+    }
+}
+
+/// What a keepwise:// link may do. The scheme is registered in every build because Home Screen widget taps use it:
+/// those open one of three fixed bundled pages (contact, checkin, codeword). The share extension's wake-up works only
+/// while the checker is live. Every other keepwise:// link is ignored. Not a keepwise:// link: nil. Unit-tested.
+enum KeepWiseLink: Equatable {
+    case widget(String)
+    case wake
+    case ignore
+
+    static func route(_ url: URL, checkerLive: Bool) -> KeepWiseLink? {
+        guard url.scheme?.lowercased() == "keepwise" else { return nil }
+        if let widget = WidgetData.widget(from: url) { return .widget(widget) }
+        switch SharedInbox.isWakeURL(url) {
+        case true where checkerLive: return .wake
+        default: return .ignore
+        }
     }
 }
 
@@ -733,6 +757,14 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
     private var lastAccountPages = LastAccountPages<WKBackForwardListItem> { [$0.url, $0.initialURL] }
     /// Q02: checks every 30 seconds, while unlocked, for five minutes in front with no touch.
     private var idleTimer: Timer?
+    // PR 418 review: Home opened with the site-unreachable or offline note is a fresh start. WKWebView can't forget
+    // history, so on that Home entry swipe-back is off: it would return to the page that failed, then the note again.
+    private var homeNoteLoading = false
+    private weak var freshHome: WKBackForwardListItem?
+
+    func homeNoteRequested(_ note: String) {
+        homeNoteLoading = note == SiteUnreachable.note || note == "offline-share"
+    }
 
     private var available: Bool {
         var error: NSError?
@@ -914,10 +946,15 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
             return
         }
         if finished { lastPage = view.backForwardList.currentItem }
+        if finished, homeNoteLoading, bundled(view.url, "index.html") {
+            homeNoteLoading = false
+            freshHome = view.backForwardList.currentItem
+        }
         // A swipe can show a cached snapshot before its navigation is checked.
         let history = view.backForwardList
         let around = history.backList + history.forwardList
-        view.allowsBackForwardNavigationGestures = !lastAccountPages.anyIn(around) && (session.unlocked ||
+        let onFreshHome = freshHome != nil && history.currentItem === freshHome
+        view.allowsBackForwardNavigationGestures = !onFreshHome && !lastAccountPages.anyIn(around) && (session.unlocked ||
             !around.contains { HouseholdLock.requiresUnlock($0.url) } || !enabled)
         view.isHidden = covered
     }

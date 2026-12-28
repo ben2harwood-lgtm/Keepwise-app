@@ -4,7 +4,8 @@
 // Writes www/site.js (read by the home screen) and the allowed hosts in capacitor.config.json.
 // Store builds always use https://keepwise.uk. Test builds may use the preview site.
 // --checker-live: shared messages and screenshots open the scam checker (/library/check). Only pass it once that page
-// is live on the site the build points at. OFF omits both share entries and the iOS wake-up scheme.
+// is live on the site the build points at. OFF omits both share entries. The iOS keepwise:// scheme is registered in
+// every build (Home Screen widget taps use it); the app refuses its wake-up route while the checker is off.
 // --plan-offline: the home's Plan tab stays a link with no connection, so the household plan the site keeps for
 // offline use can open (A4). Only pass it once the site the build points at has KEEPWISE_APP_OFFLINE=1.
 import { accountPathAllowed } from "../../lib/account-release.mjs";
@@ -61,7 +62,7 @@ export function configure(site = PRODUCTION, { checkerLive = false, planOffline 
   const next = pattern.test(plist) ? plist.replace(pattern, bound) : plist.replace(/<dict>\n/, `<dict>\n\t${bound}\n`);
   const withSite = next.replace(/(<key>KWSite<\/key>\s*<string>)[^<]*(<\/string>)/, `$1${origin}$2`);
   const live = (text) => text.replace(/(<key>KWCheckerLive<\/key>\s*)<(true|false)\/>/, `$1<${checkerLive}/>`);
-  writeFileSync(plistPath, shareEntry(live(withSite), "wake-scheme", checkerLive));
+  writeFileSync(plistPath, live(withSite));
   // The share extension checks it too, before it reads or saves anything.
   const extPlistPath = join(root, "ios/App/CheckThis/Info.plist");
   writeFileSync(extPlistPath, live(readFileSync(extPlistPath, "utf8")));

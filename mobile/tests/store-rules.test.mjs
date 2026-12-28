@@ -76,7 +76,11 @@ test("CheckThis uses extension-only APIs and hands off on user launch or return"
   for (const config of configs) assert.match(config, /APPLICATION_EXTENSION_API_ONLY = YES;/);
   const share = read("ios/App/CheckThis/ShareViewController.swift");
   assert.doesNotMatch(share, /UIApplication|UIResponder|openApp\(|Opening KeepWise|keepwise:\/\/check/);
-  assert.doesNotMatch(read("ios/App/App/Info.plist"), /<string>keepwise<\/string>/);
+  // The keepwise:// scheme is registered in every build for widget taps; the wake-up route needs the checker on.
+  assert.match(read("ios/App/App/Info.plist"), /<key>CFBundleURLSchemes<\/key>\s*<array>\s*<string>keepwise<\/string>/);
+  assert.match(read("ios/App/App/KeepWiseBridge.swift"), /switch SharedInbox\.isWakeURL\(url\) \{\s*case true where checkerLive: return \.wake\s*default: return \.ignore/);
+  assert.match(read("ios/App/App/App.swift"), /bridge\.allowsWake\(url\) \{\s*bridge\.openPendingShare\(\)/);
+  assert.match(read("ios/App/App/KeepWiseBridge.swift"), /func allowsWake\(_ url: URL\) -> Bool \{ KeepWiseLink\.route\(url, checkerLive: checkerLive\) == \.wake \}/);
   assert.match(share, /if saved \{[\s\S]*?Open KeepWise/);
   assert.match(read("ios/App/App/App.swift"), /phase == \.active .*openPendingShare\(\)/);
   assert.match(read("ios/App/App/KeepWiseBridge.swift"), /func viewDidAppear[\s\S]*?openPendingShare\(\)/);
@@ -271,7 +275,8 @@ test("OFF keeps the form hidden and still handles stale shares without opening a
   assert.equal((read("ios/App/App/KeepWiseBridge.swift").match(/guard checkerLive else \{ loadHomeNote\(webView, "checker-soon"\); return \}/g) || []).length, 2);
   assert.match(read("www/app.js"), /var checkerLive = window\.KW_CHECKER_LIVE === true;\s*if \(!checkerLive\) \{\s*document\.getElementById\("check-form"\)\.hidden = true;/);
   assert.doesNotMatch(read("www/index.html"), /checker-off-note/);
-  assert.doesNotMatch(read("ios/App/App/Info.plist"), /CFBundleURLTypes/);
+  // The keepwise:// scheme is registered (widget taps), but with the checker off its wake-up route is refused.
+  assert.match(read("ios/App/App/KeepWiseBridge.swift"), /case true where checkerLive: return \.wake/);
   // The iOS share extension checks the switch before it reads or saves anything.
   assert.match(read("ios/App/CheckThis/Info.plist"), /<key>KWCheckerLive<\/key>\s*<false\/>/);
   const ext = read("ios/App/CheckThis/ShareViewController.swift");
@@ -561,7 +566,7 @@ test("PR 414 review: a late render fails, old-account pages stay unreachable, co
   assert.match(changed, /lastAccountPages\.record\(history\.backList \+ history\.forwardList\)\s*view\.allowsBackForwardNavigationGestures = false/);
   assert.match(bridge, /navigationAction\.navigationType == \.backForward[\s\S]{0,120}lastAccountPages\.holds\(url: url\)[\s\S]{0,140}leaveLastAccountPage\(view\)[\s\S]{0,20}return true/);
   assert.match(bridge, /if lastAccountPages\.holds\(view\.backForwardList\.currentItem\) \{ return leaveLastAccountPage\(view\) \}/);
-  assert.match(bridge, /allowsBackForwardNavigationGestures = !lastAccountPages\.anyIn\(around\) &&/);
+  assert.match(bridge, /allowsBackForwardNavigationGestures = (!onFreshHome && )?!lastAccountPages\.anyIn\(around\) &&/);
   // SHOULD-FIX 3: a site response waits for the cookie read; resume reads them too.
   assert.match(lock, /decidePolicyFor navigationResponse: WKNavigationResponse[\s\S]{0,900}check\(webView, url\) \{ allowed in\s*if allowed \{ pass\(\) \} else \{ decisionHandler\(\.cancel\) \}/);
   assert.match(bridge, /self\.rules\.readSignIn\(cookies\) \{ answer\(self\.rules\.mayShow\(url\)\) \}/);
