@@ -157,6 +157,10 @@ html[data-app="1"] .app-tabs {
   font: 700 .7rem/1.3 Manrope, system-ui, sans-serif;
   border-radius: 28px;
 }
+/* Like an iPhone tab bar, the labels keep their size at every text size (the rest of the page follows the phone). */
+html[data-app="1"] .app-tabs a {
+  font-size: calc(.7rem / var(--kw-type-scale, 1));
+}
 .app-tabs [aria-current], .learn-switch [aria-pressed=true] {
   box-shadow: var(--kw-glass-highlight), var(--kw-shadow-1);
   background: var(--kw-app-selected);
@@ -198,4 +202,28 @@ html[data-app="1"] .app-lesson .button-primary {
 html[data-app="1"] .app-lesson .button-secondary {
   background: var(--kw-app-glass);
   color: var(--kw-color-text);
+}
+
+/* The emergency page's lede sets its size inline (19px), out of reach of lib/postcss/app-text-size.cjs: in the apps it
+   follows the phone's text size too. Size only; the page's words and order are unchanged. */
+html[data-app="1"] .page-lede[style*="font-size"] {
+  font-size: calc(19px * var(--kw-type-scale, 1)) !important;
+}
+
+/* At the larger text sizes, labels and phone numbers wrap rather than run off the screen, and a tilted picture
+   (the home page's phone) never makes the page pan sideways. Inside the apps only. */
+html[data-app="1"] {
+  overflow-x: clip;
+}
+html[data-app="1"] .button {
+  white-space: normal;
+  text-align: center;
+}
+html[data-app="1"] a[href^="tel:"] {
+  white-space: normal;
+}
+/* The home page's tilted phone straightens as the text grows (fully upright from twice the default size), so its
+   messages stay on the screen. At the default size it keeps its tilt. */
+html[data-app="1"] .kw-b-hero .kw-home-phone__frame {
+  transform: rotate(calc(-4deg * clamp(0, 2 - var(--kw-type-scale, 1), 1)));
 }
