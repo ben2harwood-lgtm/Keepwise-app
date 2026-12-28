@@ -131,10 +131,14 @@ describe("family code word: Astra B35 and B36", () => {
     }
     // The shared rule keeps its words as joined (other pages use it), with the landline line above it.
     expect(CALLBACK_RULE).toBe("If a call, voice note, text or video asks for money, a code, a password or secrecy, we stop and hang up. We never give anyone a code or a password. We call back on a number we already have, even if they sound right and even if they know our code word.");
-    const rule = text.indexOf(CALLBACK_RULE);
-    expect(rule).toBeGreaterThan(-1);
+    // Corrected: no "Our rule" box, because the shared rule goes from hanging up straight to calling back (Astra Q18 J01-1).
+    expect(text).not.toContain(CALLBACK_RULE);
     const step2 = text.indexOf("Agree the callback rule");
-    expect(text.indexOf(LANDLINE, step2)).toBeLessThan(rule);
+    const order = [FIX.RULE_WHY.lead, LANDLINE, FIX.RULE_WHY.callBack].map((line) => text.indexOf(line, step2));
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+    expect(order[0]).toBeGreaterThan(step2);
+    // Held: the box as before.
+    expect(await page(true)).toContain(CALLBACK_RULE);
     // No callback without the check: the old joined wording is gone.
     for (const old of ["hang up, then call back", "Hang up and call back on his saved number", "takes the pressure off: then call back"]) expect(text, old).not.toContain(old);
   });
@@ -213,6 +217,13 @@ describe("family code word: Astra B35 and B36", () => {
       expect(side.indexOf(LANDLINE)).toBeGreaterThan(-1);
       expect(side.indexOf(LANDLINE)).toBeLessThan(side.indexOf("159"));
       expect(side).not.toMatch(/told off/);
+    }
+    // A scam still happening (999) before any landline wait or bank line, on both cards (shared words items 2 and 5; Q18).
+    for (const side of [wallet, fridge]) {
+      expect(side.indexOf(FIX.STILL_HAPPENING)).toBeGreaterThan(-1);
+      expect(side.indexOf(FIX.STILL_HAPPENING)).toBeLessThan(side.indexOf(LANDLINE));
+      expect(side.indexOf(FIX.STILL_HAPPENING)).toBeLessThan(side.indexOf(FIX.CARD_BANK));
+      expect(side.slice(SIGNED_999.length).trimStart().startsWith(FIX.STILL_HAPPENING)).toBe(true);
     }
     // Fridge: hang up first, then the landline check, then call back (R41 J01-8).
     const fridgeSteps = [FIX.HANG_UP_FIRST.lead, LANDLINE, "Call back on a number we already have"];

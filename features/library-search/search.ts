@@ -487,7 +487,7 @@ function rankedSearch(entries: readonly SearchEntry[], typedQuery: string, kind?
   // page through a distinctive word, and it has no reveal word, worry theme, help word beyond the catch-all ones,
   // feeling word, or person but the asker, their own child or a bare pronoun (see searchSignals). Any other word, even
   // beside an app name ("my son hides his roblox chats"), puts Find official help first. An ordinary search shows its
-  // pages; a catch-all help word ("homework help with ai") puts Find official help second.
+  // pages, with Find official help once and last, also after a catch-all help word ("homework help with ai", Astra Q18 J01-6).
   const ordinary = distinct && signals.words.every(plainWord) && !(signals.person && signals.words.some((word) => PERSONLESS.has(word)))
     && !signals.reveal && !themes.length && !serious.length
     && !signals.feeling && !signals.other && !signals.aimed && !sos;
