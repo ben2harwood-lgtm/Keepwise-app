@@ -17,7 +17,7 @@ import { emptyBackup } from "../../lib/member/state";
 const schema = { lessonKeys: [], practice: [], tools: [], phoneStepKeys: [], sliceReaders };
 const attach = async () => "attach" as const;
 const signIn = (id: string) => openBrowser(async () => ({ owner: id, backup: btoa(id.repeat(32)), expires: Date.now() + 60_000 }), attach);
-const signOut = () => { beginSignOut(); return openBrowser(async () => null, attach); };
+const signOut = () => { beginSignOut(); return openBrowser(async () => null, attach, true); };
 const slot = { problem: "money", parse: parseRecord } as const;
 const stored = () => window.localStorage.getItem(incidentKey("money"));
 
@@ -32,13 +32,13 @@ function keep(value = record, today = "2027-01-11", finished = false) {
 }
 
 beforeEach(async () => {
-  const map = new Map<string, string>();
-  vi.stubGlobal("window", { dispatchEvent: () => true, localStorage: {
+  const storage = () => { const map = new Map<string, string>(); return {
     get length() { return map.size; }, key: (i: number) => [...map.keys()][i] ?? null,
     getItem: (key: string) => map.get(key) ?? null,
     setItem: (key: string, value: string) => map.set(key, value),
     removeItem: (key: string) => map.delete(key),
-  } });
+  }; };
+  vi.stubGlobal("window", { dispatchEvent: () => true, localStorage: storage(), sessionStorage: storage() });
   vi.stubGlobal("indexedDB", new IDBFactory());
   vi.stubGlobal("navigator", { locks: { request: async (_name: string, ...rest: unknown[]) => (rest.at(-1) as () => unknown)() } });
   await signIn("a");
@@ -171,7 +171,7 @@ describe("deleting it", () => {
     // (Astra B03 J03-2): tests/household/astra-26-dec.test.tsx.
     // Only records the dialog listed when it opened are deleted (Astra R40 J01-5).
     expect(read("components/MemberHousehold.tsx")).toContain('return scope === "all" ? clearRest(forgetCourseProgress, hasIncidents, () => deleteRecords(), incidents !== null) : [];');
-    expect(read("components/MemberHousehold.tsx")).toContain("if (found !== false && (!shown || !deleteIncidents()))");
+    expect(read("components/MemberHousehold.tsx")).toContain("else if (!deleteIncidents()) left.push(INCIDENTS_LEFT);");
     expect(read("components/MemberHousehold.tsx")).toContain("inTurn(() => inIncidentTurn(() => {");
   });
   it("tries every record, even when one won't go", () => {

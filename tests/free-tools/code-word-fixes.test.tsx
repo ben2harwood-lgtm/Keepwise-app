@@ -101,11 +101,11 @@ describe("family code word: Astra B35 and B36", () => {
   });
 
   it("puts what to do now first, before any step, once open", async () => {
-    const { CODE_WORD_FIXES: FIX, SIGNED_999, LANDLINE, BANK, SIGN_IN_CODE } = await import("../../lib/free-tools/code-word-fixes");
+    const { CODE_WORD_FIXES: FIX, SIGNED_999, LANDLINE, BANK } = await import("../../lib/free-tools/code-word-fixes");
     const text = await page(false);
     const step1 = text.indexOf("Choose your word together, out loud");
     // 999 and hang up, Ben's landline line, then the callback (R41 J01-8; fresh reader on b-join2).
-    const order = [FIX.ON_A_CALL.now, LANDLINE, FIX.ON_A_CALL.callBack, `${FIX.ALREADY.ask} ${FIX.ALREADY.link}`, FIX.WATCHING, `${FIX.OTHERWISE} ${BANK}`, SIGN_IN_CODE];
+    const order = [FIX.ON_A_CALL.now, LANDLINE, FIX.ON_A_CALL.callBack, `${FIX.ALREADY.ask} ${FIX.ALREADY.link}`, FIX.WATCHING, `${FIX.OTHERWISE} ${BANK}`, FIX.PASSWORD_OR_CODE];
     for (const line of order) {
       expect(text.indexOf(line), line).toBeGreaterThan(-1);
       expect(text.indexOf(line), line).toBeLessThan(step1);
@@ -131,10 +131,14 @@ describe("family code word: Astra B35 and B36", () => {
     }
     // The shared rule keeps its words as joined (other pages use it), with the landline line above it.
     expect(CALLBACK_RULE).toBe("If a call, voice note, text or video asks for money, a code, a password or secrecy, we stop and hang up. We never give anyone a code or a password. We call back on a number we already have, even if they sound right and even if they know our code word.");
-    const rule = text.indexOf(CALLBACK_RULE);
-    expect(rule).toBeGreaterThan(-1);
+    // Corrected: no "Our rule" box, because the shared rule goes from hanging up straight to calling back (Astra Q18 J01-1).
+    expect(text).not.toContain(CALLBACK_RULE);
     const step2 = text.indexOf("Agree the callback rule");
-    expect(text.indexOf(LANDLINE, step2)).toBeLessThan(rule);
+    const order = [FIX.RULE_WHY.lead, LANDLINE, FIX.RULE_WHY.callBack].map((line) => text.indexOf(line, step2));
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+    expect(order[0]).toBeGreaterThan(step2);
+    // Held: the box as before.
+    expect(await page(true)).toContain(CALLBACK_RULE);
     // No callback without the check: the old joined wording is gone.
     for (const old of ["hang up, then call back", "Hang up and call back on his saved number", "takes the pressure off: then call back"]) expect(text, old).not.toContain(old);
   });
@@ -146,9 +150,10 @@ describe("family code word: Astra B35 and B36", () => {
     const { PLAN_SAFETY } = await import("../../lib/household/plan-safety-copy");
     expect(FIX.WATCHING).toBe(PLAN_SAFETY.watched);
     expect(FIX.WATCHING).toBe("Could someone who hurts or controls you be watching this device or your accounts? If you’re afraid of them, don’t change anything yet. Use a device they can’t check and get domestic abuse advice first.");
-    expect(FIX.NORTHERN_IRELAND).toBe("In Northern Ireland, call 999 in an emergency. Otherwise, call the police on 101 instead if the fraud is happening now or happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the victim may be vulnerable, or if the police could preserve evidence, prevent a loss or recover money already sent.");
     expect(FIX.NI_NETWORK).toBe("In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 wherever this sheet says 101.");
-    expect(FIX.LIVE).toBe("If it's still happening, call 999 in an emergency or 101 otherwise.");
+    // Shared words items 2 and 3 (28 Dec), word for word (Astra Q18 J01-2).
+    expect(FIX.STILL_HAPPENING).toBe("If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don't hand anything over. If the scam is still happening and it isn't an emergency, call the police on 101.");
+    expect(FIX.REPORT).toBe("Call 999 in an emergency, including if a crime is happening now or a serious crime is about to happen. For other ongoing scams, call 101. If you live in Scotland or it happened there, call Police Scotland on 101 from Scotland or 0300 426 0101 from elsewhere in the UK. For non-emergencies in England and Wales, call 101 if the victim is vulnerable, the suspect is known or easily identified in the UK, or a crime is about to happen. In Northern Ireland, call the police on 101 if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the victim may be vulnerable, or if the police could preserve evidence or prevent a loss. For other scams in England, Wales or Northern Ireland, report to Report Fraud at reportfraud.police.uk or on 0300 123 2040.");
   });
 
   it("removes the unsafe and unsupported lines, and never asks for the word before hanging up", async () => {
@@ -170,10 +175,14 @@ describe("family code word: Astra B35 and B36", () => {
     expect(held).toContain(SIGNED_999);
     const open = await answers(false);
     const { LANDLINE } = await import("../../lib/free-tools/code-word-fixes");
-    expect(open).toContain(`${FIX.RIGHT_LABEL} ${FIX.RIGHT_WHY} ${LANDLINE} ${FIX.NO_ANSWER} ${SIGNED_999}`);
-    const { LANDLINE: line } = await import("../../lib/free-tools/code-word-fixes");
-    expect(open).toContain(`${FIX.WORD_WHY.lead} ${line} ${FIX.WORD_WHY.callBack}`);
-    expect(open).toContain(`${FIX.KEEP_TALKING.lead} ${line} ${FIX.KEEP_TALKING.callBack}`);
+    // 999 first in every answer, then hang up, the landline check and only then the callback (Astra Q18 J01-1).
+    expect(open).toContain(`${FIX.RIGHT_LABEL} ${SIGNED_999} ${FIX.RIGHT_WHY} ${LANDLINE} ${FIX.NO_ANSWER}`);
+    expect(open).toContain(`${SIGNED_999} ${FIX.WORD_WHY.lead} ${LANDLINE} ${FIX.WORD_WHY.callBack}`);
+    expect(open).toContain(`${SIGNED_999} ${FIX.KEEP_TALKING.lead} ${LANDLINE} ${FIX.KEEP_TALKING.callBack}`);
+    // The answer you pick says hang up, check the line, then call: never "call back" first.
+    expect(FIX.RIGHT_LABEL.indexOf("Hang up")).toBe(0);
+    expect(FIX.RIGHT_LABEL.indexOf("check the line")).toBeLessThan(FIX.RIGHT_LABEL.indexOf("ring his saved number"));
+    expect(open).not.toContain("Say you'll call back");
   });
 
   it("says who to tell when someone at home is the danger, and never to share a code", async () => {
@@ -189,7 +198,13 @@ describe("family code word: Astra B35 and B36", () => {
     const wallet = cardText(html, "Wallet card preview");
     const fridge = cardText(html, "Fridge card preview");
     // Wallet: 999, hang up, the landline check, then call back even if they know the word (R41 J01-8, J01-9).
-    const steps = [SIGNED_999, "Stop. Hang up. Call back.", FIX.WALLET_ASKED, LANDLINE, FIX.WALLET_CALL];
+    const steps = [SIGNED_999, FIX.WALLET_HEAD, FIX.WALLET_ASKED, LANDLINE, FIX.WALLET_CALL];
+    // The heading too: hang up, check the line, then call back (Astra Q18 J01-1).
+    expect(wallet).not.toContain("Stop. Hang up. Call back.");
+    expect(FIX.WALLET_HEAD.indexOf("Hang up")).toBeLessThan(FIX.WALLET_HEAD.indexOf("Check the line"));
+    expect(FIX.WALLET_HEAD.indexOf("Check the line")).toBeLessThan(FIX.WALLET_HEAD.indexOf("call back"));
+    // The fridge card's heading comes after Ben's 999 line.
+    expect(fridge.indexOf(SIGNED_999)).toBe(0);
     expect(steps.map((line) => wallet.indexOf(line))).toEqual(steps.map((_, i) => wallet.indexOf(steps[i])).sort((a, b) => a - b));
     expect(wallet.indexOf(SIGNED_999)).toBe(0);
     expect(FIX.WALLET_CALL).toMatch(/know our word/);
@@ -203,15 +218,25 @@ describe("family code word: Astra B35 and B36", () => {
       expect(side.indexOf(LANDLINE)).toBeLessThan(side.indexOf("159"));
       expect(side).not.toMatch(/told off/);
     }
+    // A scam still happening (999) before any landline wait or bank line, on both cards (shared words items 2 and 5; Q18).
+    for (const side of [wallet, fridge]) {
+      expect(side.indexOf(FIX.STILL_HAPPENING)).toBeGreaterThan(-1);
+      expect(side.indexOf(FIX.STILL_HAPPENING)).toBeLessThan(side.indexOf(LANDLINE));
+      expect(side.indexOf(FIX.STILL_HAPPENING)).toBeLessThan(side.indexOf(FIX.CARD_BANK));
+      expect(side.slice(SIGNED_999.length).trimStart().startsWith(FIX.STILL_HAPPENING)).toBe(true);
+    }
     // Fridge: hang up first, then the landline check, then call back (R41 J01-8).
     const fridgeSteps = [FIX.HANG_UP_FIRST.lead, LANDLINE, "Call back on a number we already have"];
     for (const line of fridgeSteps) expect(fridge, line).toContain(line);
     expect(fridgeSteps.map((line) => fridge.indexOf(line))).toEqual(fridgeSteps.map((line) => fridge.indexOf(line)).sort((a, b) => a - b));
-    // Live fraud before ordinary reporting, then Northern Ireland and its network line (R41 J01-11, R39 J01-5, J01-2).
-    // Shared words item 4: the network line right after the first 101 (FIX.LIVE).
-    const report = [FIX.LIVE, FIX.NI_NETWORK, "Report a scam: Report Fraud", FIX.NORTHERN_IRELAND];
-    expect(fridge.indexOf("101")).toBeGreaterThan(fridge.indexOf(FIX.LIVE));
+    // A scam still happening (999, Scotland included) before any reporting, then the network line right after the first
+    // 101, then where to report, Northern Ireland included (shared words items 2, 4 and 3; Astra Q18 J01-2).
+    const report = [FIX.STILL_HAPPENING, FIX.NI_NETWORK, FIX.REPORT];
+    expect(fridge.indexOf("101")).toBeGreaterThan(fridge.indexOf(FIX.STILL_HAPPENING));
     expect(fridge.indexOf("101")).toBeLessThan(fridge.indexOf(FIX.NI_NETWORK));
+    expect(fridge.indexOf("Report Fraud")).toBeGreaterThan(fridge.indexOf(FIX.STILL_HAPPENING));
+    expect(fridge).not.toContain("Report a scam: Report Fraud");
+    for (const words of ["0300 426 0101", "028 9065 0222", "preserve evidence"]) expect(fridge, words).toContain(words);
     for (const line of report) expect(fridge, line).toContain(line);
     expect(report.map((line) => fridge.indexOf(line))).toEqual(report.map((line) => fridge.indexOf(line)).sort((a, b) => a - b));
   });
@@ -264,12 +289,43 @@ describe("family code word: Astra B35 and B36", () => {
   it("flags a number nobody could dial, keeps it off the cards, and keeps blank cards blank (R41 J01-13)", async () => {
     const { unusableNumber, needsCheck, cardPeople } = await import("../../components/free-tools/CodeWordBuilder");
     for (const bad of ["abc", "1", "999", "0770O 900123", "07700 900123 ext 4", "1234567890123456"]) expect(unusableNumber(bad), bad).toBe(true);
-    for (const ok of ["07700 900123", "+44 7700 900123", "+44 (0)7700 900 123", "+1 (212) 555-0100", "020.7946.0000", ""]) expect(unusableNumber(ok), ok).toBe(false);
+    // An incomplete or overlong UK mobile (Astra Q18 J01-5): 11 digits from 07, 12 after + from +44 7.
+    for (const bad of ["07700 90", "07700 9001", "07700 9001234", "+44 7700 90", "+44 7700 9001234", "+44 (0)7700 900", "0044 7700 900"]) expect(unusableNumber(bad), bad).toBe(true);
+    for (const ok of ["07700 900123", "+44 7700 900123", "+447700900123", "+44 (0)7700 900 123", "+44 (0) 7700 900 123", "0044 7700 900123", "+1 (212) 555-0100", "+33 6 12 34 56 78", "020.7946.0000", "01632 960000", ""]) expect(unusableNumber(ok), ok).toBe(false);
+    expect(cardPeople([{ name: "Mum", number: "07700 90" }], true)).toEqual([]);
+    expect(needsCheck({ name: "Mum", number: "07700 90" })).toBe(true);
     expect(needsCheck({ name: "Mum", number: "abc" })).toBe(true);
     expect(needsCheck({ name: "Grandad", number: "1" })).toBe(true);
     expect(needsCheck({ name: "", number: "" })).toBe(false);
     const rows = [{ name: "Mum", number: "abc" }, { name: "Grandad", number: "07700 900123" }, { name: "", number: "" }, { name: "Sam", number: "" }];
     expect(cardPeople(rows, true)).toEqual([{ name: "Grandad", number: "07700 900123" }]);
     expect(cardPeople([{ name: "", number: "" }], true)).toEqual([]);
+  });
+
+  it("opens the corrected version by the one switch, with every new line and no 'safe', 'protected' or 'guarantee' (Astra Q18)", async () => {
+    const { CODE_WORD_FIXES: FIX } = await import("../../lib/free-tools/code-word-fixes");
+    const src = (await import("node:fs")).readFileSync("lib/free-tools/code-word-fixes.ts", "utf8");
+    expect(src.match(/export const codeWordFixesHeld = \(\): boolean => (true|false);/g)).toHaveLength(1);
+    const open = `${await page(false)} ${await answers(false)}`;
+    for (const line of [FIX.WALLET_HEAD, FIX.RIGHT_LABEL, FIX.STILL_HAPPENING, FIX.REPORT, FIX.PASSWORD_OR_CODE]) expect(open, line).toContain(line);
+    const { NOW_TITLE: _label, ...rest } = FIX;
+    for (const line of Object.values(rest).flatMap((line) => (typeof line === "string" ? [line] : Object.values(line)))) {
+      expect(line, line).not.toMatch(/\b(?:safe|safely|protected|guarantee\w*)\b/i);
+    }
+  });
+
+  it("covers a password or a sign-in code given away, after the watching question (Astra Q18 J01-3)", async () => {
+    const { CODE_WORD_FIXES: FIX } = await import("../../lib/free-tools/code-word-fixes");
+    expect(FIX.PASSWORD_OR_CODE).toMatch(/^Gave away a password or a sign-in code\?/);
+    const text = await page(false);
+    expect(text.indexOf(FIX.WATCHING)).toBeLessThan(text.indexOf(FIX.PASSWORD_OR_CODE));
+    expect(text.indexOf(FIX.WATCHING)).toBeLessThan(text.indexOf(FIX.OTHERWISE));
+    // Both cards name codes, passwords and PINs.
+    const html = await builder(true);
+    for (const label of ["Wallet card preview", "Fridge card preview"]) {
+      const card = cardText(html, label);
+      expect(card, label).toContain(FIX.NEVER_TELL);
+      expect(FIX.NEVER_TELL).toMatch(/password, PIN or one-time login code/);
+    }
   });
 });

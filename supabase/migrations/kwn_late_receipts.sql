@@ -26,14 +26,20 @@ drop function kwn_finish(uuid,text,text,timestamptz,timestamptz);
 drop function kwn_finish(uuid,text,text,timestamptz);
 create function kwn_finish(send uuid, outcome text, provider text, at timestamptz, claimed timestamptz) returns boolean
 language plpgsql set search_path = public, pg_temp as $$
-declare basis timestamptz;
+declare basis timestamptz; waiting record;
 begin
   if outcome not in ('sent','failed','unknown') then raise exception 'outcome'; end if;
+  -- One at a time with this email's delivery events (kwn_delivery_event, kwn_cancellation_dates.sql). An event is then
+  -- either waiting and read below, or comes after and finds the send recorded (Astra Q11 J01-7).
+  perform pg_advisory_xact_lock(hashtextextended('kwn:' || provider, 0));
   update notice_sends set state = outcome,
     sent_at = case when outcome = 'sent' then at end, provider_id = case when outcome = 'sent' then provider end,
     ambiguous = ambiguous or outcome = 'unknown'
   where id = send and state = 'claimed' and claimed_at = claimed returning coalesce(basis_at, at) into basis;
   if not found then
+    -- This claim's own receipt told twice, because the first answer was lost: it is recorded.
+    if outcome = 'sent' and exists (select 1 from notice_sends n where n.id = send and n.state = 'sent' and n.claimed_at = claimed
+        and n.provider_id = provider) then return true; end if;
     -- The newer try may have had the same receipt: the provider answers a repeated key with the first email's id.
     if outcome = 'sent' then
       insert into notice_late_receipts (provider_id, send_id, accepted_at) select provider, n.id, at from notice_sends n
@@ -47,9 +53,11 @@ begin
     insert into notice_deliveries (provider_id, send_id, accepted_at, basis_at) values (provider, send, at, basis) on conflict (provider_id) do nothing;
     delete from notice_late_receipts where provider_id = provider;
     -- Events that arrived first: delivered before bounced, as the provider sends them.
-    perform kwn_delivery_event(w.provider_id, w.event, w.at) from notice_events_waiting w
-      where w.provider_id = provider order by (w.event = 'bounced');
-    delete from notice_events_waiting where provider_id = provider;
+    -- Only the rows taken here are dropped.
+    for waiting in with taken as (delete from notice_events_waiting w where w.provider_id = provider returning w.event, w.at)
+        select t.event, t.at from taken t order by (t.event = 'bounced') loop
+      perform kwn_delivery_event(provider, waiting.event, waiting.at);
+    end loop;
   end if;
   return true;
 end $$;

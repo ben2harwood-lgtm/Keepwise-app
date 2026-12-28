@@ -8,6 +8,7 @@
  */
 import { AI_TOOLS, CONSOLES, DEVICES, isMobile, type AiToolId, type DeviceId } from "../household/catalogue";
 import { approved } from "../household/copy";
+import { LANDLINE } from "../free-tools/code-word-fixes";
 import type { Pillar } from "../household/plan";
 import { isViewer, personPhrase, type HouseholdMap, type Person, type PersonId } from "../household/state";
 
@@ -19,6 +20,20 @@ export const OVERNIGHT = {
   controls: "Agree where it stays overnight. Outside the bedroom is easiest to keep to.",
   quiet: "Choose a time phones go quiet, and where they stay overnight.",
 } as const;
+
+/**
+ * An instruction to call back, always after Ben's signed landline line (CLM-3635, reused from its shared source), because
+ * the line they rang may still be connected to the scammer (Astra Q17 J01-8, as the household plan does). Only with group
+ * programme-landline open (CLM-422-475, pending); closed, no callback instruction shows at all, so none comes before
+ * the precaution. Never before a 999 line: no step that calls back has one.
+ */
+const callBack = (step: string): string[] => approved("programme-landline") ? [LANDLINE, step] : [];
+
+/**
+ * Shared words item 4 (28 Dec), word for word, after the missing-child line, keeping the emergency instruction first
+ * (Astra Q17 J01-11). CLM-422-476, group travel-ni, pending; closed, the travel plan reads as before.
+ */
+export const NI_101 = "In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.";
 
 export const PROGRAMME_IDS = ["new-device", "first-ai-app", "secondary-school", "relative-online", "travel", "new-console"] as const;
 export type ProgrammeId = (typeof PROGRAMME_IDS)[number];
@@ -208,7 +223,7 @@ function newDevice(context: Context): ProgrammeStep[] {
     why: `The callback rule only works if the real numbers are already saved, under names ${w.self ? "you" : "they"} recognise.`,
     steps: [
       w.self ? "Save the numbers of the people you’d check with, under names you’d recognise." : "Save the numbers of the people they’d check with, under names they’d recognise.",
-      "Agree the rule: if anyone asks for money, stop and check by calling a number you already trust.",
+      ...callBack("Agree the rule: if anyone asks for money, stop and check by calling a number you already trust."),
       child
         ? "Never share a password or code, or send a nude or sexual picture. If someone pushes or threatens you, tell a trusted adult. You won’t be in trouble."
         : "Never give anyone your password, PIN or sign-in code, or send an intimate picture because someone asks or threatens you.",
@@ -463,11 +478,13 @@ function relativeOnline(context: Context): ProgrammeStep[] {
   }, {
     id: "numbers", phase: "day-one", pillar: "spot", minutes: 10,
     title: "Save the family’s numbers and leave the callback card",
-    why: "Caller ID and voices can be faked. Hang up and check on a number you already have.",
+    // No instruction to call back in the reason, and none in the steps before the landline line (Astra Q17 J01-8).
+    why: "Caller ID and voices can be faked.",
     steps: [
       "Save family numbers under names they recognise.",
-      "Agree: if anyone asks for money, hang up and call back on a number you already trust. Use a different phone line if you can, such as a mobile. Two handsets can share the same line.",
-      "Tell them: “If the landline they rang is your only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes.”",
+      ...callBack("Agree: if anyone asks for money, hang up and call back on a number you already trust."),
+      // Closed, the precaution stays on its own; open, the landline line above holds it.
+      ...(approved("programme-landline") ? [] : ["Tell them: “If the landline they rang is your only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes.”"]),
       "Never give a caller a password, PIN or sign-in code.",
       "Leave the card by the phone.",
     ],
@@ -539,11 +556,11 @@ function relativeOnlineSelf(older: boolean): ProgrammeStep[] {
   }, {
     id: "numbers", phase: "day-one", pillar: "spot", minutes: 10,
     title: "Save the family’s numbers and keep the callback card",
-    why: "Caller ID and voices can be faked. Hang up and check on a number you already have.",
+    why: "Caller ID and voices can be faked.",
     steps: [
       "Save family numbers under names you recognise.",
-      "Keep to the rule: if anyone asks for money, hang up and call back on a number you already trust. Use a different phone line if you can. If the landline they rang is your only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes.",
-      "If the landline they rang is your only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes.",
+      ...callBack("Keep to the rule: if anyone asks for money, hang up and call back on a number you already trust."),
+      ...(approved("programme-landline") ? [] : ["If the landline they rang is your only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes."]),
       "Never give a caller your password, PIN or sign-in code.",
       "Keep the card by the phone.",
     ],
@@ -606,6 +623,7 @@ function travel(): ProgrammeStep[] {
     why: "A plan made calmly at home is easier to follow than one made in a crowd.",
     steps: [
       "Child missing? Call 999 now if they’re a young child, may be in danger, or you’re not sure. Otherwise call 101 now. You don’t have to wait 24 hours. Abroad, use the local emergency number.",
+      ...(approved("travel-ni") ? [NI_101] : []),
       "Pick a meeting point for each busy place. Agree to ask staff or a trusted adult for help.",
       "If a phone is lost or stolen, tell the mobile provider and lock it if you can. If it has banking apps or payment cards on it, contact each bank or card provider straight away.",
       "A “new number” asks for money? Don’t use that number to check. Call the person’s saved number or someone else you trust before sending anything.",

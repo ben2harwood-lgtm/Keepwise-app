@@ -622,8 +622,9 @@ describe("KW-A2 /plan", () => {
     const questions = headings(start);
     expect(questions).toHaveLength(1);
     expect(start).toContain('<main id="no-plan" class="group">');
-    expect(questions[0]).toContain('class="group-target:hidden">Start your first-phone plan</span>');
-    expect(questions[0]).toContain('class="hidden group-target:inline">No first-phone plan on this device yet</span>');
+    expect(text(questions[0]!).trim()).toBe("Start your first-phone plan");
+    // Another tab may have a plan open, so nothing is said about the whole device (Astra roll-24 Q04 J01-15).
+    expect(start).not.toContain("on this device yet");
     expect(headings(plan).map((heading) => text(heading).trim())).toEqual(["Before you hand it over"]);
   });
 
@@ -750,7 +751,7 @@ describe("KW-A2 /plan", () => {
       onDownload: () => calls.push("download"), onLoad: () => calls.push("load"), onClear: () => calls.push("clear"),
     });
     const buttons = elements(tree).filter((e) => e.type === "button");
-    expect(buttons.map((b) => b.props.children)).toEqual(["Download my answers", "Load my answers", "Clear my answers from this device"]);
+    expect(buttons.map((b) => b.props.children)).toEqual(["Download my answers", "Load my answers", "Clear my answers"]);
     buttons.forEach((b) => { expect(b.props.type).toBe("button"); b.props.onClick(); });
     expect(calls).toEqual(["download", "load", "clear"]);
     const t = text(renderToStaticMarkup(tree));

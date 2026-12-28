@@ -1,12 +1,12 @@
 // One sign-out or deletion is one record, for one adult and one press (Astra R73, 28 Dec). Nothing else clears a plan.
 import { IDBFactory } from "fake-indexeddb";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { answersPress, beginLeaving, beginSignOut, beginSignOutEverywhere, CHECK_MS, LEAVING_KEY, openBrowser, OWNER_KEY, PENDING_KEY, PENDING_MS } from "../../lib/household/browser-privacy";
+import { answersPress, beginLeaving, beginSignOut, beginSignOutEverywhere, CHECK_MS, LEAVING_KEY, openBrowser, OWNER_KEY, PENDING_KEY, PENDING_MS, pressRefused } from "../../lib/household/browser-privacy";
 import { MEMBER_KEY } from "../../lib/member/state";
 import * as sync from "../../lib/sync/client";
 
 const adult = (owner: string, life = 3_600_000) => ({ owner, backup: btoa(owner.repeat(32)), expires: Date.now() + life });
-const choose = vi.fn(async () => "attach" as const);
+const choose = vi.fn(async (): Promise<"attach" | "discard"> => "attach");
 const visit = (id: string | null, left = false) => openBrowser(async () => id ? adult(id) : null, choose, left);
 const plan = () => window.localStorage.getItem(MEMBER_KEY);
 const own = () => JSON.parse(window.sessionStorage.getItem(LEAVING_KEY)!) as { press: string };
@@ -25,7 +25,7 @@ beforeEach(() => {
   vi.stubGlobal("window", { dispatchEvent: () => true, localStorage: storage(), sessionStorage: storage() });
   vi.stubGlobal("indexedDB", new IDBFactory());
   turn = async () => {};
-  vi.stubGlobal("navigator", { userAgent: "Safari", onLine: true, locks: { request: async (_: string, run: () => unknown) => { await turn(); return run(); } } });
+  vi.stubGlobal("navigator", { userAgent: "Safari", onLine: true, locks: { request: async (name: string, ...rest: unknown[]) => { if (name === OWNER_KEY) await turn(); return (rest.at(-1) as () => unknown)(); } } });
   choose.mockReset().mockResolvedValue("attach");
 });
 afterEach(() => { vi.useRealTimers(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
@@ -83,4 +83,40 @@ it("stops a clear that has run out of time before it removes anything (J01-7)", 
   answer("private");
   await settle();
   expect(plan()).toBe("mine");
+});
+
+it("asks again when the choices change after the question was answered (Q12 J01-5)", async () => {
+  window.localStorage.setItem(MEMBER_KEY, "first");
+  const answers: ("discard" | "attach")[] = ["discard", "attach"];
+  const asked: (string | null)[] = [];
+  choose.mockImplementation(async () => { asked.push(plan()); return answers.shift()!; });
+  let checks = 0;
+  // Another tab saves something else while the account is checked after the answer.
+  await openBrowser(async () => { if (++checks === 2) window.localStorage.setItem(MEMBER_KEY, "second"); return adult("b"); }, choose);
+  expect(asked).toEqual(["first", "second"]);
+  expect(plan()).toBe("second"); expect(window.localStorage.getItem(OWNER_KEY)).toBe("b");
+});
+it.each(["a", "b", null])("gives a plan back whose clearing was cut short, unless another adult signs in (then: %s, Q12 J01-7)", async (then) => {
+  await visit("a"); window.localStorage.setItem(MEMBER_KEY, "mine");
+  vi.spyOn(sync, "markClearedHere").mockImplementationOnce(() => new Promise(() => undefined));
+  const late = expect(visit("b")).rejects.toThrow();
+  await settle(); await settle(); await settle(CHECK_MS); await late;
+  expect(window.localStorage.getItem(OWNER_KEY)).toBe("clearing:a"); expect(plan()).toBe("mine");
+  const opened = await visit(then);
+  expect(plan()).toBe(then === "b" ? null : "mine");
+  if (then) expect(window.localStorage.getItem(OWNER_KEY)).toBe(then);
+  else { expect(opened).toBe("expired"); await visit("a"); expect(plan()).toBe("mine"); }
+});
+it("lets only the answer to a press end its wait (Q12 J01-3)", async () => {
+  await visit("a");
+  beginSignOutEverywhere();
+  const { press } = own();
+  // Another tab, with a press of its own or none, opens an address that looks like a refusal.
+  const mine = window.sessionStorage;
+  vi.stubGlobal("window", { ...window, localStorage: window.localStorage, sessionStorage: storage() });
+  for (const other of [null, "f".repeat(32), press]) pressRefused(other);
+  expect(window.localStorage.getItem(PENDING_KEY)).not.toBeNull();
+  vi.stubGlobal("window", { ...window, localStorage: window.localStorage, sessionStorage: mine });
+  pressRefused(press);
+  expect(window.localStorage.getItem(PENDING_KEY)).toBeNull(); expect(mine.getItem(LEAVING_KEY)).toBeNull();
 });

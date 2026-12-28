@@ -8,13 +8,15 @@ const mocks = vi.hoisted(() => ({ session: vi.fn(), client: vi.fn(), verify: vi.
 vi.mock("../lib/sync/held", () => ({ sharingHeld: () => mocks.held }));
 vi.mock("../lib/auth/session", () => ({ getAdultSession: mocks.session, getAuthClient: mocks.client, verifyProviderIdentity: mocks.verify }));
 vi.mock("../lib/db", () => ({ getDb: mocks.db }));
-vi.mock("next/headers", () => ({ cookies: () => ({ get: () => mocks.cookie ? { value: mocks.cookie } : undefined }) }));
+vi.mock("next/headers", () => ({ cookies: () => ({ getAll: () => [], get: () => mocks.cookie ? { value: mocks.cookie } : undefined }) }));
 import { adultTag } from "../lib/household/adult-tag";
 import { POST } from "../app/auth/delete-account/route";
 import Page from "../app/account/delete/page";
 import { deleteProviderUser, eraseAccount, erasureReceipt, ERASURE_COOKIE, finishErasure, receiptHash } from "../lib/account-erasure";
 import { DELETED_COPIES, DELETION_COPIES, SHARED_COPIES } from "../lib/deletion-copies";
 import { isLaunchPath } from "../lib/launch";
+import { cookiesOf, setBy } from "./helpers/sign-in-cookies";
+const HERE = cookiesOf("adult");
 const APP = "https://example.test";
 const SUBJECT = "00000000-0000-4000-8000-000000000001";
 const receipt = "a".repeat(64);
@@ -72,11 +74,11 @@ describe("adult account erasure", () => {
     expect((await POST(request())).status).toBe(401); expect(rpc).not.toHaveBeenCalled();
   });
   it("takes identity from the server, deletes provider user, signs out and repeats harmlessly", async () => {
-    const response = await POST(request());
+    const response = await POST(request("confirm=delete", APP, `${HERE.session}=made-up`));
     expect(rpc).toHaveBeenCalledWith("kwe_erase_account", { subject: SUBJECT, receipt_hash: receiptHash(erasureReceipt(SUBJECT)), terminal_proofs: [] });
     expect(provider).toHaveBeenCalledWith(SUBJECT);
     expect(response.headers.get("location")).toContain("state=done");
-    expect(response.cookies.get("kw_adult_session")?.value).toBe("");
+    expect(setBy(response, "session")?.value).toBe("");
     expect(job?.subject).toBeNull();
     mocks.session.mockResolvedValue({ status: "invalid", user: null });
     expect((await POST(request("confirm=delete", APP, `${ERASURE_COOKIE}=${erasureReceipt(SUBJECT)}`))).headers.get("location")).toContain("state=done");
@@ -145,17 +147,26 @@ describe("adult account erasure", () => {
     mocks.session.mockResolvedValue({ status: "unlinked", user: null });
     const retry = await POST(request("confirm=delete", APP, `${ERASURE_COOKIE}=${ticket.value}`));
     expect(retry.headers.get("location")).toContain("state=done"); expect(job?.subject).toBeNull();
+    // The account's row has gone by now. The receipt still says whose it was, so their plans here can go (Q12 J01-6).
+    const press = "c".repeat(32);
+    const again = await POST(request(`confirm=delete&press=${press}`, APP, `${ERASURE_COOKIE}=${ticket.value}`));
+    expect(new URL(again.headers.get("location")!).searchParams.get("adult")).toBe(adultTag("server-adult"));
+    // A receipt that never knew names nobody, and a refusal repeats the press so that only its own tab stops waiting.
+    const unnamed = await POST(request(`confirm=delete&press=${press}`, APP, `${ERASURE_COOKIE}=${erasureReceipt(SUBJECT)}`));
+    expect(unnamed.headers.get("location")).toBe(`${APP}/account/delete?state=done&press=${press}`);
+    const refused = await POST(request(`confirm=no&press=${press}`));
+    expect(refused.headers.get("location")).toBe(`${APP}/account/delete?state=confirm&press=${press}`);
   });
   it("recovers a lost first response using the still-verified provider session", async () => {
     mocks.session.mockResolvedValue({ status: "unlinked", user: null });
-    const response = await POST(request("confirm=delete", APP, "kw_adult_session=old-provider-token"));
+    const response = await POST(request("confirm=delete", APP, `${HERE.session}=old-provider-token`));
     expect(mocks.verify).toHaveBeenCalledWith(mocks.client(), "old-provider-token");
     expect(response.headers.get("location")).toContain("state=done");
     expect(rpc).not.toHaveBeenCalled(); expect(provider).toHaveBeenCalledWith(SUBJECT);
   });
   it("does not retry another adult's receipt over a verified unlinked session", async () => {
     mocks.session.mockResolvedValue({ status: "unlinked", user: null });
-    const response = await POST(request("confirm=delete", APP, `kw_adult_session=old-provider-token; ${ERASURE_COOKIE}=${receipt}`));
+    const response = await POST(request("confirm=delete", APP, `${HERE.session}=old-provider-token; ${ERASURE_COOKIE}=${receipt}`));
     expect(response.status).toBe(401);
     expect(provider).not.toHaveBeenCalled();
     expect(rpc).not.toHaveBeenCalled();
@@ -168,14 +179,14 @@ describe("adult account erasure", () => {
   });
   it("allows a retry when the receipt and still-verified unlinked session agree", async () => {
     mocks.session.mockResolvedValue({ status: "unlinked", user: null });
-    const response = await POST(request("confirm=delete", APP, `kw_adult_session=old-provider-token; ${ERASURE_COOKIE}=${erasureReceipt(SUBJECT)}`));
+    const response = await POST(request("confirm=delete", APP, `${HERE.session}=old-provider-token; ${ERASURE_COOKIE}=${erasureReceipt(SUBJECT)}`));
     expect(response.headers.get("location")).toContain("state=done");
     expect(provider).toHaveBeenCalledWith(SUBJECT);
     expect(rpc).not.toHaveBeenCalled();
   });
   it("does not use a receipt over a session that cannot be checked", async () => {
     mocks.session.mockResolvedValue({ status: "unavailable", user: null });
-    const response = await POST(request("confirm=delete", APP, `kw_adult_session=unknown; ${ERASURE_COOKIE}=${receipt}`));
+    const response = await POST(request("confirm=delete", APP, `${HERE.session}=unknown; ${ERASURE_COOKIE}=${receipt}`));
     expect(response.headers.get("location")).toContain("state=retry");
     expect(provider).not.toHaveBeenCalled();
   });

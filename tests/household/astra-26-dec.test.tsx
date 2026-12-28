@@ -137,7 +137,7 @@ describe("B05 J05-4: Today's step links keep the step out of the address", () =>
     const glance = readFileSync("components/household/HouseholdGlance.tsx", "utf8");
     expect(glance).not.toContain("stepId(");
     // Only a click that opens the link in this tab hands the step over (Astra R40 J01-7).
-    expect(glance).toContain('href={home + "#this-week"} onClick={(e) => { if (sameTabClick(e)) aimAtStep(a.key); }}');
+    expect(glance).toContain('href={home + "#this-week"} onClick={(e) => { if (sameTabClick(e)) aimAtStep(a.key, map); }}');
     aimAtStep("bedtime:p3");
     expect(takeStepTarget()).toBe("bedtime:p3");
     expect(takeStepTarget()).toBeNull();

@@ -16,7 +16,12 @@ export const OWNER_KEY = "keepwise:member-owner:v1";
  * latest time the app has seen. Never the download key.
  */
 export const OFFLINE_KEY = "keepwise:member-offline:v1";
-const CLEARING = "clearing";
+/**
+ * What the owner becomes while their plans are being cleared: this, then who they were. A clear that was cut short
+ * leaves it behind. It must never pass for permission to clear, or for nobody's choices, so the next visit reads the
+ * owner back out of it and starts again from there (Astra Q12 J01-7).
+ */
+const CLEARING = "clearing:";
 /**
  * One sign-out or deletion: what was pressed, for which adult, a random value for that press and when it lapses. Any of
  * them can fail, so on its own it never clears anything (Astra A06 J01-4, R73 J01-3 and J01-6).
@@ -49,7 +54,9 @@ export function inTime<T>(ask: () => Promise<T>): () => Promise<T> {
     } finally { clearTimeout(timer); }
   };
 }
+/** As stored, clearing mark included. */
 const owner = () => window.localStorage.getItem(OWNER_KEY);
+const ownerName = (stored: string | null) => stored?.startsWith(CLEARING) ? stored.slice(CLEARING.length) || null : stored;
 const inApp = () => typeof navigator !== "undefined" && isStoreApp(navigator.userAgent);
 type OfflinePass = { owner: string; expires: number; issued: number; seen: number };
 
@@ -98,7 +105,7 @@ export async function householdLockPassed(): Promise<boolean> {
  * so backups need a connection.
  */
 async function offlineAccount(previous: string | null, error: unknown): Promise<Account | null> {
-  if (!inApp() || !previous || previous === CLEARING) return null;
+  if (!inApp() || !previous || previous.startsWith(CLEARING)) return null;
   if (!(error instanceof TypeError) && navigator.onLine !== false) return null;
   let pass: Partial<OfflinePass> | null;
   try {
@@ -158,8 +165,7 @@ function begin(type: OperationType, adult?: string): { press: string; adult: str
   lockBrowser();
   forgetOffline();
   let here: string | null = null;
-  try { here = owner(); } catch { /* Signing out or deleting at the server must still work. */ }
-  if (here === CLEARING) here = null;
+  try { here = ownerName(owner()); } catch { /* Signing out or deleting at the server must still work. */ }
   const press = Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) => byte.toString(16).padStart(2, "0")).join("");
   const operation = { type, adult: adult || here || "", press };
   try { if (here && here === operation.adult) window.localStorage.setItem(PENDING_KEY, JSON.stringify({ ...operation, expires: Date.now() + PENDING_MS })); } catch { /* Other tabs find out at their next check. */ }
@@ -170,33 +176,35 @@ export const beginLeaving = (adult?: string) => begin("delete", adult);
 export const beginSignOut = (adult?: string) => begin("sign-out", adult);
 export const beginSignOutEverywhere = (adult?: string) => begin("everywhere", adult);
 /**
- * Whether this address answers what was pressed in this tab, not an old, copied or shared one, nor another kind. The
- * server names the adult too. It can't when it signs out here with the provider down, or finishes a deletion whose
- * account row has already gone, so only "everywhere" insists on it.
+ * Whether this address says yes to what was pressed in this tab, not an old, copied or shared one, nor another kind. The
+ * server names the adult too. When it can't, such as a deletion whose account row had already gone, the plans stay
+ * hidden until someone clears them (Astra Q12 J01-6).
  */
 export function answersPress(type: OperationType, press: string | null, adult: string | null): boolean {
   const mine = leaving();
-  return !!mine && mine.type === type && mine.press === press && (adult === null ? type !== "everywhere" : adult === mine.adult);
+  return !!mine && !!mine.adult && mine.type === type && mine.press === press && adult === mine.adult;
+}
+/** The server's answer to this tab's own press. Any other address, or another tab's press, changes nothing (Q12 J01-3). */
+export function pressRefused(press: string | null, unsure = false) {
+  if (!press || leaving()?.press !== press) return;
+  settled(press);
+  // "retry" may have gone through, so the yes to the next try still counts.
+  if (!unsure) stopLeaving();
 }
 function stopLeaving() {
   try { window.sessionStorage.removeItem(LEAVING_KEY); } catch { /* Nothing is kept without storage. */ }
 }
 /** Whether the last adult's plans are part-way through being cleared. */
 export function signedOutHere(): boolean {
-  try { return owner() === CLEARING; } catch { return false; }
+  try { return owner()?.startsWith(CLEARING) === true; } catch { return false; }
 }
 /** Whether a sign-out pressed now clears this browser: choices saved before any sign-in belong to nobody and stay. */
 export function signOutClears(): boolean {
   try { return owner() !== null; } catch { return false; }
 }
-/** The server has answered this tab, though not with a yes. Nobody need wait any longer. */
-export function signOutAnswered() {
-  try { window.localStorage.removeItem(PENDING_KEY); } catch { /* It lapses by itself. */ }
-}
-/** The server said it could not sign out everywhere, or refused the deletion, so this browser keeps its plans. */
-export function signOutFailed() {
-  stopLeaving();
-  signOutAnswered();
+/** This press has its answer, so no tab need wait for it any longer. Another press is left to its own answer. */
+function settled(press: string | undefined) {
+  try { if (press && read(window.localStorage, PENDING_KEY, PENDING_MS)?.press === press) window.localStorage.removeItem(PENDING_KEY); } catch { /* It lapses by itself. */ }
 }
 
 function checkBrowser() {
@@ -253,34 +261,60 @@ function savedKeys({ STORAGE_KEY, PROGRESS_KEY, COURSE_PROGRESS_KEY }: typeof im
 }
 
 /** Whether a page whose check just failed may stay on show: the app's own offline opening, under the same rules. */
-export async function offlineAllowed(error: unknown): Promise<boolean> {
-  try { return await offlineAccount(owner(), error) !== null; } catch { return false; }
+export async function offlineAllowed(error: unknown): Promise<Account | null> {
+  try { return await offlineAccount(owner(), error); } catch { return null; }
+}
+/** The open page carries on under the app's offline opening, so nothing typed is lost to a reload (Astra Q12 J01-8). */
+export function carryOnOffline(now: Account): boolean {
+  if (locked || !active || active.owner !== now.owner || active.member !== true || owner() !== now.owner) return false;
+  Object.assign(active, now);
+  return true;
 }
 
-async function hasAnonymousChoices() {
+/** Choices that belong to nobody yet, exactly as they are now, or "" for none. Compared to tell whether they changed. */
+async function anonymousChoices(): Promise<string> {
   // A fresh browser needs no sync client. Recheck for a sharing start while IndexedDB was listing databases.
   if (window.localStorage.length === 0 && typeof indexedDB !== "undefined" && typeof indexedDB.databases === "function") {
     const databases = await indexedDB.databases().catch(() => null);
-    if (databases?.length === 0 && window.localStorage.length === 0) return false;
+    if (databases?.length === 0 && window.localStorage.length === 0) return "";
   }
   const records = await import("./browser-records");
-  if (savedKeys(records).length) return true;
   // A sharing record can outlive its localStorage keys.
   const sharing = await records.sharingState();
-  if (sharing === "unknown") throw new Error("Sharing unavailable");
-  // Another tab may have saved something while the sharing record was read.
-  return sharing === "shared" || savedKeys(records).length > 0;
+  if (sharing === "unknown" && !savedKeys(records).length) throw new Error("Sharing unavailable");
+  return savedNow(records, sharing);
+}
+function savedNow(records: typeof import("./browser-records"), sharing: string): string {
+  const saved = savedKeys(records).sort().map((key) => [key, window.localStorage.getItem(key)]);
+  return saved.length || sharing === "shared" ? JSON.stringify([saved, sharing === "shared"]) : "";
+}
+/**
+ * Marks choices that belong to nobody as this adult's, or as being cleared, if they are still the ones the adult was
+ * asked about. In turn with everything that saves them, and nothing may save for nobody once the mark is there, so what
+ * they agreed to is what happens (Astra Q12 J01-5). False when the choices have changed: ask again.
+ */
+async function claim(mark: string, seen: string, check: () => void): Promise<boolean> {
+  if (!seen && window.localStorage.length === 0) {
+    window.localStorage.setItem(OWNER_KEY, mark);
+    return true;
+  }
+  const records = await import("./browser-records");
+  const sharing = await records.sharingState();
+  return records.withHouseholdLock(() => records.inTurn(() => {
+    check();
+    if (owner() !== null || savedNow(records, sharing) !== seen) return false;
+    window.localStorage.setItem(OWNER_KEY, mark);
+    return true;
+  }));
 }
 
 /** check throws once this clear is no longer wanted: it ran out of time, or the browser moved on. Asked before every removal. */
-async function clearSavedChoices(check: () => void) {
-  check();
+async function clearSavedChoices(mark: string, check: () => void) {
   const still = () => {
     check();
-    if (owner() !== CLEARING) throw new Error("Account changed");
+    if (owner() !== mark) throw new Error("Account changed");
   };
-  // A failed or interrupted clear must never turn the remaining keys into anonymous choices.
-  window.localStorage.setItem(OWNER_KEY, CLEARING);
+  still();
   window.localStorage.removeItem(OFFLINE_KEY);
   const records = await import("./browser-records");
   still();
@@ -305,13 +339,14 @@ export type Choice = "attach" | "discard";
 /**
  * An address alone never clears anything: an old "signed out" or "deleted" page can be reopened long after another
  * sign-in. left is the server's answer to what was pressed in this tab (answersPress), and it counts only for that
- * adult. A plain sign-out also counts while it is on its way, once the server says nobody is signed in.
+ * adult. Nothing else clears a plan: not a sign-out still on its way, nor one whose answer never came (Q12 J01-6).
  */
 export async function openBrowser(check: CheckSession, choose: () => Promise<Choice>, left = false): Promise<Account | null | "expired"> {
   lockBrowser();
   const started = generation;
-  const previous = owner();
-  const moved = () => { if (generation !== started || owner() !== previous) throw new Error("Account changed"); };
+  const stored = owner();
+  const previous = ownerName(stored);
+  const moved = () => { if (generation !== started || owner() !== stored) throw new Error("Account changed"); };
   let account: Account | null;
   let checked = true;
   let asked: number;
@@ -321,7 +356,7 @@ export async function openBrowser(check: CheckSession, choose: () => Promise<Cho
     try {
       account = await check();
     } catch (error) {
-      account = await offlineAccount(previous, error);
+      account = await offlineAccount(stored, error);
       if (!account) throw error;
       checked = false;
     }
@@ -335,15 +370,15 @@ export async function openBrowser(check: CheckSession, choose: () => Promise<Cho
   const next = account?.owner ?? null;
   // A server that says signed out, expired or no membership ends offline opening at once, whatever happens next.
   if (checked && account?.member !== true) rememberOffline(null);
-  const gone = previous !== null && ((left && leaving()?.adult === previous) || (pressed?.type === "sign-out" && pressed.adult === previous));
+  const gone = previous !== null && left && leaving()?.adult === previous;
   // An expired session is not a request to erase a returning adult's work.
-  if (!next && previous && previous !== CLEARING && !gone) return "expired";
+  if (!next && previous && !gone) return "expired";
 
   let discard = previous !== null;
-  let answered = discard || !next;
-  if (!answered && await inTime(hasAnonymousChoices)()) {
+  // What belongs to nobody, as the adult was asked about it. Nobody is asked when it is already somebody's.
+  let seen = "";
+  if (previous === null && next && (seen = await inTime(anonymousChoices)())) {
     discard = await choose() === "discard";
-    answered = true;
     // The question may have stood for days, so only the new answer counts from here.
     asked = Date.now();
     account = await check();
@@ -359,19 +394,25 @@ export async function openBrowser(check: CheckSession, choose: () => Promise<Cho
   async function enter() {
     moved();
     wanted();
-    // Another tab saved choices, or pressed sign out, while this one waited its turn. Start again, outside the lock.
-    if (!answered && await hasAnonymousChoices()) return "again" as const;
+    // Another tab pressed sign out while this one waited its turn. Start again, outside the lock.
     if (!left && next && previous === next && outstanding()?.adult === next) return "again" as const;
-    moved();
-    wanted();
     if (previous !== next) {
-      if (discard) await clearSavedChoices(wanted);
+      const mark = CLEARING + (previous ?? "");
+      if (previous !== null) window.localStorage.setItem(OWNER_KEY, mark);
+      else if (stored !== null) window.localStorage.removeItem(OWNER_KEY);
+      // Choices saved or changed since the question: ask again, about those.
+      if (previous === null && !(await claim(discard ? mark : next!, seen, wanted))) return "again" as const;
+      if (discard) await clearSavedChoices(mark, wanted);
       wanted();
-      if (next) window.localStorage.setItem(OWNER_KEY, next);
-      else window.localStorage.removeItem(OWNER_KEY);
     }
-    // Still signed in, or already cleared: it was refused, or it is done. It must not clear anything later.
-    signOutFailed();
+    if (next) window.localStorage.setItem(OWNER_KEY, next);
+    else window.localStorage.removeItem(OWNER_KEY);
+    // Still signed in, or already cleared: it was refused, or it is done. It must not clear anything later. Another
+    // tab's press is left to its own answer, unless its plans have just gone.
+    const pending = outstanding();
+    if (pending && pending.adult !== next) window.localStorage.removeItem(PENDING_KEY);
+    settled(leaving()?.press);
+    stopLeaving();
     active = account;
     verify = check;
     locked = false;

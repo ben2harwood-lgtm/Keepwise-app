@@ -1,9 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
 import { freshForDeletion } from "../lib/account-erasure";
-import { KEEP_SECONDS, keepSecondsLeft, needsRenewal, PAY_FRESH_SECONDS, provedAt, recentlyProved, RENEW_COOKIE, renewSession, SESSION_COOKIE, KEPT_COOKIE } from "../lib/auth/renewal";
+import { KEEP_SECONDS, keepSecondsLeft, needsRenewal, PAY_FRESH_SECONDS, provedAt, recentlyProved, renewSession } from "../lib/auth/renewal";
 import { resolveAdultSession } from "../lib/auth/session";
 import { middleware } from "../middleware";
+import { cookiesOf, setBy } from "./helpers/sign-in-cookies";
+const HERE = cookiesOf("adult");
 
 const NOW = Date.parse("2027-01-10T09:00:00Z");
 const S = NOW / 1000;
@@ -125,23 +127,23 @@ describe("renewing with the provider", () => {
 
 describe("middleware", () => {
   const MARK = "0123456789abcdef".repeat(2);
-  const KEPT = { [RENEW_COOKIE]: `${MARK}.renew-token`, [KEPT_COOKIE]: MARK };
+  const KEPT = { [HERE.renew]: `${MARK}.renew-token`, [HERE.kept]: MARK };
   const visit = (path: string, cookies: Record<string, string>, method = "GET") => middleware(new NextRequest(`https://keepwise.example${path}`, { method,
     headers: { cookie: Object.entries(cookies).map(([k, v]) => `${k}=${v}`).join("; ") } }));
   it("renews before the page runs, and hands the page the new session", async () => {
     vi.stubGlobal("fetch", good());
-    const response = await visit("/library", { [SESSION_COOKIE]: OLD, ...KEPT, other: "kept" });
+    const response = await visit("/library", { [HERE.session]: OLD, ...KEPT, other: "kept" });
     const seen = response.headers.get("x-middleware-request-cookie")!;
-    expect(seen).toContain(`${SESSION_COOKIE}=${token(S - 2 * DAY)}`); expect(seen).toContain("other=kept"); expect(seen).not.toContain(OLD);
-    expect(response.cookies.get(SESSION_COOKIE)).toMatchObject({ httpOnly: true, secure: true, sameSite: "lax", maxAge: 3600 });
-    expect(response.cookies.get(RENEW_COOKIE)).toMatchObject({ value: `${MARK}.next-renew-token`, httpOnly: true, secure: true, maxAge: 28 * DAY });
-    expect(response.headers.get("set-cookie")).not.toContain(KEPT_COOKIE);
+    expect(seen).toContain(`${HERE.session}=${token(S - 2 * DAY)}`); expect(seen).toContain("other=kept"); expect(seen).not.toContain(OLD);
+    expect(setBy(response, "session")).toMatchObject({ httpOnly: true, secure: true, sameSite: "lax", maxAge: 3600 });
+    expect(setBy(response, "renew")).toMatchObject({ value: `${MARK}.next-renew-token`, httpOnly: true, secure: true, maxAge: 28 * DAY });
+    expect(response.headers.get("set-cookie")).not.toContain(HERE.kept);
     expect(response.headers.get("cache-control")).toContain("no-store");
   });
   it("forgets both cookies when the sign-in was ended elsewhere", async () => {
     vi.stubGlobal("fetch", answer(400, { error_code: "refresh_token_not_found" }));
-    const response = await visit("/library", { [SESSION_COOKIE]: OLD, ...KEPT });
-    expect(response.cookies.get(SESSION_COOKIE)?.maxAge).toBe(0); expect(response.cookies.get(RENEW_COOKIE)?.maxAge).toBe(0); expect(response.cookies.get(KEPT_COOKIE)?.maxAge).toBe(0);
+    const response = await visit("/library", { [HERE.session]: OLD, ...KEPT });
+    expect(setBy(response, "session")?.maxAge).toBe(0); expect(setBy(response, "renew")?.maxAge).toBe(0); expect(setBy(response, "kept")?.maxAge).toBe(0);
     expect(response.headers.get("x-middleware-request-cookie") ?? "").not.toContain("kw_adult");
   });
   it("changes nothing while the provider is down", async () => {
@@ -153,14 +155,14 @@ describe("middleware", () => {
     for (const path of ["/library", "/sign-in"]) {
       const response = await visit(path, { ...KEPT });
       expect(response.headers.get("set-cookie")).toBeNull();
-      expect(response.headers.get("x-middleware-request-cookie") ?? "").not.toContain(SESSION_COOKIE);
+      expect(response.headers.get("x-middleware-request-cookie") ?? "").not.toContain(HERE.session);
     }
     vi.stubGlobal("fetch", good());
     // The cookie's date still comes from the first sign-in, so the wait never adds to the 30 days.
-    expect((await visit("/library", { ...KEPT })).cookies.get(RENEW_COOKIE)).toMatchObject({ value: `${MARK}.next-renew-token`, maxAge: 28 * DAY });
+    expect(setBy((await visit("/library", { ...KEPT })), "renew")).toMatchObject({ value: `${MARK}.next-renew-token`, maxAge: 28 * DAY });
     // If the provider then says the old token is spent, the adult signs in again.
     vi.stubGlobal("fetch", answer(400, { error_code: "refresh_token_already_used" }));
-    expect((await visit("/library", { ...KEPT })).cookies.get(RENEW_COOKIE)?.maxAge).toBe(0);
+    expect(setBy((await visit("/library", { ...KEPT })), "renew")?.maxAge).toBe(0);
   });
   it.each(["/account", "/account/delete", "/api/account/membership", "/checkout/system", "/gift", "/plan", "/sign-in"])("renews for %s", async path => {
     const call = good(); vi.stubGlobal("fetch", call);
@@ -179,16 +181,16 @@ describe("middleware", () => {
   });
   it("does not renew without the tick, or while the hour lasts", async () => {
     const call = good(); vi.stubGlobal("fetch", call);
-    await visit("/library", { [SESSION_COOKIE]: OLD }); await visit("/library", { [SESSION_COOKIE]: token(S), ...KEPT });
+    await visit("/library", { [HERE.session]: OLD }); await visit("/library", { [HERE.session]: token(S), ...KEPT });
     expect(call).not.toHaveBeenCalled();
   });
-  it.each([["no mark", {}], ["another sign-in's mark", { [KEPT_COOKIE]: "f".repeat(32) }]])("removes cookies a late renewal put back: %s", async (_, mark) => {
+  it.each([["no mark", {}], ["another sign-in's mark", { [HERE.kept]: "f".repeat(32) }]])("removes cookies a late renewal put back: %s", async (_, mark) => {
     const call = good(); vi.stubGlobal("fetch", call);
-    const response = await visit("/library", { [SESSION_COOKIE]: token(S), [RENEW_COOKIE]: `${MARK}.renew-token`, ...mark });
+    const response = await visit("/library", { [HERE.session]: token(S), [HERE.renew]: `${MARK}.renew-token`, ...mark });
     expect(call).not.toHaveBeenCalled(); expect(response.headers.get("x-middleware-request-cookie") ?? "").not.toContain("kw_adult");
-    for (const name of [SESSION_COOKIE, RENEW_COOKIE, KEPT_COOKIE]) expect(response.cookies.get(name)?.maxAge).toBe(0);
+    for (const name of [HERE.session, HERE.renew, HERE.kept]) expect(response.cookies.get(name)?.maxAge).toBe(0);
   });
   it("leaves a public page's shared copy without cookies then too", async () => {
-    expect((await visit("/start", { [RENEW_COOKIE]: `${MARK}.renew-token` })).headers.get("set-cookie")).toBeNull();
+    expect((await visit("/start", { [HERE.renew]: `${MARK}.renew-token` })).headers.get("set-cookie")).toBeNull();
   });
 });

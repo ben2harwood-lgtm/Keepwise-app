@@ -6,7 +6,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { getAdultSession } from "../../../lib/auth/session";
 import { getDb } from "../../../lib/db";
-import { ERASURE_COOKIE, deletionState, freshForDeletion, receiptHash } from "../../../lib/account-erasure";
+import { ERASURE_COOKIE, deletionState, freshForDeletion, readReceipt, receiptHash } from "../../../lib/account-erasure";
 import { canEndNow, memberSubscription, paymentRefund, ukDay } from "../../../lib/billing/membership-account";
 import { membershipState } from "../../../lib/billing/membership-state";
 import { deletionRollback } from "../../../lib/release";
@@ -83,8 +83,8 @@ export default async function DeleteAccountPage({ searchParams }: { searchParams
   </main>;
   const state = (await searchParams)?.state;
   const session = await getAdultSession();
-  const receipt = (await cookies()).get(ERASURE_COOKIE)?.value;
-  const job = receipt && /^[a-f0-9]{64}$/.test(receipt)
+  const receipt = readReceipt((await cookies()).get(ERASURE_COOKIE)?.value)?.receipt;
+  const job = receipt
     ? await getDb()?.from("kwe_erasure_jobs").select("subject").eq("receipt_hash", receiptHash(receipt)).maybeSingle() : null;
   const validReceipt = !!job?.data && !job.error;
   const done = validReceipt && job?.data?.subject === null && session.status === "absent";
@@ -117,5 +117,7 @@ export default async function DeleteAccountPage({ searchParams }: { searchParams
         <p><Link prefetch={false} href="/library">Return to member area</Link></p>
       </>}
   </div></div></main>;
-  return session.status === "authenticated" ? <AdultPage owner={adultTag(session.user.id)}>{content}</AdultPage> : content;
+  // The finished page says this browser is signed out, so it shows only once the browser check has found nobody here.
+  return session.status === "authenticated" || done
+    ? <AdultPage owner={session.status === "authenticated" ? adultTag(session.user.id) : ""}>{content}</AdultPage> : content;
 }

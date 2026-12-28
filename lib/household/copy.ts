@@ -6,7 +6,8 @@ export type CopyGroup = "dashboard" | "app-guides" | "times" | "child" | "provid
   | "restore-date" | "worries-help"
   | "restore-recheck" | "restore-kept"
   | "library-999" | "calendar-words" | "clear-words" | "restore-no-map" | "carer-safety" | "two-homes-safety" | "lesson-words"
-  | "plan-safety" | "overnight-place" | "clear-scope" | "typing-privacy";
+  | "plan-safety" | "overnight-place" | "clear-scope" | "typing-privacy" | "programme-landline" | "travel-ni" | "clear-kept"
+  | "clear-changed" | "restore-old-browser";
 export function approved(group: CopyGroup) {
   return process.env.KEEPWISE_DASHBOARD_COPY?.split(",").includes(group) === true;
 }

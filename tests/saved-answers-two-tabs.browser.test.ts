@@ -306,6 +306,9 @@ describe.skipIf(!existsSync(chrome))("one browser's saved choices in two tabs", 
     await press(page, "Clear everything saved in this browser");
     await listed.waitFor();
     await page.evaluate(() => (window as unknown as { mend: () => void }).mend());
+    // Now that they can be read, this isn't what the dialog opened on: it asks once more (Q17 J01-3).
+    await press(page, "Confirm clear everything");
+    await page.getByText("Nothing was changed.").first().waitFor();
     await press(page, "Confirm clear everything");
     await page.getByText("All the listed choices and progress were cleared from this browser.").first().waitFor();
     expect(await stored(page, key)).toBeNull();

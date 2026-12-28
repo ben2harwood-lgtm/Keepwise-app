@@ -54,14 +54,14 @@ describe("J01-1: unreadable storage never passes the replacement check", () => {
 
   it("sends unreadable choices to the preview, which says so, and lets only that preview's press recover them", () => {
     const picker = between(household, "const sequence = ++selection.current;", "Could not restore the file.");
-    expect(picker).toContain('needsPreview(schema, parsed, current) || before === "unreadable"');
+    expect(picker).toContain('needsPreview(schema, parsed, current) || isUnreadable(before)');
     expect(picker).toContain("if (!unchanged(before, now)) preview();");
-    expect(picker).toContain("await applyBackup(parsed, before, stillHere)");
+    expect(picker).toContain("await applyBackup(parsed, before, () => stillHere()");
     expect(household).toContain("{recovering && <p>{UNREADABLE}</p>}");
     const replace = between(household, "const owner = previewFor.current;", "Replace saved choices</button>");
-    expect(replace).toContain('const recovery = recovering && expected === "unreadable" && now === "unreadable";');
+    expect(replace).toContain('const recovery = recovering && isUnreadable(now) && now === expected;');
     expect(replace).toContain("(!recovery && !unchanged(expected, now))");
-    expect(replace).toContain("await applyBackup(pendingBackup, expected, still)");
+    expect(replace).toContain("await applyBackup(pendingBackup, expected, () => still()");
     expect(household).not.toMatch(/savedNow\(schema\) !== before|now !== confirmed\.current/);
   });
 });
@@ -90,8 +90,8 @@ describe("J01-2: replacing and clearing check the same adult at the end", () => 
     expect(replace.indexOf("await refusedWhileSharing()")).toBeLessThan(replace.indexOf("!sameAdult(owner.adult)"));
     expect(replace.indexOf("!sameAdult(owner.adult)")).toBeLessThan(replace.indexOf("applyBackup("));
     const clear = between(household, "async function clear()", "const taskLabels");
-    expect(clear.indexOf("const adult = accountNow();")).toBeLessThan(clear.indexOf("await prepareClear()"));
-    expect(clear.indexOf("await prepareClear()")).toBeLessThan(clear.indexOf("if (!sameAdult(adult))"));
+    expect(clear.indexOf("const adult = accountNow();")).toBeLessThan(clear.indexOf("await prepareClear("));
+    expect(clear.indexOf("await prepareClear(")).toBeLessThan(clear.indexOf("if (!sameAdult(adult))"));
     expect(clear.indexOf("if (!sameAdult(adult))")).toBeLessThan(clear.indexOf("restoreBackup(emptyBackup(schema)"));
     // A preview opened by an adult who has left goes when the page next reads its storage.
     expect(between(household, "function load()", "load(); window.addEventListener")).toContain("!sameAdult(previewFor.current.adult)");
@@ -122,7 +122,7 @@ describe("J01-6, J01-7: household selections stay in this tab, for this adult an
     expect(read("components/household/MapHome.tsx")).not.toContain("#person=");
     const programmes = read("components/programmes/ProgrammesApp.tsx");
     expect(programmes).not.toContain("location.hash");
-    expect(programmes).toContain("takePersonTarget()");
+    expect(programmes).toContain("takePersonTarget(map ?? undefined)");
   });
 
   it("hands a step or person over once, only to the adult who set it", async () => {
@@ -161,7 +161,7 @@ describe("J01-6, J01-7: household selections stay in this tab, for this adult an
     for (const other of [{ metaKey: true }, { ctrlKey: true }, { shiftKey: true }, { altKey: true }, { button: 1 }, { defaultPrevented: true }]) {
       expect(sameTabClick({ ...click, ...other })).toBe(false);
     }
-    expect(read("components/household/HouseholdGlance.tsx")).toContain("if (sameTabClick(e)) aimAtStep(a.key);");
+    expect(read("components/household/HouseholdGlance.tsx")).toContain("if (sameTabClick(e)) aimAtStep(a.key, map);");
     expect(read("components/household/MapHome.tsx").match(/if \(sameTabClick\(e\)\) aimAtPerson\(/g)).toHaveLength(2);
   });
 });

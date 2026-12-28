@@ -67,6 +67,16 @@ it("the sign-in client reads a redirect as an outage, not a refusal or a success
   expect(calls.every(call => call.redirect === "manual")).toBe(true);
 });
 
+it("only a 204 confirms a sign-out, never a page that answers 200 (Astra Q11 J01-2)", async () => {
+  const { revokeProviderSession } = await import("../lib/auth/session");
+  for (const [status, body] of [[200, "[]"], [200, "{}"], [200, "<html>Welcome</html>"], [201, null], [202, null]] as const) {
+    answer = () => new Response(body, { status });
+    for (const scope of ["local", "global"] as const) expect(await revokeProviderSession("madeup", scope), `${status} ${body}`).toBe(false);
+  }
+  answer = () => new Response(null, { status: 204 });
+  expect(await revokeProviderSession("madeup", "global")).toBe(true);
+});
+
 it("the sign-in client reads a sign-in ended on another device as signed out, not as an outage", async () => {
   const { getAuthClient, verifyProviderIdentity } = await import("../lib/auth/session");
   for (const [status, error_code] of [[403, "session_not_found"], [403, "bad_jwt"], [403, "user_not_found"]] as const) {
@@ -90,7 +100,7 @@ it.each([408, 429, 500, 503, 507, 520])("a %s is an outage for a sign-in and an 
 
 /** R69 J01-8: the key or token has already gone by the time a redirect to https arrives. */
 it("no Supabase client sends anything over plain http, except to this computer outside production", async () => {
-  answer = () => Response.json([]);
+  answer = () => new Response(null, { status: 204 });
   const clients = async () => {
     vi.resetModules();
     const { getDb } = await import("../lib/db");

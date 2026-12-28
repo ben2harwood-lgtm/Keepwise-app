@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
-import { EMAIL_COOKIE, FLOW_COOKIE, SESSION_COOKIE } from "../lib/auth/policy";
+import { EMAIL_COOKIE, FLOW_COOKIE } from "../lib/auth/policy";
 
 const mocks = vi.hoisted(() => ({
   getAuthClient: vi.fn(), verifyProviderIdentity: vi.fn(), ensureAdultIdentity: vi.fn(), identityStore: vi.fn(),
@@ -13,6 +13,8 @@ import { POST as requestLink } from "../app/auth/request/route";
 import { POST as typeCode } from "../app/auth/code/route";
 import * as reviewer from "../lib/auth/reviewer";
 import { isReviewerCode, isReviewerEmail, reviewerConfig } from "../lib/auth/reviewer";
+import { cookiesOf, setBy } from "./helpers/sign-in-cookies";
+const HERE = cookiesOf("adult");
 
 const ORIGIN = "https://keepwise.example";
 const NOW = Date.parse("2026-12-20T09:00:00Z");
@@ -114,7 +116,7 @@ describe("store-review sign-in routes", () => {
     expect(mocks.generateLink).toHaveBeenCalledWith({ type: "magiclink", email: REVIEWER });
     expect(mocks.verifyOtp).toHaveBeenCalledWith({ token_hash: "h".repeat(40), type: "email" });
     expect(mocks.verifyProviderIdentity).toHaveBeenCalledWith(mocks.getAuthClient(), TOKEN);
-    expect(response.cookies.get(SESSION_COOKIE)?.value).toBe(TOKEN);
+    expect(setBy(response, "session")?.value).toBe(TOKEN);
   });
   it("creates the review account if it was deleted, so the deletion test can be repeated", async () => {
     on();
@@ -122,7 +124,7 @@ describe("store-review sign-in routes", () => {
       .mockResolvedValueOnce({ data: { properties: { hashed_token: "h".repeat(40) } }, error: null });
     const response = await typeCode(form("/auth/code", `code=${CODE}`, withCookies(REVIEWER)));
     expect(mocks.createUser).toHaveBeenCalledWith({ email: REVIEWER, email_confirm: true });
-    expect(response.cookies.get(SESSION_COOKIE)?.value).toBe(TOKEN);
+    expect(setBy(response, "session")?.value).toBe(TOKEN);
   });
   it("treats a wrong code for the review address like any wrong code, and counts it", async () => {
     on();
@@ -130,7 +132,7 @@ describe("store-review sign-in routes", () => {
     expect(reasonOf(response)).toBe("code-invalid");
     expect(mocks.rpc.mock.calls).toEqual([["kws_reviewer_reserve"]]);
     expect(mocks.generateLink).not.toHaveBeenCalled();
-    expect(response.cookies.get(SESSION_COOKIE)).toBeUndefined();
+    expect(setBy(response, "session")).toBeUndefined();
   });
   it("refuses even the right code while locked, and does not touch the provider", async () => {
     on();
@@ -138,7 +140,7 @@ describe("store-review sign-in routes", () => {
     const response = await typeCode(form("/auth/code", `code=${CODE}`, withCookies(REVIEWER)));
     expect(reasonOf(response)).toBe("code-invalid");
     expect(mocks.generateLink).not.toHaveBeenCalled();
-    expect(response.cookies.get(SESSION_COOKIE)).toBeUndefined();
+    expect(setBy(response, "session")).toBeUndefined();
   });
   it.each([
     ["the counter errors", async () => ({ data: null, error: { message: "down" } })],
@@ -156,7 +158,7 @@ describe("store-review sign-in routes", () => {
   it("accepts a correct fifth code and clears the count through its reservation", async () => {
     on();
     const response = await typeCode(form("/auth/code", `code=${CODE}`, withCookies(REVIEWER)));
-    expect(response.cookies.get(SESSION_COOKIE)?.value).toBe(TOKEN);
+    expect(setBy(response, "session")?.value).toBe(TOKEN);
     expect(mocks.rpc.mock.calls).toEqual([["kws_reviewer_reserve"], ["kws_reviewer_reset", { p_attempt: 5 }]]);
   });
   it("never lets the fixed code sign in another address, or anyone once it has expired", async () => {
@@ -174,6 +176,6 @@ describe("store-review sign-in routes", () => {
     const response = await typeCode(form("/auth/code", `code=${CODE}`, withCookies(REVIEWER)));
     expect(reasonOf(response)).toBe("unavailable");
     expect(mocks.rpc.mock.calls).toEqual([["kws_reviewer_reserve"]]);
-    expect(response.cookies.get(SESSION_COOKIE)).toBeUndefined();
+    expect(setBy(response, "session")).toBeUndefined();
   });
 });

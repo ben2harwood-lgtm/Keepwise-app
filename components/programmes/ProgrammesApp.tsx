@@ -35,24 +35,30 @@ export function ProgrammesApp({ baseSchema, syncOn = false }: { baseSchema: Memb
   const { viewer, loaded } = useSharingHere(syncOn);
   const schema = useMemo(() => ({ ...baseSchema, sliceReaders }), [baseSchema]);
   const { state, ready: memberReady, message, update } = useMember(schema);
-  // Hold person labels until the shared-plan viewer is known, so a partner never briefly sees the maker as "You".
-  const ready = memberReady && loaded;
   const [person, setPerson] = useState<Person["id"] | "unknown" | null>(null);
+  // The household map link's person is taken once the saved map can be read, so it is checked against that map.
+  const [aimTaken, setAimTaken] = useState(false);
+  // Hold person labels until the shared-plan viewer is known, so a partner never briefly sees the maker as "You". Hold
+  // the start cards until a linked person is taken too, so nobody else is ever shown as chosen first (Astra Q17 J01-7).
+  const ready = memberReady && loaded && aimTaken;
   const [started, setStarted] = useState<string | null>(null);
   const [refused, setRefused] = useState<"full" | "failed" | null>(null);
   const today = todayLocal();
 
-  // A person on the household map preselects them through this tab's memory, bound to the signed-in adult, never the
-  // address: a fragment still shows in history and copied links (Astra R40 J01-6). An older "#person=" address is
-  // ignored, and so is a query string.
-  useEffect(() => {
-    const aimed = takePersonTarget();
-    if (isPersonId(aimed)) setPerson(aimed);
-  }, []);
-
   const slices = state.version === 2 ? state.slices : {};
   const stored = slices[SLICE] === undefined ? null : readHouseholdMap(slices[SLICE]);
   const map = stored && joinHousehold(stored, slices[MARKS_SLICE] === undefined ? null : readHouseholdMarks(slices[MARKS_SLICE]));
+
+  // A person on the household map preselects them through this tab's memory, bound to the signed-in adult's account id
+  // and that household map, never the address: a fragment still shows in history and copied links (Astra R40 J01-6). An
+  // older "#person=" address is ignored, and so is a query string. A person aimed at on a map since replaced comes back
+  // as "unknown": the adult chooses, and nobody else is picked for them (Astra Q17 J01-7).
+  useEffect(() => {
+    if (!memberReady || !loaded || aimTaken) return;
+    const aimed = takePersonTarget(map ?? undefined);
+    if (aimed === "unknown" || isPersonId(aimed)) setPerson(aimed);
+    setAimTaken(true);
+  }, [memberReady, loaded, aimTaken]); // eslint-disable-line react-hooks/exhaustive-deps
   const programmes = (slices[PROGRAMMES_SLICE] === undefined ? null : readProgrammes(slices[PROGRAMMES_SLICE])) ?? EMPTY;
 
   /** Applies a change and stores it. True only once something has changed and been saved. */
@@ -245,7 +251,7 @@ function StepCard({ step, onToggle }: { step: RunStep; onToggle: (done: boolean)
     </div>
     {!done && <>
       <p className={styles.muted} style={{ margin: 0 }}>{step.why}</p>
-      <ol className={styles.steps}>{step.steps.map((line, i) => <li key={i}>{line}</li>)}</ol>
+      <ol className={styles.steps}>{step.steps.map((line, i) => <li key={i}><StepLine line={line} /></li>)}</ol>
       {step.link && <p style={{ margin: 0 }}><a href={step.link.href}>{step.link.label}</a></p>}
     </>}
     <p style={{ margin: 0 }}>
@@ -255,4 +261,12 @@ function StepCard({ step, onToggle }: { step: RunStep; onToggle: (done: boolean)
       </button>
     </p>
   </div>;
+}
+
+/** Northern Ireland's alternative police number is the one link in its line; 101 stays plain text (shared words item 4). */
+const NI_NUMBER = "028 9065 0222";
+function StepLine({ line }: { line: string }) {
+  const at = line.indexOf(NI_NUMBER);
+  if (at < 0) return <>{line}</>;
+  return <>{line.slice(0, at)}<a href="tel:02890650222">{NI_NUMBER}</a>{line.slice(at + NI_NUMBER.length)}</>;
 }

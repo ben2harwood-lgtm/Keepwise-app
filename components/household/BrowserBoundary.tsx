@@ -4,9 +4,8 @@ import React, { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef,
 import { usePathname } from "next/navigation";
 import { SignOutState, StillSignedIn, saysStillSignedIn, type SignOut } from "./ClearSavedChoices";
 import { CheckedAdult } from "./AdultPage";
-import { answersPress, ASK_MS, beginLeaving, CHECK_MS, beginSignOut, beginSignOutEverywhere, inTime, lockBrowser, openBrowser, OWNER_KEY, PENDING_KEY, PENDING_MS, signedOutHere, signOutAnswered, signOutClears, signOutFailed, type CheckSession, type Choice } from "../../lib/household/browser-privacy";
+import { answersPress, ASK_MS, beginLeaving, CHECK_MS, beginSignOut, beginSignOutEverywhere, inTime, lockBrowser, openBrowser, OWNER_KEY, PENDING_KEY, PENDING_MS, pressRefused, signedOutHere, signOutClears, type CheckSession, type Choice } from "../../lib/household/browser-privacy";
 import { serverTimeKnown, trustServerTime } from "../../lib/household/server-day";
-import { SWITCHES } from "../../features/something-happened/switches";
 import { watchSession } from "../../lib/household/session-watch";
 import type { GateWords } from "../../lib/household/gate-words";
 
@@ -30,8 +29,6 @@ type Props = { children: React.ReactNode; checkAction: CheckSession; words?: Gat
  * it waits for the next sign-in.
  */
 async function dropOldRecord() {
-  // Nothing is kept in the opening version, so there is nothing to clean up.
-  if (!SWITCHES.keep) return;
   try {
     // Loaded for everyone, because asking for it only when a record exists would show our server that one does.
     const { exclusive, sweepRecords } = await import("../../features/something-happened/browser");
@@ -73,13 +70,14 @@ export function BrowserGate({ children, checkAction, words }: Props) {
   // server action. That is not a new page or a new adult, so it must not lock the open page and check again: the page's
   // readers would reload while locked and show "We couldn't read the saved plan" until a reload. A new path still
   // mounts a new gate (BrowserBoundary's key), and each check uses the latest action. The refreshed page may belong to
-  // a sign-in that has changed since, so the server is asked, and only a different adult closes the page.
+  // a sign-in that has changed since, so the server is asked, and only a different adult closes the page. Anything
+  // private in it waits for that answer (AdultPage.tsx).
   const check = useRef(checkAction);
-  const askNow = useRef<(() => void) | undefined>(undefined);
+  const askNow = useRef<(() => Promise<boolean>) | undefined>(undefined);
   useEffect(() => {
     if (check.current === checkAction) return;
     check.current = checkAction;
-    askNow.current?.();
+    void askNow.current?.();
   }, [checkAction]);
   // "leaving": sign-out or deletion was pressed here, so nothing private shows while the answer is on its way.
   const [state, setState] = useState<"checking" | "ready" | "blocked" | "expired" | "leaving">("checking");
@@ -134,8 +132,11 @@ export function BrowserGate({ children, checkAction, words }: Props) {
         Object.assign(field, { type: "hidden", name, value });
         form.append(field);
       };
-      const { press, adult } = begin(form.querySelector<HTMLInputElement>("input[name=owner]")?.value || opened?.owner || page);
+      const known = form.querySelector<HTMLInputElement>("input[name=owner]")?.value || opened?.owner || page;
+      const { press, adult } = begin(known);
       send("press", press);
+      // Nobody has been named yet, so this is only whose choices are saved here. The adult signed in may be another one.
+      if (adult && !known) send("guess", "1");
       if (adult) send("owner", adult);
       leaving = true;
       unwatch?.();
@@ -173,9 +174,9 @@ export function BrowserGate({ children, checkAction, words }: Props) {
     /** Lets the page go, only for the adult it was made for. */
     function show(adult: string | null, signOutState: SignOut) {
       page = madeFor() ?? page;
-      if (page !== undefined && page !== adult) return wrong();
+      if (page !== undefined && page !== (adult ?? "")) return wrong();
       found.current = { ...signOutState, checked: true };
-      setChecked({ adult, wrong });
+      setChecked({ adult, first: page, wrong, confirm: () => askNow.current?.() ?? Promise.resolve(true) });
       release();
       setState("ready");
     }
@@ -250,11 +251,8 @@ export function BrowserGate({ children, checkAction, words }: Props) {
       const everywhere = pathname === "/sign-in" && params.get("signed_out") === "everywhere" && answers("everywhere");
       const left = everywhere || (pathname === "/sign-in" && params.get("signed_out") === "1" && answers("sign-out")) ||
         (pathname === "/account/delete" && params.get("state") === "done" && answers("delete"));
-      // Any other answer from the deletion page is a refusal, except "retry", which may have gone through.
-      if (saysStillSignedIn(window.location) || (pathname === "/account/delete" && !["done", "retry", null].includes(params.get("state"))) ||
-        // Sent to sign in again: nothing was deleted.
-        (pathname === "/sign-in" && params.get("next") === "/account/delete")) signOutFailed();
-      else if (pathname === "/account/delete" && params.get("state") === "retry") signOutAnswered();
+      // Any other answer to this tab's press is a refusal, except "retry", which may have gone through.
+      if (!left) pressRefused(params.get("press"), pathname === "/account/delete" && params.get("state") === "retry");
       const account = await openBrowser(checkNow, () => new Promise((resolve, reject) => {
         cancel = reject;
         setChoose(() => (answer: Choice) => { setChoose(null); resolve(answer); });

@@ -3,7 +3,9 @@ import Link from "next/link";
 import { memberButton } from "../lib/member/ui";
 import { BodyPortal, Fold } from "./household/Fold";
 import React, { useEffect, useRef, useState } from "react";
-import { forgetCourseProgress } from "../lib/course/progress";
+import { COURSE_PROGRESS_KEY, forgetCourseProgress } from "../lib/course/progress";
+import { canHoldHouseholdLock } from "../lib/household/lock";
+import { SHARING_HINT } from "../lib/sync/hint-key";
 import { assemblePlan, type FactSet } from "../lib/first-phone/assemble";
 import { EMPTY_PROGRESS, migrateProgress, progressFor, todayLocal } from "../lib/first-phone/progress";
 import { MARKS_SLICE, SLICE } from "../lib/household/state";
@@ -18,7 +20,7 @@ import { copyIsOlder } from "../lib/member/copy-date";
 import { formatDay } from "../lib/first-phone/assemble";
 import { keptOnDevice } from "../lib/first-phone/browser";
 import { KEEP_ANSWERS } from "../lib/first-phone/keep-switch";
-import { MEMBER_CHANGE_EVENT, NotPutBack, SavedChoicesChanged, downloadBackup, readBackup, restoreBackup, savedState, updateMemberHeld, withHouseholdLock } from "../lib/member/browser";
+import { MEMBER_CHANGE_EVENT, NotPutBack, SavedChoicesChanged, downloadBackup, isUnreadable, nothingSaved, readBackup, restoreBackup, savedState, updateMemberHeld, withHouseholdLock } from "../lib/member/browser";
 import { inTurn } from "../lib/first-phone/lock";
 import { answersBelong } from "../lib/member/first-phone";
 import { recordBackup } from "../lib/household/storage-keep";
@@ -58,6 +60,11 @@ export function incidentLine(records: boolean | null): string | null {
 
 /** Records are still here, or may be. Trying again lists them. */
 const INCIDENTS_LEFT = "Household choices were cleared, but we couldn’t clear your Something’s happened records. Try again.";
+/**
+ * Records found at confirmation that the dialog didn't list: kept, and the parent is told the clear was incomplete and
+ * that starting again lists them (Astra Q17 J01-6). CLM-422-477, group clear-kept, pending; closed, INCIDENTS_LEFT.
+ */
+export const INCIDENTS_KEPT = "Household choices were cleared, but your Something’s happened records are still in this browser because they weren’t listed. Start the clear again to see them listed and confirm.";
 
 /**
  * Clear everything's last two parts, each tried whatever happened to the other, so a course progress failure never
@@ -72,13 +79,25 @@ export function clearRest(forgetCourses: () => boolean = forgetCourseProgress, i
   // Records are deleted only when the dialog listed them (Astra R40 J01-5): with clear-words closed and storage that
   // can't be read, the dialog leaves them out, so they stay. `listed` is what the dialog showed when it opened.
   const shown = listed ?? incidentLine(found) !== null;
-  // Never left without a word: the next confirmation lists them (Q18 J01-14).
-  if (found !== false && (!shown || !deleteIncidents())) left.push(INCIDENTS_LEFT);
+  // Never left without a word: the next confirmation lists them (Q18 J01-14). Records the dialog didn't list are never
+  // deleted, and the clear is never reported as complete while they stay (Astra Q17 J01-6).
+  if (found !== false) {
+    // Only records seen to be there are said to be there; unreadable storage keeps the "may be" line.
+    if (!shown) left.push(found === true && approved("clear-kept") ? INCIDENTS_KEPT : INCIDENTS_LEFT);
+    else if (!deleteIncidents()) left.push(INCIDENTS_LEFT);
+  }
   return left;
 }
 
-async function prepareClear() {
+/** The note that sharing is starting or on, exactly as stored: written before a start reads the plan (lib/sync/client.ts). */
+function sharingNote(): string | null {
+  try { return window.localStorage.getItem(SHARING_HINT); } catch { return null; }
+}
+
+async function prepareClear(still: () => boolean) {
   const { sharingHint, markClearedHere } = await import("../lib/sync/client");
+  // Never pause sharing for an adult who left while this was loading (Astra Q17 J01-2).
+  if (!still()) return "unknown";
   if (sharingHint()?.state === "starting") return "unknown";
   // Pause sharing before either clear so the deletion stays on this browser.
   return markClearedHere();
@@ -89,7 +108,27 @@ function stepCount(progress: MemberBackup["progress"]) {
   return plans.reduce((count, plan) => count + Object.keys(plan.completed).length, 0);
 }
 
-/** What is saved in this browser right now, as one string to compare (Astra A08 J06-2). Unreadable is its own value. */
+/**
+ * Everything a clear would delete, as one string (Astra Q17 J01-3): taken when the dialog opens and compared in the step
+ * that deletes.
+ */
+function clearRevision(schema: MemberSchema, scope: ClearScope): string {
+  const others = scope === "all" ? [COURSE_PROGRESS_KEY, ...INCIDENT_KEYS] : [];
+  return JSON.stringify([savedState(schema), ...others.map((key) => {
+    try { return window.localStorage.getItem(key); } catch { return false; }
+  })]);
+}
+/** Something was saved after the dialog opened (CLM-400-108). Until it is approved, the shorter line already in use. */
+const changedSinceAsked = () => (approved("clear-changed")
+  ? "Nothing was cleared, because something was saved here after you opened this. Download a new copy if you want to keep it, then confirm again."
+  : "Nothing was changed.");
+/** This browser can't hold back a save in another tab (CLM-400-107). Until it is approved, the line already in use. */
+const tooOldToReplace = () => (approved("restore-old-browser")
+  ? "Nothing was replaced. This browser is too old to do that safely. Update it, or restore your file in a newer browser."
+  : "Could not restore the file. Check that browser storage is available.");
+const SHARING_UNSURE = "Couldn’t check whether this browser shares the household plan, so nothing was replaced. Try again, or open the Sharing page.";
+
+/** What is saved in this browser right now, as one string to compare (Astra A08 J06-2). See savedState for unreadable records. */
 export function savedNow(schema: MemberSchema): string {
   return savedState(schema);
 }
@@ -99,7 +138,7 @@ export function savedNow(schema: MemberSchema): string {
  * J01-1): two failed reads don't compare equal. The only way past unreadable storage is the preview's explicit recovery.
  */
 export function unchanged(before: string | null, now: string): boolean {
-  return before !== null && before !== "unreadable" && now === before;
+  return before !== null && !isUnreadable(before) && now === before;
 }
 
 /** The existing line for saved choices that can't be read: also shown when a restore can't be read back (R40 J01-3). */
@@ -207,6 +246,8 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
   const [incidents, setIncidents] = useState<string | null>(null);
   // The last clear may have left some: the next one names them even if the browser won't say (Astra Q18 J01-14).
   const incidentsLeft = useRef(false);
+  // What was saved when the dialog opened, or when it last asked again.
+  const revision = useRef<string | null>(null);
   const [ready, setReady] = useState(false);
   const [message, setMessage] = useState("");
   const [scope, setScope] = useState<ClearScope | null>(null);
@@ -254,7 +295,7 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
     if (state === "private") return false;
     setMessage(state === "shared"
       ? "This browser shares the household plan, so a file can’t replace it here. Stop sharing on the Sharing page first. Nothing was changed."
-      : "Couldn’t check whether this browser shares the household plan, so nothing was replaced. Try again, or open the Sharing page.");
+      : SHARING_UNSURE);
     return true;
   }
   /** Closes the preview and stops anything still waiting on it. */
@@ -274,9 +315,12 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
     // undone by this restore (Astra R38 J01-2). The checks and the write stay one synchronous step inside both.
     const written = await withHouseholdLock(() => inTurn(() => {
       if (!still()) return false;
+      // Without the lock, a save in another tab could be lost: only an empty browser takes the file (Astra Q17 J01-1).
+      if (!canHoldHouseholdLock() && !nothingSaved(schema)) return "too-old" as const;
       restoreBackup(incoming, schema, { expected });
       return true;
     }));
+    if (written === "too-old") { setMessage(tooOldToReplace()); return true; }
     if (!written) return false;
     // A second press still waiting on its sharing check (a double click) must not report on this finished restore.
     dropPreview();
@@ -314,28 +358,39 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
   }
   function askToClear(value: ClearScope) {
     if (ready) setMessage("");
-    setIncidents(value === "all" ? incidentLine(hasIncidents() ?? (incidentsLeft.current || null)) : null);
+    listToClear(value);
     setScope(value);
+  }
+  /** What the dialog lists, and what is saved as it does. */
+  function listToClear(value: ClearScope) {
+    revision.current = clearRevision(schema, value);
+    setIncidents(value === "all" ? incidentLine(hasIncidents() ?? (incidentsLeft.current || null)) : null);
   }
   async function clear() {
     if (!scope || clearing || downloading) return;
     setClearing(true);
     selection.current += 1;
     const adult = accountNow();
-    const mark = await prepareClear().catch(() => "unknown" as const);
+    const sharing = sharingNote();
+    // The dialog stays open on a change, with its list brought up to date, for a fresh Confirm.
+    const askAgain = (after = "") => { listToClear(scope); setMessage(changedSinceAsked() + after); setClearing(false); };
+    if (revision.current !== clearRevision(schema, scope)) { askAgain(); return; }
+    let again = false;
+    const mark = await prepareClear(() => sameAdult(adult)).catch(() => "unknown" as const);
     const pause = mark === "marked" ? " Sharing is paused on this browser. Other adults keep their copy." : "";
     try {
       // The adult who pressed Confirm, checked again after the wait and before anything is deleted (Astra R40 J01-2).
       if (!sameAdult(adult)) { setMessage(""); return; }
-      if (mark !== "private" && mark !== "marked") {
-        setMessage("Nothing was cleared. We couldn’t check or pause sharing here. Try again or stop sharing on the Sharing page first.");
-        return;
-      }
+      const unsure = "Nothing was cleared. We couldn’t check or pause sharing here. Try again or stop sharing on the Sharing page first.";
+      if (mark !== "private" && mark !== "marked") { setMessage(unsure); return; }
       // The writes hold the household lock, so a restore or clear in another tab waits; the adult is checked again once
       // it is held (Astra R40 J01-1, J01-2). Clearing also takes its turn with ticks being saved (Astra R38), inside the
       // household lock, and with Something's happened records being saved. Without Web Locks this runs at once, as before.
       const cleared = await withHouseholdLock(() => inTurn(() => inIncidentTurn(() => {
         if (!sameAdult(adult)) return null;
+        // Sharing started or stopped, or something was saved, while this waited (Astra Q17 J01-2, J01-3).
+        if (sharingNote() !== sharing) return "sharing" as const;
+        if (revision.current !== clearRevision(schema, scope)) return "changed" as const;
         if (scope === "map") {
           // Match storeHousehold(slices, null) without importing the plan's corrections JSON into this client.
           updateMemberHeld(schema, (member) => {
@@ -348,16 +403,18 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
           });
         } else {
           restoreBackup(emptyBackup(schema), schema, { clear: true });
-          // Cleared on purpose: no note later saying the plan has gone.
-          void forgetKept?.().catch(() => undefined);
         }
         dropPreview();
         forgetSelections();
         return scope === "all" ? clearRest(forgetCourseProgress, hasIncidents, () => deleteRecords(), incidents !== null) : [];
       })));
       if (cleared === null) { setMessage(""); return; }
+      if (cleared === "sharing") { setMessage(unsure); return; }
+      if (cleared === "changed") { again = true; askAgain(pause); return; }
+      // Cleared on purpose: no note later saying the plan has gone. Its cookie goes before the page says that it's done.
+      if (scope === "all") await forgetKept?.().catch(() => undefined);
       const left = cleared;
-      if (scope === "all") incidentsLeft.current = left.includes(INCIDENTS_LEFT);
+      if (scope === "all") incidentsLeft.current = left.includes(INCIDENTS_LEFT) || left.includes(INCIDENTS_KEPT);
       if (left.length) { setMessage(left.join(" ") + pause); return; }
       setMessage((scope === "map"
         ? "Household map, done marks and programme progress cleared. Your other choices are still here."
@@ -373,7 +430,7 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
         + (mark === "marked" ? " To finish, open the Sharing page and use Stop sharing." : ""));
     } finally {
       setClearing(false);
-      setScope(null);
+      if (!again) setScope(null);
     }
   }
   const taskLabels = new Map<string, string>([
@@ -447,6 +504,7 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
           // asks again or stops (Astra A08 J06-2, R40 J01-2).
           const before = savedNow(schema);
           const adult = accountNow();
+          const sharing = sharingNote();
           const stillHere = () => sequence === selection.current && sameAdult(adult);
           if (selected.size > MAX_DOWNLOAD_BYTES) { setMessage("That file is too large. Nothing was loaded."); return; }
           try {
@@ -462,11 +520,11 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
               const now = savedNow(schema);
               confirmed.current = now;
               previewFor.current = { adult };
-              setRecovering(now === "unreadable");
+              setRecovering(isUnreadable(now));
               setPendingBackup(parsed);
               setMessage("Download ready to preview.");
             };
-            if (needsPreview(schema, parsed, current) || before === "unreadable") preview();
+            if (needsPreview(schema, parsed, current) || isUnreadable(before)) preview();
             else if (!await refusedWhileSharing() && sequence === selection.current) {
               if (!sameAdult(adult)) { setMessage("Sign in again before restoring a download."); return; }
               // Saved choices changed during the sharing check, or can't be read: show the preview rather than replace
@@ -474,7 +532,9 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
               const now = savedNow(schema);
               if (!unchanged(before, now)) preview();
               else {
-                try { await applyBackup(parsed, before, stillHere); }
+                try {
+                  if (!await applyBackup(parsed, before, () => stillHere() && sharingNote() === sharing) && stillHere()) setMessage(SHARING_UNSURE);
+                }
                 catch (error) { if (error instanceof SavedChoicesChanged) preview(); else throw error; }
               }
             }
@@ -494,6 +554,7 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
         <button type="button" style={memberButton} className="button button-primary" onClick={async () => {
           const sequence = selection.current;
           const owner = previewFor.current;
+          const sharing = sharingNote();
           if (await refusedWhileSharing() || sequence !== selection.current) return;
           // The preview belongs to the adult who opened it: checked after the wait, before anything is written (R40 J01-2).
           if (!owner || !sameAdult(owner.adult)) { dropPreview(); setMessage("Sign in again before restoring a download."); return; }
@@ -501,18 +562,20 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
           // Unreadable passes only when this preview opened on unreadable choices and said so: the explicit recovery.
           const now = savedNow(schema);
           const expected = confirmed.current;
-          const recovery = recovering && expected === "unreadable" && now === "unreadable";
+          const recovery = recovering && isUnreadable(now) && now === expected;
           const changed = () => {
             const { keepPreview, message: line } = changedSincePreview();
-            if (keepPreview) { selection.current += 1; confirmed.current = now; setRecovering(now === "unreadable"); }
+            if (keepPreview) { selection.current += 1; confirmed.current = now; setRecovering(isUnreadable(now)); }
             else dropPreview();
             setMessage(line);
           };
           if (expected === null || (!recovery && !unchanged(expected, now))) { changed(); return; }
           try {
             const still = () => sequence === selection.current && sameAdult(owner.adult);
-            if (!await applyBackup(pendingBackup, expected, still) && !sameAdult(owner.adult)) {
-              dropPreview(); setMessage("Sign in again before restoring a download.");
+            if (!await applyBackup(pendingBackup, expected, () => still() && sharingNote() === sharing)) {
+              if (!sameAdult(owner.adult)) { dropPreview(); setMessage("Sign in again before restoring a download."); }
+              // Sharing started or stopped while this waited (Astra Q17 J01-2).
+              else if (still()) setMessage(SHARING_UNSURE);
             }
           }
           catch (error) {

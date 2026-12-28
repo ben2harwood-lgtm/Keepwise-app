@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
 import { GET as callback } from "../app/auth/callback/route";
@@ -9,7 +10,9 @@ import {
   ensureAdultIdentity, getAuthClient, resolveAdultSession, verifyProviderIdentity,
   type IdentityStore, type SessionIo,
 } from "../lib/auth/session";
-import { appOrigin, cookieOptions, EMAIL_COOKIE, FLOW_COOKIE, isTemporaryEmailFailure, isTemporarySessionFailure, safeReturnPath, SESSION_COOKIE, tokenExpiry } from "../lib/auth/policy";
+import { appOrigin, cookieOptions, EMAIL_COOKIE, FLOW_COOKIE, isTemporaryEmailFailure, isTemporarySessionFailure, safeReturnPath, tokenExpiry } from "../lib/auth/policy";
+import { cookiesOf, setBy } from "./helpers/sign-in-cookies";
+const HERE = cookiesOf("adult");
 
 const NOW = Date.parse("2026-10-31T09:00:00Z");
 const adult = { id: "app-adult", auth_subject: "provider-adult", email: "adult@example.test", is_admin: false };
@@ -106,8 +109,8 @@ describe("scoped provider logout", () => {
     }));
     vi.stubGlobal("fetch", fetchProvider);
     let completed = false;
-    const responsePromise = signOut(new NextRequest(`${origin}/auth/sign-out`, { method: "POST", headers: {
-      origin, cookie: `${SESSION_COOKIE}=${browserToken}`,
+    const responsePromise = signOut(new NextRequest(`${origin}/auth/sign-out`, { method: "POST", body: `owner=${HERE.id}`, headers: {
+      origin, cookie: `${HERE.session}=${browserToken}; ${FLOW_COOKIE}=made-up; ${EMAIL_COOKIE}=made-up`, "content-type": "application/x-www-form-urlencoded",
     } })).then((response) => { completed = true; return response; });
     try {
       await vi.advanceTimersByTimeAsync(2000);
@@ -120,7 +123,7 @@ describe("scoped provider logout", () => {
       expect(options?.signal?.aborted).toBe(true);
       const response = await responsePromise;
       expect(response.status).toBe(303);
-      for (const name of [SESSION_COOKIE, FLOW_COOKIE, EMAIL_COOKIE]) expect(response.cookies.get(name)?.maxAge).toBe(0);
+      for (const name of [HERE.session, FLOW_COOKIE, EMAIL_COOKIE]) expect(response.cookies.get(name)?.maxAge).toBe(0);
     } finally {
       releaseProvider();
       await responsePromise;
@@ -235,6 +238,28 @@ describe("verified adult session", () => {
     } }, error: null });
     expect(await verifyProviderIdentity(client, token())).toEqual({ id: adult.auth_subject, email: adult.email });
     expect(getUser).toHaveBeenCalledWith(token());
+  });
+  it("an answer that names no user is an outage, never an ended sign-in (Astra Q11 J01-4)", async () => {
+    const says = (user: unknown) => ({ auth: { getUser: async () => ({ data: { user }, error: null }) } }) as unknown as SupabaseClient;
+    for (const user of [null, {}, [], { id: "" }, { id: adult.auth_subject }, { email: adult.email }, { id: 7, email: adult.email }]) {
+      await expect(verifyProviderIdentity(says(user), token()), JSON.stringify(user)).rejects.toThrow("auth_unavailable");
+      const deps = { ...io(), verify: (jwt: string) => verifyProviderIdentity(says(user), jwt) };
+      expect((await resolveAdultSession(token(), deps, NOW)).status).toBe("unavailable");
+    }
+    // Whole answers about an account that may not come in are still refused.
+    const whole = { id: adult.auth_subject, email: adult.email, email_confirmed_at: "2026-10-31T08:00:00Z", phone: "" };
+    expect(await verifyProviderIdentity(says(whole), token())).not.toBeNull();
+    for (const no of [{ email_confirmed_at: undefined }, { is_anonymous: true }, { email: "", is_anonymous: true }]) {
+      expect(await verifyProviderIdentity(says({ ...whole, ...no }), token()), JSON.stringify(no)).toBeNull();
+    }
+  });
+  it("refuses an account that has a phone, whose texted code would look like an emailed one (Astra Q11 J01-5)", async () => {
+    const says = (extra: object) => ({ auth: { getUser: async () => ({ data: { user: { id: adult.auth_subject, email: adult.email,
+      email_confirmed_at: "2026-10-31T08:00:00Z", ...extra } }, error: null }) } }) as unknown as SupabaseClient;
+    for (const extra of [{ phone: "447700900000" }, { phone: "", phone_confirmed_at: "2026-10-31T08:59:00Z" }]) {
+      expect(await verifyProviderIdentity(says(extra), token())).toBeNull();
+    }
+    expect(readFileSync("docs/launch/HOSTED_SETUP_NOTES.md", "utf8")).toContain("Keep the Phone provider off");
   });
 });
 

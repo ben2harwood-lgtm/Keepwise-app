@@ -13,7 +13,7 @@ import { authConfigured, getAdultSession } from "../../lib/auth/session";
 import { safeReturnPath } from "../../lib/auth/policy";
 import { LOCAL_SIGN_OUT } from "../../lib/household/gate-words";
 import { claimSignedOff } from "../../lib/trust/claims";
-import { keptSignIn } from "../../lib/auth/renewal";
+import { keptSignIn, signInHere } from "../../lib/auth/renewal";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Adult sign in", robots: { index: false, follow: false } };
@@ -30,7 +30,7 @@ export default async function SignInPage(props: {
   const session = await getAdultSession();
   const codeAsked = searchParams?.sent === "1" || reason === "code-invalid";
   // A kept sign-in that could not be renewed just now is not a sign-out: it can open this browser again.
-  const signedOut = !!searchParams?.signed_out && session.status !== "authenticated" && !keptSignIn(await cookies());
+  const signedOut = !!searchParams?.signed_out && session.status !== "authenticated" && !keptSignIn(signInHere(await cookies()));
   // An adult who is already signed in may be here to confirm it's them, so each later step must keep the form and code box.
   const reconfirm = deleting || paying || codeAsked || ["code-no-request", "invalid", "expired", "unavailable"].includes(reason);
   const down = !available || reason === "unavailable" || session.status === "unavailable";
