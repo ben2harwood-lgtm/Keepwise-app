@@ -191,9 +191,13 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
             A voice can be copied from a few seconds of video, and a word can be overheard or said under pressure. So the rule is the same every time: hang up, then call back on a number you already have saved. Not the number that called you, and not one they give you. If the landline they rang is your only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes.
           </p>
           )}
-          <div className={styles.callout}>
-            <p><strong>Our rule:</strong> {CALLBACK_RULE}</p>
-          </div>
+          {/* Corrected: no "Our rule" box. The shared rule (unchanged, other pages use it) goes from hanging up straight to
+              calling back, so here the three lines above say it in order instead (Astra Q18 J01-1, fresh reader). */}
+          {!fixed && (
+            <div className={styles.callout}>
+              <p><strong>Our rule:</strong> {CALLBACK_RULE}</p>
+            </div>
+          )}
           {fixed && <p>{FIX.NO_ANSWER}</p>}
           {fixed && <p className={styles.privacyNote}>{FIX.CARDS_SEEN}</p>}
           <label className={styles.field} style={{ marginTop: "var(--kw-space-4)" }}>
@@ -264,14 +268,16 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
                 <div className={`${styles.printCard} ${styles.walletCard} ${styles.walletFixed} ${styles.walletFold}`} aria-label="Wallet card preview">
                   <div className={styles.walletFace}>
                     <p><strong>{SIGNED_999}</strong></p>
+                    {/* Someone coming to collect goes to 999 before any landline wait: shared words item 2 (Astra Q18 J01-2). */}
+                    <p>{FIX.STILL_HAPPENING}</p>
                     {/* 999 first, then hang up, the landline check and only then call back, heading included (Astra R41 J01-8, J01-9, Q18 J01-1). */}
                     <h3>{FIX.WALLET_HEAD}</h3>
                     <p>{FIX.WALLET_ASKED}</p>
                     <p>{LANDLINE}</p>
                     <p>{FIX.WALLET_CALL}</p>
-                    <p>{FIX.NEVER_TELL}</p>
                   </div>
                   <div className={styles.walletFace}>
+                    <p>{FIX.NEVER_TELL}</p>
                     <Numbers people={filled} />
                     {backup.trim() && <p>Can&apos;t reach them? Call {backup.trim()}.</p>}
                     <p>{FIX.NO_ANSWER}</p>
@@ -292,9 +298,13 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
               <p className={`${styles.cardCaption} ${styles.screenOnly}`}>Wallet card</p>
             </div>
             <div className={styles.fridgeSlot}>
-              <div className={`${styles.printCard} ${styles.fridgeCard}`} aria-label="Fridge card preview">
-                {/* Corrected: Ben's 999 line before anything else, the heading too (Astra Q18 J01-1). */}
+              <div className={`${styles.printCard} ${styles.fridgeCard}${fixed ? ` ${styles.fridgeFixed}` : ""}`} aria-label="Fridge card preview">
+                {/* Corrected: Ben's 999 line before anything else, the heading too (Astra Q18 J01-1). Then a scam still
+                    happening (shared words item 2), before the landline wait and the bank (shared words item 5: the wait never
+                    comes before a 999 call), and the network line right after its 101 (item 4). */}
                 {fixed && <p><strong>{SIGNED_999}</strong></p>}
+                {fixed && <p>{FIX.STILL_HAPPENING}</p>}
+                {fixed && <p>{FIX.NI_NETWORK}</p>}
                 <h3>{heading}</h3>
                 {!fixed && <p><strong>{SIGNED_999}</strong></p>}
                 <ol>
@@ -314,10 +324,7 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
                 {fixed ? (
                   <>
                     <p>{FIX.CARD_BANK}</p>
-                    {/* A scam still happening, anywhere in the UK, Scotland included, before any reporting: shared words item 2,
-                        then item 4 right after its 101, then item 3, Northern Ireland included (Astra Q18 J01-2). */}
-                    <p>{FIX.STILL_HAPPENING}</p>
-                    <p>{FIX.NI_NETWORK}</p>
+                    {/* Where to report, Scotland and Northern Ireland included: shared words item 3 (Astra Q18 J01-2). */}
                     <p>{FIX.REPORT}</p>
                   </>
                 ) : (

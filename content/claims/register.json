@@ -51097,8 +51097,8 @@
       "sources": ["lib/free-tools/code-word-fixes.ts"],
       "surfaces": ["/code-word"],
       "kind": "sources",
-      "evidence": "Shared words item 2 (rolling shared-words.md, 28 Dec), word for word, as CLM-423-120 and CLM-366-965. Astra Q18 J01-2 (blocker): a scam happening now, anywhere in the UK and Scotland included, goes to 999 before any routine reporting. Followed by shared words item 4 (CLM-422-459) and item 3 (CLM-422-473). Police.uk, Police Scotland, PSNI and nidirect reporting routes. Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line; the corrected version is the one that opens. Read 28 Dec 2026.",
-      "scope": "Fridge card, before any reporting. Held.",
+      "evidence": "Shared words item 2 (rolling shared-words.md, 28 Dec), word for word, as CLM-423-120 and CLM-366-965. Astra Q18 J01-2 (blocker): a scam happening now, anywhere in the UK and Scotland included, goes to 999 before any routine reporting. On both cards straight under Ben's 999 line (CLM-421-001), before the landline wait (CLM-3635) and the bank, because shared words item 5 never puts the wait before a 999 call (fresh reader, 28 Dec). On the fridge card it is followed by shared words item 4 (CLM-422-459), and item 3 (CLM-422-473) comes after the bank. Both cards checked at actual size: the wallet's two folded faces and the fridge card on one A4 page (tests/free-tools/code-word-print-fit.mjs). Police.uk, Police Scotland, PSNI and nidirect reporting routes. Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line; the corrected version is the one that opens. Read 28 Dec 2026.",
+      "scope": "Both cards, straight under Ben's 999 line, before the landline wait and the bank. Held.",
       "owner": "KW-tools/code-word",
       "status": "pending-ben",
       "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."

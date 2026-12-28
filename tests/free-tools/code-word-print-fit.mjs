@@ -3,7 +3,8 @@
  * Full-size print check for the /code-word wallet card (Astra R41 J01-16). Not run by vitest: it needs a dev server.
  *   LIBRARY_PREVIEW=1 LAUNCH_ALL=1 npx next dev --webpack -p 3417, then node tests/free-tools/code-word-print-fit.mjs http://localhost:3417
  * Fills every box to its limit (four 30-character names, 20-character numbers that pass the UK mobile check, a 60-character backup, a 40-character
- * title), emulates print and checks each face of the wallet card is 85.6 x 54 mm with nothing past its edge. Exit 1 if not.
+ * title), emulates print and checks each face of the wallet card is 85.6 x 54 mm with nothing past its edge, and that the
+ * fridge card printed on its own is one A4 page at actual size. Exit 1 if not.
  */
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
@@ -32,7 +33,20 @@ const faces = await page.evaluate(() => {
     return { width: r.width / mm, height: r.height / mm, content: (bottom - r.top) / mm, scroll: el.scrollHeight / mm };
   });
 });
+// The fridge card, printed on its own (its print button), must fit one A4 page at actual size: 297 mm less the 15 mm
+// margins top and bottom (app/globals.css @page) leaves 267 mm.
+// The card sits in its slot, and the slot in the preview that carries the print button's choice.
+await page.evaluate(() => document.querySelector('[aria-label="Fridge card preview"]').parentElement.parentElement
+  .setAttribute("data-kw-print-only", "fridge"));
+const fridge = await page.evaluate(() => {
+  const r = document.querySelector('[aria-label="Fridge card preview"]').getBoundingClientRect();
+  const mm = 96 / 25.4;
+  return { width: r.width / mm, height: r.height / mm };
+});
+const pdf = await page.pdf({ preferCSSPageSize: true, scale: 1 });
+const pages = (pdf.toString("latin1").match(/\/Type\s*\/Page[^s]/g) ?? []).length;
 await browser.close();
-const fits = faces.every((f) => f.width >= 85 && f.width <= 85.7 && Math.abs(f.height - 54) < 0.3 && f.content <= 54 && f.scroll <= 54.3);
-console.log(JSON.stringify({ faces, fits }));
+const fits = faces.every((f) => f.width >= 85 && f.width <= 85.7 && Math.abs(f.height - 54) < 0.3 && f.content <= 54 && f.scroll <= 54.3)
+  && fridge.height <= 267 && pages === 1;
+console.log(JSON.stringify({ faces, fridge: { ...fridge, a4Pages: pages }, fits }));
 process.exit(fits ? 0 : 1);
