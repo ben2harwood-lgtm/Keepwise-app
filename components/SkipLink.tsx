@@ -24,11 +24,25 @@ export function markMainTarget(doc: Document = document): HTMLElement | null {
  * saved-choices check finishes, so marking it once isn't enough. Returns a function that stops watching.
  */
 export function watchMainTarget(onTarget: (id: string | null) => void): () => void {
-  const mark = () => onTarget(markMainTarget()?.id ?? null);
+  let wait: ReturnType<typeof setTimeout> | undefined;
+  const mark = () => {
+    clearTimeout(wait);
+    const main = document.getElementById(TARGET) ?? document.querySelector("main");
+    // A page held back from hydrating (BrowserBoundary) still has the server's <main>: an id or tabindex added now
+    // doesn't match the server HTML, and React warns. Hydrating changes nothing in the page, so look again shortly.
+    if (main && heldByReact(main)) { wait = setTimeout(mark, 100); return; }
+    onTarget(markMainTarget()?.id ?? null);
+  };
   mark();
   const observer = new MutationObserver(mark);
   observer.observe(document.body, { childList: true, subtree: true });
-  return () => observer.disconnect();
+  return () => { clearTimeout(wait); observer.disconnect(); };
+}
+
+/** React runs this page (its <body> is React's) but hasn't reached this element yet. */
+function heldByReact(element: Element): boolean {
+  const react = (node: object) => Object.keys(node).some((key) => key.startsWith("__reactFiber$"));
+  return !!document.body && react(document.body) && !react(element);
 }
 
 /**
