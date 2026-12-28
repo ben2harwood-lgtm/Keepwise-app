@@ -171,16 +171,23 @@ describe("the answer", () => {
   it("takes back a pass that a finding names, however it writes the number, and one inside a range", () => {
     const many = [other("Tap Done."), claim(), other("Tap Back.", { id: "CLM-3333" }), other("Tap Next.", { id: "CLM-1300" })];
     const after = (words: string) => { record("one", { claims: many, said: ["FAILED 1", "PASSED", "PASSED", "PASSED"], findings: `CLM-2222 - blocker - ${words}` }); return check(); };
-    for (const words of ["So is CLM-1234.", "So are 1300, 1234 and others.", "_CLM-1234_ too.", "clm 1234.", "CLM\u20111234", "CLM-12\u200b34", "CLM-1234a", "CLM-1234-CLM-1240", "CLM-3331/3332/1234", "CLM-1230 to CLM-1240 too.", "CLM-1230 to 1240 are wrong.", "CLM-1230\u20131240", "CLM-1230\u201340", "CLM-1230, 1236 and 1240", "So are 1231 to 1239.", "CLM-2222 to 3333.", "CLM-2222 to CLM-3333.", "Wrong.\nCLM-1234 has it too.", "Wrong.\n\n1234 has it."]) {
+    for (const words of ["So is CLM-1234.", "So are 1300, 1234 and others.", "_CLM-1234_ too.", "clm 1234.", "CLM\u20111234", "CLM-12\u200b34", "CLM-1234a", "CLM-1234-CLM-1240", "CLM-3331/3332/1234", "CLM-1230 to CLM-1240 too.", "CLM-1230 to 1240 are wrong.", "CLM-1230\u20131240", "CLM-1230\u201340", "CLM-1230, 1236 and 1240", "So are 1231 to 1239.", "CLM-2222 to 3333.", "CLM-2222 to CLM-3333.", "Wrong.\nCLM-1234 has it too.", "Wrong.\nCLM-1234 - the same.", "Wrong.\n\n1234 has it."]) {
       expect(after(words), words).toContain("Astra didn't pass");
     }
     const small = ["CLM-384-001", "CLM-384-002", "CLM-384-003"].map((id) => other(`Tap ${id}.`, { id }));
-    for (const words of ["CLM-384-001 to 003 - blocker - x", "CLM-384-001-003 - x", "CLM-384-001 - x\nCLM-384-2 too"]) {
+    for (const words of ["CLM-384-001 - x\nCLM-384-001 to 003", "CLM-384-001 - so are CLM-384-001-003", "CLM-384-001 - and CLM-384-001 to 3", "CLM-384-001 - x\nCLM-384-2 too"]) {
       record("one", { claims: small, said: ["FAILED 1", "PASSED", "PASSED"], findings: words });
       put("guide.mdx", small[1].wording);
       expect(see(small[1]), words).toContain("Astra didn't pass");
     }
     put("guide.mdx", wording);
+    const three = [other("Tap Done.", { id: "CLM-1230" }), claim(), other("Tap Back.", { id: "CLM-1240" })];
+    const failing = (findings: string) => { record("one", { claims: three, said: ["FAILED 1", "PASSED", "PASSED"], findings }); return check(); };
+    for (const range of ["CLM-1230-40", "CLM-1230\u201340", "CLM-1230/40", "CLM-1230 to 40", "CLM-1230 up to 1240", "CLM-1230 (to 1240)", "CLM-1230...1240", "CLM-1230 \u2192 1240"]) {
+      expect(failing(`CLM-1230 - blocker - ${range} say this.`), range).toContain("Astra didn't pass");
+      expect(failing(`${range} - blocker - Wrong.`), range).toContain("can't be read");
+    }
+    for (const words of ["14 days isn't in the source.", "10-20 minutes isn't sourced.", "x"]) expect(failing(`CLM-1230 - blocker - ${words}\nCLM-1230 ${"- ".repeat(300)}x`), words).toBe("");
     record("one", { claims: [other("Tap Done.", { id: "CLM-123-965" }), claim({ id: "CLM-500" })], said: ["FAILED 1", "PASSED"], findings: "CLM-123-965 - blocker - x" });
     read(claim({ id: "CLM-500" }));
     expect(check({ id: "CLM-500" })).toBe("");

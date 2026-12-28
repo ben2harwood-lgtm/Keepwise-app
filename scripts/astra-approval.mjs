@@ -26,7 +26,7 @@
  * THE ANSWER (<name>.answer.md), and nothing else in it. "FAILED 1, 3" says which of the claim's words are wrong:
  *     JOB F01 1a2b3c4d5e6f
  *     VERDICT: FIX FIRST                        CLEAN only when every claim passed; or INCOMPLETE
- *     FINDINGS                                  "none", or paragraphs that each start with the id of a claim that didn't pass
+ *     FINDINGS                                  "none", or paragraphs that each open as shown: one id, a dash, words
  *     CLM-1235 - blocker - ...
  *     RECORD                                    every claim, once, in order
  *     CLM-1234 PASSED
@@ -34,7 +34,8 @@
  *     CLM-1236 NOT CHECKED
  * If an answer breaks this in any way, every claim in its job counts as failed. A claim isn't passed, whatever RECORD says, when a
  * paragraph in FINDINGS holds the last number of its id anywhere, with its zeros, or when it stands between two claims that
- * the paragraph names, in the job or by number, also when the second is shortened ("CLM-384-001 to 003"). Doubt put any other way ("and those after it") is for the reviewer's "doubts", below.
+ * the paragraph names, in the job or by number, also when the second is shortened ("CLM-384-001 to 003"). Doubt put any other way
+ * ("and those after it") is for the reviewer's "doubts", below.
  *
  * THE RECORD (docs/astra/<name>.json) ties the two together:
  *     { "checker": "Astra", "model": "gpt-6.3-astra", "answeredAt": "2026-12-28T22:10:00Z",
@@ -42,8 +43,9 @@
  *       "log": { "file": "docs/astra/originals/<name>.log.json", "sha256": "..." },
  *       "compared": { "by": "Claude reviewer B", "writer": "Claude writer A", "at": "2026-12-28T23:00:00Z", "doubts": ["CLM-1237"] } }
  * The program that asked Astra writes the log: { "runs": [{ "run": "F01", "sent": "<sha256>", "answer": "<sha256>", "answeredAt": "..." }] }.
- * Every finished run in it needs a record, so a failing answer can't be left out. A job may be sent again: each answer has its own record, and the newest counts. "compared" names a reviewer who set both files
- * beside the log and read the whole answer. "doubts" lists any other claim that its words cast doubt on, or is empty.
+ * Every finished run in it needs a record, so a failing answer can't be left out. A job may be sent again: each answer has its own
+ * record, and the newest counts. "compared" names a reviewer who set both files beside the log and read the whole answer. "doubts"
+ * lists any other claim that its words cast doubt on, or is empty.
  *
  * THE NEWEST ANSWER COUNTS. A claim is passed when the newest answer about it passed it, and its words, pages and scope are still
  * exactly those. Answers from before this layout aren't kept here and count for nothing, good or bad.
@@ -58,10 +60,10 @@
  *
  * WHO READS IT. Two named reviewers each mark every claim, in docs/astra/readers/<name>.json: { "by": "Claude reviewer D", "at": "...",
  * "marks": { "CLM-1234": ["<blockCode>", "ordinary"] } }. The other marks are "Ben" and "ordinary number", which means ordinary, and
- * the digits in it aren't a number to ring or message. A claim needs that one when three digits stand in it with no
- * letter between them. Astra may approve a
- * line only when both have marked these exact words ordinary. One "Ben" is enough to send it to Ben, and it still needs Astra's pass. BEN_READS is a net under
- * them. It can only add to Ben's lines, never clear one, and "reader": "Ben" in the register does the same.
+ * the digits in it aren't a number to ring or message. A claim needs that one when three digits stand in it with no letter between
+ * them. Astra may approve a line only when both have marked these exact words ordinary. One "Ben" is enough to send it to Ben, and it
+ * still needs Astra's pass. BEN_READS is a net under them. It can only add to Ben's lines, never clear one, and "reader": "Ben" in
+ * the register does the same.
  *
  * Ben's approvals from before this rule are in docs/astra-before.json, with a fingerprint of their words, their pages and
  * their scope. A new page or scope is a new use, and needs Astra's pass.
@@ -135,15 +137,17 @@ function sentJob(text) {
   return { run, code, items, role: /\(safety\)$/.test(title) ? "safety" : /\(teaching\)$/.test(title) ? "teaching" : null };
 }
 const lastNumber = (id) => /\d+$/.exec(id)[0];
+/** "CLM-1235 - blocker - ...": one id, a dash, and words. */
+const OPENS = /^\s*(CLM-\d+(?:-\d+)?):? [-\u2013\u2014] ?[A-Za-z]/;
 /** Every claim a paragraph names, as its group and number: "CLM-384-001", "CLM-384-001 to 003", "CLM-1230, 1234 and 1240", "CLM-1230-40". */
 function claimNumbers(text, items) {
   const out = [];
   // "CLM-1230-1240" is two claims when no claim in the job is in a group 1230.
   const known = (group) => items.some(({ id }) => id.startsWith(`CLM-${group}-`));
-  for (const [, group, n, more] of text.matchAll(/CLM\W?(?:(\d+)\W)?(\d+)((?:\s*(?:[-,/&]|to|and|or|through|until)\s*)+(?:\d+(?:(?:\s*(?:[-,/&]|to|and|or|through|until)\s*)+\d+)*))?/gi)) {
-    out.push([group ?? "", +n], ...(group && !known(group) ? [["", +group], ["", +n]] : []));
+  for (const [, group, n, more] of text.matchAll(/CLM\W?(?:(\d+)\W)?(\d+)(\s*(?:(?:[-,/&]|to|and|or|through|until)\s*)+(?:\d+(?:\s*(?:(?:[-,/&]|to|and|or|through|until)\s*)+\d+)*))?/gi)) {
+    out.push([group ?? "", +n], ...(group && !known(group) ? [["", +group], ["", +n], ["", +(group.slice(0, -n.length) + n)]] : []));
     for (const [, gap, one] of (more ?? "").matchAll(/(\D+)(\d+)/g)) {
-      const full = one.length === n.length ? one : one.length < n.length && !/\s/.test(gap) ? n.slice(0, -one.length) + one : null;
+      const full = one.length === n.length ? one : one.length < n.length && (!/\s/.test(gap) || /to|through|until/i.test(gap)) ? n.slice(0, -one.length) + one : null;
       if (full) out.push([group ?? "", +full], ...(group && !known(group) ? [["", +full]] : []));
     }
   }
@@ -162,16 +166,18 @@ function verdicts(answer, { run, code, items }) {
     return id === items[i].id && failed.every((one) => one >= 1 && one <= items[i].words.length) ? { passed: said === "PASSED", failed } : null;
   });
   if (out.includes(null) || (verdict === "CLEAN") !== out.every(({ passed }) => passed)) return null;
-  const paragraphs = /^none\.?$/i.test(findings) ? [] : findings.split(/\n(?=\s*CLM-\d)/);
+  const paragraphs = /^none\.?$/i.test(findings) ? [] : findings.split(/\n(?=\s*CLM-\d+(?:-\d+)?:? [-\u2013\u2014] ?[A-Za-z])/);
   const named = new Set();
   for (const one of paragraphs) {
-    if (!/^\s*CLM-\d/.test(one)) return null;
+    // One claim of this job opens it, and then what is wrong. A range or a list there is refused.
+    const opener = OPENS.exec(one)?.[1];
+    if (!items.some(({ id }) => id === opener)) return null;
     // By number alone, so that no way of writing an id, a list or a range hides one. It can take back a pass it needn't, never less.
     const plain = one.normalize("NFKC").replace(/\p{Cf}/gu, "").replace(/[\p{Pd}\u2212]/gu, "-");
     const numbers = new Set(plain.match(/\d+/g));
     const ends = claimNumbers(plain, items);
     const mine = (id) => { const [, group = "", n] = /^CLM-(?:(\d+)-)?(\d+)$/.exec(id); return [group, +n]; };
-    const at = items.flatMap(({ id }, i) => { const [group, n] = mine(id); return ends.some((one) => one[0] === group && one[1] === n) ? [i] : []; });
+    const at = items.flatMap(({ id }, i) => { const [group, n] = mine(id); return ends.some((one) => one[0] === group && one[1] === n) || (!group && numbers.has(lastNumber(id))) ? [i] : []; });
     const spans = [...plain.replace(/CLM\W?\d+(?:\W\d+)?/gi, " ").matchAll(/(?<!\d)(\d{3,})\s*(?:-|to|through|until)\s*(\d{3,})/gi)].map(([, from, to]) => [+from, +to]);
     for (const [i, { id }] of items.entries()) {
       const [group, n] = mine(id);
