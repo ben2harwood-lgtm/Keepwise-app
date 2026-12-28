@@ -36,7 +36,7 @@ export function ProgrammesApp({ baseSchema, syncOn = false }: { baseSchema: Memb
   const schema = useMemo(() => ({ ...baseSchema, sliceReaders }), [baseSchema]);
   const { state, ready: memberReady, message, update } = useMember(schema);
   // The linked person, bound to the household map it was taken on (selectionKey, Astra roll-44 Q06 J01-5).
-  const [aim, setAim] = useState<{ person: Person["id"] | "unknown"; on: string } | null>(null);
+  const [aim, setAim] = useState<{ person: Person["id"] | "unknown" | "older"; on: string } | null>(null);
   // The household map link's person is taken once the saved map can be read, so it is checked against that map.
   const [aimTaken, setAimTaken] = useState(false);
   // Hold person labels until the shared-plan viewer is known, so a partner never briefly sees the maker as "You". Hold
@@ -52,7 +52,8 @@ export function ProgrammesApp({ baseSchema, syncOn = false }: { baseSchema: Memb
 
   // A person on the household map preselects them through this tab's memory, bound to the signed-in adult's account id
   // and that household map, never the address: a fragment still shows in history and copied links (Astra R40 J01-6). An
-  // older "#person=" address is ignored, and so is a query string. A person aimed at on a map since replaced comes back
+  // older "#person=" address is never read for who it names, but it did name somebody, so nobody is picked for the adult
+  // (roll-14 Q16 J01-10). A person aimed at on a map since replaced comes back
   // as "unknown": the adult chooses, and nobody else is picked for them (Astra Q17 J01-7).
   // Every choice on the page is bound to the map it was made on (Astra roll-44 Q06 J01-5): once another tab saves a
   // different household map, even one that looks the same, the link's person comes back as "unknown" and the start cards
@@ -62,6 +63,7 @@ export function ProgrammesApp({ baseSchema, syncOn = false }: { baseSchema: Memb
     if (!memberReady || !loaded || aimTaken) return;
     const aimed = takePersonTarget(map ?? undefined);
     if (aimed === "unknown" || isPersonId(aimed)) setAim({ person: aimed, on });
+    else if (/^#person=/.test(window.location.hash)) setAim({ person: "older", on });
     setAimTaken(true);
   }, [memberReady, loaded, aimTaken]); // eslint-disable-line react-hooks/exhaustive-deps
   const person = aim === null ? null : aim.on === on ? aim.person : "unknown";
@@ -104,7 +106,7 @@ export function ProgrammesApp({ baseSchema, syncOn = false }: { baseSchema: Memb
   const finished = runs.filter((run) => run.end !== undefined);
   const focus = person && map.people.find(({ id }) => id === person);
   // The link asked for someone who isn't on the map now. Nobody else is chosen for the adult.
-  const link = focus ? focus.id : person ? "unknown" as const : null;
+  const link = focus ? focus.id : person === "older" ? "older" as const : person ? "unknown" as const : null;
 
   return <div className={styles.root} data-programmes>
     {lede}
@@ -149,7 +151,7 @@ export function ProgrammesApp({ baseSchema, syncOn = false }: { baseSchema: Memb
 }
 
 function StartCard({ map, viewer, id, runs, preselect, replaces, onStart }: {
-  map: HouseholdMap; viewer: PersonId | null; id: ProgrammeId; runs: Run[]; preselect: Person["id"] | "unknown" | null;
+  map: HouseholdMap; viewer: PersonId | null; id: ProgrammeId; runs: Run[]; preselect: Person["id"] | "unknown" | "older" | null;
   replaces: (who: Who, pick: string | undefined) => boolean; onStart: (who: Who, pick: string | undefined, replace: boolean) => void;
 }) {
   const programme = PROGRAMMES[id];
@@ -157,9 +159,9 @@ function StartCard({ map, viewer, id, runs, preselect, replaces, onStart }: {
   const people = programme.household ? [] : map.people.filter((p) => fitsPerson(programme, p) && !busy(p.id));
   // A link for one person must never quietly start a programme for another.
   const wanted = programme.household ? undefined : map.people.find((p) => p.id === preselect);
-  const initial = preselect === "unknown" ? undefined : wanted ? people.find((p) => p.id === wanted.id)?.id : people[0]?.id;
+  const initial = preselect === "unknown" || preselect === "older" ? undefined : wanted ? people.find((p) => p.id === wanted.id)?.id : people[0]?.id;
   // Worked out while rendering, so there's never a moment when someone else is selected. A new link resets the choice.
-  const [choice, setChoice] = useState<{ link: Person["id"] | "unknown" | null; id: Person["id"] }>();
+  const [choice, setChoice] = useState<{ link: Person["id"] | "unknown" | "older" | null; id: Person["id"] }>();
   const who = choice && choice.link === preselect && people.some((p) => p.id === choice.id) ? choice.id : initial;
   const chosen = people.find((p) => p.id === who);
   const options = chosen && programme.pick ? programme.pick.options(chosen) : {};
