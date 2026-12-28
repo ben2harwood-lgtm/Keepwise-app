@@ -169,7 +169,7 @@ function verdicts(answer, { run, code, items }) {
     return id === items[i].id && failed.every((one) => one >= 1 && one <= items[i].words.length) ? { passed: said === "PASSED", failed } : null;
   });
   if (out.includes(null) || (verdict === "CLEAN") !== out.every(({ passed }) => passed)) return null;
-  const paragraphs = /^none\.?$/i.test(findings) ? [] : findings.split(/\n(?=\s*CLM-\d+(?:-\d+)?:? [-\u2013\u2014] ?[A-Za-z])/);
+  const paragraphs = /^none\.?$/i.test(findings) ? [] : findings.split(/\n+(?=\s*CLM-\d+(?:-\d+)?:? [-\u2013\u2014] ?[A-Za-z])/);
   const named = new Set();
   for (const one of paragraphs) {
     // One claim of this job opens it, and then what is wrong. A range or a list there is refused.
@@ -178,7 +178,7 @@ function verdicts(answer, { run, code, items }) {
     // It ends with every other claim that the same fault touches, each in full, so nothing has to be read out of the words.
     const also = /\nALSO: (none|CLM-[\d-]+(?:, CLM-[\d-]+)*)\.?\s*$/.exec(one)?.[1];
     const more = also === "none" ? [] : also?.split(", ");
-    if (!more?.every((id) => id !== opener && items.some((item) => item.id === id)) || one.split(/^\s*ALSO\b/im).length !== 2) return null;
+    if (!more?.every((id) => id !== opener && items.some((item) => item.id === id)) || one.split(/^\s*ALSO\b/m).length !== 2) return null;
     const plain = one.slice(0, one.lastIndexOf("\nALSO:")).normalize("NFKC").replace(/\p{Cf}/gu, "").replace(/[\p{Pd}\u2212]/gu, "-").replace(/[`"'*_\u2018\u2019\u201c\u201d]/g, "");
     if (shortens(plain, items)) return null;
     // The words can only add to that: a claim whose number stands in them, or between two numbers of three digits or more.

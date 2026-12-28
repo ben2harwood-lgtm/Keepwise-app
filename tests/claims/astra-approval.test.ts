@@ -160,6 +160,16 @@ describe("the answer", () => {
     expect(check()).toBe("");
   });
 
+  it("may leave blank lines between findings, and is told how to answer by the job itself", () => {
+    const three = [claim(), other("Tap Done."), other("Tap Back.", { id: "CLM-3333" })];
+    record("one", { claims: three, said: ["PASSED", "FAILED 1", "FAILED 1"], findings: "CLM-2222 - blocker - Wrong.\n\nAlso, it is old.\nALSO: none\n\nCLM-3333 - should-fix - Old.\nALSO: CLM-2222\n" });
+    expect(check()).toBe("");
+    put("above.md", "The sources.");
+    const job = execFileSync("node", ["scripts/astra-job.mjs", "F01", "One line", join(root, "above.md"), "CLM-001"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+    expect(job).toContain("ends with an ALSO line");
+    expect(job).toMatch(/The sources\.[\s\S]*\n## The claims\n### CLM-001\n/);
+  });
+
   it("counts every claim as failed when it breaks the layout in any way", () => {
     const sent = astraJob("F01", "Guides", "", two);
     const good = reply("F01", sent, ["PASSED", "FAILED 1"]);
