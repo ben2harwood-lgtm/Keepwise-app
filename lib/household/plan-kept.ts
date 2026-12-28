@@ -3,32 +3,41 @@
 import { cookies } from "next/headers";
 import { cookieOptions } from "../auth/policy";
 import { getAdultSession } from "../auth/session";
-import { approved } from "./copy";
-import { PLAN_REMINDERS } from "./reminders-switch";
-import { PLAN_KEPT_COOKIE, PLAN_KEPT_SECONDS, planKeptTag } from "./plan-kept-cookie";
+import { remindersAvailable } from "./reminders-open";
+import { PLAN_KEPT_COOKIE, PLAN_KEPT_SECONDS, newPlanKeptValue } from "./plan-kept-cookie";
 
 /**
- * Remember that this browser now holds a saved plan for the signed-in adult. Only once the privacy notice describes
- * the cookie (approval group "storage"): before that, nothing is set. Never throws: a missed mark only means no
- * restore prompt later.
+ * Remember that this browser now holds saved choices for the signed-in adult. Called only by plan reminders after the
+ * adult turned them on (lib/household/storage-keep.ts setCookie), with the seconds left of the year they agreed to.
+ * Nothing is set while reminders can't be offered, without the server key, or for nobody. Never throws.
  */
-export async function markPlanKept(): Promise<boolean> {
-  // Off for the opening whatever the wording state (lib/household/reminders-switch.ts).
-  if (!PLAN_REMINDERS || !approved("storage")) return false;
+export async function markPlanKept(seconds?: number): Promise<boolean> {
+  // The one switch, and Ben's yes to the words (lib/household/reminders-open.ts).
+  if (!remindersAvailable()) return false;
+  const life = Math.floor(Math.min(PLAN_KEPT_SECONDS, typeof seconds === "number" && Number.isFinite(seconds) ? seconds : PLAN_KEPT_SECONDS));
+  if (life <= 0) return false;
   try {
     const session = await getAdultSession();
     if (session.status !== "authenticated") return false;
-    (await cookies()).set(PLAN_KEPT_COOKIE, planKeptTag(session.user.id), cookieOptions(PLAN_KEPT_SECONDS));
+    const value = newPlanKeptValue(session.user.id);
+    if (!value) return false;
+    (await cookies()).set(PLAN_KEPT_COOKIE, value, cookieOptions(life));
     return true;
   } catch {
     return false;
   }
 }
 
-/** The adult cleared their saved choices on purpose: no prompt to restore them. Works whatever the approval state. */
-export async function forgetPlanKept(): Promise<void> {
+/**
+ * Remove the cookie: reminders turned off, choices cleared on purpose, or nothing left for it to say. Works whatever
+ * the switch or approval state. False when it couldn't be removed, so the page can say so (Astra A08 J06-7).
+ */
+export async function forgetPlanKept(): Promise<boolean> {
   try {
     const jar = await cookies();
     if (jar.has(PLAN_KEPT_COOKIE)) jar.set(PLAN_KEPT_COOKIE, "", cookieOptions(0));
-  } catch { /* Nothing to forget, or no response to set it on. */ }
+    return true;
+  } catch {
+    return false;
+  }
 }

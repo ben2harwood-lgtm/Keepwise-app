@@ -225,7 +225,7 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
             </>
           ) : (
           <p>
-            A voice can be copied from a few seconds of video, and a word can be overheard or said under pressure. So the rule is the same every time: hang up, then call back on a number you already have saved. Not the number that called you, and not one they give you. If the landline they rang is your only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes.
+            A voice can be copied from a few seconds of video, and a word can be overheard or said under pressure. So the rule is the same every time: hang up, then call back on a number you already have saved. Not the number that called you, and not one they give you. Use a different phone line if you can. If you call your bank on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.
           </p>
           )}
           {/* Corrected: no "Our rule" box. The shared rule (unchanged, other pages use it) goes from hanging up straight to

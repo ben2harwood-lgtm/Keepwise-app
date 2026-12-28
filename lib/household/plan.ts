@@ -72,8 +72,8 @@ const corrected = () => safer() ? 2 : 1;
 /** The account action's reason, also the recovery check's while plan-safety is closed (R40 J01-12). */
 const ACCOUNT_WHY = "The main account unlocks email, photos and backups. It’s the first thing to know if a phone is lost or taken over.";
 /**
- * An instruction to call back: only with the safety wording open, and always after Ben's signed landline line (CLM-3635),
- * because the line they rang may still be connected. Closed, nothing (Astra R40 J01-11).
+ * An instruction to call back: only with the safety wording open, and always after the landline line (LANDLINE, the
+ * shared words items 5 and 19, CLM-422-964), because the line they rang may still be connected. Closed, nothing (Astra R40 J01-11).
  */
 const callBack = (step: string): string[] => safer() ? [LANDLINE, step] : [];
 /** The bedtime action's name in the household record, also its title while overnight-place is closed (R40 J01-10). */
@@ -205,7 +205,7 @@ function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | nu
     key: `bank:${person.id}`, v: corrected(), pillar: "spot", people, weight: person.role === "older" ? 78 : 72, review: 365, minutes: 5,
     title: you ? "Set your bank-call rule" : `Agree the bank-call rule with ${label}`,
     why: "Calls that claim to be the bank or the police are a common way people are talked into moving money.",
-    // Astra B38 J04-B4: the line can stay open on a landline, so Ben's signed landline line comes before the bank's number
+    // Astra B38 J04-B4: the line can stay open on a landline, so the landline line (CLM-422-964) comes before the bank's number
     // and 159, which stay plain text. Closed, no instruction to call back shows at all: the old one called straight back
     // on a line that may still be connected (Astra R40 J01-11, "require the safety wording before these instructions").
     steps: [
@@ -224,7 +224,7 @@ function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | nu
       why: "Trying a made-up call together makes it easier to pause when a real one comes.",
       steps: [
         "Take turns playing a fictional caller who says, “It’s Sam. I’ve lost my phone. Can you send money now?”",
-        // Ben's signed landline line (CLM-3635) before every instruction to call back; closed, neither shows (R40 J01-11).
+        // The landline line (CLM-422-964) before every instruction to call back; closed, neither shows (R40 J01-11).
         ...callBack("Practise hanging up. Call back on a number you already know."),
       ],
     });

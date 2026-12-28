@@ -343,8 +343,11 @@ async function clearSavedChoices(mark: string, check: () => void) {
     still();
     for (const key of savedKeys(records)) window.localStorage.removeItem(key);
   })));
-  // The last adult's backup date (lib/household/storage-keep.ts) goes with their choices. The plan-here mark stays:
-  // this clear was on purpose, so no adult is later told their plan has gone.
+  // The last adult's plan reminders go with their choices: the choice to have them, the plan-here marker and the backup
+  // date (lib/household/storage-keep.ts; Astra A08 J06-8). Their cookie goes at sign-out (lib/auth/policy.ts
+  // clearSession), and another adult's check removes one that isn't theirs (lib/household/browser-session.ts).
+  window.localStorage.removeItem("keepwise:plan-reminders:v1");
+  window.localStorage.removeItem("keepwise:plan-here:v1");
   window.localStorage.removeItem("keepwise:backup-at:v1");
   // Answers never saved to this browser live in this tab's memory. They belong to the last adult too.
   records.restoreTemporaryAnswers(null);

@@ -95,7 +95,7 @@ export const SIGNAL_COPY: Record<SignalId, string> = {
   "too-good-to-be-true": "Offers money, a reward or easy earnings that sound too good to be true.",
   "asks-to-click": "Asks you to tap a link, reply or call a number it gives. Use the website, app or number you already know instead.",
   "moves-to-private-chat": "Asks to carry on in a private chat app, a common step in job and investment scams.",
-  "authority-story": "Says it's from the police, a fraud team or tech support. On a call with them? Hang up, and use a different phone for your bank if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then, using a different phone if you can, contact the organisation on a number from a card, bill or statement, or its own website that you type in yourself. Don't use a number from a search advert. If they said they were the police, call 101.",
+  "authority-story": "Says it's from the police, a fraud team or tech support. On a call with them? Hang up. Use a different phone line if you can. If you call your bank on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then contact the organisation on a number from a card, bill or statement, or its own website that you type in yourself. Don't use a number from a search advert. If they said they were the police, call 101.",
   "payment-alert": "Asks about a payment or charge you may not know about. Check it in your banking app, or call the number on the back of your card, not through this message.",
   "job-offer": "Offers work out of the blue, a common start to job scams.",
   "famous-name": `Uses a famous name or a "mentor" to sell an investment. Scammers often fake these.`,
@@ -552,9 +552,10 @@ export function CallResult({ verdict }: { verdict: Exclude<ReturnType<typeof cal
         <li>If someone is in danger right now, call <strong>999</strong>.</li>
         <li>Do not move money or share a code while you check.</li>
         <li>Your bank and the police will never ask you to move money to a &quot;safe account&quot;.</li>
-        {/* PR 374's approved call-back lines, word for word (CLM-8309, CLM-8322), as in CALL_NEXT_STEP. */}
-        <li>Use a different phone if you can. Call your bank on the number on your card or statement, or dial 159 yourself.</li>
-        <li>If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to the scammer.</li>
+        {/* The landline line first, then the bank's number, as in CALL_NEXT_STEP: shared words items 5 and 19, word for word
+            (SAME-FAULT-landline.md, 28 Dec), in place of PR 374's lines (CLM-8309, CLM-8322), which Astra failed site-wide. */}
+        <li>Use a different phone line if you can. If you call your bank on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.</li>
+        <li>Call your bank on the number on your card or statement, or dial 159 yourself.</li>
         <li>A voice you know can be copied from a short clip. Hearing their voice isn&apos;t proof on its own.</li>
         <li>Ask for your family code word if you have one. It helps, but it never replaces calling back.</li>
       </ol>

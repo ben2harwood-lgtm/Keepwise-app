@@ -39,7 +39,7 @@ export function RelativeView({ map, person, practice, today, save, onClose }: {
     <ol className={styles.relativeSteps}>
       <li><strong>Stop.</strong> Anyone real will wait while you check.</li>
       <li><strong>Hang up, or don’t reply.</strong> Never share a code or a password, and never move money because someone asks.</li>
-      <li><strong>Call back on a number you already know.</strong> Ignore any number they give you, even if they sound right or know our word. Use a different phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to the scammer.</li>
+      <li><strong>Call back on a number you already know.</strong> Ignore any number they give you, even if they sound right or know our word. Use a different phone line if you can. If you call your bank on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.</li>
       <li><strong>Not sure? Ask first.</strong> Call the person below before you do anything. Nobody minds being asked.</li>
     </ol>
     <div>
@@ -60,7 +60,7 @@ export function RelativeView({ map, person, practice, today, save, onClose }: {
       </dd></div>)}
     </dl>
     <p className={styles.relativeLine}>Our family word: ask them for it. Never say it first.</p>
-    <p className={styles.relativeLine}>Worried about your bank? Use a different phone if you can. Call your bank on the number on your card or statement, or dial 159 yourself.</p>
+    <p className={styles.relativeLine}>Worried about your bank? Use a different phone line if you can. Call your bank on the number on your card or statement, or dial 159 yourself.</p>
     <p className={styles.relativeLine}>Report a scam to Report Fraud (formerly Action Fraud) on 0300 123 2040 (England, Wales, NI). In Scotland, report to Police Scotland on 101.</p>
     <p className={`${styles.relativeLine} ${styles.muted}`}>{mine ? "" : `For ${label(person)}. `}No one in this family gets told off for checking.</p>
   </section>;

@@ -4,8 +4,9 @@ import { HOME_ABUSE_HELP } from "../../../../lib/safety/home-abuse-help";
  * PENDING, all in one closed group (worries-help, lib/household/approval.mjs): they show only once every line is approved.
  * Shared subjects use the emergency thread's words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md). Where
  * /emergency, /first-hour, Something's happened or a guide says the same thing, change them together.
- * violence, screen, landline and haveIt are lines Ben has signed for other pages (CLM-421-001, the scam card and the picture
- * help), so they have no new claim. screen shows only while the group is closed; hangUp takes its place.
+ * violence, screen and haveIt are lines Ben has signed for other pages (CLM-421-001, the scam card and the picture help),
+ * so they have no new claim. screen shows only while the group is closed; hangUp takes its place. landline has its own
+ * pending row since 28 Dec (CLM-422-962): the scam card's signed words failed Astra's landline check.
  */
 export const WORDS = {
   practising: "Practising with a made-up situation? Don’t call, sign in or change anything. If this is really happening, follow the steps below now.",
@@ -13,9 +14,11 @@ export const WORDS = {
   // Before anything that disconnects a device, locks a phone or calls the bank: the shared line.
   abuse: "Could someone who hurts or controls you be watching this device or your accounts? If you’re afraid of them, don’t change anything yet. Use a device they can’t check and get domestic abuse advice first.",
   // A scam: the same steps as the scam card on /emergency.
-  hangUp: "Hang up now. Stop replying and don’t send more money. Can someone see or control your screen, or did you install an app they told you to? Disconnect that device from the internet now. Turn off Wi-Fi and mobile data and unplug any network cable. Then use a different phone if you can.",
+  hangUp: "Hang up now. Stop replying and don’t send more money. Can someone see or control your screen, or did you install an app they told you to? Disconnect that device from the internet now. Turn off Wi-Fi and mobile data and unplug any network cable.",
   screen: "Can someone see or control your screen? Disconnect that device from the internet now.",
-  landline: "On a call with them? Hang up, and use a different phone for your bank if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
+  // Shared words items 5 and 19, word for word (SAME-FAULT-landline.md, 28 Dec; CLM-422-962), in place of the scam card's
+  // signed line (CLM-8321), which Astra failed site-wide. Shown open and closed: the old words must not show either way.
+  landline: "On a call with them? Hang up. Use a different phone line if you can. If you call your bank on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
   scamBank: "Sent money, approved a payment, or shared a bank login, bank code or card details? Call your bank or card provider now on the number on your card or statement, or dial 159 yourself, even if nothing has left your account.",
   scamReport: "If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don’t hand anything over. If the scam is still happening and it isn’t an emergency, call the police on 101.",
   scamNi: "Then report it, using the links below. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the victim may be vulnerable, or if the police could preserve evidence or prevent a loss.",

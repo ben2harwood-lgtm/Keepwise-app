@@ -15,12 +15,25 @@ export const codeWordFixesHeld = (): boolean => true;
 
 /** Signed by Ben for /emergency on 22 Dec 2026 (CLM-421-001): the one signed 999 line, from lib/safety/line-fixes. */
 export const SIGNED_999 = urgentLine();
-/** Approved for the relative's view (CLM-3635): Ben's signed 10 to 15 minutes. */
-export const LANDLINE = "Use a different phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to the scammer.";
-/** Approved for /first-hour (CLM-8309). Plain text, never a link. */
-export const BANK = "Use a different phone if you can. Call your bank on the number on your card or statement, or dial 159 yourself.";
-/** Approved for the relative's view (CLM-3648). The held cards' bank line: 159 alone doesn't cover every bank (Astra R41 J01-10). */
-export const HELD_BANK = "Worried about your bank? Use a different phone if you can. Call your bank on the number on your card or statement, or dial 159 yourself.";
+/**
+ * The landline line, shared words items 5 and 19 word for word (astra-batches/rolling/SAME-FAULT-landline.md, 28 Dec).
+ * Astra failed Ben's signed line (CLM-3635) site-wide: "a different phone" can be a second handset on the same landline,
+ * and "someone whose voice you know" can be the caller. Used by the household plan (CLM-422-964) and, as LINE_CHECK, by
+ * /code-word (CLM-422-488). Needs Ben's signature again. Only this file's importers use it: lib/household/plan.ts and /code-word.
+ */
+export const LANDLINE = "Use a different phone line if you can. If you call your bank on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.";
+/**
+ * The bank's number, after LANDLINE: Ben's /first-hour line (CLM-8309) without its "Use a different phone if you can",
+ * which LANDLINE now says the safe way. Plain text, never a link. Listed under the household plan's CLM-422-964 and
+ * /code-word's CLM-422-488 (a row of its own would also match /first-hour, which keeps Ben's full CLM-8309).
+ */
+export const BANK = "Call your bank on the number on your card or statement, or dial 159 yourself.";
+/**
+ * The held cards' bank line (159 alone doesn't cover every bank, Astra R41 J01-10): the relative's view line (CLM-3648)
+ * with "a different phone line", the short form of the shared words (SAME-FAULT-landline.md). The cards' own landline
+ * line comes before it. CLM-422-965, needs Ben's signature again.
+ */
+export const HELD_BANK = "Worried about your bank? Use a different phone line if you can. Call your bank on the number on your card or statement, or dial 159 yourself.";
 /** Approved for /first-hour (CLM-8313): compromised-password recovery, near the top with the bank (Astra R41 J01-10). */
 export const SIGN_IN_CODE = "Gave away a sign-in code? If you can still get in, change the password and sign out all other devices. If you can't, start the service's own account recovery now. Type its address yourself.";
 
@@ -52,11 +65,12 @@ export const CODE_WORD_FIXES = {
     callBack: "Use a different phone line if you can. On the same landline, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes after hanging up. Call the person on their usual number.",
   },
   /**
-   * Everywhere the corrected page and cards used Ben's signed landline line (LANDLINE, CLM-3635): Astra roll-41 Q01 J01-1
-   * (W1.7), her words, so the line is checked by ringing someone else, not the person whose voice may have been copied.
-   * LANDLINE itself is unchanged for the other pages that use it.
+   * Everywhere the corrected page and cards used Ben's signed landline line (CLM-3635): Astra roll-41 Q01 J01-1
+   * (W1.7), so the line is checked by ringing someone else, not the person whose voice may have been copied. Since 28 Dec,
+   * shared words items 5 and 19, word for word (SAME-FAULT-landline.md), in place of Astra's roll-41 words. The held
+   * version shows it too: its old landline lines failed the same check.
    */
-  LINE_CHECK: "Use a different phone line if you can. If you use the same landline, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes after hanging up. The scammer may still be connected.",
+  LINE_CHECK: LANDLINE,
   /**
    * Both cards, after the line check and before the callback (Astra Q03 J01-3). Astra roll-39 Q01 J01-4 (W1.5), her words,
    * except "as soon as you can do so safely", which is shared words item 9's "as soon as you can do that without risk".
@@ -158,5 +172,5 @@ export const CODE_WORD_FIXES = {
   PASSWORD_OR_CODE: "Gave away a password or a sign-in code? If you can still get in, change the password if there is one, then sign out all other devices. If you can't, start the service's own account recovery now. Type its address yourself. If you used that password anywhere else, change it there too.",
 } as const;
 
-/** The corrected /code-word's landline line (CLM-422-488), in place of LANDLINE there (Astra roll-41 Q01 J01-1). */
+/** The corrected /code-word's landline line (CLM-422-488): the shared words, the same as LANDLINE since 28 Dec. */
 export const CODE_WORD_LANDLINE = CODE_WORD_FIXES.LINE_CHECK;
