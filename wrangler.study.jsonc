@@ -17,6 +17,7 @@
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "keepwise-study" }],
   "vars": {
     "KEEPWISE_STUDY": "1",
+    "NEXT_PUBLIC_COURSE_FULL": "1",
     "BILLING_MODE": "test",
     "APP_URL": "https://keepwise-study.ben2harwood.workers.dev"
   }

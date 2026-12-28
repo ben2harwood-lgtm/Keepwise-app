@@ -32,8 +32,9 @@
   font-size: var(--kw-text-small);
 }
 
-.panel :is(button, a, h2) {
-  scroll-margin-top: 5rem;
+.panel,
+.panel :is(button, a, h2, .actions) {
+  scroll-margin-block: 5rem var(--kw-space-4);
 }
 
 @media (max-width: 320px) {
@@ -140,6 +141,11 @@
   margin: var(--kw-space-4) 0 0;
   padding: 0;
   list-style: none;
+}
+
+.routes > li:has(.textButton) {
+  display: grid;
+  gap: var(--kw-space-1);
 }
 
 .routeButton {
@@ -431,6 +437,7 @@
 }
 
 .textButton {
+  min-height: 44px;
   padding: var(--kw-space-1) 0;
   border: 0;
   background: none;
@@ -621,6 +628,63 @@
   .phone :is(.option, .contact) {
     scroll-margin-top: calc(25svh + var(--kw-space-2));
   }
+}
+
+.known {
+  max-width: var(--kw-measure-text, 34rem);
+  margin: 0 0 var(--kw-space-3);
+  padding: var(--kw-space-2) var(--kw-space-3);
+  border-left: 4px solid var(--kw-color-border-strong);
+  border-radius: var(--kw-radius-sm);
+  background: var(--kw-color-surface-sunken);
+  color: var(--kw-color-text-strong);
+}
+
+.plan {
+  margin: var(--kw-space-3) 0;
+  padding-left: var(--kw-space-5);
+  display: grid;
+  gap: var(--kw-space-3);
+}
+
+.planExample {
+  display: block;
+  margin-top: var(--kw-space-1);
+  color: var(--kw-color-text-strong);
+}
+
+@media print {
+  :global(body):has(.plan) *:not(:has(.plan), :has(.planHelp), .plan, .plan *, .planWarning, .planHelp, .planHelp *) {
+    display: none !important;
+  }
+  .planWarning,
+  .planHelp {
+    display: block;
+  }
+  .noPrint {
+    display: none !important;
+  }
+  .planExample {
+    display: none !important;
+  }
+  .plan {
+    overflow-wrap: anywhere;
+  }
+}
+
+.help {
+  margin-top: var(--kw-space-4);
+  padding: var(--kw-space-4);
+  border: 2px solid currentColor;
+  border-radius: var(--kw-radius-md);
+}
+
+.planHelp {
+  margin-top: var(--kw-space-4);
+  padding: var(--kw-space-4);
+  border: 2px solid currentColor;
+  border-radius: var(--kw-radius-md);
+  font-size: var(--kw-text-small);
 }
 
 /* Scope the store treatment to family sessions. Academy also uses this player. */
