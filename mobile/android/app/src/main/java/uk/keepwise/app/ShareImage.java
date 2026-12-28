@@ -30,14 +30,24 @@ final class ShareImage {
     static final int MAX_INPUT_BYTES = 40 * 1024 * 1024;
     /** A sharing app that hasn't handed over the whole picture by then is cut off (a cloud photo that never loads). */
     static final long READ_TIMEOUT_MS = 15_000L;
+    /** Q03: the bundled Home with no #note of its own (index.html, or the start page itself). */
+    static boolean isPlainHome(String url, String local) {
+        if (url == null || local == null) return false;
+        return url.equals(local) || url.equals(local + "/") || url.equals(local + "/index.html");
+    }
+
     /** Q03 J01-7 (second reading): evaluateJavascript's JSON answer when a hand-over script ran on an unexpected page. */
     static boolean handOverFailed(String value) {
         return "\"failed\"".equals(value);
     }
-    /** Q03 J01-7 (second reading): "failed" once if the page stopped being the checker while a hand-over waited. */
-    static final String LOST_PROBE = "(function(){var l=window.__kwShareLost===true;window.__kwShareLost=false;return l?'failed':null;})()";
-    /** After the script's last try: it waits at most 10 seconds, trying every 500 ms. */
-    static final long LOST_CHECK_DELAY_MS = 11_000L;
+    /**
+     * Q03 J01-7 (second reading): where the page's hand-over is: "failed" once if the page stopped being the checker
+     * while it waited, otherwise its state. Same as iOS CheckerPage.stateProbe.
+     */
+    static final String STATE_PROBE = "(function(){var s=window.__kwShareState;if(s==='lost'){window.__kwShareState='reported';return 'failed';}return typeof s==='string'?s:null;})()";
+    /** Asked this often, for this long: past the script's last try (it waits at most 10 seconds, every 500 ms). */
+    static final long WATCH_EVERY_MS = 500L;
+    static final long WATCH_FOR_MS = 11_000L;
 
     /** Stops a hand-over still waiting in the page (www/share-handover.js), so an older picture never arrives late. */
     static final String CANCEL_SCRIPT = "if(window.__kwShareImageTimer){clearTimeout(window.__kwShareImageTimer);window.__kwShareImageTimer=0;}"

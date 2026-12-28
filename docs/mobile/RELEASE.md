@@ -154,6 +154,9 @@ Additional checks for a future checker-enabled release only
 - [ ] Share a screenshot on a real iPhone and Android phone: it reaches the checker; a second share while the
       checker is open replaces the first; turning the phone off for a minute mid-share shows "couldn't check the
       picture" and never the old picture; a share that can't be read shows the home-screen note
+- [ ] Text that isn't checked has its own home-screen line (CLM-418-007, pending). Ben approves CLM-418-007 and
+      `SHARE_TEXT_FAILED_APPROVED` in `mobile/www/app.js` is set to true before `--checker-live` is switched on;
+      until then a failed text share shows the picture line.
 
 
 Named holds from Astra's PR 75 review (round 6). Each must be closed before `--checker-live` is switched on:

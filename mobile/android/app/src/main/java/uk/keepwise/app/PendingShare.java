@@ -6,7 +6,12 @@ package uk.keepwise.app;
  * never after its deadline. Times are SystemClock.elapsedRealtime() values. Main thread only.
  */
 final class PendingShare {
-    enum Outcome { DELIVER, FAILED, DROPPED, NOTHING }
+    /**
+     * LOST (Q03): a page other than the checker opened for this share finished first (the person went elsewhere, or
+     * a redirect or error page): dropped now, and reported on their next Home or return (MainActivity). A newer share
+     * never reaches here: it cancels this one first.
+     */
+    enum Outcome { DELIVER, FAILED, LOST, NOTHING }
 
     private String script = null;
     private long expires = 0L;
@@ -36,7 +41,7 @@ final class PendingShare {
         delivered = null;
     }
 
-    /** A page finished loading: deliver to the checker page opened with this share's marker, in time; otherwise drop it. */
+    /** A page finished loading: deliver to the checker page opened with this share's marker, in time; otherwise it is lost. */
     Outcome pageFinished(String url, String site, long now) {
         delivered = null;
         if (script == null) return Outcome.NOTHING;
@@ -45,7 +50,7 @@ final class PendingShare {
         String marker = fragment;
         cancel();
         if (now > deadline) return Outcome.FAILED;
-        if (!ShareImage.isCheckerPage(url, site, marker)) return Outcome.DROPPED;
+        if (!ShareImage.isCheckerPage(url, site, marker)) return Outcome.LOST;
         delivered = waiting;
         return Outcome.DELIVER;
     }

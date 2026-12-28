@@ -188,7 +188,7 @@ test("B3: the foreground poll and final script submission both require the curre
   assert.ok(request.includes("share-owner"), "a surviving share-request alone still authorises A");
   assert.match(request, /String\(contentsOf: owner, encoding: \.utf8\) == String\(parts\[0\]\)/);
   assert.equal((swift.match(/guard let request, ShareRequest\.isCurrent\(request\) else \{ return \}\s*runHandOver\(script, request: request, webView\)/g) || []).length, 2);
-  assert.match(swift, /private func runHandOver\(_ script: String, request: String, _ webView: WKWebView\) \{\s*webView\.evaluateJavaScript\(script\)/);
+  assert.match(swift, /private func runHandOver\(_ script: String, request: String, _ webView: WKWebView\) \{\s*stopWatching\(\)\s*handOverWatch\.start\(request, until: ShareClock\.now\(\)\.addingTimeInterval\(CheckerPage\.watchFor\)\)\s*webView\.evaluateJavaScript\(script\)/);
 });
 
 test("S1: a completed worker cannot veto a queued timeout or deliver past the read deadline", () => {
@@ -241,45 +241,96 @@ test("Q03 J01-7: both hand-over scripts report a failure to the app on an unexpe
   assert.equal(waiting.run(fillText("hello")), "started");
   // The apps read the answer and show the home screen's existing "couldn't check" note (share-failed).
   assert.match(swift, /static func handOverFailed\(_ result: Any\?\) -> Bool \{\s*\(result as\? String\) == "failed"\s*\}/);
-  assert.match(swift, /webView\.evaluateJavaScript\(script\) \{ \[weak self, weak webView\] result, _ in\s*guard let self, let webView, CheckerPage\.handOverFailed\(result\), ShareRequest\.isCurrent\(request\) else \{ return \}\s*self\.loadHomeNote\(webView, "share-failed"\)/);
+  assert.match(swift, /webView\.evaluateJavaScript\(script\) \{ \[weak self, weak webView\] result, _ in\s*guard let self, let webView, ShareRequest\.isCurrent\(request\) else \{ return \}\s*guard CheckerPage\.handOverFailed\(result\) else \{ return self\.watchHandOver\(request, webView\) \}\s*self\.stopWatching\(\)\s*self\.shareFailed\(webView\)/);
   assert.match(java, /static boolean handOverFailed\(String value\) \{\s*return "\\"failed\\""\.equals\(value\);/);
-  assert.match(main, /view\.evaluateJavascript\(script, value -> \{\s*if \(ShareImage\.handOverFailed\(value\) && generation == reads\.shareGeneration\) showHomeNote\("share-failed"\);/);
+  assert.match(main, /view\.evaluateJavascript\(script, value -> \{\s*if \(generation != reads\.shareGeneration\) return;\s*if \(!ShareImage\.handOverFailed\(value\)\) \{ watchHandOver\(view, generation\); return; \}\s*handOverWatch\.stop\(\);\s*shareFailed\(\);/);
   assert.equal((main.match(/runHandOver\((view|webView), /g) || []).length, 2);
   assert.doesNotMatch(main, /evaluateJavascript\(script, null\)|takeDeliveredScript\(\), null/);
 });
 
-// Q03 J01-7 (second reading): the page can also stop being the checker while a hand-over waits for it to get ready.
-// The script marks that, and both apps look once after its last try and show the "couldn't check" note.
-test("Q03 J01-7: a page that leaves the checker while a hand-over waits is reported to the app once", () => {
-  const PROBE = javaString("LOST_PROBE");
-  assert.equal(swiftString("lostProbe"), PROBE, "the same probe on both platforms");
+// Q03 J01-7 (second reading): the page can also stop being the checker while a hand-over waits for it to get ready,
+// or be replaced by a full page load. The script keeps its state for the app; both apps ask until it is delivered or
+// given up, and a main-frame load meanwhile ends the share with the "couldn't check" note.
+test("Q03 J01-7: a hand-over reports its state, and a page that leaves the checker is reported once", () => {
+  const PROBE = javaString("STATE_PROBE");
+  assert.equal(swiftString("stateProbe"), PROBE, "the same probe on both platforms");
   const text = readFileSync(new URL("../www/share-text-handover.js", import.meta.url), "utf8");
   const fillText = (body) => text.replace("__KW_ORIGIN__", "https://keepwise.uk").replace("__KW_DEADLINE__", String(START + 30_000))
     .replace("__KW_ID__", "share-text-0002").replace("__KW_CUT__", "false").replace('"__KW_TEXT__"', JSON.stringify(body));
   for (const script of [fill("AAAA"), fillText("hello")]) {
+    // An in-page address change while it waits: reported once.
     const p = page({ ready: false });
     assert.equal(p.run(script), "started");
-    assert.equal(p.run(PROBE), null, "nothing to report while it waits on the checker");
+    assert.equal(p.run(PROBE), "waiting");
     p.location.pathname = "/sign-in";
     p.tick();
     assert.equal(p.events.length, 0, "nothing handed to the other page");
     assert.equal(p.run(PROBE), "failed");
-    assert.equal(p.run(PROBE), null, "reported once");
-    // Delivered normally: nothing to report.
+    assert.equal(p.run(PROBE), "reported", "reported once");
+    // Delivered: nothing to report.
     const fine = page({ ready: false });
     fine.run(script);
     fine.window.__kwShareImageReady = true;
     fine.tick();
     assert.equal(fine.events.length, 1);
-    assert.equal(fine.run(PROBE), null);
-    // A new hand-over starts with nothing to report.
-    p.location.pathname = "/library/check";
-    p.run(script);
-    assert.equal(p.run(PROBE), null);
+    assert.equal(fine.run(PROBE), "delivered");
+    assert.equal(page().run(script), "started");
+    // Never ready: the page gives up with its own note, so the app has nothing to add.
+    const slow = page({ ready: false });
+    slow.run(script);
+    for (let i = 0; i < 25; i++) slow.tick();
+    assert.ok(slow.failNote());
+    assert.equal(slow.run(PROBE), "gave-up");
+    // Cancelled by a newer share: nothing to report.
+    const old = page({ ready: false });
+    old.run(script);
+    old.run(CANCEL);
+    assert.equal(old.run(PROBE), "cancelled");
+    // Started on the wrong page: the script's own answer is the report; the probe has nothing more.
+    const wrong = page({ pathname: "/sign-in" });
+    assert.equal(wrong.run(script), "failed");
+    assert.equal(wrong.run(PROBE), "reported");
   }
-  // Both apps look once after the script's last try, for the same share only.
-  assert.match(swift, /static let lostCheckDelay: TimeInterval = 1\.5/);
-  assert.match(swift, /asyncAfter\(deadline: \.now\(\) \+ CheckerPage\.lostCheckDelay\) \{ \[weak self, weak webView\] in\s*guard let self, let webView, ShareRequest\.isCurrent\(request\) else \{ return \}\s*webView\.evaluateJavaScript\(CheckerPage\.lostProbe\)[\s\S]{0,200}CheckerPage\.handOverFailed\(result\), ShareRequest\.isCurrent\(request\) else \{ return \}\s*self\.loadHomeNote\(webView, "share-failed"\)/);
-  assert.match(java, /static final long LOST_CHECK_DELAY_MS = 11_000L;/);
-  assert.match(main, /view\.postDelayed\(\(\) -> \{\s*if \(generation != reads\.shareGeneration \|\| bridge == null \|\| isFinishing\(\)\) return;\s*view\.evaluateJavascript\(ShareImage\.LOST_PROBE, value -> \{\s*if \(ShareImage\.handOverFailed\(value\) && generation == reads\.shareGeneration\) showHomeNote\("share-failed"\);/);
+  // A page without a hand-over (a new page after a full load) has no state.
+  assert.equal(page().run(PROBE), null);
+});
+
+test("Q03 J01-7: a full page load while the page still has the hand-over ends it with the note, on both apps", () => {
+  // iOS: asked every quarter second until delivered or given up (HandOverWatch, unit-tested in AppTests).
+  assert.match(swift, /static let watchEvery: TimeInterval = 0\.25\s*static let watchFor: TimeInterval = 1\.5/);
+  assert.match(swift, /webView\.evaluateJavaScript\(CheckerPage\.stateProbe\) \{ \[weak self, weak webView\] result, _ in\s*guard let self, let webView, self\.handOverWatch\.request == request else \{ return \}\s*switch self\.handOverWatch\.answer\(result, now: ShareClock\.now\(\)\) \{\s*case \.keep: break\s*case \.stop: self\.stopWatching\(\)\s*case \.note: self\.stopWatching\(\); self\.shareFailed\(webView\)/);
+  // A main-frame load starting (WKWebView.isLoading) while it is watched: the note.
+  assert.match(swift, /if webView\.isLoading, let self, self\.handOverWatch\.navigationStarted\(\) == \.note \{\s*self\.stopWatching\(\)\s*self\.shareFailed\(webView\)/);
+  // Its own Home note, a newer share or a cancel stops the watch first, so nothing is reported twice.
+  assert.match(swift, /private func loadHomeNote\(_ webView: WKWebView, _ note: String\) \{\s*\/\/[^\n]*\n\s*stopWatching\(\)/);
+  assert.match(swift, /private func cancelWaitingHandOver\(_ webView: WKWebView\) \{[\s\S]{0,200}stopWatching\(\)/);
+  const watch = swift.slice(swift.indexOf("struct HandOverWatch"), swift.indexOf("/// Q02 J01-11: the two timers"));
+  assert.match(watch, /case "failed"\?:\s*request = nil\s*return \.note/);
+  assert.match(watch, /mutating func navigationStarted\(\) -> Step \{\s*guard request != nil else \{ return \.stop \}\s*request = nil\s*return \.note/);
+  // Android: every 500 ms for 11 seconds; onPageStarted (main frame) while watched: the note.
+  assert.match(java, /static final long WATCH_EVERY_MS = 500L;\s*static final long WATCH_FOR_MS = 11_000L;/);
+  assert.match(main, /rules\.pageStarted\(url\);[\s\S]{0,120}if \(handOverWatch\.navigationStarted\(reads\.shareGeneration\) == HandOverWatch\.Step\.NOTE\) shareFailed\(\);/);
+  assert.match(main, /view\.evaluateJavascript\(ShareImage\.STATE_PROBE, value -> \{\s*switch \(handOverWatch\.answer\(generation, value, SystemClock\.elapsedRealtime\(\)\)\) \{\s*case NOTE: shareFailed\(\); break;\s*case KEEP: watchHandOver\(view, generation\); break;/);
+  assert.match(main, /rules\.homeNoteRequested\(note\);\s*\}\s*\/\/[^\n]*\n\s*handOverWatch\.stop\(\);/);
+  const androidWatch = readFileSync(new URL("../android/app/src/main/java/uk/keepwise/app/HandOverWatch.java", import.meta.url), "utf8");
+  assert.match(androidWatch, /Step navigationStarted\(int generation\) \{\s*if \(!watching\(generation\)\) return Step\.STOP;\s*watching = false;\s*return Step\.NOTE;/);
+  // The old one-look probe is gone.
+  assert.doesNotMatch(swift + java + main, /__kwShareLost|lostProbe|LOST_PROBE/);
+});
+
+// Q03: leaving the checker (or the app's page load landing elsewhere) before it said ready drops the share as before,
+// and the "couldn't check" note shows once on the next Home or return, through shareFailed (text gets its line).
+test("Q03: a share lost before the checker was ready is reported once on the next Home or return, on both apps", () => {
+  const pending = readFileSync(new URL("../android/app/src/main/java/uk/keepwise/app/PendingShare.java", import.meta.url), "utf8");
+  assert.match(pending, /enum Outcome \{ DELIVER, FAILED, LOST, NOTHING \}/);
+  // iOS: .lost is recorded, never shown over the page the person went to.
+  assert.match(swift, /case \.lost:\s*stopPolling\(\)\s*if let id = request \?\? ShareRequest\.current\(\)\?\.id \{ lostShare\.lost\(id, text: shareIsText\) \}/);
+  assert.match(swift, /private func reportLostShare\(_ webView: WKWebView\) \{\s*guard let text = lostShare\.take\(newestRequest: ShareRequest\.current\(\)\?\.id\) else \{ return \}\s*shareIsText = text\s*shareFailed\(webView\)/);
+  assert.match(swift, /func openPendingShare\(\) \{[\s\S]{0,400}reportLostShare\(webView\)/);
+  assert.match(swift, /if let home = self\.bridge\?\.config\.appStartServerURL, CheckerPage\.isPlainHome\(webView\.url, start: home\) \{\s*self\.reportLostShare\(webView\)/);
+  // Android: the same, by share generation (a newer share moves it on).
+  assert.match(main, /case LOST: lostGeneration = reads\.shareGeneration; lostWasText = shareIsText; break;/);
+  assert.match(main, /if \(bridge != null && ShareImage\.isPlainHome\(view\.getUrl\(\), bridge\.getLocalUrl\(\)\)\) reportLostShare\(\);/);
+  assert.match(main, /public void onResume\(\) \{[\s\S]{0,400}reportLostShare\(\);/);
+  assert.match(main, /private void reportLostShare\(\) \{\s*int lost = lostGeneration;\s*lostGeneration = -1;\s*if \(lost < 0 \|\| lost != reads\.shareGeneration \|\| bridge == null \|\| isFinishing\(\)\) return;\s*shareIsText = lostWasText;\s*shareFailed\(\);/);
 });
