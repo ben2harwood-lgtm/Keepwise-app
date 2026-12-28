@@ -60,6 +60,8 @@ language plpgsql set search_path = public, pg_temp as $$
 declare send uuid; what text; send_key text;
 begin
   if event not in ('sent', 'delivered', 'bounced') then raise exception 'event'; end if;
+  -- One at a time with recording this email's receipt (kwn_finish, kwn_late_receipts.sql), so no event waits unread.
+  perform pg_advisory_xact_lock(hashtextextended('kwn:' || provider, 0));
   select d.send_id, n.kind, n.key into send, what, send_key from notice_deliveries d join notice_sends n on n.id = d.send_id
     where d.provider_id = provider;
   if not found then

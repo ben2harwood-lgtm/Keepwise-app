@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
 import { GET as callback } from "../app/auth/callback/route";
@@ -235,6 +236,28 @@ describe("verified adult session", () => {
     } }, error: null });
     expect(await verifyProviderIdentity(client, token())).toEqual({ id: adult.auth_subject, email: adult.email });
     expect(getUser).toHaveBeenCalledWith(token());
+  });
+  it("an answer that names no user is an outage, never an ended sign-in (Astra Q11 J01-4)", async () => {
+    const says = (user: unknown) => ({ auth: { getUser: async () => ({ data: { user }, error: null }) } }) as unknown as SupabaseClient;
+    for (const user of [null, {}, [], { id: "" }, { id: adult.auth_subject }, { email: adult.email }, { id: 7, email: adult.email }]) {
+      await expect(verifyProviderIdentity(says(user), token()), JSON.stringify(user)).rejects.toThrow("auth_unavailable");
+      const deps = { ...io(), verify: (jwt: string) => verifyProviderIdentity(says(user), jwt) };
+      expect((await resolveAdultSession(token(), deps, NOW)).status).toBe("unavailable");
+    }
+    // Whole answers about an account that may not come in are still refused.
+    const whole = { id: adult.auth_subject, email: adult.email, email_confirmed_at: "2026-10-31T08:00:00Z", phone: "" };
+    expect(await verifyProviderIdentity(says(whole), token())).not.toBeNull();
+    for (const no of [{ email_confirmed_at: undefined }, { is_anonymous: true }, { email: "", is_anonymous: true }]) {
+      expect(await verifyProviderIdentity(says({ ...whole, ...no }), token()), JSON.stringify(no)).toBeNull();
+    }
+  });
+  it("refuses an account that has a phone, whose texted code would look like an emailed one (Astra Q11 J01-5)", async () => {
+    const says = (extra: object) => ({ auth: { getUser: async () => ({ data: { user: { id: adult.auth_subject, email: adult.email,
+      email_confirmed_at: "2026-10-31T08:00:00Z", ...extra } }, error: null }) } }) as unknown as SupabaseClient;
+    for (const extra of [{ phone: "447700900000" }, { phone: "", phone_confirmed_at: "2026-10-31T08:59:00Z" }]) {
+      expect(await verifyProviderIdentity(says(extra), token())).toBeNull();
+    }
+    expect(readFileSync("docs/launch/HOSTED_SETUP_NOTES.md", "utf8")).toContain("Keep the Phone provider off");
   });
 });
 

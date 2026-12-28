@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { PRIVACY_VERIFICATION, PROVIDER_WORDS, RECHECK_DAYS, SCOPE_FIELDS, verificationComplete, verificationConsistent, type PrivacyVerification } from "../lib/privacy-verification";
+import { PRIVACY_VERIFICATION, PROVIDER_WORDS, RECHECK_DAYS, RUN_RECHECK_DAYS, runSentence, SCOPE_FIELDS, verificationComplete, verificationConsistent, type PrivacyVerification } from "../lib/privacy-verification";
 import { privacyChecked } from "../lib/legal";
 import { verifiedRecord } from "./helpers/privacy-record";
 import { providerRecordStatus } from "../scripts/provider-record-status.mjs";
@@ -75,9 +75,22 @@ describe("evidence that proves nothing (outside check A16, J01-3)", () => {
     const day = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString().slice(0, 10);
     for (const accountRetentionRunOn of [null, "yes", day(20), day(0)]) expect(accounts({ accountRetentionRunOn })).toBe(false);
     expect(accounts({ accountRetentionRunOn: day(3) })).toBe(true);
+    // The checks and the run can agree with each other and both be old today (Astra Q15 J01-11).
+    const old = RUN_RECHECK_DAYS + 3;
+    expect(accounts({ checkedOn: day(old), accountsCheckedOn: day(old), accountRetentionRunOn: day(old + 1) })).toBe(false);
+    expect(accounts({ checkedOn: day(60), accountsCheckedOn: day(60), accountRetentionRunOn: day(61) })).toBe(true);
     expect(accounts({ transfers: { ...full.transfers, databaseAndSignIn: "Supabase project region is Frankfurt, agreement saved" } })).toBe(false);
     // Logs that are switched off are exactly what this one has to prove.
     expect(site({ cloudflareLogsOff: "Cloudflare logs and exports are switched off on our account" })).toBe(true);
+  });
+  it("takes only the whole prescribed sentence, naming this project itself (Astra Q15 J01-11)", () => {
+    const accounts = (accountRetention: string) => verificationComplete({ ...full, accountRetention }, "accounts");
+    const right = runSentence("abcdefghijklmnopqrst"), other = runSentence("bcdefghijklmnopqrstu");
+    // The code and the guide say the same words.
+    expect(readFileSync("docs/launch/PROVIDER_RECORD.md", "utf8")).toContain(`"${runSentence("<reference>")}"`);
+    for (const said of [right, `${right}.`, `Checked in the live project. ${right}. Page saved.`]) expect(accounts(said), said).toBe(true);
+    for (const said of [`${other}. Production project abcdefghijklmnopqrst.`, `${other} abcdefghijklmnopqrst`, `We expect that ${right}`,
+      `${right} on a copy`, "The scheduled run removed the made-up account on project abcdefghijklmnopqrst"]) expect(accounts(said), said).toBe(false);
   });
   it("refuses evidence about another company, an old check, a different sending period and a made-up project", () => {
     expect(verificationComplete(full)).toBe(true);

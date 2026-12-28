@@ -151,6 +151,14 @@ describe("one-use provider callback (fixtures)", () => {
       expect(response.headers.get("set-cookie")).toBeNull();
     }
   });
+  it("a link the provider can't find keeps the emailed code usable, but a refused account ends the request (Astra Q11 J01-3)", async () => {
+    for (const [code, kept] of [["otp_expired", true], ["user_banned", false]] as const) {
+      mocks.verifyOtp.mockResolvedValue({ data: { session: null }, error: { status: 403, code } });
+      const response = await callback(link());
+      expect(reasonOf(response)).toBe("invalid");
+      expect(response.headers.get("set-cookie") === null, code).toBe(kept);
+    }
+  });
   it("keeps the waiting browser until a provider token has been accepted", async () => {
     mocks.verifyOtp.mockRejectedValueOnce(new Error("verify did not complete"));
     expect((await callback(link())).headers.get("set-cookie")).toBeNull();

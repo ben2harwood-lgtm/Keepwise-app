@@ -137,6 +137,10 @@ sandbox Worker's server-side secret setting. See [Supabase's key migration guide
 
 ## 5. Sign-in settings on the hosted service
 - Email sign-in on, with email confirmation on. The app refuses a user whose email is not confirmed.
+- **Email is the only sign-in method.** Keep the Phone provider off (Authentication, Sign In / Providers), and every other provider and
+  anonymous sign-ins too. A code sent to a phone looks the same in the sign-in token as an emailed one, so it could pass
+  for the fresh email check that deleting and paying need. As a second guard the app refuses any account that has a phone
+  number. Check this before opening sign-in, and again after any change to the sign-in settings.
 - The provider's built-in email sender delivers only to the project team's own addresses, at 2 messages an hour, and is
   "not meant for production use" (provider docs). Real customers need a separate email sender connected to it. That is a
   new outside service and a decision for Ben.

@@ -58,13 +58,15 @@ export function getAuthClient(): SupabaseClient | null {
 
 const AUTH_REQUEST_TIMEOUT_MS = 8000;
 
-function createAuthClient(url: string, key: string, signal?: AbortSignal): SupabaseClient {
+/** `answered` hears the status of each answer, for a caller that needs more than "no error". */
+function createAuthClient(url: string, key: string, signal?: AbortSignal, answered?: (status: number) => void): SupabaseClient {
   return createClient(url, key, {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
     global: { fetch: async (input, init) => {
       const deadline = signal ?? AbortSignal.timeout(AUTH_REQUEST_TIMEOUT_MS);
       const requestSignal = init?.signal ? AbortSignal.any([deadline, init.signal]) : deadline;
       const response = await fetchWithoutRedirects(input, { ...init, cache: "no-store", signal: requestSignal });
+      answered?.(response.status);
       if (response.status !== 408 && response.status !== 429 && response.status < 500) return response;
       // The library turns any answer that names session_not_found into "no session" and drops its status, so a timeout,
       // a limit or a fault would read as signed out (R69 J01-2). Keep the status and leave the body out.
@@ -83,7 +85,13 @@ export async function verifyProviderIdentity(client: SupabaseClient, token: stri
     throw new Error("auth_unavailable");
   }
   const user = data.user;
-  if (!user?.id || !user.email || !user.email_confirmed_at || user.is_anonymous) return null;
+  // The service names the user and the email field in every real answer, even when the email is blank. One without them
+  // says nothing about this adult, so it is an outage and never signs them out (Astra Q11 J01-4).
+  if (typeof user?.id !== "string" || !user.id || typeof user.email !== "string") throw new Error("auth_unavailable");
+  if (!user.email || !user.email_confirmed_at || user.is_anonymous) return null;
+  // KeepWise signs in by email only and never stores a phone number. A code sent to a phone looks the same in the token
+  // as an emailed one ("otp"), so an account that has a phone could pass for a fresh email check (Astra Q11 J01-5).
+  if (user.phone || user.phone_confirmed_at) return null;
   return { id: user.id, email: user.email };
 }
 
@@ -251,7 +259,13 @@ export async function revokeProviderSession(token: string | undefined, scope: "l
   if (!token || !url || !key) return false;
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), scope === "global" ? 5000 : 1500);
-  try { return !(await createAuthClient(url, key, controller.signal).auth.admin.signOut(token, scope)).error; }
+  // The service answers a sign-out with 204 and nothing else (supabase/auth openapi.yaml). The library takes any 2xx, so
+  // a page from something in between would read as signed out everywhere (Astra Q11 J01-2).
+  let status = 0;
+  try {
+    const { error } = await createAuthClient(url, key, controller.signal, (s) => { status = s; }).auth.admin.signOut(token, scope);
+    return !error && status === 204;
+  }
   catch { return false; }
   finally { clearTimeout(timeout); }
 }
