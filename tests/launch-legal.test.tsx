@@ -109,7 +109,7 @@ describe("legal notices by release", () => {
     if (release === "r0") {
       expect(terms + privacy).not.toMatch(/£|membership|checkout|refund|renewal|purchase|sign-in code|your account|household-sharing|href="\/(account|pricing|library)/i);
       expect(terms).toContain("we take no payments");
-      expect(privacy).toContain("An answers file holds only your four answers");
+      expect(privacy).toContain("Clear my answers from this device");
       expect(privacy).toContain("callback card");
     } else {
       const { planPrices } = await import("../lib/offer");
@@ -134,8 +134,7 @@ describe("legal notices by release", () => {
     expect(privacy).toContain("<h2>Your right to object");
     expect(privacy).toContain("automatically");
     expect(privacy).toContain("consent or a contract");
-    // Off for the opening (lib/first-phone/keep-switch.ts).
-    expect(privacy).not.toContain("Keep my answers on this device");
+    expect(privacy).toContain("Keep my answers on this device");
   });
 
   it.each(["r0", "r1"])("suppresses Cloudflare evidence on a different host in %s", async release => {

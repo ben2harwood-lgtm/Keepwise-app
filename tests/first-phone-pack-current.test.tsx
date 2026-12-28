@@ -1,9 +1,6 @@
 import React, { type ReactElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-
-// The full version, for when keeping answers is switched on.
-vi.mock("../lib/first-phone/keep-switch", () => ({ KEEP_ANSWERS: true }));
 import { STORAGE_KEY, serialiseKeptChoices, type AgeBand } from "../lib/first-phone/choices";
 import { PROGRESS_KEY } from "../lib/first-phone/progress";
 import { apps, pairings, steps } from "../lib/first-phone/facts";

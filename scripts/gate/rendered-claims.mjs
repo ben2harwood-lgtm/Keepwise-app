@@ -94,7 +94,7 @@ export const CRASH_COPY = "This page couldn’t load";
 
 export async function checkPage(page, base, route, claims) {
   const url = new URL(route, base);
-  // Answers last only for their tab (lib/first-phone/keep-switch.ts), so /plan is reached by loading an answers file on
+  // Answers last only for their tab unless they are kept, so /plan is reached by loading an answers file on
   // /start. Use the fictional /sample pairing.
   const response = await page.goto(route === "/plan" ? new URL("/start", base).href : url.href, { waitUntil: "networkidle" });
   if (!response?.ok()) return [`${route}: HTTP ${response?.status() ?? "no response"}`];

@@ -652,7 +652,7 @@ describe("KW-A2 /plan", () => {
     expect(html).not.toContain("data-pairing");
     expect(text(html)).toContain("Before you hand it over");
     const src = read("components/FirstPhonePlan.tsx");
-    expect(src).toMatch(/if \(!saved\) \{\s*showing\.current = null;\s*setPlan\(null\);\s*window\.location\.replace\("\/start#no-plan"\);/);
+    expect(src).toMatch(/if \(!saved\) \{\s*showing\.current = null;\s*setPlan\(null\);\s*if \(!problem \|\| !unreadable\) window\.location\.replace\("\/start#no-plan"\);/);
   });
 
   it("shows the pairing note first, in its own box, then steps with title, purpose and time", () => {
@@ -751,7 +751,7 @@ describe("KW-A2 /plan", () => {
       onDownload: () => calls.push("download"), onLoad: () => calls.push("load"), onClear: () => calls.push("clear"),
     });
     const buttons = elements(tree).filter((e) => e.type === "button");
-    expect(buttons.map((b) => b.props.children)).toEqual(["Download my answers", "Load my answers", "Clear my answers"]);
+    expect(buttons.map((b) => b.props.children)).toEqual(["Download my answers", "Load my answers", "Clear my answers from this device"]);
     buttons.forEach((b) => { expect(b.props.type).toBe("button"); b.props.onClick(); });
     expect(calls).toEqual(["download", "load", "clear"]);
     const t = text(renderToStaticMarkup(tree));

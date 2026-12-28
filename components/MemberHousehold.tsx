@@ -18,7 +18,7 @@ import { emptyBackup, parseBackupFile, type MemberBackup } from "../lib/member/s
 import { fileDone } from "../lib/files/output";
 import { copyIsOlder } from "../lib/member/copy-date";
 import { formatDay } from "../lib/first-phone/assemble";
-import { keptOnDevice } from "../lib/first-phone/browser";
+import { keptOnDevice, mayRemove } from "../lib/first-phone/browser";
 import { KEEP_ANSWERS } from "../lib/first-phone/keep-switch";
 import { MEMBER_CHANGE_EVENT, NotPutBack, SavedChoicesChanged, downloadBackup, isUnreadable, nothingSaved, readBackup, restoreBackup, savedState, updateMemberHeld, withHouseholdLock } from "../lib/member/browser";
 import { inTurn } from "../lib/first-phone/lock";
@@ -313,10 +313,10 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
     const keptAnswers = !!incoming.choices && keptOnDevice();
     // The household lock first, then the first-phone writers' turn, so a tick being saved in another tab is never
     // undone by this restore (Astra R38 J01-2). The checks and the write stay one synchronous step inside both.
-    const written = await withHouseholdLock(() => inTurn(() => {
+    const written = await withHouseholdLock(() => inTurn((alone) => {
       if (!still()) return false;
       // Without the lock, a save in another tab could be lost: only an empty browser takes the file (Astra Q17 J01-1).
-      if (!canHoldHouseholdLock() && !nothingSaved(schema)) return "too-old" as const;
+      if (!(alone && canHoldHouseholdLock()) && !nothingSaved(schema)) return "too-old" as const;
       restoreBackup(incoming, schema, { expected });
       return true;
     }));
@@ -386,7 +386,8 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
       // The writes hold the household lock, so a restore or clear in another tab waits; the adult is checked again once
       // it is held (Astra R40 J01-1, J01-2). Clearing also takes its turn with ticks being saved (Astra R38), inside the
       // household lock, and with Something's happened records being saved. Without Web Locks this runs at once, as before.
-      const cleared = await withHouseholdLock(() => inTurn(() => inIncidentTurn(() => {
+      const cleared = await withHouseholdLock(() => inTurn((alone) => inIncidentTurn(() => {
+        mayRemove(alone);
         if (!sameAdult(adult)) return null;
         // Sharing started or stopped, or something was saved, while this waited (Astra Q17 J01-2, J01-3).
         if (sharingNote() !== sharing) return "sharing" as const;

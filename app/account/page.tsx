@@ -294,7 +294,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
       <h3>Saved plans and progress on this browser</h3>
       {/* Never a promise that signing out clears everything (Astra R10 J01-4). The words beside the buttons say what it does. */}
       {claimSignedOff("CLM-400-090") && <p>While you’re signed in, anyone using this browser can see your saved plans and progress. Remove downloaded copies separately.</p>}
-      <p>Your household answers and plan stay in your browser. <Link prefetch={false} href="/plan">Open your first-phone plan</Link> to download or clear your four first-phone answers.{session.user.isCurrent && <> To keep your household plan and progress, download them from <Link prefetch={false} href="/library/household#keep-a-copy">Household</Link>.</>} Keep a copy of each before clearing browser data. On a shared browser, check whose answers are saved before downloading or clearing them.</p>
+      <p>Your household answers and plan stay in your browser. <Link prefetch={false} href="/plan">Open your first-phone plan</Link> to download or clear your four first-phone answers. Downloading copies only the answers on screen. If this tab shows different answers, open your plan in a new tab to download the saved ones separately.{session.user.isCurrent && <> To keep your household plan and progress, download them from <Link prefetch={false} href="/library/household#keep-a-copy">Household</Link>.</>} Keep a copy of each before clearing browser data. On a shared browser, check whose answers are saved before downloading or clearing them.</p>
       <BrowserPrivacy />
       <h3>Account correction or deletion</h3>
       {queue?.due && <ScheduledDeletion due={queue.due} adult={session.user.id} />}

@@ -140,7 +140,7 @@ describe("deleting it", () => {
     // Only records the dialog listed when it opened are deleted (Astra R40 J01-5).
     expect(read("components/MemberHousehold.tsx")).toContain('return scope === "all" ? clearRest(forgetCourseProgress, hasIncidents, () => deleteRecords(), incidents !== null) : [];');
     expect(read("components/MemberHousehold.tsx")).toContain("else if (!deleteIncidents()) left.push(INCIDENTS_LEFT);");
-    expect(read("components/MemberHousehold.tsx")).toContain("inTurn(() => inIncidentTurn(() => {");
+    expect(read("components/MemberHousehold.tsx")).toContain("inTurn((alone) => inIncidentTurn(() => {");
   });
   it("tries every record, even when one won't go", () => {
     window.localStorage.setItem(incidentKey("money"), "x");

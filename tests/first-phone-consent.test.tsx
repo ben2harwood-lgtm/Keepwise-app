@@ -1,9 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, expect, it, onTestFinished, vi } from "vitest";
-
-// The full version, for when keeping answers is switched on.
-vi.mock("../lib/first-phone/keep-switch", () => ({ KEEP_ANSWERS: true }));
 import { FirstPhoneQuestions } from "../components/FirstPhoneQuestions";
 import { FirstPhonePlan, FirstPhonePlanView } from "../components/FirstPhonePlan";
 import { assemblePlan } from "../lib/first-phone/assemble";
@@ -98,7 +95,7 @@ it("does not show legacy auto-saved answers or infer consent from them", async (
   const reopened = await import("../lib/first-phone/browser");
   expect(reopened.readAnswers()).toBeNull();
   expect(reopened.answersKept()).toBe(false);
-  expect(data.has(STORAGE_KEY)).toBe(false);
+  await vi.waitFor(() => expect(data.has(STORAGE_KEY)).toBe(false));
 });
 
 it.each([
@@ -135,22 +132,30 @@ it.each([
 
 it("a loaded file is never saved and leaves the kept answers alone; the account button clears both (A05 J03-9)", async () => {
   const data = browser();
+  const locks = { request: async (_: string, _options: unknown, work?: () => unknown) => (work ?? _options as () => unknown)() };
+  vi.stubGlobal("navigator", { locks });
+  const saved = () => { const { id: _id, made: _made, ...rest } = JSON.parse(data.get(STORAGE_KEY)!); return rest; };
   const plan = assemblePlan(publicFacts, choices);
   vi.mocked(useState).mockReturnValueOnce([plan, vi.fn()]);
   const [view, input] = FirstPhonePlan({ facts: publicFacts, isMember: false, sales: true }).props.children;
   view.props.onKeep(true);
-  await vi.waitFor(() => expect(JSON.parse(data.get(STORAGE_KEY)!)).toEqual({ keep: true, choices }));
+  await vi.waitFor(() => expect(saved()).toEqual({ keep: true, choices }));
   const replacement = { ...choices, childPhone: "android" };
   const file = new File([JSON.stringify(replacement)], "answers.json");
   input.props.onChange({ target: { files: [file] } });
   await vi.waitFor(() => expect(readAnswers()).toEqual(replacement));
-  expect(JSON.parse(data.get(STORAGE_KEY)!)).toEqual({ keep: true, choices });
+  expect(saved()).toEqual({ keep: true, choices });
   BrowserPrivacy().props.children.find((child: React.ReactElement) => child.type === "button").props.onClick();
   await vi.waitFor(() => expect(readAnswers()).toBeNull());
   expect(data.size).toBe(0);
-  // It still works, and still says so when it can't, in a browser that refuses the lock.
+  // A browser that refuses the lock could be saving in another tab, so nothing is removed, and it says so.
   setAnswers(choices, true);
   vi.stubGlobal("navigator", { locks: { request: async () => { throw new Error("SecurityError"); } } });
+  BrowserPrivacy().props.children.find((child: React.ReactElement) => child.type === "button").props.onClick();
+  await new Promise((done) => setTimeout(done, 20));
+  expect(data.size).toBe(1);
+  // One without locks never saves anything, so what is there can go.
+  vi.stubGlobal("navigator", {});
   BrowserPrivacy().props.children.find((child: React.ReactElement) => child.type === "button").props.onClick();
   await vi.waitFor(() => expect(data.size).toBe(0));
 });

@@ -6,10 +6,11 @@ import { chromium, type Browser, type BrowserContext, type Page } from "playwrig
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { INCIDENT_KEYS } from "../features/something-happened/key";
 import { STORAGE_KEY, serialiseKeptChoices, type FirstPhoneChoices } from "../lib/first-phone/choices";
-import { SLICE, startMap } from "../lib/household/state";
+import { SLICE, removePerson, startMap } from "../lib/household/state";
 import { storeHousehold } from "../lib/household/store";
 import { HOUSEHOLD_LOCK } from "../lib/household/lock";
 import { getMemberSchema } from "../lib/member/content";
+import { PROGRESS_KEY } from "../lib/first-phone/progress";
 import { MEMBER_KEY, MEMBER_SLICES_KEY } from "../lib/member/state";
 
 // Two tabs of one browser on the same saved answers (Astra Q18). A real browser, because the storage events, and the locks
@@ -20,8 +21,6 @@ const nextReact: Plugin = { name: "next-react", setup(b) {
   b.onResolve({ filter: /^react(-dom)?(\/.*)?$/ }, (args) => ({ path: createRequire(root + "package.json").resolve("next/dist/compiled/" + args.path) }));
   b.onResolve({ filter: /^next\/navigation$/ }, () => ({ path: "navigation", namespace: "stub" }));
   b.onResolve({ filter: /^next\/link$/ }, () => ({ path: "link", namespace: "stub" }));
-  // The full version, for when keeping answers is switched on.
-  b.onLoad({ filter: /first-phone\/keep-switch\.ts$/ }, () => ({ contents: "export const KEEP_ANSWERS = true;" }));
   b.onLoad({ filter: /.*/, namespace: "stub" }, ({ path }) => ({ loader: "js", resolveDir: root, contents: path === "link"
     ? "import React from 'react'; export default ({ prefetch, ...props }) => React.createElement('a', props);"
     : "export const usePathname = () => location.pathname; export const useRouter = () => ({ push: (to) => window.go(to) });" }));
@@ -37,7 +36,25 @@ const app = `
   import { useMember } from "./lib/member/browser";
   import { getMemberSchema } from "./lib/member/content";
   import { sliceReaders } from "./features/_shell/generated-state";
+  import { MemberTool } from "./components/MemberTool";
+  import { AddChild } from "./components/household/PersonChanges";
+  import { CommitmentForm } from "./features/real-cost-lab/ui/commitment-form";
+  import Mission from "./features/academy-missions/ui";
+  import { readSlice as readMission } from "./features/academy-missions/state";
+  // The mission is closed for now, so this build can't save it by itself.
+  sliceReaders["academy-missions"] = readMission;
+  import { getTools } from "./lib/member/content";
+  import { startMap, storeHousehold } from "./lib/household/state";
   const schema = { ...getMemberSchema(), sliceReaders };
+  // Forms whose saves wait until window.finish() is called.
+  function Forms() {
+    const [map, setMap] = React.useState(() => startMap({ adults: [], children: ["11-12"], older: [] }, "2026-12-01"));
+    const [entries, setEntries] = React.useState([]);
+    const slow = (now) => { now(); return new Promise((done) => { window.finish = () => done(true); }); };
+    return h("div", null, h("p", { id: "people" }, map.people.length), h("p", { id: "entries" }, entries.length),
+      h(AddChild, { map, today: "2026-12-28", save: (next) => slow(() => setMap(next)), close: () => { document.title = "closed"; } }),
+      h(CommitmentForm, { onSave: (entry) => slow(() => setEntries((now) => [...now, entry])) }));
+  }
   const lesson = schema.lessonKeys[0];
   function Lesson() {
     const { state, message, update } = useMember(schema);
@@ -49,9 +66,12 @@ const app = `
   // Moves as the site does, within the page, so that this tab keeps its own answers.
   const root = createRoot(document.getElementById("root"));
   window.go = (to) => { history.pushState(null, "", to); root.render(h("div", { key: to }, draw(to))); };
-  const draw = (path) => ({ "/plan": () => h(FirstPhonePlan, { facts: publicFacts, isMember: false, sales: false, clearChanged: "Changed elsewhere", removeProblem: "May still be here" }),
-    "/start": () => h(FirstPhoneQuestions),
+  const draw = (path) => ({ "/plan": () => h(FirstPhonePlan, { facts: publicFacts, isMember: false, sales: false, clearChanged: "Changed elsewhere", removeProblem: "May still be here", untickChanged: "Untick again", unreadable: "Saved but closed" }),
+    "/start": () => h(FirstPhoneQuestions, { cleared: "Cleared elsewhere" }),
     "/lesson": () => h(Lesson),
+    "/forms": () => h(Forms),
+    "/mission": () => h(Mission),
+    "/tool": () => h(MemberTool, { schema: getMemberSchema(), tool: getTools().find((tool) => tool.fields?.some((field) => !field.choices)) }),
     "/household": () => h("div", null, h(HouseholdApp, { baseSchema: getMemberSchema() }), h(MemberHousehold, { schema, facts: publicFacts, courses: [], tools: [] })) })[path]?.();
   root.render(draw(location.pathname));
 `;
@@ -200,6 +220,88 @@ describe.skipIf(!existsSync(chrome))("one browser's saved choices in two tabs", 
       expect(await stored(one)).toBe(serialiseKeptChoices(B));
     }, 15_000);
 
+  it("never unticks away a child another tab has just named (roll-20 Q03 J01-1)", async () => {
+    for (const heard of [true, false]) {
+      const { one, two } = await twoPlans();
+      const named = serialiseKeptChoices(A, [2]);
+      await put(heard ? two : one, named);
+      await one.waitForTimeout(200);
+      await one.getByRole("checkbox").click();
+      await one.getByText("Untick again").waitFor();
+      expect(await stored(one)).toBe(named);
+      expect(await one.getByRole("checkbox").isChecked()).toBe(true);
+      await one.getByRole("checkbox").click();
+      await expect.poll(() => stored(one)).toBeNull();
+      expect(await plan(one).count()).toBe(1);
+    }
+  });
+
+  /** Holds the first-phone lock in this tab until the returned function is called. */
+  const holdAnswers = async (page: Page) => {
+    await page.evaluate((name) => new Promise<void>((held) => {
+      void navigator.locks.request(name, () => new Promise<void>((release) => { Object.assign(window, { release }); held(); }));
+    }), PROGRESS_KEY);
+    return () => page.evaluate(() => (window as unknown as { release: () => void }).release());
+  };
+  /** Goes through the questions, which start from the kept answers, to the last one. */
+  const toLast = async (page: Page) => {
+    await page.locator('[aria-pressed="true"]').waitFor();
+    for (const index of [2, 0, 0]) { await page.locator(".fp-option").nth(index).click(); await page.waitForTimeout(600); }
+  };
+
+  it("never brings back answers cleared while See my plan was waiting, even once others are saved (roll-20 Q03 J01-4, J01-5)", async () => {
+    for (const next of [null, serialiseKeptChoices(A, [], { id: "1".repeat(16), made: "2".repeat(16) })]) {
+      const other = await open("/blank");
+      await put(other, serialiseKeptChoices(A));
+      const one = await open("/start");
+      await toLast(one);
+      const release = await holdAnswers(other);
+      await press(one, "See my plan");
+      // No event is heard in time: the clear and the save come before the browser tells this tab.
+      await put(other, null);
+      if (next) await put(other, next);
+      await release();
+      await one.getByText("Cleared elsewhere").waitFor();
+      expect(new URL(one.url()).pathname).toBe("/start");
+      expect(await stored(other)).toBe(next);
+      expect(await one.locator('[aria-pressed="true"]').count()).toBe(next ? 1 : 0);
+      await one.close();
+    }
+  }, 15_000);
+
+  it("never saves over another tab's answers when See my plan is pressed again (roll-20 Q03 J01-2)", async () => {
+    const other = await open("/blank");
+    await put(other, serialiseKeptChoices(A));
+    const one = await open("/start");
+    await toLast(one);
+    await context.setOffline(true);
+    // The moment this tab lets go of the lock, another one saves.
+    const saves = other.evaluate(([lock, key, value]) => new Promise<void>((done) => {
+      const wait = setInterval(() => {
+        if (!localStorage.getItem(key!)!.includes('"id"')) return;
+        clearInterval(wait);
+        void navigator.locks.request(lock!, () => { localStorage.setItem(key!, value!); done(); });
+      }, 1);
+    }), [PROGRESS_KEY, STORAGE_KEY, serialiseKeptChoices(B)]);
+    await press(one, "See my plan");
+    await saves;
+    await one.locator(".fp-problem").waitFor();
+    await press(one, "See my plan");
+    await one.waitForTimeout(200);
+    expect(await stored(other)).toBe(serialiseKeptChoices(B));
+  }, 15_000);
+
+  it("says when saved answers can't be opened, and never treats them as none (Q16 J01-12)", async () => {
+    const page = await open("/blank");
+    await put(page, "{damaged");
+    await page.goto(site + "/plan");
+    await page.getByText("Saved but closed").waitFor();
+    expect(await stored(page)).toBe("{damaged");
+    await put(page, serialiseKeptChoices(A));
+    await press(page, "Try again");
+    await plan(page).waitFor();
+  });
+
   it("still counts a refused record as unseen once the event arrives (fresh review)", async () => {
     const { one } = await twoPlans();
     await put(one, serialiseKeptChoices(B)); // No event reaches the tab that writes.
@@ -257,6 +359,86 @@ describe.skipIf(!existsSync(chrome))("one browser's saved choices in two tabs", 
     await two.getByText("Could not save this choice. Your saved choices were not replaced.").waitFor();
     expect(await stored(one, MEMBER_SLICES_KEY)).toBeNull();
     expect(await two.getByRole("button", { name: "Add an adult", exact: true }).count()).toBe(0);
+  });
+
+  it("never brings a removed child back with a change made to an older map (roll-20 Q03 J01-6)", async () => {
+    const two = startMap({ adults: [], children: ["11-12", "13-14"], older: [] }, "2026-12-01");
+    const one = await open("/blank");
+    await put(one, JSON.stringify(storeHousehold({}, two)), MEMBER_SLICES_KEY);
+    const page = await open("/household");
+    const add = page.getByRole("button", { name: "Add an adult", exact: true }).first();
+    await add.waitFor();
+    // Pressed on the older map. Another tab removes a child before this save gets its turn.
+    const release = await hold(one);
+    await add.click();
+    const removed = JSON.stringify(storeHousehold({}, removePerson(two, two.people.at(-1)!.id)));
+    await put(one, removed, MEMBER_SLICES_KEY);
+    await release();
+    await page.getByText("Could not save this choice. Your saved choices were not replaced.").waitFor();
+    expect(await stored(one, MEMBER_SLICES_KEY)).toBe(removed);
+    // Made again on the map as it is now, the change is saved.
+    await add.click();
+    await page.getByText("Saved in this browser only.").waitFor();
+    expect(JSON.parse((await stored(one, MEMBER_SLICES_KEY))!)[SLICE].people).toHaveLength(two.people.length);
+  });
+
+  it("adds one child and one entry however often they are pressed while saving, and keeps what is typed meanwhile (roll-20 Q03 J01-9)", async () => {
+    const page = await open("/forms");
+    const finish = () => page.evaluate(() => (window as unknown as { finish: () => void }).finish());
+    const before = Number(await page.locator("#people").innerText());
+    await page.getByLabel("Age band").selectOption("13-14");
+    const add = page.getByRole("button", { name: "Add this child", exact: true });
+    await add.click(); await add.click();
+    expect(await page.locator("#people").innerText()).toBe(String(before + 1));
+    await finish();
+    await expect.poll(() => page.title()).toBe("closed");
+    const amount = page.locator('input[name="amount"]');
+    await amount.fill("4.99");
+    await amount.press("Enter"); await amount.press("Enter");
+    expect(await page.locator("#entries").innerText()).toBe("1");
+    await amount.fill("7.50");
+    await finish();
+    await page.waitForTimeout(100);
+    expect(await amount.inputValue()).toBe("7.50");
+    // Left alone, the form empties once saved.
+    await amount.press("Enter");
+    await finish();
+    await expect.poll(() => amount.inputValue()).toBe("");
+    expect(await page.locator("#entries").innerText()).toBe("2");
+  });
+
+  it("keeps an amount typed while the last one was being saved (roll-20 Q03 J01-9)", async () => {
+    const [one, page] = [await open("/blank"), await open("/tool")];
+    const box = page.locator('input[type="number"]').first();
+    await box.fill("5");
+    const release = await hold(one);
+    await page.getByRole("button", { name: "Use this amount" }).first().click();
+    await box.fill("6");
+    await release();
+    await page.getByText("Saved in this browser only.").waitFor();
+    expect(await box.inputValue()).toBe("6");
+    expect(await stored(one, MEMBER_KEY)).toContain('"5.00"');
+  });
+
+  it("takes cleared mission progress off the page, and never saves it again (roll-20 Q03 J01-8)", async () => {
+    const page = await open("/mission");
+    const mark = page.getByRole("button", { name: "Mark this step complete" });
+    await mark.click();
+    await press(page, "Save progress");
+    await page.getByText("Progress saved in this browser.").waitFor();
+    // No event reaches the tab that makes the change, as when it is still on its way.
+    await put(page, null, MEMBER_SLICES_KEY);
+    await press(page, "Save progress");
+    await page.getByText("Could not save progress.").waitFor();
+    await mark.waitFor();
+    expect(await page.getByRole("button", { name: "Save progress" }).isDisabled()).toBe(true);
+    expect(await stored(page, MEMBER_SLICES_KEY)).toBeNull();
+    // Heard of, it goes at once. Starting again is the adult's own choice.
+    await mark.click();
+    await press(page, "Save progress");
+    await page.getByText("Progress saved in this browser.").waitFor();
+    await put(await open("/blank"), null, MEMBER_SLICES_KEY);
+    await mark.waitFor();
   });
 
   it("adds to a household map in the browser's own lock, and opens the new person once saved (J01-13)", async () => {

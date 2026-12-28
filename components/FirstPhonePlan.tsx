@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import Link from "next/link";
 import { BuyBox } from "./BuyBox";
-import { answersKept, besideKept, clearAnswersFrom, keepAnswersFrom, keptOnDevice, keptRecord, markShown, readAnswers, sameChoices, savedUnreadable, setTabAnswers, shownRecord } from "../lib/first-phone/browser";
+import { answersNow, clearAnswersFrom, keepAnswersFrom, keptOnDevice, keptRecord, markShown, sameChoices, sameContents, savedUnreadable, setTabAnswers, shownRecord } from "../lib/first-phone/browser";
 import { KEEP_ANSWERS } from "../lib/first-phone/keep-switch";
 import { inTurn } from "../lib/first-phone/lock";
 import { onLeaving, onStoredChange } from "../lib/first-phone/stored-change";
@@ -41,8 +41,8 @@ export const LOADED_MESSAGE = "Answers loaded from your file.";
 /** Clear reaches only this tab while answers can't be kept, so the button says nothing about the device. */
 const CLEAR_LABEL = KEEP_ANSWERS ? "Clear my answers from this device" : "Clear my answers";
 
-/** A maker's page opens beside the plan while answers can't be kept: leaving this tab would lose them. */
-const away = { rel: "noopener noreferrer", ...(!KEEP_ANSWERS && { target: "_blank" }) };
+/** A maker's page opens beside the plan: leaving this tab would lose answers that aren't kept. */
+const away = { rel: "noopener noreferrer", target: "_blank" };
 
 function host(url: string): string {
   return new URL(url).hostname.replace(/^www\./, "");
@@ -281,7 +281,7 @@ export function FirstPhonePlanView({
   );
 }
 
-export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote, removeProblem, clearChanged, clearLabel, unreadFile, notice = null, sales }: {
+export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote, removeProblem, clearChanged, keepChanged, untickChanged, unreadable, clearLabel, unreadFile, notice = null, sales }: {
   clearLabel?: string;
   /** Said when the browser could not read the file that was chosen. Null until approved. */
   unreadFile?: string | null;
@@ -289,6 +289,12 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote
   removeProblem?: string | null;
   /** Said when Clear stopped because another tab had saved other answers. Null until approved. */
   clearChanged?: string | null;
+  /** Said when answers weren't saved because another tab had saved others. Null until approved. */
+  keepChanged?: string | null;
+  /** Said when unticking Keep stopped because another tab had changed the saved answers. Null until approved. */
+  untickChanged?: string | null;
+  /** Said when this browser has something saved that can't be opened. Null until approved: the questions open instead. */
+  unreadable?: string | null;
   storedNote?: React.ReactNode;
   keepNote?: React.ReactNode;
   children?: React.ReactNode;
@@ -311,53 +317,52 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote
   const showing = useRef<FirstPhoneChoices | null>(null);
   // A clear that didn't finish: the plan stays off the page, whatever is still stored.
   const [unfinished, setUnfinished] = useState(false);
+  // Something is saved here that couldn't be opened, which is not the same as nothing saved (Astra Q16 J01-12).
+  const [closed, setClosed] = useState(false);
   const clearing = useRef(false);
   // The newest file chosen. An older one, or one still being read when the answers are cleared, is dropped.
   const loading = useRef(0);
 
   // The plan is made here, on the device, from the saved answers. With none saved, go to the questions.
   const look = useCallback(() => {
-    let saved: FirstPhoneChoices | null = null;
-    try {
-      saved = readAnswers();
-    } catch {
-      saved = null;
-    }
+    const { choices: saved, problem, record, beside } = answersNow();
+    setClosed(!saved && !!problem && !!unreadable);
     if (!saved) {
       showing.current = null;
       setPlan(null);
-      window.location.replace("/start#no-plan");
+      if (!problem || !unreadable) window.location.replace("/start#no-plan");
       return;
     }
     if (clearing.current) return;
-    const beside = besideKept();
     if (beside === null) {
-      markShown(keptRecord());
+      // The same answers, now said to be for another child: nothing on the page changes, so the parent hasn't been shown
+      // it. Clear and the Keep box ask again first (Astra roll-20 Q03 J01-1).
+      if (!sameChoices(saved, showing.current) || sameContents(record, shownRecord())) markShown(record);
       told.current = null;
     }
     seen.current = shownRecord();
-    setKept(answersKept() || beside !== null);
+    setKept(record !== null);
     setStored(beside !== null);
     if (sameChoices(saved, showing.current)) return;
     showing.current = saved;
     setMessage(beside === "file" ? LOADED_MESSAGE : beside === "unsaved" || savedUnreadable() ? STORAGE_PROBLEM : null);
     setPlan(assemblePlan(facts, saved, todayLocal()));
-  }, [facts]);
+  }, [facts, unreadable]);
 
   useEffect(() => {
     showing.current = null;
     look();
     // Another tab cleared or changed the answers, or the page came back from the browser's history.
     const stop = onStoredChange(look, [STORAGE_KEY]);
-    // While answers can't be kept, a page brought back by Back or Forward shows no plan, as after a reload: these answers
-    // may have been cleared since. Drawn at once, because the browser may set the page aside straight after this
-    // (Astra roll-29 Q03 J01-2).
-    const stay = KEEP_ANSWERS ? undefined : onLeaving(() => {
+    // A page brought back by Back or Forward starts from what is saved by then, as after a reload: these answers may have
+    // been cleared since. Drawn at once, because the browser may set the page aside straight after this (Astra roll-29
+    // Q03 J01-2).
+    const stay = onLeaving(() => {
       loading.current++;
       showing.current = null;
-      flushSync(() => { setPlan(null); setMessage(null); });
+      flushSync(() => { setPlan(null); if (!clearing.current) setMessage(null); });
     });
-    return () => { stop(); stay?.(); loading.current++; };
+    return () => { stop(); stay(); loading.current++; };
   }, [look]);
 
   function download() {
@@ -396,14 +401,20 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote
     // What the parent knew when they pressed, not after waiting for the lock.
     const from = told.current ?? seen.current;
     try {
-      const done = await inTurn(() => keepAnswersFrom(plan.choices, keep, from));
-      if (done === "gone") return look();
-      // Another tab has kept other answers since. They stay, and the parent is asked which to save.
-      told.current = done === "changed" && storedNote ? keptRecord() : null;
-      if (done === "done") seen.current = keptRecord();
-      setKept(done === "changed" || keep);
-      setStored(done === "changed");
-      setMessage(done === "changed" && !storedNote ? STORAGE_PROBLEM : null);
+      const done = await inTurn((alone) => keepAnswersFrom(plan.choices, keep, from, alone));
+      if (done !== "done") {
+        // Another tab has cleared or changed what is saved. That stays, and what is here now is shown before any new choice.
+        showing.current = null;
+        look();
+        const now = answersNow();
+        // Other answers were saved: the ones on show are this tab's own now, and the parent is asked which to save.
+        if (now.beside !== null && storedNote) told.current = now.record;
+        if (now.choices) setMessage((now.beside === null ? untickChanged : storedNote && keepChanged) || STORAGE_PROBLEM);
+        return;
+      }
+      if (!keep) markShown(null);
+      look();
+      setMessage(null);
     } catch {
       setMessage(keep ? STORAGE_PROBLEM : removeProblem || STORAGE_PROBLEM);
     }
@@ -413,9 +424,10 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote
     loading.current++;
     const from = seen.current;
     try {
-      if ((KEEP_ANSWERS ? await inTurn(() => clearAnswersFrom(from)) : clearAnswersFrom(from)) === "changed") {
+      if ((KEEP_ANSWERS ? await inTurn((alone) => clearAnswersFrom(from, alone)) : clearAnswersFrom(from)) === "changed") {
         // What is saved now is shown first, and only a new press clears it.
         clearing.current = false;
+        showing.current = null;
         setUnfinished(false);
         look();
         setMessage(clearChanged || STORAGE_PROBLEM);
@@ -443,6 +455,17 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote
         <button type="button" className="button button-secondary" onClick={() => { void clear(); }}>
           {CLEAR_LABEL}
         </button>
+      </div>
+    );
+  }
+  if (closed) {
+    return (
+      <div data-saved-closed>
+        <p className="fp-problem" role="alert">{unreadable}</p>
+        <div className="fp-small-actions">
+          <button type="button" className="button button-secondary" onClick={look}>Try again</button>
+          <Link className="button button-secondary" href="/start">Answer the four questions</Link>
+        </div>
       </div>
     );
   }

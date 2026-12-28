@@ -6,13 +6,14 @@ import { chromium, type Browser, type BrowserContext, type Page } from "playwrig
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { STORAGE_KEY, serialiseChoices, serialiseKeptChoices, type FirstPhoneChoices } from "../lib/first-phone/choices";
 
-// The free plan as it opens: nothing is kept on the device, so tabs can't touch each other's answers (Astra roll-20 Q03).
+// With keeping switched off (lib/first-phone/keep-switch.ts): nothing is kept on the device, so tabs can't touch each other's answers (Astra roll-20 Q03).
 const chrome = process.env.KEEPWISE_CHROME ?? "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome";
 const root = fileURLToPath(new URL("..", import.meta.url));
 const nextReact: Plugin = { name: "next-react", setup(b) {
   b.onResolve({ filter: /^react(-dom)?(\/.*)?$/ }, (args) => ({ path: createRequire(root + "package.json").resolve("next/dist/compiled/" + args.path) }));
   b.onResolve({ filter: /^next\/navigation$/ }, () => ({ path: "navigation", namespace: "stub" }));
   b.onResolve({ filter: /^next\/link$/ }, () => ({ path: "link", namespace: "stub" }));
+  b.onLoad({ filter: /first-phone\/keep-switch\.ts$/ }, () => ({ contents: "export const KEEP_ANSWERS = false;" }));
   b.onLoad({ filter: /.*/, namespace: "stub" }, ({ path }) => ({ loader: "js", resolveDir: root, contents: path === "link"
     ? "import React from 'react'; export default ({ prefetch, ...props }) => React.createElement('a', props);"
     : "export const usePathname = () => location.pathname; export const useRouter = () => ({ push: (to) => window.go(to) });" }));
