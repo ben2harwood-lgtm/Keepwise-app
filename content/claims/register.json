@@ -50303,6 +50303,7 @@
       "status": "pending-ben",
       "withdrawWhen": "A guide is added or removed, or the page’s behaviour changes.",
       "fixedParts": [
+        "General advice: ",
         "What to check"
       ]
     },
@@ -50322,6 +50323,7 @@
       "status": "pending-ben",
       "withdrawWhen": "A guide is added or removed, or the page’s behaviour changes.",
       "fixedParts": [
+        "Checking who’s here…",
         "Find an app or device",
         " results found"
       ]
@@ -50464,6 +50466,17 @@
       "status": "pending-ben",
       "withdrawWhen": "A guide is added or removed, or the page’s behaviour changes.",
       "fixedParts": [
+        "Google Pay",
+        "Google Voice",
+        "Sky Kids",
+        "the Apple TV app",
+        "PC Game Pass",
+        "Spotify Kids",
+        "Samsung Kids",
+        "Khan Academy Kids",
+        "MeetMe",
+        "Google Play Games",
+        "Connect 4",
         "School laptops and tablets",
         "YouTube supervised accounts",
         "Microsoft Teams for school"

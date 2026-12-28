@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GuideFinderView, whoIsLooking } from "../components/GuideFinder";
 import { getPlatformCatalogue } from "../lib/catalogue";
 import { claims } from "../content/claims/register.json";
-import { askWhich, findGuides, FREE_GUIDES, guideHref, GUIDE_GROUPS, GUIDE_LIST, guidesFor } from "../lib/member/guide-list";
+import { askWhich, findGuides, noGuide, FREE_GUIDES, guideHref, GUIDE_GROUPS, GUIDE_LIST, guidesFor } from "../lib/member/guide-list";
 import { AI_TOOLS, APPS, DEVICES, keys } from "../lib/household/catalogue";
 import { startMap, updatePerson } from "../lib/household/state";
 
@@ -69,7 +69,7 @@ describe("finding a guide by name", () => {
   });
 
   it("asks which service for PC games, and never picks Steam", () => {
-    for (const query of ["PC games", "pc games parental controls", "Gaming PC", "gaming laptop", "games on my computer", "how to set up pc gaming"]) {
+    for (const query of ["PC games", "pc games parental controls", "Gaming PC", "gaming laptop", "games on my computer", "how to set up pc gaming", "games for pc", "games for my computer", "pc games time limits", "how to block pc games", "pc games spending", "pc games chat", "family pc games", "pc games settings", "pc games for kids", "gaming laptop for kids", "how to play pc games", "switch off pc games", "star wars pc games"]) {
       expect(findGuides(slugs, query), query).toEqual(["windows-family-safety"]);
       expect(askWhich(query)?.options.map(({ slug }) => slug), query).toEqual(["steam", "epic-account", "ea-account", "ubisoft-connect"]);
     }
@@ -80,6 +80,57 @@ describe("finding a guide by name", () => {
     expect(findGuides(slugs, "amazon kids")[0]).toBe("amazon-kids");
     expect(findGuides(slugs, "video games")).toEqual(findGuides(slugs, "games"));
     expect(findGuides(slugs, "video games")).toContain("game-consoles");
+  });
+
+  it("says there's no guide for a product whose name is close to one we have", () => {
+    for (const [query, name, general] of [["Google Pay", "Google Pay"], ["google pay parental controls", "Google Pay"], ["Google Voice", "Google Voice"],
+      ["Sky Kids", "Sky Kids"], ["sky kids app", "Sky Kids"], ["Apple TV app", "the Apple TV app"], ["Apple TV+", "the Apple TV app"],
+      ["PC Game Pass", "PC Game Pass", "windows-family-safety"], ["Grok", "Grok", "ai-chatbots"], ["Perplexity parental controls", "Perplexity", "ai-chatbots"],
+      ["preplexity", "Perplexity", "ai-chatbots"], ["google  pay", "Google Pay"], ["sky  kids", "Sky Kids"], ["Spotify Kids", "Spotify Kids"], ["samsung kids", "Samsung Kids", "google-family-link"],
+      ["khan academy kids", "Khan Academy Kids"], ["meet me", "MeetMe"], ["google play games", "Google Play Games"], ["connect 4", "Connect 4"]]) {
+      expect(noGuide(query)?.name, query).toBe(name);
+      expect(findGuides(slugs, query), query).toEqual(general ? [general] : []);
+      expect(askWhich(query), query).toBeUndefined();
+    }
+    for (const query of ["Google Play", "Apple TV", "apple tv 4k", "Sky", "kids", "Xbox", "ChatGPT"]) expect(noGuide(query), query).toBeUndefined();
+    expect(findGuides(slugs, "Google Play")).toEqual(["google-play"]);
+    expect(findGuides(slugs, "Apple TV")).toEqual(["apple-tv"]);
+  });
+
+  it("asks where a voice assistant is, and names the guide when a PC game is named", () => {
+    for (const query of ["voice assistant", "Google Assistant"]) {
+      expect(findGuides(slugs, query)).toEqual([]);
+      expect(askWhich(query)?.options).toHaveLength(3);
+    }
+    for (const query of ["Roblox games on PC", "roblox pc games", "roblox on pc"]) {
+      expect(findGuides(slugs, query), query).toEqual(["roblox"]);
+      expect(askWhich(query), query).toBeUndefined();
+    }
+  });
+
+  it("doesn't take a call for help as the name of a product", () => {
+    for (const query of ["help", "help me", "I need help", "search", "child", "online safety", "child safety", "safety", "i message"]) expect(findGuides(slugs, query), query).toEqual([]);
+    expect(findGuides(slugs, "help with roblox")).toEqual(["roblox"]);
+  });
+
+  it("knows device models by name", () => {
+    for (const query of ["Fire HD 8", "fire hd 10 kids", "fire 7"]) expect(findGuides(slugs, query), query).toEqual(["amazon-kids"]);
+    for (const query of ["iPhone SE", "iphone 16e", "iPhone X", "iphone xr"]) expect(findGuides(slugs, query)[0], query).toBe("apple-screen-time");
+    for (const query of ["Nintendo Switch Lite", "switch oled"]) expect(findGuides(slugs, query), query).toEqual(["game-consoles", "nintendo-switch"]);
+    expect(findGuides(slugs, "one plus 13")).toEqual(["google-family-link"]);
+    for (const query of ["i phone 15", "i pad mini"]) expect(findGuides(slugs, query)[0], query).toBe("apple-screen-time");
+    for (const query of ["my laptop", "kids laptop", "childs computer", "my pc", "laptop settings", "my laptop parental controls"])
+      expect(findGuides(slugs, query), query).toContain("windows-family-safety");
+    expect(findGuides(slugs, "oneplus")).toEqual(["google-family-link"]);
+    for (const query of ["screen time on phone", "block apps on phone", "parental controls on phone"])
+      expect(findGuides(slugs, query), query).toEqual(expect.arrayContaining(["apple-screen-time", "google-family-link"]));
+    for (const query of ["internet", "the internet", "internet parental controls"]) expect(findGuides(slugs, query), query).toContain("broadband-router");
+    expect(findGuides(slugs, "internet safety")).toEqual([]);
+    expect(findGuides(slugs, "clash of clans on pc")).toEqual(["supercell-games"]);
+    expect(findGuides(slugs, "laptop time limits")).toEqual([]);
+    expect(findGuides(slugs, "amazon kids+")).toEqual(["amazon-kids"]);
+    expect(findGuides(slugs, "family safety")).toContain("windows-family-safety");
+    expect(findGuides(slugs, "galaxy s24 ultra")).toEqual(["google-family-link"]);
   });
 
   it("shows both kinds of phone when the maker isn't named", () => {
@@ -95,7 +146,9 @@ describe("finding a guide by name", () => {
       .map((display) => whoIsLooking(display as Parameters<typeof whoIsLooking>[0]));
     expect(new Set(keys).size).toBe(6);
     expect(keys).not.toContain(undefined);
-    for (const view of ["checking", "starting", "error"] as const) expect(whoIsLooking({ view })).toBeUndefined();
+    expect(whoIsLooking({ view: "checking" })).toBeUndefined();
+    // Neither may keep what the last person typed.
+    for (const view of ["starting", "error"] as const) expect(whoIsLooking({ view })).toBe(view);
   });
 
   it("finds every guide in the catalogue by its full title", () => {
@@ -119,7 +172,7 @@ describe("finding a guide by name", () => {
     for (const [id, label] of Object.entries(AI_TOOLS)) if (id !== "voice-assistant")
       expect(findGuides(slugs, label.replace(/ \(.*/, "")), label).toContain("ai-chatbots");
     for (const query of ["character ai", "meta ai", "grok", "claude", "perplexity"]) expect(findGuides(slugs, query)).toContain("ai-chatbots");
-    for (const query of ["alexa", "google assistant"]) expect(findGuides(slugs, query)).toContain("smart-speakers");
+    expect(findGuides(slugs, "alexa")).toContain("smart-speakers");
     for (const [id, label] of Object.entries(DEVICES)) if (!["basic-phone", "landline", "pc-games", "android-tablet"].includes(id))
       expect(findGuides(slugs, label), label).not.toEqual([]);
   });
@@ -156,6 +209,7 @@ describe("your own child's apps", () => {
     expect(ai("character-ai")).toEqual(["ai-companions", "ai-chatbots"]);
     expect(ai("claude")).toEqual(["other-ai-apps", "ai-chatbots"]);
     expect(ai("grok")).toEqual(["ai-chatbots"]);
+    expect(guidesFor({ apps: [], devices: [], ai: ["grok", "perplexity", "chatgpt"] }).missing).toEqual(["Grok", "Perplexity"]);
   });
 
   it("asks where a voice assistant is used, instead of assuming a speaker", () => {
