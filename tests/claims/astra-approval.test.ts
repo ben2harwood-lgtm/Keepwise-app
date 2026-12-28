@@ -524,6 +524,8 @@ describe("a lesson that Ben reads in part", () => {
   it("keeps the advice and the number with the sentence that stops them", () => {
     const list = "If someone threatens you:\n- save the messages\n- tell a teacher";
     expect(benParts(claim({ wording: list }))).toEqual([list]);
+    const steps = "If someone threatens you:\n1. Save the messages\n2. Tell a teacher";
+    expect(benParts(claim({ wording: steps }))).toEqual([steps]);
     expect(benParts(claim({ wording: "If someone threatens you, e.g. in a game, tell a teacher." }))).toHaveLength(1);
     expect(benParts(claim({ wording: "Text SHOUT to\n85258" }))).toEqual(["Text SHOUT to", "85258"]);
     expect(benParts(claim({ copy: [{ label: "Text Shout", number: 85258 }] }))).toEqual(["Text Shout", "85258"]);
@@ -542,7 +544,7 @@ describe("a lesson that Ben reads in part", () => {
   it("never lets a reader clear a number, or a claim that a reader sent to Ben", () => {
     const ring = "Call 999 now.";
     expect(marked({ ...lesson, lines: [ring] }, [[ring], [ring]], "ordinary number")).toContain("Ben must read");
-    for (const words of ["In an emergency ring triple nine.", "The police answer on one oh one.", "Police will ask you to press five five."]) expect(marked({ ...lesson, lines: [words] }, [[words], [words]])).toContain("Ben must read");
+    for (const words of ["In an emergency ring triple nine.", "The police answer on one oh one.", "Police will ask you to press five, five.", "In an emergency ring nine, nine, nine."]) expect(marked({ ...lesson, lines: [words] }, [[words], [words]])).toContain("Ben must read");
     put("docs/astra/readers/more.json", JSON.stringify({ by: "Claude reviewer F", at: "2026-12-23T08:00:00Z", marks: { "CLM-1234": [blockCode(claim({ ...lesson, benRead })), "Ben"] } }));
     expect(marked({ ...lesson, benRead })).toContain("Claude reviewer F marked it for Ben");
   });

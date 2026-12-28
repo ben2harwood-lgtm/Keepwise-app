@@ -74,7 +74,7 @@
  * Each must be in "lines", or both named readers must have said that it only mentions the subject, by listing it after "ordinary" or
  * "ordinary number": "CLM-1234": ["<blockCode>", "ordinary", ["The exact sentence."]]. What is left must then pass BEN_READS as one text.
  * - A reader reads the whole claim, and each sentence with those around it. It only mentions the subject if neither it nor the words
- *   around it say what to do, whom to tell, what is safe or how to get help. If they do, leave it out of your list and say so. The
+ *   around it say what to do, whom to tell, what is safe or how to get help. If they do, leave it out of your list and tell whoever prepares Ben's lines, or mark the claim "Ben". The
  *   advice then goes in "lines" with the sentence, even if BEN_READS didn't stop the advice. "lines" may hold any sentence of the claim.
  * - Readers can't clear a sentence with a number to ring or message, even one written in words. Those are Ben's.
  * - A reader's newest mark for a claim is the one that counts, so a list must be whole each time.
@@ -279,7 +279,7 @@ export function benReads(claim, own = says(claim)) {
 /** Every string inside a scene or a piece of copy, without its field names. */
 const strings = (value) => (typeof value === "string" || typeof value === "number" ? [String(value)] : value && typeof value === "object" ? Object.values(value).flatMap(strings) : []);
 /** The sentences of a claim, in order, exactly as they are written. A list stays with the words that lead into it, and "e.g. in a game" stays whole. */
-export const sentences = (claim) => claimText(claim).flatMap(strings).flatMap((one) => one.split(/(?<!:\s*)\n+(?!\s*(?:[-*\u2022]|\p{Ll}))|(?<=[.!?]["'*_)\u2019\u201d]*)[^\S\n]+(?![\s\p{Ll}])/u)).map((one) => one.trim()).filter(Boolean);
+export const sentences = (claim) => claimText(claim).flatMap(strings).flatMap((one) => one.split(/(?<!:\s*)\n+(?!\s*(?:[-*\u2022]|\d{1,2}[.)]\s|\p{Ll}))|(?<=[.!?]["'*_)\u2019\u201d]*)(?<!(?:^|\n)\s*\d{1,2}[.)])[^\S\n]+(?![\s\p{Ll}])/u)).map((one) => one.trim()).filter(Boolean);
 /** The sentences that need Ben, with any that holds a digit beside one, or null when Ben must read the claim whole, because it isn't its words that stop it. */
 export function benParts(claim) {
   if (benReads(claim, [])) return null;
@@ -298,7 +298,7 @@ function readerProblem(claim, marks, writers) {
   return `two named readers, neither the writer of the job, must each mark these exact words ${holdsNumber(claim) ? '"ordinary number", because they hold three digits or more' : '"ordinary"'}, and ${enough.size ? "one has" : "neither has"}`;
 }
 
-const NUMBERS = /\d(?:[^\p{L}\d]*\d){2}|<Tel\b|(?:tel|sms):|\b(?:triple|double) \w+|\b(?:oh?|zero|one|two|three|four|five|six|seven|eight|nine|\d)(?:[ -](?:oh?|zero|one|two|three|four|five|six|seven|eight|nine|\d)){2}\b|(?:5|five)[ -](?:5|five|twice)|\b55\b/iu;
+const NUMBERS = /\d(?:[^\p{L}\d]*\d){2}|<Tel\b|(?:tel|sms):|\b(?:triple|double) \w+|\b(?:oh?|zero|one|two|three|four|five|six|seven|eight|nine|\d)(?:[ ,-]+(?:oh?|zero|one|two|three|four|five|six|seven|eight|nine|\d)){2}\b|(?:5|five)[ ,-]+(?:5|five|twice)|\b55\b/iu;
 /** What is wrong with a claim that Ben read in part, as problems. */
 function partProblems(claim, marks, writers, today) {
   const { on, lines, ...more } = claim.benRead ?? {};
