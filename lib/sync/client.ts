@@ -697,12 +697,16 @@ export async function confirmJoin(expected: string): Promise<void> {
   } finally { forget(raw); }
 }
 
+/** A new invite code (32 random bytes, base64url) and the SHA-256 hex of it, the only part the server is sent. */
+export async function newInviteCode(): Promise<{ token: string; tokenHash: string }> {
+  const token = toBase64(globalThis.crypto.getRandomValues(new Uint8Array(32))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const digest = new Uint8Array(await globalThis.crypto.subtle.digest("SHA-256", new TextEncoder().encode(token)));
+  return { token, tokenHash: Array.from(digest, (byte) => byte.toString(16).padStart(2, "0")).join("") };
+}
 export async function makeInvite(): Promise<{ token: string; expires: string }> {
   const me = await loadDevice(); if (!me) throw new SyncProblem("not_sharing");
   // The code is made here and only its SHA-256 is sent, so the server never has it until someone uses the link.
-  const token = toBase64(globalThis.crypto.getRandomValues(new Uint8Array(32))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-  const digest = new Uint8Array(await globalThis.crypto.subtle.digest("SHA-256", new TextEncoder().encode(token)));
-  const tokenHash = Array.from(digest, (byte) => byte.toString(16).padStart(2, "0")).join("");
+  const { token, tokenHash } = await newInviteCode();
   const made = await api<{ expires: string }>({ action: "invite", device: me.device, tokenHash });
   return { token, expires: made.expires };
 }
