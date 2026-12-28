@@ -9,6 +9,7 @@ import { SESSION_ROUTES } from "../../components/course/sessions";
 import { COURSE_SESSIONS } from "../../lib/course/sessions";
 import { claims } from "../../content/claims/register.json";
 import { checkRenderedClaims } from "../../scripts/gate/rendered-claims.mjs";
+import { claimEntries, courseClaims, heldTexts, holder } from "./live-copy";
 
 const heading = "What happens next in this story?";
 const sessions = COURSE_SESSIONS.map(({ number, title, id }) => ({
@@ -70,5 +71,8 @@ it("covers every choice and contact in sessions 1–9 in the adult key and speec
     }
   }
   expect(scenes).toHaveLength(704);
-  expect(claims.find(c => c.wording === heading)).toMatchObject({ status: "pending-ben", scenes });
+  // Every scene is held by the course's own claims, and the heading's claim waits for approval.
+  const find = holder(heldTexts(claimEntries(courseClaims(claims))));
+  expect(scenes.filter(scene => !find(scene))).toEqual([]);
+  expect(claims.find(c => c.wording === heading)).toMatchObject({ id: "CLM-232", status: "pending-ben" });
 });
