@@ -42,6 +42,8 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     private var loadingObserver: NSKeyValueObservation?
     /// A picture was dropped because the app went into the background; say so when it comes back.
     private var failedWhileAway = false
+    /// The share request of the picture dropped while away, for its note (holdAwayNote).
+    private var awayRequest: String?
     /// Q02: sees every touch in the window, for the idle re-lock.
     private var touchWatcher: TouchWatcher?
     /// The web view keeps its navigation delegate weakly.
@@ -204,16 +206,17 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         // Back from the background: a picture that missed its deadline is dropped, never delivered late.
         guard ready, let webView, site != nil else { return }
         if delivery.resumed(now: ShareClock.now()) == .failed { stopPolling(); shareFailed(webView) }
+        if failedWhileAway {
+            failedWhileAway = false
+            cancelWaitingHandOver(webView)
+            holdAwayNote(awayRequest)
+            awayRequest = nil
+        }
         // A lost share's note waits until the sign-in cookies have been read: if the account changed while away,
         // dropWaitingShare forgets it first, so it never reaches the next account.
         rules.readSignIn(webView.configuration.websiteDataStore.httpCookieStore) { [weak self, weak webView] in
             guard let self, let webView else { return }
             self.reportLostShare(webView)
-        }
-        if failedWhileAway {
-            failedWhileAway = false
-            cancelWaitingHandOver(webView)
-            shareFailed(webView)
         }
         // A newer share request started (even one that failed): nothing older may be delivered or asked about.
         let newest = ShareRequest.current()
@@ -451,6 +454,13 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         }
     }
 
+    /// The picture dropped because the app went into the background: its note goes the lost share's way. It shows
+    /// after the sign-in cookies are read, never to an account that changed while away (dropWaitingShare forgets it),
+    /// and only while its request is still the newest, so a share started since is never replaced by it.
+    func holdAwayNote(_ request: String?) {
+        if let request { lostShare.lost(request, text: shareIsText) }
+    }
+
     /// Q03: a share lost before the checker was ready is reported once, only while it is still the newest request.
     private func reportLostShare(_ webView: WKWebView) {
         guard let text = lostShare.take(newestRequest: ShareRequest.current()?.id) else { return }
@@ -475,9 +485,11 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         rules.leave()
         // J01-8: a share still waiting for "Check it" goes too; it is never asked about again.
         if heldShare != nil, let webView { cancelWaitingHandOver(webView) }
+        let request = delivery.request
         guard delivery.leftApp() == .failed else { return }
         stopPolling()
         failedWhileAway = true
+        awayRequest = request
     }
 
     /// N6: a new main-frame load. If it is the site and nothing is drawn (committed) within 8 seconds, show the note.
