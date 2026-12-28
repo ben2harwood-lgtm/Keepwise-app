@@ -177,7 +177,7 @@
       "prompt": "Purchase details unresolved",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "You stopped before committing. Find the purchasing store and its current terms before deciding. Your plan: If a checkout says 'renews', then I read when and how much and ask the adult who manages the store before I agree. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "Nothing was bought in this story. Before deciding on a real purchase, find the store that takes the payment and read its current terms. Your plan: If a checkout says 'renews', then I read when and how much and ask the adult who manages the store before I agree. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     }
   ],

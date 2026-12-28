@@ -105,7 +105,7 @@ try {
     assert.deepEqual(Object.keys(saved["academy-progress"].done), ["11-12/free-skins"]);
     assert.deepEqual(saved["household-map"], map, "the household map is never changed");
     await page.reload();
-    await page.getByText(/Done so far: Ages 11 to 12, 1 of 4/).waitFor();
+    await page.getByText(/Done so far: Ages 11 to 12, 1 of 6/).waitFor();
     await page.getByRole("button", { name: "Undo" }).click();
     await page.getByRole("button", { name: "Mark this activity done" }).waitFor();
     const afterUndo = JSON.parse(await page.evaluate(() => localStorage.getItem("member:slices:v2")));

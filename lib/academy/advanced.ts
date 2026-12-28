@@ -1,6 +1,7 @@
 /**
  * KW-ADVLIB: the advanced library (pricing/family-plus-round3, 16 Dec). Three longer tracks for grown-ups and teens,
- * each with six short sessions in the existing course format: a scenario, a choice with feedback, and a family action.
+ * each with six short sessions in the existing course format: a scene and a choice first, then the rule, then further
+ * choices (one changed case, one where the answer is yes), a teach-back, a recall question and a family action.
  * Separate from the academy age tracks in ./tracks.ts, which this file never changes or extends.
  *
  * Dark: default OFF. ADVANCED_LIBRARY_PREVIEW=1 opens /library/advanced on a local development or test server only.
@@ -17,20 +18,45 @@ import { TEENS } from "../../content/academy-advanced/teens";
 import { AI_AT_WORK } from "../../content/academy-advanced/ai-at-work";
 import { GRANDPARENT } from "../../content/academy-advanced/grandparent";
 
+export interface AdvancedChoice {
+  title: string;
+  /** The made-up scene and the question. */
+  lead: string;
+  options: Option[];
+}
+
+export interface AdvancedCase extends AdvancedChoice {
+  /** "changed": the first answer isn't enough by itself. "genuine": the best answer says yes, after a fair check. */
+  kind: "changed" | "genuine";
+}
+
 export interface AdvancedSession {
   id: string;
   title: string;
+  /** The practice round only, read at an easy pace. The family action comes on top. */
   minutes: number;
+  /** "After this, you can ...": shown before the practice. The last case tests it. */
+  aim: string;
   /** The register entry for `summary`. */
   claim: string;
+  /** The rule in a sentence or two. Shown after the first choice, never before it. */
   summary: string;
-  /** Part 1: the made-up scenario, read aloud. */
-  scenario: string[];
-  /** Parts 2 and 3: the choice, and feedback on every option. */
-  choice: { title: string; lead: string; options: Option[] };
-  /** Part 4: something to do together for real. */
+  /** Part 1: the scene, with a first choice before any rule. */
+  scene: AdvancedChoice;
+  /** Part 2: "What you just did", in one to three lines. `summary` closes the step. */
+  rule: string[];
+  /** Part 3: at least two more cases, with one of each kind. */
+  cases: AdvancedCase[];
+  /** Part 4: teach it back, and finish an if-then. */
+  say: { prompt: string; example: string[] };
+  /** Part 5: a question from memory, and a reason to come back. */
+  recall: string;
+  back: string;
+  /** Part 6: something to do together for real. */
   action: { title: string; steps: string[] };
   talk: string[];
+  /** For whoever runs it: words for a wrong turn, how to keep it light and when to stop. Shown before the practice. */
+  facilitator: string;
 }
 
 export interface AdvancedTrack {
@@ -87,12 +113,15 @@ export const advancedCopyClaims: Record<keyof typeof advancedCopy, string> = {
   talk: "CLM-1604",
 };
 
-/** The course player's steps for one session: scenario, choice (with feedback), then the family action. */
+/** The course player's steps for one session: choose, name the rule, choose again, say it, recall it. */
 export function sessionSteps(s: AdvancedSession): Step[] {
+  const choice = ({ title, lead, options }: AdvancedChoice): Step => ({ kind: "choice", title, lead, options });
   return [
-    { kind: "read", title: s.title, body: s.scenario },
-    { kind: "choice", title: s.choice.title, lead: s.choice.lead, options: s.choice.options },
-    { kind: "end", title: s.action.title, body: [advancedCopy.end], links: [{ label: s.action.title, href: "#action" }] },
+    choice(s.scene),
+    { kind: "read", title: "What you just did", body: [...s.rule, s.summary] },
+    ...s.cases.map(choice),
+    { kind: "say", title: "Say it in your own words", prompt: s.say.prompt, example: s.say.example },
+    { kind: "end", title: s.action.title, body: [s.recall, s.back, advancedCopy.end], links: [{ label: s.action.title, href: "#action" }] },
   ];
 }
 

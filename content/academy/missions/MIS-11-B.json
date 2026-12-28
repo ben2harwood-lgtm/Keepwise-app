@@ -166,8 +166,8 @@
     },
     {
       "id": "map-jurisdiction",
-      "instruction": "For official reporting, pair Northern Ireland, England and Wales with Report Fraud. Pair Scotland with Police Scotland on 101 for a non-emergency. If the fictional location is unclear, use the official routing guidance.",
-      "alternative": "Read both pairings aloud or point to them in the lesson."
+      "instruction": "For official reporting, pair Northern Ireland, England and Wales with Report Fraud. Pair Scotland with Police Scotland on 101 for a non-emergency. If a crime is happening now or anyone is in danger, the call is 999. If the fictional location is unclear, use the official routing guidance.",
+      "alternative": "Read both pairings aloud or point to them on this page."
     },
     {
       "id": "choose-categories",
@@ -181,12 +181,12 @@
     },
     {
       "id": "if-then-plan",
-      "instruction": "Make a real plan. Pick one person: a trusted friend or family member who lives apart. Say their name aloud; do not write it down. Pick one time: within two weeks, on a date you pick. Tell them your plan: “If I see a payment I do not recognise, then I call my bank through the number I have, and I tell you.” Then ask them to say it back to you.",
+      "instruction": "Make a real plan. Pick one person: a trusted friend or family member who lives apart. Say their name aloud; do not write it down. Pick one time: within two weeks, on a date you pick. Tell them your plan: “If I see a payment I do not recognise, then I call my bank on the number on the back of my card, and I tell you.” Then ask them to say it back to you.",
       "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
     }
   ],
   "expectedOutput": "A short private or spoken list of official route categories and preparation tasks. One if-then plan told to a named person at a set time.",
-  "safeStop": "If a loss is real, end this rehearsal and reach the bank or payment provider promptly through a known route.",
+  "safeStop": "If anyone is in danger now, call 999. If a loss is real, end this rehearsal and contact your bank or payment provider straight away on a number you trust. Then report it to Report Fraud on 0300 123 2040. In Scotland, call Police Scotland on 101.",
   "evidence": "adult-confirmed",
   "checkId": null,
   "privacyBoundary": "Use paper or spoken practice only. Leave out financial credentials, codes, transactions, personal details and screenshots."

@@ -286,12 +286,12 @@
     },
     {
       "id": "routes-check",
-      "instruction": "Rehearse with fiction: a fee text arrives, and a later message asks for payment details. Which line on your note keeps you away from those messages? If payment information was already entered, choose the bank first. A police report uses the official route for your location.",
+      "instruction": "Rehearse with fiction: a fee text arrives, and a later message asks for payment details. Which line on your note keeps you away from those messages? If payment information was already entered, choose the bank first. For a fraud report, use Report Fraud on 0300 123 2040 in England, Wales and Northern Ireland, or Police Scotland on 101 in Scotland.",
       "alternative": "Point to a line, say it aloud or ask a trusted person to say the options."
     },
     {
       "id": "routes-finish",
-      "instruction": "Keep the note with the adult. Choose when to revisit it, such as after changing a provider or when a bookmark moves. If you choose completion, treat it as your own confirmation that the note or bookmarks are ready.",
+      "instruction": "Keep the note yourself. Choose when to revisit it, such as after changing a provider or when a bookmark moves. This step is finished when you are happy that the note or bookmarks are ready. Then go on to the last step. There is nothing to tick on this page.",
       "alternative": "Read your route back and keep it offline. If you only rehearsed and made no prepared note or bookmark plan, leave the mission open."
     },
     {
@@ -300,7 +300,7 @@
       "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
     }
   ],
-  "expectedOutput": "An adult-owned category-only note or public-help bookmark plan, with at least one independent route and a trigger to revisit it. Marked complete by you if prepared. One if-then plan told to a named person at a set time.",
+  "expectedOutput": "An adult-owned category-only note or public-help bookmark plan, with at least one independent route and a trigger to revisit it. One if-then plan told to a named person at a set time.",
   "safeStop": "Leave unfamiliar contact details blank. If a concern is real, stop the exercise and use the provider’s official help or the appropriate UK reporting route. Do not try a test payment, login, code disclosure or report.",
   "evidence": "adult-confirmed",
   "checkId": null,
