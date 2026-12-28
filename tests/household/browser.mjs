@@ -6,6 +6,7 @@ import { readFileSync, mkdirSync } from "node:fs";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
+import { dashboardApprovals } from "../../lib/household/approval.mjs";
 
 const require = createRequire(import.meta.url);
 const { chromium } = (() => { try { return require("playwright-core"); } catch { return require("playwright"); } })();
@@ -19,7 +20,8 @@ const { outputFiles } = await build({
   // The design pictures are served files, not modules (public/images).
   external: ["/images/*", "/fonts/*"],
   define: { "process.env.NODE_ENV": '"production"' },
-  banner: { js: "var process = { env: {} };" },
+  // The page sees the same approved wording groups as a real build (lib/household/approval.mjs).
+  banner: { js: `var process = { env: { KEEPWISE_DASHBOARD_COPY: ${JSON.stringify(dashboardApprovals())} } };` },
   plugins: [{ name: "household-navigation", setup(builder) {
     builder.onResolve({ filter: /^next\/navigation$/ }, () => ({ path: "router", namespace: "household" }));
     builder.onLoad({ filter: /.*/, namespace: "household" }, () => ({
@@ -112,6 +114,8 @@ try {
       assert.deepEqual(issues, [], `axe on ${label} at ${name}`);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
     };
+    // With the family times approved, the school-night time is set once for the household, under Routines.
+    const schoolNights = page.getByRole("group", { name: "Family phone times", exact: true }).getByLabel("School nights");
     const mapSlice = () => page.evaluate(() => JSON.parse(localStorage.getItem("member:slices:v2"))["household-map"]);
     const firstRun = (tab) => tab.getByRole("heading", { name: "Who would you like to start with?" });
     const who = firstRun(page);
@@ -288,6 +292,18 @@ try {
     // Grandad is the fictional grandparent. Only the adult uses the plan.
     await relativeView.getByText(/fictional caller/).waitFor();
     assert.equal(await relativeView.locator("input, textarea, select").count(), 0);
+    // For the fridge: one A4 sheet, with a blank line to write on where the screen says "Not answered yet".
+    const sheets = async () => {
+      await page.emulateMedia({ media: "print" });
+      const pdf = Buffer.from(await page.pdf({ format: "A4", preferCSSPageSize: true })).toString("latin1");
+      await page.emulateMedia({ media: "screen" });
+      return (pdf.match(/\/Type\s*\/Page[^s]/g) ?? []).length;
+    };
+    assert.equal(await sheets(), 1, `relative view prints on one A4 sheet before practice at ${name}`);
+    await page.emulateMedia({ media: "print" });
+    assert.equal(await relativeView.getByText("Not answered yet").isVisible(), false, `no "Not answered yet" on paper at ${name}`);
+    await page.emulateMedia({ media: "screen" });
+    await relativeView.getByRole("definition").filter({ hasText: "Not answered yet" }).waitFor();
     await relativeView.getByRole("button", { name: "We practised together" }).click();
     const practised = await readSlices();
     assert.deepEqual(practised["household-map"], added["household-map"]);
@@ -312,6 +328,7 @@ try {
       other: getComputedStyle(document.querySelector("[data-household]").nextElementSibling ?? document.querySelector("[data-household] [role=status]")).visibility,
     }));
     assert.deepEqual(printed, { title: "visible", line: "visible", other: "hidden" }, `print at ${name}`);
+    assert.equal(await sheets(), 1, `relative view prints on one A4 sheet after practice at ${name}`);
     await page.emulateMedia({ media: "screen" });
     await page.getByRole("button", { name: "Back to the map" }).click();
     await page.getByRole("heading", { name: "Large-type view" }).waitFor();
@@ -375,7 +392,11 @@ try {
     const bedtime = week.getByRole("article").filter({ hasText: "Where will the phone charge overnight?" });
     const bedtimeKey = "bedtime:p3";
     await bedtime.getByLabel("Overnight charging place").selectOption("kitchen");
-    await bedtime.getByLabel("Phone away on school nights").selectOption("20:30");
+    assert.equal(await bedtime.getByLabel("Phone away on school nights").count(), 0);
+    await schoolNights.selectOption("20:30");
+    const timed = (await readSlices())["household-map"];
+    assert.equal(timed.times.school, "20:30");
+    assert.equal(timed.people[2].away, undefined);
     await bedtime.getByText("Still to check", { exact: true }).waitFor();
     assert.equal(await bedtime.getByRole("button", { name: "Mark done" }).count(), 0);
     await page.emulateMedia({ media: "print" });
@@ -567,7 +588,8 @@ try {
     const charging = whole.getByRole("listitem").filter({ hasText: "Where will the phone charge overnight?" });
     await charging.getByLabel("Who’s doing this").selectOption({ label: "Partner" });
     await charging.getByLabel("Overnight charging place").selectOption("kitchen");
-    await charging.getByLabel("Phone away on school nights").selectOption("20:30");
+    await schoolNights.selectOption("20:30");
+    assert.equal((await mapSlice()).times.school, "20:30");
     await charging.getByText("I checked the bedtime schedule on the phone").click();
     await whole.getByRole("listitem").filter({ hasText: "Run the phone settings check" }).getByText("Mark done").click();
     assert.equal((await readSlices())["household-marks"].marks["bedtime:p2"], "2026-12-11/1@p3");
