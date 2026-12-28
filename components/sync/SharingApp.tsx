@@ -286,7 +286,7 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
 
     {status?.kind === "removed" && <section className={styles.glass} aria-labelledby="removed-h">
       <h2 id="removed-h" className={styles.h2}>This browser no longer shares a household plan</h2>
-      <p>Someone in the household removed this browser, the request was declined, or you left from another browser or your account page. The copy of the plan already here stays in this browser, but opening it needs a KeepWise membership of your own. New changes won’t reach it. Use Stop sharing below to tidy up.</p>
+      <p>Someone in the household removed this browser, the request was declined, or you left from another browser or your account page. New changes won’t reach it. The household plan as it was stays in this browser’s storage, so anyone who uses this browser might still get at those choices. The Household page opens it only with a KeepWise membership of your own. Use Stop sharing below to tidy up, and tick the box there to remove the plan from this browser.</p>
     </section>}
 
     {status?.kind === "synced" && <>
