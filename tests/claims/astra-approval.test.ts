@@ -24,12 +24,16 @@ const put = (name: string, text: string) => writeFileSync(join(root, name), text
 const sha = (text: string) => createHash("sha256").update(text).digest("hex");
 const codeOf = (sent: string) => /^Code: (.+)$/m.exec(sent)![1];
 
+/** Ends each finding with "ALSO: none", unless it has its own. */
+const withAlso = (findings: string) => (/^ALSO:/m.test(findings) ? findings : findings.split(/\n(?=\s*CLM-\d+(?:-\d+)?:? [-\u2013\u2014] ?[A-Za-z])/).map((one) => `${one}\nALSO: none`).join("\n"));
 /** An answer in the layout. `said` gives each claim's row, and one that didn't pass gets a finding. */
 const reply = (run: string, sent: string, said: string[], findings?: string) => {
   const ids = [...sent.matchAll(/^### (CLM-.+)$/gm)].map(([, id]) => id);
-  const bad = said.flatMap((one, i) => (one === "PASSED" ? [] : [`${ids[i]} - blocker - Wrong.`]));
-  return `JOB ${run} ${codeOf(sent)}\nVERDICT: ${!bad.length ? "CLEAN" : said.some((one) => one.startsWith("FAILED")) ? "FIX FIRST" : "INCOMPLETE"}\nFINDINGS\n${findings ?? (bad.join("\n") || "none")}\nRECORD\n${said.map((one, i) => `${ids[i]} ${one}`).join("\n")}\n`;
+  const bad = said.flatMap((one, i) => (one === "PASSED" ? [] : [`${ids[i]} - blocker - Wrong.\nALSO: none`]));
+  return `JOB ${run} ${codeOf(sent)}\nVERDICT: ${!bad.length ? "CLEAN" : said.some((one) => one.startsWith("FAILED")) ? "FIX FIRST" : "INCOMPLETE"}\nFINDINGS\n${findings === undefined ? bad.join("\n") || "none" : withAlso(findings)}\nRECORD\n${said.map((one, i) => `${ids[i]} ${one}`).join("\n")}\n`;
 };
+/** Either way it isn't passed: taken back, or the whole answer refused. */
+const BACK = /Astra (?:didn't pass|gave an answer that can't be read)/;
 type Extra = { claims?: Claim[]; said?: string[]; findings?: string; title?: string; run?: string; sent?: string; answer?: string; at?: string; rows?: object[]; compared?: object } & Record<string, unknown>;
 /** Saves a job, its answer, its log and the record that ties them together. */
 function record(name = "one", { claims = [claim()], said = claims.map(() => "PASSED"), findings, title = "Guides", run = `F${name.length}${name.charCodeAt(0)}`, at = "2026-12-23T09:10:00Z",
@@ -152,7 +156,7 @@ describe("the answer", () => {
 
   it("may use bold and headings", () => {
     const sent = astraJob("F01", "Guides", "", two);
-    record("one", { run: "F01", sent, answer: `**JOB F01 ${codeOf(sent)}**\r\n\r\n**VERDICT:** FIX FIRST\r\n\r\n## FINDINGS\r\n\r\n**CLM-2222** - blocker - Wrong.\r\nMore on it.\r\n\r\n## RECORD\r\n\r\nCLM-1234 PASSED  \r\nCLM-2222 FAILED 1\r\n` });
+    record("one", { run: "F01", sent, answer: `**JOB F01 ${codeOf(sent)}**\r\n\r\n**VERDICT:** FIX FIRST\r\n\r\n## FINDINGS\r\n\r\n**CLM-2222** - blocker - Wrong.\r\nMore on it.\r\n**ALSO:** none\r\n\r\n## RECORD\r\n\r\nCLM-1234 PASSED  \r\nCLM-2222 FAILED 1\r\n` });
     expect(check()).toBe("");
   });
 
@@ -160,7 +164,7 @@ describe("the answer", () => {
     const sent = astraJob("F01", "Guides", "", two);
     const good = reply("F01", sent, ["PASSED", "FAILED 1"]);
     for (const [from, to] of [[/^JOB/, "RUN"], [codeOf(sent), "000000000000"], ["F01", "F02"], ["FIX FIRST", "CLEAN"], ["FIX FIRST", "MOSTLY FINE"], ["CLM-1234 PASSED\n", ""], ["CLM-1234 PASSED", "CLM-1234 PASSED, I think"], ["CLM-1234 PASSED", "CLM-1234 passed"], ["CLM-1234 PASSED", "CLM-2222 PASSED"], ["CLM-1234 PASSED", "CLM-1234 PASSED\nCLM-1234 PASSED"],
-      ["FAILED 1", "FAILED"], ["FAILED 1", "FAILED 2"], ["FAILED 1", "FAILED 0"], ["FAILED 1\n", "FAILED 1\nAll others are fine."], ["CLM-2222 - blocker", "A blocker: CLM-2222"], ["CLM-2222 - blocker - Wrong.", "none"], ["RECORD", "ANSWERS\nNone.\nRECORDS"]] as const) {
+      ["FAILED 1", "FAILED"], ["FAILED 1", "FAILED 2"], ["FAILED 1", "FAILED 0"], ["FAILED 1\n", "FAILED 1\nAll others are fine."], ["CLM-2222 - blocker", "A blocker: CLM-2222"], ["CLM-2222 - blocker - Wrong.\nALSO: none", "none"], ["\nALSO: none", ""], ["ALSO: none", "ALSO: some"], ["ALSO: none", "ALSO: CLM-2222"], ["ALSO: none", "ALSO: CLM-9999"], ["ALSO: none", "ALSO: CLM-1234 to 2222"], ["ALSO: none", "ALSO: none\nMore."], ["ALSO: none", "ALSO: none\nALSO: CLM-1234"], ["RECORD", "ANSWERS\nNone.\nRECORDS"]] as const) {
       const answer = good.replace(from, to);
       expect(answer).not.toBe(good);
       record("one", { run: "F01", sent, answer });
@@ -168,23 +172,34 @@ describe("the answer", () => {
     }
   });
 
+  it("takes back every claim that ALSO lists, and nothing for the prices, days and times a finding quotes", () => {
+    const three = [1230, 1231, 1232].map((n, i) => claim({ id: `CLM-${n}`, wording: ["Tap Done.", "Choose Family.", "Close the app."][i], approvedBy: "Ben" }));
+    put("guide.mdx", three.map((one) => one.wording).join("\n"));
+    const states = (findings: string) => { record("one", { claims: three, said: ["FAILED 1", "PASSED", "PASSED"], findings }); return three.map((one) => see(one) === ""); };
+    expect(states("CLM-1230 - blocker - Wrong, and the next has it.\nALSO: CLM-1231")).toEqual([false, false, true]);
+    expect(states("CLM-1230 - blocker - Wrong.\nALSO: CLM-1231, CLM-1232.")).toEqual([false, false, false]);
+    for (const words of ["CLM-1230 costs £9.99 a month.", "CLM-1230 says 28 December 2026.", "CLM-1230 says 24 hours, but the source says 10am to 5pm.", "CLM-1230 words 1 and 2 disagree.", "CLM-1230 says 50% of children.", "Unlike CLM-1230, 999 is right."]) {
+      expect(states(`CLM-1230 - blocker - ${words}`), words).toEqual([false, true, true]);
+    }
+  });
+
   it("takes back a pass that a finding names, however it writes the number, and one inside a range", () => {
     const many = [other("Tap Done."), claim(), other("Tap Back.", { id: "CLM-3333" }), other("Tap Next.", { id: "CLM-1300" })];
     const after = (words: string) => { record("one", { claims: many, said: ["FAILED 1", "PASSED", "PASSED", "PASSED"], findings: `CLM-2222 - blocker - ${words}` }); return check(); };
     for (const words of ["So is CLM-1234.", "So are 1300, 1234 and others.", "_CLM-1234_ too.", "clm 1234.", "CLM\u20111234", "CLM-12\u200b34", "CLM-1234a", "CLM-1234-CLM-1240", "CLM-3331/3332/1234", "CLM-1230 to CLM-1240 too.", "CLM-1230 to 1240 are wrong.", "CLM-1230\u20131240", "CLM-1230\u201340", "CLM-1230, 1236 and 1240", "So are 1231 to 1239.", "CLM-2222 to 3333.", "CLM-2222 to CLM-3333.", "Wrong.\nCLM-1234 has it too.", "Wrong.\nCLM-1234 - the same.", "Wrong.\n\n1234 has it."]) {
-      expect(after(words), words).toContain("Astra didn't pass");
+      expect(after(words), words).toMatch(BACK);
     }
     const small = ["CLM-384-001", "CLM-384-002", "CLM-384-003"].map((id) => other(`Tap ${id}.`, { id }));
     for (const words of ["CLM-384-001 - x\nCLM-384-001 to 003", "CLM-384-001 - so are CLM-384-001-003", "CLM-384-001 - and CLM-384-001 to 3", "CLM-384-001 - x\nCLM-384-2 too"]) {
       record("one", { claims: small, said: ["FAILED 1", "PASSED", "PASSED"], findings: words });
       put("guide.mdx", small[1].wording);
-      expect(see(small[1]), words).toContain("Astra didn't pass");
+      expect(see(small[1]), words).toMatch(BACK);
     }
     put("guide.mdx", wording);
     const three = [other("Tap Done.", { id: "CLM-1230" }), claim(), other("Tap Back.", { id: "CLM-1240" })];
     const failing = (findings: string) => { record("one", { claims: three, said: ["FAILED 1", "PASSED", "PASSED"], findings }); return check(); };
     for (const range of ["CLM-1230-40", "CLM-1230\u201340", "CLM-1230/40", "CLM-1230 to 40", "CLM-1230 up to 1240", "CLM-1230 (to 1240)", "CLM-1230...1240", "CLM-1230 \u2192 1240"]) {
-      expect(failing(`CLM-1230 - blocker - ${range} say this.`), range).toContain("Astra didn't pass");
+      expect(failing(`CLM-1230 - blocker - ${range} say this.`), range).toMatch(BACK);
       expect(failing(`${range} - blocker - Wrong.`), range).toContain("can't be read");
     }
     for (const words of ["14 days isn't in the source.", "10-20 minutes isn't sourced.", "x"]) expect(failing(`CLM-1230 - blocker - ${words}\nCLM-1230 ${"- ".repeat(300)}x`), words).toBe("");
@@ -606,7 +621,7 @@ describe("Astra's roll-64 cases", () => {
 
   it("finds a failed text whose number or words are only spaced or linked differently", () => {
     for (const [kept, failed] of [["Ring Childline <tel:1111> for help today.", "Ring Childline <tel:1111>"], ["Ring 116000 at any time.", "Ring 116 000 at any time."], ["Ring 116 000 at any time.", "Ring 116000 at any time."],
-      ["Call Childline on 08001111 today.", "Call Childline on 0800 1111 today."], ["We'll e-mail you every single week.", "We'll email you every single week."], ["Call 08001111.", "Call 0800 1111"]]) {
+      ["Call Childline on 08001111 today.", "Call Childline on 0800 1111 today."], ["We'll e-mail you every single week.", "We'll email you every single week."], ["Call 08001111.", "Call 0800 1111"], ["Ring 116000 at any time.", "Ring 116 000 at any time\u2026"]]) {
       const one = { wording: kept, approvedBy: "Ben" };
       later(other("Tap Done."), "PASSED");
       expect(passes(one)).toBe("");
@@ -615,6 +630,10 @@ describe("Astra's roll-64 cases", () => {
     }
     later(other("Set up 116 phones now."), "FAILED 1");
     expect(passes({ wording: "Set up 11 phones now.", approvedBy: "Ben" })).toBe("");
+    for (const [kept, failed] of [["It costs £100 a year.", "It costs £10"], ["It costs £1,999 a year.", "999"], ["Tap the menu, then Done.", "Tap the men"]]) {
+      later(other(failed), "FAILED 1");
+      expect(passes({ wording: kept, approvedBy: "Ben" }), kept).toBe("");
+    }
   });
 
   it("never counts the job's writer as a reader, and needs two people on each answer (J01-5)", () => {
@@ -624,6 +643,14 @@ describe("Astra's roll-64 cases", () => {
     record("one", { writer: "Claude reviewer D", said: ["FAILED 1"], at: "2026-12-23T08:10:00Z" });
     record("two", { at: "2026-12-23T10:10:00Z" });
     expect(check()).toContain("neither the writer of the job");
+    for (const file of readdirSync(join(root, "docs/astra/originals")).filter((name) => name.startsWith("two."))) rmSync(join(root, "docs/astra/originals", file));
+    rmSync(join(root, "docs/astra/two.json"));
+    record("one", { writer: "Claude reviewer D" });
+    // The same words, for another page or under another id.
+    for (const held of [claim({ surfaces: ["/guides/windows-pc"] }), claim({ scope: "Plus." }), other(wording)]) {
+      record("one"); record("two", { claims: [held], writer: "Claude reviewer D", at: "2026-12-23T07:10:00Z" });
+      expect(check()).toContain("neither the writer of the job");
+    }
     for (const file of readdirSync(join(root, "docs/astra/originals")).filter((name) => name.startsWith("two."))) rmSync(join(root, "docs/astra/originals", file));
     rmSync(join(root, "docs/astra/two.json"));
     record("one", { writer: "Claude reviewer D" });
@@ -659,17 +686,17 @@ describe("Astra's roll-64 cases", () => {
     put("guide.mdx", three.map((one) => one.wording).join("\n"));
     for (const range of ["CLM-384-001 to 003", "CLM-384-001 up to 003", "`CLM-384-001` to `003`", "CLM-384-001 through to 003", "**CLM-384-001** \u2013 **003**", "CLM-384-001 thru 003", "CLM-384-001, and on as far as 003", "CLM-384-001 \u2026 003", "CLM-384-001 \u2192 003", "CLM-384-001 (to 003)", "CLM-384-001 all the way to 003", "CLM-384-001 to and including 003", "CLM-384-001, 2 and 3", "CLM-384-001 'til 003", "CLM-384-001..003"]) {
       record("one", { claims: three, said: ["FAILED 1", "PASSED", "FAILED 1"], findings: `CLM-384-001 - blocker - Wrong in ${range}.\nCLM-384-003 - blocker - Wrong.` });
-      expect(see(three[1]), range).toContain("didn't pass");
+      expect(see(three[1]), range).toMatch(BACK);
     }
     // The last claim of the range is in another job.
     for (const range of ["001 \u2026 004", "001 \u2192 004", "001 (to 004)", "001 all the way to 004", "001 to claim 004", "001, 2 and 3"]) {
       record("one", { claims: three, said: ["FAILED 1", "PASSED", "PASSED"], findings: `CLM-384-001 - blocker - Wrong. So is CLM-384-${range}.` });
-      for (const one of three.slice(1)) expect(see(one), range).toContain("didn't pass");
+      for (const one of three.slice(1)) expect(see(one), range).toMatch(BACK);
     }
     const plain = [1230, 1231, 1232].map((n, i) => claim({ id: `CLM-${n}`, wording: ["Tap Done.", "Choose Family.", "Close the app."][i], approvedBy: "Ben" }));
     for (const list of ["CLM-1230, 31, 32", "CLM-1230/31/32", "CLM-1230 \u2026 32", "CLM-1230 \u2192 1240"]) {
       record("one", { claims: plain, said: ["FAILED 1", "PASSED", "PASSED"], findings: `CLM-1230 - blocker - Wrong. See ${list}.` });
-      for (const one of plain.slice(1)) expect(see(one), list).toContain("didn't pass");
+      for (const one of plain.slice(1)) expect(see(one), list).toMatch(BACK);
     }
     record("one", { claims: three, said: ["FAILED 1", "PASSED", "PASSED"], findings: "CLM-384-001 - blocker - Unlike CLM-384-001, 999 is right, and it costs \u00a34." });
     expect(see(three[1])).toBe("");

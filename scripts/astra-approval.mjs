@@ -26,16 +26,16 @@
  * THE ANSWER (<name>.answer.md), and nothing else in it. "FAILED 1, 3" says which of the claim's words are wrong:
  *     JOB F01 1a2b3c4d5e6f
  *     VERDICT: FIX FIRST                        CLEAN only when every claim passed; or INCOMPLETE
- *     FINDINGS                                  "none", or paragraphs that each open as shown: one id, a dash, words
- *     CLM-1235 - blocker - ...
+ *     FINDINGS                                  "none", or paragraphs that each open and end as shown
+ *     CLM-1235 - blocker - ...                  one id, a dash, words
+ *     ALSO: CLM-1237, CLM-1240                  every other claim of the job with the same fault, each in full; or "ALSO: none"
  *     RECORD                                    every claim, once, in order
  *     CLM-1234 PASSED
  *     CLM-1235 FAILED 1, 3
  *     CLM-1236 NOT CHECKED
- * If an answer breaks this in any way, every claim in its job counts as failed. A claim isn't passed, whatever RECORD says, when a
- * paragraph in FINDINGS holds the last number of its id anywhere, with its zeros, or when it stands between two claims that
- * the paragraph names, in the job or by number, also when the second is shortened ("CLM-384-001 to 003"). Doubt put any other way
- * ("and those after it") is for the reviewer's "doubts", below.
+ * If an answer breaks this in any way, every claim in its job counts as failed. So does a finding that shortens an id or gives a range
+ * ("CLM-384-001 to 003"). A claim isn't passed, whatever RECORD says, when a finding opens with it, lists it after ALSO, or holds the
+ * last number of its id anywhere, with its zeros. Doubt put any other way ("and those after it") is for the reviewers' "doubts", below.
  *
  * THE RECORD (docs/astra/<name>.json) ties the two together:
  *     { "checker": "Astra", "model": "gpt-6.3-astra", "answeredAt": "2026-12-28T22:10:00Z",
@@ -142,31 +142,19 @@ function sentJob(text) {
 const lastNumber = (id) => /\d+$/.exec(id)[0];
 /** "CLM-1235 - blocker - ...": one id, a dash, and words. */
 const OPENS = /^\s*(CLM-\d+(?:-\d+)?):? [-\u2013\u2014] ?[A-Za-z]/;
-/** Numbers to ring aren't ends of a range, unless a claim of the job is named by one. */
+/** Words that can join an id to the end of a range or list. Every other way of putting it is for the ALSO line and the two reviewers. */
+const JOINS = /^(?:[^\p{L}\p{N}\u00a3$\u20ac]|\b(?:to|and|or|on|up|all|the|way|as|far|right|through|thru|until|till|til|including|inclusive|claims?)\b)*$/iu;
 const RING = new Set(["999", "112", "101", "111", "159", "105"]);
-/**
- * Every claim a paragraph names, as its group and number: "CLM-384-001", "CLM-384-001 all the way to 004", "CLM-1230, 31 and 1240".
- * No list of joining words is kept. A number that soon follows an id belongs to its group, until a dash and a word start to say
- * what is wrong. A shortened one takes its first digits from the id: 31 after 1230 is 1231.
- */
-function claimNumbers(text, items) {
-  const out = [];
-  // "CLM-1230-1240" is two claims when no claim in the job is in a group 1230.
-  const known = (group) => items.some(({ id }) => id.startsWith(`CLM-${group}-`));
-  for (const { 0: all, 1: group, 2: n, index } of text.matchAll(/CLM\W?(?:(\d+)\W)?(\d+)/gi)) {
-    const full = (whole, one) => +(one.length < whole.length ? whole.slice(0, -one.length) + one : one);
-    const add = (one) => out.push([group ?? "", full(n, one)], ...(group && !known(group) ? [["", full(n, one)], ["", full(group, one)]] : []));
-    if (group && !known(group)) out.push(["", +group]);
-    add(n);
-    let rest = text.slice(index + all.length);
-    for (let next; (next = /^(\D{1,30}?)(\d+)/.exec(rest)); rest = rest.slice(next[0].length)) {
-      const [, gap, one] = next;
-      if (/CLM|- ?(?!(?:to|and|or|through|until|up)\b)[a-z]/i.test(gap)) break;
-      if (/[\u00a3$\u20ac]\s*$/.test(gap) || (RING.has(one) && !items.some(({ id }) => lastNumber(id) === one))) continue;
-      add(one);
-    }
-  }
-  return out;
+/** Whether a paragraph shortens an id or gives a range: "CLM-384-001 to 003", "CLM-1230, 31", "CLM-1230 to CLM-1240". Then nobody can be sure which claims it means. */
+function shortens(text, items) {
+  const job = new Set(items.map(({ id }) => id));
+  return [...text.matchAll(/CLM\W?(\d+)(?:\W(\d+))?/gi)].some(({ 0: all, 1: first, 2: second, index }) => {
+    // "CLM-400-051" can be a claim of another job. "CLM-1230-40" and "CLM-1230-1240" can't.
+    if (second && !job.has(`CLM-${first}-${second}`) && (job.has(`CLM-${first}`) || second.length !== 3)) return true;
+    const [, gap, next] = /^(.{0,40}?)(CLM|(?<!\d)\d+)/is.exec(text.slice(index + all.length)) ?? [];
+    if (next === undefined || !JOINS.test(gap)) return false;
+    return next.toUpperCase() === "CLM" ? /\b(?:to|through|thru|until|till|til)\b|[-~\u2026\u2192]|\.\./i.test(gap) : !RING.has(next);
+  });
 }
 /** What the answer says about each claim, in order: { passed, failed: [the words that are wrong] }. Null when it isn't in the layout. */
 function verdicts(answer, { run, code, items }) {
@@ -187,19 +175,18 @@ function verdicts(answer, { run, code, items }) {
     // One claim of this job opens it, and then what is wrong. A range or a list there is refused.
     const opener = OPENS.exec(one)?.[1];
     if (!items.some(({ id }) => id === opener)) return null;
-    // By number alone, so that no way of writing an id, a list or a range hides one. It can take back a pass it needn't, never less.
-    const plain = one.normalize("NFKC").replace(/\p{Cf}/gu, "").replace(/[\p{Pd}\u2212]/gu, "-").replace(/[`"'*_\u2018\u2019\u201c\u201d]/g, "");
+    // It ends with every other claim that the same fault touches, each in full, so nothing has to be read out of the words.
+    const also = /\nALSO: (none|CLM-[\d-]+(?:, CLM-[\d-]+)*)\.?\s*$/.exec(one)?.[1];
+    const more = also === "none" ? [] : also?.split(", ");
+    if (!more?.every((id) => id !== opener && items.some((item) => item.id === id)) || one.split(/^\s*ALSO\b/im).length !== 2) return null;
+    const plain = one.slice(0, one.lastIndexOf("\nALSO:")).normalize("NFKC").replace(/\p{Cf}/gu, "").replace(/[\p{Pd}\u2212]/gu, "-").replace(/[`"'*_\u2018\u2019\u201c\u201d]/g, "");
+    if (shortens(plain, items)) return null;
+    // The words can only add to that: a claim whose number stands in them, or between two numbers of three digits or more.
     const numbers = new Set(plain.match(/\d+/g));
-    const ends = claimNumbers(plain, items);
-    const mine = (id) => { const [, group = "", n] = /^CLM-(?:(\d+)-)?(\d+)$/.exec(id); return [group, +n]; };
-    // A number on its own is an end too, once the paragraph has named its group: "CLM-384-001, and everything as far as 003".
-    const loose = new Set(plain.replace(/CLM\W?\d+(?:\W\d+)?/gi, " ").match(/\d+/g));
-    const at = items.flatMap(({ id }, i) => { const [group, n] = mine(id); return ends.some((one) => one[0] === group && one[1] === n) || (group ? ends.some((one) => one[0] === group) && loose.has(lastNumber(id)) : numbers.has(lastNumber(id))) ? [i] : []; });
     const spans = [...plain.replace(/CLM\W?\d+(?:\W\d+)?/gi, " ").matchAll(/(?<!\d)(\d{3,})\s*(?:-|to|through|until)\s*(\d{3,})/gi)].map(([, from, to]) => [+from, +to]);
     for (const [i, { id }] of items.entries()) {
-      const [group, n] = mine(id);
-      const near = ends.filter((one) => one[0] === group).map((one) => one[1]);
-      if (numbers.has(lastNumber(id)) || (i >= Math.min(...at) && i <= Math.max(...at)) || (n >= Math.min(...near) && n <= Math.max(...near)) || spans.some(([from, to]) => n >= from && n <= to)) named.add(i);
+      const last = lastNumber(id);
+      if (id === opener || more.includes(id) || numbers.has(last) || spans.some(([from, to]) => +last >= from && +last <= to)) named.add(i);
     }
   }
   // Every claim that failed has its finding, so a reader can tell what is wrong.
@@ -292,8 +279,9 @@ function readerProblem(claim, marks, writers) {
 /* The same words in another claim. */
 
 const GAP = "\u0000";
+const GAPS = /\u2026|\.{3}|\[[^[\]]*\]|\$?\{[^{}]*\}/g;
 /** Words, numbers and money signs. A gap that a page fills in is kept as a gap. */
-const gapped = remember((text) => plainly(text).replace(/\u2026|\.{3}|\[[^[\]]*\]|\$?\{[^{}]*\}/g, ` ${GAP} `).toLowerCase().replace(/(?<=\d),(?=\d{3}(?!\d))/g, "").replace(/(?<=\p{L})['\u2018\u2019](?=\p{L})/gu, "")
+const gapped = remember((text) => plainly(text).replace(GAPS, ` ${GAP} `).toLowerCase().replace(/(?<=\d),(?=\d{3}(?!\d))/g, "").replace(/(?<=\p{L})['\u2018\u2019](?=\p{L})/gu, "")
   .match(/\d+(?:\.\d+)*|\p{L}+|[\u00a3$\u20ac%]|\u0000/gu) ?? []);
 /** The same text twice when it has brackets: once with a gap there, and once with the words inside them. */
 const tokens = remember((text) => (/\[/.test(plainly(text)) ? [gapped(text), gapped(plainly(text).replace(/[[\]]/g, " "))] : [gapped(text)]));
@@ -319,9 +307,26 @@ function fits(short, long, at, { whole, least }) {
   }
   return false;
 }
-/** Letters and digits alone, so that "116 000" is 116000 and "e-mail" is email. Null when a text is too short to tell, or has a gap. */
-const squeeze = (text) => plainly(text).toLowerCase().replace(/(?<=\d)\.(?=\d{1,2}(?!\d))|[^\p{L}\p{N}]+/gu, (one) => (one === "." ? one : ""));
-const squeezed = (text) => { const words = gapped(text); return !words.includes(GAP) && (words.length > 2 || /\d{3}/.test(squeeze(text))) ? squeeze(text) : null; };
+/** Words and whole numbers, with nothing between them, so that "116 000" is 116000 and "e-mail" is email. A decimal keeps its point. */
+const joined = (text) => (plainly(text).toLowerCase().replace(GAPS, ` ${GAP} `).match(/\d+(?:[.,]\d+)*|\p{L}+|\u0000/gu) ?? []).map((one) => one.replace(/,/g, "")).map((one) => (/^\d+\.\d{1,2}$/.test(one) ? one : one.replace(/\./g, "")));
+/** A failed text to look for like that, or null when it is too short to tell or has a gap inside it. */
+function squeezed(text) {
+  const own = joined(text);
+  while (own[0] === GAP) own.shift();
+  while (own.at(-1) === GAP) own.pop();
+  return !own.includes(GAP) && (own.length > 2 || /\d{3}/.test(own.join(""))) ? own.join("") : null;
+}
+/** Whether it stands in a claim's words from the start of one word or number to the end of another. */
+function standsIn(tight, { text, edges }) {
+  for (let at = text.indexOf(tight); at >= 0; at = text.indexOf(tight, at + 1)) if (edges.has(at) && edges.has(at + tight.length)) return true;
+  return false;
+}
+function edged(words) {
+  const edges = new Set([0]);
+  let text = "";
+  for (const one of words) { text += one; edges.add(text.length); }
+  return { text, edges };
+}
 /** A list's different words and how many gaps it has, worked out once for each list. */
 const lists = new WeakMap();
 const counted = (all) => { if (!lists.has(all)) lists.set(all, { words: new Set(all), gaps: all.filter((one) => one === GAP).length }); return lists.get(all); };
@@ -471,7 +476,9 @@ export function astraProblems(claim, { root, today, files = new Map(), before = 
   const sentToBen = said.find((one) => one.mark === "Ben" && !said.some((later) => later.by === one.by && later.at > one.at && later.mark !== "Ben" && later.block === blockCode(claim)));
   const block = claimBlock(claim);
   const about = items.filter(({ id }) => id === claim.id);
-  const writers = new Set(about.filter((one) => one.block === block).map(({ writer }) => writer));
+  // Whoever wrote a job that held these words, for any page, scope or id.
+  const texts = JSON.stringify(claimText(claim));
+  const writers = new Set(items.filter(({ words }) => JSON.stringify(words) === texts).map(({ writer }) => writer));
   const why = benReads(claim) ?? (sentToBen ? `${sentToBen.by} marked it for Ben` : null);
   if (byAstra) {
     const reader = why ? `Ben must read this one: ${why}` : readerProblem(claim, marks, writers);
@@ -503,11 +510,11 @@ export function astraProblems(claim, { root, today, files = new Map(), before = 
   // With nothing taken out. A failed text that has no words, such as <tel:1111>, is looked for anywhere (roll-64 J01-3).
   const own = new Set(says(claim).map(clean));
   const written = [...own].join(" ");
-  const run = says(claim).map(squeeze).join("");
+  const run = edged(says(claim).flatMap(joined));
   for (const { item, text, raw, wordless, squeezed: tight, forms, runs: theirs } of faults) {
     // Its own failure in a safety job is cleared by its own later pass for safety.
     if (passedAt > item.at || (item.id === claim.id && passedFor[item.role] > item.at)) continue;
-    if (own.has(raw) || (wordless && raw && written.includes(raw)) || (tight && run.includes(tight)) || forms.some((words) => all.some((one) => holds(whole, one, words)))) problems.push(`it holds words that Astra failed in ${item.name}, and no later answer passes it: "${text}"`);
+    if (own.has(raw) || (wordless && raw && written.includes(raw)) || (tight && standsIn(tight, run)) || forms.some((words) => all.some((one) => holds(whole, one, words)))) problems.push(`it holds words that Astra failed in ${item.name}, and no later answer passes it: "${text}"`);
     else if (theirs.some((run) => mine.has(run)) && !clear.has(`${claim.id} ${blockCode(claim)} ${item.name}`)) problems.push(`it shares six words with a text that Astra failed in ${item.name}. It needs a later pass, or a named reviewer in ${DIR}/shared/: "${text}"`);
   }
   return [...new Set(problems)];
@@ -537,7 +544,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   } else console.log("✓ No Astra record was edited or removed.");
   const stray = strayMarks(join(dirname(fileURLToPath(import.meta.url)), ".."), base);
   if (stray.length) {
-    console.error(`These new marks name a claim that isn't in the register, or carry a code that isn't its own now:\n${stray.map((one) => `  ✖ ${one}`).join("\n")}`);
+    console.error(`These new marks name a claim that isn't in the register, or carry a code that isn't its own now. Add that reader's new mark, and never drop a \"Ben\":\n${stray.map((one) => `  ✖ ${one}`).join("\n")}`);
     process.exitCode = 1;
   }
 }
