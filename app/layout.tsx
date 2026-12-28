@@ -56,9 +56,12 @@ export default function RootLayout({
             Android has no -apple-system-body: the app turns the WebView's own text zoom off and sets --kw-type-
             scale from the phone's font scale before the page runs (mobile/android TextSize.java). A value the app
             has set is kept: this never measures over it. The web never runs this. */}
-        {/* Older Android WebViews inject the native guard only after load. Apply the buy CSS before first paint. */}
+        {/* Older Android WebViews inject the native guard only after load. Apply the buy CSS before first paint. In the
+            apps the page also covers the safe areas, so store-app.css's env(safe-area-inset-*) padding keeps it clear of
+            the status bar (dry run 28 Dec); browsers keep the viewport they have. Next renders the viewport tag again on
+            hydration, as a new, later tag, and the last one wins, so every viewport tag the page gets covers them. */}
         <script dangerouslySetInnerHTML={{ __html:
-          `if(navigator.userAgent.includes(${JSON.stringify(STORE_APP_MARKER)})){const root=document.documentElement;root.classList.add("kw-store-app");if(root.setAttribute)root.setAttribute("data-app","1");
+          `if(navigator.userAgent.includes(${JSON.stringify(STORE_APP_MARKER)})){const root=document.documentElement;root.classList.add("kw-store-app");if(root.setAttribute)root.setAttribute("data-app","1");if(document.querySelectorAll){const fit=function(view){if(view.name==="viewport"&&!/viewport-fit/.test(view.content))view.setAttribute("content",view.content+", viewport-fit=cover")};document.querySelectorAll('meta[name="viewport"]').forEach(fit);if(typeof MutationObserver!=="undefined")new MutationObserver(function(changes){changes.forEach(function(change){change.addedNodes.forEach(fit)})}).observe(document.head,{childList:true})}
 if(typeof CSS!=="undefined"&&CSS.supports&&CSS.supports("font","-apple-system-body")&&!root.style.getPropertyValue("--kw-type-scale")){const size=function(){const probe=document.createElement("span");probe.style.font="-apple-system-body";probe.style.position="absolute";probe.style.visibility="hidden";root.appendChild(probe);
 const scale=parseFloat(getComputedStyle(probe).fontSize)/17;probe.remove();if(scale>0)root.style.setProperty("--kw-type-scale",String(Math.round(scale*1000)/1000))};
 size();addEventListener("pageshow",size);document.addEventListener("visibilitychange",size)}}`
