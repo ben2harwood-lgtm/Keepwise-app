@@ -213,6 +213,14 @@
     },
     "helpRoutes": [
       {
+        "id": "scam-happening-now",
+        "url": "https://www.reportfraud.police.uk/reporting-a-fraud/",
+        "locale": "en-GB",
+        "checkedDate": "2026-12-26",
+        "conditions": "In an emergency, call 999 now. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. In England, Wales or Northern Ireland, if the scam is still happening and it isn’t an emergency, call the police on 101. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
+        "free": true
+      },
+      {
         "id": "SRC-04-GMAIL",
         "url": "https://support.google.com/mail/answer/8253?hl=en",
         "locale": "en-GB",
@@ -249,7 +257,7 @@
         "url": "https://www.reportfraud.police.uk/reporting-a-fraud/",
         "locale": "en-GB",
         "checkedDate": "2026-11-27",
-        "conditions": "Report fraud online in England and Wales, after you’ve contacted your bank or payment provider. You can use it in Northern Ireland too. But there, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss.",
+        "conditions": "For fraud in England, Wales or Northern Ireland that isn’t happening now, contact Report Fraud online or on 0300 123 2040. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss.",
         "free": true
       },
       {
@@ -286,7 +294,7 @@
     },
     {
       "id": "routes-check",
-      "instruction": "Practise with a made-up story. A text asks for a fee, and a later message asks for payment details. Where would you start, instead of replying? If payment details have already gone, the bank comes first. Then report it. In England, Wales and Northern Ireland, use Report Fraud on 0300 123 2040. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss. In Scotland, call Police Scotland on 101.",
+      "instruction": "Practise with a made-up story. A text asks for a fee, and a later message asks for payment details. Where would you start, instead of replying? In an emergency, call 999 now. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. Otherwise, if payment details have already gone, the bank comes first. Then report it. In England, Wales or Northern Ireland, if the scam is still happening and it isn’t an emergency, call the police on 101. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101. For other fraud in England, Wales or Northern Ireland, use Report Fraud on 0300 123 2040. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss. In Scotland, for a scam that isn’t happening now, call Police Scotland on 101.",
       "alternative": "Point to a line, say it aloud or think it through."
     },
     {
@@ -301,7 +309,7 @@
     }
   ],
   "expectedOutput": "At least one way to get help that you can find yourself, and a time to check it again. A plan for yourself. Sharing it is up to you.",
-  "safeStop": "Has this really happened to you? Stop here. If you’re afraid of someone who may be watching your accounts or controlling your device, open the help at the top of this page first. Otherwise, if someone is controlling your device from somewhere else, disconnect it from the internet and use another device you trust. If money or bank details may be at risk, call your bank now, using the number on your card. If someone may be in your account, use the provider’s official recovery page. This is practice, so don’t try a test payment, sign-in or report.",
+  "safeStop": "Has this really happened? Stop here. In an emergency, call 999 now. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. If you’re afraid of someone who may be watching your accounts or controlling your device, open the help at the top of this page first. Otherwise, if someone is controlling your device remotely, disconnect it from the internet and use another device you trust. If a scammer rang your landline, first open “Already paid, shared bank details or a code, or let someone into your device?” at the top of this page. If money or bank details may be at risk, call your bank now, on the number on your card. Then report it, even if the scam is still happening. “Official help and guides” below says where. If someone may be in your account, use its official recovery page. This is practice, so don’t try a test payment, sign-in or report.",
   "evidence": "adult-confirmed",
   "checkId": null,
   "privacyBoundary": "Leave out bank details, passwords, codes, messages, names and numbers. Someone else may find a note or a bookmark, so only keep one if that’s all right for you. KeepWise doesn’t save what you do in a mission."

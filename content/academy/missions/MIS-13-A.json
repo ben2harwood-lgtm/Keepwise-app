@@ -161,12 +161,12 @@
     },
     {
       "id": "step-3",
-      "instruction": "Decide what to do about comments. If comments are available, you can turn them off or choose ‘Hold all’. When you do this for real, check whether anyone is already on your approved users list, because their comments can appear automatically. If nobody has time to check comments, keep them off. If a channel pretends to be yours, you can report it to YouTube. The link is at the end of this page.",
+      "instruction": "Decide what to do about comments. If comments are available, you can turn them off or choose ‘Hold all’. When you do this for real, check whether anyone is already on your approved users list, because their comments can appear automatically. Choose who checks and answers comments, and who takes over when they’re busy. If nobody can, keep comments off. If a channel pretends to be yours, you can report it to YouTube. The link is at the end of this page.",
       "alternative": "Keep the project offline, so there are no comments to check. For a copycat channel, the answer is ‘Report it to YouTube’."
     },
     {
       "id": "step-4",
-      "instruction": "Look back at your note. Does it say who the video is for, who can watch, what you left out and what happens with comments? If you’re still not sure who could see it, write ‘Stays offline for now’.",
+      "instruction": "Look back at your note. Does it say who the video is for, who can watch, what you left out, and who checks comments, or that they’re off? If you’re still not sure who could see it, write ‘Stays offline for now’.",
       "alternative": "Say, point to or think of four things: who it’s for, who can watch, what you left out, and what you’d do about comments or a copycat."
     },
     {

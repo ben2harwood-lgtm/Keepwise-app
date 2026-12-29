@@ -176,7 +176,7 @@
       "prompt": "We still can’t tell about the location",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "The sign is gone from the copy, but the file could still give away the place. So this photo stays private. You can tell people about the boat instead. Your plan: Before I share a photo, I look for clues in the picture and in its saved details. If I can’t tell whether they give away a place, I don’t send it. If I have already sent one and I’m worried, I tell an adult I trust now. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
+      "feedback": "The sign is gone from the copy, but the file could still give away the place. So this photo stays private. You can tell people about the boat instead. Your plan: Before I share a photo, I look for clues in the picture and in its saved details. If I can’t tell whether they give away a place, I don’t send it. If I have already sent one and I’m worried, I tell an adult I trust now. You can keep your practice answer private. If something real worries you, tell an adult you trust. Try it again on a new made-up example next time.",
       "assetIds": []
     },
     {
@@ -184,7 +184,7 @@
       "prompt": "You kept the photo private",
       "choices": [],
       "outcome": "completed",
-      "feedback": "A sign or a saved location could give away the place. Checking helps, but it can’t prove a photo gives nothing away. Not sharing is always fine. Your plan: Before I share a photo, I look for clues in the picture and in its saved details. If I can’t tell whether they give away a place, I don’t send it. If I have already sent one and I’m worried, I tell an adult I trust now. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
+      "feedback": "A sign or a saved location could give away the place. Checking helps, but it can’t prove a photo gives nothing away. Not sharing is always fine. Your plan: Before I share a photo, I look for clues in the picture and in its saved details. If I can’t tell whether they give away a place, I don’t send it. If I have already sent one and I’m worried, I tell an adult I trust now. You can keep your practice answer private. If something real worries you, tell an adult you trust. Try it again on a new made-up example next time.",
       "assetIds": []
     }
   ],

@@ -55,6 +55,21 @@ describe("opening the academy a page at a time", () => {
     expect(TRACKS[0].activities.length).toBeGreaterThan(1);
   });
 
+  it("deals Look closer cards from open lessons only", async () => {
+    const { cardTracks, CARDS } = await import("../../lib/academy/look-closer");
+    expect(cardTracks()).toEqual([]);
+    const card = CARDS.find(({ track }) => track === "13-14")!;
+    vi.doMock("../../lib/academy/open.mjs", async (original) => {
+      const real = await original<typeof import("../../lib/academy/open.mjs")>();
+      const list = [`/library/academy/${card.track}/${card.activity}`];
+      return { ...real, ACADEMY_OPEN: list, academyOpens: (path: string) => real.academyOpens(path, list) };
+    });
+    vi.resetModules();
+    const opened = (await import("../../lib/academy/look-closer")).cardTracks();
+    expect(opened.map(({ id }) => id)).toEqual([card.track]);
+    expect(new Set(opened[0].cards.map(({ activity }) => activity))).toEqual(new Set([card.activity]));
+  });
+
   it("lets a listed longer session through the middleware, and keeps every other one a 404", async () => {
     vi.doMock("../../lib/academy/open.mjs", async (original) => {
       const real = await original<typeof import("../../lib/academy/open.mjs")>();

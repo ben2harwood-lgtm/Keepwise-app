@@ -90,7 +90,7 @@ export const TEENS: AdvancedTrack = {
   }, {
     id: "who-sees-where-you-are", title: "Who sees where you are", minutes: 9, claim: "CLM-1612",
     aim: "After this, you can say no to sharing your location. If you do want to share it, you can check who sees it, what it’s for and when it stops.",
-    summary: "Some apps can show other people where you are. You can keep that off. If you want to share it, choose who sees it and when it stops.",
+    summary: "Some apps can show other people where you are. You can say no to sharing. If you can’t control the setting, or changing it could put you at risk, ask a trusted adult for help first. If you want to share, choose who sees it and when it stops.",
     scene: { title: "The running app", lead: "You’ve started using a running app. It draws each run on a map, and all 63 of your followers can see it. Most of your runs start at your front door. You like the app. What do you change first?", options: [
       hmm("Swap your real name for a nickname, so the map isn’t linked to you", "A nickname hides your name. It doesn’t hide the route, or where your runs start. What could you change about the map?"),
       no("Nothing. They chose to follow you, so you must know them", "Following you doesn’t mean you know them. Even someone you know could pass the map on. It can show them where you live. What could you stop sharing?"),
@@ -105,8 +105,8 @@ export const TEENS: AdvancedTrack = {
       no("Turn it on, to show you’ve got nothing to hide", "Trust and a map are two different things. You can like someone and still say no. If you’ve already turned it on and it worries you, talk to an adult you trust before you change it. What would you say if you weren’t worried about their reply?"),
       ok("Say no, don’t reply, or talk to someone you trust first", "Yes. Any of those is right. You don’t owe anyone your location or a check-in. If this worries or scares you, tell an adult you trust now. You don’t have to wait for it to happen again."),
       hmm("Share it for one evening, so that they don’t get upset with you", "One evening can feel like a fair deal. Sharing so that someone won’t be upset isn’t a free choice. If this worries you, tell an adult you trust now. What would you like to do?"),
-    ] }, { kind: "genuine", title: "A day in the city", lead: "You, two friends and your older cousin are off to a big outdoor music day. The adults at home know the plan. Your cousin says, “Let’s share locations until ten tonight, so we don’t lose each other.” What do you do?", options: [
-      ok("Pick a place to meet, or share until ten if you all want to", "Yes. Either is fine. A meeting place works without sharing anything, even with a flat battery. If you all choose to share, you know who sees it, what it’s for and when it stops."),
+    ] }, { kind: "genuine", title: "A day in the city", lead: "You, two friends and your older cousin are off to a big outdoor music day. The adults at home know the plan. You and an adult you trust have agreed that your cousin and your two friends could see where you are today. Your cousin says, “Let’s share locations until ten tonight, so we don’t lose each other.” What do you do?", options: [
+      ok("Pick a place to meet, or share until ten if you all want to", "Yes. Either is fine. A meeting place works without sharing anything, even with a flat battery. If you all choose to share, you know who sees it, what it’s for and when it stops. At ten, check that it really has stopped."),
       hmm("Share it, because your cousin asked you to", "Your cousin has a good reason. That’s still not the same as you wanting to, and you can say no to family. What would you choose if nobody had asked?"),
       no("Share it and leave it running for next time you all go out", "You’ve got who and what for. An open end is easy to forget about. What’s the third question?"),
     ] }],
@@ -174,27 +174,27 @@ export const TEENS: AdvancedTrack = {
       hmm("Leave the message where it is, carry on playing together as normal, and just hope Fen forgets about asking", "You don’t owe Fen an answer. Carrying on as normal leaves you dealing with this alone, though. Which adult could you show the message to today?"),
       ok("Don’t share your number or switch apps. Pause the chat and tell a trusted adult before replying", "Yes. When someone you’ve only met in a game asks for your number or to move to another app, it’s a warning sign, even if they’ve been friendly. You’ve done nothing wrong. Your adult can help you save the message, then block and report Fen in the game."),
     ] }, { kind: "genuine", title: "Is it Jaya?", lead: "A friend request comes from “MangoToast”: “It’s Jaya from orchestra! New account.” You see Jaya at rehearsal on Thursday. What do you do?", options: [
-      ok("Ask Jaya on Thursday, and accept if it’s hers", "Yes. A quick check with the real person, and then you can say yes."),
+      ok("Leave it, or ask Jaya on Thursday", "Yes. You don’t have to accept, and you don’t have to say why. If you’d like to connect, a quick check with the real Jaya comes first."),
       no("Accept it now. Only Jaya would know about orchestra", "It could well be her. Other people know you’re both in the orchestra too. Where will you see her next?"),
-      hmm("Ignore it, as you can’t be sure who it is", "Nothing goes wrong if you wait. If it is Jaya, she might feel left out. How could you find out this week?"),
+      hmm("Message MangoToast and ask who else is in the orchestra", "That slows things down. Someone else might know the answer too. How could you ask Jaya herself?"),
     ] }],
-    say: { prompt: "Teenager, tell your parent why you’d say yes to Jaya but keep your club from Fen. Then finish: “If an online friend asks where I’ll be, then I ...” Parent: just listen, then ask “what would you say, word for word?”", example: ["Example: “If an online friend asks where I’ll be, then I say I keep that private. If they ask again, or want to move to another app, I stop and tell an adult.”"] },
+    say: { prompt: "Say it, write it or think it: why might someone say yes to Jaya, but keep their club from Fen? Then finish: “If an online friend asks where I’ll be, then I ...” Trusted adult: just listen, then ask “what would you say, word for word?” Answers can be made up, and anyone can pass.", example: ["Example: “If an online friend asks where I’ll be, then I say I keep that private. If they ask again, or want to move to another app, I stop and tell an adult.”"] },
     recall: "Without scrolling up, name three details that show someone where to find you.",
     back: "Come back in a week and try your “I keep that private” line again, in your own words. Your practice answers aren’t saved.",
     action: { title: "Agree what stays private", steps: [
       "Pick a day this week. Together, list the details you keep back from people you only know online: school, address, where you’ll be.",
-      "Teenager: say who you’d tell if something online felt off.",
-      "Parent: say how you’ll react calmly if they do tell you.",
+      "Teenager: think of a trusted adult you’d tell if something online felt off. You can make one up, or pass.",
+      "Trusted adult: say how you’ll stay calm if a teenager tells you something.",
       "Know where to get help. If a child is in danger now, call 999. If you’re worried someone is grooming or sexually abusing a child online, report it to CEOP at ceop.police.uk. For bullying, tell an adult you trust and report it in the game or app. For advice, adults can call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm. Anyone under 19 can call Childline free on 0800 1111.",
       "Say it as an if-then: “If someone online asks where to find me, then I say I keep that private. If they ask again, or want to move to another app, I stop and tell an adult.”",
     ] },
-    talk: ["How can you tell when an online friend is who they say they are?", "What would make it easier to tell a parent?"],
+    talk: ["How can you tell when an online friend is who they say they are?", "What would make it easier to tell a trusted adult?"],
     facilitator: "Adult: don’t run online friends down. Try “what do you like about playing with them?” Stop if your teenager tells you about something real, and say “thank you for telling me, I’m listening”. Leave the rest of the session for another day.",
   }, {
     id: "spending-in-apps", title: "Spending in apps and games", minutes: 9, claim: "CLM-1615",
     aim: "After this, you can work out what something in a game would really cost you, check it against a plan, and let it go if you want to.",
     summary: "Some games and apps make it quick to spend. Agree a spending plan before the next offer appears.",
-    scene: { title: "The storm chest", lead: "A chest costs 900 gems. You have 250. Gems come in packs of 500, at four pounds a pack. A clock says the chest goes in eight minutes. Your plan says up to six pounds this month. What do you do?", options: [
+    scene: { title: "The storm chest", lead: "A chest costs 900 gems. You have 250. Gems come in packs of 500, at four pounds a pack. A clock says the chest goes in eight minutes. Your plan says up to six pounds this month, and you’ve spent nothing yet. What do you do?", options: [
       ok("Let it go, or work out the total in pounds and check the plan", "Yes. You can always let it go. You need 650 more gems. That’s two packs, so eight pounds. It’s over the six in your plan, so this one goes."),
       no("Buy two packs quickly, before the clock runs out and it’s gone", "The clock makes it hard to think. If you’ve already paid more than you meant to, stop there and tell an adult you trust now. What do two packs cost, and what does the plan say?"),
       hmm("Buy one pack now, and get the other one later", "One pack fits the plan. It only takes you to 750 gems, so you’d have paid and still have no chest. What’s the full cost?"),

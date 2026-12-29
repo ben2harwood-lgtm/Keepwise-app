@@ -169,7 +169,7 @@
       "prompt": "You decided to wait",
       "choices": [],
       "outcome": "completed",
-      "feedback": "The pass costs £6 today and £6 every month after that. Before anyone agrees, check how to cancel. Nothing was bought in this story. Your plan: If a checkout says ‘renews’, I check the next price, when it’s due and how to cancel. If someone else looks after buying, I ask them before I tap, even if it’s my own money. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
+      "feedback": "The pass costs £6 today and £6 every month after that. Before anyone agrees, check how to cancel. Nothing was bought in this story. Your plan: If a checkout says ‘renews’, I check the next price, when it’s due and how to cancel. If someone else looks after buying, I ask them before I tap, even if it’s my own money. You can keep your practice answer private. If something real worries you, tell an adult you trust. Try it again on a new made-up example next time.",
       "assetIds": []
     },
     {
@@ -177,7 +177,7 @@
       "prompt": "You don’t have to buy it",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "Nothing was bought in this story. Waiting is fine, and so is not buying. You still don’t know which store takes the payment. Already agreed for real? Look at the receipt with the person who pays, and cancel through the store that charged them. Your plan: If a checkout says ‘renews’, I check the next price, when it’s due and how to cancel. If someone else looks after buying, I ask them before I tap, even if it’s my own money. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
+      "feedback": "Nothing was bought in this story. Waiting is fine, and so is not buying. You still don’t know which store takes the payment. Already agreed for real? Look at the receipt with the person who pays, and cancel through the store that charged them. Your plan: If a checkout says ‘renews’, I check the next price, when it’s due and how to cancel. If someone else looks after buying, I ask them before I tap, even if it’s my own money. You can keep your practice answer private. If something real worries you, tell an adult you trust. Try it again on a new made-up example next time.",
       "assetIds": []
     }
   ],

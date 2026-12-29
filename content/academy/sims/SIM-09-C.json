@@ -170,7 +170,7 @@
       "prompt": "You thought about what you saw",
       "choices": [],
       "outcome": "completed",
-      "feedback": "A clip shows a moment that someone picked. You can choose what you watch. Your plan: If a post makes me feel bad about myself, I can stop and take a break. It shows one chosen moment. If I feel low, I can talk to an adult I trust, any time. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
+      "feedback": "A clip shows a moment that someone picked. You can choose what you watch. Your plan: If a post makes me feel bad about myself, I can stop and take a break. It shows one chosen moment. If I feel low, I can talk to an adult I trust, any time. You can keep your practice answer private. If something real worries you, tell an adult you trust. Try it again on a new made-up example next time.",
       "assetIds": []
     },
     {
@@ -178,7 +178,7 @@
       "prompt": "We still don’t know",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "The other post might be an ad, or it might not. You don’t have to find out. It’s fine to take a break. Your plan: If a post makes me feel bad about myself, I can stop and take a break. It shows one chosen moment. If I feel low, I can talk to an adult I trust, any time. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
+      "feedback": "The other post might be an ad, or it might not. You don’t have to find out. It’s fine to take a break. Your plan: If a post makes me feel bad about myself, I can stop and take a break. It shows one chosen moment. If I feel low, I can talk to an adult I trust, any time. You can keep your practice answer private. If something real worries you, tell an adult you trust. Try it again on a new made-up example next time.",
       "assetIds": []
     }
   ],

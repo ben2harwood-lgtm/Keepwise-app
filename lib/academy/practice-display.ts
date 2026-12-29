@@ -69,7 +69,7 @@ export const DISPLAY: Readonly<Record<string, Display>> = {
   "MIS-16-A": line("photos", "Make a clean copy to share", "Draw a made-up picture, then make a second one without the private part."),
   "MIS-16-B": line("photos", "Choose who can open it", "Make a card for a made-up album or worksheet, and plan one thing to check."),
   "MIS-17-A": line("money", "Work out the real price", "Add up a made-up purchase and see what is still unknown."),
-  "MIS-17-B": line("money", "Set a date to check a free trial", "See who bills you, and what to find out before the trial ends."),
+  "MIS-17-B": line("money", "Plan when to check a free trial", "See who bills you, and what to find out before the trial ends."),
   "MIS-18-A": line("helping", "Practise handing over a shared device", "Walk through what the next person would see."),
   "MIS-18-B": line("helping", "Plan a first try on their own", "Agree one task, the help they want and when to look again."),
 };

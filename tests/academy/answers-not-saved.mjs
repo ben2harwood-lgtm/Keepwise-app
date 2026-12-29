@@ -39,7 +39,7 @@ const { outputFiles } = await build({
       ...[${stories.map((_, i) => `story${i}`).join(", ")}].filter((story) => prepareSimulation(story)).map((story) => ({
         name: story.content.id, kind: "story", start: story.startNodeId, nodes: story.nodes,
         view: <SimulationPlayer options={[{ label: "", simulation: story, together: true }]} /> })),
-      ...cardTracks().map((t) => ({ name: "look-closer-" + t.id, kind: "cards", age: t.name, view: <LookCloser tracks={cardTracks()} /> })),
+      ...cardTracks(TRACKS).map((t) => ({ name: "look-closer-" + t.id, kind: "cards", age: t.name, view: <LookCloser tracks={cardTracks(TRACKS)} /> })),
     ];
     let mounted;
     window.show = (i) => {

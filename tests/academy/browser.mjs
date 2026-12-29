@@ -32,7 +32,7 @@ const { outputFiles } = await build({
     const { track, activity } = findActivity("11-12", "free-skins");
     const route = activityRoute(track, activity);
     createRoot(document.querySelector("#app")).render(<div className={styles.stack}>
-      <AcademyStatus baseSchema={baseSchema} tracks={TRACKS.map(trackSummary)} />
+      <AcademyStatus baseSchema={baseSchema} tracks={location.hash === "#closed" ? [] : TRACKS.map(trackSummary)} />
       <p className={styles.lede}>{activity.summary}</p>
       <SessionData id="activity-data" routes={[route]} />
       <SessionPlayer sessionId="academy-11-12-free-skins" routes={summaries([route])} paperHref="#on-paper" dataId="activity-data" />
@@ -120,6 +120,16 @@ try {
     await page.getByText("Academy progress cleared from this browser.").waitFor();
     assert.deepEqual(Object.keys(JSON.parse(await page.evaluate(() => localStorage.getItem("member:slices:v2")))), ["household-map"]);
     await axe("after");
+    // With its lesson and age closed again, a saved mark can still be cleared.
+    await page.getByRole("button", { name: "Mark this activity done" }).click();
+    await stored(true);
+    await page.goto(`${origin}/#closed`);
+    await page.reload();
+    await page.getByRole("button", { name: "Clear academy progress" }).click();
+    assert.equal(await page.getByText(/^Done so far/).count(), 0);
+    await page.getByRole("button", { name: "Yes, clear all academy progress" }).click();
+    await page.getByText("Academy progress cleared from this browser.").waitFor();
+    await stored(false);
 
     assert.deepEqual(outside, []);
     assert.deepEqual(errors, []);

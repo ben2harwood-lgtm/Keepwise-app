@@ -19,7 +19,9 @@ export const metadata = { title: "Look closer" };
  */
 export default async function LookCloserPage() {
   await requireLibraryAccess();
-  if (!approved("w3-look-closer")) notFound();
+  // Only cards from lessons that are open now reach the browser. With none open there is nothing to play.
+  const tracks = cardTracks();
+  if (!approved("w3-look-closer") || !tracks.length) notFound();
   return <MemberFrame title="Look closer">
     <div className={academy.stack}>
       <div className={styles.intro}>
@@ -31,7 +33,7 @@ export default async function LookCloserPage() {
         </div>
       </div>
       <HelpFirst />
-      <LookCloser tracks={cardTracks()} />
+      <LookCloser tracks={tracks} />
       <p className={styles.small}>Every card is made up. Answers stay on this screen and are not saved or sent.</p>
       <SomethingReal />
     </div>

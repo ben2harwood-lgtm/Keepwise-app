@@ -132,11 +132,19 @@
     },
     "helpRoutes": [
       {
+        "id": "scam-happening-now",
+        "url": "https://www.reportfraud.police.uk/reporting-a-fraud/",
+        "locale": "en-GB",
+        "checkedDate": "2026-12-26",
+        "conditions": "In an emergency, call 999 now. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. In England, Wales or Northern Ireland, if the scam is still happening and it isn’t an emergency, call the police on 101. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
+        "free": true
+      },
+      {
         "id": "bank-provider",
         "url": "https://stopthinkfraud.campaign.gov.uk/reporting-fraud/",
         "locale": "en-GB",
         "checkedDate": "2026-11-27",
-        "conditions": "Money or account details at risk? Contact your bank or payment provider now, using its own app or the number on your card.",
+        "conditions": "Money or account details at risk? Contact your bank or payment provider now, using its own app or the number on your card. If the scam caller rang your landline, use a different phone line if you can. If you can’t, open “Already paid, shared bank details or a code, or let someone into your device?” near the top of this page first.",
         "free": true
       },
       {
@@ -152,7 +160,7 @@
         "url": "https://www.reportfraud.police.uk/reporting-a-fraud/",
         "locale": "en-GB",
         "checkedDate": "2026-12-26",
-        "conditions": "For fraud in England, Wales or Northern Ireland, contact Report Fraud online or on 0300 123 2040. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss.",
+        "conditions": "For fraud in England, Wales or Northern Ireland that isn’t happening now, contact Report Fraud online or on 0300 123 2040. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss.",
         "free": true
       },
       {
@@ -160,7 +168,7 @@
         "url": "https://www.mygov.scot/online-safety/report-online-crime-to-police",
         "locale": "en-GB",
         "checkedDate": "2026-11-27",
-        "conditions": "For a Scottish non-emergency fraud report, call Police Scotland on 101.",
+        "conditions": "In Scotland, if the scam isn’t happening now and it isn’t an emergency, call Police Scotland on 101.",
         "free": true
       }
     ]
@@ -174,7 +182,7 @@
         {
           "id": "fee",
           "text": "Pay the release fee",
-          "feedback": "Don't pay a fee to get your money back. End the call, then contact your bank or the company you paid through, using details you find yourself. If you've really paid, call your bank now on the number on your card.",
+          "feedback": "Don't pay a fee to get your money back. End the call, then contact your bank or the company you paid through, using details you find yourself. If you've really paid, call your bank now on the number on your card. If the scam caller rang your landline, use a different phone line if you can. If you can’t, open “Already paid, shared bank details or a code, or let someone into your device?” near the top of this page first.",
           "nextNodeId": "reroute",
           "rationale": "The promise and knowledge of a transaction do not establish the caller's identity.",
           "kind": "repair"
@@ -182,7 +190,7 @@
         {
           "id": "secrets",
           "text": "Give the caller a password to confirm who I am",
-          "feedback": "Don’t give a caller a password or a code. Have you really shared one? If you’re afraid of someone who may be watching your accounts, get advice first, from a device they can’t check. Otherwise, if it was a banking password, a payment code or card details, call your bank now on the number on your card. For any other account, use a device you trust. Change the password there and anywhere else you used it, then sign out other devices. If you’re locked out, use the provider’s own help page.",
+          "feedback": "Don’t give a caller a password or a code. Have you really shared one? If you’re afraid of someone who may be watching your accounts, get advice first, from a device they can’t check. Otherwise, if it was a banking password, a payment code or card details, call your bank now on the number on your card. If the scam caller rang your landline, use a different phone line if you can. If you can’t, open “Already paid, shared bank details or a code, or let someone into your device?” near the top of this page first. For any other account, use a device you trust. Change the password there and anywhere else you used it, then sign out other devices. If you’re locked out, use the provider’s own help page.",
           "nextNodeId": "reroute",
           "rationale": "A private credential cannot establish who is on the other end.",
           "kind": "repair"
@@ -190,7 +198,7 @@
         {
           "id": "official",
           "text": "End the call and contact my bank or payment provider myself",
-          "feedback": "Yes. Use your bank's own app, or the number on your card. Ignore any number or link the caller gives you.",
+          "feedback": "Yes. Use your bank's own app, or the number on your card. If the scam caller rang your landline, use a different phone line if you can. If you can’t, open “Already paid, shared bank details or a code, or let someone into your device?” near the top of this page first. Ignore any number or link the caller gives you.",
           "nextNodeId": "next",
           "rationale": "The original provider and the official reporting service have routes separate from the caller.",
           "kind": "preferred"
@@ -215,7 +223,7 @@
         {
           "id": "report",
           "text": "Report the fraud",
-          "feedback": "Reporting helps. If money or account details may be at risk, contact your bank or payment provider first, straight away. Then report it to Report Fraud on 0300 123 2040 (England, Wales and Northern Ireland) or Police Scotland on 101 (Scotland). In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss.",
+          "feedback": "Reporting helps. In an emergency, call 999 now. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. If you’re afraid of someone who may be watching your accounts or phone, open the help near the top of this page first. Otherwise, if the scam caller rang your landline, use a different phone line if you can. If you can’t, open “Already paid, shared bank details or a code, or let someone into your device?” near the top of this page before you call. If money or account details may be at risk, contact your bank or payment provider first, straight away. Then report it, even if the scam is still happening. “Official help and guides” on this page says where, and which numbers to call.",
           "nextNodeId": "help",
           "rationale": "Provider action and reporting are separate.",
           "kind": "alternative"
@@ -225,7 +233,7 @@
           "text": "Call back the number the caller gives.",
           "kind": "repair",
           "nextNodeId": "contact-provider",
-          "feedback": "That number came from the caller. Use your provider's own site, app or the number on your card.",
+          "feedback": "That number came from the caller. Use your provider's own site, app or the number on your card. If the scam caller rang your landline, use a different phone line if you can. If you can’t, open “Already paid, shared bank details or a code, or let someone into your device?” near the top of this page first.",
           "rationale": "The number came from the caller, so this path ends with the payment provider's own contact details."
         },
         {
@@ -266,7 +274,7 @@
           "text": "Wait a few days to see if the caller stops.",
           "kind": "uncertain",
           "nextNodeId": "contact-provider",
-          "feedback": "Don't wait to find out. If money or account details may be at risk, contact your bank or payment provider now, using its own app or the number on your card.",
+          "feedback": "Don't wait to find out. If money or account details may be at risk, contact your bank or payment provider now, using its own app or the number on your card. If the scam caller rang your landline, use a different phone line if you can. If you can’t, open “Already paid, shared bank details or a code, or let someone into your device?” near the top of this page first.",
           "rationale": "Waiting can cost money, so this path ends with the payment provider's own contact details."
         }
       ],
@@ -284,10 +292,10 @@
     },
     {
       "id": "help",
-      "prompt": "Bank first, then report it",
+      "prompt": "Get the right help first",
       "choices": [],
       "outcome": "stop-and-seek-help",
-      "feedback": "You chose to report it. If money or account details may be at risk, contact your bank or payment provider first. Then report the fraud. The end of this page says where. Your plan: If someone offers to get my money back for a fee, then I end the call and contact my bank or payment provider myself.",
+      "feedback": "You chose to report it. In an emergency, call 999 now. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. If you’re afraid of someone who may be watching your accounts or phone, open the help near the top of this page first. Otherwise, if the scam caller rang your landline, use a different phone line if you can. If you can’t, open “Already paid, shared bank details or a code, or let someone into your device?” near the top of this page before you call. If money or account details may be at risk, contact your bank or payment provider first, straight away. Then report the fraud, even if the scam is still happening. “Official help and guides” on this page says where, and which numbers to call. Your plan: If someone offers to get my money back for a fee, then I end the call and contact my bank or payment provider myself.",
       "assetIds": []
     },
     {
@@ -295,7 +303,7 @@
       "prompt": "Contact your bank or payment provider now",
       "choices": [],
       "outcome": "stop-and-seek-help",
-      "feedback": "Don't use the caller's number, and don't wait to see what happens. If money or account details may be at risk, contact your bank or payment provider now. Use its own app or the number on your card. Then report the fraud. Your plan: If someone offers to get my money back for a fee, then I end the call and contact my bank or payment provider myself.",
+      "feedback": "Don't use the caller's number, and don't wait to see what happens. If you’re afraid of someone who may be watching your accounts or phone, open the help near the top of this page first. Otherwise, if the scam caller rang your landline, use a different phone line if you can. If you can’t, open “Already paid, shared bank details or a code, or let someone into your device?” near the top of this page before you call. If money or account details may be at risk, contact your bank or payment provider now. Use its own app or the number on your card. Then report the fraud. Your plan: If someone offers to get my money back for a fee, then I end the call and contact my bank or payment provider myself.",
       "assetIds": []
     }
   ],

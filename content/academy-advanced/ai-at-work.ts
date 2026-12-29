@@ -21,7 +21,7 @@ export const AI_AT_WORK: AdvancedTrack = {
   id: "ai-at-work",
   name: "AI at work",
   who: "Grown-ups who use chatbots at work",
-  how: "On your own or with another adult. Each session ends with something to bring home. About 10 to 15 minutes each.",
+  how: "On your own or with another adult. Each session ends with something to bring home. About 6 to 8 minutes each.",
   claim: "CLM-1606",
   route: "alongside",
   sessions: [{

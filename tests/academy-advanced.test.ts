@@ -213,7 +213,8 @@ describe("advanced library content", () => {
     const text = [...allSessionText(), ...Object.values(advancedCopy)];
     for (const line of text) expect(lintText(line, { filePath: "content/academy-advanced/x.ts", allow: [] }), line).toEqual([]);
     const banned = /\b(safe|safer|safely|protect\w*|verified|certif\w*|guarantee\w*|reviewed|certificate|monitor\w*|spy\w*|secretly|track(?:ing)? (?:their|your child)|read (?:their|your child’s) messages|proven|coach\w*|detects?|better than|per cent|effective\w*)\b/i;
-    for (const line of text) expect(line, line).not.toMatch(banned);
+    // Shared emergency wording says "If safe," so nobody is told to stand up to a collector. Nothing else may use the word.
+    for (const line of text) expect(line.replace("If safe, don’t hand anything over.", ""), line).not.toMatch(banned);
     for (const line of text) expect(line, line).not.toMatch(/[—–'"]|\d ?%/);
     // UK spelling for the words this content uses.
     for (const line of text) expect(line, line).not.toMatch(/\b(color|realize|organize|apologize|program\b|behavior)/i);

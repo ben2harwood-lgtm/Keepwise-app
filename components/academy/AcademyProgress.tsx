@@ -38,20 +38,22 @@ export function AcademyStatus({ baseSchema, tracks }: { baseSchema: MemberSchema
   if (!ready) return <p className={styles.small} aria-busy="true">Checking this browser for your progress…</p>;
   const bands = new Set(map?.people.filter((p) => p.role === "child").map((p) => p.ageBand) ?? []);
   const suggested = tracks.filter((t) => t.band && bands.has(t.band));
+  // A saved mark can belong to a lesson that has since closed, so clearing never depends on what is listed.
+  const saved = Object.keys(progress.done).length > 0;
   const started = tracks.filter((t) => doneIn(progress, t.id) > 0);
   return <div className={styles.small} aria-live="polite">
     {suggested.length > 0
       ? <p style={{ margin: 0 }}>From your household map: {suggested.map((t, i) => <React.Fragment key={t.id}>{i ? ", " : ""}<a href={`/library/academy/${t.id}`}>{t.name}</a></React.Fragment>)}, and <a href="/library/academy/adults">For adults</a>.</p>
       : <p style={{ margin: 0 }}>Pick the track for each child’s age. <a href="/library/household">Add children to your household map</a> and we’ll suggest their tracks.</p>}
-    {started.length > 0 && <>
-      <p style={{ margin: "var(--kw-space-2) 0 0" }}>Done so far: {started.map((t) => `${t.name}, ${doneIn(progress, t.id)} of ${t.activities.length}`).join("; ")}.</p>
+    {saved && <>
+      {started.length > 0 && <p style={{ margin: "var(--kw-space-2) 0 0" }}>Done so far: {started.map((t) => `${t.name}, ${doneIn(progress, t.id)} of ${t.activities.length}`).join("; ")}.</p>}
       <p style={{ margin: "var(--kw-space-2) 0 0" }}>
         {confirm
           ? <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => { save(() => EMPTY_ACADEMY); setConfirm(false); }}>Yes, clear all academy progress</button>
           : <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => setConfirm(true)}>Clear academy progress</button>}
       </p>
     </>}
-    {message && <p role="status" style={{ margin: "var(--kw-space-2) 0 0" }}>{started.length === 0 && message.startsWith("Saved") && !message.startsWith("Saved choices could not") ? "Academy progress cleared from this browser." : message}</p>}
+    {message && <p role="status" style={{ margin: "var(--kw-space-2) 0 0" }}>{!saved && message.startsWith("Saved") && !message.startsWith("Saved choices could not") ? "Academy progress cleared from this browser." : message}</p>}
   </div>;
 }
 

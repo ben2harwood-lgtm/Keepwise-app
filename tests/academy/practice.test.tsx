@@ -97,6 +97,13 @@ describe("which practice stories and missions are shown", () => {
     const { simulations, missions } = await openPractice("2027-01-03");
     expect([simulations.length, missions.length]).toEqual([29, 25]);
     expect(findItem(simulations, "8-10", "sim-09-a")!.record.content.title).toBe("Published title");
+    // The copy the page sends to the browser plays; a held, withdrawn or safeguarding one does not.
+    const copy = forBrowser(findItem(simulations, "8-10", "sim-09-a")!.record);
+    expect(prepareSimulation(copy)).not.toBeNull();
+    expect(copy.content.reviews).toEqual([]);
+    for (const change of [{ status: "withdrawn" }, { status: "in-review" }, { riskTier: "safeguarding" }, { holds: ["Test hold"] }]) {
+      expect(prepareSimulation({ ...copy, content: { ...copy.content, ...change } }), JSON.stringify(change)).toBeNull();
+    }
     // Past its review date the published copy is not used.
     expect(findItem((await openPractice("2027-06-02")).simulations, "8-10", "sim-09-a")!.record.content.title).not.toBe("Published title");
     vi.stubEnv("LAUNCH_ALL", "");

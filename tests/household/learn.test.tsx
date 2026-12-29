@@ -203,7 +203,7 @@ describe("look closer rounds", () => {
   });
 
   it("frames the practice as slowing down and checking the source, and stores nothing", () => {
-    const html = text(renderToStaticMarkup(<LookCloser tracks={cardTracks()} />));
+    const html = text(renderToStaticMarkup(<LookCloser tracks={cardTracks(TRACKS)} />));
     // Cards belong to one age group, so none is dealt until an age is picked.
     expect(html).not.toContain("Card 1 of");
     expect(html).not.toContain("All ages");

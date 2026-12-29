@@ -129,10 +129,13 @@ export function byTopic<T extends Display>(items: readonly T[]) {
     .filter(({ items: found }) => found.length > 0);
 }
 
-/** The browser gets the opened story and nothing about who wrote it or how it is being reviewed. */
+/**
+ * The browser gets the opened story and nothing about who wrote it or how it is being reviewed. A copy without its
+ * reviews can't call itself published, so it's always marked as a draft: the player refuses anything else.
+ */
 export function forBrowser({ content, ...story }: Simulation): Simulation {
   return { ...story, content: {
-    ...content, author: "KeepWise", claims: [], assessments: [], reviews: [], requiredReviewRoles: [], helpRoutes: [],
+    ...content, status: "draft", author: "KeepWise", claims: [], assessments: [], reviews: [], requiredReviewRoles: [], helpRoutes: [],
     reviewBy: null, reviewTrigger: "Not shown", applicability: content.applicability.slice(0, 1).map((entry) => ({ ...entry, limits: [] })),
   } };
 }
