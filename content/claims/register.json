@@ -21085,7 +21085,7 @@
         "That looks like a card number. Put the reference given to you by the organisation you contacted instead.",
         "Don't use online banking on a device the scammer may have reached until it has been checked.",
         "If private, note what happened, when, who called and where the money went. No screenshot needed.",
-        "Watch for a second scam. Don't trust unexpected offers to refund you or get your money back, even if there's no fee. If someone says they're from your bank, check by calling the number on your card or statement.",
+        "Watch for a second scam. Don't trust unexpected offers to refund you or get your money back, even if there's no fee. If someone says they're from your bank, follow the safe calling advice in step 1 before calling the number on your card or statement.",
         "If safe, tell someone you trust and warn people at risk. Skip anyone you fear. A code word and callback rule are optional.",
         "Keep emails, receipts and bank statements together.",
         "Start with your email account."
@@ -21097,7 +21097,7 @@
         "/library/x/something-happened"
       ],
       "kind": "sources",
-      "evidence": "Marked: emergency and child safety. Copied word for word on 28 December 2026 from the rebuilt /first-hour (lib/safety/help-pages.ts), whose own rows hold the sources. A test compares them. \"Keep emails, receipts and bank statements together.\" is from the page it replaces. Not yet passed by the outside check, and Ben has not read it. Its second scam line and card number line were changed on 29 December 2026: the first is the emergency thread's new wording, and the second is as the outside check asked (roll-61).",
+      "evidence": "Marked: emergency and child safety. Copied word for word on 28 December 2026 from the rebuilt /first-hour (lib/safety/help-pages.ts), whose own rows hold the sources. A test compares them. \"Keep emails, receipts and bank statements together.\" is from the page it replaces. Not yet passed by the outside check, and Ben has not read it. Its second scam line and card number line were changed on 29 December 2026: the first is the emergency thread's new wording, naming step 1 because that is this page's bank step, and the second is as the outside check asked (roll-61).",
       "scope": "Something's happened (KW077), Money was sent to a scammer, and the bank and email steps of Someone got into an account. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",

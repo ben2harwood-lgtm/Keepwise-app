@@ -24,7 +24,7 @@ export const APPROVED = {
   details: "If private, note what happened, when, who called and where the money went. No screenshot needed.",
   refund: "We can't tell you whether you'll get money back. Your bank has to look at your claim, and you can challenge its answer.",
   cardPayment: "Ask your card provider about a chargeback straight away, because there are time limits. If you paid at least part of it on a credit card and the item's cash price was more than £100 and no more than £30,000, Section 75 of the Consumer Credit Act may also help if what you bought never came or wasn't as described.",
-  second: "Watch for a second scam. Don't trust unexpected offers to refund you or get your money back, even if there's no fee. If someone says they're from your bank, check by calling the number on your card or statement.",
+  second: "Watch for a second scam. Don't trust unexpected offers to refund you or get your money back, even if there's no fee. If someone says they're from your bank, follow the safe calling advice in step 1 before calling the number on your card or statement.",
   tell: "If safe, tell someone you trust and warn people at risk. Skip anyone you fear. A code word and callback rule are optional.",
   low: "If this has left you very low, talk to someone now: Samaritans, any time, on 116 123.",
   lifeAtRisk: "Call 999 now for a serious injury or possible overdose, even if the person seems well. Call 999 if you can't keep yourself or someone else safe.",

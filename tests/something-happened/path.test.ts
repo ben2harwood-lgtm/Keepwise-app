@@ -301,7 +301,7 @@ describe("wording", () => {
   // The rebuilt pages, whether or not they are switched on yet: this feature opens in the same release as them.
   const rebuilt = `${page(FirstHourHelp)} ${EMERGENCY_CARDS().flatMap(({ blocks }) => blocks.map(plain)).join(" ")}`;
   // Agreed with the emergency thread on 29 December. Its own page has these once its commit is joined; until then they stand in for it.
-  const NEW_SECOND = "Watch for a second scam. Don't trust unexpected offers to refund you or get your money back, even if there's no fee. If someone says they're from your bank, check by calling the number on your card or statement.";
+  const NEW_SECOND = "Watch for a second scam. Don't trust unexpected offers to refund you or get your money back, even if there's no fee. If someone says they're from your bank, follow the safe calling advice in step 2 before calling the number on your card or statement.";
   it("carries the shared landline line settled on 29 December (item A), and says who the bank's protection is for", () => {
     expect(SHARED.landline).toBe("Hang up. Use a different phone line if you can. If you call your bank, a relative or any non-emergency number on the landline they rang, first ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Or wait at least 10 to 15 minutes after hanging up, because the scammer may still be connected. Never wait to call 999.");
     // The emergency pages only ask people to tell the bank, so this line is ours alone (CLM-9882).
@@ -310,8 +310,14 @@ describe("wording", () => {
   const urgent = `${rebuilt} ${emergency} ${NEW_SECOND}`;
   const guide = guideText("cyberbullying");
 
-  it.each(Object.entries({ ...APPROVED, ...accountWords.ACCOUNT_COPIED }))("%s matches the live page word for word", (_, line) => {
-    expect(urgent).toContain(line);
+  it.each(Object.entries({ ...APPROVED, ...accountWords.ACCOUNT_COPIED }))("%s matches the live page word for word", (id, line) => {
+    // The bank is step 2 on /first-hour and step 1 here.
+    expect(urgent).toContain(id === "second" ? line.replace("advice in step 1 ", "advice in step 2 ") : line);
+  });
+  it("sends a second scam's reader to the step that holds the safe calling advice", () => {
+    expect(APPROVED.second).toContain("safe calling advice in step 1 before");
+    expect(money.steps.indexOf("bank")).toBe(0);
+    inOrder(text(step(shown(money), "money-bank")), SHARED.landline, APPROVED.callBank);
   });
   it.each(["watched", "stillHappening", "courier", "scotland", "ongoing", "englandScam", "niScam", "ni101", "theft", "theftLater"] as const)("scams and phones: %s matches the rebuilt pages word for word", (id) => {
     expect(rebuilt).toContain(SHARED[id]);
