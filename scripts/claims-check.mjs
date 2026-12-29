@@ -23,10 +23,10 @@ const KINDS = new Set(["privacy", "boundary", "sources", "access", "testing", "c
 
 /**
  * @param {any} register
- * @param {{ root?: string, today?: string, before?: Record<string, { words: string, surfaces: string[], scope: string }> }} [options] "before" stands in for docs/astra-before.json in tests.
+ * @param {{ root?: string, today?: string, now?: number, before?: Record<string, { words: string, surfaces: string[], scope: string }> }} [options] "before" stands in for docs/astra-before.json in tests.
  * @returns {string[]} problems
  */
-export function checkRegister(register, { root = ROOT, today = new Date().toISOString().slice(0, 10), before } = {}) {
+export function checkRegister(register, { root = ROOT, now = Date.now(), today = new Date(now).toISOString().slice(0, 10), before } = {}) {
   const problems = [];
   const ids = new Set();
   const files = new Map();
@@ -50,7 +50,7 @@ export function checkRegister(register, { root = ROOT, today = new Date().toISOS
       }
     }
     // Before the choice of who approved it, so a line Astra failed is caught on either route.
-    if (c.status === "approved") problems.push(...astraProblems(c, { root, today, files, before }).map((problem) => `${at}: Astra's check: ${problem}`));
+    if (c.status === "approved") problems.push(...astraProblems(c, { root, today, now, files, before }).map((problem) => `${at}: Astra's check: ${problem}`));
     if (c.status === "approved" && (!canApprove(c.approvedBy) || !realDay(c.approvedOn) || c.approvedOn > today)) {
       problems.push(`${at}: an approved claim needs approvedBy "Ben" or "Astra", and approvedOn YYYY-MM-DD`);
     }

@@ -51,12 +51,13 @@ function record(name = "one", { claims = [claim()], said = claims.map(() => "PAS
 /** Two readers' marks for a claim, as it stands. */
 const read = (one: Claim, marks = ["ordinary", "ordinary"], names = ["Claude reviewer D", "Claude reviewer E"]) => marks.forEach((mark, i) =>
   put(`docs/astra/readers/${one.id}-${i}.json`, JSON.stringify({ by: names[i], at: "2026-12-23T08:00:00Z", marks: { [one.id]: [blockCode(one), mark] } })));
+let now = Date.parse("2026-12-26T12:00:00Z");
 type Earlier = Record<string, { words: string; surfaces: string[]; scope: string }>;
 let before: Earlier = {};
-const see = (one: Claim) => checkRegister({ claims: [one] }, { root, today: "2026-12-26", before }).join("\n");
+const see = (one: Claim) => checkRegister({ claims: [one] }, { root, today: "2026-12-26", now, before }).join("\n");
 const check = (change: object = {}) => see(claim(change));
 /** What a production build checks (next.config.mjs). */
-const built = (claims: Claim[]) => astraRowProblems({ claims }, { root, today: "2026-12-26", before });
+const built = (claims: Claim[]) => astraRowProblems({ claims }, { root, today: "2026-12-26", now, before });
 /** The claim, sent, passed and read by two people. */
 const passes = (change: object, extra: Extra = {}, marks?: string[]) => {
   const one = claim(change);
@@ -68,6 +69,7 @@ const passes = (change: object, extra: Extra = {}, marks?: string[]) => {
 const byBen = { wording: urgent, approvedBy: "Ben" };
 beforeEach(() => {
   before = {};
+  now = Date.parse("2026-12-26T12:00:00Z");
   root = mkdtempSync(join(tmpdir(), "astra-"));
   roots.push(root);
   for (const dir of ["docs/astra/originals", "docs/astra/readers", "docs/astra/shared", "docs/reviews"]) mkdirSync(join(root, dir), { recursive: true });
@@ -504,9 +506,10 @@ describe("a lesson that Ben reads in part", () => {
   const tell = "If someone frightens you, tell an adult you trust now.";
   const story = "Kai saw two pupils laugh about bullying.";
   const lesson = { wording: "Open the game together.", lines: [`Pick a name for your robot. ${tell}`, `${story} Then the bell rang.`], surfaces: ["/help/robots"] };
+  const name = "Pick a name for your robot.";
   const benRead = { on: "2026-12-24", lines: [tell] };
   /** Two readers' marks, each with the sentences that they say only mention the subject. */
-  const marked = (change: object, mentions: (string[] | undefined)[] = [[story], [story]], mark = "ordinary") => {
+  const marked = (change: object, mentions: (string[] | undefined)[] = [[name, story], [name, story]], mark = "ordinary") => {
     const one = claim(change);
     put("guide.mdx", one.wording);
     record("one", { claims: [one] });
@@ -522,12 +525,12 @@ describe("a lesson that Ben reads in part", () => {
 
   it("passes once Ben has read the advice and both readers say the rest only mentions it", () => {
     expect(marked({ ...lesson, benRead })).toBe("");
-    expect(marked({ ...lesson, benRead: { ...benRead, lines: [tell, story] } }, [undefined, undefined])).toBe("");
+    expect(marked({ ...lesson, benRead: { ...benRead, lines: [name, tell, story, "Then the bell rang."] } }, [undefined, undefined])).toBe("");
   });
 
   it("stops while any sentence is open", () => {
     expect(marked(lesson)).toContain(tell);
-    expect(marked({ ...lesson, benRead }, [[story], undefined])).toContain(story);
+    expect(marked({ ...lesson, benRead }, [[name, story], undefined])).toContain(story);
     expect(marked({ ...lesson, benRead }, [undefined, undefined])).toContain(story);
     expect(marked({ ...lesson, benRead: { ...benRead, lines: [story] } }, [undefined, undefined])).toContain(tell);
   });
@@ -538,9 +541,37 @@ describe("a lesson that Ben reads in part", () => {
     const steps = "If someone threatens you:\n1. Save the messages\n2. Tell a teacher";
     expect(benParts(claim({ wording: steps }))).toEqual([steps]);
     expect(benParts(claim({ wording: "If someone threatens you, e.g. in a game, tell a teacher." }))).toHaveLength(1);
-    expect(benParts(claim({ wording: "Text SHOUT to\n85258" }))).toEqual(["Text SHOUT to", "85258"]);
+    expect(benParts(claim({ wording: "Text SHOUT to\n85258" }))).toEqual(["Text SHOUT to\n85258"]);
     expect(benParts(claim({ copy: [{ label: "Text Shout", number: 85258 }] }))).toEqual(["Text Shout", "85258"]);
-    expect(marked({ wording: "Text SHOUT to\n85258", surfaces: lesson.surfaces }, [["Text SHOUT to", "85258"], ["Text SHOUT to", "85258"]], "ordinary number")).toContain("85258");
+    expect(marked({ wording: "Text SHOUT to\n85258", surfaces: lesson.surfaces }, [["Text SHOUT to\n85258"], ["Text SHOUT to\n85258"]], "ordinary number")).toContain("85258");
+  });
+
+  it("never lets Ben read half a sentence, however its lines are broken (roll-82 J01-2)", () => {
+    const now = "tell a teacher immediately";
+    for (const text of [`If someone threatens you,\n_${now}_.`, `If someone threatens you,\n**${now}**.`, `If someone threatens you\n\n<em>${now}</em>.`, `If someone threatens you,\n[T${now.slice(1)}](/help).`, `If someone threatens you\nTell a teacher immediately.`,
+      `If someone threatens you\u2026 Tell a teacher immediately.`, `If someone threatens you... Tell a teacher immediately.`, `If someone threatens you, e.g. _in_ a game, ${now}.`, `## If someone threatens you\n\nTell a teacher immediately.`]) expect(benParts(claim({ wording: text })), text).toEqual([text]);
+    // A list is one piece with its lead-in, however many sentences or gaps its steps have.
+    for (const list of ["If someone threatens you:\n1. Stop playing. Don't reply.\n2. Tell a teacher.", "If someone threatens you:\n\n- Stop. Don't reply.\n\n- Tell a teacher.", "If someone threatens you.\n1. Stop playing. Put it down.\n   Then breathe. Rest.\n2. Tell a teacher."]) {
+      expect(benParts(claim({ wording: `Open the app. ${list}\n\nWe wrote this in May.` })), list).toEqual([list]);
+    }
+    expect(benParts(claim({ wording: "Someone may threaten you there.\nThe bell rang." }))).toEqual(["Someone may threaten you there."]);
+    // Nor when it goes on in the claim's next text.
+    for (const [first, second] of [["If someone threatens you,", "Tell a teacher immediately."], ["If someone threatens you", "tell a teacher immediately."], ["If someone threatens you:", "Tell a teacher immediately."]]) {
+      const both = { wording: first, lines: [second], surfaces: lesson.surfaces };
+      expect(marked({ ...both, benRead: { ...benRead, lines: [first] } }, [[second], [second]]), first).toContain("Ben must read the whole of a sentence");
+      expect(marked({ ...both, benRead: { ...benRead, lines: [first, second] } }, [undefined, undefined]), first).toBe("");
+    }
+  });
+
+  it("lets nobody pass over the sentence beside one that Ben reads", () => {
+    const ask = "Did someone threaten you?";
+    const act = "Tell a teacher immediately.";
+    for (const wording of [`${ask} ${act}`, `${act} ${ask}`]) {
+      const one = { wording, surfaces: lesson.surfaces, benRead: { ...benRead, lines: [ask] } };
+      expect(marked(one, [undefined, undefined]), wording).toContain(act);
+      expect(marked(one, [[act], undefined]), wording).toContain(act);
+      expect(marked({ ...one, benRead: { ...benRead, lines: [ask, act] } }, [undefined, undefined]), wording).toBe("");
+    }
   });
 
   it("isn't settled when something stops it and no sentence does", () => {
@@ -558,6 +589,23 @@ describe("a lesson that Ben reads in part", () => {
     rmSync(join(root, "docs/astra/readers/more.json"));
     record("later", { at: "2026-12-27T00:00:00Z" });
     expect(marked({ ...lesson, benRead })).toContain("is dated in the future");
+  });
+
+  it("refuses a time later today, on a mark, an answer, a log or a comparison (roll-82 J01-4)", () => {
+    const one = claim({ ...lesson, benRead });
+    const mark = (file: string, at: string, said: string) => put(`docs/astra/readers/${file}.json`, JSON.stringify({ by: "Claude reviewer F", at, marks: { "CLM-1234": [blockCode(one), said] } }));
+    now = Date.parse("2026-12-26T11:05:00Z");
+    mark("early", "2026-12-26T15:00:00Z", "ordinary");
+    mark("real", "2026-12-26T11:00:00Z", "Ben");
+    expect(marked(one)).toContain("early.json is dated in the future");
+    for (const file of ["early", "real"]) rmSync(join(root, `docs/astra/readers/${file}.json`));
+    expect(marked(one)).toBe("");
+    record("later", { at: "2026-12-26T11:06:00Z" });
+    expect(marked(one)).toContain("is dated in the future");
+    record("later", { at: "2026-12-23T10:00:00Z", claims: [other("Tap Done.")], compared: { at: "2026-12-26T11:06:00Z" } });
+    expect(marked(one)).toContain("later.json has a comparison or a log entry dated in the future");
+    now = Date.parse("2026-12-26T11:06:00Z");
+    expect(marked(one)).toBe("");
   });
 
   it("never lets a reader clear a number, or a claim that a reader sent to Ben", () => {
@@ -725,6 +773,27 @@ describe("Astra's roll-64 cases", () => {
     }
   });
 
+  it("finds a failed link inside a longer sentence, however the link is made (roll-82 J01-1)", () => {
+    const bad = "[Call Childline](tel:1111)";
+    for (const kept of ["For help, [Call Childline](tel:1111) now.", "For help, [**Call Childline**](tel:1111) now.", 'For help, <a class="x" href="tel:1111">Call Childline</a> now.', "For help, <a href='tel:1111'>Call <b>Childline</b></a> now.", "For help, [Call Childline]( <tel:11-11> ) now.", 'For help, [Call Childline](tel:1111 "Ring") now.', "For help, [Please call Childline](tel:11%2011) now."]) {
+      const one = { wording: kept, approvedBy: "Ben" };
+      later(other("Tap Done."), "PASSED");
+      expect(passes(one), kept).toBe("");
+      later(other(bad), "FAILED 1");
+      expect(see(claim(one)), kept).toContain("words that Astra failed");
+    }
+    for (const [failed, kept] of [["[Text us](sms:8525)", "Now [Text us](sms:8525)."], ["[Report it](https://ceop.example)", "You can [Report it](https://ceop.example) today."], ["[Email us](mailto:a@b.example)", "Or [Email us](mailto:a@b.example)."]]) {
+      later(other("Tap Done."), "PASSED");
+      expect(passes({ wording: kept, approvedBy: "Ben" }), kept).toBe("");
+      later(other(failed), "FAILED 1");
+      expect(see(claim({ wording: kept, approvedBy: "Ben" })), kept).toContain("words that Astra failed");
+    }
+    // The right number under the same words isn't stopped. The wrong one under other words needs a named reviewer.
+    later(other(bad), "FAILED 1");
+    expect(passes({ wording: "For help, [Call Childline](tel:08001111) now.", approvedBy: "Ben" })).toBe("");
+    expect(passes({ wording: "For help, [phone them](tel:1111) now.", approvedBy: "Ben" })).toContain("shares a link");
+  });
+
   it("finds a failed text whose number or words are only spaced or linked differently", () => {
     for (const [kept, failed] of [["Ring Childline <tel:1111> for help today.", "Ring Childline <tel:1111>"], ["Ring 116000 at any time.", "Ring 116 000 at any time."], ["Ring 116 000 at any time.", "Ring 116000 at any time."],
       ["Call Childline on 08001111 today.", "Call Childline on 0800 1111 today."], ["We'll e-mail you every single week.", "We'll email you every single week."], ["Call 08001111.", "Call 0800 1111"], ["Ring 116000 at any time.", "Ring 116 000 at any time\u2026"]]) {
@@ -770,6 +839,27 @@ describe("Astra's roll-64 cases", () => {
     }
     writeFileSync(path, JSON.stringify({ ...saved, compared: { ...saved.compared, readers: [saved.compared.readers[0], { ...saved.compared.readers[1], doubts: ["CLM-1234"] }] } }));
     expect(check()).toContain("didn't pass");
+  });
+
+  it("keeps a writer out when somebody else adds, drops or moves words (roll-82 J01-3)", () => {
+    const own = "We save your child's GPS coordinates.";
+    const clean = () => { for (const file of ["two.json", "originals/two.sent.md", "originals/two.answer.md", "originals/two.log.json"]) rmSync(join(root, "docs/astra", file), { force: true }); };
+    for (const change of [{ wording: own, lines: ["Tap Done."] }, { wording: "Tap Done.", lines: [own] }, { wording: `Tap Done. ${own}` }, { wording: `Yes, ${own.toLowerCase().replace(".", " today.")}` }, { wording: "We save your child\u2019s **GPS** coordinates!" }]) {
+      const one = claim({ ...change, surfaces: ["/help/robots"] });
+      put("guide.mdx", one.wording);
+      read(one);
+      clean();
+      record("one", { claims: [one] });
+      expect(see(one), JSON.stringify(change)).toBe("");
+      record("two", { claims: [other(own)], writer: "Claude reviewer D", at: "2026-12-23T07:10:00Z" });
+      expect(see(one), JSON.stringify(change)).toContain("neither the writer of the job");
+      // Every text that D wrote counts, not only the first.
+      record("two", { claims: [other("Close the app.", { lines: [own, "Open the menu."] })], writer: "Claude reviewer D", at: "2026-12-23T07:10:00Z" });
+      expect(see(one), JSON.stringify(change)).toContain("neither the writer of the job");
+      // Two words that everybody uses make nobody the writer.
+      record("two", { claims: [other("Close the app.", { lines: ["Tap Done."] })], writer: "Claude reviewer D", at: "2026-12-23T07:10:00Z" });
+      expect(see(one), JSON.stringify(change)).toBe("");
+    }
   });
 
   it("keeps a mark for Ben that was tied to the wrong code, until that reader marks the exact words ordinary (J01-6)", () => {

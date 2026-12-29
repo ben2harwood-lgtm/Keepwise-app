@@ -56,7 +56,8 @@
  * - If a claim holds the whole of a text that Astra failed, in any claim, it waits for a later pass, whoever approved it. A text of one or
  *   two words counts when it is the whole of one of the claim's texts or sentences. Marks and capitals don't matter. A gap such as
  *   [price] stands for up to six words, as long as three others are the same, or two when nothing else differs.
- * - If it shares six words in a row with one, it waits for a later pass, or for a named reviewer who has read Astra's finding and says
+ * - Where a link goes counts as part of a failed text, however the link is written.
+ * - If it shares six words in a row with one, or goes to the same place as a failed text that is only a link, it waits for a later pass, or for a named reviewer who has read Astra's finding and says
  *   that the fault isn't in those words. docs/astra/shared/<name>.json: { "by": "Claude reviewer C", "at": "...",
  *   "clear": [{ "claim": "CLM-1234", "block": "<blockCode>", "failed": "F01 CLM-1235 2026-12-28T22:10:00Z" }] }
  *
@@ -76,6 +77,9 @@
  * - A reader reads the whole claim, and each sentence with those around it. It only mentions the subject if neither it nor the words
  *   around it say what to do, whom to tell, what is safe or how to get help. If they do, leave it out of your list and tell whoever prepares Ben's lines, or mark the claim "Ben". The
  *   advice then goes in "lines" with the sentence, even if BEN_READS didn't stop the advice. "lines" may hold any sentence of the claim.
+ * - The sentences just before and after one that BEN_READS stops and Ben reads must be in "lines" too, or on both readers' lists. What
+ *   to do often stands there in ordinary words.
+ * - Ben never reads part of a sentence. A list goes whole, with the sentence that leads into it, and a new line ends nothing.
  * - Readers can't clear a sentence with a number to ring or message, even one written in words. Those are Ben's.
  * - A reader's newest mark for a claim is the one that counts, so a list must be whole each time.
  * - This is only for a claim that its words stop. One stopped by its page, its id or "reader" is Ben's whole, and so is one marked "Ben".
@@ -278,8 +282,39 @@ export function benReads(claim, own = says(claim)) {
 }
 /** Every string inside a scene or a piece of copy, without its field names. */
 const strings = (value) => (typeof value === "string" || typeof value === "number" ? [String(value)] : value && typeof value === "object" ? Object.values(value).flatMap(strings) : []);
-/** The sentences of a claim, in order, exactly as they are written. A list stays with the words that lead into it, and "e.g. in a game" stays whole. */
-export const sentences = (claim) => claimText(claim).flatMap(strings).flatMap((one) => one.split(/(?<!:\s*)\n+(?!\s*(?:[-*\u2022]|\d{1,2}[.)]\s|\p{Ll}))|(?<=[.!?]["'*_)\u2019\u201d]*)(?<!(?:^|\n)\s*\d{1,2}[.)])[^\S\n]+(?![\s\p{Ll}])/u)).map((one) => one.trim()).filter(Boolean);
+/** A line of a list: "- x", "* x", "1. x", "2) x", "a) x". */
+const ITEM = /^\s*(?:[-*+\u2022]|\d{1,3}[.)]|[a-z][.)])\s/i;
+/** Whether the words so far end a sentence: a full stop, then any closing marks. "Wait..." and "e.g." don't, and nor does a step's own number. */
+const ENDS = /(?<!\.\.|\b(?:e\.g|i\.e|etc|vs|approx))[.!?](?:["'*_~`)\]\u2019\u201d]|<\/\w+>)*\s*$/i;
+/** Whether what comes next goes on with it: a small letter, whatever marks stand before it. */
+const GOES_ON = /^\s*(?:<[^>]*>|[*_~`"'([\u2018\u201c])*\p{Ll}/u;
+const finished = (text) => ENDS.test(text) && !/(?:^|\n)\s*\d{1,3}\.\s*$/.test(text);
+/**
+ * One text cut into sentences. A new line or a gap between paragraphs is no end by itself, because a page can show both lines as one
+ * sentence. A list stays whole, every step and every sentence of it, with the sentence that leads into it.
+ */
+function cut(text) {
+  const out = [""];
+  let list = false;
+  let blank = false;
+  for (const line of text.split(/(?<=\n)/)) {
+    if (!line.trim()) { blank = true; out[out.length - 1] += line; continue; }
+    const so = out.at(-1);
+    if (ITEM.test(line)) list = true;
+    else if (list && blank && !/^\s/.test(line) && !GOES_ON.test(line) && !/[,;:\u2013\u2014-]\s*$/.test(so)) { list = false; out.push(""); }
+    else if (!list && finished(so) && !GOES_ON.test(line)) out.push("");
+    blank = false;
+    if (list) { out[out.length - 1] += line; continue; }
+    // Within a line, a sentence ends at a stop that has a space after it.
+    for (const part of line.split(/(?<=[.!?](?:["'*_~`)\]\u2019\u201d]|<\/\w+>)*[^\S\n]+)(?=\S)/)) {
+      if (out.at(-1).trim() && /[^\S\n]$/.test(out.at(-1)) && finished(out.at(-1)) && !GOES_ON.test(part)) out.push("");
+      out[out.length - 1] += part;
+    }
+  }
+  return out;
+}
+/** The sentences of a claim, in order, exactly as they are written. */
+export const sentences = (claim) => claimText(claim).flatMap(strings).flatMap(cut).map((one) => one.trim()).filter(Boolean);
 /** The sentences that need Ben, with any that holds a digit beside one, or null when Ben must read the claim whole, because it isn't its words that stop it. */
 export function benParts(claim) {
   if (benReads(claim, [])) return null;
@@ -315,7 +350,15 @@ function partProblems(claim, marks, writers, today) {
   const mentioned = (one) => !NUMBERS.test(plainly(one)) && !NUMBERS.test(one) && new Set(mine.filter(({ mentions }) => mentions.includes(one)).map(({ by }) => by)).size >= 2;
   const settled = (one) => (lines ?? []).includes(one) || mentioned(one);
   const open = parts.filter((one) => !settled(one));
-  if (open.length) return [`Ben must read this one: ${benReads(claim)}. Or Ben reads these sentences, or two named readers say that they only mention the subject: ${JSON.stringify(open)}`];
+  const all = sentences(claim);
+  for (const [i, one] of all.entries()) if (lines?.includes(one)) {
+    // Ben never reads half a sentence: one that breaks off goes on in the next text.
+    const next = all[i + 1];
+    if (next !== undefined && !lines.includes(next) && (/(?:[,;:\u2013\u2014-]|\u2026|\.\.\.)["'*_)\u2019\u201d]*$/.test(one) || GOES_ON.test(next))) return [`Ben must read the whole of a sentence: ${JSON.stringify(one)} goes on in ${JSON.stringify(next)}`];
+    // What to do often stands beside the words that stop it. So nobody passes over it in silence: Ben reads it, or both readers list it.
+    if (parts.includes(one)) open.push(...[all[i - 1], next].filter((beside) => beside !== undefined && !settled(beside) && !open.includes(beside)));
+  }
+  if (open.length) return [`Ben must read this one: ${benReads(claim)}. Or Ben reads these sentences, or two named readers list them, because they only mention the subject or have nothing to do with it: ${JSON.stringify(open)}`];
   const left = sentences(claim).filter((one) => !settled(one));
   return left.length && benReads(claim, left) ? [`Ben must read this one: what is left when those sentences are taken out still can't go by: ${benReads(claim, left)}`] : [];
 }
@@ -353,6 +396,16 @@ function fits(short, long, at, { whole, least }) {
 }
 /** Words and whole numbers, with nothing between them, so that "116 000" is 116000 and "e-mail" is email. A decimal keeps its point. */
 const joined = (text) => (plainly(text).toLowerCase().replace(GAPS, ` ${GAP} `).match(/\d+(?:[.,]\d+)*|\p{L}+|\u0000/gu) ?? []).map((one) => one.replace(/,/g, "")).map((one) => (/^\d+\.\d{1,2}$/.test(one) ? one : one.replace(/\./g, "")));
+const DEST = (dest) => { let one = decoded(dest); try { one = decodeURIComponent(one); } catch { /* It stays as it is written. */ } return ` linkto${one.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "")}endlink `; };
+/** A text with where each link goes written after its words, however the link is made, so that a wrong number or address can't go unseen. */
+const linked = remember((text) => String(text ?? "")
+  .replace(/<Tel\b[^>]*?\bn=\{?["'`]([^"'`]+)["'`][^>]*>/g, (_, n) => ` ${n} ${DEST(`tel:${n}`)}`)
+  .replace(/<a\b[^>]*?\bhref\s*=\s*\{?\s*["'`]?([^"'`}>\s]+)[^>]*>([\s\S]*?)<\/a>/gi, (_, dest, words) => ` ${words} ${DEST(dest)}`)
+  .replace(/\[((?:[^[\]]|\[[^[\]]*\])*)\]\(\s*<?([^)>\s]+)[^)]*\)/g, (_, words, dest) => ` ${words} ${DEST(dest)}`)
+  .replace(/<([a-z][a-z+.-]*:[^<>\s]+)>/gi, (_, dest) => DEST(dest)));
+const goesTo = (text) => linked(text).match(/ linkto\S+endlink /g) ?? [];
+/** Where a text goes that is only one link, with at most two words, or null. */
+const onlyLink = (text) => { const to = goesTo(text); return to.length === 1 && joined(linked(text).replace(to[0], " ")).length <= 2 ? to[0] : null; };
 /** A failed text to look for like that, or null when it is too short to tell or has a gap inside it. */
 function squeezed(text) {
   const own = joined(text);
@@ -483,12 +536,17 @@ function suspect({ words, passed, failed }) {
   for (const from of wrong) for (let to = from + 1; wrong.includes(to) && to < from + 6; to += 1) out.add(all.slice(from, to + 1).join(" "));
   return [...out];
 }
+/**
+ * What makes somebody the writer of these words: all of them together, any text or sentence of three words or more, and any six words
+ * in a row. Taking words out, adding some or moving them to another claim leaves the writer who they were.
+ */
+const pieces = (words) => new Set([JSON.stringify(words), ...words.flatMap(strings).flatMap((text) => [...[text, ...cut(text)].map(squeezed).filter(Boolean), ...tokens(text).flatMap(runs)])]);
 /** Everything in docs/astra/, read once and kept in `files`. */
-function saved(root, files, today) {
+function saved(root, files, now) {
   if (files.has(DIR)) return files.get(DIR);
   const problems = [];
-  // The newest answer or mark counts, so one dated in the future could set aside a real one.
-  const ahead = (at) => at >= Date.parse(today) + 24 * 60 * 60 * 1000;
+  // The newest answer or mark counts, so one dated in the future, even later today, could set aside a real one.
+  const ahead = (at) => at > now;
   const list = (dir) => (existsSync(join(root, dir)) ? readdirSync(join(root, dir)) : []).filter((name) => !(dir === DIR && ["originals", "readers", "shared"].includes(name))).map((name) => `${dir}/${name}`);
   const all = list(DIR).map((path) => read(root, path));
   problems.push(...all.flatMap((one) => one.problems), ...gaps(root, all));
@@ -512,23 +570,26 @@ function saved(root, files, today) {
   const clear = new Set(decided("shared", SHARED).flatMap((one) => one.clear ?? []).map((one) => `${one.claim} ${one.block} ${one.failed}`));
   const items = all.flatMap((one) => one.items);
   problems.push(...items.filter(({ at }) => ahead(at)).map(({ name }) => `${name} is dated in the future`));
-  const faults = items.flatMap((item) => suspect(item).map((text) => ({ item, text, raw: clean(text), wordless: !gapped(text).some((one) => one !== GAP), squeezed: squeezed(text), forms: tokens(text) }))).map((one) => ({ ...one, runs: one.forms.flatMap(runs) }));
-  files.set(DIR, { problems, marks, clear, items, faults });
+  problems.push(...all.filter(({ record, rows }) => [...[record?.compared?.readers].flat().map((one) => one?.at), ...rows.map((row) => row.answeredAt)].some((at) => ahead(moment(at)))).map(({ path }) => `${path} has a comparison or a log entry dated in the future`));
+  const faults = items.flatMap((item) => suspect(item).map((text) => ({ item, text, raw: clean(text), wordless: !gapped(text).some((one) => one !== GAP), squeezed: squeezed(text), to: goesTo(text).length ? joined(linked(text)).filter((one) => one !== GAP).join("") : null, only: onlyLink(text), forms: tokens(text) }))).map((one) => ({ ...one, runs: one.forms.flatMap(runs) }));
+  // Who wrote a job that held each text, each sentence and each six words in a row (roll-82 J01-3).
+  const wrote = new Map();
+  for (const { words, writer } of items) for (const piece of pieces(words)) wrote.set(piece, (wrote.get(piece) ?? new Set()).add(writer));
+  files.set(DIR, { problems, marks, clear, items, faults, wrote });
   return files.get(DIR);
 }
 
 /** Problems with an approved claim, whoever approved it. */
-export function astraProblems(claim, { root, today, files = new Map(), before = approvedBefore() }) {
-  const { problems: broken, marks, clear, items, faults } = saved(root, files, today);
+export function astraProblems(claim, { root, today, now = Date.now(), files = new Map(), before = approvedBefore() }) {
+  const { problems: broken, marks, clear, items, faults, wrote } = saved(root, files, now);
   const problems = [...broken];
   const byAstra = claim.approvedBy === "Astra";
   const said = marks.get(claim.id) ?? [];
   const sentToBen = said.find((one) => one.mark === "Ben" && !said.some((later) => later.by === one.by && later.at > one.at && later.mark !== "Ben" && later.block === blockCode(claim)));
   const block = claimBlock(claim);
   const about = items.filter(({ id }) => id === claim.id);
-  // Whoever wrote a job that held these words, for any page, scope or id.
-  const texts = JSON.stringify(claimText(claim));
-  const writers = new Set(items.filter(({ words }) => JSON.stringify(words) === texts).map(({ writer }) => writer));
+  // Whoever wrote a job that held any of these words, for any page, scope or id.
+  const writers = new Set([...pieces(claimText(claim))].flatMap((piece) => [...(wrote.get(piece) ?? [])]));
   const why = benReads(claim) ?? (sentToBen ? `${sentToBen.by} marked it for Ben` : null);
   if (claim.benRead !== undefined && !byAstra) problems.push('"benRead" is only for a claim that Astra approves and Ben read in part');
   if (byAstra) {
@@ -566,11 +627,14 @@ export function astraProblems(claim, { root, today, files = new Map(), before = 
   const own = new Set(says(claim).map(clean));
   const written = [...own].join(" ");
   const run = edged(says(claim).flatMap(joined));
-  for (const { item, text, raw, wordless, squeezed: tight, forms, runs: theirs } of faults) {
+  // The same words going to the same wrong place, wherever they stand (roll-82 J01-1).
+  const runTo = edged(says(claim).flatMap((one) => joined(linked(one))));
+  const places = new Set(says(claim).flatMap(goesTo));
+  for (const { item, text, raw, wordless, squeezed: tight, to, only, forms, runs: theirs } of faults) {
     // Its own failure in a safety job is cleared by its own later pass for safety.
     if (passedAt > item.at || (item.id === claim.id && passedFor[item.role] > item.at)) continue;
-    if (own.has(raw) || (wordless && raw && written.includes(raw)) || (tight && standsIn(tight, run)) || forms.some((words) => all.some((one) => holds(whole, one, words)))) problems.push(`it holds words that Astra failed in ${item.name}, and no later answer passes it: "${text}"`);
-    else if (theirs.some((run) => mine.has(run)) && !clear.has(`${claim.id} ${blockCode(claim)} ${item.name}`)) problems.push(`it shares six words with a text that Astra failed in ${item.name}. It needs a later pass, or a named reviewer in ${DIR}/shared/: "${text}"`);
+    if (own.has(raw) || ((wordless || to) && raw && written.includes(raw)) || (to && standsIn(to, runTo)) || (tight && standsIn(tight, run)) || forms.some((words) => all.some((one) => holds(whole, one, words)))) problems.push(`it holds words that Astra failed in ${item.name}, and no later answer passes it: "${text}"`);
+    else if ((theirs.some((run) => mine.has(run)) || places.has(only)) && !clear.has(`${claim.id} ${blockCode(claim)} ${item.name}`)) problems.push(`it shares ${places.has(only) ? "a link" : "six words"} with a text that Astra failed in ${item.name}. It needs a later pass, or a named reviewer in ${DIR}/shared/: "${text}"`);
   }
   return [...new Set(problems)];
 }
