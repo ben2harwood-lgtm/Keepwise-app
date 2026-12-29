@@ -86,12 +86,12 @@ export const DISCLOSURE_FIRST = [
 ] as const;
 export const DISCLOSURE_STEPS = [
   "Let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger. Don’t investigate or confront anyone, and don’t promise to keep it secret. Tell them who you’ll tell and what happens next.",
-  "Don’t open, view, ask to see, save, screenshot, copy, download or forward any pictures or videos.",
+  "Don’t open, view, ask to see, save, screenshot, copy, download or forward any pictures or videos that are, or might be, intimate or sexual.",
   "If they’re frightened of you, or of someone at home or school, help them reach another adult they trust, or Childline. Don’t tell the person they fear.",
   "If a child may be unsafe, don’t wait for a helpline to open. Call the police on 101, or contact children’s social services where the child lives. In Scotland, that’s the council’s social work service. In Northern Ireland, that’s the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
   "For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
   "Children and young people under 19 can call Childline free, any time, on 0800 1111.",
-  "If the person telling you is 18 or over, they can still call Childline until they turn 19. If it isn’t an emergency, help them call the police on 101 or contact the council’s adult social care team. In Scotland, that’s the council’s social work service. In Northern Ireland, that’s the Adult Protection Gateway Service at the local Health and Social Care Trust. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101. Don’t involve anyone who may be harming them.",
+  "If they’re 18, they can still call Childline until their 19th birthday. If the person telling you is 18 or over and it isn’t an emergency, help them call the police on 101 or contact the council’s adult social care team. In Scotland, that’s the council’s social work service. In Northern Ireland, that’s the Adult Protection Gateway Service at the local Health and Social Care Trust. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101. Don’t involve anyone who may be harming them.",
   "Afterwards, write down what they said, in their words, and when. Keep the note private and somewhere anyone who may be harming them can’t find it. Don’t use a shared device or account, or the family sheet.",
 ] as const;
 
