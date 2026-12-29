@@ -69,7 +69,7 @@ const scale=parseFloat(getComputedStyle(probe).fontSize)/17;probe.remove();if(sc
 size();addEventListener("pageshow",size);document.addEventListener("visibilitychange",size)}}`
         }} />
         {/* First, so it is ready before the skip link can be pressed. See components/free-tools/EarlyLeave.tsx. */}
-        {!homeAbuseHelpHeld() && <EarlyLeave path="/emergency" />}
+        {!homeAbuseHelpHeld() && <><EarlyLeave path="/emergency" /><EarlyLeave path="/first-hour" /></>}
       </head>
       <body>
         <SkipLink />

@@ -4,15 +4,18 @@ import { HOME_ABUSE_HELP } from "../../lib/safety/home-abuse-help";
 import { LINKS, Tappable } from "./Tappable";
 import styles from "./print.module.css";
 
-/** Held in lib/safety/home-abuse-help.ts: both versions of the page show it only once that hold is off. */
-export function HomeAbuseCard() {
+/**
+ * Held in lib/safety/home-abuse-help.ts: both versions of the page show it only once that hold is off. The rebuilt page has its
+ * own way out for every card (PageExit), so there `exit` is off.
+ */
+export function HomeAbuseCard({ exit = true }: { exit?: boolean }) {
   return (
     <article id="more-help" className="emergency-card no-print">
       <h3>{HOME_ABUSE_HELP.TITLE}</h3>
       {/* Stays in view while the card is on screen, so there is always a way out. */}
-      <p className={styles.leave}>
+      {exit && <p className={styles.leave}>
         <LeavePage className="button button-dark">{HOME_ABUSE_HELP.LEAVE}</LeavePage>
-      </p>
+      </p>}
       <p><strong><Tappable line={HOME_ABUSE_HELP.DANGER.lead} /></strong> {HOME_ABUSE_HELP.DANGER.rest}</p>
       <p>{HOME_ABUSE_HELP.SILENT}</p>
       <p>{HOME_ABUSE_HELP.ADDRESS}</p>

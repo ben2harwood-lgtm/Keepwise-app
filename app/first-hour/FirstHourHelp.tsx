@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { brand } from "../../lib/brand";
 import { HelpBlock } from "../../components/safety/HelpText";
+import { PageExit } from "../../components/free-tools/PageExit";
 import { PrintButton } from "../../components/free-tools/PrintButton";
 import { WhatNext } from "../../components/free-tools/WhatNext";
 import { EasyRead, EasyReadLink } from "../../components/free-tools/LearningExtras";
@@ -67,6 +68,7 @@ export function FirstHourHelp() {
           <Line text={urgentLine()} />
         </div>
       </aside>
+      <PageExit />
 
       <main className={`${styles.page} ${styles.firstHour}`}>
         <section className={styles.hero}>
