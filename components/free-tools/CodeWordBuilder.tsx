@@ -312,7 +312,7 @@ export function CodeWordBuilder({ fixes: FIX }: { fixes?: typeof CODE_WORD_FIXES
             <div className={styles.walletSlot}>
               {/* Both versions: Ben's signed 999 line comes before anything else (Astra R41 J01-7, B36 J02-B1). */}
               {fixed ? (
-                // Corrected: three faces, each 85.6 x 54 mm, folded on the dotted lines. Every line a relative needs fits at a
+                // Corrected: four faces, each 85.6 x 54 mm, folded on the dotted lines. Every line a relative needs fits at a
                 // readable 8pt only that way (Astra R41 J01-9, J01-16; fresh reader on e264201c8; tests/free-tools/code-word-print-fit.mjs).
                 <div className={`${styles.printCard} ${styles.walletCard} ${styles.walletFixed} ${styles.walletFold}`} aria-label="Wallet card preview">
                   {/* Both cards, short, in this order and nothing else about reporting (Astra Q03 J01-1 to J01-3): 999, crimes
@@ -332,6 +332,10 @@ export function CodeWordBuilder({ fixes: FIX }: { fixes?: typeof CODE_WORD_FIXES
                     <Numbers people={filled} fixed />
                     {backup.trim() && <p>Can&apos;t reach them? Call {backup.trim()}.</p>}
                     <p>{FIX.NO_ANSWER}</p>
+                  </div>
+                  {/* A fourth face: the recovery line (roll-124 J01-3) doesn't fit on the third with every box full. */}
+                  <div className={styles.walletFace}>
+                    <p>{FIX.PASSWORD_OR_CODE}</p>
                     <p>{FIX.NEVER_TELL}</p>
                   </div>
                 </div>
@@ -362,6 +366,7 @@ export function CodeWordBuilder({ fixes: FIX }: { fixes?: typeof CODE_WORD_FIXES
                     <Numbers people={filled} fixed />
                     {backup.trim() && <p>If we can&apos;t reach them, we call {backup.trim()}.</p>}
                     <p>{FIX.NO_ANSWER}</p>
+                    <p>{FIX.PASSWORD_OR_CODE}</p>
                     <p>{FIX.NEVER_TELL}</p>
                   </>
                 ) : (

@@ -81,8 +81,10 @@ function writeRunning(running: Record<string, number>): void {
  * Called inside the store lock when a check starts: notes it as running. A clear in any tab removes every note, so a
  * clear and then a new tick still stop an older check saving, and the clear leaves nothing behind (Astra Q03 J01-1).
  */
-export function beginRun(token: string): void {
+export function beginRun(token: string): boolean {
   writeRunning({ ...runningNow(), [token]: Date.now() });
+  // Storage off or full: the note was never kept, so this run can't be saved, only shown (Astra roll-124 J01-2).
+  return token in runningNow();
 }
 /** Called inside the store lock before saving: true only if no clear came since beginRun. Takes the note away. */
 export function endRun(token: string): boolean {
@@ -92,6 +94,17 @@ export function endRun(token: string): boolean {
   writeRunning(running);
   return ours;
 }
+/** On each visit, inside the store lock: notes older than five minutes, left by a page closed mid-check, are removed (roll-124 J01-4). */
+export function pruneRuns(): void {
+  writeRunning(runningNow());
+}
+/**
+ * Web Locks keep saves and clears in turn across tabs. Without them a clear in another tab could be undone, so this
+ * browser saves no results or ticks and shows them for this visit only (Astra roll-124 J01-1).
+ */
+export const canKeep = (): boolean => typeof navigator !== "undefined" && navigator.locks !== undefined;
+/** A run that took this long may have had its note removed as old, so it is shown but not saved (roll-124 J01-2). */
+export const tooLong = (startedAt: number, now = Date.now()): boolean => now - startedAt >= STALE_RUN_MS;
 
 /** What this check had saved when a run began: both records as stored. */
 export const storeNow = (): readonly [string | null, string | null] => [readStore(HISTORY_KEY), readStore(ROUTER_KEY)];
@@ -113,6 +126,8 @@ export function withStoreLock<T>(work: () => T): Promise<T> {
 }
 
 /** Only this tool's records, never the whole site's data, which holds the household plan too (Astra roll-113 Q06 J01-2). */
+/** CLM-424-411 (round 5, roll-124 J01-1 and J01-4): the running note, and no saving without Web Locks. */
+export const STORAGE_NOTE_MORE = "While a check runs, this browser also notes when it started. The note goes when the check ends, or on your next visit if the page was closed. If this browser can’t keep its tabs in step, results and ticks show for this visit only.";
 export const CLEAR_FAILED = "This browser couldn’t confirm that everything this check saved was cleared. Press Clear everything this check saved to try again.";
 
 export function saveRun(saved: SavedRun): SavedRun[] {
@@ -137,6 +152,9 @@ export default function BrowserCheckScreen() {
   const [network, setNetwork] = useState<NetworkLabel>("home-wifi");
   const [history, setHistory] = useState<SavedRun[]>([]);
   const [marks, setMarks] = useState<Record<string, string>>({});
+  // Ticks made without Web Locks: shown for this visit only, never under Kept in this browser (roll-124 J01-1).
+  const [visitMarks, setVisitMarks] = useState<Record<string, string> | null>(null);
+  const shownMarks = visitMarks ?? marks;
   const [clearFailed, setClearFailed] = useState(false);
   const moveFocus = useRef(false);
   const active = useRef(0);
@@ -147,6 +165,7 @@ export default function BrowserCheckScreen() {
       setMarks(parseRouterMarks(readStore(ROUTER_KEY), ROUTER_STEP_IDS));
     };
     read();
+    if (canKeep()) void withStoreLock(pruneRuns);
     // Another tab saved or cleared: show what storage holds now.
     const changed = (event: StorageEvent) => {
       if (event.key !== null && event.key !== HISTORY_KEY && event.key !== ROUTER_KEY) return;
@@ -176,8 +195,10 @@ export default function BrowserCheckScreen() {
   async function start() {
     const run = ++active.current;
     const before = storeNow();
-    const token = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
-    await withStoreLock(() => beginRun(token));
+    const startedAt = Date.now();
+    const token = `${startedAt}-${Math.random().toString(36).slice(2)}`;
+    // Saved only when tabs can take turns and the running note was kept; otherwise shown for this visit only.
+    const keep = canKeep() && await withStoreLock(() => beginRun(token));
     moveTo({ step: "running" });
     const observations = await runBrowserCheck({
       load: browserImageLoader(),
@@ -188,6 +209,12 @@ export default function BrowserCheckScreen() {
     if (run !== active.current) return;
     const decision = classifyRun(observations, expectation);
     const saved = savedRun(decision, network, browserName(navigator.userAgent), new Date());
+    if (!keep || tooLong(startedAt)) {
+      // Not saved: shown for this visit only, and never taken for a clear (Astra roll-124 J01-1, J01-2).
+      if (keep) void withStoreLock(() => endRun(token));
+      moveTo({ step: "result", decision, run: saved });
+      return;
+    }
     // Checked again inside the lock: a clear that got there first means this run is dropped, not saved.
     const next = await withStoreLock(() => run === active.current && !clearedSince(before) && endRun(token) ? saveRun(saved) : null);
     if (run !== active.current) return;
@@ -210,6 +237,16 @@ export default function BrowserCheckScreen() {
   }
 
   function toggleMark(id: string, ticked: boolean) {
+    if (!canKeep()) {
+      // No Web Locks: the tick shows for this visit only (Astra roll-124 J01-1).
+      setVisitMarks((current) => {
+        const next = { ...(current ?? marks) };
+        if (ticked) next[id] = new Date().toISOString();
+        else delete next[id];
+        return next;
+      });
+      return;
+    }
     void withStoreLock(() => saveMark(id, ticked)).then(setMarks);
   }
 
@@ -265,6 +302,7 @@ export default function BrowserCheckScreen() {
         <p>{comparison.body}</p>
         <p>{"This is an inference from two runs in this browser. It doesn’t read your router or phone settings."}</p>
         <p>{"If browser storage is available, this browser keeps your last 10 results (the filter and network you chose, the browser’s name, the time and what was seen) and the router steps you tick. Clearing browser data or closing a private window can remove them. They aren’t in your household backup and aren’t shared. Anyone who uses this browser profile can see them."}</p>
+        <p>{STORAGE_NOTE_MORE}</p>
         {(history.length > 0 || Object.keys(marks).length > 0) && <>
           <h3>Kept in this browser</h3>
           <ul className={styles.list}>
@@ -288,11 +326,11 @@ export default function BrowserCheckScreen() {
           <ol className={styles.list}>
             {ROUTER_STEPS.map((step) => <li key={step.id}>
               <label className={styles.choice}>
-                <input type="checkbox" checked={step.id in marks} onChange={(event) => toggleMark(step.id, event.currentTarget.checked)} />
+                <input type="checkbox" checked={step.id in shownMarks} onChange={(event) => toggleMark(step.id, event.currentTarget.checked)} />
                 <span>{step.text}</span>
               </label>
-              {marks[step.id] && <p className={styles.mark}>
-                Marked complete, <time dateTime={marks[step.id]}>{dated(marks[step.id])}</time>
+              {shownMarks[step.id] && <p className={styles.mark}>
+                Marked complete, <time dateTime={shownMarks[step.id]}>{dated(shownMarks[step.id])}</time>
               </p>}
             </li>)}
           </ol>

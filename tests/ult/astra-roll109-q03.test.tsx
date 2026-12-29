@@ -200,3 +200,43 @@ describe("Round 4 dashboard (browser check)", () => {
     expect(source).toContain("(history.length > 0 || Object.keys(marks).length > 0 || clearFailed) &&");
   });
 });
+
+describe("Round 5 dashboard, Astra roll-124 (browser check)", () => {
+  it("J01-2: with storage off or full the note isn't kept, so the result is shown for this visit, not saved or dropped", async () => {
+    const { beginRun, tooLong } = await import("../../features/browser-check/ui");
+    const storage = new FakeStorage();
+    withWindow(storage);
+    expect(beginRun("ok")).toBe(true);
+    storage.setItem = () => { throw new Error("full"); };
+    expect(beginRun("full")).toBe(false);
+    // After five minutes the note may have been removed as old: shown, not taken for a clear.
+    expect(tooLong(0, 5 * 60 * 1000)).toBe(true);
+    expect(tooLong(0, 35 * 1000)).toBe(false);
+    const source = read("features/browser-check/ui/index.tsx");
+    expect(source).toMatch(/if \(!keep \|\| tooLong\(startedAt\)\) \{[\s\S]{0,200}moveTo\(\{ step: "result", decision, run: saved \}\);\n\s+return;/);
+  });
+  it("J01-1: without Web Locks nothing is saved: results and ticks show for this visit only", async () => {
+    const { canKeep } = await import("../../features/browser-check/ui");
+    const had = Object.getOwnPropertyDescriptor(globalThis, "navigator");
+    Object.defineProperty(globalThis, "navigator", { value: {}, configurable: true });
+    try { expect(canKeep()).toBe(false); } finally { if (had) Object.defineProperty(globalThis, "navigator", had); }
+    Object.defineProperty(globalThis, "navigator", { value: { locks: {} }, configurable: true });
+    try { expect(canKeep()).toBe(true); } finally { if (had) Object.defineProperty(globalThis, "navigator", had); }
+    const source = read("features/browser-check/ui/index.tsx");
+    expect(source).toContain("const keep = canKeep() && await withStoreLock(() => beginRun(token));");
+    expect(source).toMatch(/if \(!canKeep\(\)\) \{[\s\S]{0,200}setVisitMarks/);
+  });
+  it("J01-4: old running notes are removed on the next visit, and the storage note says so", async () => {
+    const { pruneRuns, STORAGE_NOTE_MORE } = await import("../../features/browser-check/ui");
+    const storage = new FakeStorage();
+    withWindow(storage);
+    storage.setItem(RUNNING_KEY, JSON.stringify({ old: Date.now() - 6 * 60 * 1000 }));
+    pruneRuns();
+    expect(storage.getItem(RUNNING_KEY)).toBeNull();
+    storage.setItem(RUNNING_KEY, JSON.stringify({ old: Date.now() - 6 * 60 * 1000, now: Date.now() }));
+    pruneRuns();
+    expect(Object.keys(JSON.parse(storage.getItem(RUNNING_KEY)!))).toEqual(["now"]);
+    expect(read("features/browser-check/ui/index.tsx")).toContain("if (canKeep()) void withStoreLock(pruneRuns);");
+    expect(STORAGE_NOTE_MORE).toContain("on your next visit if the page was closed");
+  });
+});

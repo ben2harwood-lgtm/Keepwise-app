@@ -301,7 +301,7 @@ describe("family code word: Astra B35 and B36", () => {
     const fridge = cardText(html, "Fridge card preview");
     // 999 (crime happening now, someone coming to collect), hang up and check the line, the bank, the callback, and never
     // a password, PIN or code (Q03 J01-1 to J01-3).
-    const steps = [FIX.EMERGENCY.now, FIX.EMERGENCY.collect, FIX.WALLET_ASKED, LANDLINE, FIX.PAID, FIX.ORIGINAL, FIX.NO_ANSWER, FIX.NEVER_TELL];
+    const steps = [FIX.EMERGENCY.now, FIX.EMERGENCY.collect, FIX.WALLET_ASKED, LANDLINE, FIX.PAID, FIX.ORIGINAL, FIX.NO_ANSWER, FIX.PASSWORD_OR_CODE, FIX.NEVER_TELL];
     expect(fridge.indexOf(FIX.NO_ANSWER)).toBeGreaterThan(fridge.indexOf(FIX.ORIGINAL));
     expect(fridge.indexOf(FIX.NO_ANSWER)).toBeLessThan(fridge.indexOf(FIX.NEVER_TELL));
     for (const side of [wallet, fridge]) {
@@ -316,16 +316,18 @@ describe("family code word: Astra B35 and B36", () => {
     expect(fridge.indexOf("Our family callback rule")).toBeGreaterThan(fridge.indexOf(FIX.EMERGENCY.collect));
     // The wallet card's first face: 999 and hanging up; the second: the line check, the bank and the callback; the third: the numbers.
     const faces = html.split('aria-label="Wallet card preview"')[1].split(/class="[^"]*walletFace[^"]*"/).slice(1).map((face) => parsePage(`<div ${face}`).text.replace(/\s+/g, " "));
-    // Three folded faces at 8pt, not smaller type (fresh reader on e264201c8): 999 and hanging up; the line check, the bank and the
-    // callback; the numbers, "No answer?" and never a password.
-    expect(faces).toHaveLength(3);
+    // Four folded faces at 8pt, not smaller type (fresh reader on e264201c8): 999 and hanging up; the line check, the bank and the
+    // callback; the numbers and "No answer?"; the recovery line and never a password (round 5, roll-124 J01-3: print fit checked
+    // with code-word-print-fit.mjs, every box full, each face 54 mm).
+    expect(faces).toHaveLength(4);
+    expect(faces[3]).toContain(FIX.PASSWORD_OR_CODE);
     // The line check is on the second face, whole, before the bank: the first has no room for it in print (code-word-print-fit.mjs).
     expect(faces[0]).toContain(FIX.WALLET_ASKED);
     expect(faces[1]).toContain(LANDLINE);
     expect(faces[1].indexOf(LANDLINE)).toBeLessThan(faces[1].indexOf(FIX.PAID));
     expect(faces[1].indexOf(FIX.PAID)).toBeGreaterThan(-1);
     expect(faces[2].indexOf(FIX.NO_ANSWER)).toBeGreaterThan(-1);
-    expect(faces[2].indexOf(FIX.NEVER_TELL)).toBeGreaterThan(-1);
+    expect(faces[3].indexOf(FIX.NEVER_TELL)).toBeGreaterThan(-1);
   });
 
   it("prints a contact's number in full, without the domestic zero after +44 (Astra Q03 J01-5)", async () => {
@@ -532,6 +534,9 @@ describe("Astra RB10 (corrected /code-word, round 4)", () => {
 describe("Astra roll-24 Q02 W1.5 (CLM-422-474)", () => {
   it("doesn't assume the account has a password", async () => {
     const { CODE_WORD_FIXES: FIX } = await import("../../lib/free-tools/code-word-fixes");
-    expect(FIX.PASSWORD_OR_CODE).toBe("Gave away a password or a sign-in code? If someone who hurts or controls you could be watching, get domestic abuse advice first from a device they can’t check. Otherwise, if safe, change the password if there is one, then sign out all other devices. If you can't get in, start the service's own account recovery now. Type its address yourself. If you used that password anywhere else, change it there too.");
+    // Round 5, Astra roll-124 J01-3: the whole recovery under the condition, ROUND-5.md's words exactly.
+    expect(FIX.PASSWORD_OR_CODE).toBe("Gave away a password or a sign-in code? If someone who hurts or controls you could be watching, get domestic abuse advice first from a device they can't check, and don't change anything yet. Otherwise, if you can get in, change the password if there is one, then sign out all other devices. If you can't get in, start the service's own account recovery: type its address yourself. If you used that password anywhere else, change it there too.");
+    const html = await builder(true);
+    for (const label of ["Wallet card preview", "Fridge card preview"]) expect(cardText(html, label).replace(/&#x27;/g, "'")).toContain(FIX.PASSWORD_OR_CODE);
   });
 });
