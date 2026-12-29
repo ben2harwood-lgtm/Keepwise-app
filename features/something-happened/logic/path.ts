@@ -16,7 +16,7 @@ export const LIMITS = { transfer: 5, transferLast: 35, ombudsmanMonths: 6 } as c
 
 export type NextId =
   | "bank" | "secure" | "keep" | "report" | "payment" | "ask-date" | "wait-bank" | "chase-bank" | "claim-undated" | "wait-claim" | "claim-late"
-  | "ask-refund" | "wait-refund" | "chase-refund" | "complain" | "ask-complaint" | "wait-complaint" | "chase-complaint"
+  | "ask-refund" | "refund-late" | "wait-refund" | "chase-refund" | "complain" | "ask-complaint" | "wait-complaint" | "chase-complaint"
   | "ombudsman" | "ombudsman-late" | "wait-ombudsman" | "check-in" | "finished";
 export type Next = NextStep<NextId, StepId>;
 
@@ -84,7 +84,10 @@ function claimNext(record: PathRecord, today: string): Next[] {
   const undated = payment === "transfer" && !last ? [chase("claim-undated")] : [];
   if (outcome === "agreed") {
     const due = refundDate(record);
-    return [...undated, ...(arrivesOn ? [] : [chase("ask-refund")]), ...(due ? [chase(today > due.on ? "chase-refund" : "wait-refund", due.on)] : [])];
+    // Agreeing usually ends a pause, so the money may be due well before the outside limit. Only the bank can say when (Astra
+    // roll-61 Q01 J01-2). With no day from it, ask for one. With a day after the limit, ask why.
+    const wait = arrivesOn && record.paused && due?.from === "rules" ? "refund-late" : "wait-refund";
+    return [...undated, ...(arrivesOn ? [] : [chase("ask-refund")]), ...(due ? [chase(today > due.on ? "chase-refund" : wait, due.on)] : [])];
   }
   if (undated.length) return undated;
   if (last && today > last) return [chase("claim-late", last)];
@@ -108,7 +111,7 @@ function complaintNext(record: PathRecord, today: string): Next | null {
 
 /** Money steps with a deadline that has passed or is running out. */
 const PRESSING: readonly NextId[] = ["claim-late", "chase-bank", "chase-refund", "chase-complaint", "claim-undated", "ombudsman", "ombudsman-late"];
-const WAITING: readonly NextId[] = ["wait-bank", "wait-claim", "wait-refund", "wait-complaint", "wait-ombudsman"];
+const WAITING: readonly NextId[] = ["wait-bank", "wait-claim", "refund-late", "wait-refund", "wait-complaint", "wait-ombudsman"];
 /** Something to do before something to wait for, then the soonest day. */
 const order = ({ id, on }: Next) => `${PRESSING.includes(id) ? 0 : WAITING.includes(id) ? 2 : 1}${on ?? "9"}`;
 

@@ -29,6 +29,10 @@ export function SomethingHappened({ start = null, day }: { start?: Problem | nul
   const [showKept, setShowKept] = useState(false);
   /** A problem chosen again while a plan for it is still open. It may be for someone else, so nothing on it is shown first. */
   const [asked, setAsked] = useState<Problem | null>(null);
+  /** A saved record asked for while something else is open for the same problem. Opening it would replace that. */
+  const [askedKept, setAskedKept] = useState<Problem | null>(null);
+  /** Why a saved record couldn't be opened, so the reader stays on the list. */
+  const [notOpened, setNotOpened] = useState<string | null>(null);
   const question = useRef<HTMLHeadingElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const moved = useRef(false);
@@ -40,18 +44,22 @@ export function SomethingHappened({ start = null, day }: { start?: Problem | nul
     moved.current = true;
     if (chosen !== problem) {
       // A page that is fully kept is put away, so the next person to choose this problem doesn't find it still open.
-      const away = [...pages.current].filter(([id, page]) => id !== chosen && page.settled()).map(([id]) => id);
-      if (away.length) setVisited((list) => list.filter((id) => !away.includes(id)));
+      const done = [...pages.current].filter(([id, page]) => id !== chosen && page.settled()).map(([id]) => id);
+      if (done.length) setVisited((list) => list.filter((id) => !done.includes(id)));
     }
     setProblem(chosen);
     setAsked(null);
+    setAskedKept(null);
+    setNotOpened(null);
     if (chosen) setVisited((list) => list.includes(chosen) ? list : [...list, chosen]);
   }
+
+  const look = () => exclusive(() => setKept(keptProblems()), () => undefined);
 
   /** Next writes the tab's state afresh when it refreshes the page, which loses the mark and the count. */
   function putBack() {
     const now = here.current, state = window.history.state;
-    if (!now || window.kwLeaving || (state?.mark === now.mark && state?.[STEPS_KEY] === now.steps)) return;
+    if (!now || window.kwLeaving || window.kwToHelp || (state?.mark === now.mark && state?.[STEPS_KEY] === now.steps)) return;
     window.history.replaceState({ ...state, mark: now.mark, [STEPS_KEY]: now.steps }, "");
   }
 
@@ -61,6 +69,15 @@ export function SomethingHappened({ start = null, day }: { start?: Problem | nul
   function choose(chosen: Problem | null, saved = false) {
     try {
       const mark = String(Math.random());
+      // Emergency help was asked for and never came. The steps are gone, so this page becomes the first one again, with
+      // what Next keeps for it: without that, Back would load the site afresh and lose what was typed.
+      if (window.kwToHelp && window.kwBefore) {
+        const { state, url } = window.kwBefore;
+        window.history.replaceState({ ...state as object, [STEPS_KEY]: 0 }, "", url);
+        window.kwToHelp = false;
+        window.kwBefore = undefined;
+        here.current = null;
+      }
       putBack();
       const state = window.history.state, steps = Number(state?.[STEPS_KEY] ?? 0);
       window.history.replaceState({ ...state, [STEPS_KEY]: steps }, "");
@@ -71,17 +88,31 @@ export function SomethingHappened({ start = null, day }: { start?: Problem | nul
     show(chosen);
     setResume(saved ? chosen : null);
   }
+  /** A saved record, by its own button. It never opens something else under that name. */
+  function pickKept(chosen: Problem) {
+    const page = pages.current.get(chosen);
+    if (page?.touched() && !page.joined()) { setAsked(null); setNotOpened(null); setAskedKept(chosen); } else choose(chosen, true);
+  }
+  /** Every problem open in this tab goes, with anything half-typed. What is kept on the device stays. */
+  function clearAll() {
+    marks.current.clear();
+    setVisited([]);
+    setResume(null);
+    setShowKept(false);
+    show(null);
+    question.current?.focus();
+  }
   /** From the list. What is already open for that problem is never shown without asking: it may be about another child. */
   function pick(chosen: Problem) {
-    if (pages.current.get(chosen)?.touched()) setAsked(chosen); else choose(chosen);
+    if (pages.current.get(chosen)?.touched()) { setAskedKept(null); setAsked(chosen); } else choose(chosen);
   }
 
   // Leaving clears the page, and so does coming back to a copy the browser held on to.
   useEffect(() => {
-    const wipe = () => { marks.current.clear(); setVisited([]); setProblem(null); setAsked(null); setResume(null); };
+    const wipe = () => { marks.current.clear(); setVisited([]); setProblem(null); setAsked(null); setAskedKept(null); setNotOpened(null); setResume(null); setKept([]); setShowKept(false); };
     // Now, not at the next turn: the browser may freeze the page as it stands.
     const leaving = () => flushSync(wipe);
-    const back = (event: PageTransitionEvent) => { if (event.persisted) wipe(); };
+    const back = (event: PageTransitionEvent) => { if (event.persisted) { wipe(); look(); } };
     window.addEventListener("pagehide", leaving);
     window.addEventListener("pageshow", back);
     return () => { window.removeEventListener("pagehide", leaving); window.removeEventListener("pageshow", back); };
@@ -97,17 +128,16 @@ export function SomethingHappened({ start = null, day }: { start?: Problem | nul
   useEffect(() => {
     // A link within the page also lands here, with no state at all. That isn't a move back.
     const back = (event: PopStateEvent) => {
-      if (!event.state) return;
+      if (!event.state || window.kwToHelp) return;
       here.current = { mark: event.state.mark, steps: Number(event.state[STEPS_KEY] ?? 0) };
       showNow.current(marks.current.get(event.state.mark) ?? null);
     };
-    // Before "Leave this page now" hears the same press.
-    document.addEventListener("click", putBack, true);
+    // On the window, so it comes before "Leave this page now" and the links to emergency help hear the same press.
+    window.addEventListener("click", putBack, true);
     window.addEventListener("popstate", back);
-    return () => { document.removeEventListener("click", putBack, true); window.removeEventListener("popstate", back); };
+    return () => { window.removeEventListener("click", putBack, true); window.removeEventListener("popstate", back); };
   }, []);
 
-  const look = () => exclusive(() => setKept(keptProblems()), () => undefined);
   // A record can go in another tab, or run out, while this list is on show.
   useEffect(() => {
     if (problem !== null) return;
@@ -129,6 +159,7 @@ export function SomethingHappened({ start = null, day }: { start?: Problem | nul
   const shared = (id: Problem) => ({
     day, headingRef: id === problem ? heading : undefined, shown: id === problem,
     resume: resume === id, took: () => setResume((now) => now === id ? null : now),
+    alone: visited.length < 2, onClear: clearAll,
     handle: (page: Handle | null) => { if (page) pages.current.set(id, page); else pages.current.delete(id); },
   });
   const paths: Record<Problem, () => ReactNode> = {
@@ -146,10 +177,19 @@ export function SomethingHappened({ start = null, day }: { start?: Problem | nul
       <section className={styles.start}>
         <h2 ref={question} tabIndex={-1}>{START.question}</h2>
         {kept.length > 0 && (showKept
-          ? kept.map((id) => <button key={id} type="button" className={styles.problem} data-kept onClick={() => choose(id, true)}>
-            <strong>{START.carryOn} {START[id].title.replace(/^./, (first) => first.toLowerCase())}</strong>
-          </button>)
+          ? kept.map((id) => <React.Fragment key={id}>
+            <button type="button" className={styles.problem} data-kept onClick={() => pickKept(id)}>
+              <strong>{START.carryOn} {START[id].title.replace(/^./, (first) => first.toLowerCase())}</strong>
+            </button>
+            {askedKept === id && <div className={`${styles.warning} ${styles.ask}`} role="status">
+              <P>{NEW.elsewhere}</P>
+              <button type="button" className="button button-primary" onClick={() => choose(id)}>{NEW.backToIt}</button>
+              <button type="button" className="button button-secondary" onClick={() => { setNotOpened(null); pages.current.get(id)?.openKept((problem) => { if (problem) setNotOpened(problem); else choose(id); }); }}>Open the kept record</button>
+              <button type="button" className="button button-secondary" onClick={() => setAskedKept(null)}>{NEW.cancel}</button>
+            </div>}
+          </React.Fragment>)
           : <button type="button" className="button button-secondary" onClick={() => setShowKept(true)}>{START.saved}</button>)}
+        {notOpened && <p role="status" className={styles.warning}>{notOpened}</p>}
         {PROBLEMS.map((id) => <React.Fragment key={id}>
           <button type="button" className={styles.problem} onClick={() => pick(id)}>
             <strong>{START[id].title}</strong>
@@ -158,14 +198,16 @@ export function SomethingHappened({ start = null, day }: { start?: Problem | nul
           {asked === id && <div className={`${styles.warning} ${styles.ask}`} role="status">
             <P>{NEW.startedAlready}</P>
             <button type="button" className="button button-primary" onClick={() => choose(id)}>{NEW.backToIt}</button>
-            <button type="button" className="button button-secondary" onClick={() => { pages.current.get(id)?.another(); choose(id); }}>{NEW.startOther}</button>
+            {pages.current.get(id)?.another
+              ? <button type="button" className="button button-secondary" onClick={() => { pages.current.get(id)?.another?.(); choose(id); }}>{NEW.startOther}</button>
+              : <P>{NEW.noRoom}</P>}
             <button type="button" className="button button-secondary" onClick={() => setAsked(null)}>{NEW.cancel}</button>
           </div>}
         </React.Fragment>)}
       </section>
       {visited.length > 0 && <section className={styles.start}>
         <P>{START.stillOpen}</P>
-        <button type="button" className="button button-secondary" onClick={() => { setVisited([]); setResume(null); setAsked(null); question.current?.focus(); }}>{START.clearOpen}</button>
+        <button type="button" className="button button-secondary" onClick={clearAll}>{START.clearOpen}</button>
       </section>}
       <P><Threats /></P>
       <P>{START.worried} <a href="/emergency#grooming">{START.help}</a></P>

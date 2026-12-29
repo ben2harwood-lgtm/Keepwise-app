@@ -11,12 +11,17 @@ const SLOW_MS = 15_000;
 /** The steady timer can stand still while a phone sleeps. Then it and the clock no longer agree, and neither is believed. */
 const DRIFT_MS = 60_000;
 
-/** `asked` is `performance.now()` when the server was asked. No time in the answer, or no answer, leaves nothing to go by. */
-export function trustServerTime(now: number | undefined, asked: number): void {
+/**
+ * `asked` and `clock` are `performance.now()` and `Date.now()` when the server was asked. No time in the answer, or no
+ * answer, leaves nothing to go by. A phone that slept while the answer was on its way leaves nothing new: the timer stood
+ * still, so the answer looks quick, but its time is old (Astra roll-61 Q01 J01-3).
+ */
+export function trustServerTime(now: number | undefined, asked: number, clock: number): void {
   if (typeof now !== "number" || !Number.isFinite(now)) { anchor = null; return; }
   const timer = performance.now();
-  if (timer - asked > SLOW_MS) return;
-  anchor = { now, timer, clock: Date.now() };
+  const today = Date.now();
+  if (timer - asked > SLOW_MS || Math.abs(today - clock - (timer - asked)) > DRIFT_MS) return;
+  anchor = { now, timer, clock: today };
 }
 
 function serverNow(): number | null {

@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { PICTURE_HELP } from "../../../lib/safety/picture-help";
 import {
-  assessed, callsPolice, changedPicture, CONTACTS, emptyPicture, keepablePicture, KINDS, nextPicture, parsePicture, pictureAnswered, pictureDone, PICTURE_STEPS, removalDate, sameSchool, SCHOOL, schoolDate, TALK,
+  assessed, callsPolice, pictureAsks, changedPicture, CONTACTS, emptyPicture, keepablePicture, KINDS, nextPicture, parsePicture, pictureAnswered, pictureDone, PICTURE_STEPS, removalDate, sameSchool, SCHOOL, schoolDate, TALK,
   type PictureNextId, type PictureRecord, type PictureStep,
 } from "../logic/picture";
 import { CHECK_INS, checkInOn, FOUR_NATIONS, toggled, YES_NO } from "../logic/shared";
@@ -205,7 +205,7 @@ function rows(record: PictureRecord, today: string): Row[] {
 }
 
 export const picture: Plan<PictureRecord, PictureStep, PictureNextId> = {
-  problem: "picture", parse: parsePicture, keepable: keepablePicture, asking: (record) => !assessed(record) && !callsPolice(record), empty: emptyPicture, changed: changedPicture, first: <>{meeting}<Hurting /></>, notThis: <Threats />, keepNote: PICTURE.keepNote, neverKept: PICTURE.askAgain,
+  problem: "picture", parse: parsePicture, keepable: keepablePicture, asking: pictureAsks, empty: emptyPicture, changed: changedPicture, first: <>{meeting}<Hurting /></>, notThis: <Threats />, keepNote: PICTURE.keepNote, neverKept: PICTURE.askAgain,
   begin: (startedOn) => ({ startedOn }),
   steps: PICTURE_STEPS, stepWords: PICTURE_STEP_WORDS, done: pictureDone, answered: pictureAnswered, next: nextPicture, nextWords: PICTURE_NEXT,
   actions: { what: <>{meeting}{warning}</>, police: <>{meeting}{warning}{police()}</>, "police-again": <>{meeting}{police()}</>, child: warning },

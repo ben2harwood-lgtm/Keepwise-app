@@ -174,14 +174,15 @@ export function useKept<R>(slot: Slot<R>, { plans, blank, dirty, started, ready,
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only while it can't be read
   }, [outOfReach, ready]);
 
-  function openOther() {
+  function openOther(then?: (problem: string | null) => void) {
     setNote(null);
     exclusive(() => {
       const found = openRecord(slot);
+      then?.(found.state === "kept" ? null : found.state === "none" ? KEEP_NOTES.gone : found.state === "unreadable" ? NEW.unreadable : KEEP_NOTES.busy);
       if (found.state === "kept") show(found);
       else if (latest.current.stale) look();
       else { become(found.state === "none" ? "off" : found.state); if (found.state === "none") setNote("gone"); }
-    }, () => setNote("busy"));
+    }, () => { setNote("busy"); then?.(KEEP_NOTES.busy); });
   }
 
   return {
@@ -193,7 +194,7 @@ export function useKept<R>(slot: Slot<R>, { plans, blank, dirty, started, ready,
     recheck: lookNow,
     retry() { exclusive(() => { if (seen.current !== null && write(seen.current.version)) setNote("kept"); }, () => failed("busy")); },
     keep() { setNote(null); exclusive(() => { if (latest.current.state === "off" && write(null)) setNote("kept"); }, () => setNote("busy")); },
-    openOther,
+    openOther: (then?: (problem: string | null) => void) => openOther(then),
     /** Puts the plans on this page beside the ones already kept, and changes none of those. */
     join() {
       setNote(null);
@@ -207,13 +208,11 @@ export function useKept<R>(slot: Slot<R>, { plans, blank, dirty, started, ready,
         if (written.state === "kept") { show({ ...written, plans: both }, true); setNote("kept"); } else setNote("failed");
       }, () => setNote("busy"));
     },
-    /** The adult cleared the page, so nothing on it came from an older copy any more. */
-    forget() { if (latest.current.stale) become("elsewhere"); },
     /** What the adult is about to delete, so a newer copy is never deleted in its place. */
     version: () => seen.current?.version ?? storedVersion(slot.problem),
     remove(version: string | null) { exclusive(() => {
       const done = deleteSeen(slot.problem, version);
-      if (done !== "deleted") { look(); setNote(done === "changed" ? "changedFirst" : "notDeleted"); }
+      if (done !== "deleted") { look(); setNote(done === "changed" ? "changedFirst" : done === "unchecked" ? "unchecked" : "notDeleted"); }
       // A record that couldn't be opened never reached this page, so what is on it is something else and stays.
       else if (latest.current.state === "unreadable") { become("off"); setNote("deleted"); }
       else clear("off", "deleted");
@@ -221,8 +220,8 @@ export function useKept<R>(slot: Slot<R>, { plans, blank, dirty, started, ready,
   };
 }
 
-export function KeepPanel<Step extends string>({ problem, keepNote, kept, started, touched, finished, prints, title, waiting, onOpen, onClear }: {
-  problem: Problem; keepNote?: string; kept: ReturnType<typeof useKept>; started: boolean; touched: boolean; finished: boolean; prints: boolean; title: string;
+export function KeepPanel<Step extends string>({ problem, keepNote, kept, started, alone, clearable, finished, prints, title, waiting, onOpen, onClear }: {
+  problem: Problem; keepNote?: string; kept: ReturnType<typeof useKept>; started: boolean; alone: boolean; clearable: boolean; finished: boolean; prints: boolean; title: string;
   /** Steps with something typed that hasn’t been added yet, with their numbers. */
   waiting: readonly { step: Step; number: number }[]; onOpen: (step: Step) => void; onClear: () => void;
 }) {
@@ -238,7 +237,7 @@ export function KeepPanel<Step extends string>({ problem, keepNote, kept, starte
 
   return <section id={`keep-${problem}`} className={`card ${styles.keep}`} aria-labelledby={`keep-heading-${problem}`}>
     <h2 id={`keep-heading-${problem}`} ref={heading} tabIndex={-1}>{unsure ? "We can’t check the kept record" : behind ? "Your latest changes aren’t kept" : state === "on" ? "Kept on this device" : title}</h2>
-    <p role="status" className={styles.note} data-problem={note === "failed" || note === "notDeleted" || note === "busy" || note === "changedFirst" || note === "full" || undefined}>{note && !(unsure && note === "kept") && KEEP_NOTES[note]}</p>
+    <p role="status" className={styles.note} data-problem={note === "failed" || note === "notDeleted" || note === "busy" || note === "changedFirst" || note === "unchecked" || note === "full" || undefined}>{note && !(unsure && note === "kept") && KEEP_NOTES[note]}</p>
     {waiting.length > 0 && <div className={`${styles.warning} ${styles.ask}`} role="status">
       <p>{NEW.unsaved}</p>
       {waiting.map(({ step, number }) => <button key={step} type="button" className="button button-secondary" onClick={() => onOpen(step)}>
@@ -293,6 +292,7 @@ export function KeepPanel<Step extends string>({ problem, keepNote, kept, starte
         requestAnimationFrame(() => askButton.current?.focus());
       }}>Don’t delete it</button>
     </div>}
-    {touched && state !== "on" && <button type="button" className="button button-secondary" onClick={onClear}>Clear everything on this page</button>}
+    {clearable && !alone && <p>{NEW.clearsAll}</p>}
+    {clearable && <button type="button" className="button button-secondary" onClick={onClear}>Clear everything on this page</button>}
   </section>;
 }

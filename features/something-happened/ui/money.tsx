@@ -9,7 +9,7 @@ import {
   APPROVED, CONTACT_WORDS, NATION_WORDS, NEW, NEXT_WORDS, OUTCOME_WORDS, PAYMENT_WORDS, PEOPLE_WORDS, SOURCES, STEP_WORDS, SUPPORT,
 } from "../words";
 import { SHARED } from "../words-shared";
-import { CheckIns, Choice, ContactForm, DateField, Due, OtherPerson, P, Threats, Tick, Watched, type Part } from "./parts";
+import { CheckIns, Choice, ContactForm, DateField, Due, OtherPerson, P, ReportFraud, Threats, Tick, Watched, type Part } from "./parts";
 import { checkInRow, contactRows, dated, type Plan, type Row } from "./plan";
 import styles from "./path.module.css";
 
@@ -67,15 +67,14 @@ function Report(part: MoneyPart) {
   return <>
     <P>{SHARED.ni101}</P>
     <P className={styles.warning}>{SHARED.stillHappening}</P>
+    <P>{SHARED.landline}</P>
     <P>{SHARED.scotland}</P>
     <P>{SHARED.ongoing}</P>
     <Choice legend="Where do you live?" options={NATIONS} words={NATION_WORDS} value={record.nation}
       onChange={(nation) => change({ nation })} />
     {record.nation === "england-wales" && <P>{SHARED.englandScam}</P>}
     {record.nation === "ni" && <P>{SHARED.niScam}</P>}
-    {record.nation && record.nation !== "scotland" && <P className={styles.lead}>
-      Otherwise use <a href="https://www.reportfraud.police.uk/" target="_blank" rel="noopener noreferrer">Report Fraud</a> online or call 0300 123 2040.
-    </P>}
+    {record.nation && record.nation !== "scotland" && <P className={styles.lead}><ReportFraud /></P>}
     {record.nation && !record.noReport && <ContactForm id="report" words={CONTACT_WORDS.report} part={part} />}
     {!record.contacts.report && <Tick checked={record.noReport} onChange={() => change({ noReport: !record.noReport })}>I’m not recording a report here.</Tick>}
   </>;
@@ -202,7 +201,7 @@ function rows(record: PathRecord, today: string): Row[] {
 }
 
 export const money: Plan<PathRecord, (typeof STEPS)[number], keyof typeof NEXT_WORDS> = {
-  problem: "money", parse: parseRecord, empty: emptyRecord, changed, first: <><P className={styles.urgent}>{SHARED.stillHappening}</P><P>{SHARED.ongoing}</P><P>{SHARED.courier}</P></>, notThis: <><Threats /> {SHARED.threatsMoney}</>,
+  problem: "money", parse: parseRecord, empty: emptyRecord, changed, first: <><P className={styles.urgent}>{SHARED.stillHappening}</P><P>{SHARED.ongoing}</P><P>{SHARED.courier}</P></>, notThis: <Threats />,
   begin: (startedOn) => ({ startedOn }),
   steps: STEPS, stepWords: STEP_WORDS, done: stepDone, answered: stepAnswered, next: nextAction, nextWords: NEXT_WORDS,
   actions: { bank: callBank },

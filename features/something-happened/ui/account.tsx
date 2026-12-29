@@ -13,7 +13,7 @@ import {
   ACCOUNT_PEOPLE, ACCOUNT_SOURCES, ACCOUNT_STEP_WORDS, EMAIL_CHECK, EMAIL_WORDS, LOCK_WORDS, OTHERS_WORDS, WARN,
 } from "../words-account";
 import { SHARED } from "../words-shared";
-import { CheckIns, Choice, ContactForm, DateField, Due, OtherPerson, Outside, P, Threats, Tick, Watched, type Part } from "./parts";
+import { CheckIns, Choice, ContactForm, DateField, Due, OtherPerson, Outside, P, ReportFraud, Threats, Tick, Watched, type Part } from "./parts";
 import { checkInRow, contactRows, dated, earlierRow, type Plan, type Row } from "./plan";
 import styles from "./path.module.css";
 
@@ -106,9 +106,7 @@ function Report(part: AccountPart) {
     <Choice legend="Where do you live?" options={NATIONS} words={NATION_WORDS} value={record.nation} onChange={(nation) => change({ nation })} />
     {record.nation === "england-wales" && <P>{SHARED.englandScam}</P>}
     {record.nation === "ni" && <P>{SHARED.niScam}</P>}
-    {record.nation && record.nation !== "scotland" && <P className={styles.lead}>
-      Otherwise use <Outside href="https://www.reportfraud.police.uk/">Report Fraud</Outside> online or call 0300 123 2040.
-    </P>}
+    {record.nation && record.nation !== "scotland" && <P className={styles.lead}><ReportFraud /></P>}
     {record.nation && !record.noReport && <ContactForm id="report" words={CONTACT_WORDS.report} part={part} />}
     {!record.contacts.report && <Tick checked={record.noReport} onChange={() => change({ noReport: !record.noReport })}>I’m not recording a report here.</Tick>}
   </>;

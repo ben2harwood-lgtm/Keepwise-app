@@ -9,18 +9,23 @@ const { outputFiles } = await build({
     import "./app/globals.css";
     import { createRoot } from "react-dom/client";
     import { BrowserGate } from "./components/household/BrowserBoundary";
+    import { PathnameContext } from "next/dist/shared/lib/hooks-client-context.shared-runtime";
+    import { LeavePage } from "./components/free-tools/LeavePage";
     import { LeaveNow } from "./features/something-happened/ui/leave";
     import { SomethingHappened } from "./features/something-happened/ui/path";
     const check = async () => {
-      if (/slow=/.test(document.cookie)) await new Promise((done) => setTimeout(done, 250));
+      const slow = Number(document.cookie.match(/slow=(\\d+)/)?.[1] ?? 0);
+      if (slow) await new Promise((done) => setTimeout(done, slow));
       const who = document.cookie.match(/who=(\\w+)/)?.[1];
       return who ? { owner: who, member: true, backup: btoa(who.repeat(32)), expires: Date.now() + 6e6, now: Number(document.cookie.match(/server=(\\d+)/)?.[1] ?? Date.now()) } : null;
     };
     if (!history.state) history.replaceState({}, "");
-    createRoot(document.getElementById("root")).render(<BrowserGate checkAction={check}>
-      {location.pathname.startsWith("/library/x") ? <><LeaveNow /><SomethingHappened /></> : <p id="other">Other page</p>}
-      <form action="/auth/sign-out" method="post"><button>Sign out now</button></form>
-    </BrowserGate>);
+    // As app/library/layout.tsx and template.tsx do: the way out is outside the sign-in check.
+    createRoot(document.getElementById("root")).render(location.pathname === "/emergency" ? <p id="other">Emergency help <LeavePage>Leave this page now</LeavePage></p>
+      : <PathnameContext.Provider value={location.pathname}><LeaveNow path="/library/x/something-happened" /><BrowserGate checkAction={check}>
+        {location.pathname.startsWith("/library/x") ? <><SomethingHappened /><p><a href="/emergency">Official help</a></p></> : <p id="other">Other page</p>}
+        <form action="/auth/sign-out" method="post"><button>Sign out now</button></form>
+      </BrowserGate></PathnameContext.Provider>);
   ` },
 });
 const css = outputFiles.find((file) => file.path.endsWith(".css")).text;

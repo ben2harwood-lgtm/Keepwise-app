@@ -19,7 +19,7 @@ import { opened } from "../../features/something-happened/logic/book";
 import { makeContact, refProblem } from "../../features/something-happened/logic/shared";
 import { FirstHourHelp } from "../../app/first-hour/FirstHourHelp";
 import { FIRST_HOUR_LINES } from "../../lib/safety/help-page-lines";
-import { EMERGENCY_CARDS, plain, REPORT } from "../../lib/safety/help-pages";
+import { EMERGENCY_CARDS, plain } from "../../lib/safety/help-pages";
 import { isLaunchPath } from "../../lib/launch";
 import { pendingOpen } from "../helpers/switch-state";
 import { BULLYING_HELP, PICTURE_HELP, pictureHelpHeld } from "../../lib/safety/picture-help";
@@ -300,13 +300,20 @@ describe("wording", () => {
   const emergency = page(EmergencyPage);
   // The rebuilt pages, whether or not they are switched on yet: this feature opens in the same release as them.
   const rebuilt = `${page(FirstHourHelp)} ${EMERGENCY_CARDS().flatMap(({ blocks }) => blocks.map(plain)).join(" ")}`;
-  const urgent = `${rebuilt} ${emergency}`;
+  // Agreed with the emergency thread on 29 December. Its own page has these once its commit is joined; until then they stand in for it.
+  const NEW_SECOND = "Watch for a second scam. Don't trust unexpected offers to refund you or get your money back, even if there's no fee. If someone says they're from your bank, check by calling the number on your card or statement.";
+  it("carries the shared landline line settled on 29 December (item A), and says who the bank's protection is for", () => {
+    expect(SHARED.landline).toBe("Hang up. Use a different phone line if you can. If you call your bank, a relative or any non-emergency number on the landline they rang, first ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Or wait at least 10 to 15 minutes after hanging up, because the scammer may still be connected. Never wait to call 999.");
+    // The emergency pages only ask people to tell the bank, so this line is ours alone (CLM-9882).
+    expect(SHARED.vulnerable).toContain("if a vulnerability made it significantly harder to protect yourself");
+  });
+  const urgent = `${rebuilt} ${emergency} ${NEW_SECOND}`;
   const guide = guideText("cyberbullying");
 
   it.each(Object.entries({ ...APPROVED, ...accountWords.ACCOUNT_COPIED }))("%s matches the live page word for word", (_, line) => {
     expect(urgent).toContain(line);
   });
-  it.each(["watched", "stillHappening", "courier", "landline", "scotland", "ongoing", "englandScam", "niScam", "ni101", "vulnerable", "theft", "theftLater"] as const)("scams and phones: %s matches the rebuilt pages word for word", (id) => {
+  it.each(["watched", "stillHappening", "courier", "scotland", "ongoing", "englandScam", "niScam", "ni101", "theft", "theftLater"] as const)("scams and phones: %s matches the rebuilt pages word for word", (id) => {
     expect(rebuilt).toContain(SHARED[id]);
   });
   it.each(Object.entries(bullyingWords.BULLYING_COPIED))("%s matches the live page or guide word for word", (_, line) => {
@@ -426,12 +433,14 @@ describe("wording", () => {
     expect(text(shown(picture, { school: "yes", pressure: "yes" }))).not.toContain(tick);
     expect(text(shown(picture, { school: "yes", kind: "other", pressure: "no" }))).toContain(tick);
   });
-  it("puts the police exceptions before Report Fraud", () => {
+  it("puts the police exceptions before Report Fraud, and says when it is for you (roll-61 Q05 J01-1)", () => {
+    const OTHERWISE = "If you live outside Scotland and the scam happened outside Scotland, and none of the police warnings above applies, use Report Fraud online or call 0300 123 2040.";
     for (const plan of [money, account]) {
       const report = (nation: string) => text(step(shown(plan as { empty: object }, { nation } as object), `${plan.problem}-report`));
       const ni = report("ni"), england = report("england-wales");
-      inOrder(ni, SHARED.scotland, SHARED.ongoing, SHARED.niScam, REPORT.OTHERWISE);
-      inOrder(england, SHARED.scotland, SHARED.ongoing, SHARED.englandScam, REPORT.OTHERWISE);
+      if (plan === money) inOrder(ni, SHARED.stillHappening, SHARED.landline, SHARED.scotland);
+      inOrder(ni, SHARED.scotland, SHARED.ongoing, SHARED.niScam, OTHERWISE);
+      inOrder(england, SHARED.scotland, SHARED.ongoing, SHARED.englandScam, OTHERWISE);
     }
   });
   it("mentions Report Remove only for a sexual picture", () => {

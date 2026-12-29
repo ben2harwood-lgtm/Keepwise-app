@@ -2,14 +2,15 @@ import { readFileSync } from "node:fs";
 import { IDBFactory } from "fake-indexeddb";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { sliceReaders } from "../../features/_shell/generated-state";
-import { deleteRecords, deleteSeen, exclusive, inIncidentTurn, keepRecord, keptProblems, openRecord, storedVersion, sweepRecords, SWEPT, type Slot } from "../../features/something-happened/browser";
+import { deleteRecords, deleteSeen, exclusive, inIncidentTurn, keepRecord, keptProblems, openRecord, storedVersion, sweepRecords, SWEPT, type Found, type Slot } from "../../features/something-happened/browser";
 import { INCIDENT_KEYS, incidentKey, PROBLEMS, type Problem } from "../../features/something-happened/key";
-import { answered, newBook, type Book, type Entry } from "../../features/something-happened/logic/book";
+import { answered, newBook, rechecked, type Book, type Entry } from "../../features/something-happened/logic/book";
 import { emptyAccount, parseAccount } from "../../features/something-happened/logic/account";
 import { emptyBullying, parseBullying } from "../../features/something-happened/logic/bullying";
 import { changedPicture, emptyPicture, keepablePicture, parsePicture, type PictureRecord } from "../../features/something-happened/logic/picture";
 import { emptyRecord, parseRecord, type PathRecord } from "../../features/something-happened/logic/record";
 import { openProblem } from "../../features/something-happened/open";
+import { money as moneyPlan } from "../../features/something-happened/ui/money";
 import { picture as picturePlan } from "../../features/something-happened/ui/picture";
 import { beginSignOut, openBrowser } from "../../lib/household/browser-privacy";
 import { INCIDENT_LOCK } from "../../lib/household/incident-lock";
@@ -25,7 +26,7 @@ const slot = { problem: "money", parse: parseRecord } as const;
 const stored = (problem: Problem = "money") => window.localStorage.getItem(incidentKey(problem));
 const kept = (problem?: Problem) => JSON.parse(stored(problem)!) as Record<string, unknown> & { plans: { done: boolean; record: Record<string, unknown> }[] };
 /** What the server says the day is. Null: it couldn't be asked. */
-const serverSays = (day: string | null) => trustServerTime(day === null ? undefined : Date.parse(`${day}T12:00:00Z`), performance.now());
+const serverSays = (day: string | null) => trustServerTime(day === null ? undefined : Date.parse(`${day}T12:00:00Z`), performance.now(), Date.now());
 
 const record: PathRecord = {
   startedOn: null, who: "child", nation: "scotland", payment: "transfer", contacts: { bank: { on: "2027-01-11", ref: "AB 123" } }, noBank: false,
@@ -165,6 +166,15 @@ describe("deleting it", () => {
     expect(stored()).toBeNull();
     expect(deleteSeen("money", newer.mark.version)).toBe("deleted");
   });
+  it("never deletes when it can't read what is there now (roll-61 Q06 J01-9)", () => {
+    const { mark, raw } = keep();
+    const read = window.localStorage.getItem;
+    window.localStorage.getItem = (key: string) => { if (key === incidentKey("money")) throw new Error("no"); return read(key); };
+    expect(deleteSeen("money", mark.version)).toBe("unchecked");
+    expect(deleteSeen("money", null)).toBe("unchecked");
+    window.localStorage.getItem = read;
+    expect(stored()).toBe(raw);
+  });
   it("goes at sign-out, and can't be written while signed out", async () => {
     keep();
     beginSignOut();
@@ -238,7 +248,7 @@ describe("deleting it", () => {
     expect(gate).toContain("void dropOldRecord();");
     expect(gate).toContain("exclusive(() => sweepRecords(), () => undefined)");
     // It waits for the account check, which brings the server's date.
-    expect(gate).toMatch(/trustServerTime\(account\?\.now, asked\);[\s\S]*\}\)\.finally\(\(\) => \{ if \(!gone\) void dropOldRecord\(\); \}\);/);
+    expect(gate).toMatch(/trustServerTime\(account\?\.now, asked, clock\);[\s\S]*\}\)\.finally\(\(\) => \{ if \(!gone\) void dropOldRecord\(\); \}\);/);
     // Clear everything tries the records whatever happened to course progress, and when the check can't read them
     // (Astra B03 J03-2): tests/household/astra-26-dec.test.tsx.
     // Only records the dialog listed when it opened are deleted (Astra R40 J01-5).
@@ -315,6 +325,22 @@ describe("a plan each", () => {
     expect(openProblem("2027-01-12")).toBeNull();
     keepIn(slot, [plan(over, true), plan(record, false, SECOND)]);
     expect(openProblem("2027-01-12")).toEqual({ on: null });
+  });
+  it("goes by the answers, not an old note that a plan was finished (roll-61 Q01 J01-1)", () => {
+    // An answer corrected on the way in, so the bank call is still to make.
+    const wrong = { ...record, contacts: {}, noBank: true, payment: "transfer" as const };
+    keepIn(slot, [plan(record, true)]);
+    window.localStorage.setItem(incidentKey("money"), JSON.stringify({ ...kept(), plans: [plan(wrong, true)] }));
+    expect(openProblem("2027-01-12")).toEqual({ on: null });
+    const found = openRecord(slot) as Found<PathRecord>;
+    expect(found.plans[0].done).toBe(true);
+    expect(rechecked(moneyPlan, found.plans)[0].done).toBe(false);
+    // A picture plan whose private answers were never kept still goes by its note, and nothing changes needlessly.
+    const quiet = [plan(emptyPicture, true)];
+    expect(rechecked(picturePlan, quiet)).toBe(quiet);
+    keepIn({ problem: "picture", parse: parsePicture }, [plan({ ...emptyPicture, startedOn: "2027-01-11" }, true)]);
+    deleteRecords(["money"]);
+    expect(openProblem("2027-01-12")).toBeNull();
   });
   it("keeps the corrected copy of every plan, and refuses two with one id (roll-31 Q03 J01-11)", () => {
     keepIn(slot, [plan(record), plan(theirs, false, SECOND)]);

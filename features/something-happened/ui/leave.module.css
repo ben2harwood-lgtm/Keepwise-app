@@ -1,0 +1,12 @@
+/* Stays in view, below the site's header, so there is always a way out. The store apps hide that header. */
+.leave {
+  position: sticky;
+  /* The header grows with the reader's text size. */
+  top: calc(max(80px, 3rem) + env(safe-area-inset-top, 0px));
+  /* Over the page, under the header and its menu. */
+  z-index: 5;
+  width: fit-content;
+  /* On the right, because the page's own buttons start on the left. */
+  margin: var(--kw-space-3) max(var(--kw-space-4), calc((100% - 1224px) / 2)) var(--kw-space-3) auto;
+}
+:global(html[data-app="1"]) .leave { top: calc(8px + env(safe-area-inset-top, 0px)); }

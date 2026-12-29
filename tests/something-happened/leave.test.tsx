@@ -2,17 +2,31 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { LeaveNow } from "../../features/something-happened/ui/leave";
 import { tabTitle } from "../../lib/member/tab-titles";
-import { MemberFrame } from "../../lib/member/ui";
+
+const at = vi.hoisted(() => ({ path: "/library/x/something-happened" }));
+vi.mock("next/navigation", () => ({ usePathname: () => at.path }));
 
 // What a press does is tried in a browser: tests/free-tools/leave-page.mjs and browser.mjs here.
-it("puts the quick exit before everything else on the page, ready before the scripts are", () => {
-  const html = renderToStaticMarkup(<MemberFrame title="Title" first={<LeaveNow />}>Words</MemberFrame>);
-  expect(html.indexOf("window.kwEarlyLeave=")).toBeGreaterThan(-1);
-  expect(html.indexOf("window.kwEarlyLeave=")).toBeLessThan(html.indexOf("data-leave=\"\""));
-  expect(html.indexOf("Leave this page now")).toBeLessThan(html.indexOf("<h1"));
+it("puts the quick exit on this page only, ready before the scripts are", () => {
+  const html = () => renderToStaticMarkup(<LeaveNow path="/library/x/something-happened" />);
+  expect(html().indexOf("window.kwEarlyLeave=")).toBeGreaterThan(-1);
+  expect(html().indexOf("window.kwEarlyLeave=")).toBeLessThan(html().indexOf("data-leave=\"\""));
+  expect(html()).toContain("Leave this page now");
+  at.path = "/library/household";
+  expect(html()).toBe("");
+});
+
+// A template is inside its layout, so the sign-in check, which makes the page inert, never covers what the layout draws itself.
+it("keeps the quick exit outside the sign-in check, above the page (roll-61 Q03 J01-1)", () => {
+  const layout = readFileSync("app/library/layout.tsx", "utf8");
+  expect(layout.indexOf("<LeaveNow ")).toBeGreaterThan(-1);
+  expect(layout.indexOf("<LeaveNow ")).toBeLessThan(layout.indexOf("<aside"));
+  expect(layout).toMatch(/getCapability\("something-happened", process\.env\.LAUNCH_ALL === "1"\) && <LeaveNow /);
+  expect(readFileSync("app/library/template.tsx", "utf8")).toContain("BrowserTemplate");
+  expect(readFileSync("app/library/x/[feature]/page.tsx", "utf8")).not.toContain("LeaveNow");
 });
 
 // Read from every feature's own file, because the index the tests build holds only the ones that are open.

@@ -250,9 +250,9 @@ export function BrowserGate({ children, checkAction, words }: Props) {
       const { pathname, search } = window.location;
       const params = new URLSearchParams(search);
       const asking: CheckSession = inTime(async () => {
-        const asked = performance.now();
-        const account = await check.current().catch((error: unknown) => { trustServerTime(undefined, asked); throw error; });
-        trustServerTime(account?.now, asked);
+        const asked = performance.now(), clock = Date.now();
+        const account = await check.current().catch((error: unknown) => { trustServerTime(undefined, asked, clock); throw error; });
+        trustServerTime(account?.now, asked, clock);
         return account;
       });
       const checkNow: CheckSession = async () => { try { return await asking(); } catch (error) { unanswered = true; throw error; } };

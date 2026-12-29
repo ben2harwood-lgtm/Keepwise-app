@@ -52,6 +52,8 @@ export const callsPolice = (record: PictureRecord) => record.pressure === "yes" 
 /** Every question in step 2 has an answer. Nothing about taking it down shows before then. */
 export const assessed = (record: PictureRecord) =>
   record.pressure !== null && (record.kind === "other" || (record.kind === "sexual" && record.advice !== null));
+/** The page still needs the answers that are never stored. */
+export const pictureAsks = (record: PictureRecord) => !assessed(record) && !callsPolice(record);
 
 function settle(record: PictureRecord): PictureRecord {
   const { school } = record.contacts;
