@@ -216,7 +216,10 @@ describe("deleting now, beside deleting at the end (Astra roll-46 Q04 J01-1)", (
     rpc.mockImplementation(async (name: string) => name === "kwa_waiting" ? waiting : name === "kws_gifts_for" ? gifts : { data: { due: null, pending: false } });
     vi.stubEnv("KEEPWISE_APPLE_IAP", "1"); mocks.withheld.add("CLM-400-358"); expect(await page()).not.toContain(line); expect(rpc.mock.calls.some(([name]) => name === "kwa_waiting")).toBe(false);
     mocks.withheld.clear(); mocks.approved.add("CLM-400-358"); const html = await page(); expect(html).toContain(line); expect(html).toContain("Permanently delete my account");
-    for (const answer of [{ data: null }, { data: null, error: { message: "down" } }]) { waiting = answer; const none = await page(); expect(none).not.toContain(line); expect(none).toContain("Permanently delete my account"); }
+    // It couldn't be looked up: never silence. Its own line, once approved, says "if".
+    const unsure = "If you started an Apple purchase that is still waiting for approval, it could still go through after you delete your account.";
+    waiting = { data: null, error: { message: "down" } }; expect(await page()).not.toContain(unsure); mocks.approved.add("CLM-400-359"); expect(await page()).toContain(unsure);
+    for (const answer of [{ data: null }]) { waiting = answer; const none = await page(); expect(none).not.toContain(line); expect(none).not.toContain(unsure); expect(none).toContain("Permanently delete my account"); }
     waiting = { data: period }; vi.stubEnv("KEEPWISE_APPLE_IAP", ""); expect(await page()).not.toContain(line);
   });
   it("says Apple goes on charging only when we sell through Apple and the line is approved", async () => {

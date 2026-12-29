@@ -16,6 +16,7 @@ vi.mock("../lib/trust/claims", async (original) => { const real = await original
 import { POST as requestLink } from "../app/auth/request/route";
 import { POST as typeCode } from "../app/auth/code/route";
 import SignInPage from "../app/sign-in/page";
+import { KEEP_COOKIE } from "../lib/auth/renewal";
 import { visitorOf } from "../lib/auth/attempts";
 import { setBy } from "./helpers/sign-in-cookies";
 
@@ -24,7 +25,7 @@ const TOKEN = `header.${Buffer.from(JSON.stringify({ exp: Math.floor(Date.now() 
 const post = (path: string, body: string, ip = "203.0.113.9", cookie = "") => new NextRequest(`${ORIGIN}${path}`, { method: "POST",
   headers: { "content-type": "application/x-www-form-urlencoded", origin: ORIGIN, "cf-connecting-ip": ip, ...(cookie ? { cookie } : {}) }, body });
 const waiting = (email = "adult@example.test") => `${FLOW_COOKIE}=${NONCE}; ${EMAIL_COOKIE}=${encodeURIComponent(email)}`;
-const ask = (email = "adult@example.test", ip?: string, cookie = "") => requestLink(post("/auth/request", `email=${encodeURIComponent(email)}&adult=yes`, ip, cookie));
+const ask = (email = "adult@example.test", ip?: string, cookie = "", keep = false) => requestLink(post("/auth/request", `email=${encodeURIComponent(email)}&adult=yes${keep ? "&keep=yes" : ""}`, ip, cookie));
 const type = (email?: string, ip?: string) => typeCode(post("/auth/code", "code=12345678", ip, waiting(email)));
 const where = (r: Response) => Object.fromEntries(new URL(r.headers.get("location")!).searchParams);
 const answers = (reserve: unknown, error: unknown = null) => mocks.rpc.mockImplementation(async (name: string) =>
@@ -101,13 +102,19 @@ describe("emails", () => {
       const response = await ask();
       expect(where(response)).toMatchObject({ reason: "unavailable" }); expect(response.headers.get("set-cookie")).toBeNull();
     }
-    expect(log.mock.calls).toEqual([["sign_in_email_limit_reached"]]);
+    // Even then, "Keep me signed in" stops counting once it is unticked: an earlier code still works.
+    answers("stop"); expect((await ask("adult@example.test", undefined, `${KEEP_COOKIE}=1`)).cookies.get(KEEP_COOKIE)).toMatchObject({ value: "", maxAge: 0 });
+    expect((await ask("adult@example.test", undefined, `${KEEP_COOKIE}=1`, true)).headers.get("set-cookie")).toBeNull();
+    expect(log.mock.calls).toEqual(Array(3).fill(["sign_in_email_limit_reached"]));
     expect(mocks.signInWithOtp).not.toHaveBeenCalled();
   });
   it("sends no second email within the wait, answers the same, and leaves this browser's own request working", async () => {
     answers("wait");
     const again = await ask("adult@example.test", undefined, waiting());
-    expect(where(again).sent).toBe("1"); expect(again.headers.get("set-cookie")).toBeNull();
+    expect(where(again).sent).toBe("1"); expect(again.cookies.getAll().map(c => c.name)).toEqual([KEEP_COOKIE]);
+    // The latest "Keep me signed in" choice still counts, either way (roll-120 Q02 J01-4).
+    expect(again.cookies.get(KEEP_COOKIE)).toMatchObject({ value: "", maxAge: 0 });
+    expect((await ask("adult@example.test", undefined, waiting(), true)).cookies.get(KEEP_COOKIE)).toMatchObject({ value: "1", maxAge: 600 });
     // Another browser can still take the code from the email that has just gone.
     const other = await ask();
     expect(where(other).sent).toBe("1"); expect(other.cookies.get(EMAIL_COOKIE)?.value).toBe("adult@example.test");

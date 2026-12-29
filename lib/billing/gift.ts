@@ -161,6 +161,8 @@ export const giftLateNote = (release: Date) => `You told us on a later day that 
 /**
  * The buyer says which file arrived. Only now do its dates count. If they say so on a later UK day, the file may have finished
  * arriving after midnight, so the database takes the next day's dates (kwn_r113_notices.sql). They only ever move later.
+ * One day at most, on purpose: the file comes in one answer when they ask for it, so it can finish after midnight but not days later.
+ * Counting from the day of the press would lock the gift for 14 more days when somebody only presses late.
  * False when no file was downloaded that day.
  */
 export async function giftConfirmationSaved(db: SupabaseClient, buyer: string, intent: string, mode: "test" | "live", copyDay: string): Promise<boolean> {

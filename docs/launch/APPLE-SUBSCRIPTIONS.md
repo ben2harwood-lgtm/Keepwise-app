@@ -50,10 +50,10 @@ which our server can't stop. Its description must say what it really includes on
 ## How it works
 - **Start** (`/api/billing/apple/start`): the app asks before Apple's sheet opens. The answer is no if anyone in the household already
   pays, a web checkout is open, another adult is buying, or a free year or gift has more than 30 days left. Otherwise the
-  household's place is held for 30 minutes for that one press of Subscribe (its `attempt` id), and the web checkout is closed to them for that
+  household's place is held for 26 hours for that one press of Subscribe (its `attempt` id), and the web checkout is closed to them for that
   time. The same attempt may ask again. Any other waits, on the same phone too, until the purchase it was held for is recorded, Apple's sheet
-  is closed without buying (the app says so with `cancelled: true`) or the time runs out. When Apple waits for somebody's approval (Ask to Buy, or
-  the bank), the app says `waiting: true` and the place is held for 26 hours, in the app and on the website. Apple drops an unanswered request after
+  is closed or fails without buying (the app says so with `cancelled: true`) or the time runs out. When Apple waits for somebody's approval (Ask to Buy, or
+  the bank), the app says `waiting: true` and the 26 hours start again, in the app and on the website. Apple drops an unanswered request after
   24 hours and never tells an app about a refusal, so a family whose request was declined waits until then to buy. If they write, ask them to check
   that the request is gone, then give the place back: `delete from kwa_reservations where user_id = 'the id';`. It also refuses until every line the buy button needs is approved.
 - **Transaction** (`/api/billing/apple/transaction`): the app hands over what Apple signed. The server checks the signature, asks Apple how the
@@ -92,7 +92,7 @@ which our server can't stop. Its description must say what it really includes on
 - A purchase waiting for a parent (Ask to Buy) or the bank shows CLM-400-350, "We couldn’t confirm whether your purchase went through", because Apple
   never tells the app about a refusal. Nobody can buy until that line is approved. Pressing Subscribe looks at the phone's unfinished purchases
   again and then asks the server, whose own hold lasts longer than the phone's note. If the app can't tell the server (it tries five times in about six
-  minutes), only the first 30 minutes are held.
+  minutes), the 26 hours from pressing Subscribe still hold.
 - While their wording waits for Ben, "waiting to be confirmed" (CLM-393-014) shows the approved "We're confirming your purchase" line instead.
   "Linked to a different account", "we need to check this purchase", "can't start a subscription right now" and "nothing to restore"
   (CLM-393-015 to 018) show no line at all until approved. The buy buttons stay hidden in each of those states.
@@ -149,7 +149,8 @@ screen's lines approved.
   site has to hear about it. Test purchases by anyone else are ignored there. Afterwards, point Sandbox back at the test site.
 - Tell Apple in the review notes: sign in, open Your account, then “Membership in the KeepWise app”. If a purchase won't start, go back to
   Your account and open that screen again.
-- A buyer who opens Apple's payment sheet and then loses the app, or tries on another phone, is asked to wait up to 30 minutes. Closing the sheet with
-  Cancel ends the wait at once. Reviewers never wait.
+- A buyer who opens Apple's payment sheet and then loses the app, or tries on another phone, is asked to wait up to 26 hours, because we can't tell
+  whether a purchase is still on its way. Closing the sheet with Cancel ends the wait at once. If they are sure they bought nothing and Apple shows no purchase, support can
+  end it: `select kwa_release(user_id, attempt) from kwa_reservations where user_id = '<account id>';`. Reviewers never wait.
 - Take the setting off when the review ends. `npm run release:ready` refuses the full launch while it is on. It can only see the settings it is
   run with, so check the Worker's settings too.

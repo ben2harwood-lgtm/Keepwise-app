@@ -33,7 +33,7 @@ function Membership({ plus = false, development = false, now, canBuy }: {
   const annual = plus ? "plus-year" : "family-year";
   const { name, pence } = plans[annual];
   const monthPrice = gbpPence(plans["family-month"].pence);
-  // Stripe keeps the UTC time of day, so near a clock change the last hour of today can renew on the next UK day (roll-114 I012).
+  // Stripe keeps the UTC time of day, so near a clock change or a month's end, paying later today can give the UK day before or after (roll-114 I012, roll-120 Q01 J01-6).
   const endOfDayMoves = firstRenewalDate(new Date(endOfUkDay(ukDate(now)).getTime() - 1), "month") !== firstRenewalDate(now, "month");
   const options: Plan[] = plus ? [annual] : [annual, "family-month"];
   const choices = options.map(plan => ({
@@ -56,7 +56,7 @@ function Membership({ plus = false, development = false, now, canBuy }: {
       ) : <p><strong>Yearly plan.</strong> {offer.startLine}</p>}
       <p>If you pay yearly today (UK time), your plan renews automatically on {firstRenewalDate(now)} at {gbpPence(pence)} a year unless you cancel. {yearlyReminders()}</p>
       {compare && !plus && <p><strong className="block">{comparison.month} {monthPrice}</strong> {comparison.monthLength}</p>}
-      {!plus && <p>If you pay monthly today (UK time), your plan renews automatically on {firstRenewalDate(now, "month")} at {monthPrice} a month unless you cancel. {endOfDayMoves && claimSignedOff("CLM-400-354") && "If you pay later today, it can be the day after. "}{monthlyReminders()}</p>}
+      {!plus && <p>If you pay monthly today (UK time), your plan renews automatically on {firstRenewalDate(now, "month")} at {monthPrice} a month unless you cancel. {endOfDayMoves && claimSignedOff("CLM-400-354") && "If you pay at another time today, it can be a day earlier or later. "}{monthlyReminders()}</p>}
       <p>{paymentTerms}{compare && ` ${comparison.rights}`}</p>
       <PurchaseNotes surface="/pricing" />
       {canBuy && <BuyBox sales withFree={false} choices={choices} />}

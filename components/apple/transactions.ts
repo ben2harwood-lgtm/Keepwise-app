@@ -82,6 +82,8 @@ async function post(path: string, body: object): Promise<{ status: number; answe
     const response = await fetch(path, {
       method: "POST", credentials: "same-origin",
       headers: { "content-type": "application/json" }, body: JSON.stringify(body),
+      // Still sent when the screen is closed straight after Apple's sheet. Only for small ones: browsers limit its size.
+      ...("cancelled" in body ? { keepalive: true } : {}),
     });
     let answer: Record<string, unknown> = {};
     try {
@@ -152,13 +154,19 @@ export function newAttempt(): string {
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
 }
 
-/** The sheet was closed without buying: gives the attempt's place back. False when the server didn't hear, so the attempt goes on. */
+const RELEASE_TRIES_MS = [0, 1_000, 3_000];
+/** Nothing was bought (the sheet was closed, failed or never opened): gives the attempt's place back. False when the server didn't hear, so the attempt goes on. */
 export async function releasePurchase(attempt: string): Promise<boolean> {
-  const reply = await post(APPLE_START_PATH, { attempt, cancelled: true });
-  return reply?.status === 200 && reply.answer.released === true;
+  // Awaited, so a late try can never reach the next press of Subscribe. A lost one would keep the household waiting for 26 hours.
+  for (const wait of RELEASE_TRIES_MS) {
+    if (wait) await new Promise(resolve => setTimeout(resolve, wait));
+    const reply = await post(APPLE_START_PATH, { attempt, cancelled: true });
+    if (reply && reply.status < 500) return reply.status === 200 && reply.answer.released === true;
+  }
+  return false;
 }
 
-/** The first tries after the approval was asked for. The server's shorter hold lasts 30 minutes, so these are well inside it. */
+/** The first tries after the approval was asked for. The place is already held (kwa_start), so this only starts its 26 hours again and stops this attempt being used twice. */
 const WAITING_TRIES_MS = [0, 2_000, 10_000, 60_000, 300_000];
 /** Roll-113 H04 J01-1: Apple waits for somebody's approval, which can take a day. Until then nobody at home can buy another way. */
 export async function waitingPurchase(productId: string, attempt: string, mark: string | null): Promise<boolean> {

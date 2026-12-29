@@ -116,7 +116,7 @@ export function appleRecoveryCopy(): AppleScreenCopy | null {
 const { uncertain, eulaLink, awaiting, nothingToRestore, otherAccount, needsSupport, notNow } = APPLE_PAYWALL_GATED_COPY;
 export const NEEDED_TO_BUY = [NOTICE_ADDITIONS.termsApple.id, "CLM-400-236", "CLM-400-237", "CLM-400-238",
   ...[uncertain, eulaLink, awaiting, nothingToRestore, otherAccount, needsSupport, notNow].map(({ id }) => id),
-  "CLM-400-120", "CLM-400-121", "CLM-400-123", "CLM-400-351", "CLM-400-358"];
+  "CLM-400-120", "CLM-400-121", "CLM-400-123", "CLM-400-351", "CLM-400-358", "CLM-400-359"];
 
 /**
  * Each gated line only once Ben has approved its exact wording; otherwise null, so the screen shows nothing.

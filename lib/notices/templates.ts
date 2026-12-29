@@ -151,16 +151,16 @@ function noticeDeadlines(f: ConfirmationFacts | CoolingOffFacts) {
 
 /**
  * When the legal period began and when it ends. Only a person's finding (infoDutyMet) lets it say the law has extended the
- * period. A late notice alone may or may not have. The notice must still give the date the period ends (DMCC Act 2024
- * s266(2)(c)), so then it gives the normal day, says that a late notice extends the period and to which day, the latest the law
- * could give, and says that we go by it.
+ * period. Lateness alone doesn't: not giving the information the law requires does. While nobody has checked, the notice gives the
+ * normal day, says what would make the period longer, and gives the latest day the law could, which we go by either way (DMCC Act
+ * 2024 s266, roll-120 Q01 J01-2).
  */
 function legalPeriod(began: string, f: NoticeTiming, d: ReturnType<typeof noticeDeadlines>): string {
   const end = `at the end of ${d.lawDay} (UK time).`;
   if (!d.extended) return `${began} and ${d.lawExpired ? "ended" : "ends"} ${end}`;
   if (f.infoDutyMet === false) return `${began}. Your legal cancellation period has been extended. It ${d.lawExpired ? "ended" : "now ends"} ${end}`;
-  return d.lawExpired ? `${began}. It normally ends at the end of ${d.normalDay} (UK time). This notice may have been late. If it was, your legal cancellation period was extended and ended at the end of ${d.lawDay} (UK time). We went by that later date.`
-    : `${began}. It normally ends at the end of ${d.normalDay} (UK time). This notice may be late. If it is, your legal cancellation period has been extended and now ends at the end of ${d.lawDay} (UK time). We are going by that later date.`;
+  return d.lawExpired ? `${began}. It normally ended at the end of ${d.normalDay} (UK time). If we didn’t give you the cancellation information the law requires in time, your legal cancellation period was longer than this. Either way, you could cancel and get all your money back until the end of ${d.lawDay} (UK time).`
+    : `${began}. It normally ends at the end of ${d.normalDay} (UK time). If we didn’t give you the cancellation information the law requires in time, your legal cancellation period is longer than this. Either way, you can cancel and get all your money back until the end of ${d.lawDay} (UK time).`;
 }
 
 /** What to do when the page doesn't offer the right button, for a renewal known by its date. */

@@ -861,7 +861,10 @@ describe("buying, after the last January check (kws_r113_buying.sql)", () => {
     const close = async (result: string) => (await rows<{ x: boolean }>("select kws_close_dispute($1, $2, 'case-1') as x", [dispute, result]))[0].x;
     await expect(close("maybe")).rejects.toThrow("dispute_result"); expect(await close("lost")).toBe(true); expect(await close("won")).toBe(false);
     await note(); expect(await open()).toBe(false); expect(await m.resume()).toBe(false);
-    await rows("update kws_disputes set result = 'won' where dispute_id = $1", [dispute]); expect(await m.resume()).toBe(true);
+    // Closed without a loss: renewal can go back on, and a late copy of the message stops nothing.
+    const says = async () => (await rows<{ x: boolean }>("select kws_note_dispute($1, 'pi_x', $2, 9900) as x", [dispute, m.provider]))[0].x; expect(await says()).toBe(true);
+    await rows("update kws_disputes set closed_at = null, result = null, case_ref = null where dispute_id = $1", [dispute]); expect(await says()).toBe(true);
+    expect(await close("warning_closed")).toBe(true); expect(await says()).toBe(false); expect(await m.resume()).toBe(true);
   });
   it("lists the payment pages nobody told us the end of, each in its turn (H03 J01-1)", async () => {
     const { intent } = await adultWithIntent();
@@ -877,6 +880,20 @@ describe("buying, after the last January check (kws_r113_buying.sql)", () => {
     await note("stuck"); expect(await mine()).toEqual([{ stuck: true, due: false }]);
     await rows("update billing_intents set paid_at = now() where id = $1", [intent]); await note("stuck", 2); expect(await mine()).toEqual([{ stuck: true, due: true }]);
     await note("settled"); expect(await mine()).toEqual([]);
+    // One nobody has got round to for a day is told to support, whatever was found before.
+    await rows("update billing_intents set paid_at = null where id = $1", [intent]); await age(50);
+    await note("waiting", 23); expect(await mine()).toEqual([{ stuck: false, due: true }]); await note("waiting", 25); expect(await mine()).toEqual([{ stuck: true, due: true }]);
+    // Twenty-one stuck ones never keep a new one out, whether or not they are due (roll-120 Q01 J01-1).
+    await rows("delete from kws_checkout_checks where intent_id = $1", [intent]); await age(2);
+    const others: string[] = []; for (let i = 0; i < 21; i++) others.push((await adultWithIntent()).intent);
+    for (const hours of [0, 2]) {
+      await rows("update billing_intents set session_at = now() - interval '9 hours' where id = any($1)", [others]);
+      await rows("insert into kws_checkout_checks(intent_id, result, checked_at) select x, 'stuck', now() - make_interval(hours => $2) from unnest($1::uuid[]) x on conflict (intent_id) do update set checked_at = excluded.checked_at", [others, hours]);
+      expect(await mine()).toEqual([{ stuck: false, due: true }]);
+      const all = await rows<{ id: string; stuck: boolean }>("select id, stuck from kws_payment_work(now(), 'test')");
+      expect(new Set(all.map(w => w.id)).size).toBe(all.length); expect(all.filter(w => w.stuck && others.includes(w.id)).length).toBeGreaterThanOrEqual(20);
+    }
+    await rows("delete from kws_checkout_checks where intent_id = any($1)", [others]); await rows("insert into kws_checkout_checks(intent_id, result) select x, 'settled' from unnest($1::uuid[]) x", [others]);
   });
   it("is closed to everyone but the server", async () => {
     for (const role of ["anon", "authenticated"]) for (const name of ["kwn_resume(uuid,uuid,uuid)", "kw005_bind_session(uuid,text)", "kws_disputed(text)", "kws_note_dispute(text,text,text,integer)", "kws_close_dispute(text,text,text)", "kws_payment_work(timestamptz,text)", "kws_note_checkout(uuid,text)"])

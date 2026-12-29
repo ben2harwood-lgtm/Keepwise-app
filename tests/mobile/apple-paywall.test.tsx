@@ -1082,7 +1082,7 @@ it("J01-2: the UK information waits for the Apple parts of /terms and /privacy, 
   vi.stubEnv("KEEPWISE_PREVIEW", "");
   const ids = Object.values(APPLE_PAYWALL_GATED_COPY).map(({ id }) => id as string);
   // Roll-112 Q01 J01-4: and for what Apple asks of the deletion page.
-  const needed = ["CLM-1227-059", "CLM-400-236", "CLM-400-237", "CLM-400-238", "CLM-400-120", "CLM-400-121", "CLM-400-123", "CLM-400-351", "CLM-400-358"];
+  const needed = ["CLM-1227-059", "CLM-400-236", "CLM-400-237", "CLM-400-238", "CLM-400-120", "CLM-400-121", "CLM-400-123", "CLM-400-351", "CLM-400-358", "CLM-400-359"];
   for (const pages of [[], ...needed.map(one => needed.filter(id => id !== one)), needed]) {
     vi.resetModules();
     vi.doMock("@/lib/trust/claims-slim.generated.json", () => ({ claims: claims.map(c =>
@@ -1373,11 +1373,11 @@ it("products found empty never cover what an earlier purchase shows; a new accou
   for (const cleanup of page.cleanup.splice(0)) cleanup();
 });
 
-it("roll-106 Q06 J01-1: one id for an attempt, given back only when Apple's sheet was closed without buying", async () => {
+it("roll-106 Q06 J01-1: one id for an attempt, given back whenever nothing was bought", async () => {
   const attempts = (fetch: ReturnType<typeof server>["fetch"]) => fetch.mock.calls.filter(([path]) => path === APPLE_START_PATH)
     .map(([, init]) => JSON.parse(String(init?.body)) as { attempt: string; cancelled?: boolean });
-  // Failed: the same attempt asks again. Closed: its place is given back, and the next press is a new attempt.
-  for (const [outcome, released] of [["failed", false], ["cancelled", true]] as const) {
+  // Failed or closed: its place is given back (the server holds one for 26 hours, roll-120 Q02 J01-1), and the next press is a new attempt. Waiting: it is kept.
+  for (const [outcome, released] of [["failed", true], ["cancelled", true]] as const) {
     page.states = [];
     const store = plugin(); store.purchase.mockResolvedValue({ status: outcome }); stubDevice(IOS, store);
     const { fetch } = server(STARTED);

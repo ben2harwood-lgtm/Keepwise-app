@@ -23,7 +23,7 @@ create table kws_disputes (
   amount_pence integer not null check (amount_pence > 0),
   noted_at timestamptz not null default now(),
   closed_at timestamptz,
-  result text check (result in ('won','lost')),
+  result text check (result in ('won','lost','warning_closed','prevented')),
   case_ref text,
   check ((closed_at is null) = (result is null))
 );
@@ -70,42 +70,47 @@ begin
 end $$;
 create function kws_disputed(subscription text) returns boolean
 language sql stable security definer set search_path = public, pg_temp as $$
-  select exists(select 1 from kws_disputes d where d.provider_subscription = subscription and d.result is distinct from 'won')
+  select exists(select 1 from kws_disputes d where d.provider_subscription = subscription and (d.result is null or d.result = 'lost'))
 $$;
 
--- Once for each dispute. A repeated message changes nothing, also after support has closed it.
-create function kws_note_dispute(dispute text, payment text, subscription text, amount integer) returns void
+-- Once for each dispute. A repeated message changes nothing, also after support has closed it. False: it has ended without a loss, so
+-- nothing has to be stopped at Stripe.
+create function kws_note_dispute(dispute text, payment text, subscription text, amount integer) returns boolean
 language sql security definer set search_path = public, pg_temp as $$
   insert into kws_disputes(dispute_id, payment_id, provider_subscription, amount_pence) values (dispute, payment, subscription, amount)
-    on conflict (dispute_id) do nothing
+    on conflict (dispute_id) do nothing;
+  select coalesce((select d.result = 'lost' from kws_disputes d where d.dispute_id = dispute), true)
 $$;
 -- For support, by hand in Supabase, once Stripe shows how it ended. False: no open dispute has that number.
 create function kws_close_dispute(dispute text, ended text, reference text) returns boolean
 language plpgsql security definer set search_path = public, pg_temp as $$
 begin
-  if ended is null or ended not in ('won','lost') then raise exception 'dispute_result'; end if;
+  if ended is null or ended not in ('won','lost','warning_closed','prevented') then raise exception 'dispute_result'; end if;
   if reference is null or reference !~ '^[A-Za-z0-9_-]{1,64}$' then raise exception 'case_reference'; end if;
   update kws_disputes set closed_at = clock_timestamp(), result = ended, case_ref = reference where dispute_id = dispute and closed_at is null;
   return found;
 end $$;
 
--- For the timer: every open dispute, every checkout that is stuck, and the payment pages to look at now. A page is looked at an hour
+-- For the timer: every open dispute, the payment pages to look at now, and any others that are stuck. A page is looked at an hour
 -- after it was made, then every six hours, and for sixty days at most. A stuck one is tried again each hour until it is settled.
+-- The one looked at longest ago comes first, so stuck ones never keep a new one out (roll-120 Q01 J01-1). One that nobody has
+-- looked at for a day counts as stuck too, whatever was found before: a busy run may never have had room for it.
 create function kws_payment_work(at timestamptz, mode text) returns table (kind text, id text, session text, made timestamptz, stuck boolean, due boolean)
 language sql stable security definer set search_path = public, pg_temp as $$
+  with pages as materialized (
+    select i.id, i.session_id, m.made, c.checked_at, coalesce(c.result = 'stuck', false) or (m.open and coalesce(c.checked_at, m.made) <= at - interval '1 day') as stuck,
+      (m.open or coalesce(c.result = 'stuck', false)) and (c.checked_at is null
+        or c.checked_at <= at - case when c.result = 'stuck' then interval '1 hour' else interval '6 hours' end) as due
+    from billing_intents i left join kws_checkout_checks c on c.intent_id = i.id
+      cross join lateral (select coalesce(i.session_at, i.created_at) as made, i.paid_at is null and not i.refunded
+        and coalesce(i.session_at, i.created_at) between at - interval '60 days' and at - interval '1 hour' as open) m
+    where starts_with(i.session_id, 'cs_' || mode || '_') and i.user_id is not null and i.erased_at is null
+      and i.retired_at is null and i.closed_at is null and c.result is distinct from 'settled'),
+  now_due as (select * from pages p where p.due order by p.checked_at nulls first, p.made, p.id limit 20),
+  others as (select * from pages p where p.stuck and p.id not in (select d.id from now_due d) order by p.made, p.id limit 20)
   select 'dispute', d.dispute_id, null, d.noted_at, true, false from kws_disputes d where d.closed_at is null
-  union all
-  (select 'checkout', w.id::text, w.session_id, w.made, w.stuck, w.due from (
-      select i.id, i.session_id, coalesce(i.session_at, i.created_at) as made, c.checked_at, 
-        -- One nobody has looked at for a day is told to support too: a busy run may never have had room for it.
-        coalesce(c.result = 'stuck', i.paid_at is null and not i.refunded and coalesce(i.session_at, i.created_at) between at - interval '60 days' and at - interval '1 day') as stuck,
-        c.checked_at is null or c.checked_at <= at - case when c.result = 'stuck' then interval '1 hour' else interval '6 hours' end as due,
-        i.paid_at, i.refunded
-      from billing_intents i left join kws_checkout_checks c on c.intent_id = i.id
-      where starts_with(i.session_id, 'cs_' || mode || '_') and i.user_id is not null and i.erased_at is null
-        and i.retired_at is null and i.closed_at is null and c.result is distinct from 'settled') w
-    where w.stuck or (w.due and w.paid_at is null and not w.refunded and w.made between at - interval '60 days' and at - interval '1 hour')
-    order by w.stuck desc, w.checked_at nulls first, w.made limit 20)
+  union all select 'checkout', w.id::text, w.session_id, w.made, w.stuck, true from now_due w
+  union all select 'checkout', w.id::text, w.session_id, w.made, true, false from others w
 $$;
 -- Also for support: `settled` once a stuck one has been dealt with by hand.
 create function kws_note_checkout(intent uuid, outcome text) returns void

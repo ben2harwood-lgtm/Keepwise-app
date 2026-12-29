@@ -68,6 +68,8 @@ const appleHere = () => process.env.KEEPWISE_APPLE_IAP === "1" || appleStore() !
 const appleBilling = () => appleHere() && claimSignedOff("CLM-400-121") && <p>If you pay for KeepWise through Apple, deleting your account does not stop Apple charging you. Cancel your subscription with Apple as well: <a href="https://apps.apple.com/account/subscriptions">open your Apple subscriptions</a>.</p>;
 /** CLM-400-358: only while a purchase of theirs may still go through (roll-113 H05 J01-5). It never holds the deletion. */
 const APPLE_WAITING = "You started an Apple purchase that may still be waiting for approval. If it goes through after you delete your account, Apple can still charge you, but it won’t open a membership. You can wait until you know the result, or ask the person approving it to decline. If you’re charged after deleting your account, email us.";
+/** CLM-400-359: when we couldn't check, and nothing at all would hide a charge (roll-120 Q03 J01-5). */
+const APPLE_UNCHECKED = "If you started an Apple purchase that is still waiting for approval, it could still go through after you delete your account. Apple can then charge you, but it won’t open a membership. You can wait until you know the result, or ask the person approving it to decline. If you’re charged after deleting your account, email us.";
 
 async function membershipOptions(session: Awaited<ReturnType<typeof getAdultSession>>, state?: string) {
   if (session.status !== "authenticated") return confirm(); // Previously accepted receipt only.
@@ -77,7 +79,7 @@ async function membershipOptions(session: Awaited<ReturnType<typeof getAdultSess
   const [sub, queue, gift, waiting] = await Promise.all([memberSubscription(db, session.user), deletionState(db, session.user.id),
     // Only a warning, so a list that can't be read never stops anyone deleting their account.
     claimSignedOff("CLM-400-174") ? unusedGift(db, session.user.id, stripeConfig()?.mode ?? "live") : "no",
-    appleHere() && claimSignedOff("CLM-400-358") ? appleWaiting(db, adult).catch(() => null) : null]);
+    appleHere() && claimSignedOff("CLM-400-358") ? appleWaiting(db, adult).catch(() => "unknown" as const) : null]);
   const giftPage = gift !== "no" && SUBSCRIPTION_BILLING_READY && await offersAllowed();
   const membership = membershipState(session.user, subscriptionThatCounts(session.user, sub), { own: true });
   const immediate = sub && !sub.endedAt && canEndNow(sub.status);
@@ -97,7 +99,8 @@ async function membershipOptions(session: Awaited<ReturnType<typeof getAdultSess
   const finishingNow = (queue.pending && !queue.giftOnly) || (!!sub && !sub.endedAt && queue.ending);
   return <>
     {now && fresh && !finishingNow ? <p>{DELETE_NOW.refunds}</p> : noRefund}
-    {waiting && <p role="status">{APPLE_WAITING}</p>}
+    {waiting && waiting !== "unknown" && <p role="status">{APPLE_WAITING}</p>}
+    {waiting === "unknown" && claimSignedOff("CLM-400-359") && <p role="status">{APPLE_UNCHECKED}</p>}
     <h2>Your membership</h2>
     {immediate ? <p>{sub.status === "past_due" ? "Your renewal payment failed (past due)." : `Your membership is ${sub.status}.`}</p>
       : running ? <p>{sub.cancelAtPeriodEnd ? "Your membership will not renew." : queue.due ? "We are checking that renewal has stopped." : "Your membership is set to renew."} Your current period ends on {ukDay(sub.currentPeriodEnd)}.</p>

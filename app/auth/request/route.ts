@@ -48,18 +48,22 @@ export async function POST(request: NextRequest) {
     // A provider acknowledgement is a request, never evidence of inbox delivery.
     resultUrl.searchParams.set("sent", "1");
     const response = NextResponse.redirect(resultUrl, { status: 303, headers: AUTH_HEADERS });
+    // The tick travels with this browser's request, so it holds for the link and for the code. The latest choice always counts, also
+    // when no new email goes: somebody may have just seen that this is a shared computer (roll-120 Q02 J01-4).
+    const keep = form.get("keep") === "yes";
+    response.cookies.set(KEEP_COOKIE, keep ? "1" : "", cookieOptions(keep ? FLOW_MAX_AGE : 0, "/auth"));
     // An email has just gone to this address. If this browser asked for it, its link needs the request it was made with.
     if (may === "wait" && /^[a-f0-9]{64}$/.test(request.cookies.get(FLOW_COOKIE)?.value ?? "") &&
         request.cookies.get(EMAIL_COOKIE)?.value.toLowerCase() === email.toLowerCase()) return response;
     response.cookies.set(FLOW_COOKIE, nonce, cookieOptions(FLOW_MAX_AGE, "/auth"));
     // Kept only in this browser, never in an address, so the emailed code can be typed here.
     response.cookies.set(EMAIL_COOKIE, email, cookieOptions(FLOW_MAX_AGE, "/auth"));
-    // The tick travels with this browser's request, so it holds for the link and for the code.
-    const keep = form.get("keep") === "yes";
-    response.cookies.set(KEEP_COOKIE, keep ? "1" : "", cookieOptions(keep ? FLOW_MAX_AGE : 0, "/auth"));
     return response;
   } catch {
     resultUrl.searchParams.set("reason", "unavailable");
-    return NextResponse.redirect(resultUrl, { status: 303, headers: AUTH_HEADERS });
+    const response = NextResponse.redirect(resultUrl, { status: 303, headers: AUTH_HEADERS });
+    // Unticked now, but ticked for an earlier email whose code still works.
+    if (request.cookies.get(KEEP_COOKIE)?.value && form.get("keep") !== "yes") response.cookies.set(KEEP_COOKIE, "", cookieOptions(0, "/auth"));
+    return response;
   }
 }
