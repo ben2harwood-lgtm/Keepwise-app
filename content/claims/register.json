@@ -163178,11 +163178,12 @@
         "lib/privacy-app-words.ts"
       ],
       "surfaces": [
-        "/privacy"
+        "/privacy",
+        "/terms"
       ],
       "kind": "privacy",
       "evidence": "lib/notices sends nothing about an Apple purchase. docs/launch/APPLE-SUBSCRIPTIONS.md: Ben, 22 December 2026, no renewal reminders for people who pay Apple. The legal answer is still open; change this line if it changes.",
-      "scope": "Privacy notice, hidden until approved (lib/privacy-app-words.ts). From the outside check roll-46 Q06. Renumber to the real pull request.",
+      "scope": "Privacy notice, and section 7 of the terms while memberships can be bought through Apple. Hidden until approved (lib/privacy-app-words.ts). From the outside check roll-46 Q06. Renumber to the real pull request.",
       "owner": "Project review",
       "status": "pending-ben",
       "withdrawWhen": "What the notice describes changes."
@@ -168641,6 +168642,70 @@
       "owner": "KW-tools/browser-check",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-1227-075",
+      "wording": "This part is only for memberships bought on keepwise.uk. If you pay through Apple, read the Apple part at the start of these terms instead.",
+      "sources": [
+        "lib/privacy-app-words.ts"
+      ],
+      "surfaces": [
+        "/terms"
+      ],
+      "kind": "access",
+      "evidence": "app/terms/page.tsx: beside the membership at a glance, sections 4, 5 and 6 and the billing dates, the parts CLM-1227-059 lists. Asked for by Astra roll-112 Q01 J01-6 and Q05 J01-6.",
+      "scope": "Terms, only while memberships can also be bought through Apple.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The arrangement it describes changes."
+    },
+    {
+      "id": "CLM-1227-076",
+      "wording": "Our agreements with these companies require them to give your information the same or equal protection as this notice describes.",
+      "sources": [
+        "lib/privacy-app-words.ts"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "Apple guideline 5.1.1(i). Shown only once lib/privacy-verification.ts holds evidence of every company's agreement. Whoever records that evidence must check each agreement for this. Asked for by Astra roll-112 Q04 J01-5.",
+      "scope": "Privacy notice, under Who we share it with, once the companies' agreements are checked.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The arrangement it describes changes."
+    },
+    {
+      "id": "CLM-1227-077",
+      "wording": "Cloudflare can work out from your internet address which country you are probably in, and its security records can show us that country.",
+      "sources": [
+        "lib/privacy-app-words.ts"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "Cloudflare's documentation (https://developers.cloudflare.com/waf/analytics/security-events/ and https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/zone/firewall_events/) lists the country of a request, worked out from its internet address. Provider checks 4, 4a and 5 in docs/mobile/STORE-PACK-V1.md look at our own account. Asked for by Astra roll-112 Q04 J01-6.",
+      "scope": "Privacy notice, where it says what Cloudflare receives.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The arrangement it describes changes."
+    },
+    {
+      "id": "CLM-1227-078",
+      "wording": "your account while your own membership covers you.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/billing/retention.ts and kws_account_due(). Household cover comes only from joining a shared plan, which can't happen while sharingHeld() is true (lib/sync/held.ts). Then CLM-8698 shows instead. Asked for by Astra roll-112 Q04 J01-14.",
+      "scope": "Privacy notice, How long we keep it, until household sharing opens. Follows We keep or We plan to keep.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The arrangement it describes changes."
     }
   ]
 }

@@ -39,6 +39,7 @@ export default async function TermsPage() {
               && <p role="status">Draft. These terms are not yet in force.</p>}
             <h1 className="page-title">Terms, in plain English</h1>
             {membership && appleStore() !== null && <AppleTerms />}
+            {membership && <DirectOnly />}
             {membership && <dl className="card" aria-label="Membership at a glance">
               <dt><strong>Who can buy</strong></dt>
               <dd>{supplyLimits}</dd>
@@ -65,6 +66,9 @@ export default async function TermsPage() {
     </>
   );
 }
+
+/** Says that a part is only for people who pay us directly, while memberships can also be bought through Apple. */
+const DirectOnly = () => <>{appleStore() !== null && addition("termsDirect").map(line => <p key={line}>{line}</p>)}</>;
 
 /** Everything somebody who pays Apple needs, in one place and first on the page. The iPhone app's purchase screen links here. */
 function AppleTerms() {
@@ -156,10 +160,12 @@ function MembershipTerms({ identity, email }: { identity: string; email: string 
       </section>
       <section>
         <h2>4. Price and payment.</h2>
+        <DirectOnly />
         <p><span data-kw-buy>{planPrices()}</span> {legal.vatLine} If we ever change the renewal price, we will tell you before your next renewal, in time for you to cancel before you are charged.</p>
       </section>
       <section>
         <h2>5. How long it lasts and renewal.</h2>
+        <DirectOnly />
         {SUBSCRIPTION_BILLING_READY && <p><strong>Gift membership.</strong> {GIFT_TERMS}</p>}
         <p>{SUBSCRIPTION_BILLING_READY && <strong>Family and Family Plus. </strong>}{membershipStart} Your membership then renews automatically for another year or month on your chosen plan unless you cancel before the renewal date. The renewal price becomes due on that date. We charge your card on or after that date.</p>
         <p>For example, if you pay yearly on 18 December 2026, your first renewal is on {firstRenewalDate(new Date("2026-12-18T12:00:00Z"))}. If you pay on 8 January 2027, it is on {firstRenewalDate(new Date("2027-01-08T12:00:00Z"))}.</p>
@@ -167,6 +173,7 @@ function MembershipTerms({ identity, email }: { identity: string; email: string 
       </section>
       <section id="cancelling">
         <h2>6. Cancelling and refunds.</h2>
+        <DirectOnly />
         {SUBSCRIPTION_BILLING_READY && <p><strong>Gift refunds.</strong> {giftRefunds()}</p>}
         <p>{SUBSCRIPTION_BILLING_READY && <strong>Family and Family Plus. </strong>}You can cancel within 14 days without giving any reason. The 14 days end at the end of the 14th day after the day you pay, UK time, or at the end of the next working day if that day is a weekend or a bank holiday anywhere in the UK: if you pay on 3 December 2026, you can cancel until the end of 17 December; if you pay on 11 December 2026, until the end of 29 December; if you pay on 18 December 2026, until the end of 5 January 2027. At checkout you ask us to start your membership straight away, so it opens when we record delivery of your confirmation email or you confirm that you have saved your copy. If you buy before 1 January 2027, you also acknowledge that once the library and downloads open, the law&apos;s right to cancel does not apply to that digital content. If you buy on or after 1 January 2027, you keep your legal right to cancel within the 14 days for the whole membership. Either way, our own promise applies: if you cancel in time, we refund the whole payment, with nothing taken off for the days you have used it, and your membership ends straight away. To cancel, choose &quot;Refund this payment&quot; next to the payment on your account page, or tell us clearly that you want to cancel{contact && `, ${contact}`}. You can use the model cancellation form below, but you don&apos;t have to. You only need to send your message before the 14 days end. We promise the same for every monthly or yearly renewal payment: cancel by the end of the 14th day after the day it is taken and we refund that renewal in full, and your membership ends. If you bought your membership on or after 1 January 2027, the law also gives you a right to cancel within 14 days after each yearly renewal (to the end of the 14th day after the renewal day) without giving a reason; under that right a refund can be reduced for the days you have used, but our promise gives you the whole renewal payment back. If we are late sending you the cancellation details for a payment, you have longer to cancel it, as the law says. These are on top of your legal rights in section 13.</p>
         <p id="cancellation-form">Model cancellation form. To {[identity, email].filter(Boolean).join(", ") || "______"}: I hereby give notice that I cancel my contract for the supply of the following service: {brand.name} membership. Ordered on: ______. Name: ______. Address: ______. Signature (only if you send this form on paper): ______. Date: ______.</p>
@@ -175,6 +182,7 @@ function MembershipTerms({ identity, email }: { identity: string; email: string 
         <h2>7. Your account.</h2>
         <p>{sharingOn() ? "While sharing is on, approved adults in your household can use the library with their own sign-ins while the membership lasts." : "While household sharing is off or paused, only the adult who holds the membership can use it to sign in to the library. For a gift, that’s the adult who redeems the code. Other adults need their own access."}</p>
         <p>You sign in with a code we email to you, so keep access to that email address. The membership is for your household&apos;s use. Each adult keeps their own sign-in private, and children use the material with an adult. We email you to sign you in, confirm purchases, remind you before renewals as described in section 5 (with the date, the price and how to cancel), explain your 14 days to change your mind when your membership renews, confirm cancellations and refunds, tell you about failed payments and, rarely, tell you about an important change to your account, these terms or our privacy notice. These emails are part of your membership, so they can&apos;t be turned off while it renews. Any other email, such as a check-in reminder, comes only if you ask for it. We send no marketing emails.</p>
+        {appleStore() !== null && addition("appleEmails").map(line => <p key={line}>{line}</p>)}
       </section>
       <section>
         <h2>8. Your answers and progress.</h2>
@@ -210,6 +218,7 @@ function MembershipTerms({ identity, email }: { identity: string; email: string 
       </section>
       <aside aria-label="Billing dates">
         <h3>Billing dates at a glance</h3>
+        <DirectOnly />
         <dl>
           <dt>Family monthly</dt>
           <dd>{MONTHLY_BILLING}</dd>

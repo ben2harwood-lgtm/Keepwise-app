@@ -20,6 +20,7 @@ import { capabilityVisible } from "../../features/_shell/catalogue";
 import { manifest as somethingHappened } from "../../features/something-happened/manifest";
 import { deletionRuns } from "../../lib/billing/retention-run";
 import { companyIntro, legal, noticeDetails, privacyChecked, noticesReady, sharingOn, syncLive } from "../../lib/legal";
+import { sharingHeld } from "../../lib/sync/held";
 import { claimSignedOff } from "../../lib/trust/claims";
 import { CLEARING_WARNING } from "../../lib/deletion-copies";
 import { addition, NOTICE_ADDITIONS } from "../../lib/privacy-app-words";
@@ -105,7 +106,7 @@ export default async function PrivacyPage() {
             <section>
               <h2>Who we share it with</h2>
               {/* Until our provider checks are finished we can't say that every agreement is in place, so this says only who they are. */}
-              {checked || accounts ? <p>The companies we name, and suppliers they authorise, help us provide this service. They handle information for us under written agreements. Some also have legal duties of their own.</p>
+              {checked ? <><p>The companies we name, and suppliers they authorise, help us provide this service. They handle information for us under written agreements. Some also have legal duties of their own.</p><Added line="equalProtection" /></>
                 : hostKnown && <p>{email ? "Cloudflare handles information for us, as described above. So does Zoho, if you email us." : "Cloudflare handles information for us, as described above."}</p>}
               {membership && applePays() && <Added line="appleItself" />}
               <p>We may give necessary information to the police, emergency services or safeguarding authorities when the law requires it or when this is necessary to protect a child or someone at risk. We share only what is needed. Our inbox is not an emergency service.</p>
@@ -157,10 +158,12 @@ function HostingDetails({ checked }: { checked: boolean }) {
   // time (31 days on every plan but Enterprise, which we don't have) and the safeguards only as Cloudflare publishes them, and the notice stays marked Draft (Astra, 28 December, Q23 J01-1).
   if (!checked) return hostKnown ? <>
     <p>Cloudflare runs this website for us. It receives details such as your internet address, the page requested, the time and technical information about your browser. It uses them to deliver pages and to stop attacks. We can see security events and visit reports for up to 31 days. How long Cloudflare keeps its own records depends on what they are needed for, security risks and any legal requirements. Read <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a>.</p>
+    <Added line="hostCountry" />
     <p>{INTERIM_TRANSFER_WORDS}</p>
   </> : <p>We have not yet confirmed who handles request details, how long they are kept or whether they are handled outside the UK.</p>;
   return <>
     <p>{legal.hostingProvider} runs this website for us. It receives details such as your internet address, the page requested, the time and technical information about your browser. We can see some security and visit records for up to {PRIVACY_VERIFICATION.cloudflareRetentionDays} days. {legal.hostingProvider} keeps other records separately. How long depends on what the records are needed for, security risks, whether less information would do and any legal requirements. Its agreement with us also limits how long it can keep information it processes for us. Read <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a>.</p>
+    <Added line="hostCountry" />
     <p>{PROVIDER_WORDS.cloudflare}</p>
   </>;
 }
@@ -352,15 +355,16 @@ function AccountPrivacy({ checked, running, membership, course, email }: { check
         {membership && checked && running && ["CLM-400-120", "CLM-400-123"].every(claimSignedOff) && <Added line="deleteNow" />}
         {membership && applePays() && claimSignedOff("CLM-400-121") && <Added line="deleteApple" />}
         {!running && <p><strong>Automatic deletion is not running yet.</strong> We will update this notice when it starts.</p>}
-        <p>{running ? "We keep" : "We plan to keep"} your account while your own membership or a household membership covers you.</p>
+        {/* Nobody can have been covered by another adult's membership before sharing first opens (roll-112 Q04 J01-14). */}
+        <p>{running ? "We keep" : "We plan to keep"} {sharingHeld() ? "your account while your own membership covers you." : "your account while your own membership or a household membership covers you."}</p>
         <p>Once that cover ends, {running ? "we delete" : "we plan to delete"} your account 24 months after the latest of these dates:</p>
         <ul>
           <li>the end of your own membership, including a free year;</li>
           <li>your last sign-in;</li>
-          <li>the end of any household membership that covered you.</li>
+          {!sharingHeld() && <li>the end of any household membership that covered you.</li>}
         </ul>
-        <p>If you have never had a membership of your own, we use the date you created your account or last signed in, whichever came later. We still wait at least 24 months after any household cover ends.</p>
-        <p>We keep the date household cover ends. This includes leaving a household, being removed, or the membership ending or being refunded.</p>
+        <p>If you have never had a membership of your own, we use the date you created your account or last signed in, whichever came later.{!sharingHeld() && " We still wait at least 24 months after any household cover ends."}</p>
+        {!sharingHeld() && <p>We keep the date household cover ends. This includes leaving a household, being removed, or the membership ending or being refunded.</p>}
         <h3>If you asked for a code but never signed in</h3>
         <p>We still hold the email address you entered. {running ? "We remove these unused sign-in records automatically within 30 days of when you last asked for a code." : "We plan to remove these unused sign-in records within 30 days of when you last asked for a code. That automatic deletion is not running yet."}</p>
         <p>To ask us to remove your address sooner{email && `, email ${email} from an address that is safe for you`}. We will check who is asking before deleting anything.{syncLive() && " What we keep when you share your household plan, and when it is deleted, is set out above."}</p>

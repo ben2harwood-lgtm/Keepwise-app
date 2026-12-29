@@ -122,6 +122,21 @@ export const NOTICE_ADDITIONS = {
     id: "CLM-1227-070",
     lines: ["This doesn’t cover what Apple does for itself with payments made in our iPhone app."],
   },
+  /** Beside each part of /terms that doesn't apply to somebody who pays Apple (Astra roll-112 Q01 J01-6, Q05 J01-6). */
+  termsDirect: {
+    id: "CLM-1227-075",
+    lines: ["This part is only for memberships bought on keepwise.uk. If you pay through Apple, read the Apple part at the start of these terms instead."],
+  },
+  /** Apple asks for this (5.1.1(i)). Only once every agreement has been checked (lib/privacy-verification.ts; roll-112 Q04 J01-5). */
+  equalProtection: {
+    id: "CLM-1227-076",
+    lines: ["Our agreements with these companies require them to give your information the same or equal protection as this notice describes."],
+  },
+  /** The stores count a country worked out from an internet address as location (roll-112 Q04 J01-6). */
+  hostCountry: {
+    id: "CLM-1227-077",
+    lines: ["Cloudflare can work out from your internet address which country you are probably in, and its security records can show us that country."],
+  },
   /** Sent only once its own words, CLM-400-353, are approved (lib/billing/retention.ts). */
   deletedEmail: {
     id: "CLM-1227-074",

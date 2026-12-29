@@ -79,6 +79,31 @@ describe("lines the outside check asked the privacy notice to add", () => {
     expect(has(await notice(ids, { page: "terms" }), NOTICE_ADDITIONS.termsApple.id)).toBe(false);
   });
 
+  it("says beside each part of the terms for keepwise.uk purchases that it is only for those, once Apple is on", async () => {
+    const ids = all.map(({ id }) => id), [line] = NOTICE_ADDITIONS.termsDirect.lines;
+    const terms = await notice(ids, { page: "terms", apple: true });
+    for (const [from, to] of [['id="apple"', "Who can buy"], ["4. Price and payment.", "5. How long"], ["5. How long", "6. Cancelling"], ["6. Cancelling and refunds.", "7. Your account."], ["Billing dates at a glance", "Family monthly"]] as const)
+      expect(terms.slice(terms.indexOf(from), terms.indexOf(to, terms.indexOf(from))), from).toContain(line);
+    expect(terms.split(line)).toHaveLength(6);
+    expect(has(await notice(ids, { page: "terms" }), NOTICE_ADDITIONS.termsDirect.id)).toBe(false);
+  });
+
+  it("speaks of written agreements only once the companies are checked, and always of the country an address shows", async () => {
+    const ids = all.map(({ id }) => id);
+    for (const checked of [true, false]) {
+      const html = await notice(ids, { checked });
+      expect(html.includes("under written agreements")).toBe(checked);
+      expect(has(html, NOTICE_ADDITIONS.equalProtection.id)).toBe(checked);
+      expect(has(html, NOTICE_ADDITIONS.hostCountry.id)).toBe(true);
+    }
+  });
+
+  it("speaks of another adult's membership covering you only once sharing has opened", async () => {
+    const { sharingHeld } = await import("../lib/sync/held");
+    const html = await notice([]);
+    expect(/household membership (?:covers|that covered) you|household cover ends/.test(html)).toBe(!sharingHeld());
+  });
+
   it("says which guides this browser keeps to read offline, account or not, only while it keeps them", async () => {
     const ids = all.map(({ id }) => id);
     expect(has(await notice(ids), NOTICE_ADDITIONS.offlineGuides.id)).toBe(false);
