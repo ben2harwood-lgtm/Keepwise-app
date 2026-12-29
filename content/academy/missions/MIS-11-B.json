@@ -189,7 +189,7 @@
     },
     {
       "id": "if-then-plan",
-      "instruction": "Make a plan for yourself: “If I’m in danger, I call 999. If I’m afraid of someone who may be watching my accounts, I get advice first. Otherwise, if I see a payment I don’t recognise, then I contact my bank straight away, using the number on my card.” Say it, write it or keep it in your head. You don’t have to tell anyone.",
+      "instruction": "Make a plan for yourself: “If I’m in danger, I call 999. In Scotland, I also call 999 if a scam is happening right now. If I’m afraid of someone who may be watching my accounts, I get advice first. Otherwise, if I see a payment I don’t recognise, then I contact my bank straight away, using the number on my card.” Say it, write it or keep it in your head. You don’t have to tell anyone.",
       "alternative": "You can share your plan or keep it to yourself. Both count as finished."
     }
   ],

@@ -112,7 +112,7 @@
     },
     {
       "id": "revisit",
-      "instruction": "If you like, try another made-up offer. A message offers two concert tickets and asks for a bank transfer today. What have you seen, what don’t you know and what would you check? If you can’t check it, don’t pay.",
+      "instruction": "If you like, try another made-up offer. A message offers two concert tickets and asks for a bank transfer today. What have you seen, what don’t you know and what would you check? Don’t pay by bank transfer. If you can’t check the seller, don’t buy.",
       "alternative": "Skip the repeat and keep the three headings as a private reminder."
     },
     {

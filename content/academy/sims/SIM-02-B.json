@@ -115,7 +115,7 @@
         {
           "id": "send",
           "text": "Send the whole draft",
-          "feedback": "The chatbot already has what it needs. The address, health detail and passcode don’t help with this task. Nothing was sent here. Have you shared a real passcode? If you’re afraid of someone who may be watching your phone or accounts, go to “Need help now?” at the top of this page before you change anything. Otherwise, change it now, and anywhere else you used it. If bank details may be at risk, go to “Need help now?” at the top of this page now, before you call your bank.",
+          "feedback": "The chatbot already has what it needs. The address, health detail and passcode don’t help with this task. Nothing was sent here. Have you shared a real passcode? If you’re afraid of someone who may be watching your phone or accounts, go to “Need help now?” at the top of this page before you change anything. Otherwise, if bank details may be at risk, go to “Need help now?” at the top of this page now, then call your bank straight away. After that, change the passcode, and anywhere else you used it.",
           "nextNodeId": "edit",
           "rationale": "The extra details are unnecessary for the stated purpose.",
           "kind": "repair"
@@ -164,7 +164,7 @@
         {
           "id": "details",
           "text": "Use the generic version but add an account passcode",
-          "feedback": "A passcode has no part in planning an activity. Leave it out, or plan on paper. Have you shared a real passcode? If you’re afraid of someone who may be watching your phone or accounts, go to “Need help now?” at the top of this page before you change anything. Otherwise, change it now, and anywhere else you used it. If bank details may be at risk, go to “Need help now?” at the top of this page now, before you call your bank.",
+          "feedback": "A passcode has no part in planning an activity. Leave it out, or plan on paper. Have you shared a real passcode? If you’re afraid of someone who may be watching your phone or accounts, go to “Need help now?” at the top of this page before you change anything. Otherwise, if bank details may be at risk, go to “Need help now?” at the top of this page now, then call your bank straight away. After that, change the passcode, and anywhere else you used it.",
           "nextNodeId": "pause",
           "rationale": "A secret adds exposure even when other details are removed.",
           "kind": "repair"
@@ -179,7 +179,7 @@
       "prompt": "The useful details remain",
       "choices": [],
       "outcome": "completed",
-      "feedback": "Keep the purpose, time and materials. Leave personal details and secrets out of the example. Your plan: If I write to a chatbot, I decide what it needs before I type. I leave out private details, passwords and codes from the start. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
+      "feedback": "Keep the purpose, time and materials. Leave personal details and secrets out of the example. Your plan: If I write to a chatbot, I decide what it needs before I type. I leave out private details, passwords and codes from the start. You can keep this practice plan to yourself. If something like this has really happened to you, tell someone you trust. Try it again on a new made-up example next time.",
       "assetIds": []
     },
     {
@@ -187,7 +187,7 @@
       "prompt": "An offline plan",
       "choices": [],
       "outcome": "completed",
-      "feedback": "Name an activity and check it fits the time and materials. You have a complete paper route. Your plan: If I write to a chatbot, I decide what it needs before I type. I leave out private details, passwords and codes from the start. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
+      "feedback": "Name an activity and check it fits the time and materials. You have a complete paper route. Your plan: If I write to a chatbot, I decide what it needs before I type. I leave out private details, passwords and codes from the start. You can keep this practice plan to yourself. If something like this has really happened to you, tell someone you trust. Try it again on a new made-up example next time.",
       "assetIds": []
     },
     {
@@ -195,7 +195,7 @@
       "prompt": "Start again without the private details",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "Nothing was sent in this story. Keep the time, the number of people and the materials. Have you shared a real passcode? If you’re afraid of someone who may be watching your phone or accounts, go to “Need help now?” at the top of this page before you change anything. Otherwise, change it now, and anywhere else you used it. If bank details may be at risk, go to “Need help now?” at the top of this page now, before you call your bank. Your plan: If I write to a chatbot, I decide what it needs before I type. I leave out private details, passwords and codes from the start. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
+      "feedback": "Nothing was sent in this story. Keep the time, the number of people and the materials. Have you shared a real passcode? If you’re afraid of someone who may be watching your phone or accounts, go to “Need help now?” at the top of this page before you change anything. Otherwise, if bank details may be at risk, go to “Need help now?” at the top of this page now, then call your bank straight away. After that, change the passcode, and anywhere else you used it. Your plan: If I write to a chatbot, I decide what it needs before I type. I leave out private details, passwords and codes from the start. You can keep this practice plan to yourself. If something like this has really happened to you, tell someone you trust. Try it again on a new made-up example next time.",
       "assetIds": []
     }
   ],
@@ -206,5 +206,5 @@
   ],
   "maxDepth": 2,
   "replay": "allowed",
-  "notice": "This is a made-up message. Don’t say or type any real private details. Already shared a real password or passcode? Stop here. If bank details may be at risk, go to “Need help now?” at the top of this page now, before you call your bank. If you’re afraid of someone who may be watching your phone or accounts, go there before you change anything. Otherwise, change the password or passcode you shared, everywhere you used it. Use the account’s own website or app, or your device’s settings for a screen lock."
+  "notice": "This is a made-up message. Don’t say or type any real private details. Already shared a real password or passcode? Stop here. If you’re afraid of someone who may be watching your phone or accounts, go to “Need help now?” at the top of this page before you change anything. Otherwise, if bank details may be at risk, go there now, then call your bank straight away. After that, change the password or passcode you shared, everywhere you used it. Use the account’s own website or app, or your device’s settings for a screen lock."
 }

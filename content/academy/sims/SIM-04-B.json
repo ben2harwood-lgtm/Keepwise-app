@@ -288,7 +288,7 @@
           "text": "Download a free scanner that the pop-up page recommends.",
           "kind": "repair",
           "nextNodeId": "support-inconclusive",
-          "feedback": "The scanner comes from the same place as the warning, so don’t download it. Already installed one for real? Disconnect the device from the internet and get help from the device maker or the IT support you already use. If money or bank details may be at risk, go to “Need help now?” at the top of this page now, before you call your bank, and call from another phone.",
+          "feedback": "The scanner comes from the same place as the warning, so don’t download it. Already installed one for real? Disconnect the device from the internet. If money or bank details may be at risk, go to “Need help now?” at the top of this page now, before you call your bank, and call from another phone. Then get help from the device maker or the IT support you already use.",
           "rationale": "Added so the node has three or more plausible options."
         }
       ],
@@ -301,7 +301,7 @@
       "prompt": "You chose support independently.",
       "choices": [],
       "outcome": "completed",
-      "feedback": "You found help without using the warning. You still don’t know if anything is wrong with the device. Your plan: If a warning on a page tells me to call or install something, I don’t press anything inside it. I close the tab with the browser’s own controls. If I can’t, I leave it alone and get help from support I already trust. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
+      "feedback": "You found help without using the warning. You still don’t know if anything is wrong with the device. Your plan: If a warning on a page tells me to call or install something, I don’t press anything inside it. I close the tab with the browser’s own controls. If I can’t, I leave it alone and get help from support I already trust. You can keep this practice plan to yourself. If something like this has really happened to you, tell someone you trust. Try it again on a new made-up example next time.",
       "assetIds": []
     },
     {
@@ -309,7 +309,7 @@
       "prompt": "The warning remains unexplained.",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "You can replay this made-up story. Never download a scanner that a warning offers. If you called, installed something or shared a code for real, don’t wait. End the call and disconnect the device from the internet. If money or bank details may be at risk, go to “Need help now?” at the top of this page now, before you call your bank, and call from another phone. Then get help with the device. Your plan: If a warning on a page tells me to call or install something, I don’t press anything inside it. I close the tab with the browser’s own controls. If I can’t, I leave it alone and get help from support I already trust. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
+      "feedback": "You can replay this made-up story. Never download a scanner that a warning offers. If you called, installed something or shared a code for real, don’t wait. End the call and disconnect the device from the internet. If money or bank details may be at risk, go to “Need help now?” at the top of this page now, before you call your bank, and call from another phone. Then get help with the device. Your plan: If a warning on a page tells me to call or install something, I don’t press anything inside it. I close the tab with the browser’s own controls. If I can’t, I leave it alone and get help from support I already trust. You can keep this practice plan to yourself. If something like this has really happened to you, tell someone you trust. Try it again on a new made-up example next time.",
       "assetIds": []
     },
     {
@@ -317,7 +317,7 @@
       "prompt": "You chose to get help.",
       "choices": [],
       "outcome": "stop-and-seek-help",
-      "feedback": "If a real warning won’t close, leave it alone and don’t press anything inside it. Use another device to find the device maker or the IT support you already use. Already called, installed something or shared a code for real? End the call and disconnect the device from the internet. If money or bank details may be at risk, go to “Need help now?” at the top of this page now, before you call your bank, and call from another phone. Keep real account details out of this practice. Your plan: If a warning on a page tells me to call or install something, I don’t press anything inside it. I close the tab with the browser’s own controls. If I can’t, I leave it alone and get help from support I already trust. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
+      "feedback": "If a real warning won’t close, leave it alone and don’t press anything inside it. Use another device to find the device maker or the IT support you already use. Already called, installed something or shared a code for real? End the call and disconnect the device from the internet. If money or bank details may be at risk, go to “Need help now?” at the top of this page now, before you call your bank, and call from another phone. Keep real account details out of this practice. Your plan: If a warning on a page tells me to call or install something, I don’t press anything inside it. I close the tab with the browser’s own controls. If I can’t, I leave it alone and get help from support I already trust. You can keep this practice plan to yourself. If something like this has really happened to you, tell someone you trust. Try it again on a new made-up example next time.",
       "assetIds": []
     }
   ],

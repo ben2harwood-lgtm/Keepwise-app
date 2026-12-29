@@ -259,7 +259,7 @@
       "prompt": "Evidence and permission",
       "choices": [],
       "outcome": "completed",
-      "feedback": "A cited title, a factual date and task permission each need their own check. Your plan: If an AI answer gives me a date or a source, then I look for the original record and check the task rule before I use it. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
+      "feedback": "A cited title, a factual date and task permission each need their own check. Your plan: If an AI answer gives me a date or a source, then I look for the original record and check the task rule before I use it. You can keep this practice plan to yourself. If something like this has really happened to you, tell someone you trust. Try it again on a new made-up example next time.",
       "assetIds": []
     },
     {
@@ -267,7 +267,7 @@
       "prompt": "Check before handing it in",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "Look at the original record, and ask what help is allowed. If the tool is only allowed for revision, write the answer yourself. Your plan: If an AI answer gives me a date or a source, then I look for the original record and check the task rule before I use it. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
+      "feedback": "Look at the original record, and ask what help is allowed. If the tool is only allowed for revision, write the answer yourself. Your plan: If an AI answer gives me a date or a source, then I look for the original record and check the task rule before I use it. You can keep this practice plan to yourself. If something like this has really happened to you, tell someone you trust. Try it again on a new made-up example next time.",
       "assetIds": []
     }
   ],

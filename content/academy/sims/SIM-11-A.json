@@ -202,7 +202,7 @@
       "prompt": "You chose how to check",
       "choices": [],
       "outcome": "completed",
-      "feedback": "The payment is still on hold. It stays on hold until the supplier confirms the change and any usual payment checks are done. Your plan: If a bill has new bank details, I hold the payment. I call the supplier on a number I trusted before the message arrived, and wait until they confirm. If I have already paid, I check “Need help now?” before I call my bank. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
+      "feedback": "The payment is still on hold. It stays on hold until the supplier confirms the change and any usual payment checks are done. Your plan: If a bill has new bank details, I hold the payment. I call the supplier on a number I trusted before the message arrived, and wait until they confirm. If I have already paid, I check “Need help now?” before I call my bank. You can keep this practice plan to yourself. If something like this has really happened to you, tell someone you trust. Try it again on a new made-up example next time.",
       "assetIds": []
     },
     {
@@ -210,7 +210,7 @@
       "prompt": "The new account is still unconfirmed",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "You can stop here with the invoice on hold. The supplier still has to confirm the change. Already paid for real? Go to “Need help now?” at the top of this page now, before you call your bank. Your plan: If a bill has new bank details, I hold the payment. I call the supplier on a number I trusted before the message arrived, and wait until they confirm. If I have already paid, I check “Need help now?” before I call my bank. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
+      "feedback": "You can stop here with the invoice on hold. The supplier still has to confirm the change. Already paid for real? Go to “Need help now?” at the top of this page now, before you call your bank. Your plan: If a bill has new bank details, I hold the payment. I call the supplier on a number I trusted before the message arrived, and wait until they confirm. If I have already paid, I check “Need help now?” before I call my bank. You can keep this practice plan to yourself. If something like this has really happened to you, tell someone you trust. Try it again on a new made-up example next time.",
       "assetIds": []
     }
   ],
