@@ -492,7 +492,8 @@ describe("family code word: Astra B35 and B36", () => {
       // Only the settled shared words: D's two lines, and C's Otherwise, if safe, (round 4).
       const checked = line === FIX.EMERGENCY.collect ? line.replace("If safe, don't hand anything over.", "")
         : line === FIX.EMERGENCY.now ? line.replace("can't stay safe?", "").replace("Hang up on the scammer if safe.", "").replace("If safe, ask someone nearby", "")
-        : line === FIX.ON_A_CALL.now || line === FIX.PASSWORD_OR_CODE || line === FIX.OTHERWISE ? line.replace("Otherwise, if safe,", "") : line;
+        : line === FIX.PASSWORD_OR_CODE ? line.split("If it's safe and").join("")
+        : line === FIX.ON_A_CALL.now || line === FIX.OTHERWISE ? line.replace("Otherwise, if safe,", "") : line;
       expect(checked, line).not.toMatch(/\b(?:safe|safely|protected|guarantee\w*)\b/i);
     }
   });
@@ -535,7 +536,7 @@ describe("Astra roll-24 Q02 W1.5 (CLM-422-474)", () => {
   it("doesn't assume the account has a password", async () => {
     const { CODE_WORD_FIXES: FIX } = await import("../../lib/free-tools/code-word-fixes");
     // Round 5, Astra roll-124 J01-3: the whole recovery under the condition, ROUND-5.md's words exactly.
-    expect(FIX.PASSWORD_OR_CODE).toBe("Gave away a password or a sign-in code? If someone who hurts or controls you could be watching, get domestic abuse advice first from a device they can't check, and don't change anything yet. Otherwise, if you can get in, change the password if there is one, then sign out all other devices. If you can't get in, start the service's own account recovery: type its address yourself. If you used that password anywhere else, change it there too.");
+    expect(FIX.PASSWORD_OR_CODE).toBe("Gave away a password or a sign-in code? If someone who hurts or controls you could be watching, get domestic abuse advice first from a device they can't check, and don't change anything yet. Otherwise, if you can get in, change the password if there is one, then sign out all other devices. If it's safe and you can't get in, start the service's own account recovery: type its address yourself. If it's safe and you used that password anywhere else, change it there too.");
     const html = await builder(true);
     for (const label of ["Wallet card preview", "Fridge card preview"]) expect(cardText(html, label).replace(/&#x27;/g, "'")).toContain(FIX.PASSWORD_OR_CODE);
   });

@@ -162,6 +162,6 @@ export const CODE_WORD_FIXES = {
    * line (CLM-8313, SIGN_IN_CODE), widened to a password, and the NCSC's step for a password used anywhere else.
    */
   /** Roll-124 J01-3 (round 5): the whole recovery under the condition, ROUND-5.md words exactly. The page and both cards. */
-  PASSWORD_OR_CODE: "Gave away a password or a sign-in code? If someone who hurts or controls you could be watching, get domestic abuse advice first from a device they can't check, and don't change anything yet. Otherwise, if you can get in, change the password if there is one, then sign out all other devices. If you can't get in, start the service's own account recovery: type its address yourself. If you used that password anywhere else, change it there too.",
+  PASSWORD_OR_CODE: "Gave away a password or a sign-in code? If someone who hurts or controls you could be watching, get domestic abuse advice first from a device they can't check, and don't change anything yet. Otherwise, if you can get in, change the password if there is one, then sign out all other devices. If it's safe and you can't get in, start the service's own account recovery: type its address yourself. If it's safe and you used that password anywhere else, change it there too.",
 } as const;
 

@@ -125,9 +125,21 @@ export function withStoreLock<T>(work: () => T): Promise<T> {
   return locks ? locks.request(STORE_LOCK, async () => work()) as Promise<T> : Promise.resolve().then(work);
 }
 
+/**
+ * The store lock, or null when the browser refuses it: with storage switched off, navigator.locks.request itself can
+ * throw. Then nothing is saved and what was done shows for this visit only (Astra roll-127 Q02 J01-1).
+ */
+export async function tryStoreLock<T>(work: () => T): Promise<{ value: T } | null> {
+  try {
+    return { value: await withStoreLock(work) };
+  } catch {
+    return null;
+  }
+}
+
 /** Only this tool's records, never the whole site's data, which holds the household plan too (Astra roll-113 Q06 J01-2). */
 /** CLM-424-411 (round 5, roll-124 J01-1 and J01-4): the running note, and no saving without Web Locks. */
-export const STORAGE_NOTE_MORE = "While a check runs, this browser also notes when it started. The note goes when the check ends, or on your next visit if the page was closed. If this browser can’t keep its tabs in step, results and ticks show for this visit only.";
+export const STORAGE_NOTE_MORE = "While a check runs, this browser also notes when it started. The note goes when the check ends, or, if the page was closed, on your next visit once it is at least five minutes old. If this browser can’t keep its tabs in step, results and ticks show for this visit only.";
 export const CLEAR_FAILED = "This browser couldn’t confirm that everything this check saved was cleared. Press Clear everything this check saved to try again.";
 
 export function saveRun(saved: SavedRun): SavedRun[] {
@@ -152,6 +164,8 @@ export default function BrowserCheckScreen() {
   const [network, setNetwork] = useState<NetworkLabel>("home-wifi");
   const [history, setHistory] = useState<SavedRun[]>([]);
   const [marks, setMarks] = useState<Record<string, string>>({});
+  // Only running notes left in the store: the clear button still shows, so they can be removed (roll-127 Q02 J01-2).
+  const [notesLeft, setNotesLeft] = useState(false);
   // Ticks made without Web Locks: shown for this visit only, never under Kept in this browser (roll-124 J01-1).
   const [visitMarks, setVisitMarks] = useState<Record<string, string> | null>(null);
   const shownMarks = visitMarks ?? marks;
@@ -163,9 +177,10 @@ export default function BrowserCheckScreen() {
     const read = () => {
       setHistory(parseHistory(readStore(HISTORY_KEY)));
       setMarks(parseRouterMarks(readStore(ROUTER_KEY), ROUTER_STEP_IDS));
+      setNotesLeft(readStore(RUNNING_KEY) !== null);
     };
     read();
-    if (canKeep()) void withStoreLock(pruneRuns);
+    if (canKeep()) void tryStoreLock(pruneRuns).then(() => setNotesLeft(readStore(RUNNING_KEY) !== null));
     // Another tab saved or cleared: show what storage holds now.
     const changed = (event: StorageEvent) => {
       if (event.key !== null && event.key !== HISTORY_KEY && event.key !== ROUTER_KEY) return;
@@ -198,7 +213,7 @@ export default function BrowserCheckScreen() {
     const startedAt = Date.now();
     const token = `${startedAt}-${Math.random().toString(36).slice(2)}`;
     // Saved only when tabs can take turns and the running note was kept; otherwise shown for this visit only.
-    const keep = canKeep() && await withStoreLock(() => beginRun(token));
+    const keep = canKeep() && (await tryStoreLock(() => beginRun(token)))?.value === true;
     moveTo({ step: "running" });
     const observations = await runBrowserCheck({
       load: browserImageLoader(),
@@ -211,13 +226,20 @@ export default function BrowserCheckScreen() {
     const saved = savedRun(decision, network, browserName(navigator.userAgent), new Date());
     if (!keep || tooLong(startedAt)) {
       // Not saved: shown for this visit only, and never taken for a clear (Astra roll-124 J01-1, J01-2).
-      if (keep) void withStoreLock(() => endRun(token));
+      if (keep) void tryStoreLock(() => endRun(token));
       moveTo({ step: "result", decision, run: saved });
       return;
     }
     // Checked again inside the lock: a clear that got there first means this run is dropped, not saved.
-    const next = await withStoreLock(() => run === active.current && !clearedSince(before) && endRun(token) ? saveRun(saved) : null);
+    const locked = await tryStoreLock(() => run === active.current && !clearedSince(before) && endRun(token) ? saveRun(saved) : null);
     if (run !== active.current) return;
+    setNotesLeft(readStore(RUNNING_KEY) !== null);
+    if (!locked) {
+      // The lock was refused: shown for this visit only, nothing saved (roll-127 Q02 J01-1).
+      moveTo({ step: "result", decision, run: saved });
+      return;
+    }
+    const next = locked.value;
     // Dropped because a clear came first: back to the choice screen, not left on Checking (Astra Q03 J01-2).
     if (!next) {
       moveTo({ step: "choose" });
@@ -229,7 +251,8 @@ export default function BrowserCheckScreen() {
 
   async function clearHistory() {
     active.current += 1;
-    const cleared = await withStoreLock(clearStore);
+    const cleared = (await tryStoreLock(clearStore))?.value === true;
+    setNotesLeft(readStore(RUNNING_KEY) !== null);
     setHistory(parseHistory(readStore(HISTORY_KEY)));
     setMarks(parseRouterMarks(readStore(ROUTER_KEY), ROUTER_STEP_IDS));
     setClearFailed(!cleared);
@@ -237,17 +260,18 @@ export default function BrowserCheckScreen() {
   }
 
   function toggleMark(id: string, ticked: boolean) {
+    // No Web Locks, or the lock refused: the tick shows for this visit only (Astra roll-124 J01-1, roll-127 Q02 J01-1).
+    const forVisit = () => setVisitMarks((current) => {
+      const next = { ...(current ?? marks) };
+      if (ticked) next[id] = new Date().toISOString();
+      else delete next[id];
+      return next;
+    });
     if (!canKeep()) {
-      // No Web Locks: the tick shows for this visit only (Astra roll-124 J01-1).
-      setVisitMarks((current) => {
-        const next = { ...(current ?? marks) };
-        if (ticked) next[id] = new Date().toISOString();
-        else delete next[id];
-        return next;
-      });
+      forVisit();
       return;
     }
-    void withStoreLock(() => saveMark(id, ticked)).then(setMarks);
+    void tryStoreLock(() => saveMark(id, ticked)).then((locked) => locked ? setMarks(locked.value) : forVisit());
   }
 
   const comparison = comparisonText(compareNetworks(history));
@@ -313,7 +337,7 @@ export default function BrowserCheckScreen() {
           </ul>
         </>}
         {/* The button the failed message names shows with it, even when nothing can be read (CLM-424-557). */}
-        {(history.length > 0 || Object.keys(marks).length > 0 || clearFailed) &&
+        {(history.length > 0 || Object.keys(marks).length > 0 || clearFailed || notesLeft) &&
           <button className={styles.control} type="button" onClick={() => void clearHistory()}>Clear everything this check saved</button>}
         {clearFailed && <p role="alert">{CLEAR_FAILED}</p>}
       </section>
