@@ -116,7 +116,7 @@ export function audienceReviewProblems(area, claim, { root, today, files = new M
   if (claim.courseCopyFile) return [`its wording is in ${claim.courseCopyFile}, which this check can't match to a review`];
   const problems = [];
   if (all.some((record) => !Object.hasOwn(AUDIENCES, record?.area))) problems.push('the area must be "course" or "Academy"');
-  if (!canApprove(claim.approvedBy)) problems.push("Ben or Astra must give the approval, after the review");
+  if (!canApprove(claim.approvedBy)) problems.push("Ben or Astra must give the approval, or Claude Sonnet 5.6 for an ordinary line, after the review");
   for (const record of records) problems.push(...recordProblems(record, area, claim, { root, today, files }));
   if (problems.length) return [...new Set(problems)];
 

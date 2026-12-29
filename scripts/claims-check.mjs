@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * FIN-CLAIMS check (KW148). Validates content/claims/register.json: every claim has wording, evidence, scope,
- * owner, permission and a withdrawal trigger; approved claims name Ben, or Astra with proof
+ * owner, permission and a withdrawal trigger; approved claims name Ben, or Astra or Claude Sonnet 5.6 with proof
  * of the check (astra-approval.mjs), and a date; the wording still appears
  * in each listed source file (so the register can't drift from the copy); expired claims fail.
  * Exit 1 on any problem. Separate from scripts/content-lint.mjs (FIN-CONTENT's file).
@@ -52,7 +52,7 @@ export function checkRegister(register, { root = ROOT, now = Date.now(), today =
     // Before the choice of who approved it, so a line Astra failed is caught on either route.
     if (c.status === "approved") problems.push(...astraProblems(c, { root, today, now, files, before }).map((problem) => `${at}: Astra's check: ${problem}`));
     if (c.status === "approved" && (!canApprove(c.approvedBy) || !realDay(c.approvedOn) || c.approvedOn > today)) {
-      problems.push(`${at}: an approved claim needs approvedBy "Ben" or "Astra", and approvedOn YYYY-MM-DD`);
+      problems.push(`${at}: an approved claim needs approvedBy "Ben" or "Astra", or "Claude Sonnet 5.6" for an ordinary line, and approvedOn YYYY-MM-DD`);
     }
     if (["astraReview", "approvedAt", "readerBy"].some((field) => c[field] !== undefined)) problems.push(`${at}: Astra's answers and the two readers' marks are saved in docs/astra/ and found by the claim's id. The register doesn't name them`);
     if (["benOverrules", "overruledOn", "overruledAt"].some((field) => c[field] !== undefined)) problems.push(`${at}: a line Astra failed can't be overruled here. Change the words, or send them again`);
@@ -76,13 +76,13 @@ export function checkRegister(register, { root = ROOT, now = Date.now(), today =
 }
 
 /**
- * Problems with the rows approved on Astra's check. next.config.mjs stops a production build on any of these, so a row
- * can't open words by naming Astra alone, even where nobody ran this whole check first.
+ * Problems with the rows approved on Astra's check or Sonnet's. next.config.mjs stops a production build on any of these, so a row
+ * can't open words by naming either alone, even where nobody ran this whole check first.
  * @param {any} register
  * @param {Parameters<typeof checkRegister>[1]} [options]
  */
 export function astraRowProblems(register, options) {
-  const rows = register.claims.filter((c) => c.approvedBy === "Astra");
+  const rows = register.claims.filter((c) => c.approvedBy !== undefined && c.approvedBy !== "Ben");
   return rows.length ? checkRegister({ ...register, claims: rows }, options) : [];
 }
 
@@ -95,7 +95,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     process.exitCode = 1;
   } else {
     const pending = register.claims.filter((c) => c.status === "pending-ben").length;
-    const astra = register.claims.filter((c) => c.approvedBy === "Astra").length;
-    console.log(`✓ Claims register passed: ${register.claims.length} claims, ${pending} awaiting approval, ${astra} checked by Astra and not read by Ben.`);
+    const [astra, sonnet] = ["Astra", "Claude Sonnet 5.6"].map((by) => register.claims.filter((c) => c.approvedBy === by).length);
+    console.log(`✓ Claims register passed: ${register.claims.length} claims, ${pending} awaiting approval, ${astra} checked by Astra and ${sonnet} by Claude Sonnet 5.6, and not read by Ben.`);
   }
 }

@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
 import { canApprove } from "../../lib/trust/approver.mjs";
-import { astraJob, benParts, benReads, blockCode, changedHistory, claimBlock, hasName, lateTimes, sentences, strayMarks } from "../../scripts/astra-approval.mjs";
+import { astraJob, benParts, benReads, blockCode, changedHistory, claimBlock, critical, hasName, lateTimes, sentences, strayMarks } from "../../scripts/astra-approval.mjs";
 import { approval, fingerprint } from "../../scripts/approved-wording.mjs";
 import { astraRowProblems, checkRegister } from "../../scripts/claims-check.mjs";
 
@@ -837,6 +837,49 @@ describe("Astra's roll-64 cases", () => {
     expect(passes({ wording: "For help, [phone them](tel:1111) now.", approvedBy: "Ben" })).toContain("shares a link");
   });
 
+  it("finds a failed link that names its address elsewhere, or has brackets in it (roll-98 J01-1)", () => {
+    const kept = (one: Partial<Claim>) => { later(other("Tap Done."), "PASSED"); expect(passes({ approvedBy: "Ben", ...one }), JSON.stringify(one)).toBe(""); };
+    const stops = (failed: string | Partial<Claim>, one: Partial<Claim>, said = "FAILED 1") => {
+      later(typeof failed === "string" ? other(failed) : other(failed.wording!, failed), said);
+      expect(see(claim({ approvedBy: "Ben", ...one })), JSON.stringify([failed, one])).toMatch(/words that Astra failed|shares a link/);
+    };
+    const same: Partial<Claim>[] = [
+      { wording: "For help, [Call Childline][help] now.\n\n[help]: tel:1111" }, { wording: "For help, [Call Childline][HELP  Line] now.\n\n[help line]: <tel:1111> \"Ring\"" },
+      { wording: "For help, [Call Childline][] now.\n\n[call childline]:\n  tel:11-11" }, { wording: "For help, [Call Childline] now. [Call Childline]: tel:1111" },
+      { wording: "For help, [Call Childline][help] now.", lines: ["[help]: tel:1111"] }, { wording: "For help, [Call Childline](tel:(1)111) now." },
+      { wording: "For help, [Call Childline](tel:\\(11\\)11) now." }, { wording: "For help, [Call Childline](<tel:11 11>) now." }, { wording: 'For help, <a href="tel:11 11">Call Childline</a> now.' },
+      { wording: "For help, [Call Childline](tel&colon;&lpar;11&rpar;11) now." }, { wording: "For help, [Call Childline](callto:1111) now." }, { wording: "For help, <Button to={ring} go='tel:1111'>Call Childline</Button> now." },
+      { wording: "For help, [Call [Childline]](tel:((1)1)11 'Ring (free)') now." },
+    ];
+    for (const one of same) { kept(one); stops("[Call Childline](tel:1111)", one); }
+    // It works the other way round too, when the answer failed the link in one of those forms.
+    const plain = { wording: "For help, [Call Childline](tel:08001112) now." };
+    kept(plain);
+    for (const failed of ["[Call Childline](tel:(0800)1112)", "[Call Childline](tel:+44(0)800-1112)", "[Call Childline][a]\n\n[a]: tel:(0800)1112", "Call <tel:0800 1112>", { wording: "[Call Childline][a]", lines: ["[a]: tel:08001112"] }]) stops(failed, plain);
+    // Chat links are messages as well.
+    for (const [failed, one] of [["[Message us](https://wa.me/447700900001)", "Or [chat](whatsapp://send?text=hi&phone=447700900001)."], ["[Message us](https://wa.me/447700900001?text=a)", "Or [chat][c].\n\n[c]: https://api.whatsapp.com/send?phone=%2B447700900001"], ["Then [message us](https://t.me/helpers) today.", "Or [chat](http://t.me/helpers?start=1)."]]) { kept({ wording: one }); stops(failed, { wording: one }); }
+    // Another number, or another address behind the same name, isn't stopped.
+    later(other("[Call Childline][help]\n\n[help]: tel:(0800)1112"), "FAILED 1");
+    for (const wording of ["For help, [Call Childline](tel:(0800)1111) now.", "For help, [Call Childline][help] now.\n\n[help]: tel:08001111"]) expect(passes({ wording, approvedBy: "Ben" }), wording).toBe("");
+    // What follows a number in the address isn't part of it.
+    for (const [failed, one] of [["[Text us](sms:85258)", "Or [message them](sms:85258&body=SHOUT) now."], ["[Text us](sms:85258)", 'Or <a href="sms:85258&amp;body=SHOUT">message them</a> now.'], ["[Ring us](tel:1111)", "Or [phone them](tel:1111,,2) now."], ["[Message us](https://t.me/helpers)", "Or [chat](https://telegram.me/helpers)."], ["[Message us](https://t.me/helpers)", "Or [chat](tg://resolve?domain=helpers)."], ["[Join the group](https://chat.whatsapp.com/ABCdef)", "Or [chat now](https://chat.whatsapp.com/ABCdef?a=1)."]]) { kept({ wording: one }); stops(failed, { wording: one }); }
+    const inCopy = { wording: "Help.", copy: [{ body: "For help, [ring them][help] now.\n\n[help]: tel:1111\n" }] };
+    kept(inCopy); stops("[Call Childline](tel:1111)", inCopy);
+    // Only the line that names the address failed.
+    const named = { wording: "For help, [phone them](tel:1111) now." };
+    kept(named); stops({ wording: "[Call Childline][help]", lines: ["[help]: tel:1111"] }, named, "FAILED 2");
+    // Numbers that only start the same, and a label with an age, aren't the same address.
+    for (const [failed, wording] of [["Tel: 0800 1112", "Tel: 0800 1111"], ["Ring tel:0300 123 2041 first.", "Ring tel:0300 123 2040 today."], ["Tel: 116 000", "Tel: 116 123"], ["WhatsApp: 13 or over in the UK.", "Minimum ages. WhatsApp: 13. Roblox: any."], ["[Message us](https://signal.me/#p/+447700900001)", "Or [chat](https://signal.me/#p/+447700900002)."]]) {
+      later(other(failed), "FAILED 1");
+      expect(passes({ wording, approvedBy: "Ben" }), wording).toBe("");
+    }
+    // An ordinary web address that is named elsewhere counts too.
+    const web = { wording: "You can [Report it][r] today.\n\n[r]: https://ceop.example/a_(b)" };
+    kept(web); stops("[Report it](https://ceop.example/a_(b))", web);
+    const inline = { wording: "You can [Report it](https://ceop.example/a) today." };
+    kept(inline); stops("[Report it][r]\n\n[r]: https://ceop.example/a", inline);
+  });
+
   it("finds a failed text whose number or words are only spaced or linked differently", () => {
     for (const [kept, failed] of [["Ring Childline <tel:1111> for help today.", "Ring Childline <tel:1111>"], ["Ring 116000 at any time.", "Ring 116 000 at any time."], ["Ring 116 000 at any time.", "Ring 116000 at any time."],
       ["Call Childline on 08001111 today.", "Call Childline on 0800 1111 today."], ["We'll e-mail you every single week.", "We'll email you every single week."], ["Call 08001111.", "Call 0800 1111"], ["Ring 116000 at any time.", "Ring 116 000 at any time\u2026"]]) {
@@ -933,5 +976,119 @@ describe("Astra's roll-64 cases", () => {
     expect(see(three[1])).toBe("");
     record("one", { claims: three, said: ["FAILED 1", "PASSED", "PASSED"], findings: "CLM-384-001 - blocker - It should say 999 within 30 seconds." });
     expect(see(three[1])).toBe("");
+  });
+});
+
+describe("ordinary lines that Claude Sonnet 5.6 checks (Ben, 29 Dec)", () => {
+  const SONNET = "Claude Sonnet 5.6";
+  const plain = "Open Settings, then choose Family.";
+  const head = (model: string) => `Model: ${model}\nVersion checked: abc123456\nStarted: 2026-12-29T14:00:00Z\nFinished: 2026-12-29T14:10:00Z\n\n---\n\n`;
+  const two = (at: string, doubts: string[] = []) => ({ writer: "Claude writer A", readers: ["Claude reviewer B", "Claude reviewer C"].map((by) => ({ by, at, doubts })) });
+  const day = (one: Claim) => checkRegister({ claims: [one] }, { root, today: "2026-12-30", now: Date.parse("2026-12-30T12:00:00Z"), before }).join("\n");
+  const mark = (one: Claim, marks = ["ordinary", "ordinary"], names?: string[]) => { put("guide.mdx", one.wording); read(one, marks, names); };
+  const sonnet = (name: string, one: Claim, said = "PASSED", { model = "claude-sonnet-5-6 (Claude Code)", at = "2026-12-29T14:10:00Z", title = "Guides", ...extra }: Extra & { model?: string } = {}) => {
+    const run = `S${name.length}${name.charCodeAt(0)}`;
+    const sent = astraJob(run, title, "How to answer.", [one]);
+    record(name, { claims: [one], run, sent, at, title, answer: `${model ? head(model) : ""}${reply(run, sent, [said])}`, compared: two("2026-12-29T15:00:00Z").readers[0], checker: SONNET, model: "claude-sonnet-5-6", answeredBy: "Claude reviewer S1", authors: ["Claude writer Y"], ...extra });
+    // Both people compared it after the answer.
+    const file = join(root, `docs/astra/${name}.json`);
+    const saved = JSON.parse(readFileSync(file, "utf8"));
+    if (!extra.compared) writeFileSync(file, JSON.stringify({ ...saved, compared: two("2026-12-29T15:00:00Z") }));
+  };
+  const line = (change: object = {}) => claim({ id: "CLM-3333", approvedBy: SONNET, approvedOn: "2026-12-29", ...change });
+
+  it("approves an ordinary line under its own name, and never under Astra's or before Ben said so", () => {
+    const one = line();
+    mark(one); sonnet("s", one);
+    expect(day(one)).toBe("");
+    expect(canApprove(SONNET)).toBe(true);
+    expect(canApprove("Claude Sonnet")).toBe(false);
+    expect(day({ ...one, approvedBy: "Astra" })).toContain("Astra hasn't checked it");
+    expect(day({ ...one, approvedBy: "Claude" })).toContain("needs approvedBy");
+    expect(day({ ...one, approvedOn: "2026-12-28" })).toContain("approvedOn must be a real day from 2026-12-29");
+    expect(astraRowProblems({ claims: [{ ...one, id: "CLM-4444" }] }, { root, today: "2026-12-30", now: Date.parse("2026-12-30T12:00:00Z"), before }).join()).toContain("CLM-4444");
+    // Astra's pass isn't Sonnet's.
+    expect(day(claim({ approvedBy: SONNET, approvedOn: "2026-12-29" }))).toContain(`${SONNET} hasn't checked it`);
+  });
+
+  it("keeps every critical line with Astra, whatever Sonnet or the readers say", () => {
+    for (const wording of ["Buy it today.", "It costs £5.", "It's free.", "Your membership ends soon.", "Sign in again.", "Change your password.", "We keep your answers.", "Your data stays here.", "It is the law.", "Suitable for ages 13+.", "It may help with sleep.", "Watch for a scam.", "Keep it safe.", "Block them.", "Limit friend requests.", "Turn voice chat off.", "Don't tell the person they fear.", "Tell another grown-up, like a teacher.", "You will not be in trouble for asking.", "I think I've been tricked.", "Don't reply.", "Practise hanging up and calling back.", "You won't see where they are.", "Leave out a real date of birth.", "Your household plan is locked.", "Family access continues until", "KeepWise Family yearly", "[Ask us](mailto:a@b.example)", "Never send a selfie.", "In an emergency, call 999.", "Tell a trusted adult.", "Re-fund it now.", "Ask for a re\u200bfund."]) {
+      const one = line({ wording });
+      expect(critical(one), wording).not.toBeNull();
+      mark(one, ["ordinary number", "ordinary number"]); sonnet("s", one);
+      expect(day(one), wording).toContain("only Astra can check this one");
+    }
+    // Nor can it take the place of Astra's pass on a line that Ben reads.
+    const urgentOne = line({ wording: urgent, approvedBy: "Ben" });
+    mark(urgentOne); sonnet("s", urgentOne);
+    expect(day(urgentOne)).toContain("Astra hasn't checked it");
+    for (const surfaces of [["/pricing"], ["Refund email"], ["/sign-in"], ["/library/check"], ["/library/household/sharing"], ["/guides/a-new-one"], ["/privacy"], []]) expect(critical(line({ surfaces })), String(surfaces)).not.toBeNull();
+    expect(critical(line({ reader: "Ben" }))).not.toBeNull();
+    expect(critical(line({ copy: [{ body: "One.\nRefund it." }] }))).not.toBeNull();
+    expect(critical(line())).toBeNull();
+    // Its scope and its file count too.
+    expect(critical(line({ wording: "Yes, go ahead" }))).toBeNull();
+    expect(critical(line({ wording: "Yes, go ahead", scope: "Confirms that the family wants to cancel its membership." }))).not.toBeNull();
+    expect(critical(line({ wording: "Yes, go ahead", sources: ["lib/emails/refund.ts"] }))).not.toBeNull();
+  });
+
+  it("lets one reader send a line to Astra, until that reader marks the same words ordinary", () => {
+    const one = line();
+    sonnet("s", one); mark(one, ["ordinary", "Astra"]);
+    expect(day(one)).toContain("Claude reviewer E marked it for Astra");
+    put("docs/astra/readers/later.json", JSON.stringify({ by: "Claude reviewer E", at: "2026-12-29T16:00:00Z", marks: { [one.id]: [blockCode(one), "ordinary"] } }));
+    expect(day(one)).toBe("");
+    // It still says that Ben needn't read it.
+    const astras = claim();
+    read(astras, ["ordinary", "Astra"]);
+    expect(day(astras)).toBe("");
+  });
+
+  it("counts a failure whoever found it, and lets Sonnet clear Astra's on an ordinary line only", () => {
+    const one = line();
+    mark(one);
+    record("astra", { claims: [one], said: ["FAILED 1"], at: "2026-12-28T10:00:00Z", compared: undefined });
+    const file = join(root, "docs/astra/astra.json");
+    writeFileSync(file, JSON.stringify({ ...JSON.parse(readFileSync(file, "utf8")), compared: two("2026-12-28T11:00:00Z") }));
+    expect(day(one)).toContain("Astra failed");
+    sonnet("s", one);
+    expect(day(one)).toBe("");
+    sonnet("later", one, "FAILED 1", { at: "2026-12-29T14:30:00Z" });
+    expect(day(one)).toContain(`${SONNET} failed`);
+    // Rewording a critical line doesn't take it out of Astra's hands.
+    const was = line({ id: "CLM-6666", wording: "Tap Leave to cancel your refund." });
+    record("astra", { claims: [was], said: ["FAILED 1"], at: "2026-12-28T10:00:00Z", compared: undefined });
+    writeFileSync(file, JSON.stringify({ ...JSON.parse(readFileSync(file, "utf8")), compared: two("2026-12-28T11:00:00Z") }));
+    const now2 = { ...was, wording: "Tap Leave to finish it." };
+    expect(critical(now2)).toBeNull();
+    mark(now2); sonnet("reworded", now2);
+    expect(day(now2)).toContain("only Astra can check this one: Astra failed it");
+    // Sonnet's failure stops Astra's earlier pass, and the same words in another claim.
+    const astras = claim();
+    read(astras); put("guide.mdx", plain);
+    sonnet("other", { ...one, id: "CLM-5555" }, "FAILED 1", { at: "2026-12-29T14:40:00Z" });
+    expect(day(astras)).toContain("words that Astra or Sonnet failed");
+  });
+
+  it("wants the model, who answered and who wrote the lines, all different people", () => {
+    const one = line();
+    mark(one);
+    for (const [extra, problem] of [[{ model: "gpt-6.3-astra" }, "doesn't name its model"], [{ model: "" }, "doesn't name its model"], [{ model: "claude-haiku-5-5" }, "doesn't name its model"], [{ answeredBy: undefined }, "must say who answered"], [{ authors: [] }, "must say who answered"],
+      [{ answeredBy: "Claude reviewer Y" }, "somebody who wrote"], [{ answeredBy: "Claude reviewer A" }, "somebody who wrote"], [{ answeredBy: "Claude reviewer B" }, "one of the people who compared it"], [{ checker: "Claude" }, "must have checker"], [{ checker: "Astra" }, "must have checker"], [{ checker: "constructor" }, "must have checker"], [{ authors: ["Claude writer B"] }, "somebody who wrote its lines"], [{ answeredBy: "Claude reviewer D" }, "two named readers"], [{ authors: ["Claude writer E"] }, "two named readers"]] as [Extra, string][]) {
+      sonnet("s", one, "PASSED", extra);
+      expect(day(one), JSON.stringify(extra)).toContain(problem);
+    }
+    sonnet("s", one);
+    expect(day(one)).toBe("");
+    // Astra's answer may open with the same lines, if they name Astra.
+    const sent = astraJob("F9", "Guides", "How to answer.", [claim()]);
+    for (const [model, ok] of [["gpt-6.3-astra (effort medium)", true], ["claude-sonnet-5-6, for Astra", false], ["claude-sonnet-5-6", false]] as [string, boolean][]) {
+      record("one", { run: "F9", sent, answer: head(model) + reply("F9", sent, ["PASSED"]) });
+      read(claim()); put("guide.mdx", wording);
+      expect(day(claim()).includes("doesn't name its model"), model).toBe(!ok);
+    }
+    // From 29 December it must.
+    record("one", { run: "F9", sent, at: "2026-12-29T10:00:00Z", answer: reply("F9", sent, ["PASSED"]) });
+    expect(day(claim())).toContain("doesn't name its model");
   });
 });

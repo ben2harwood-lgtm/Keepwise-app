@@ -21,9 +21,9 @@ describe("FIN-CLAIMS register (KW148)", () => {
     }
   });
 
-  it("nothing is approved without Ben or Astra", () => {
-    // What Astra may approve, and the proof it needs, is in astra-approval.test.ts.
-    for (const claim of register.claims) if (claim.status === "approved") expect(["Ben", "Astra"]).toContain(claim.approvedBy);
+  it("nothing is approved without Ben, Astra or Claude Sonnet 5.6", () => {
+    // What the other two may approve, and the proof they need, is in astra-approval.test.ts.
+    for (const claim of register.claims) if (claim.status === "approved") expect(["Ben", "Astra", "Claude Sonnet 5.6"]).toContain(claim.approvedBy);
     expect(checkRegister({ claims: [{ ...base, status: "approved", approvedBy: "Codex", approvedOn: "2026-12-05" }] })).not.toEqual([]);
     expect(checkRegister({ claims: [{ ...base, status: "approved", approvedBy: "Ben", approvedOn: "2026-12-05" }] })).toEqual([]);
   });

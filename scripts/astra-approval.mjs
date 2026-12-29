@@ -6,6 +6,25 @@
  * apart. Course and Academy lines also need their age-group review (age-group-review.mjs), and a pass from two of Astra's jobs,
  * one for safety and one for teaching, whoever approves the line.
  *
+ * Claude Sonnet 5.6 checks ordinary lines in Astra's place (Ben, 29 Dec 2026: "Yes, let's switch to that"). Such a claim says
+ * approvedBy "Claude Sonnet 5.6", never "Astra", so nothing suggests that Astra or Ben read it. Everything on this page holds for it too: the
+ * same job, answer, log, comparison and two readers. These are different:
+ * - CRITICAL LINES STAY WITH ASTRA: everything Ben reads, and everything in ASTRA_KEEPS (safety, scams, buying and prices, sign-in, privacy, legal,
+ *   health). Sonnet's pass counts for nothing there. The program decides, and it errs towards Astra. `node scripts/astra-approval.mjs --who`
+ *   prints who checks each claim, and why. A reader who finds a line critical that the list missed marks it "Astra" (or "Astra number"), and one is enough.
+ * - The "(safety)" job of a course or Academy line is always Astra's. The "(teaching)" one can be Sonnet's.
+ * - A failure counts whoever found it. Sonnet's later pass clears Astra's failure on an ordinary line.
+ * - Its record says { "checker": "Claude Sonnet 5.6", "model": "claude-sonnet-5-6", "answeredBy": "Claude reviewer S1", "authors": ["Claude writer Y"], ... }:
+ *   who answered, and who wrote the lines. The one who answered never wrote a line or a job, and isn't one of the readers.
+ * - Its answer file opens with the lines below, which name the model. Astra's may have them too.
+ *       Model: claude-sonnet-5-6 ...
+ *       Version checked: ...
+ *       Started: ...
+ *       Finished: ...
+ *       (a gap, "---" and a gap, then the answer)
+ *   From 29 December, Astra's must.
+ * - A line that Astra failed while it was critical stays with Astra when its words change, so nobody can reword it out of Astra's sight.
+ *
  * THIS CHECK COMPARES. IT NEVER INTERPRETS. The part of a job that holds the claims is written from the register by
  * scripts/astra-job.mjs. This check writes the same part again from today's register, and a claim is passed only if every
  * character is the same. So it needs no idea of what bold, a link, a phone number or a gap is: Astra saw exactly what the register
@@ -97,12 +116,16 @@ import { realDay } from "./age-group-review.mjs";
 import { claimText, fingerprint, repeatedFields } from "./approved-wording.mjs";
 
 const DIR = "docs/astra";
+export const SONNET = "Claude Sonnet 5.6";
+/** Who can answer a job, and the model each record and answer must name. */
+const CHECKERS = { Astra: /^gpt-[\d.]+[- ]astra\b/i, [SONNET]: /^claude-sonnet-5-6\b/ };
 const ORIGINAL = {
   sent: /^docs\/astra\/originals\/[\w-][\w.-]*\.sent\.md$/,
   answer: /^docs\/astra\/originals\/[\w-][\w.-]*\.answer\.md$/,
   log: /^docs\/astra\/originals\/[\w-][\w.-]*\.log\.json$/,
 };
 const RULE_DAY = "2026-12-22";
+const SONNET_DAY = "2026-12-29";
 /** From this day, a line Ben reads needs Astra's pass too. Earlier approvals stand if docs/astra-before.json lists them. */
 const ASTRA_FIRST = "2026-12-23";
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -172,9 +195,11 @@ function shortens(text, items) {
     return next.toUpperCase() === "CLM" ? /\b(?:to|through|thru|until|till|til)\b|[-~\u2026\u2192]|\.\./i.test(gap) : !RING.has(next);
   });
 }
+/** What the program that asked writes above an answer. */
+const HEADER = /^Model: (.+)\nVersion checked: .+\nStarted: .+\nFinished: .+\n\n---\n\n/;
 /** What the answer says about each claim, in order: { passed, failed: [the words that are wrong] }. Null when it isn't in the layout. */
 function verdicts(answer, { run, code, items }) {
-  const text = answer.replace(/\r/g, "").replace(/\*\*/g, "").replace(/^#+ +/gm, "").replace(/[ \t]+$/gm, "").trim();
+  const text = answer.replace(/\r/g, "").replace(HEADER, "").replace(/\*\*/g, "").replace(/^#+ +/gm, "").replace(/[ \t]+$/gm, "").trim();
   const [, by, verdict, findings, record] = /^JOB (\S+ \S+)\n+VERDICT: (CLEAN|FIX FIRST|INCOMPLETE)\n+FINDINGS:?\s+([\s\S]+?)\n+RECORD:?\n+([\s\S]+)$/.exec(text) ?? [];
   if (by !== `${run} ${code}`) return null;
   const rows = record.split(/\n+/);
@@ -242,7 +267,7 @@ const rendered = (text) => String(text ?? "").replace(/<Tel n="([\d ]+)" ?\/>/g,
 const remember = (make) => { const kept = new Map(); return (text) => { if (!kept.has(text)) kept.set(text, make(text)); return kept.get(text); }; };
 const shown = remember((text) => clean(rendered(text)));
 /** The words people see, however they are written: no tags, link addresses, codes or marks for bold. Failures and Ben's rules are matched on these. */
-const plainly = remember((text) => shown(String(text ?? "").replace(/\{\s*(["'`])\s*\1\s*\}/g, " ").replace(/\[([^[\]]+)\]\([^)]*\)/g, "$1").replace(/<(?:https?|sms|tel|mailto):([^<> ]*)>/gi, "$1").replace(/ <[/#][^<> ]*>/g, "")).replace(/<[a-z/!][^>]*>/gi, " ").replace(/&#?\w+;/g, " ").replace(/[*_`~\\]+/g, "").replace(/\s+/g, " ").trim());
+const plainly = remember((text) => shown(String(text ?? "").replace(/\{\s*(["'`])\s*\1\s*\}/g, " ").replace(/\[([^[\]]+)\](?:\((?:[^()]|\([^()]*\))*\)|\([^)]*\))/g, "$1").replace(/<(?:https?|sms|tel|mailto):([^<> ]*)>/gi, "$1").replace(/ <[/#][^<> ]*>/g, "")).replace(/<[a-z/!][^>]*>/gi, " ").replace(/&#?\w+;/g, " ").replace(/[*_`~\\]+/g, "").replace(/\s+/g, " ").trim());
 
 
 /** The letter that names a person, so "Claude writer A" and "Claude reviewer A" are one. */
@@ -260,25 +285,61 @@ function unlisted(place) {
   return Boolean(kind) && !ordinary.has(`${kind === "apps" ? "platforms" : kind}/${name}`);
 }
 
-const says = (claim) => claimText(claim).map((one) => (typeof one === "string" ? one : JSON.stringify(one) ?? ""));
-/** Why Ben must read this claim, or null when only the two readers can say. */
-export function benReads(claim, own = says(claim)) {
-  if (!claim.surfaces?.length) return "it doesn't say where it appears";
-  if (claim.reader !== undefined) return "it is marked for Ben to read";
+/** One of a claim's texts. In a scene or a piece of copy, a new line is a new line, not the letter n after a stroke. */
+const asText = (one) => (typeof one === "string" ? one : (JSON.stringify(one) ?? "").replace(/(?<!\\)((?:\\\\)*)\\[nrt]/g, "$1\n"));
+const says = (claim) => claimText(claim).map(asText);
+/** A claim's words in every way that a rule should read them. */
+function asRead(own) {
   // Sentences can stand one after the other on a page, so the rules read all of a claim's words as one text too.
   const words = [...own, own.map(plainly).join(" "), own.join(" ").replace(/<[^>]*>/g, "")];
   // As written, as people read it, and once more as letters and digits alone, so that no mark can part a phrase.
-  const text = words.flatMap((one) => [shown(one), plainly(one)]).map((one) => one.replace(/[\p{Pd}\u2212]/gu, "-"))
+  return words.flatMap((one) => [shown(one), plainly(one)]).map((one) => one.replace(/[\p{Pd}\u2212]/gu, "-"))
     // "99 9", "(0) 800" and "9-9-9", but never 9.99, 11.2 or 1-12.
     .flatMap((one) => [one, one.replace(/(?<=\d)[\s()]+(?=\d)/g, "").replace(/(?<=(?<!\d)\d)-(?=\d(?!\d))/g, "")])
     .flatMap((one) => [one, one.replace(/(?<=\p{L})-(?=\p{L})/gu, " "), one.replace(/[^\p{L}\p{N}]+/gu, " ")])
     // Digits against a letter, and a word parted by a hyphen: "Call999", "black-mail".
     .flatMap((one) => [one, one.replace(/(?<=\p{L})(?=\d)|(?<=\d)(?=\p{L})/gu, " "), one.replace(/(?<=\p{L})-(?=\p{L})/gu, "")]).join("\n");
+}
+/** Why Ben must read this claim, or null when only the two readers can say. */
+export function benReads(claim, own = says(claim)) {
+  if (!claim.surfaces?.length) return "it doesn't say where it appears";
+  if (claim.reader !== undefined) return "it is marked for Ben to read";
+  const text = asRead(own);
   const places = [...claim.surfaces, ...(claim.sources ?? [])];
   const rule = BEN_READS.find((one) => one.words?.test(one.raw ? `${text}\n${decoded(own.join("\n"))}` : text) || one.ids?.has(claim.id)
     || (one.pages && (places.some(unlisted) || claim.surfaces.some((place) => /^(?!\/|https?:).*\b(?:guide|playbook|platform)s?\b/i.test(place))))
     || (one.places && places.some((place) => one.places.test(place))));
   return rule ? `it is ${rule.why}` : null;
+}
+/**
+ * What only Astra may check besides Ben's lines. To change it, change this list. It errs towards Astra: a word that could belong to one of
+ * these subjects is enough, whatever the line means by it.
+ */
+export const ASTRA_KEEPS = [
+  { why: "about safety", words: /\b(?:safe\w*|danger\w*|risk\w*|harm\w*|protect\w*|warn\w*|hurt\w*|injur\w*|afraid|scared|frighten\w*|control(?:s|led|ling)? (?:you|them|someone)|worr\w*|upset\w*|distress\w*|secret\w*|trust\w*|block\w*|report\w*|pressur\w*|manipulat\w*|urgent\w*|hate\w*|adult content|chat(?:s|ting)?|messag\w*|dms?|friend requests?|friends of friends|contacts?|followers?|selfies?|supervis\w*|parental|filter\w*|microphones?|cameras?|live ?stream\w*|age(?:s|d)?|don.?t (?:tell|reply|answer|let)|tell (?:\w+ ){0,2}(?:adults?|grown.?ups?|parents?|teachers?|person|someone|somebody)|other adults?|in trouble|fear\w*|knows? (?:the|that|this) person|strangers?|offline|alone|nobody|voice|multiplayer|communication|restrict\w*|web content|helmets?|vap(?:e|es|ing)|drugs?|alcohol|smok\w*|lonel\w*|never|explicit|inappropriate|battery|charger\w*)\b/i, places: /family-worries|\/library\/x\/(?:ai-companion-boundaries|something-happened|ask-trusted-person|help-handshake)/i },
+  { why: "about scams or money taken", words: /\b(?:scam\w*|fraud\w*|bank\w*|phish\w*|hack\w*|impersonat\w*|impost\w*|pretend(?:s|ing)? to be|stolen|steal\w*|malware|virus\w*|code ?words?|family word|cards?|crypto\w*|invest\w*|remote access|gambl\w*|loot ?box\w*|hang(?:ing|s)? up|call(?:s|ed|ing)? (?:\w+ )?back|callbacks?|callers?|hi,? (?:mum|dad)|new number|sensitive|trick\w*|fak(?:e|es|ed|ing)|deepfakes?|disconnect\w*|(?:see|share|sharing|control|controls) (?:your|their|a|the) screen)\b/i, places: /\/(?:library\/check|code-word|check)(?:\/|$)|\/library\/x\/(?:link-and-qr|check-anything|request-check|contact-move|real-cost-lab)|hi-mum|\/trust\/evidence\/(?:call-back|code-word|dont-trust)/i },
+  { why: "about buying or prices", words: /[\u00a3$\u20ac]|\[price\]|\b(?:pric\w*|pay\w*|paid|unpaid|free|refund\w*|cancel\w*|subscri\w*|renew\w*|checkout|buy\w*|bought|purchas\w*|bill(?:s|ed|ing)?|charge[sd]?|charging|gift\w*|member\w*|trial\w*|receipts?|vat|money|costs?|spend\w*|spent|stripe|sales?|sell\w*|sold|offers?|discount\w*|founding|currency|pounds?|pence|in-app|yearly|monthly|annual\w*|upgrade\w*|expir\w*|credits|tax\w*|fees?|plan ends|access (?:continues|ends|runs)|half off)\b/i, places: /\/(?:pricing|checkout|gift|join|founding|what-you-get|plus|billing|refunds?|redeem|apple)(?:\/|$|[?#])|^(?:app store|google play|play store)\b|store listing|\b(?:refund|receipt|renewal|gift|billing|payment|membership|cancell?ation|purchase|subscription|checkout)\b|store (?:description|screenshot|listing)|(?:^|\/)lib\/(?:billing|apple-iap|gifts?|emails?)\b/i },
+  { why: "about sign-in or security", words: /\b(?:sign\w*[ -]?(?:in|out|up)s?|log\w*[ -]?(?:in|out)s?|passw\w*|passcodes?|passkeys?|pins?|two[ -](?:step|factor)|2[ -]?(?:step|factor|fa|sv)|verif\w*|authenticat\w*|accounts?|secur\w*|biometric\w*|face id|touch id|fingerprint\w*|recovery|email address|mailto|(?:un)?lock(?:s|ed|ing)?|codes?|keys?|back(?:ed|ing)? ?ups?|restor\w*)\b/i, places: /lock\.html|\/library\/x\/(?:recovery-map|account-guidance|backup-restore-drill)|(?:^|\/)lib\/auth\/|\/(?:sign-in|account|auth|emails)(?:\/|$|[?#])/i },
+  { why: "about privacy or personal data", words: /\b(?:priva\w*|personal|data|cookies?|storage|stor(?:e|es|ed|ing)|sav(?:e|es|ed|ing)|delet\w*|eras\w*|track\w*|monitor\w*|consent\w*|permission\w*|location\w*|encrypt\w*|anonym\w*|collect\w*|upload\w*|servers?|this (?:browser|device|phone|computer|app)|who can (?:see|find|contact|message)|birth\w*|(?:real|first|full|last|school) names?|names on|nicknames?|usernames?|photos?|pictures? of|find my|find hub|where (?:you|they|he|she) (?:are|is|live)|hidden information|(?:we|us|our|keepwise)\b[^.\n]{0,80}\b(?:keeps?|kept|sends?|sent|shar(?:e|es|ed|ing)|records?|sees?|reads?|knows?)|(?:keeps?|kept|sends?|sent|shar(?:e|es|ed|ing)|records?|seen|read)\b[^.\n]{0,80}\b(?:we|us|our|keepwise))\b/i, places: /\/(?:sharing|shared|cookies)(?:\/|$|[?#])|\/library\/x\/(?:prompt-privacy|privacy-review|privacy-export|photo-cleaner|clean-up-whats-public|who-can-see-this)|(?:^|\/)lib\/privacy/i },
+  { why: "about the law or a promise", words: /\b(?:laws?|lawful\w*|legal\w*|illegal\w*|rights?|terms|contract\w*|guarante\w*|promis\w*|acts?|regulat\w*|ofcom|ico|gdpr|liab\w*|complain\w*|courts?|offences?|crim\w*|copyright|licen[cs]\w*|minimum ages?|(?:under|over|aged?) \d\w*|\d+ (?:and|or) (?:over|under|older|above)|\d+(?=\+)|ban(?:s|ned|ning)?|government|accredit\w*|certif\w*|endors\w*|official partner)\b/i },
+  { why: "about health", words: /\b(?:health\w*|medic\w*|sleep\w*|anxi\w*|depress\w*|diagnos\w*|therap\w*|doctors?|gps?|nhs|eating|diet\w*|autis\w*|adhd|disab\w*|glucose|allerg\w*|epilep\w*|addict\w*|mental\w*|wellbeing|well-being|self-esteem|flash(?:es|ing))\b/i },
+];
+/** Why only Astra can check this claim, or null when Sonnet can. */
+export function critical(claim) {
+  const ben = benReads(claim);
+  if (ben) return ben;
+  if (claim.courseCopyFile) return "its words are in another file";
+  // A button that says only "Yes, go ahead" is about whatever its scope says, and its file shows what it belongs to.
+  const short = says(claim).some((one) => (plainly(one).match(/[\p{L}\p{N}]+/gu) ?? []).length <= 5);
+  const text = `${asRead([...says(claim), ...(short ? [String(claim.scope ?? "")] : [])])}\n${decoded(says(claim).join("\n"))}`;
+  const places = [...claim.surfaces, ...(claim.sources ?? [])];
+  const rule = ASTRA_KEEPS.find((one) => one.words.test(text) || (one.places && places.some((place) => one.places.test(place))));
+  return rule ? `it is ${rule.why}` : null;
+}
+/** The same for a claim as it was sent, whatever it says now. */
+function criticalBlock({ id, block, words }) {
+  const [, pages, scope] = /\nPages: (.+)\nScope: (.+)/.exec(block);
+  return critical({ id, surfaces: JSON.parse(pages), scope: JSON.parse(scope), wording: words[0], lines: words.slice(1) });
 }
 /** Every string inside a scene or a piece of copy, without its field names. */
 const strings = (value) => (typeof value === "string" || typeof value === "number" ? [String(value)] : value && typeof value === "object" ? Object.values(value).flatMap(strings) : []);
@@ -325,10 +386,11 @@ export function benParts(claim) {
 /** Three digits or more, with no letter between them, may be a number to ring. No guess is made: each reader says. */
 const holdsNumber = (claim) => says(claim).some((one) => /[?&](?:phone|tel|number)=|\b(?:wa|t|m)\.me\//i.test(one)) || /\d(?:[^\p{L}\d]*\d){2}/u.test(`${says(claim).map(plainly).join(" ")}\n${says(claim).join(" ")}`);
 
+const MARKED = ["ordinary", "ordinary number", "Astra", "Astra number", "Ben"];
 /** Why two readers haven't yet said that Ben needn't read these exact words, or null. */
 function readerProblem(claim, marks, writers) {
   const mine = (marks.get(claim.id) ?? []).filter((one) => one.block === blockCode(claim) && !writers.has(who(one.by)));
-  const enough = new Set(mine.filter(({ mark }) => mark === "ordinary number" || !holdsNumber(claim)).map(({ by }) => by));
+  const enough = new Set(mine.filter(({ mark }) => mark.endsWith(" number") || (mark !== "Ben" && !holdsNumber(claim))).map(({ by }) => by));
   if (enough.size >= 2) return null;
   return `two named readers, neither of them the writer of any job, must each mark these exact words ${holdsNumber(claim) ? '"ordinary number", because they hold three digits or more' : '"ordinary"'}, and ${enough.size ? "one has" : "neither has"}`;
 }
@@ -397,15 +459,67 @@ function fits(short, long, at, { whole, least }) {
 }
 /** Words and whole numbers, with nothing between them, so that "116 000" is 116000 and "e-mail" is email. A decimal keeps its point. */
 const joined = (text) => (plainly(text).toLowerCase().replace(GAPS, ` ${GAP} `).match(/\d+(?:[.,]\d+)*|\p{L}+|\u0000/gu) ?? []).map((one) => one.replace(/,/g, "")).map((one) => (/^\d+\.\d{1,2}$/.test(one) ? one : one.replace(/\./g, "")));
-const PHONE = /^(?:tel|sms|smsto|callto|facetime|whatsapp):/i;
-const DEST = (dest) => { let one = decoded(dest); try { one = decodeURIComponent(one); } catch { /* It stays as it is written. */ }
-  if (PHONE.test(one)) one = one.replace(/[?;].*$/s, "").replace(/^(\w+:)\D*(?:\+|00)44[\s()-]*0?/, "$10");
+const PHONE = /^(?:tel|sms|facetime|whatsapp):/i;
+const MARKS = { colon: ":", lpar: "(", rpar: ")", plus: "+", sol: "/", period: ".", num: "#", quest: "?", equals: "=", hyphen: "-", dash: "-", Tab: " ", NewLine: "\n" };
+/** An address as a browser reads it: codes such as &colon; and \( written out, and nothing invisible left. */
+const unmarked = (text) => decoded(String(text).replace(/&(\w+);/g, (all, name) => MARKS[name] ?? all)).normalize("NFKC").replace(/\p{Cf}/gu, "").replace(/\\(?=[^\p{L}\p{N}\s])/gu, "");
+const CHATS = /^(?:https?:)?(?:\/\/)?(?:www\.)?(wa|t|m|signal)\.me\/+/i;
+const DEST = (dest) => { let one = unmarked(dest); try { one = decodeURIComponent(one); } catch { /* It stays as it is written. */ }
+  one = one.trim().replace(/^callto:/i, "tel:").replace(/^(?:smsto|mmsto|mms):/i, "sms:").replace(/^facetime-audio:/i, "facetime:");
+  // One WhatsApp number can be written in three ways.
+  one = one.replace(/^(?:whatsapp:|(?:https?:)?(?:\/\/)?(?:api|web|www)\.whatsapp\.com\b)[^?]*\?(?:[^#]*&)?phone=([^&#]*).*$/is, "whatsapp:+$1")
+    .replace(/^tg:(?:\/\/)?resolve\?(?:.*&)?domain=([^&#]*).*$/is, "https://t.me/$1").replace(/^((?:https?:)?(?:\/\/)?(?:www\.)?)telegram\.me\//i, "$1t.me/").replace(/^(?:https?:)?(?:\/\/)?chat\.whatsapp\.com\//i, "chat:group/").replace(CHATS, (_, app) => (app.toLowerCase() === "wa" ? "whatsapp:+" : `chat:${app}/`));
+  if (/^chat:/i.test(one)) one = one.replace(/^chat:signal\b/i.test(one) ? /\?.*$/s : /[?#].*$/s, "");
+  if (PHONE.test(one)) one = one.replace(/[?;&,].*$/s, "").replace(/^(\w+:)\D*(?:\+|00)[\s()-]*44[\s()-]*0?/, "$10");
   return ` linkto${one.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "")}endlink `; };
+/**
+ * Every address in a text that rings or messages someone, wherever it stands and whatever is or isn't written round it, so that no
+ * way of writing a link can hide one (roll-98 J01-1). An address ends at a space, a quote, a tag or a bracket that it didn't open.
+ * "Tel: 0800 1111" is words, not an address, unless a quote or a bracket opens it. A number with spaces in it is read whole, and also up to
+ * the first space when that much could be a number of its own.
+ */
+function rings(text) {
+  const all = unmarked(text ?? "");
+  const out = new Set();
+  for (const { 0: start, index } of all.matchAll(/(?<![\p{L}\p{N}])(?:(?:tel|callto|sms|smsto|mms|mmsto|facetime|facetime-audio|whatsapp|tg)(?::(?=\S)|(?<=["'`<(=]\s*[\w-]+)\s*:\s*)|(?:wa|t|m|signal|telegram)\.me\/|(?:api|web|www|chat)\.whatsapp\.com\/)/giu)) {
+    let depth = 0;
+    let to = start.trimEnd();
+    for (let at = index + start.length; at < all.length; at += 1) {
+      const one = all[at];
+      if (/\s/.test(one)) {
+        const [so = ""] = /\d+/.exec(to.replace(/^[^:]*:/, "").replace(/\D/g, "")) ?? [];
+        const more = /^\s+[+(]?\d/.test(all.slice(at, at + 40));
+        if (so && more && !(/^(?:0|44)/.test(so) && so.length < 9) && so !== "116") out.add(DEST(to));
+        if (!more) break;
+      } else if (!/[\p{L}\p{N}+\-().%#*_/~@!$&,;=?:]/u.test(one)) break;
+      if (one === "(") depth += 1;
+      if (one === ")" && (depth -= 1) < 0) break;
+      to += one;
+    }
+    if (/\d/.test(to) || /(?:\.me|\.com)\/\S|domain=/i.test(to)) out.add(DEST(to));
+  }
+  return [...out];
+}
+/**
+ * A claim's or an answer's texts with each Markdown link that names its address elsewhere, as in "[Call them][help]" and
+ * "[help]: tel:1111", written as one that holds it. The two can stand in different texts.
+ */
+function resolved(texts) {
+  const key = (label) => label.replace(/\s+/g, " ").trim().toLowerCase();
+  const homes = new Map();
+  const used = new Set();
+  const NAMED = /\[((?:\\.|[^[\]\\])+)\]:\s*(<[^<>\n]*>|[^\s<"]\S*)(?:[ \t]+(?:"[^"\n]*"|'[^'\n]*'))?/g;
+  for (const text of texts) for (const [, label, to] of text.matchAll(NAMED)) if (!homes.has(key(label))) homes.set(key(label), to.replace(/^<|>$/g, ""));
+  if (!homes.size) return texts;
+  return texts.map((text) => text.replace(/\[((?:\\.|[^[\]\\]|\[[^[\]]*\])+)\](?:\s?\[((?:\\.|[^[\]\\])*)\]|(?![(:]))/g, (whole, words, label) => { const to = homes.get(key(label || words)); if (to === undefined) return whole; used.add(key(label || words)); return `[${words}](<${to}>)`; }))
+    // The line that names the address isn't part of what the link says.
+    .map((text) => text.replace(NAMED, (whole, label, to) => (used.has(key(label)) && homes.get(key(label)) === to.replace(/^<|>$/g, "") ? "" : whole)));
+}
 /** A text with where each link goes written after its words, however the link is made, so that a wrong number or address can't go unseen. */
 const linked = remember((text) => String(text ?? "")
   .replace(/<Tel\b[^>]*?\bn=\{?["'`]([^"'`]+)["'`][^>]*>/g, (_, n) => ` ${n} ${DEST(`tel:${n}`)}`)
-  .replace(/<([a-z][\w.]*)\b[^>]*?\bhref\s*=\s*\{?\s*["'`]?([^"'`}>\s]+)[^>]*>([\s\S]*?)<\/\1>/gi, (_, tag, dest, words) => ` ${words} ${DEST(dest)}`)
-  .replace(/\[((?:[^[\]]|\[[^[\]]*\])*)\]\(\s*<?([^)>\s]+)[^)]*\)/g, (_, words, dest) => ` ${words} ${DEST(dest)}`)
+  .replace(/<([a-z][\w.]*)\b[^>]*?\bhref\s*=\s*\{?\s*(?:"([^"]+)"|'([^']+)'|`([^`]+)`|([^"'`}>\s]+))[^>]*>([\s\S]*?)<\/\1>/gi, (_, tag, a, b, c, d, words) => ` ${words} ${DEST(a ?? b ?? c ?? d)}`)
+  .replace(/\[((?:[^[\]]|\[[^[\]]*\])*)\]\(\s*(?:<([^<>\n]+)>|((?:\\.|[^\s()<\\]|\((?:\\.|[^\s()\\]|\((?:\\.|[^\s()\\])*\))*\))+))[^)]*\)/g, (_, words, held, dest) => ` ${words} ${DEST(held ?? dest)}`)
   .replace(/<([a-z][a-z+.-]*:[^<>\s]+)>/gi, (_, dest) => DEST(dest))
   // An address that is a field of its own, as in { "label": "Call", "href": "tel:1111" }.
   .replace(/"((?:tel|sms|mailto|https?):[^"\\\s]+)"/gi, (_, dest) => DEST(dest)));
@@ -417,7 +531,7 @@ const goesTo = (text) => linked(text).match(/ linkto\S+endlink /g) ?? [];
 const watched = (text) => {
   const to = goesTo(text);
   const alone = to.length === 1 && joined(linked(text).replace(to[0], " ")).length <= 2;
-  return to.filter((one) => alone || /^ linkto(?:tel|sms|callto|facetime|whatsapp)/.test(one));
+  return [...new Set([...to.filter((one) => alone || /^ linkto(?:tel|sms|facetime|whatsapp|chat)/.test(one)), ...rings(text)])];
 };
 /** A failed text to look for like that, or null when it is too short to tell or has a gap inside it. */
 function squeezed(text) {
@@ -461,7 +575,7 @@ const runs = (words) => words.flatMap((_, i) => { const run = words.slice(i, i +
 const moment = (time) => /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{3})?)?Z$/.test(time ?? "") && realDay(time.slice(0, 10)) ? Date.parse(time) : NaN;
 const FILE_FIELDS = { file: 1, sha256: 1 };
 /** Every field each saved file may hold, at every level. "*" stands for any name. */
-const RECORD = { checker: 1, model: 1, answeredAt: 1, sent: FILE_FIELDS, answer: FILE_FIELDS, log: FILE_FIELDS, compared: { writer: 1, readers: [{ by: 1, at: 1, doubts: [1] }] } };
+const RECORD = { checker: 1, model: 1, answeredAt: 1, answeredBy: 1, authors: [1], sent: FILE_FIELDS, answer: FILE_FIELDS, log: FILE_FIELDS, compared: { writer: 1, readers: [{ by: 1, at: 1, doubts: [1] }] } };
 const LOG = { runs: [{ run: 1, sent: 1, answer: 1, answeredAt: 1 }] };
 const READER = { by: 1, at: 1, marks: { "*": [2] } }; // 2 is one word, or a list of sentences.
 const SHARED = { by: 1, at: 1, clear: [{ claim: 1, block: 1, failed: 1 }] };
@@ -491,7 +605,12 @@ function read(root, path) {
   const record = json(readFileSync(join(root, path), "utf8"), path, RECORD, problems);
   if (!record) return { path, problems, items: [], rows: [] };
   const need = (ok, problem) => { if (!ok) problems.push(`${path} ${problem}`); };
-  need(record.checker === "Astra" && typeof record.model === "string" && /\bastra\b/i.test(record.model), 'must have checker "Astra" and name the Astra model that answered');
+  const model = Object.hasOwn(CHECKERS, record.checker) ? CHECKERS[record.checker] : null;
+  const bySonnet = record.checker === SONNET;
+  need(model && typeof record.model === "string" && model.test(record.model), `must have checker "Astra" and name the Astra model that answered, or "${SONNET}" and "claude-sonnet-5-6"`);
+  const authors = Array.isArray(record.authors) ? record.authors : [];
+  if (bySonnet) need(hasName(record.answeredBy) && authors.length > 0 && authors.every((one) => WRITER.test(one)), 'must say who answered in "answeredBy", such as "Claude reviewer S1", and who wrote the lines in "authors", such as ["Claude writer Y"]');
+  else need(record.answeredBy === undefined && record.authors === undefined, `has "answeredBy" or "authors", which are only for ${SONNET}`);
   const at = moment(record.answeredAt);
   need(!Number.isNaN(at), 'needs answeredAt, such as "2026-12-23T09:10:00Z"');
   const { writer, readers } = record.compared ?? {};
@@ -509,7 +628,11 @@ function read(root, path) {
   };
   const job = sentJob(original("sent"));
   need(!job.problem, `names a job that ${job.problem}`);
-  const said = job.problem ? null : verdicts(original("answer"), job);
+  const reply = original("answer");
+  const named = HEADER.exec(reply.replace(/\r/g, ""))?.[1];
+  // Whatever the record says, the answer itself says which model gave it.
+  need(!model || (named === undefined ? !bySonnet && at < Date.parse(SONNET_DAY) : model.test(named)), "has an answer that doesn't name its model at the top");
+  const said = job.problem ? null : verdicts(reply, job);
   const rows = json(original("log"), `${path}'s log`, LOG, problems)?.runs ?? [];
   // An answer that came back has a fingerprint. Without it, a failing answer would look like a run that never finished.
   need(rows.every((row) => ((row.answer ?? row.answeredAt ?? null) === null) || (/^[\da-f]{64}$/.test(row.answer) && !Number.isNaN(moment(row.answeredAt)))), "names a log with an answer that has no fingerprint or time");
@@ -517,9 +640,9 @@ function read(root, path) {
   need(Array.isArray(doubts) && doubts.every((one) => job.items.some(({ id }) => id === one)), 'must say in "doubts" which claims the answer\'s words cast doubt on, in the opinion of each reviewer who compared it, or [] for none');
   const items = job.items.map((item, i) => {
     const { passed, failed } = said?.[i] ?? { passed: false, failed: item.words.map((_, n) => n + 1) };
-    return { ...item, name: `${job.run} ${item.id} ${record.answeredAt}`, writer: who(writer), passed: passed && Array.isArray(doubts) && !doubts.includes(item.id), failed, unread: !said, at, role: job.role };
+    return { ...item, name: `${job.run} ${item.id} ${record.answeredAt}`, writer: who(writer), checker: record.checker, passed: passed && Array.isArray(doubts) && !doubts.includes(item.id), failed, unread: !said, at, role: job.role };
   });
-  return { path, record, run: job.run, items, at, problems, rows };
+  return { path, record, run: job.run, items, at, problems, rows, wrote: [writer, ...authors].map(who), answeredBy: bySonnet ? who(record.answeredBy) : null };
 }
 /** Saved files and finished runs that no record covers, and logs or records that repeat or disagree. */
 function gaps(root, all) {
@@ -543,11 +666,12 @@ function gaps(root, all) {
  */
 function suspect({ words, passed, failed }) {
   if (passed) return [];
-  const all = words.map((one) => (typeof one === "string" ? one : JSON.stringify(one)));
-  const wrong = failed.length ? failed.map((n) => n - 1).sort((a, b) => a - b) : all.map((_, i) => i);
-  const out = new Set(wrong.map((i) => all[i]));
-  for (const from of wrong) for (let to = from + 1; wrong.includes(to) && to < from + 6; to += 1) out.add(all.slice(from, to + 1).join(" "));
-  return [...out];
+  const wrong = failed.length ? failed.map((n) => n - 1).sort((a, b) => a - b) : words.map((_, i) => i);
+  const out = new Set();
+  const plain = words.map(asText);
+  // As they are written, and with each link holding its own address.
+  for (const all of [plain, resolved(plain)]) for (const from of wrong) for (let to = from; wrong.includes(to) && to < from + 6; to += 1) out.add(all.slice(from, to + 1).join(" "));
+  return [...out].filter((one) => one.trim());
 }
 /** Everything in docs/astra/, read once and kept in `files`. */
 function saved(root, files, now) {
@@ -571,7 +695,7 @@ function saved(root, files, now) {
   const sentAs = new Map(all.flatMap((one) => one.items).map(({ id, block }) => [sha256(block).slice(0, 16), id]));
   for (const { by, at, path, marks: own } of decided("readers", READER)) for (const [id, mark] of Object.entries(own ?? {})) {
     const [, , mentions = []] = mark;
-    if (![2, 3].includes(mark.length) || !Array.isArray(mentions) || !mentions.every((one) => typeof one === "string") || (mark.length === 3 && (mark[1] === "Ben" || !mentions.length)) || !/^[\da-f]{16}$/.test(mark[0]) || !["ordinary", "ordinary number", "Ben"].includes(mark[1])) problems.push(`${path} has a mark for ${id} that can't be read`);
+    if (![2, 3].includes(mark.length) || !Array.isArray(mentions) || !mentions.every((one) => typeof one === "string") || (mark.length === 3 && (mark[1] === "Ben" || !mentions.length)) || !/^[\da-f]{16}$/.test(mark[0]) || !MARKED.includes(mark[1])) problems.push(`${path} has a mark for ${id} that can't be read`);
     if (sentAs.has(mark[0]) && sentAs.get(mark[0]) !== id) problems.push(`${path} marks ${id} with the code of ${sentAs.get(mark[0])}`);
     marks.set(id, [...(marks.get(id) ?? []), { by, at: moment(at), block: mark[0], mark: mark[1], mentions }]);
   }
@@ -581,7 +705,15 @@ function saved(root, files, now) {
   problems.push(...all.filter(({ record, rows }) => [...[record?.compared?.readers].flat().map((one) => one?.at), ...rows.map((row) => row.answeredAt)].some((at) => ahead(moment(at)))).map(({ path }) => `${path} has a comparison or a log entry dated in the future`));
   const faults = items.flatMap((item) => suspect(item).map((text) => ({ item, text, raw: clean(text), wordless: !gapped(text).some((one) => one !== GAP), squeezed: squeezed(text), to: goesTo(text).length && joined(linked(text).replace(/ linkto\S+endlink /g, " ")).some((one) => one !== GAP) ? joined(linked(text)).filter((one) => one !== GAP).join("") : null, links: watched(text), forms: tokens(text) }))).map((one) => ({ ...one, runs: one.forms.flatMap(runs) }));
   // Nobody who wrote any job is ever a reader. Comparing whose words are whose let a writer in as soon as somebody changed a few (roll-82 J01-3).
-  const writers = new Set(items.map(({ writer }) => writer));
+  const writers = new Set(all.flatMap(({ wrote = [] }) => wrote));
+  for (const { path, answeredBy, record } of all) if (answeredBy) {
+    if (writers.has(answeredBy)) problems.push(`${path} was answered by somebody who wrote a job or its lines`);
+    const compared = [record.compared?.readers].flat().map((one) => who(one?.by));
+    if (compared.includes(answeredBy)) problems.push(`${path} was answered by one of the people who compared it`);
+    if (compared.some((one) => record.authors?.map?.(who).includes(one))) problems.push(`${path} was compared by somebody who wrote its lines`);
+  }
+  // Nor is anyone who answered for Sonnet: the two readers are a second look, not the same one.
+  for (const { answeredBy } of all) if (answeredBy) writers.add(answeredBy);
   files.set(DIR, { problems, marks, clear, items, faults, writers });
   return files.get(DIR);
 }
@@ -591,25 +723,38 @@ export function astraProblems(claim, { root, today, now = Date.now(), files = ne
   const { problems: broken, marks, clear, items, faults, writers } = saved(root, files, now);
   const problems = [...broken];
   const byAstra = claim.approvedBy === "Astra";
+  const bySonnet = claim.approvedBy === SONNET;
+  /** Approved without Ben, by either of them. */
+  const handed = byAstra || bySonnet;
   const said = marks.get(claim.id) ?? [];
   const sentToBen = said.find((one) => one.mark === "Ben" && !said.some((later) => later.by === one.by && later.at > one.at && later.mark !== "Ben" && later.block === blockCode(claim)));
   const block = claimBlock(claim);
-  const about = items.filter(({ id }) => id === claim.id);
+  // A reader's "Astra" stands like a "Ben": until the same reader marks the exact words now in the register ordinary.
+  const kept = said.find((one) => one.mark.startsWith("Astra") && !said.some((later) => later.by === one.by && later.at > one.at && later.mark.startsWith("ordinary") && later.block === blockCode(claim)));
+  const failedAs = items.find((one) => one.id === claim.id && !one.passed && one.checker === "Astra" && criticalBlock(one));
+  const needsAstra = critical(claim) ?? (failedAs ? `Astra failed it in ${failedAs.name}, when it was critical` : null) ?? (sentToBen ? `${sentToBen.by} marked it for Ben` : kept ? `${kept.by} marked it for Astra` : null);
+  /**
+   * Whether an answer counts here. A failure always does. Sonnet's pass doesn't for a critical line, a safety job or a claim that names
+   * Astra, and Astra's doesn't for a claim that names Sonnet, but for its safety job.
+   */
+  const counts = ({ passed, checker, role }) => !passed || (checker === SONNET ? !byAstra && !needsAstra && role !== "safety" : !bySonnet || role === "safety");
+  const both = Boolean(claim.audienceReviews);
+  const about = items.filter((one) => one.id === claim.id && counts(one));
   const why = benReads(claim) ?? (sentToBen ? `${sentToBen.by} marked it for Ben` : null);
+  if (bySonnet && needsAstra) problems.push(`only Astra can check this one: ${needsAstra}`);
   if (claim.benRead !== undefined && !byAstra) problems.push('"benRead" is only for a claim that Astra approves and Ben read in part');
-  if (byAstra) {
+  if (handed) {
     if (sentToBen) problems.push(`Ben must read this one: ${sentToBen.by} marked it for Ben`);
     else {
       if (why || claim.benRead !== undefined) problems.push(...partProblems(claim, marks, writers, today));
       const reader = readerProblem(claim, marks, writers);
       if (reader) problems.push(reader);
     }
-    if (!realDay(claim.approvedOn) || claim.approvedOn > today || claim.approvedOn < RULE_DAY) problems.push(`approvedOn must be a real day from ${RULE_DAY} to today`);
+    if (!realDay(claim.approvedOn) || claim.approvedOn > today || claim.approvedOn < (bySonnet ? SONNET_DAY : RULE_DAY)) problems.push(`approvedOn must be a real day from ${bySonnet ? SONNET_DAY : RULE_DAY} to today`);
   }
-  const then = !byAstra && claim.approvedOn < ASTRA_FIRST && Object.hasOwn(before, claim.id) ? before[claim.id] : null;
+  const then = !handed && claim.approvedOn < ASTRA_FIRST && Object.hasOwn(before, claim.id) ? before[claim.id] : null;
   const old = then && then.words === fingerprint(claim) && then.scope === claim.scope && claim.surfaces?.every((surface) => then.surfaces.includes(surface));
   // Two jobs read each course and Academy line, one for safety and one for teaching. Both must pass it, whoever approves it.
-  const both = Boolean(claim.audienceReviews);
   const newest = (list) => list.reduce((last, one) => (!last || one.at > last.at || (one.at === last.at && !one.passed) ? one : last), null);
   let passedAt = Infinity;
   const passedFor = {};
@@ -620,9 +765,9 @@ export function astraProblems(claim, { root, today, now = Date.now(), files = ne
     passedFor[role] = good ? last.at : -Infinity;
     passedAt = Math.min(passedAt, passedFor[role]);
     if (good) {
-      if (byAstra && !Number.isNaN(last.at) && claim.approvedOn < new Date(last.at).toISOString().slice(0, 10)) problems.push(`the approval is dated before Astra's answer in ${last.name}`);
-    } else if (last && !last.passed) problems.push(`Astra ${last.unread ? "gave an answer that can't be read about" : last.failed.length ? "failed" : "didn't pass"} ${last.name}${forRole}, and no later answer passes it`);
-    else if (byAstra || (!old && (both || why))) problems.push(last?.passed ? `Astra passed other words, pages or scope in ${last.name}${forRole}` : `Astra hasn't checked it${forRole}`);
+      if (handed && !Number.isNaN(last.at) && claim.approvedOn < new Date(last.at).toISOString().slice(0, 10)) problems.push(`the approval is dated before ${last.checker}'s answer in ${last.name}`);
+    } else if (last && !last.passed) problems.push(`${last.checker} ${last.unread ? "gave an answer that can't be read about" : last.failed.length ? "failed" : "didn't pass"} ${last.name}${forRole}, and no later answer passes it`);
+    else if (handed || (!old && (both || why))) problems.push(last?.passed ? `${last.checker} passed other words, pages or scope in ${last.name}${forRole}` : `${bySonnet && role !== "safety" ? SONNET : "Astra"} hasn't checked it${forRole}`);
   }
   const parts = says(claim).flatMap((one) => one.split(/<\/?(?:br|div|h\d|li|ol|p|td|tr|ul)\b[^>]*>/i)).flatMap((one) => plainly(one).split(/(?<=[.!?]["'\u2019\u201d)]?)\s+/));
   const whole = [...says(claim), ...parts].flatMap(tokens);
@@ -633,12 +778,13 @@ export function astraProblems(claim, { root, today, now = Date.now(), files = ne
   const written = [...own].join(" ");
   const run = edged(says(claim).flatMap(joined));
   // The same words going to the same wrong place, wherever they stand (roll-82 J01-1).
-  const runTo = edged(says(claim).flatMap((one) => joined(linked(one))));
-  const places = new Set(says(claim).flatMap(goesTo));
+  const homes = [...new Set([...says(claim), ...resolved(says(claim))])];
+  const runTo = edged(homes.flatMap((one) => joined(linked(one))));
+  const places = new Set(homes.flatMap((one) => [...goesTo(one), ...rings(one)]));
   for (const { item, text, raw, wordless, squeezed: tight, to, links, forms, runs: theirs } of faults) {
     // Its own failure in a safety job is cleared by its own later pass for safety.
     if (passedAt > item.at || (item.id === claim.id && passedFor[item.role] > item.at)) continue;
-    if (own.has(raw) || ((wordless || to) && raw && written.includes(raw)) || (to && standsIn(to, runTo)) || (tight && standsIn(tight, run)) || forms.some((words) => all.some((one) => holds(whole, one, words)))) problems.push(`it holds words that Astra failed in ${item.name}, and no later answer passes it: "${text}"`);
+    if (own.has(raw) || ((wordless || to) && raw && written.includes(raw)) || (to && standsIn(to, runTo)) || (tight && standsIn(tight, run)) || forms.some((words) => all.some((one) => holds(whole, one, words)))) problems.push(`it holds words that ${item.checker === SONNET ? "Astra or Sonnet" : "Astra"} failed in ${item.name}, and no later answer passes it: "${text}"`);
     else if ((theirs.some((run) => mine.has(run)) || links.some((one) => places.has(one))) && !clear.has(`${claim.id} ${blockCode(claim)} ${item.name}`)) problems.push(`it shares ${links.some((one) => places.has(one)) ? "a link" : "six words"} with a text that Astra failed in ${item.name}. It needs a later pass, or a named reviewer in ${DIR}/shared/: "${text}"`);
   }
   return [...new Set(problems)];
@@ -673,7 +819,15 @@ export function lateTimes(root, base) {
   });
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1] && process.argv[2] === "--parts") {
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1] && process.argv[2] === "--who") {
+  // Who checks each claim: every one that isn't withdrawn, or the ones named.
+  const { claims } = JSON.parse(readFileSync(join(HERE, "../content/claims/register.json"), "utf8"));
+  const ids = new Set(process.argv.slice(3));
+  for (const claim of claims.filter((one) => (ids.size ? ids.has(one.id) : one.status !== "withdrawn"))) {
+    const why = critical(claim);
+    console.log([claim.id, why ? "Astra" : claim.audienceReviews ? "Astra for safety, Sonnet for teaching" : "Sonnet", why ?? "ordinary"].join("\t"));
+  }
+} else if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1] && process.argv[2] === "--parts") {
   const { claims } = JSON.parse(readFileSync(join(HERE, "../content/claims/register.json"), "utf8"));
   for (const id of process.argv.slice(3)) {
     const claim = claims.find((one) => one.id === id);
