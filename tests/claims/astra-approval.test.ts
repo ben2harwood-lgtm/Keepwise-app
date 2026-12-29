@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
 import { canApprove } from "../../lib/trust/approver.mjs";
-import { astraJob, benParts, benReads, blockCode, changedHistory, claimBlock, hasName, strayMarks } from "../../scripts/astra-approval.mjs";
+import { astraJob, benParts, benReads, blockCode, changedHistory, claimBlock, hasName, lateTimes, sentences, strayMarks } from "../../scripts/astra-approval.mjs";
 import { approval, fingerprint } from "../../scripts/approved-wording.mjs";
 import { astraRowProblems, checkRegister } from "../../scripts/claims-check.mjs";
 
@@ -507,9 +507,10 @@ describe("a lesson that Ben reads in part", () => {
   const story = "Kai saw two pupils laugh about bullying.";
   const lesson = { wording: "Open the game together.", lines: [`Pick a name for your robot. ${tell}`, `${story} Then the bell rang.`], surfaces: ["/help/robots"] };
   const name = "Pick a name for your robot.";
+  const rest = ["Open the game together.", name, story, "Then the bell rang."];
   const benRead = { on: "2026-12-24", lines: [tell] };
   /** Two readers' marks, each with the sentences that they say only mention the subject. */
-  const marked = (change: object, mentions: (string[] | undefined)[] = [[name, story], [name, story]], mark = "ordinary") => {
+  const marked = (change: object, mentions: (string[] | undefined)[] = [rest, rest], mark = "ordinary") => {
     const one = claim(change);
     put("guide.mdx", one.wording);
     record("one", { claims: [one] });
@@ -525,12 +526,12 @@ describe("a lesson that Ben reads in part", () => {
 
   it("passes once Ben has read the advice and both readers say the rest only mentions it", () => {
     expect(marked({ ...lesson, benRead })).toBe("");
-    expect(marked({ ...lesson, benRead: { ...benRead, lines: [name, tell, story, "Then the bell rang."] } }, [undefined, undefined])).toBe("");
+    expect(marked({ ...lesson, benRead: { ...benRead, lines: [tell, ...rest] } }, [undefined, undefined])).toBe("");
   });
 
   it("stops while any sentence is open", () => {
     expect(marked(lesson)).toContain(tell);
-    expect(marked({ ...lesson, benRead }, [[name, story], undefined])).toContain(story);
+    expect(marked({ ...lesson, benRead }, [rest, undefined])).toContain(story);
     expect(marked({ ...lesson, benRead }, [undefined, undefined])).toContain(story);
     expect(marked({ ...lesson, benRead: { ...benRead, lines: [story] } }, [undefined, undefined])).toContain(tell);
   });
@@ -563,15 +564,33 @@ describe("a lesson that Ben reads in part", () => {
     }
   });
 
-  it("lets nobody pass over the sentence beside one that Ben reads", () => {
-    const ask = "Did someone threaten you?";
+  it("lets no sentence of the claim go by in silence, however far from the one that stops it", () => {
+    const intro = "If someone threatens you, stop.";
     const act = "Tell a teacher immediately.";
-    for (const wording of [`${ask} ${act}`, `${act} ${ask}`]) {
-      const one = { wording, surfaces: lesson.surfaces, benRead: { ...benRead, lines: [ask] } };
-      expect(marked(one, [undefined, undefined]), wording).toContain(act);
-      expect(marked(one, [[act], undefined]), wording).toContain(act);
-      expect(marked({ ...one, benRead: { ...benRead, lines: [ask, act] } }, [undefined, undefined]), wording).toBe("");
+    for (const own of [{ wording: `${intro} Save the messages. Close the app. ${act}` }, { wording: `${act} Save the messages. ${intro}` }, { wording: intro, lines: ["1. Save the messages.", "2. Close the app.", act] },
+      { wording: "Open the app.", copy: [{ title: "If someone threatens you", steps: ["Save the messages.", "Close the app.", act] }] }]) {
+      const one = { ...own, surfaces: lesson.surfaces };
+      const all = sentences(claim(one));
+      const most = all.filter((line) => line !== act);
+      expect(all, own.wording).toContain(act);
+      expect(marked({ ...one, benRead: { ...benRead, lines: most } }, [undefined, undefined]), own.wording).toContain(act);
+      expect(marked({ ...one, benRead: { ...benRead, lines: most } }, [[act], undefined]), own.wording).toContain(act);
+      expect(marked({ ...one, benRead: { ...benRead, lines: all } }, [undefined, undefined]), own.wording).toBe("");
     }
+    // A reader may still pass a year or a price that stands in an ordinary sentence.
+    const priced = { wording: `${intro} ${act}`, lines: ["It cost £1999 in 2024."], surfaces: lesson.surfaces, benRead: { ...benRead, lines: [intro, act] } };
+    expect(marked(priced, [["It cost £1999 in 2024."], ["It cost £1999 in 2024."]], "ordinary number")).toBe("");
+    // But not a number parted between two texts.
+    expect(marked({ wording: "Ring 99", lines: ["9 now."], surfaces: lesson.surfaces }, [["Ring 99", "9 now."], ["Ring 99", "9 now."]], "ordinary number")).toContain("Ben must read");
+  });
+
+  it("keeps a list whole whatever marks its steps", () => {
+    const steps = ["Save the messages.", "Close the app.", "Tell a teacher."];
+    for (const [before, after, gap] of [["1. ", "", "<br>"], ["**1.** ", "", "\n"], ["<li>", "</li>", "\n"], ["\u2013 ", "", "\n"], ["\u2713 ", "", "\n"], ["> - ", "", "\n"], ["\u2022 ", "", "<br />"]]) {
+      const list = `If someone threatens you:${gap}${steps.map((one, i) => `${before.replace("1", `${i + 1}`)}${one}${after}`).join(gap)}`;
+      expect(sentences(claim({ wording: list })), list).toEqual([list]);
+    }
+    expect(sentences(claim({ wording: "Open the app.<br>Tap Done." }))).toEqual(["Open the app.<br>", "Tap Done."]);
   });
 
   it("isn't settled when something stops it and no sentence does", () => {
@@ -724,6 +743,19 @@ it("spots a record that was edited or removed, but not a new one", () => {
   expect(changedHistory(root, "HEAD^1")).toEqual(["docs/astra-before.json", "docs/astra/one.json", "docs/astra/originals/two.answer.md"]);
 });
 
+it("refuses a time later than the commit that added its file, on any later day too (roll-82 J01-4)", () => {
+  const git = (when: string, ...args: string[]) => execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.com", ...args], { cwd: root, env: { ...process.env, GIT_COMMITTER_DATE: when, GIT_AUTHOR_DATE: when } });
+  git("2026-12-26T10:00:00Z", "init", "-q"); git("2026-12-26T10:00:00Z", "add", "."); git("2026-12-26T10:00:00Z", "commit", "-qm", "one");
+  put("docs/astra/readers/early.json", JSON.stringify({ by: "Claude reviewer F", at: "2026-12-26T15:00:00Z", marks: { "CLM-1234": [blockCode(claim()), "ordinary"] } }));
+  put("docs/astra/readers/right.json", JSON.stringify({ by: "Claude reviewer F", at: "2026-12-26T11:00:00Z", marks: { "CLM-1234": [blockCode(claim()), "Ben"] } }));
+  record("two", { claims: [other("Close the app.")], at: "2026-12-26T11:06:00Z" });
+  git("2026-12-26T11:05:00Z", "add", "."); git("2026-12-26T11:05:00Z", "commit", "-qm", "two");
+  put("docs/astra/readers/next.json", JSON.stringify({ by: "Claude reviewer F", at: "2026-12-26T11:30:00Z", marks: { "CLM-1234": [blockCode(claim()), "Ben"] } }));
+  git("2026-12-26T16:00:00Z", "add", "."); git("2026-12-26T16:00:00Z", "commit", "-qm", "three");
+  expect(lateTimes(root, "HEAD~2")).toEqual(["docs/astra/originals/two.log.json: 2026-12-26T11:06:00Z", "docs/astra/readers/early.json: 2026-12-26T15:00:00Z", "docs/astra/two.json: 2026-12-26T11:06:00Z"]);
+  expect(lateTimes(root, "HEAD^1")).toEqual([]);
+});
+
 it("refuses a new file of marks that names no claim, or carries a code that isn't the claim's own now", () => {
   const git = (...args: string[]) => execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.com", ...args], { cwd: root, encoding: "utf8" });
   mkdirSync(join(root, "content/claims"), { recursive: true });
@@ -788,6 +820,17 @@ describe("Astra's roll-64 cases", () => {
       later(other(failed), "FAILED 1");
       expect(see(claim({ wording: kept, approvedBy: "Ben" })), kept).toContain("words that Astra failed");
     }
+    // A number that failed inside a sentence needs a named reviewer wherever else it stands, however the link is made.
+    for (const [failed, kept] of [["If you need to talk, [Call Childline](tel:1111) any time.", "Worried? [Call Childline](tel:1111) today."], ["For help, [Call Childline](tel:1111) now.", "[Call Childline](tel:1111)"],
+      ["Or [ring](tel:0800100200) or [text](sms:8525) them.", "You can [text us](sms:8525?body=SHOUT)."], ["[Ring them](tel:0800100200)", "Call [this number](tel:+44800100200) today."], ["[Ring them now, please](tel:1111)", '<Link href="tel:1111">Call</Link>']]) {
+      later(other(failed), "FAILED 1");
+      expect(passes({ wording: kept, approvedBy: "Ben" }), kept).toContain("shares a link");
+    }
+    later(other("Help.", { copy: [{ label: "Call them", href: "tel:1111" }] }), "FAILED 2");
+    expect(passes({ wording: "For help, [phone them](tel:1111) now.", approvedBy: "Ben" })).toContain("shares a link");
+    // A bare address that failed can be cleared by a reviewer where only the address is the same.
+    later(other("<https://help.example/>"), "FAILED 1");
+    expect(passes({ wording: "Ask [the team](https://help.example/) today.", approvedBy: "Ben" })).toContain("shares a link");
     // The right number under the same words isn't stopped. The wrong one under other words needs a named reviewer.
     later(other(bad), "FAILED 1");
     expect(passes({ wording: "For help, [Call Childline](tel:08001111) now.", approvedBy: "Ben" })).toBe("");
@@ -813,18 +856,18 @@ describe("Astra's roll-64 cases", () => {
 
   it("never counts the job's writer as a reader, and needs two people on each answer (J01-5)", () => {
     record("one", { writer: "Claude reviewer D" });
-    expect(check()).toContain("neither the writer of the job");
+    expect(check()).toContain("neither of them the writer of any job");
     // Sent again by somebody else after it failed: the first writer still wrote it.
     record("one", { writer: "Claude reviewer D", said: ["FAILED 1"], at: "2026-12-23T08:10:00Z" });
     record("two", { at: "2026-12-23T10:10:00Z" });
-    expect(check()).toContain("neither the writer of the job");
+    expect(check()).toContain("neither of them the writer of any job");
     for (const file of readdirSync(join(root, "docs/astra/originals")).filter((name) => name.startsWith("two."))) rmSync(join(root, "docs/astra/originals", file));
     rmSync(join(root, "docs/astra/two.json"));
     record("one", { writer: "Claude reviewer D" });
     // The same words, for another page or under another id.
     for (const held of [claim({ surfaces: ["/guides/windows-pc"] }), claim({ scope: "Plus." }), other(wording)]) {
       record("one"); record("two", { claims: [held], writer: "Claude reviewer D", at: "2026-12-23T07:10:00Z" });
-      expect(check()).toContain("neither the writer of the job");
+      expect(check()).toContain("neither of them the writer of any job");
     }
     for (const file of readdirSync(join(root, "docs/astra/originals")).filter((name) => name.startsWith("two."))) rmSync(join(root, "docs/astra/originals", file));
     rmSync(join(root, "docs/astra/two.json"));
@@ -841,24 +884,16 @@ describe("Astra's roll-64 cases", () => {
     expect(check()).toContain("didn't pass");
   });
 
-  it("keeps a writer out when somebody else adds, drops or moves words (roll-82 J01-3)", () => {
-    const own = "We save your child's GPS coordinates.";
-    const clean = () => { for (const file of ["two.json", "originals/two.sent.md", "originals/two.answer.md", "originals/two.log.json"]) rmSync(join(root, "docs/astra", file), { force: true }); };
-    for (const change of [{ wording: own, lines: ["Tap Done."] }, { wording: "Tap Done.", lines: [own] }, { wording: `Tap Done. ${own}` }, { wording: `Yes, ${own.toLowerCase().replace(".", " today.")}` }, { wording: "We save your child\u2019s **GPS** coordinates!" }]) {
+  it("never takes a writer of any job for a reader, whatever became of the words (roll-82 J01-3)", () => {
+    for (const change of [{ lines: ["Tap Done."] }, { wording: "We save your child's exact GPS coordinates." }, { wording: "You pay [price] a month.", lines: ["Tap Done."] }]) {
       const one = claim({ ...change, surfaces: ["/help/robots"] });
       put("guide.mdx", one.wording);
       read(one);
-      clean();
+      record("two", { claims: [other("Close the app.")] });
       record("one", { claims: [one] });
       expect(see(one), JSON.stringify(change)).toBe("");
-      record("two", { claims: [other(own)], writer: "Claude reviewer D", at: "2026-12-23T07:10:00Z" });
-      expect(see(one), JSON.stringify(change)).toContain("neither the writer of the job");
-      // Every text that D wrote counts, not only the first.
-      record("two", { claims: [other("Close the app.", { lines: [own, "Open the menu."] })], writer: "Claude reviewer D", at: "2026-12-23T07:10:00Z" });
-      expect(see(one), JSON.stringify(change)).toContain("neither the writer of the job");
-      // Two words that everybody uses make nobody the writer.
-      record("two", { claims: [other("Close the app.", { lines: ["Tap Done."] })], writer: "Claude reviewer D", at: "2026-12-23T07:10:00Z" });
-      expect(see(one), JSON.stringify(change)).toBe("");
+      record("two", { claims: [other("Close the app.")], writer: "Claude reviewer D", at: "2026-12-23T07:10:00Z" });
+      expect(see(one), JSON.stringify(change)).toContain("neither of them the writer of any job");
     }
   });
 
