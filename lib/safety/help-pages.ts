@@ -89,7 +89,7 @@ export const EMERGENCY_PAGE = {
   REMOVAL_TITLE: "Help to take down a nude or sexual picture or video of you",
   REMOVAL: "Is it of you? Under 18 and it's online? Report Remove can help with a Childline account. Under 18 when pictured, even if older now? Take It Down may help on participating sites if it's already on the original device. Never open it or get another copy to report it. Unsure? Ask police.",
   REMOVAL_LIMIT: "Neither service removes copies from phones or encrypted chats. If you're under 19, you can still ask Childline for help.",
-  ADULT_HELPLINE: "The Revenge Porn Helpline supports adults anywhere in the UK: 0345 6000 459, 10am to 4pm, Monday to Thursday. On Fridays it may only answer emails. It closes on bank holidays and for longer at Christmas. Check the Revenge Porn Helpline's opening times before you call. Don't wait for it to open before you call the police.",
+  ADULT_HELPLINE: "The Revenge Porn Helpline supports adults anywhere in the UK: 0345 6000 459, 10am to 4pm, Monday to Friday. It closes on bank holidays and for longer at Christmas. Check the Revenge Porn Helpline's opening times before you call. Don't wait for it to open before you call the police.",
   CEOP: "For suspected online child sexual abuse or grooming, you can also report to CEOP. If police or children's social services already know, you don't need to.",
   MISSING_CHECK: "Sure none of those risks apply? Call 101 now. Then try your child's number, check messages sent to you and contact only safe people. Any doubt about danger? Call 999 now.",
   ARE_YOU: "Is this happening to you or has it happened? It isn't your fault.",
