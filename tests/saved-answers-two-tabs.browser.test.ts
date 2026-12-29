@@ -6,6 +6,7 @@ import { chromium, type Browser, type BrowserContext, type Page } from "playwrig
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { INCIDENT_KEYS } from "../features/something-happened/key";
 import { STORAGE_KEY, serialiseKeptChoices, type FirstPhoneChoices } from "../lib/first-phone/choices";
+import { approved } from "../lib/household/copy";
 import { SLICE, removePerson, startMap } from "../lib/household/state";
 import { storeHousehold } from "../lib/household/store";
 import { HOUSEHOLD_LOCK } from "../lib/household/lock";
@@ -532,7 +533,9 @@ describe.skipIf(!existsSync(chrome))("one browser's saved choices in two tabs", 
     expect(await listed.count()).toBe(0);
     await press(page, "Confirm clear everything");
     // Unreadable: it says it couldn't check, never that records were seen (round-2 dashboard words CLM-9868).
-    await page.getByText("we couldn’t check whether any Something’s happened records remain. Try again.").first().waitFor();
+    // Those words show once they are approved. Until then it shows the older line.
+    await page.getByText(approved("clear-unknown") ? "we couldn’t check whether any Something’s happened records remain. Try again."
+      : "we couldn’t clear your Something’s happened records. Try again.").first().waitFor();
     // The browser still won't say, but the next confirmation includes them.
     await press(page, "Clear everything saved in this browser");
     await listed.waitFor();
