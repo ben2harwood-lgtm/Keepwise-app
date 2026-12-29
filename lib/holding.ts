@@ -1,6 +1,7 @@
 import { isFreeSiteOnly, isSalesPath, SUBSCRIPTION_BILLING_READY } from "./account-release.mjs";
 import { OCR_ASSETS } from "./launch";
-import { HOLDING_PRIVACY } from "./holding-privacy";
+import { HOLDING_PRIVACY, holdingPrivacyHeld } from "./holding-privacy";
+import { PRIVACY_VERIFICATION } from "./privacy-verification";
 import { codeWordWaits, correctionsHeld, helpWaits } from "./opening-holds";
 import { isPreviewSite } from "./preview";
 import { HELP, NO_VOICE_HELP as V } from "./safety/help-pages";
@@ -172,5 +173,5 @@ a:focus-visible{outline:3px solid #f4d49e;outline-offset:3px;border-radius:2px}
 </body>
 </html>
 `;
-  return HOLDING_PRIVACY.held ? page : page.replace("<footer>", `<footer><p style="max-width:46rem;margin:0 0 1rem;font-size:.9375rem;color:#c6e2d3">${escape(HOLDING_PRIVACY.wording)}</p>`);
+  return holdingPrivacyHeld() ? page : page.replace("<footer>", `<footer><p style="max-width:46rem;margin:0 0 1rem;font-size:.9375rem;color:#c6e2d3">${escape(`${HOLDING_PRIVACY.wording} ${PRIVACY_VERIFICATION.supportInboxWords}`)}</p>`);
 }

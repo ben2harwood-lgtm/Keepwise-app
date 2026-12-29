@@ -291,7 +291,7 @@ describe("family code word: Astra B35 and B36", () => {
     expect(cardNumber(" 07700 900123 ")).toBe("07700 900123");
     expect(cardNumber("020.7946.0000")).toBe("020 7946 0000");
     expect(cardNumber("0303 123 4567")).toBe("0303 123 4567");
-    expect(cardNumber("016977 0123")).toBe("016977 0123");
+    expect(cardNumber("016977 3123")).toBe("016977 3123");
     expect(cardNumber("+44 1632 960000")).toBe("+44 1632 960000");
     // UK grouping from the same digits (fresh reader on e264201c8).
     expect(cardNumber("0121 496 0000")).toBe("0121 496 0000");
@@ -301,14 +301,14 @@ describe("family code word: Astra B35 and B36", () => {
     expect(cardNumber("020 7946 0000")).toBe("020 7946 0000");
     expect(cardNumber("01632 960000")).toBe("01632 960000");
     expect(cardNumber("07700 900123")).toBe("07700 900123");
-    for (const n of ["0121 496 0000", "020 7946 0000", "01632 960000", "016977 0123", "07700 900123", "0303 123 4567"]) {
+    for (const n of ["0121 496 0000", "020 7946 0000", "01632 960000", "016977 3123", "07700 900123", "0303 123 4567"]) {
       expect(cardNumber(n).replace(/\D/g, ""), n).toBe(n.replace(/\D/g, ""));
     }
     // What printing reads is what the check passed: every accepted UK form prints with no domestic zero after +44.
     const { unusableNumber } = await import("../../components/free-tools/CodeWordBuilder");
     // A number with a digit missing in a big city area can't be dialled (roll-96 Q14 J01-3).
     for (const n of ["0121 496 000", "0118 496 000", "+44 161 496 000"]) expect(unusableNumber(n), n).toBe(true);
-    for (const n of ["+44 (0)20 7946 0000", "+44 (020) 7946 0000", "+44 020 7946 0000", "0044 (0)16977 0123"]) {
+    for (const n of ["+44 (0)20 7946 0000", "+44 (020) 7946 0000", "+44 020 7946 0000", "0044 (0)16977 3123"]) {
       expect(unusableNumber(n), n).toBe(false);
       expect(cardNumber(n), n).toMatch(/^\+44 [1-9]/);
     }
@@ -412,12 +412,12 @@ describe("family code word: Astra B35 and B36", () => {
     for (const bad of ["+1 212 555 010", "+1 (212) 555-0100", "+33 6 12 34 56 78", "0033 6 12 34 56 78", "+353 1 234 5678"]) expect(unusableNumber(bad), bad).toBe(true);
     // A complete UK number after +44 with its domestic zero is accepted, and printed without it (cardNumber).
     for (const ok of ["+44 07700 900123", "+44 020 7946 0000", "0303 123 4567", "+44 20 7946 0000"]) expect(unusableNumber(ok), ok).toBe(false);
-    // 01 numbers can have 10 digits (016977 0123); 02, 03 and 07 still need 11.
-    for (const ok of ["016977 0123", "01697 70123", "+44 16977 0123", "+44 (0)16977 0123", "0044 016977 0123"]) expect(unusableNumber(ok), ok).toBe(false);
+    // 01 numbers can have 10 digits (016977 3123); 02, 03 and 07 still need 11.
+    for (const ok of ["016977 3123", "016977 2123", "01697 73123", "+44 16977 3123", "+44 (0)16977 3123", "0044 016977 3123"]) expect(unusableNumber(ok), ok).toBe(false);
     // Nine digits after the zero only where Ofcom has them: Bolton does, Cambridge doesn't (roll-106 Q11 J01-5), and Appleby doesn't (roll-113 Q03 J01-1).
     for (const ok of ["01204 61123", "+44 1204 61123", "01768 88123", "01223 123456", "017683 23456"]) expect(unusableNumber(ok), ok).toBe(false);
     for (const bad of ["01223 12345", "+44 1223 12345", "01697 12345", "0161 496 000", "01204 12345", "017683 2345", "+44 17683 2345"]) expect(unusableNumber(bad), bad).toBe(true);
-    for (const bad of ["016977 012", "020 7946 012", "0303 123 456", "07700 90012", "+44 20 7946 012", "+44 7700 90012", "01632 9600000"]) expect(unusableNumber(bad), bad).toBe(true);
+    for (const bad of ["016977 012", "016977 0123", "016977 4123", "+44 16977 9123", "020 7946 012", "0303 123 456", "07700 90012", "+44 20 7946 012", "+44 7700 90012", "01632 9600000"]) expect(unusableNumber(bad), bad).toBe(true);
     expect(cardPeople([{ name: "Mum", number: "07700 90" }], true)).toEqual([]);
     expect(needsCheck({ name: "Mum", number: "07700 90" })).toBe(true);
     expect(needsCheck({ name: "Mum", number: "abc" })).toBe(true);

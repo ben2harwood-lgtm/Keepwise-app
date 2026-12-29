@@ -1,6 +1,6 @@
 import { codeWordFixesHeld } from "./free-tools/code-word-fixes";
 import { homeAbuseHelpHeld } from "./safety/home-abuse-help";
-import { HOLDING_PRIVACY } from "./holding-privacy";
+import { holdingPrivacyHeld } from "./holding-privacy";
 import { helpPagesHeld } from "./safety/help-pages-held";
 import { helpPageLinesHeld } from "./safety/help-page-lines";
 import { LINE_FIXES, QUICK_EXIT_LINE } from "./safety/line-fixes";
@@ -30,7 +30,7 @@ export const CORRECTION_HOLDS = {
 
 /** Holds that leave no old words on show: the new part is simply missing until it opens. It must be on at launch too. */
 export const NEW_PART_HOLDS = { "/emergency: help with abuse at home": homeAbuseHelpHeld,
-  "“opening soon”: its privacy line": () => HOLDING_PRIVACY.held } as const;
+  "“opening soon”: its privacy line": holdingPrivacyHeld } as const;
 
 /**
  * What opens after the January launch, so it holds nothing up. Ben, 29 December 2026, on when to open household sharing: "Launch first, sharing soon

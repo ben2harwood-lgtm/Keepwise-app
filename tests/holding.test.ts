@@ -2,7 +2,8 @@ import { SUBSCRIPTION_BILLING_READY } from "../lib/account-release.mjs";
 import { correctionsHeld } from "../lib/opening-holds";
 import { readFileSync } from "node:fs";
 import { NextRequest } from "next/server";
-import { HOLDING_PRIVACY } from "../lib/holding-privacy";
+import { HOLDING_PRIVACY, holdingPrivacyHeld } from "../lib/holding-privacy";
+import { PRIVACY_VERIFICATION } from "../lib/privacy-verification";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { HOLDING_COPY, holdingHtml, holdingOn } from "../lib/holding";
 import { middleware } from "../middleware";
@@ -146,10 +147,16 @@ describe("the quiet opening", () => {
     const row = claims.find(({ id }) => id === HOLDING_PRIVACY.id)!;
     expect(row.wording).toBe(HOLDING_PRIVACY.wording);
     if (!HOLDING_PRIVACY.held) expect(row.status).toBe("approved");
-    const was = HOLDING_PRIVACY.held;
+    const was = HOLDING_PRIVACY.held, words = PRIVACY_VERIFICATION.supportInboxWords;
     try {
+      // Not before we know what protects emails Zoho handles outside the UK, whatever the switch says (roll-115 Q04 J01-2).
+      HOLDING_PRIVACY.held = false; PRIVACY_VERIFICATION.supportInboxWords = null;
+      expect(holdingPrivacyHeld()).toBe(true);
+      expect(holdingHtml()).not.toContain(HOLDING_PRIVACY.wording);
+      PRIVACY_VERIFICATION.supportInboxWords = "Made-up words on what protects the inbox.";
+      expect(holdingHtml()).toContain(`${HOLDING_PRIVACY.wording} Made-up words on what protects the inbox.`);
       for (const held of [true, false]) { HOLDING_PRIVACY.held = held; for (const urgent of [true, false]) expect(holdingHtml(urgent).includes(HOLDING_PRIVACY.wording)).toBe(!held); }
-    } finally { HOLDING_PRIVACY.held = was; }
+    } finally { HOLDING_PRIVACY.held = was; PRIVACY_VERIFICATION.supportInboxWords = words; }
   });
   it("shows only the words Ben approved, and loads nothing from elsewhere", () => {
     const register = JSON.parse(readFileSync("content/claims/register.json", "utf8"));
@@ -158,7 +165,7 @@ describe("the quiet opening", () => {
       expect(rows.find(row => row.id === id)).toMatchObject({ wording, status: "approved", approvedBy: "Ben" });
     }
     const words = holdingHtml().replace(/<head>[\s\S]*<\/head>/, "").replace(/<[^>]+>/g, "|").split("|").map(s => s.trim()).filter(Boolean);
-    expect(words).toEqual(["KeepWise", HOLDING_COPY.heading.wording, HOLDING_COPY.text.wording, ...(HOLDING_PRIVACY.held ? [] : [HOLDING_PRIVACY.wording]), ...HOLDING_COPY.links.wording.split(" · ")]);
+    expect(words).toEqual(["KeepWise", HOLDING_COPY.heading.wording, HOLDING_COPY.text.wording, ...(holdingPrivacyHeld() ? [] : [`${HOLDING_PRIVACY.wording} ${PRIVACY_VERIFICATION.supportInboxWords}`]), ...HOLDING_COPY.links.wording.split(" · ")]);
     expect(holdingHtml()).not.toMatch(/<script|https?:\/\/(?!www\.w3\.org)/);
   });
 });
