@@ -16727,7 +16727,7 @@
     },
     {
       "id": "CLM-9305",
-      "wording": "Sign in to see your family's plan and check-ins. With the lock on, a plan you've opened on this device can be read without a connection: for up to seven days if you chose to stay signed in on this device, or for an hour after signing in if you didn't.",
+      "wording": "Sign in with an active membership to see your family's plan and check-ins. With the lock on, a plan you've opened on this device can be read without a connection: for up to seven days if you chose to stay signed in on this device, or for an hour after signing in if you didn't.",
       "sources": [
         "docs/mobile/LISTING.md"
       ],
@@ -16759,7 +16759,7 @@
     },
     {
       "id": "CLM-9307",
-      "wording": "KeepWise is free to download. The code word card, check-in reminders and some guides work without a membership. The full guide library and member course lessons need an active paid membership. You can subscribe in the app through Apple. Subscriptions renew automatically, and you keep paying, until you cancel. You can cancel at any time in your Apple Account settings, with no notice period. To avoid the next payment, it’s best to cancel at least 24 hours before the renewal date, because Apple may take the payment up to 24 hours early. Cancelling later doesn’t take away your legal rights. If you already have a membership, sign in to use it.",
+      "wording": "KeepWise is free to download. Who to contact, the code word card, check-in reminders and some guides work without signing in. The full guide library, member course lessons and your household plan need an active paid membership. You can subscribe in the app through Apple. Subscriptions renew automatically, and you keep paying, until you cancel. You can cancel at any time in your Apple Account settings, with no notice period. To avoid the next payment, it’s best to cancel at least 24 hours before the renewal date, because Apple may take the payment up to 24 hours early. Cancelling later doesn’t take away your legal rights. If you already have a membership, sign in to use it.",
       "sources": [
         "docs/mobile/LISTING.md"
       ],
@@ -16775,7 +16775,7 @@
     },
     {
       "id": "CLM-9308",
-      "wording": "KeepWise is free to download. The code word card, check-in reminders and some guides work without a membership. If you already have a KeepWise membership, sign in to use it. Memberships can't be bought in this app.",
+      "wording": "KeepWise is free to download. Who to contact, the code word card, check-in reminders and some guides work without signing in. The full guide library, member course lessons and your household plan need an active paid membership. If you already have a KeepWise membership, sign in to use it. Memberships can't be bought in this app.",
       "sources": [
         "docs/mobile/LISTING.md"
       ],
@@ -16925,7 +16925,7 @@
     },
     {
       "id": "CLM-9317",
-      "wording": "KeepWise helps adults and families in the UK agree a household plan for online risks, with guides and a family course. Accounts and purchases are for adults. Children can use the family course and guides with an adult.",
+      "wording": "KeepWise helps adults and families in the UK agree a household plan for online risks, with guides and a family course. Accounts and purchases are for adults.",
       "lines": [
         "The app has native screens (home, Who to contact, check-in reminders, the lock[, and only if section 6 step 9 passed on the signed iPhone and iPad build: widgets]) and shows keepwise.uk inside the app for the rest. Services: Cloudflare (hosting), Supabase (accounts and sign-in), [email sender] (sign-in emails), Stripe (memberships bought on our website), Apple StoreKit (memberships bought in this app).",
         "REVIEW ACCESS",
@@ -16960,7 +16960,7 @@
     },
     {
       "id": "CLM-9318",
-      "wording": "KeepWise is a free companion to the KeepWise household plan. Families set up and pay for their plan on keepwise.uk; the app has no purchase offers or purchase links.",
+      "wording": "KeepWise helps UK families agree a household plan for online risks, with guides and a family course. Existing members sign in to use what they have. No purchases or purchase links are available in this Android app.",
       "lines": [
         "Native features: fingerprint, face or screen lock on the household plan and family code word card; Home Screen widgets; offline \"Who to contact\" page with tap-to-call; local check-in reminders; offline reading of the plan and course lessons.",
         "\"Who to contact\" can be read offline without KeepWise sign-in or the KeepWise household lock. Calls, texts and websites need service.",
@@ -167875,6 +167875,38 @@
       "owner": "Team 13 Store apps",
       "status": "pending-ben",
       "withdrawWhen": "A lost share is no longer reported after a restart, or what the apps keep between runs changes."
+    },
+    {
+      "id": "CLM-9323",
+      "wording": "KeepWise is independent and doesn't represent the government, the police or the NHS. The UK contact details in the app come from each service's own official website.",
+      "sources": [
+        "docs/mobile/LISTING.md"
+      ],
+      "surfaces": [
+        "Google Play full description, after the 999 line"
+      ],
+      "kind": "sources",
+      "evidence": "roll-112 Q03 J01-4 (29 Dec 2026): Google Play's government-information rule (Play Console Help answer 9514050) asks an app that shows government information and isn't a government body to say so and name its sources. The contact details in mobile/www/emergency.html each link to the service's official page. Proposed, pending Ben + Astra.",
+      "scope": "Google Play listing for app version 1.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The store text changes, or the facts it states change."
+    },
+    {
+      "id": "CLM-9324",
+      "wording": "Apple's standard licence agreement (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/.",
+      "sources": [
+        "docs/mobile/LISTING.md"
+      ],
+      "surfaces": [
+        "App Store description, after the Terms of Use line"
+      ],
+      "kind": "sources",
+      "evidence": "roll-112 Q01 J01-2 (29 Dec 2026): Apple's subscription rules want a Terms of Use (EULA) link in the App Store metadata; with Apple's standard EULA the product page shows no licence link of its own, so the description carries it. Valid only if Ben chooses Apple's standard EULA (SUBMIT-DRY-RUN.md step 14). Proposed, pending Ben + Astra.",
+      "scope": "App Store listing for app version 1.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The store text changes, or the facts it states change."
     },
     {
       "id": "CLM-1227-067",

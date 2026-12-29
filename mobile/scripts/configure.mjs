@@ -8,6 +8,10 @@
 // every build (Home Screen widget taps use it); the app refuses its wake-up route while the checker is off.
 // --plan-offline: the home's Plan tab stays a link with no connection, so the household plan the site keeps for
 // offline use can open (A4). Only pass it once the site the build points at has KEEPWISE_APP_OFFLINE=1.
+// --launch: the January store build (roll-112 Q02 J01-1, Q01 J01-1). Sign-in, account, Plan and deletion entries on
+// (KW_ACCOUNTS), the offline plan on (--plan-offline) and the StoreKit plugin registered (--apple-iap; iPhone and iPad
+// only, Android ignores it). The checker stays off and household sharing stays off on the site. Never committed:
+// the committed files stay the default (everything off), and the store build applies --launch before `cap sync`.
 import { accountPathAllowed } from "../../lib/account-release.mjs";
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -55,11 +59,12 @@ function configureExtension(enabled) {
   writeFileSync(path, project);
 }
 
-export function configure(site = PRODUCTION, { checkerLive = false, planOffline = false, appleIap = false } = {}) {
+export function configure(site = PRODUCTION, { checkerLive = false, planOffline = false, appleIap = false, accounts: accountsOn } = {}) {
   if (typeof checkerLive !== "boolean") throw new TypeError("checkerLive must be a boolean");
   if (typeof appleIap !== "boolean") throw new TypeError("appleIap must be a boolean");
   if (typeof planOffline !== "boolean") throw new TypeError("planOffline must be a boolean");
-  const accounts = accountPathAllowed("/sign-in", undefined);
+  if (accountsOn !== undefined && typeof accountsOn !== "boolean") throw new TypeError("accounts must be a boolean");
+  const accounts = accountsOn ?? accountPathAllowed("/sign-in", undefined);
   const url = new URL(site);
   const origin = url.origin;
   const preview = previewSite();
@@ -94,12 +99,16 @@ export function configure(site = PRODUCTION, { checkerLive = false, planOffline 
   writeFileSync(stringsPath, strings
     .replace(/(<string name="keepwise_site">)[^<]*(<\/string>)/, `$1${origin}$2`)
     .replace(/(<string name="keepwise_checker_live"[^>]*>)[^<]*(<\/string>)/, `$1${checkerLive}$2`));
-  return { origin, hosts, checkerLive, planOffline, appleIap };
+  return { origin, hosts, checkerLive, planOffline, appleIap, accounts };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
-  const result = configure(args.find((a) => !a.startsWith("--")),
-    { checkerLive: args.includes("--checker-live"), planOffline: args.includes("--plan-offline"), appleIap: args.includes("--apple-iap") });
-  console.log(`KeepWise app now points at ${result.origin}; checker ${result.checkerLive ? "live" : "not live yet"}`);
+  const site = args.find((a) => !a.startsWith("--"));
+  if (args.includes("--launch") && site && new URL(site).origin !== PRODUCTION) throw new Error("--launch builds point at " + PRODUCTION + " only");
+  const result = configure(site,
+    args.includes("--launch")
+      ? { checkerLive: false, planOffline: true, appleIap: true, accounts: true }
+      : { checkerLive: args.includes("--checker-live"), planOffline: args.includes("--plan-offline"), appleIap: args.includes("--apple-iap") });
+  console.log(`KeepWise app now points at ${result.origin}; checker ${result.checkerLive ? "live" : "not live yet"}; accounts ${result.accounts ? "on" : "off"}; offline plan ${result.planOffline ? "on" : "off"}; Apple purchases ${result.appleIap ? "registered" : "off"}`);
 }

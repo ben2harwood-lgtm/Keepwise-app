@@ -111,7 +111,8 @@ test("final AAB inventory requires the matching 64-bit library in the same modul
   add("feature/lib/x86/libc.so");
   assert.match(check(aab, 1, ...manifest), /feature\/lib\/x86_64\/libc.so/);
   add("feature/lib/x86_64/libc.so");
-  assert.match(check(aab, 0, ...manifest), /base\/lib\/armeabi-v7a\/liba.so/);
+  // roll-112 Q03 J01-7: a complete set still stops the release until its 16 KB alignment is checked.
+  assert.match(check(aab, 1, ...manifest), /16 KB aligned/);
   add("base/assets/unclassified.so");
   assert.match(check(aab, 1, ...manifest), /base\/assets\/unclassified.so/);
 });

@@ -103,12 +103,16 @@
   var lostNote = document.getElementById("share-lost-note");
   if (SHARE_LOST_APPROVED && lostNote) lostNote.textContent = SHARE_LOST_NOTE;
   var notes = {
-    "#offline-share": "offline-share-note", "#share-failed": "share-failed-note", "#checker-soon": "checker-soon-note",
+    "#offline-share": "offline-share-note", "#share-failed": "share-failed-note",
     "#share-text-failed": SHARE_TEXT_FAILED_APPROVED ? "share-text-failed-note" : "share-failed-note"
   };
+  // roll-112 Q02 J01-8: a release with the checker off never tells anyone it "opens soon" (Apple 2.5.19, 2.3.1). A
+  // stray keepwise://check address lands on the plain home page instead. Only a checker-live build shows the note.
+  if (window.KW_CHECKER_LIVE === true) notes["#checker-soon"] = "checker-soon-note";
   if (SHARE_LOST_APPROVED) notes["#share-lost"] = "share-lost-note";
   function showShareNote() {
     var hash = window.location.hash;
+    if (hash === "#checker-soon" && !notes[hash]) { history.replaceState(null, "", window.location.pathname); return; }
     if (!Object.prototype.hasOwnProperty.call(notes, hash)) return;
     Object.keys(notes).forEach(function (key) {
       var note = document.getElementById(notes[key]);
@@ -317,10 +321,11 @@
   }
 
   // The approved lines name the full count. If a date had to be skipped (its id is still showing, S1), fewer are
-  // scheduled and the line would not be true, so the status line is left empty until wording for that is approved.
+  // scheduled and the count line would not be true, so the approved "could not confirm" line shows instead (roll-112
+  // Q02 J01-13: a reviewer never sees an empty status).
   function describe(value, count) {
-    if (value === "monthly") return count === 12 ? "12 monthly reminders scheduled. Timing can vary." : "";
-    if (value === "quarterly") return count === 8 ? "8 quarterly reminders scheduled. Timing can vary." : "";
+    if (value === "monthly") return count === 12 ? "12 monthly reminders scheduled. Timing can vary." : unknown;
+    if (value === "quarterly") return count === 8 ? "8 quarterly reminders scheduled. Timing can vary." : unknown;
     return "Off.";
   }
 
@@ -359,7 +364,7 @@
       // checks as any other: notifications allowed, and the Android channel on. The schedule itself is left alone.
       const permission = await notes.checkPermissions().catch(() => null);
       if (permission?.display !== "granted") return [value, denied, false];
-      if (await channelBlocked()) return [value, "", false];
+      if (await channelBlocked()) return [value, denied, false];
       return [value, describe(value, list.length), true];
     }
     return [null, unknown];
@@ -408,9 +413,9 @@
         if (old.length) await notes.cancel({ notifications: old.map(id => ({ id })) });
         if (!exactly(list, await scheduled(), tok)) throw new Error("Schedule incomplete");
       }
-      // J01-8: the channel is switched off: the reminders stay scheduled but aren't reported as set (no count). The
-      // line saying how to turn them back on waits for approved wording; until then the status line is left empty.
-      if (await channelBlocked()) return [value, "", false];
+      // J01-8: the channel is switched off: the reminders stay scheduled but aren't reported as set (no count), and the
+      // approved "Notifications are off" line says how to turn them back on (roll-112 Q02 J01-13).
+      if (await channelBlocked()) return [value, denied, false];
       return [value, message || describe(value, list.length), true];
     } catch {
       // A rejection can happen after a partial native write. Only show a verified state.

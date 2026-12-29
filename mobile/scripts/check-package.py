@@ -204,6 +204,10 @@ def check_bundle(bundle):
                 sys.exit(f"Missing 64-bit counterpart: {expected}")
         elif abi not in pairs.values():
             sys.exit(f"Review unrecognised native ABI: {path}")
+    # roll-112 Q03 J01-7: KeepWise ships no native code, so every Android 15+ device with 16 KB memory pages runs it.
+    # A native library appearing (a new plugin) stops the release until its 16 KB alignment is checked and allowed here.
+    if libraries:
+        sys.exit("Native libraries in the bundle: check each is 16 KB aligned (zipalign -c -P 16, llvm-objdump) before allowing them")
 
 
 if len(sys.argv) != 2:

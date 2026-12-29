@@ -793,5 +793,7 @@ public class MainActivity extends BridgeActivity {
 
     /** Fail closed: if the guard is missing, hide the obvious buy links anyway. */
     private static final String STORE_GUARD_FALLBACK =
-        "(function(){var s=document.createElement('style');s.textContent='[data-kw-buy],[data-buy],a[href^=\"/pricing\"],a[href^=\"/checkout\"],a[href*=\"stripe.com\"]{display:none!important}';document.documentElement.appendChild(s);})();";
+        // roll-112 Q03 J01-5: if store-guard.js can't be read, hide every buying selector it hides, and every commercial
+        // part whole (prices included), since the fallback can't sort prices from scam amounts. Android never buys.
+        "(function(){var s=document.createElement('style');s.textContent='[data-kw-buy],[data-buy],[data-kw-store-price],[data-kw-commercial],[data-offer],.price-card,[data-member-box],[data-key-info],[data-kw-apple-paywall],a[href^=\"/gift\"],a[href*=\"keepwise.uk/gift\"],a[href*=\"keepwise.uk/api/billing\"],a[href^=\"/pricing\"],a[href^=\"/checkout\"],a[href^=\"/api/billing\"],a[href*=\"keepwise.uk/pricing\"],a[href*=\"keepwise.uk/checkout\"],a[href*=\"stripe.com\"],form[action*=\"/api/billing\"],form[action*=\"stripe.com\"]{display:none!important}';document.documentElement.appendChild(s);})();";
 }

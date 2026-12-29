@@ -94,3 +94,19 @@ test("A4: --plan-offline only changes the home's Plan link flag, and only to a b
   configure("https://keepwise.uk");
   assert.equal(read("www/site.js"), saved["www/site.js"]);
 });
+
+test("roll-112 Q02 J01-1: --launch is accounts, offline plan and Apple purchases on, checker off; never committed", async (t) => {
+  const { configure, read, saved } = await isolatedConfig(t);
+  assert.throws(() => configure("https://keepwise.uk", { accounts: "true" }), /boolean/);
+  configure("https://keepwise.uk", { checkerLive: false, planOffline: true, appleIap: true, accounts: true });
+  assert.match(read("www/site.js"), /KW_ACCOUNTS = true;/);
+  assert.match(read("www/site.js"), /KW_PLAN_OFFLINE = true;/);
+  assert.match(read("www/site.js"), /KW_CHECKER_LIVE = false;/);
+  assert.match(read("ios/App/App/Info.plist"), /<key>KWAppleIAP<\/key>\s*<true\/>/);
+  const cli = readFileSync(new URL("../scripts/configure.mjs", import.meta.url), "utf8");
+  assert.match(cli, /args\.includes\("--launch"\)\s*\? \{ checkerLive: false, planOffline: true, appleIap: true, accounts: true \}/);
+  const wf = readFileSync(new URL("../../.github/workflows/mobile-release.yml", import.meta.url), "utf8");
+  assert.equal((wf.match(/node scripts\/configure\.mjs --launch/g) || []).length, 2);
+  configure("https://keepwise.uk");
+  for (const f of files) assert.equal(read(f), saved[f], f + " should match what is committed");
+});

@@ -57,7 +57,8 @@ The listing text, privacy answers and reviewer notes for version 1 are in `SUBMI
 ## Identifiers
 
 - Bundle id / application id: `uk.keepwise.app`; share extension `uk.keepwise.app.CheckThis`
-- App group: `group.uk.keepwise.app` (register in the Apple developer portal for both ids)
+- Widget extension: `uk.keepwise.app.Widgets` (roll-112 Q02 J01-9)
+- App group: `group.uk.keepwise.app` (register it in the Apple developer portal for the app and the widget extension, and for the share extension only in a checker build). The release workflow fails if `Widgets.appex` is missing from the archive or lacks the App Group
 - iOS sharing stays off. In a future enabled build the share extension saves what was shared, shows
   "Tap Done, then open KeepWise." and never opens the app itself (Apple supports opening the app only from Today
   and iMessage extensions; review finding J01-13). The person taps Done and opens KeepWise; check pickup on cold
@@ -71,11 +72,13 @@ The listing text, privacy answers and reviewer notes for version 1 are in `SUBMI
   blackmail and self-harm, so expect "infrequent mature or suggestive themes", which Apple currently rates **9+**
   (review finding J01-5; Apple 2.3.6).
 - Privacy labels (iOS) and Data safety (Play): use the recommended answers in
-  [STORE-PACK-V1.md section 4](STORE-PACK-V1.md#4-privacy-answers-pre-filled-provisional), which cover the
-  website inside the app, including household sharing. No tracking, no ads or analytics SDKs.
+  "January launch answers" in [STORE-PACK-V1.md section 4](STORE-PACK-V1.md#4-privacy-answers-full-launch-inventory-provisional), which cover the
+  website inside the app with household sharing and the checker off (roll-112 Q02 J01-2, Q03 J01-1). No tracking, no
+  ads or analytics SDKs.
 - **Privacy manifests (NOT YET ATTESTED).** `mobile/ios/App/App/PrivacyInfo.xcprivacy` and
-  `CheckThis/PrivacyInfo.xcprivacy` declare the seven collected data types from STORE-PACK-V1 section 4 (email
-  address, user ID, device ID, purchase history, other user content, other usage data, other data types), each
+  `CheckThis/PrivacyInfo.xcprivacy` declare seven collected data types from STORE-PACK-V1 section 4 (the app: email
+  address, user ID, device ID, purchase history, product interaction, other usage data, other data types; the share
+  extension, which ships only with the checker, has other user content in place of product interaction), each
   linked to the person, not used for tracking, purpose App Functionality. Ben attests them only after his provider
   checks; until this line says "attested on <date>", they are provisional and App Store Connect must not be filled
   from them. Required-reason APIs: UserDefaults CA92.1 for the app's own settings and 1C8F.1 wherever the App Group is read or written (the app and the widget extension; roll-92 Q03 J01-4), file timestamps C617.1, system boot time 35F9.1 (share deadlines and the
@@ -142,6 +145,12 @@ subscription, so "no sales offers" is no longer true there. Use the Apple and Go
 
 ## Checks before each submission
 
+- [ ] **Offline emergency page rebuilt — submission blocker (roll-112 Q05 J01-10, J01-11).** Today's
+      `mobile/www/emergency.html` is the old page and still has both faults Astra found. The rebuilt page is
+      `mobile/held/emergency.html`. Before the store build: the five help switches in `lib/safety` (HOLDS in
+      `scripts/build-offline-emergency.mjs`) come off together, `node scripts/build-offline-emergency.mjs` rewrites
+      `mobile/www/emergency.html`, and the apps are rebuilt from that. Both release jobs fail until the page is the
+      rebuilt one. Store checks read `mobile/held/emergency.html` until then.
 - [ ] **HOLD CLM-8502 (release blocker):** the Shout line on the bundled emergency page (`mobile/www/emergency.html`,
       "Your child is distressed, or at risk of self-harm") changed its link in 16a7a8645 (a blank text to 85258, the
       visible words unchanged), so its approval lapsed and CLM-8502 is `pending-ben`. Ben must re-approve it himself
@@ -153,10 +162,12 @@ subscription, so "no sales offers" is no longer true there. Use the Apple and Go
       `pending-ben`. Ben approves each one himself before any store build ships them; only Ben runs
       `node scripts/approved-wording.mjs`. `mobile/tests/ios-permission-holds.test.mjs` keeps this line here while
       any of them is pending, and names a new usage string that has no claim in the register.
-- [ ] **HOLD "offers deletion now" (CLM-400-120, CLM-400-121, CLM-400-123):** Apple's reviewer note
-      (STORE-PACK-V1.md section 3) says the deletion page "offers deletion now or at the end of the paid period".
-      That is true only once the delete-now wording (CLM-400-120, 121 and 123, all `pending-ben`) is approved and
-      live. Until then, cut that sentence from the note or hold the submission.
+- [ ] **HOLD "offers deletion now" (CLM-400-120, CLM-400-121, CLM-400-123) — submission blocker:** Apple requires
+      an option to delete the account immediately beside any scheduled deletion (roll-112 Q01 J01-4, Q03 J01-10). The
+      delete-now wording (CLM-400-120, 121 and 123, all `pending-ben`) and the Apple retention line must be approved
+      and live, and the email-only rollback (`KEEPWISE_DELETION_ROLLBACK`) off. Don't cut the sentence: hold the
+      submission until STORE-PACK-V1.md section 6 step 10 passes for a free account, a web member and an Apple
+      sandbox member.
 - [ ] For the OFF release, confirm there is no share entry on either platform, no Android SEND alias, no
       `CheckThis.appex` or wake-up scheme in the iOS archive, and no checker prompt on the home screen.
       Check the app privacy manifest. Keep share-to-check out of the listing.
@@ -221,7 +232,7 @@ Before store submission (with or without the checker):
 - [ ] Every buy element on the site carries `data-kw-buy` (walk the app signed out and signed in: no £, no buy button).
       iPhone only: Apple's own purchase screen, "Membership in the KeepWise app", shows prices and Subscribe on purpose
       (roll-106 Q09 J01-5); it must be the only place. Android: none anywhere.
-- [ ] Reminder fires (set the phone clock forward) and opens the household plan
+- [ ] Reminder fires (set the phone clock forward) and its tap opens the bundled family check-in (`check-in.html`), not the plan; plan reminders are not in the launch build (roll-112 Q02 J01-12)
 - [ ] Airplane mode: home and emergency pages work, links say "You're offline"
 - [ ] `npm test` green; offline page matches `app/emergency/page.tsx`
 - [ ] Native unit tests green in CI (Android JUnit + Robolectric, iPhone AppTests)
@@ -234,10 +245,19 @@ Found in the iOS simulator pass (iOS 26.5). Each needs a fix or a decision befor
 - [x] **Widgets claimed but not built on iPhone.** Retired (roll-92 Q03 J01-10): the iPhone widgets (N5, extension
       `uk.keepwise.app.Widgets`) are built. The widget lines stay in the listing and reviewer note only once
       STORE-PACK-V1.md section 6 step 9 passes on the signed iPhone and iPad build.
-- [ ] **Largest text size breaks the layout.** At the largest accessibility text size words break mid-word
+- [x] **Largest text size breaks the layout.** Fixed in the app's styles (commits a062a173's rules, then d305f61f8,
+      7d90e99fb and 4d8c1ffaa: whole words, the tab bar at the page end at Accessibility sizes, 999 on its own line,
+      the routes' titles fitting the narrowest iPad windows). Still to see on the signed build (roll-112 Q02 J01-3):
+      AX1, AX5 and the largest standard size on iPhone and iPad, with VoiceOver on Home and Who to contact; that is
+      section 6 step 11 and a submission blocker. Earlier note: At the largest accessibility text size words break mid-word
       ("KeepWis/e", tab labels "Hom/e"), the floating tab bar covers content and the "999" badge on Who to contact
       stacks as 9/9/9. At the largest standard size, the "Show" button breaks as "Sho/w". A CSS fix exists on
       another branch (a062a173); re-run the check at AX1 and AX5 once it is merged.
-- [ ] **Nothing is shown when the site can't be reached.** With the phone online but keepwise.uk unreachable,
+- [ ] **Nothing is shown when the site can't be reached — submission blocker (roll-112 Q02 J01-4, Q03 J01-12).**
+      N6 is built: both apps return to Home with `#site-unreachable` on a failed main-frame load or no first paint in
+      8 seconds. The note shows only once its line, CLM-418-001, passes (Astra's check is enough for this ordinary
+      line), then `SITE_UNREACHABLE_APPROVED` in `mobile/www/app.js` is set true. iPhone: the 8-second timer must
+      also cover a page that starts arriving and then stalls (the Mac job after roll-112). Test DNS failure, a stalled
+      response, a 5xx and recovery after reconnecting on both apps. Earlier note: With the phone online but keepwise.uk unreachable,
       tapping Learn (or another website tab) does nothing: no page and no note. The offline note covers only "no
       connection". Planned as N6 (show the bundled note on a failed main-frame load or no first paint in 8 s).

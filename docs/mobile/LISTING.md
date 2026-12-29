@@ -84,7 +84,7 @@ then the App Store copy leaves the HOME SCREEN WIDGETS section out (it is marked
 > Step-by-step guides for phones, apps, games and AI, and a family course to work through together. Some guides are free. The full guide library and member course lessons need a paid membership.
 >
 > YOUR HOUSEHOLD PLAN
-> Sign in to see your family's plan and check-ins. With the lock on, a plan you've opened on this device can be read without a connection: for up to seven days if you chose to stay signed in on this device, or for an hour after signing in if you didn't.
+> Sign in with an active membership to see your family's plan and check-ins. With the lock on, a plan you've opened on this device can be read without a connection: for up to seven days if you chose to stay signed in on this device, or for an hour after signing in if you didn't.
 >
 > QUIET CHECK-IN REMINDERS
 > Choose a reminder for a ten-minute family check-in every month or every three months. It's set on this device.
@@ -97,12 +97,14 @@ Google Play). Until then, delete it, as the note at the top of this file says.*
 > Add a widget to open Who to contact or go to your family code word card.
 >
 > MEMBERSHIP
-> KeepWise is free to download. The code word card, check-in reminders and some guides work without a membership. The full guide library and member course lessons need an active paid membership. You can subscribe in the app through Apple. Subscriptions renew automatically, and you keep paying, until you cancel. You can cancel at any time in your Apple Account settings, with no notice period. To avoid the next payment, it’s best to cancel at least 24 hours before the renewal date, because Apple may take the payment up to 24 hours early. Cancelling later doesn’t take away your legal rights. If you already have a membership, sign in to use it.
+> KeepWise is free to download. Who to contact, the code word card, check-in reminders and some guides work without signing in. The full guide library, member course lessons and your household plan need an active paid membership. You can subscribe in the app through Apple. Subscriptions renew automatically, and you keep paying, until you cancel. You can cancel at any time in your Apple Account settings, with no notice period. To avoid the next payment, it’s best to cancel at least 24 hours before the renewal date, because Apple may take the payment up to 24 hours early. Cancelling later doesn’t take away your legal rights. If you already have a membership, sign in to use it.
 >
 > PRIVATE BY DESIGN
 > No ads, and no tracking across other companies' apps or websites.
 >
 > Terms of Use: https://keepwise.uk/terms. Privacy notice: https://keepwise.uk/privacy.
+>
+> Apple's standard licence agreement (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/.
 >
 > KeepWise doesn't handle emergencies. If someone is in immediate danger, call 999.
 
@@ -120,7 +122,10 @@ purchase journey is tested (Q06 J01-2; STORE-PACK-V1.md section 5, steps 5 and 8
 - **Short description (80 max):** A code word card, check-in reminders, step-by-step guides and a family course.
 - **Full description:** the App Store description above, with these two changes:
   1. In A FAMILY CODE WORD, the last sentence reads: "You can keep your code word card and saved plan behind your fingerprint, face or screen lock, where your phone supports it."
-  2. The MEMBERSHIP section reads: "KeepWise is free to download. The code word card, check-in reminders and some guides work without a membership. If you already have a KeepWise membership, sign in to use it. Memberships can't be bought in this app."
+  2. The MEMBERSHIP section reads: "KeepWise is free to download. Who to contact, the code word card, check-in reminders and some guides work without signing in. The full guide library, member course lessons and your household plan need an active paid membership. If you already have a KeepWise membership, sign in to use it. Memberships can't be bought in this app."
+  3. Apple's licence agreement line is left out (Android has none), and after the 999 line comes this line (roll-112
+     Q03 J01-4, Google's government-information rule; CLM-9323, pending Ben + Astra):
+     > KeepWise is independent and doesn't represent the government, the police or the NHS. The UK contact details in the app come from each service's own official website.
 - **Data safety:** STORE-PACK-V1.md section 4, the full-launch inventory. There is no short answer: the website
   inside the app is part of the app for both stores, so sign-in, payment records and security records
   all count. Household sharing is off at launch (Ben, 29 Dec): leave out the lines only sharing collects (Q06 J01-10).
@@ -142,6 +147,8 @@ purchase journey is tested (Q06 J01-2; STORE-PACK-V1.md section 5, steps 5 and 8
 | CLM-9308 | MEMBERSHIP, Google Play version (new) |
 | CLM-9309 | PRIVATE BY DESIGN (replaces CLM-5412; drops "no third-party analytics" until the archive and network check in STORE-PACK-V1.md section 4 shows it) |
 | CLM-9310 | Terms of Use and privacy links line (new; Apple subscription metadata) |
+| CLM-9324 | Apple's standard licence agreement (EULA) link, App Store only (roll-112 Q01 J01-2; only with Apple's standard EULA) |
+| CLM-9323 | Google Play only: KeepWise is independent of the government, police and NHS, and where its contact details come from (roll-112 Q03 J01-4) |
 | CLM-9311 | Google Play short description (replaces CLM-5403) |
 | CLM-9312 to CLM-9316 | Screenshot captions (see Screenshots) |
 | CLM-9317, CLM-9318 | Apple and Google reviewer notes (STORE-PACK-V1.md section 3; replace CLM-5413) |
@@ -180,7 +187,9 @@ each, with Astra's proposed wording beside it.
 7. **Reviewer-note statement (CLM-9317, STORE-PACK-V1.md section 3):** "Who to contact opens from the home screen
    without signing in and is bundled in the app. Please don't place real calls or texts." It is a statement about
    emergency help, so Ben approves it with the other emergency lines; it stays in the note only as he approves it.
-   The Play note's "Who to contact never needs unlocking and works without a connection" line is the same kind.
+   The Play note's "Who to contact is bundled in the app and can be read without KeepWise sign-in or an internet
+   connection. Calls, texts and websites need a suitable connection and device." line is the same kind (roll-112
+   Q03 J01-9: the older "never needs unlocking" wording is withdrawn).
 
 ## Superseded version 2 text (21 Dec 2026): a record only, do not paste
 
@@ -255,11 +264,11 @@ planning only. Final store images come from the signed release builds on real de
 | # | Screen | Caption (pending Ben + Astra unless marked) |
 | --- | --- | --- |
 | 1 | Home | CLM-9312: "Your family's plan, in one place" |
-| 2 | Who to contact, top of the page, with no call or text started | CLM-168 (approved, unchanged): "Read UK contact numbers offline. Calls, texts and websites need service." Held for Ben with the emergency wording above |
+| 2 | Who to contact, top of the page, with no call or text started, cropped from the 999 band to the line under the heading, above the first card, so no card title shows (Apple 2.3.8; roll-112 Q05 J01-12) | CLM-168 (approved, unchanged): "Read UK contact numbers offline. Calls, texts and websites need service." Held for Ben with the emergency wording above |
 | 3 | Family code word, locked or with the word hidden | CLM-9313: "A code word card on when to call back" |
 | 4 | Guides | CLM-9314: "Step-by-step guides for phones, apps, games and AI" |
 | 5 | A course session | CLM-9315: "A family course to work through together". If the session shown needs a membership, add the line "Member lesson: needs a paid membership." |
-| 6 | iPhone and iPad: the Apple purchase screen (`/app/membership`), showing Apple's price, period, renewal terms and the Terms and privacy links. Android: the reminder screen with a reminder really scheduled on that phone | iPhone and iPad: CLM-9316: "Membership through Apple" with "Renews automatically unless cancelled. Manage it in your Apple Account settings." Android: CLM-167 (approved, unchanged): "Family check-in reminders" |
+| 6 | Every device: the reminder screen with a reminder really scheduled on that phone. No public screenshot shows a price (Apple 2.3.7, "screenshots... should not include prices"; roll-112 Q05 J01-1). The Apple purchase screen goes only in each subscription's private review screenshot | CLM-167 (approved, unchanged): "Family check-in reminders". CLM-9316 ("Membership through Apple") is no longer a public caption |
 
 Rules for every image (Apple 2.3.3, 2.3.8, 2.3.9):
 
@@ -270,7 +279,7 @@ Rules for every image (Apple 2.3.3, 2.3.8, 2.3.9):
 - No share-to-check (checker) screens unless the checker ships in the release (STORE-PACK-V1.md section 1).
 - No household sharing: no screen, caption or description line shows or mentions sharing a plan with another adult,
   inviting, asking to join or approving (sharing is off at launch, Ben 29 Dec).
-- Android: no prices, no buy buttons, nothing that leads to buying elsewhere.
+- No prices on any device (Apple 2.3.7); Android also no buy buttons and nothing that leads to buying elsewhere.
 - Suitable for a general audience: crop out any guide or emergency text that describes abuse in detail.
 - App Store Connect also needs one **review screenshot of the purchase screen for each subscription** (this goes with
   the subscription, not in the public listing).

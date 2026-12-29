@@ -64,10 +64,11 @@
 				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
 			</array>
 		</dict>
-		<!-- User content: Other user content -->
+		<!-- Usage data: Product interaction (sign-ins, account and email-choice changes). roll-112 Q04 J01-2/3: with
+		     household sharing off at launch no user content leaves the device, so Other user content is not declared. -->
 		<dict>
 			<key>NSPrivacyCollectedDataType</key>
-			<string>NSPrivacyCollectedDataTypeOtherUserContent</string>
+			<string>NSPrivacyCollectedDataTypeProductInteraction</string>
 			<key>NSPrivacyCollectedDataTypeLinked</key>
 			<true/>
 			<key>NSPrivacyCollectedDataTypeTracking</key>

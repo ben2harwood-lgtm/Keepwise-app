@@ -44,7 +44,12 @@ describe("store listing drafts (version 3)", () => {
     const appleLock = body.match(/On iPhone and iPad you can keep[^\n]*/)![0];
     const withoutMembership = body.replace(/MEMBERSHIP\n[^\n]*\n/, "");
     expect(withoutMembership).not.toBe(body);
-    const playDescription = withoutMembership.replace(appleLock, lock).replace(/(PRIVATE BY DESIGN)/, `MEMBERSHIP\n${membership}\n\n$1`);
+    // roll-112: Apple's licence agreement line (CLM-9324) is App Store only; Play adds the independence line (CLM-9323).
+    const eula = body.match(/Apple's standard licence agreement \(EULA\)[^\n]*\n?/)![0];
+    const independent = play.match(/^ {5}> (KeepWise is independent[^\n]*)$/m)![1];
+    const playDescription = withoutMembership.replace(eula, "").replace(appleLock, lock)
+      .replace(/(PRIVATE BY DESIGN)/, `MEMBERSHIP\n${membership}\n\n$1`) + "\n" + independent;
+    expect(playDescription).toContain("doesn't represent the government, the police or the NHS");
     expect(playDescription).toContain("Memberships can't be bought in this app.");
     const rest = [playDescription.replace("Memberships can't be bought in this app.", ""), field("Short description")].join("\n");
     expect(rest).not.toMatch(/\bbuy|bought|subscri|purchase|upgrade|apple|iphone|ipad|face id|touch id|£|\$|€|\bprice|pricing|checkout|free trial/i);

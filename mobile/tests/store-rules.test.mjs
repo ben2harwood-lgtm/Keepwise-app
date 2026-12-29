@@ -64,8 +64,10 @@ test("App and CheckThis declare their required reasons and the not-yet-attested 
     assert.match(manifest, /NOT YET ATTESTED[\s\S]*?<key>NSPrivacyCollectedDataTypes<\/key>/);
     const collected = manifest.split("<key>NSPrivacyCollectedDataTypes</key>")[1].split("<key>NSPrivacyAccessedAPITypes</key>")[0];
     const entries = collected.split("<dict>").slice(1);
+    // roll-112 Q04 J01-2/3: the launch app (household sharing off) sends no user content, and declares Product
+    // interaction. CheckThis ships only with the checker, which sends what was shared.
     assert.deepEqual(entries.map(e => e.match(/<string>NSPrivacyCollectedDataType(\w+)<\/string>/)[1]),
-      ["EmailAddress", "UserID", "DeviceID", "PurchaseHistory", "OtherUserContent", "OtherUsageData", "OtherDataTypes"]);
+      ["EmailAddress", "UserID", "DeviceID", "PurchaseHistory", target === "App" ? "ProductInteraction" : "OtherUserContent", "OtherUsageData", "OtherDataTypes"]);
     for (const entry of entries) {
       assert.match(entry, /<key>NSPrivacyCollectedDataTypeLinked<\/key>\s*<true\/>/);
       assert.match(entry, /<key>NSPrivacyCollectedDataTypeTracking<\/key>\s*<false\/>/);

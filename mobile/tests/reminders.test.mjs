@@ -464,11 +464,12 @@ test("J01-8: a reminder channel switched off in Android settings never reports r
     await settle();
     app.events.visibilitychange();
     await settle();
-    // The choice and the reminders are kept, but no count and no "scheduled" line; no new wording either.
+    // The choice and the reminders are kept, but no count and no "scheduled" line. roll-112 Q02 J01-13: the approved
+    // "Notifications are off" line says why, so the status is never silent.
     assert.equal(app.saved(), "monthly");
     assert.equal(app.ours().length, 12);
     assert.equal(app.elements["ring-count"].textContent, "");
-    assert.equal(app.status(), "");
+    assert.match(app.status(), /^Notifications are off for KeepWise\./);
   }
   const on = home("monthly", { listChannels: async () => ({ channels: [{ id: "default", importance: 3 }] }) });
   on.context.Capacitor.getPlatform = () => "android";
@@ -596,5 +597,5 @@ test("Q03 J01-4: no choice stored anywhere is unknown, not Off: scheduled remind
 test("roll-86 Q03 J01-8: a schedule found without a saved choice is reported as set only with permission and the channel on", () => {
   const app = read("www/app.js");
   const body = app.slice(app.indexOf("async function unknownChoice"), app.indexOf("async function update("));
-  assert.match(body, /if \(!exactly\(list, found, tok\)\) continue;[\s\S]*const permission = await notes\.checkPermissions\(\)\.catch\(\(\) => null\);\s*if \(permission\?\.display !== "granted"\) return \[value, denied, false\];\s*if \(await channelBlocked\(\)\) return \[value, "", false\];\s*return \[value, describe\(value, list\.length\), true\];/);
+  assert.match(body, /if \(!exactly\(list, found, tok\)\) continue;[\s\S]*const permission = await notes\.checkPermissions\(\)\.catch\(\(\) => null\);\s*if \(permission\?\.display !== "granted"\) return \[value, denied, false\];\s*if \(await channelBlocked\(\)\) return \[value, denied, false\];\s*return \[value, describe\(value, list\.length\), true\];/);
 });

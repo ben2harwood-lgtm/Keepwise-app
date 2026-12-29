@@ -236,7 +236,8 @@ When the site can't be reached (N6, PR 418). Accepted for the first version:
 cd mobile
 npm ci
 npm test                         # store rules, share link, reminders, offline page vs app/emergency
-node scripts/configure.mjs       # store builds: https://keepwise.uk (default)
+node scripts/configure.mjs --launch   # the January store build: accounts, offline plan, Apple purchases on; checker off; don't commit
+node scripts/configure.mjs       # the committed default: everything off
 node scripts/configure.mjs <the preview host's https address>   # test builds only; don't commit the result
 node scripts/configure.mjs --plan-offline   # A4: only once the site sets KEEPWISE_APP_OFFLINE=1; don't commit
 npx cap sync
