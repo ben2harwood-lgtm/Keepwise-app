@@ -483,15 +483,21 @@ const unmarked = (text) => decoded(String(text).replace(/&(\w+);/g, (all, name) 
  * reached by too many spellings of such a link to compare them (roll-98, 103 and 104), and no page needs one. If one ever does, a person
  * decides that here first.
  */
-const APPS = /(?<![\w-])(?:(?:tg|telegram|whatsapp|signal|sgnl|viber|skype|line|discord|facetime|facetime-audio|imessage|fb-messenger|callto|intent|javascript|data|vbscript|file):(?=[^\s:])|(?:t|telegram|wa|m|ig|signal|line|kik|viber)\.me(?![\w.-])|telegram\.dog(?![\w.-])|(?:signal\.group|discord\.gg|(?:api|web|chat|call)\.whatsapp\.com|whatsapp\.com\/(?:send|channel)|messenger\.com\/t|discord\.com\/invite|join\.skype\.com|snapchat\.com\/add)(?![\w-]))/i;
+const APPS = /(?<![\w-])(?:(?:tg|telegram|whatsapp|signal|sgnl|viber|skype|line|discord|facetime|facetime-audio|imessage|fb-messenger|callto|intent|javascript|data|vbscript|file):(?=[^\s:])|(?:t|telegram|wa|m|ig|signal|line|kik|viber)\.me(?![\w.-])|telegram\.dog(?![\w.-])|(?:signal\.group|discord\.gg|(?:api|web|chat|call)\.whatsapp\.com|whatsapp\.com\/(?:send|channel)|messenger\.com\/t|teams\.(?:microsoft|live|cloud\.microsoft)(?:\.com)?\/l\/chat|discord\.com\/invite|join\.skype\.com|snapchat\.com\/add)(?![\w-]))/i;
+const ALLOWED = /^(?:tel|sms|mailto|https)$/i;
 const LINKS = /(?:\]\(\s*<?|\]:\s*<?|\bhref\s*=\s*\{?\s*["'`]?\s*|<)([a-z][a-z\d+.-]*):(?=\S)/gi;
 function foreign(claim) {
+  // An address kept as a value of its own, such as { "href": "http://…" }, is one too (roll-105 J01-2).
+  for (const one of claimText(claim).flatMap(strings)) {
+    const scheme = /^\s*([a-z][a-z\d+.-]*):\S+\s*$/i.exec(unmarked(one))?.[1];
+    if (scheme && !ALLOWED.test(scheme)) return scheme;
+  }
   for (const one of says(claim)) {
     const text = unmarked(one);
     let open = text;
     // An address can be written in codes, more than once over.
     for (let i = 0; i < 3; i += 1) open = open.replace(/%[\da-f]{2}/gi, (code) => { const n = parseInt(code.slice(1), 16); return n > 31 && n < 127 ? String.fromCharCode(n) : code; });
-    const bad = APPS.exec(text)?.[0] ?? APPS.exec(open)?.[0] ?? [...open.matchAll(LINKS)].find(([, scheme]) => !/^(?:tel|sms|mailto|https)$/i.test(scheme))?.[1];
+    const bad = APPS.exec(text)?.[0] ?? APPS.exec(open)?.[0] ?? [...open.matchAll(LINKS)].find(([, scheme]) => !ALLOWED.test(scheme))?.[1];
     if (bad) return bad;
   }
   return null;

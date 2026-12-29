@@ -985,9 +985,11 @@ describe("Astra's roll-64 cases", () => {
 
 it("takes no link into a messaging app, however it is written, and no address but a number, a text, an email or an https page (roll-104 J01-2)", () => {
   for (const wording of ["[Message us](https://t.me/+447700900001)", "[Chat](tg://resolve?text=Case%20%2312&phone=447700900001)", "[Chat](https://telegram.dog/+447700900001)", "[Chat](https://help.t.me)", "[Chat](https://telegram.me/helpers)", "[Chat](HTTPS://WA.ME/447700900001)", "[Chat][c]\n\n[c]: https://api.whatsapp.com/send?phone=1",
-    "[Chat](https://t%2Eme/helpers)", "[Chat](tg&colon;//resolve?domain=a)", "[Chat](//t.me/helpers)", "[Chat](https://signal.me/#p/+447700900001)", "[Chat](https://discord.gg/abc)", "[Go](javascript:alert)", "<a href='weird-app:open'>Go</a>", "[Go](http://example.com/a)", "Chat at wa.me/447700900001."]) {
+    "[Chat](https://t%2Eme/helpers)", "[Chat](tg&colon;//resolve?domain=a)", "[Chat](//t.me/helpers)", "[Chat](https://signal.me/#p/+447700900001)", "[Chat](https://discord.gg/abc)", "[Go](javascript:alert)", "<a href='weird-app:open'>Go</a>", "[Go](http://example.com/a)", "Chat at wa.me/447700900001.", "[Ask](https://teams.microsoft.com/l/chat/0/0?users=help@example.org&message=Hello)", "[Ask](https://teams.live.com/l/chat/0/0?users=a@b.example)", "http://example.org/help"]) {
     for (const approvedBy of ["Ben", "Astra"]) expect(passes({ wording, approvedBy }), `${approvedBy} ${wording}`).toContain("a link this check doesn't take");
   }
+  for (const href of ["http://example.org/help", "weird-app:open", "tg://resolve?domain=a"]) expect(passes({ copy: [{ label: "Help", href }], approvedBy: "Ben" }), href).toContain("a link this check doesn't take");
+  for (const href of ["https://example.org/help", "tel:1111", "/emergency"]) expect(passes({ copy: [{ label: "Help", href }], approvedBy: "Ben" }), href).not.toContain("a link this check doesn't take");
   for (const wording of ["Minimum ages. WhatsApp: 13. Signal: 13.", "Open Settings in Telegram.", "Read [their page](https://faq.whatsapp.com/123).", "Read [their page](https://telegram.org/faq)."]) expect(passes({ wording, approvedBy: "Ben" }), wording).not.toContain("a link this check doesn't take");
 });
 
