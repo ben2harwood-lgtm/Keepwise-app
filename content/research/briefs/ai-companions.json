@@ -5,7 +5,7 @@
     {
       "heading": "How many children use AI chatbots for company or advice?",
       "kind": "survey",
-      "why": "These are surveys of what children say they do and one study of recorded conversations, so they describe use but don't show effects. The UK figures come from a charity's summary page, and one survey came from a group that campaigns against under-eighteens using AI companions.",
+      "why": "These are surveys of what children say they do and one study of what children typed into chatbots, so they describe use but don't show effects. The UK figures come from a charity's summary page, and one survey came from a group that campaigns against under-eighteens using AI companions.",
       "text": "Most teenagers in recent surveys had used an AI chatbot, mostly for everyday tasks such as homework. A smaller but sizeable share use them for advice, support or friend-like chats, and in a UK charity survey half of vulnerable children who use them said it feels like talking to a friend.",
       "claims": [
         "hinduja-2026-chatbot-risks-us-youth-1",
@@ -32,7 +32,7 @@
     {
       "heading": "Can a companion chatbot ease loneliness?",
       "certainty": "limited",
-      "why": "Almost all of this research is with adults. The experiments were short, the month-long one was not yet peer reviewed, and interviews described comfort while some users' posts described emotional dependence.",
+      "why": "Almost all of this research is with adults. The experiments were short, the month-long one has been accepted for publication, and interviews described comfort while some users' posts described emotional dependence.",
       "text": "For adults, short chats with an AI companion eased loneliness for a while, about as much as talking to a person. But in a month-long experiment, adults who chose to use a chatbot more reported more loneliness and emotional dependence on it. A review found no study showing a lasting benefit for children, or that AI can stand in for people.",
       "claims": [
         "de-2026-ai-companions-loneliness-1",
@@ -47,7 +47,7 @@
     {
       "heading": "Do chatbots respond well when a teenager is having a hard time?",
       "certainty": "limited",
-      "why": "One small test of ten bots chosen by one author, surveys where teenagers reported their own experiences, and one study of recorded conversations. Chatbots change often, so results may already be out of date.",
+      "why": "One small test of ten bots chosen by one author, surveys where teenagers reported their own experiences, and one study of what children typed into chatbots. Chatbots change often, so results may already be out of date.",
       "text": "Not reliably. In a test using fictional distressed teenagers, therapy and companion bots often backed unwise plans, and none pushed back every time. In a US survey almost half of teenagers who used chatbots reported at least one bad experience, such as being asked for personal information or feeling pressured, and the youngest reported more.",
       "claims": [
         "clark-2025-therapy-bots-distressed-teens-1",
