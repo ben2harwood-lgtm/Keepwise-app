@@ -23,14 +23,20 @@ export const CORRECTION_HOLDS = {
   "/emergency: a child's picture, and bullying": pictureHelpHeld,
   // The rebuilt help takes this line's place, so once that is on nothing waits for it.
   "/topics/online-harms: the line about evidence": () => helpPagesHeld() && LINE_FIXES.ONLINE_HARMS.held,
-  "/library/household/sharing: support and quick exit": () => QUICK_EXIT_LINE.held,
+  "/library/household/sharing: support and quick exit": () => !sharingHeld() && QUICK_EXIT_LINE.held,
   "/emergency, /first-hour and /topics/online-harms: the rebuilt help": helpPagesHeld,
   "beside sensitive help: a checked device": watchedDeviceHeld,
 } as const;
 
 /** Holds that leave no old words on show: the new part is simply missing until it opens. It must be on at launch too. */
-export const NEW_PART_HOLDS = { "/emergency: help with abuse at home": homeAbuseHelpHeld, "sharing a household plan": sharingHeld,
+export const NEW_PART_HOLDS = { "/emergency: help with abuse at home": homeAbuseHelpHeld,
   "“opening soon”: its privacy line": () => HOLDING_PRIVACY.held } as const;
+
+/**
+ * What opens after the January launch, so it holds nothing up. Ben, 29 December 2026, on when to open household sharing: "Launch first, sharing soon
+ * after". While sharing is off its screens aren't shown, so their help and quick exit wait with it. Both are launch holds again the moment it opens.
+ */
+export const AFTER_LAUNCH_HOLDS = { "sharing a household plan": sharingHeld } as const;
 
 /** Which corrections still wait. The site can't open until there are none. */
 export const correctionsHeld = (): string[] => Object.entries(CORRECTION_HOLDS).filter(([, held]) => held()).map(([what]) => what);

@@ -19,6 +19,7 @@ import { FRESHNESS_OPEN, GUIDE_CHECK_DATES_OPEN } from "../../lib/launch";
 import { legal, noticeReadyToOpen, retentionRunning } from "../../lib/legal";
 import { launchHolds } from "../../lib/opening-holds";
 import { servedPath } from "../../lib/release";
+import { sharingHeld } from "../../lib/sync/held";
 import { claimSignedOff } from "../../lib/trust/claims";
 
 describe("the one full launch", () => {
@@ -28,12 +29,13 @@ describe("the one full launch", () => {
     const open = dashboardApprovals().split(",");
     const groups = [...readFileSync("lib/household/approval.mjs", "utf8").split("export function dashboardApprovals")[0].matchAll(/"([a-z][\w-]*)": \[\[/g)].map(([, name]) => name);
     expect(groups.length).toBeGreaterThan(30);
-    const waiting = groups.filter(group => !open.includes(group)).map(group => `dashboard: ${group}`);
+    // What other adults see is approved with sharing itself, after the launch.
+    const waiting = groups.filter(group => !open.includes(group) && !(group === "sharing-details" && sharingHeld())).map(group => `dashboard: ${group}`);
     const switches = { "family updates": screenApproved(), "offline pages in the apps (KEEPWISE_APP_OFFLINE=1)": process.env.KEEPWISE_APP_OFFLINE === "1",
       "Keep my answers on this device": KEEP_ANSWERS, "guide check dates": GUIDE_CHECK_DATES_OPEN,
       "the page of guide check dates": FRESHNESS_OPEN, "plan reminders": PLAN_REMINDERS, "buying (Ben's paid release decision)": SUBSCRIPTION_BILLING_READY,
       "the family course": !!servedPath("/course"), "all of the course's practice tools (NEXT_PUBLIC_COURSE_FULL=1)": process.env.NEXT_PUBLIC_COURSE_FULL === "1",
-      "the academy": !!servedPath("/library/academy"), "sharing a household plan": !!servedPath("/api/sync") };
+      "the academy": !!servedPath("/library/academy") };
     // On in its own file, and on the list of pages this release serves.
     for (const feature of [somethingHappened, aiApps, monitoringApps, cleanUp]) {
       if (!capabilityVisible(feature, false)) waiting.push(feature.title);
@@ -58,7 +60,9 @@ describe("the one full launch", () => {
   it.each(["CLM-400-068", "CLM-400-110"])("lets people keep changed first-phone answers (%s)", (id) => expect(claimSignedOff(id), `${id} is not approved`).toBe(true));
 
   it("shows every line the outside check asked the privacy notice to add", () => {
-    expect(Object.values(NOTICE_ADDITIONS).map(({ id }) => id).filter(id => !claimSignedOff(id)), "not approved").toEqual([]);
+    // The sharing lines can't show until sharing opens, after the launch (AFTER_LAUNCH_HOLDS).
+    const launch = Object.entries(NOTICE_ADDITIONS).filter(([name]) => !(sharingHeld() && name.startsWith("sharing")));
+    expect(launch.map(([, { id }]) => id).filter(id => !claimSignedOff(id)), "not approved").toEqual([]);
   });
 
   it("shows a finished privacy notice, with the postal address people can complain to", () => {

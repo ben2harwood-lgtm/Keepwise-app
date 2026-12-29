@@ -78,12 +78,17 @@ describe("/emergency and /first-hour while the site is closed", () => {
 });
 
 describe("a page never opens with old words while its correction is off", () => {
-  it.each(["codeWordFixesHeld", "helpPageLinesHeld", "missingChildHelpHeld", "pictureHelpHeld", "helpPagesHeld", "watchedDeviceHeld", "QUICK_EXIT_LINE"])("keeps keepwise.uk closed while %s", async name => {
+  it("waits for the sharing page's quick exit only once sharing opens, because sharing comes after the launch (Ben, 29 Dec)", async () => {
+    expect((await load(["QUICK_EXIT_LINE"])).siteOpened("off")).toBe(true);
+    vi.doMock("../lib/sync/held", () => ({ sharingHeld: () => false }));
+    try { expect((await load(["QUICK_EXIT_LINE"])).siteOpened("off")).toBe(false); } finally { vi.doUnmock("../lib/sync/held"); }
+  });
+  it.each(["codeWordFixesHeld", "helpPageLinesHeld", "missingChildHelpHeld", "pictureHelpHeld", "helpPagesHeld", "watchedDeviceHeld"])("keeps keepwise.uk closed while %s", async name => {
     const site = await load([name]);
     expect(site.siteOpened("off")).toBe(false);
     expect(site.holdingAnswer("/", false, "keepwise.uk")).toBe("page");
     // Urgent help stays reachable behind the "opening soon" page, unless its own words are the ones waiting.
-    const waits = !["codeWordFixesHeld", "QUICK_EXIT_LINE"].includes(name);
+    const waits = name !== "codeWordFixesHeld";
     expect(site.holdingAnswer("/emergency", false, "keepwise.uk")).toBe(waits ? "page" : null);
   });
 
@@ -144,7 +149,7 @@ describe("a page never opens with old words while its correction is off", () => 
   it("sorts every hold, so a new one can't be forgotten", async () => {
     const files = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap(entry => entry.isDirectory() ? files(join(dir, entry.name)) : /\.(?:ts|tsx|mjs)$/.test(entry.name) ? [join(dir, entry.name)] : []);
     const found = files("lib").concat(files("features")).flatMap(file => [...readFileSync(file, "utf8").matchAll(/export const (\w+Held) = \(\): boolean =>/g)].map(match => match[1]));
-    const { NEW_PART_HOLDS } = await import("../lib/opening-holds");
-    expect(found.sort()).toEqual([...HOLDS.map(hold => hold.split(":")[1]), ...Object.values(NEW_PART_HOLDS).map(held => held.name).filter(name => name.endsWith("Held"))].sort());
+    const { NEW_PART_HOLDS, AFTER_LAUNCH_HOLDS } = await import("../lib/opening-holds");
+    expect(found.sort()).toEqual([...HOLDS.map(hold => hold.split(":")[1]), ...Object.values({ ...NEW_PART_HOLDS, ...AFTER_LAUNCH_HOLDS }).map(held => held.name).filter(name => name.endsWith("Held"))].sort());
   });
 });
