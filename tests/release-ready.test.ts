@@ -2,8 +2,11 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { forTheRealSite, launchChecked, leftOn, plainEnv, settingsCode } from "../scripts/release-ready.mjs";
+import ready from "../scripts/gate/vitest.ready";
+import { dashboardApprovals } from "../lib/household/approval.mjs";
+import { missingSettings } from "./gate/launch-settings";
 
 const saved = (text: string) => { const note = join(mkdtempSync(join(tmpdir(), "kw-ready-")), "note.json"); writeFileSync(note, text); return note; };
 const at = (note: string, commit = "abc", changes = "") => ({ note, commit: () => commit, changes: () => changes, settings: () => "s" });
@@ -42,7 +45,8 @@ describe("a build for keepwise.uk needs every launch check to have passed", () =
   });
   it("keeps the real settings away from the tests, which set their own", () => {
     expect(plainEnv({ PATH: "/bin", RETENTION_ERASE: "1", RETENTION_TIMER_SECRET: "x", SUPPORT_EMAIL: "a@b.example", SUPABASE_URL: "x", RESEND_API_KEY: "x", STRIPE_SECRET_KEY: "x",
-      APPLE_KEY: "x", APP_URL: "https://keepwise.uk", KEEPWISE_RELEASE: "r1", NEXT_PUBLIC_APP_URL: "x", PLUS_ON_SALE: "1" } as never)).toEqual({ PATH: "/bin" });
+      APPLE_KEY: "x", APP_URL: "https://keepwise.uk", KEEPWISE_RELEASE: "r1", NEXT_PUBLIC_APP_URL: "x", PLUS_ON_SALE: "1",
+      NOTICES_JOB_SECRET: "x", ERASURE_RECEIPT_SECRET: "x", BILLING_MODE: "live", PLAN_KEPT_SECRET: "x" } as never)).toEqual({ PATH: "/bin" });
   });
   it("knows the real address however it is written", () => {
     for (const address of ["https://keepwise.uk", "https://KEEPWISE.UK/", "https://www.keepwise.uk", "https://keepwise.uk.:443"]) {
@@ -64,5 +68,49 @@ describe("a build for keepwise.uk needs every launch check to have passed", () =
     // This copy can only have passed if someone ran the checks here on this very commit.
     if (!launchChecked("r1")) for (const name of ["APP_URL", "NEXT_PUBLIC_APP_URL"]) expect(run({ [name]: "https://keepwise.uk" })).toContain("hasn't passed every launch check");
     expect(execFileSync("git", ["check-ignore", ".release-ready.json"], { encoding: "utf8" }).trim()).toBe(".release-ready.json");
+  });
+});
+
+describe("the settings the full launch needs (Astra H09)", () => {
+  afterEach(() => vi.unstubAllEnvs());
+  const long = (mark: string) => mark.repeat(40);
+  const FULL: Record<string, string> = {
+    APP_URL: "https://keepwise.uk", NEXT_PUBLIC_APP_URL: "https://keepwise.uk", KEEPWISE_RELEASE: "r1", KEEPWISE_PREVIEW: "", KEEPWISE_STUDY: "", LAUNCH_ALL: "", KEEPWISE_APPLE_IAP: "",
+    SUPABASE_URL: "https://abcdefghijklmnopqrst.supabase.co", SUPABASE_ANON_KEY: "made-up-anon", NEXT_PUBLIC_SUPABASE_ANON_KEY: "", SUPABASE_SERVICE_ROLE_KEY: "made-up-service",
+    ERASURE_RECEIPT_SECRET: long("a"), RETENTION_TIMER_SECRET: long("b"), RETENTION_JOB_SECRET: long("c"),
+    NOTICES_SENDER: "resend", NOTICES_FROM: "KeepWise <hello@keepwise.uk>", NOTICES_REPLY_TO: "", RESEND_API_KEY: "re_madeup12345", RESEND_WEBHOOK_SECRET: `whsec_${long("A")}`,
+    NOTICES_TOKEN_SECRET: long("d"), NOTICES_JOB_SECRET: long("e"), PLAN_KEPT_SECRET: long("f"),
+    BILLING_MODE: "live", STRIPE_SECRET_KEY: ["sk", "live", "madeup"].join("_"), STRIPE_WEBHOOK_SECRET: `whsec_${long("B")}`,
+    STRIPE_PRICE_SYSTEM: "price_1", STRIPE_PRICE_MONTH: "price_2", STRIPE_PRICE_PLUS_YEAR: "price_3", STRIPE_PRICE_GIFT: "price_4",
+  };
+  const missing = (change: Record<string, string> = {}) => { for (const [name, value] of Object.entries({ ...FULL, ...change })) vi.stubEnv(name, value); return missingSettings(); };
+
+  it("is content with all of them", () => expect(missing()).toEqual([]));
+
+  it.each(["APP_URL", "NEXT_PUBLIC_APP_URL", "SUPABASE_URL", "SUPABASE_ANON_KEY", "SUPABASE_SERVICE_ROLE_KEY", "ERASURE_RECEIPT_SECRET", "NOTICES_SENDER", "NOTICES_FROM", "RESEND_API_KEY",
+    "RESEND_WEBHOOK_SECRET", "NOTICES_TOKEN_SECRET", "NOTICES_JOB_SECRET", "BILLING_MODE", "STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET", "STRIPE_PRICE_SYSTEM", "STRIPE_PRICE_MONTH"])("names %s when it is missing, and nothing else", (name) => {
+    expect(missing({ [name]: "" })).toEqual([name]);
+  });
+
+  it("names what is set but wrong, and never shows a value", () => {
+    for (const [name, value] of [["APP_URL", "https://www.keepwise.uk"], ["SUPABASE_URL", "http://localhost:54321"], ["ERASURE_RECEIPT_SECRET", "short"], ["ERASURE_RECEIPT_SECRET", FULL.SUPABASE_SERVICE_ROLE_KEY],
+      ["RETENTION_JOB_SECRET", FULL.RETENTION_TIMER_SECRET], ["BILLING_MODE", "test"], ["STRIPE_SECRET_KEY", ["sk", "test", "madeup"].join("_")], ["RESEND_API_KEY", "wrong"], ["STRIPE_PRICE_MONTH", "prod_1"]] as const) {
+      const list = missing({ [name]: value });
+      expect(list, name).toHaveLength(1);
+      expect(list[0], name).toContain(name);
+      expect(list[0], name).not.toContain(value);
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it("needs Apple's settings, for the real shop, once the iPhone app sells", () => {
+    const apple = { KEEPWISE_APPLE_IAP: "1", APPLE_IAP_ENVIRONMENT: "Production", APPLE_IAP_APP_ID: "123", APPLE_IAP_KEY_ID: "ABCDE12345", APPLE_IAP_ISSUER_ID: "00000000-0000-4000-8000-000000000000", APPLE_IAP_KEY: "made up PRIVATE KEY" };
+    expect(missing(apple)).toEqual([]);
+    expect(missing({ ...apple, APPLE_IAP_KEY: "" })).toEqual(["APPLE_IAP_KEY"]);
+    expect(missing({ ...apple, APPLE_IAP_ENVIRONMENT: "Sandbox" })).toEqual(["APPLE_IAP_ENVIRONMENT"]);
+  });
+
+  it("gives the launch check the signed groups, as the build has them, whatever the environment says", () => {
+    expect(ready.test?.env).toEqual({ KEEPWISE_DASHBOARD_COPY: dashboardApprovals() });
   });
 });

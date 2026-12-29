@@ -50,7 +50,7 @@ export function launchChecked(release, { note = NOTE, commit = () => git("rev-pa
 
 /** The tests set their own release, address and Worker settings, so the real ones must not reach them: deletion on, for one, fails the tests for deletion off. */
 export const plainEnv = (env = process.env) => Object.fromEntries(Object.entries(env)
-  .filter(([name]) => !/^(?:NEXT_PUBLIC_|KEEPWISE_|PRICING_|RETENTION_|SUPABASE_|RESEND_|STRIPE_|APPLE_|SUPPORT_)/.test(name) && !["PLUS_ON_SALE", "APP_URL"].includes(name)));
+  .filter(([name]) => !/^(?:NEXT_PUBLIC_|KEEPWISE_|PRICING_|RETENTION_|SUPABASE_|RESEND_|STRIPE_|APPLE_|SUPPORT_|NOTICES_|ERASURE_|BILLING_|PLAN_KEPT_)/.test(name) && !["PLUS_ON_SALE", "APP_URL"].includes(name)));
 
 function main() {
   rmSync(NOTE, { force: true });

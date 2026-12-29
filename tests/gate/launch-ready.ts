@@ -21,6 +21,7 @@ import { launchHolds } from "../../lib/opening-holds";
 import { servedPath } from "../../lib/release";
 import { sharingHeld } from "../../lib/sync/held";
 import { claimSignedOff } from "../../lib/trust/claims";
+import { missingSettings } from "./launch-settings";
 
 describe("the one full launch", () => {
   it("has every correction and every new piece of urgent help switched on", () => expect(launchHolds()).toEqual([]));
@@ -51,6 +52,8 @@ describe("the one full launch", () => {
     if (closed.length) waiting.push(`academy lessons: ${closed.length} of ${ACTIVITY_KEYS.length} closed`);
     expect([...waiting, ...Object.entries(switches).filter(([, on]) => !on).map(([name]) => name)]).toEqual([]);
   });
+
+  it("has the settings that sign-in, deleting an account, emails and buying need", () => expect(missingSettings(), "missing or wrong").toEqual([]));
 
   it("tells people about the cookie every sign-in sets", () => expect(claimSignedOff("CLM-400-114"), "CLM-400-114 is not approved").toBe(true));
 
