@@ -7,6 +7,8 @@ import { setImmediate as settle } from "node:timers/promises";
 import { createRequire } from "node:module";
 
 const read = file => readFileSync(new URL("../" + file, import.meta.url), "utf8");
+/** The page scripts/build-offline-emergency.mjs makes; in the apps only once the help switches come off. */
+const rebuilt = page => page.includes("scripts/build-offline-emergency.mjs");
 const java = name => read(`android/app/src/main/java/uk/keepwise/app/${name}.java`);
 const res = path => read(`android/app/src/main/res/${path}`);
 const logic = createRequire(import.meta.url)("../www/logic.js");
@@ -248,7 +250,10 @@ test("J01-1: Who to contact opens the bundled offline help page in its own scree
   const screen = java("EmergencyActivity");
   // The approved offline copy of the website's /emergency page, from the app's own files; no new wording.
   assert.match(screen, /PAGE = "https:\/\/" \+ HOST \+ "\/assets\/public\/emergency\.html"/);
-  assert.ok(read("www/emergency.html").includes("Who to contact <span>right now</span>"));
+  // The held page's heading until the help switches come off; then the rebuilt page, the same file as mobile/held.
+  const page = read("www/emergency.html");
+  if (rebuilt(page)) assert.equal(page, read("held/emergency.html"));
+  else assert.ok(page.includes("Who to contact <span>right now</span>"));
   assert.match(screen, /new WebViewAssetLoader\.AssetsPathHandler\(this\)/);
   assert.match(screen, /setJavaScriptEnabled\(false\)/);
   assert.match(screen, /setAllowFileAccess\(false\)/);
@@ -352,11 +357,14 @@ test("J01-1: with no working WebView, Who to contact shows the bundled page's ow
   assert.match(page, /aria-label="999 emergency services"/);
   // Same reading as EmergencyCalls: title, the 999 line, then each number once.
   const band = /<p class="band"><a [^>]*>([^<]+)<\/a><\/p>/;
-  assert.equal(band.exec(page)[1], "If a child is in immediate danger, call 999 now.");
+  assert.equal(band.exec(page)[1], rebuilt(page)
+    ? "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened."
+    : "If a child is in immediate danger, call 999 now.");
   assert.match(calls, /Pattern\.compile\("<p class=\\"band\\"><a \[\^>\]\*>\(\[\^<\]\+\)<\/a><\/p>"\)/);
   const labels = new Set([...page.replace(band, "").matchAll(/<a href="(?:tel|sms):[^"]+" aria-label="([^"]+)">/g)].map(m => m[1]));
   // 11 since the blackmail card gained the Revenge Porn Helpline (from main, merged with the Apple subscriptions).
-  assert.equal(labels.size, 11);
+  // The rebuilt page (off hold) names 20 services, each once.
+  assert.equal(labels.size, rebuilt(page) ? 20 : 11);
   assert.ok(labels.has("999 emergency services") && labels.has("116 123 Samaritans") && labels.has("0345 6000 459 Revenge Porn Helpline"));
   assert.match(read("android/app/src/main/AndroidManifest.xml"), /android:name="\.EmergencyActivity"[^>]*android:launchMode="singleTop"/);
 });

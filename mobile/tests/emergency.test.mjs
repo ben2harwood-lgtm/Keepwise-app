@@ -117,6 +117,9 @@ test("every bundled contact card has its exact wording in the claims register", 
   const entries = claims.filter(c => c.sources.includes("mobile/www/emergency.html") && c.status !== "withdrawn");
   const cards = [...shipped.matchAll(/<section class="card"[^>]*>([\s\S]*?)<\/section>/g)];
   assert.equal(cards.length, cardCount(shipped));
+  // Once off hold, the page in the apps is the rebuilt one, byte for byte: its words are the website's own registered
+  // lines, which tests/mobile/emergency-parity.test.ts and tests/safety/help-pages.test.tsx check line by line.
+  if (isRebuilt(shipped)) return assert.equal(shipped, read("../held/emergency.html"));
   for (const [, card] of cards) {
     assert.ok(entries.some(c => c.wording === card.trim()), card.trim().split("\n")[0]);
   }
@@ -124,7 +127,10 @@ test("every bundled contact card has its exact wording in the claims register", 
 
 // The same-day step and the eight disclosures are checked per page inside the loop above.
 test("Q03 J01-1: the Shout link opens a blank message to 85258, with the visible words unchanged", () => {
-  const shout = shipped.match(/<p>Shout \(24\/7 text\): <strong>text SHOUT to <a href="([^"]+)" aria-label="85258 Shout">85258<\/a><\/strong><\/p>/);
+  // The rebuilt page (off hold) prints the website's line without the bold.
+  const shout = isRebuilt(shipped)
+    ? shipped.match(/<p>Shout \(24\/7 text\): text SHOUT to <a href="([^"]+)" aria-label="85258 Shout">85258<\/a><\/p>/)
+    : shipped.match(/<p>Shout \(24\/7 text\): <strong>text SHOUT to <a href="([^"]+)" aria-label="85258 Shout">85258<\/a><\/strong><\/p>/);
   assert.ok(shout, "the Shout line keeps its exact words");
   assert.equal(shout[1], "sms:85258");
   for (const [, offline] of pages) assert.doesNotMatch(offline, /sms:[^"]*\?body=|sms:[^"]*&body=/);

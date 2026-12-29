@@ -15,11 +15,17 @@ test("the app shows no prices and no way to buy (App Store rule 3.1.1, UK steeri
   }
 });
 
+const PERSONAL_SAFETY = /\b(?:if|when|someone|someone else|only) safe\b|\bstay safe\b|\bsafe (?:people|phone)\b|\bit(?:'|&#x27;)s safe to tell\b|\bkeep both safe\b|\bbut safe for now\b/gi;
+
 test("copy avoids promises the content rules forbid", () => {
   for (const file of www) {
-    const text = read(`www/${file}`).replace(/<!--[\s\S]*?-->/g, "")
+    const raw = read(`www/${file}`);
+    const text = raw.replace(/<!--[\s\S]*?-->/g, "")
       // About the reader's own email address, not a promise about the app.
-      .replace("contact us from an email address that is safe for you to use", "").replace("We will agree a safe way to check that the account is yours", "");
+      .replace("contact us from an email address that is safe for you to use", "").replace("We will agree a safe way to check that the account is yours", "")
+      // The rebuilt emergency page (off hold) tells people how to keep themselves and others safe: these exact
+      // phrases are about the reader's safety, never a promise about the app. Every other "safe" still fails.
+      .replace(file === "emergency.html" && raw.includes("scripts/build-offline-emergency.mjs") ? PERSONAL_SAFETY : /$^/, "");
     assert.doesNotMatch(text, /\bsafe\b|\bprotected\b|guarantee|detects? (fakes|scams)/i, file);
   }
 });
