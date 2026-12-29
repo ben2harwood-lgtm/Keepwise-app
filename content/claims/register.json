@@ -16917,10 +16917,10 @@
         "App Store screenshot caption 6 (iPhone and iPad purchase screen)"
       ],
       "kind": "access",
-      "evidence": "docs/mobile/LISTING.md listing draft v3 (28 Dec 2026, after outside review Q06, findings J01-1 to J01-21; project file astra-batches/rolling/roll-46/Q06-fixes-final.md). Proof for each section is the real-device step in STORE-PACK-V1.md section 6 on the signed release build; not yet run. Proposed, pending Ben + Astra.",
+      "evidence": "Withdrawn 29 Dec 2026 (round 4, roll-118/119): no longer a public caption; screenshot 6 is the reminder screen (CLM-167) and the purchase screen goes only in the private review screenshots. docs/mobile/LISTING.md listing draft v3 (28 Dec 2026, after outside review Q06, findings J01-1 to J01-21; project file astra-batches/rolling/roll-46/Q06-fixes-final.md). Proof for each section is the real-device step in STORE-PACK-V1.md section 6 on the signed release build; not yet run. Proposed, pending Ben + Astra.",
       "scope": "Store listings and reviewer notes for app version 1 (one January release). Each version 3 section stays out until its STORE-PACK-V1.md section 6 step passes on that store's signed release build (LISTING.md table and version 3 rule).",
       "owner": "Team 13 Store apps",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The submitted build no longer has the feature described, device testing contradicts the wording, or the store text changes."
     },
     {

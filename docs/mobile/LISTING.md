@@ -150,7 +150,7 @@ purchase journey is tested (Q06 J01-2; STORE-PACK-V1.md section 5, steps 5 and 8
 | CLM-9324 | Apple's standard licence agreement (EULA) link, App Store only (roll-112 Q01 J01-2; only with Apple's standard EULA) |
 | CLM-9323 | Google Play only: KeepWise is independent of the government, police and NHS, and where its contact details come from (roll-112 Q03 J01-4) |
 | CLM-9311 | Google Play short description (replaces CLM-5403) |
-| CLM-9312 to CLM-9316 | Screenshot captions (see Screenshots) |
+| CLM-9312 to CLM-9315 | Screenshot captions (see Screenshots). CLM-9316 is withdrawn (29 Dec) |
 | CLM-9317, CLM-9318 | Apple and Google reviewer notes (STORE-PACK-V1.md section 3; replace CLM-5413) |
 | CLM-9319 | App Store subtitle (the home page's own line, unchanged) |
 | CLM-9320 | The 999 line (existing emergency wording, unchanged) |
@@ -268,7 +268,7 @@ planning only. Final store images come from the signed release builds on real de
 | 3 | Family code word, locked or with the word hidden | CLM-9313: "A code word card on when to call back" |
 | 4 | Guides | CLM-9314: "Step-by-step guides for phones, apps, games and AI" |
 | 5 | A course session | CLM-9315: "A family course to work through together". If the session shown needs a membership, add the line "Member lesson: needs a paid membership." |
-| 6 | Every device: the reminder screen with a reminder really scheduled on that phone. No public screenshot shows a price (Apple 2.3.7, "screenshots... should not include prices"; roll-112 Q05 J01-1). The Apple purchase screen goes only in each subscription's private review screenshot | CLM-167 (approved, unchanged): "Family check-in reminders". CLM-9316 ("Membership through Apple") is no longer a public caption |
+| 6 | Every device: the reminder screen with a reminder really scheduled on that phone. No public screenshot shows a price (Apple 2.3.7, "screenshots... should not include prices"; roll-112 Q05 J01-1). The Apple purchase screen goes only in each subscription's private review screenshot | CLM-167 (approved, unchanged): "Family check-in reminders". CLM-9316 ("Membership through Apple") is withdrawn and no longer a public caption |
 
 Rules for every image (Apple 2.3.3, 2.3.8, 2.3.9):
 
