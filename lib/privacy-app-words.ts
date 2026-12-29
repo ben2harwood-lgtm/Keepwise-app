@@ -145,12 +145,12 @@ export const NOTICE_ADDITIONS = {
   /** Kept in the database, so it isn't the count in working memory (lib/auth/attempts.ts, kwl_r113_signin.sql). */
   signInCounts: {
     id: "CLM-1227-079",
-    lines: ["To stop misuse of sign-in, we also count how often a code is tried and a sign-in email is asked for, by email address and by internet address. Our database keeps the counts under coded versions of these, not the addresses themselves. Each count lasts up to an hour. One total for the whole site, which isn’t linked to anyone, lasts up to a day. We remove finished counts the next time someone signs in or our regular clean-up runs. Our legal basis is our legitimate interest in keeping accounts secure."],
+    lines: ["To stop misuse of sign-in, we also count how often a code is tried and a sign-in email is asked for, by email address and by internet address. Our database keeps the counts under coded versions of these, not the addresses themselves. Each count lasts up to an hour. One total for the whole site, which isn’t linked to anyone, lasts up to a day. We remove old counts in batches, when someone signs in and in our regular clean-up. Our legal basis is our legitimate interest in keeping accounts secure."],
   },
   /** Support's pause on the clean-up (kwe_safety_holds in kwe_r113_fixes.sql). */
   safetyHold: {
     id: "CLM-1227-080",
-    lines: ["We can pause the automatic deletion of an account while we check who is asking us for something, or when emails to it may be read by someone they could put at risk. While it is paused we keep a case number, the account’s own reference and a date to look at it again. We remove these when the pause ends or the account is deleted. You can still delete your own account. Our legal basis is our legitimate interest in preventing harm and mistaken deletions."],
+    lines: ["We can pause the automatic deletion of an account while we check who is asking us for something, or when emails to it may be read by someone they could put at risk. While it is paused we keep a case number, the account’s own reference and a date to look at it again. We remove these when the pause ends, or in our regular clean-up once the account and any work linked to it are gone. You can still delete your own account. Our legal basis is our legitimate interest in preventing harm and mistaken deletions."],
   },
   /** kws_disputes in kws_r113_buying.sql, and recordDispute in lib/billing/subscription-events.ts. */
   disputes: {
@@ -160,7 +160,12 @@ export const NOTICE_ADDITIONS = {
   /** The place held at our end while Apple waits for approval (kwa_wait in kwa_r113_fixes.sql). The phone's own note is appleWaiting. */
   appleHold: {
     id: "CLM-1227-082",
-    lines: ["When you start a purchase in our iPhone app, we also keep the membership you chose, when you started, a random code for that purchase and a time limit of up to 26 hours with your account, so you don’t pay twice. We remove this when the purchase finishes or you cancel it. If neither happens, our regular clean-up removes it once the time has passed."],
+    lines: ["When you start a purchase in our iPhone app, we also keep the membership you chose, when you started, a random code for that purchase and a time limit, which is 26 hours from when we last heard that it was waiting, so you don’t pay twice. We remove this when the purchase finishes or you cancel it. If neither happens, our regular clean-up removes it once the time has passed."],
+  },
+  /** /terms while sharing is off, without naming a feature nobody can use yet (Astra roll-117 Q05 J01-7). Until it's approved, CLM-028 stays. */
+  termsHolder: {
+    id: "CLM-1227-083",
+    lines: ["Only the adult who holds the membership can sign in to the library using it. For a gift, that’s the adult who redeems the code. Other adults need their own access."],
   },
 } as const;
 

@@ -51,6 +51,15 @@ describe("lines the outside check asked the privacy notice to add", () => {
     expect(html.indexOf(NOTICE_ADDITIONS.sharingChild.lines[0])).toBeGreaterThan(html.indexOf('id="children"'));
   });
 
+  it("names no sharing on the terms or the notice while it is switched off (roll-117 Q04 J01-9, Q05 J01-7)", async () => {
+    const terms = await notice(all.map(({ id }) => id), { page: "terms" });
+    expect(has(terms, NOTICE_ADDITIONS.termsHolder.id)).toBe(true);
+    expect(terms).not.toMatch(/household sharing/i);
+    expect(await notice(all.map(({ id }) => id))).not.toMatch(/household sharing/i);
+    // Until Ben has signed it, the line signed earlier stays.
+    expect(await notice([], { page: "terms" })).toContain("only the adult who holds the membership can use it to sign in to the library");
+  });
+
   it("tells people about the records kept in the database, and about the deletion email only once both its lines are approved", async () => {
     const ids = [...all.map(({ id }) => id), "CLM-400-353", "CLM-400-368"];
     const html = await notice(ids, { checked: true });
