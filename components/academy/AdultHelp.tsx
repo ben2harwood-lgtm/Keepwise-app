@@ -31,7 +31,7 @@ export function AdultHelp({ child, young = false }: { child?: "script" | "link";
     </details>
     <details className={styles.help} data-print-open>
       <summary>Is someone threatening you, or pushing you for money or pictures?</summary>
-      <p>Stop replying. Don’t pay, and don’t send anything else. If nobody is in immediate danger and nobody is threatening violence, call the police on 101 now. <a href="/emergency#sextortion">Get help with threats and blackmail now.</a></p>
+      <p>Stop replying. Don’t pay, and don’t send anything else. If nobody is in immediate danger and nobody is threatening violence, call the police on 101 now. <a href="/emergency#child-threatened">Get help with threats and blackmail now.</a></p>
       <p><Numbers>In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.</Numbers></p>
     </details>
     <details className={styles.help} data-print-open>

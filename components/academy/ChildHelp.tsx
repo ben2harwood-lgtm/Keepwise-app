@@ -21,7 +21,7 @@ export function ChildHelp({ younger = false, script = true }: { younger?: boolea
     <p style={{ margin: "var(--kw-space-3) 0 0" }}>If you’re under 19, you can call Childline free, any time, on <Dial n="0800 1111" />, or chat at childline.org.uk.</p>
     {!younger && <details className={styles.help} data-print-open>
       <summary>Is someone threatening you, or pushing you for money or pictures?</summary>
-      <p>If someone is threatening violence, call 999 now. Stop replying. Don’t pay, and don’t send anything else. Tell an adult you trust now. They can help you call the police on 101 about other threats. <a href="/emergency#sextortion">Get help with threats and blackmail now.</a></p>
+      <p>If someone is threatening violence, call 999 now. Stop replying. Don’t pay, and don’t send anything else. Tell an adult you trust now. They can help you call the police on 101 about other threats. <a href="/emergency#child-threatened">Get help with threats and blackmail now.</a></p>
       <p><Numbers>In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.</Numbers></p>
     </details>}
     <details className={styles.help} data-print-open>
