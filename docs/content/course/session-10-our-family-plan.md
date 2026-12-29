@@ -172,7 +172,7 @@ Route Alongside's routines:
 
 Route Hard cases's routines:
 
-1. If a caller asks for a sign-in code or my date of birth, then I hang up and ring the organisation on a number I find myself, from a different phone line, or after waiting at least 10 to 15 minutes.
+1. If a caller asks for a sign-in code or my date of birth, then I hang up. If they rang my landline, I use a different phone line. If I can’t, I wait at least 15 minutes, then ring someone else whose voice I know, not the person the caller said they were, to check the line is clear. It only counts if they answer and I recognise them. I never wait to call 999. Then I ring the organisation on a number I find myself.
 2. If an AI answer adds details I can't trace, then I cut them, and write only what I can show.
 3. If an AI summary goes further than the page it cites, then I explain only what the source supports in my own words and cite it.
 4. If a shared screenshot comes with a link to act on, then I go to the organisation's own site instead.

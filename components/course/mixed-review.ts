@@ -1,4 +1,4 @@
-import { DETAILS_REPAIR, GAME_DETAILS_REPAIR, LOGIN_YOUNG, MONEY_YOUNG, MUM_CODE_REPAIR } from "./recovery";
+import { DETAILS_REPAIR, GAME_DETAILS_REPAIR, LOGIN_LENT, LOGIN_YOUNG, MONEY_YOUNG, MUM_CODE_REPAIR } from "./recovery";
 import { fine, hmm, ok, type Option, type Step } from "./types";
 
 // A risky choice is a rewind, not a "reasonable but incomplete" one.
@@ -55,7 +55,7 @@ const rounds: Record<number, Case[]> = {
       fine("Ask the school office to confirm Friday", "That works. It’s fine to ask the school again. The newsletter and the school calendar both say Friday.")),
     // 1B.7
     scene("The missing music", "Voice note from Nell", "I’ve lost my music. Send me your login so I can print it before lunch!",
-      retry("Lend Nell my login until lunch", "That would let someone use your account. How else could you help with the music?", LOGIN_YOUNG),
+      retry("Lend Nell my login until lunch", "That would let someone use your account. How else could you help with the music?", LOGIN_LENT),
       ok("Keep my login private and ring Nell", "You can ring Nell on her saved number and help her find the music without giving anyone your login."),
       hmm("Tell Nell to ask the teacher for a new login", "That could help later. Right now you can ring Nell on her saved number and help her find the music.")),
     // 5A.9
