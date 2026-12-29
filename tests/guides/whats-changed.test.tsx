@@ -24,7 +24,7 @@ import { waitingUntouchedOrApproved } from "../helpers/switch-state";
 // tests/trust/guide-check-dates-off.test.tsx.
 vi.mock("../../lib/trust/guide-check-dates-approval.mjs", async (load) => ({
   ...(await load<typeof import("../../lib/trust/guide-check-dates-approval.mjs")>()),
-  GUIDE_CHECK_DATES_APPROVAL: { astraRun: "roll-31/Q01", verdict: "PASS", commit: "0123abcd".repeat(5), checker: "ab".repeat(32), passedOn: "2026-12-10", benAgreedOn: "2026-12-11" },
+  GUIDE_CHECK_DATES_APPROVAL: { astraRun: "roll-31/Q01", verdict: "PASS", commit: "0123abcd".repeat(5), checker: "ab".repeat(32), answer: "cd".repeat(32), passedOn: "2026-12-10", benAgreedOn: "2026-12-11" },
 }));
 vi.mock("../../lib/guard", () => ({ requireLibraryAccess: vi.fn() }));
 const entries = vi.hoisted(() => [] as corrections.Correction[]);

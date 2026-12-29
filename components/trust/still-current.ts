@@ -58,18 +58,20 @@ export function watchStillCurrent(on: string, dueOn: string, set: (current: bool
 }
 
 /**
- * Whether a check is current in the reader's browser, kept up to date (watchStillCurrent). `initial` is what to show
- * before the browser has looked: false for the footer, which pages built ahead of time carry; true for a guide page's
- * own line, rendered when asked for and so current when sent.
+ * What the reader's browser has found about a check, kept up to date (watchStillCurrent): "unknown" until it has
+ * looked, which is all a page sent from the server or read without JavaScript ever has, then "current" or "overdue".
+ * Anything that shows a check date shows it only once this is "current" (Astra roll-101 Q01 J01-2, Q02 J01-1).
  */
-export function useStillCurrent(on: string, dueOn: string, initial: boolean): boolean {
-  const [current, setCurrent] = useState(initial);
-  useEffect(() => watchStillCurrent(on, dueOn, setCurrent, {
+export type CheckState = "unknown" | "current" | "overdue";
+
+export function useCheckState(on: string, dueOn: string): CheckState {
+  const [state, setState] = useState<CheckState>("unknown");
+  useEffect(() => watchStillCurrent(on, dueOn, (current) => setState(current ? "current" : "overdue"), {
     now: () => Date.now(),
     document,
     window,
     setTimeout: (run, ms) => window.setTimeout(run, ms),
     clearTimeout: (timer) => window.clearTimeout(timer as number),
   }), [on, dueOn]);
-  return current;
+  return state;
 }

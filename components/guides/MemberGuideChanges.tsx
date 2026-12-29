@@ -49,7 +49,8 @@ function CheckStatus({ today, ok }: { today: string; ok: (wording: string) => bo
     return ok(OVERDUE) ? <p>Our check was due on <Day date={overdue.dueOn!} /> for <strong>{overdue.title}</strong>.</p> : null;
   }
   if (next) {
-    // Once the next check runs out in the reader's browser, it reads as overdue instead (WhileCurrent).
+    // Shown once the reader's browser confirms the check is current; once it runs out there, it reads as overdue
+    // instead; without JavaScript, neither shows (WhileCurrent).
     const late = ok(OVERDUE) ? <p>Our check was due on <Day date={next.dueOn!} /> for <strong>{next.title}</strong>.</p> : null;
     return ok(NEXT) ? (
       next.checkedOn ? (
@@ -118,7 +119,8 @@ function RecentChecks({ checkedGuides, ok, route }: { checkedGuides: CheckedGuid
         <>
           <p>{CHECK_RULE.meaning} {EDITS}</p>
           <ol>
-            {/* A check that runs out while the page is open drops out of the list, as the rule says (WhileCurrent). */}
+            {/* Each shows once the reader's browser confirms it is current, and drops out when it runs out, as the rule
+                says; without JavaScript none shows (WhileCurrent). */}
             {guides.map(({ guide: g, on, dueOn }) => (
               <WhileCurrent key={g.slug} on={on} dueOn={dueOn}>
                 <li>

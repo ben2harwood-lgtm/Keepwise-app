@@ -60987,7 +60987,9 @@
         "Only invited players can join, which is why many parents prefer it for younger children.",
         "On Bedrock, an invite can be a link, and anyone who has the current link can join, even when the owner isn't online.",
         "Keep the link within the group.",
-        "If it spreads, refresh it in the Realm's member settings, then check the member list and remove anyone you don't know, because refreshing doesn't remove people who already joined.",
+        "If it spreads, under Manage Realm Members, open Invite Links and remove the leaked link.",
+        "Create a new one if needed.",
+        "Then check the member list and remove anyone you don't know, because removing a link doesn't remove people who already joined.",
         "For younger children, many parents allow Realms with known friends only (with the invite link kept within the group) and keep public-server multiplayer off."
       ],
       "sources": [
@@ -60997,7 +60999,7 @@
         "/library/platforms/minecraft"
       ],
       "kind": "sources",
-      "evidence": "Fact corrections from comparing the members' guides with the checked free guides, 22 Dec 2026. Official help pages (stored copies) listed in the project file launch-walk/review-member-age-fixes.md; fresh Claude review passed (4 rounds plus a check of the last three commits). In Astra's check batch for 23 Dec. Ben has not read this wording.",
+      "evidence": "Fact corrections from comparing the members' guides with the checked free guides, 22 Dec 2026. Official help pages (stored copies) listed in the project file launch-walk/review-member-age-fixes.md; fresh Claude review passed (4 rounds plus a check of the last three commits). In Astra's check batch for 23 Dec. Ben has not read this wording. Changed 29 Dec 2026 after Astra's final words batch (final-29-dec/site-guides.md): new words are pending Ben's sign-off.",
       "scope": "Guide copy describing a third-party app's settings or age rules as at 22 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: members' guide corrections (PR 420)",
       "status": "pending-ben",
@@ -61012,7 +61014,10 @@
         "\"Show mature (18+) content\" — teen accounts are blocked from mature (18+) content and communities.",
         "Check the date of birth is right so this applies.",
         "Safe Search — Reddit turns it on for all teen accounts.",
-        "Since December 2026, teen accounts can't receive chat requests except from moderators of communities they've joined, but check these settings are still set that way.",
+        "Since December 2026, chat requests are off by default for teen accounts.",
+        "Reddit locks this setting for known 13 to 15-year-olds.",
+        "At 16 to 17 it can be changed, so check it's still set that way.",
+        "Reddit administrators and subreddit moderators may still send them chat requests.",
         "Who can send chat requests — the most restrictive option is the default for under-18s.",
         "Check it hasn't been changed.",
         "Teach your teen that any message from someone they don't know is fine to ignore, block and report.",
@@ -61025,7 +61030,7 @@
         "/library/platforms/reddit"
       ],
       "kind": "sources",
-      "evidence": "Fact corrections from comparing the members' guides with the checked free guides, 22 Dec 2026. Official help pages (stored copies) listed in the project file launch-walk/review-member-age-fixes.md; fresh Claude review passed (4 rounds plus a check of the last three commits). In Astra's check batch for 23 Dec. Ben has not read this wording.",
+      "evidence": "Fact corrections from comparing the members' guides with the checked free guides, 22 Dec 2026. Official help pages (stored copies) listed in the project file launch-walk/review-member-age-fixes.md; fresh Claude review passed (4 rounds plus a check of the last three commits). In Astra's check batch for 23 Dec. Ben has not read this wording. Changed 29 Dec 2026 after Astra's final words batch (final-29-dec/site-guides.md): new words are pending Ben's sign-off.",
       "scope": "Guide copy describing a third-party app's settings or age rules as at 22 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: members' guide corrections (PR 420)",
       "status": "pending-ben",
@@ -61033,8 +61038,9 @@
     },
     {
       "id": "CLM-420-006",
-      "wording": "Its parent tool is **Parental Controls** — linked to your child's account and locked with a PIN.",
+      "wording": "Its parent tool is **Parental Controls**, which you manage from your own Roblox account once it's linked to your child's.",
       "lines": [
+        "Parental controls, managed from your own linked account, let you set content maturity, chat, screen time and a monthly spend cap.",
         "Screen-time daily limits, for children under 13.",
         "From 13, your child sets their own screen-time limits, but you can still see their screen time and top games.",
         "Spending limits — a monthly limit on how much money your child can spend, for children under 13.",
@@ -61049,7 +61055,7 @@
         "/library/platforms/roblox"
       ],
       "kind": "sources",
-      "evidence": "Fact corrections from comparing the members' guides with the checked free guides, 22 Dec 2026. Official help pages (stored copies) listed in the project file launch-walk/review-member-age-fixes.md; fresh Claude review passed (4 rounds plus a check of the last three commits). In Astra's check batch for 23 Dec. Ben has not read this wording.",
+      "evidence": "Fact corrections from comparing the members' guides with the checked free guides, 22 Dec 2026. Official help pages (stored copies) listed in the project file launch-walk/review-member-age-fixes.md; fresh Claude review passed (4 rounds plus a check of the last three commits). In Astra's check batch for 23 Dec. Ben has not read this wording. Changed 29 Dec 2026 after Astra's final words batch (final-29-dec/site-guides.md): new words are pending Ben's sign-off.",
       "scope": "Guide copy describing a third-party app's settings or age rules as at 22 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: members' guide corrections (PR 420)",
       "status": "pending-ben",
@@ -81585,7 +81591,7 @@
     },
     {
       "id": "CLM-366-841",
-      "wording": "If you suspect online child sexual abuse or grooming, tell the police. Call **999** now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on **101** now.",
+      "wording": "If you suspect online child sexual abuse or grooming, tell the police. Call **999** now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on **101** now. In Northern Ireland, Tesco Mobile and giffgaff customers should call [028 9065 0222](tel:02890650222) instead of 101.",
       "sources": [
         "content/platforms/ai-chatbots.mdx",
         "content/platforms/apple-screen-time.mdx",
@@ -81629,7 +81635,7 @@
         "/library/platforms/youtube"
       ],
       "kind": "boundary",
-      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), part 7, before CEOP. Astra A18 J01-27 and answer 8; A20 J01-3, J01-5 (26 Dec 2026). Police Scotland grooming advice (https://www.scotland.police.uk/advice/cybercrime/online-grooming/); PSNI (https://www.psni.police.uk/safety-and-support/online-safety/online-grooming). Also in the ten member platform guides that had no emergency route (Astra B52 J01-1, B53 J02-1 to J02-5, B54 J03-1, B55 J04-1 to J04-3, B22 J07-2 to J07-8). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Changed 28 Dec 2026 after Astra roll-12 (Q04, Q09, Q11, Q12, Q16) and the emergency thread's shared item 0 (999 or 101, 28 December): new words are pending Ben's sign-off.",
+      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), part 7, before CEOP. Astra A18 J01-27 and answer 8; A20 J01-3, J01-5 (26 Dec 2026). Police Scotland grooming advice (https://www.scotland.police.uk/advice/cybercrime/online-grooming/); PSNI (https://www.psni.police.uk/safety-and-support/online-safety/online-grooming). Also in the ten member platform guides that had no emergency route (Astra B52 J01-1, B53 J02-1 to J02-5, B54 J03-1, B55 J04-1 to J04-3, B22 J07-2 to J07-8). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Changed 28 Dec 2026 after Astra roll-12 (Q04, Q09, Q11, Q12, Q16) and the emergency thread's shared item 0 (999 or 101, 28 December): new words are pending Ben's sign-off. Changed 29 Dec 2026: the Northern Ireland number straight after the first 101 (shared words, SETTLED 29 December, B), after Astra's final words batch: pending Ben's sign-off.",
       "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
       "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
       "status": "pending-ben",
@@ -81689,7 +81695,7 @@
     },
     {
       "id": "CLM-366-843",
-      "wording": "Is someone threatening you or your child, or pushing for money, pictures or anything else? [Get help with threats and blackmail now](/emergency#child-threatened). Call **999** if a serious crime is happening now or has just happened. In a non-emergency, if you suspect abuse, blackmail or sexual pressure, call the police on **101** now. In Northern Ireland, Tesco Mobile and giffgaff customers should call [028 9065 0222](tel:02890650222) instead of 101. Stop replying. Don't pay, don't send any more images or videos, and don't agree to meet. You can report it without evidence. If you can do it without opening any pictures or videos, write down their usernames, what they said and any payment details. Then report the account in the app and block them. Don't put off blocking to collect evidence. Don't delete the chat, and never screenshot a nude or sexual image or video. If money has already gone, also contact your bank or payment provider as soon as you can do that without risk.",
+      "wording": "Is someone threatening you or your child, or pushing for money, pictures or anything else? [Get help with threats and blackmail now](/emergency#child-threatened). Call **999** if a serious crime is happening now or has just happened. In a non-emergency, if you suspect abuse, blackmail or sexual pressure, call the police on **101** now. In Northern Ireland, Tesco Mobile and giffgaff customers should call [028 9065 0222](tel:02890650222) instead of 101. If stopping contact, reporting or blocking could put you at risk, get help privately first. Stop replying. Don't pay, don't send any more images or videos, and don't agree to meet. You can report it without evidence. If you can do it without opening any pictures or videos, write down their usernames, what they said and any payment details. Then report the account in the app and block them. Don't put off blocking to collect evidence. Don't delete the chat, and never screenshot a nude or sexual image or video. If money has already gone, also contact your bank or payment provider as soon as you can do that without risk.",
       "sources": [
         "content/platforms/ai-chatbots.mdx",
         "content/platforms/apple-screen-time.mdx",
@@ -81733,7 +81739,7 @@
         "/library/platforms/youtube"
       ],
       "kind": "boundary",
-      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) (final), part 6 (pointer question; part 4 police line 'If you suspect abuse, blackmail or sexual pressure ...' so the same subject has the same words everywhere; stop line and evidence-and-blocking line, which Ben signs again; money line). Astra A20 J01-9 and A18 J01-8 (26 Dec 2026): police before removal services, stop complying. Met Police sextortion advice (https://www.met.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/). Its police sentence follows the roll-6 Q01 J01-2 wording (CLM-366-871). Also in the ten member platform guides that had no emergency route (Astra B52 J01-1, B53 J02-1 to J02-5, B54 J03-1, B55 J04-1 to J04-3, B22 J07-2 to J07-8). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) (final), part 6 (pointer question; part 4 police line 'If you suspect abuse, blackmail or sexual pressure ...' so the same subject has the same words everywhere; stop line and evidence-and-blocking line, which Ben signs again; money line). Astra A20 J01-9 and A18 J01-8 (26 Dec 2026): police before removal services, stop complying. Met Police sextortion advice (https://www.met.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/). Its police sentence follows the roll-6 Q01 J01-2 wording (CLM-366-871). Also in the ten member platform guides that had no emergency route (Astra B52 J01-1, B53 J02-1 to J02-5, B54 J03-1, B55 J04-1 to J04-3, B22 J07-2 to J07-8). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 29 Dec 2026: added the emergency thread's sentence \"If stopping contact, reporting or blocking could put you at risk, get help privately first.\" before the stop-contact and report lines (Astra failed CLM-423-114 on /emergency: blocking or reporting can make things worse when the blackmailer is a partner or stalker). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off.",
       "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
       "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
       "status": "pending-ben",
@@ -82157,7 +82163,7 @@
     },
     {
       "id": "CLM-366-852",
-      "wording": "Call **999** if a serious crime is happening now or has just happened. In a non-emergency, if you suspect abuse, blackmail or sexual pressure, call the police on **101** now. Don't wait for the school.",
+      "wording": "Call **999** if a serious crime is happening now or has just happened. In a non-emergency, if you suspect abuse, blackmail or sexual pressure, call the police on **101** now. In Northern Ireland, Tesco Mobile and giffgaff customers should call [028 9065 0222](tel:02890650222) instead of 101. Don't wait for the school.",
       "sources": [
         "content/platforms/school-devices.mdx"
       ],
@@ -82165,7 +82171,7 @@
         "/library/platforms/school-devices"
       ],
       "kind": "boundary",
-      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), part 4, police first. Astra A18 J01-23 and A20 J01-10 (26 Dec 2026). PSNI (https://www.psni.police.uk/safety-and-support/keeping-safe/child-exploitation). Reworded to match Astra's roll-6 Q01 J01-2 words for the same police sentence (CLM-366-871, failed twice). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), part 4, police first. Astra A18 J01-23 and A20 J01-10 (26 Dec 2026). PSNI (https://www.psni.police.uk/safety-and-support/keeping-safe/child-exploitation). Reworded to match Astra's roll-6 Q01 J01-2 words for the same police sentence (CLM-366-871, failed twice). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Changed 29 Dec 2026: the Northern Ireland number straight after the first 101 (shared words, SETTLED 29 December, B), after Astra's final words batch: pending Ben's sign-off.",
       "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
       "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
       "status": "pending-ben",
@@ -82733,7 +82739,7 @@
     },
     {
       "id": "CLM-366-874",
-      "wording": "If a child may be unsafe, don't wait for a helpline to open. Call **999** now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on **101** now. You can also contact children's social services where the child lives. In Northern Ireland, that's the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times.",
+      "wording": "If a child may be unsafe, don't wait for a helpline to open. Call **999** now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on **101** now. In Northern Ireland, Tesco Mobile and giffgaff customers should call [028 9065 0222](tel:02890650222) instead of 101. You can also contact children's social services where the child lives. In Northern Ireland, that's the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times.",
       "sources": [
         "content/platforms/ai-chatbots.mdx",
         "content/platforms/apple-screen-time.mdx",
@@ -82777,7 +82783,7 @@
         "/library/platforms/youtube"
       ],
       "kind": "boundary",
-      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) (final), part 11, children's services at night, beside the NSPCC hours (Astra A09 to A12). Also in the ten member platform guides that had no emergency route (Astra B52 J01-1, B53 J02-1 to J02-5, B54 J03-1, B55 J04-1 to J04-3, B22 J07-2 to J07-8). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Changed 28 Dec 2026 after Astra roll-12 (Q04, Q09, Q11, Q12, Q16) and the emergency thread's shared item 0 (999 or 101, 28 December): new words are pending Ben's sign-off.",
+      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) (final), part 11, children's services at night, beside the NSPCC hours (Astra A09 to A12). Also in the ten member platform guides that had no emergency route (Astra B52 J01-1, B53 J02-1 to J02-5, B54 J03-1, B55 J04-1 to J04-3, B22 J07-2 to J07-8). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Changed 28 Dec 2026 after Astra roll-12 (Q04, Q09, Q11, Q12, Q16) and the emergency thread's shared item 0 (999 or 101, 28 December): new words are pending Ben's sign-off. Changed 29 Dec 2026: the Northern Ireland number straight after the first 101 (shared words, SETTLED 29 December, B), after Astra's final words batch: pending Ben's sign-off.",
       "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
       "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
       "status": "pending-ben",
@@ -82969,7 +82975,7 @@
     },
     {
       "id": "CLM-366-878",
-      "wording": "If someone who works at the school may be involved, don't tell the school first. Call **999** now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on **101** now.",
+      "wording": "If someone who works at the school may be involved, don't tell the school first. Call **999** now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on **101** now. In Northern Ireland, Tesco Mobile and giffgaff customers should call [028 9065 0222](tel:02890650222) instead of 101.",
       "sources": [
         "content/platforms/school-devices.mdx"
       ],
@@ -82977,7 +82983,7 @@
         "/library/platforms/school-devices"
       ],
       "kind": "boundary",
-      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) (final, 23:20), part 4, a sexual picture where school staff may be involved. Astra A18 J01-23, A20 J01-10. Reworded to Astra R13 J01-4 (28 Dec 2026), exact words: 999 before 101 (https://www.gov.uk/report-child-abuse). Second recheck roll-6 Q01 J01-1 (failed twice, Astra's words): 999 for a serious crime happening now or just happened (https://www.police.uk/pu/contact-us/what-and-how-to-report/how-to-report/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Changed 28 Dec 2026 after Astra roll-12 (Q04, Q09, Q11, Q12, Q16) and the emergency thread's shared item 0 (999 or 101, 28 December): new words are pending Ben's sign-off.",
+      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) (final, 23:20), part 4, a sexual picture where school staff may be involved. Astra A18 J01-23, A20 J01-10. Reworded to Astra R13 J01-4 (28 Dec 2026), exact words: 999 before 101 (https://www.gov.uk/report-child-abuse). Second recheck roll-6 Q01 J01-1 (failed twice, Astra's words): 999 for a serious crime happening now or just happened (https://www.police.uk/pu/contact-us/what-and-how-to-report/how-to-report/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Changed 28 Dec 2026 after Astra roll-12 (Q04, Q09, Q11, Q12, Q16) and the emergency thread's shared item 0 (999 or 101, 28 December): new words are pending Ben's sign-off. Changed 29 Dec 2026: the Northern Ireland number straight after the first 101 (shared words, SETTLED 29 December, B), after Astra's final words batch: pending Ben's sign-off.",
       "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
       "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
       "status": "pending-ben",
@@ -88270,7 +88276,7 @@
     },
     {
       "id": "CLM-5242",
-      "wording": "You need the Mac and your own Apple Account password.",
+      "wording": "Have the Mac, its administrator password and your child's Apple Account details ready.",
       "sources": [
         "content/guides/mac-screen-time.mdx"
       ],
@@ -88278,7 +88284,7 @@
         "/guides/mac-screen-time"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 3 review. First-party sources: https://support.apple.com/en-gb/105055; https://support.apple.com/en-gb/guide/child-safety/kmp239668ukx/web; https://support.apple.com/guide/child-safety/whats-new-with-parental-controls-k6zl0kw9zbgr/web Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 3 review. First-party sources: https://support.apple.com/en-gb/105055; https://support.apple.com/en-gb/guide/child-safety/kmp239668ukx/web; https://support.apple.com/guide/child-safety/whats-new-with-parental-controls-k6zl0kw9zbgr/web Ben has not checked it yet. Changed 29 Dec 2026 after Astra's final words batch (final-29-dec/site-guides.md): new words are pending Ben's sign-off.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -93982,7 +93988,7 @@
     },
     {
       "id": "CLM-366-957",
-      "wording": "Otherwise follow the [emergency help steps](/emergency) now. Ask police for advice before deleting a threatening chat or account. For this check-up, use only ordinary photos your child is comfortable showing you.",
+      "wording": "Follow the [emergency help steps](/emergency) now. Ask police for advice before deleting a threatening chat or account. For this check-up, use only ordinary photos your child is comfortable showing you.",
       "sources": [
         "content/guides/what-a-photo-gives-away.mdx"
       ],
@@ -93990,7 +93996,7 @@
         "/guides/what-a-photo-gives-away"
       ],
       "kind": "boundary",
-      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-18 replacement (https://www.ceopeducation.co.uk/parents/articles/Sharing-pictures-and-videos-of-your-child-online/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-18 replacement (https://www.ceopeducation.co.uk/parents/articles/Sharing-pictures-and-videos-of-your-child-online/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Changed 29 Dec 2026 after Astra's final words batch (final-29-dec/site-guides.md): new words are pending Ben's sign-off.",
       "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
       "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
@@ -94502,7 +94508,7 @@
     },
     {
       "id": "CLM-366-987",
-      "wording": "If someone is blackmailing, sexually pressuring or threatening a child, tell the police. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now.",
+      "wording": "If someone is blackmailing, sexually pressuring or threatening a child, tell the police. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now. In Northern Ireland, Tesco Mobile and giffgaff customers should call [028 9065 0222](tel:02890650222) instead of 101.",
       "sources": [
         "content/guides/ai-photo-apps.mdx"
       ],
@@ -94510,7 +94516,7 @@
         "/guides/ai-photo-apps"
       ],
       "kind": "boundary",
-      "evidence": "Added 28 Dec 2026 in the roll-12 sweep for Astra roll-12 Q04 J01-1/J01-2 (101 must not miss a serious crime that is about to happen or has just happened): the emergency thread's shared item 0 (999 or 101, 28 December), word for word, after a lead-in sentence (https://www.police.uk/pu/contact-us/what-and-how-to-report/how-to-report/; https://www.scotland.police.uk/advice/child-abuse/online-child-sexual-abuse/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "evidence": "Added 28 Dec 2026 in the roll-12 sweep for Astra roll-12 Q04 J01-1/J01-2 (101 must not miss a serious crime that is about to happen or has just happened): the emergency thread's shared item 0 (999 or 101, 28 December), word for word, after a lead-in sentence (https://www.police.uk/pu/contact-us/what-and-how-to-report/how-to-report/; https://www.scotland.police.uk/advice/child-abuse/online-child-sexual-abuse/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Changed 29 Dec 2026: the Northern Ireland number straight after the first 101 (shared words, SETTLED 29 December, B), after Astra's final words batch: pending Ben's sign-off.",
       "scope": "UK reporting and help routes as at 28 December 2026. Not legal advice.",
       "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
@@ -166962,6 +166968,53 @@
       "owner": "Content: overnight charging fix",
       "status": "pending-ben",
       "withdrawWhen": "The wording, the source or its advice changes."
+    },
+    {
+      "id": "CLM-433-030",
+      "wording": "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened.",
+      "lines": [
+        "In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
+        "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
+        "If something is happening right now:",
+        "Online sexual abuse, grooming, or pressure to move to a private/secret app → CEOP: ceop.police.uk/ceop-reporting/",
+        "A nude or sexual image of an under-18 (including fake/AI \"nudify\" images) → Report Remove (Childline + IWF): childline.org.uk",
+        "Worried about a child and not sure where to start → NSPCC Helpline 0808 800 5000 (phone Mon–Fri 10am–4pm; email help@nspcc.org.uk 11am–4pm, every day).",
+        "Your child wants to talk to someone → Childline 0800 1111 (free, confidential, under-19s).",
+        "These services help, advise and act. This plan does not — it points you to them."
+      ],
+      "sources": [
+        "lib/signpost.ts"
+      ],
+      "surfaces": [
+        "/ask",
+        "/library/first-phone/pack"
+      ],
+      "kind": "sources",
+      "evidence": "Changed 29 Dec 2026 after Astra roll-96 Q12, J01-1: the signpost said urgent but not life-threatening went to 101, which could send a crime in progress to 101. GOV.UK says call 999 if a crime is happening now or someone is in immediate danger, and 101 for non-emergencies: https://www.gov.uk/contact-police. The police line is now the site's shared police line word for word (lib/safety/tool-lines.ts TOOL_SAFETY_LINES.POLICE, also held by CLM-9874). The other routes are unchanged; Astra's fact checks in the same review confirmed NSPCC, Childline, CEOP and Report Remove.",
+      "scope": "The hash-pinned emergency signpost in assembled plans, the first-phone pack and Ask, as at 29 December 2026.",
+      "owner": "Content: emergency signpost police line",
+      "status": "pending-ben",
+      "withdrawWhen": "Any route, number, address or opening time in the signpost changes."
+    },
+    {
+      "id": "CLM-433-031",
+      "wording": "Route: see the [emergency signpost](/emergency) for [CEOP](https://www.ceop.police.uk/ceop-reporting/).",
+      "lines": [
+        "Route: see the emergency signpost for CEOP.",
+        "Route: CEOP for online sexual abuse or grooming."
+      ],
+      "sources": [
+        "content/playbooks/disclosure-scripts.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/disclosure-scripts"
+      ],
+      "kind": "sources",
+      "evidence": "Changed 29 Dec 2026 with Astra roll-96 Q12, J01-1: the disclosure scripts' route lines sent urgent but not life-threatening, and immediate or urgent danger, to 101. Each now uses the site's shared police line (999 if a crime is happening now or anyone is in immediate danger, otherwise 101; CLM-9874), with the Northern Ireland line after the first 101. Only the words before it are new: they name CEOP and the emergency signpost, as before. https://www.gov.uk/contact-police https://www.ceop.police.uk/ceop-reporting/",
+      "scope": "Route lines in the published disclosure scripts, as at 29 December 2026.",
+      "owner": "Content: emergency signpost police line",
+      "status": "pending-ben",
+      "withdrawWhen": "A route, number or address changes."
     },
     {
       "id": "CLM-1227-066",

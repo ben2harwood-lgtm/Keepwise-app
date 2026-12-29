@@ -553,6 +553,44 @@ export function searchSignals(typed: readonly string[], known: (word: string) =>
   };
 }
 
+/** Themes Ask treats as something happening now (lib/ask/rules.ts): words of suicide or self-harm, and asking for help now. */
+const URGENT_THEMES = new Set(["self-harm and suicide", "asking for help now"]);
+/**
+ * Direct disclosures Ask also treats as happening now, read after the same spellings and typos: rape, sexual assault or
+ * abuse, being touched or groped, blackmail and sextortion (Astra roll-96 Q12, J01-2). The wider themes (strangers,
+ * drugs, money and so on) open Find it with official help first, but would turn ordinary Ask questions ("a Hi Mum text
+ * asking for money") into emergencies, so they aren't used here.
+ */
+const URGENT_PATTERNS: readonly RegExp[] = [
+  // Rape and sexual assault, but not as a film scene, a rating or a content setting ("stop him watching rape scenes in
+  // films", "what does Netflix rate shows with sexual assault"): those words anywhere in the question rule it out here.
+  /^(?!.* (?:scenes?|films?|movies?|shows?|series|episodes?|rat(?:e|es|ed|ing|ings)|certificates?|age rating|bbfc|pegi|netflix|disney|trailers?|books?|novels?|games?|gta|watch\w*) )(?=.* (?:rape\w*|raping|rapist\w*|molest\w*|sexual(?:ly)? (?:assault\w*|abus\w*|exploit\w*)|indecent\w* assault\w*) )/,
+  // The same said of a person, whatever else is typed ("my daughter was raped", "he raped her", "she was sexually assaulted").
+  / (?:was|were|been|got|get|gets|getting|being|is|s) (?:\w+ )?(?:raped|molested|sexually assaulted|sexually abused) /,
+  / (?:he|she|they|someone|somebody|a man|a boy|an adult|his \w+|her \w+) (?:\w+ )?(?:raped|molested|sexually assaulted|sexually abused) (?:her|him|them|me|my \w+) /,
+  // Touching, groping, spiking: of a person, passive or active ("she got groped", "someone touched my son
+  // inappropriately", "her coach touched her", "a man exposed himself to him").
+  / (?:was|were|been|got|get|gets|getting|being|is|s|keeps being) (?:\w+ )?(?:touched|groped|fondled|molested|felt up|spiked|interfered with|flashed) /,
+  / (?:touch\w*|grop\w*|fondl\w*|felt) (?:\w+ ){0,3}(?:inappropriate\w*|private\w*|down there|under (?:her|his|their) (?:clothes|top|skirt|pants|shorts)) /,
+  / (?:touched|groped|fondled|molested|felt up|flashed) (?:her|him|them|me|my \w+) /, / expos\w* (?:him|her|them)sel(?:f|ves) /,
+  // Attacked or stabbed: only a person, never an account, a phone or a game ("my son's Fortnite account got attacked",
+  // "phone attacked by malware", "got stabbed in GTA").
+  /^(?!.* (?:account|accounts|phone|phones|laptop|computer|device|tablet|router|wifi|malware|virus|hack\w*|game|games|gta|fortnite|roblox|minecraft|character|avatar|server)s? )(?=.* (?:i|we|he|she|they|son|daughter|child|kid|boy|girl|teen|teenager|brother|sister) (?:\w+ ){0,2}(?:was|were|been|got|get|gets|getting|being|is|s) (?:\w+ )?(?:assaulted|attacked|stabbed|beaten up|jumped) )/,
+  / blackmail\w* /, / (?:sext|ext)ort\w* /,
+];
+
+/**
+ * Whether the typed words disclose something Ask must route to official help before anything else (lib/ask/rules.ts):
+ * the self-harm and suicide theme, asking for help now, or a direct disclosure (URGENT_PATTERNS), after the same
+ * spellings, typos and everyday readings as Find it.
+ */
+export function urgentDisclosure(typed: readonly string[], known: (word: string) => boolean = () => false): boolean {
+  let said = normalise(typed, known);
+  for (const pattern of EVERYDAY) said = said.replace(new RegExp(pattern.source, "g"), " ");
+  return THEMES.some(({ name, patterns }) => URGENT_THEMES.has(name) && patterns.some((pattern) => pattern.test(said)))
+    || URGENT_PATTERNS.some((pattern) => pattern.test(said));
+}
+
 /**
  * The worry themes the typed words touch, by name, after everyday readings are taken out. `known` says whether the
  * library already knows a word, so a known word is never read as a typo of a theme word ("setting" is not "betting").

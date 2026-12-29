@@ -91,8 +91,9 @@ export default async function FreshnessPage() {
                   <td data-label="Guide"><Link href={`/guides/${g.slug}`}>{g.title}</Link></td>
                   <td data-label="Kind">{g.kind}</td>
                   <td data-label="Sources checked">
-                    {/* The rule: an overdue check's date is not shown as a check (lib/trust/check-rule.ts), also once it
-                        runs out on a page left open (WhileCurrent). */}
+                    {/* The rule: an overdue check's date is not shown as a check (lib/trust/check-rule.ts). The date shows
+                        once the reader's browser confirms it is current, and gives way to the listOverdue words when it runs out
+                        on a page left open; until then, and without JavaScript, the cell is empty (WhileCurrent). */}
                     {g.state === "due" ? CHECK_RULE.listOverdue
                       : g.state === "in-window" && g.checkedOn && g.dueOn ? (
                         <WhileCurrent on={g.checkedOn} dueOn={g.dueOn} fallback={CHECK_RULE.listOverdue}>

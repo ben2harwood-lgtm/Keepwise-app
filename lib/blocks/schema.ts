@@ -126,6 +126,27 @@ export const HIGH_RISK_MARKERS = [
   "blackmail",
 ] as const;
 
+/**
+ * The same markers read as words, with their ordinary forms and synonyms (Astra roll-96 Q12, J01-6): the text is lower
+ * cased and every run of spaces, hyphens, underscores, slashes and other separators read as one space, so "self harm",
+ * "self_harm" and "Self-Harm" all match, and "suicidal thoughts", "deepfake images" and "sexually exploited" do too.
+ * Publication (lib/blocks/publish.ts) and selection (reviewersOk) both read isHighRisk, so they enforce the same rule.
+ */
+const HIGH_RISK_WORDS: readonly RegExp[] = [
+  / (?:sext|ext)ort\w* /, / groom(?:ing|ed|er|ers|s)? /, / self ?harm\w* /, / suicid\w* /, / coerc\w* /,
+  / deep ?fake\w* /, / fake (?:\w+ )?(?:image|images|photo|photos|picture|pictures|pics|video|videos|nudes?) /, / nudif\w* /,
+  / csae /, / csam /, / cse /, / abus\w* /, / blackmail\w* /,
+  / unaliv\w* /, / kill(?:ing|s|ed)? (?:my|him|her|them|your|one)? ?sel(?:f|ves) /, / end (?:it all|(?:my|his|her|their|your) (?:own )?life) /,
+  / overdos\w* /, / rap(?:e|ed|es|ing|ist|ists) /, / molest\w* /, / sexual(?:ly)? (?:assault\w*|abus\w*|exploit\w*|harm\w*) /,
+  / (?:child )?sexual exploitation /, / indecent (?:image|images|photo|photos|picture|pictures|video|videos) /,
+  / intimate image\w* /, / nudes? /, / naked (?:image|images|photo|photos|picture|pictures|pics|video|videos|selfies?) /,
+];
+
+/** Lower case, every run of non-letters and non-digits as one space, with a space at each end. */
+function riskText(text: string): string {
+  return ` ${text.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim()} `;
+}
+
 /** True if a block is high-risk (id topic, declared concerns, or body text). */
 export function isHighRisk(
   meta: Pick<BlockMeta, "id" | "concerns" | "blockType" | "slot">,
@@ -136,7 +157,8 @@ export function isHighRisk(
   if (meta.blockType === "signpost" || meta.slot === "emergency") return true;
   const topic = (meta.id?.split(".")[1] ?? "").toLowerCase();
   const haystack = [topic, ...(meta.concerns ?? []).map((c) => c.toLowerCase()), body.toLowerCase()];
-  return haystack.some((h) => HIGH_RISK_MARKERS.some((m) => h.includes(m)));
+  return haystack.some((h) => HIGH_RISK_MARKERS.some((m) => h.includes(m)) ||
+    HIGH_RISK_WORDS.some((pattern) => pattern.test(riskText(h))));
 }
 
 /** True if a published block satisfies the reviewer rules: it has both a named

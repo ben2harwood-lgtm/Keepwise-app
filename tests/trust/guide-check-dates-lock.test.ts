@@ -1,9 +1,10 @@
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { GUIDE_CHECK_DATES_OPEN } from "../../lib/launch";
 import { CHECKER_FILES, GUIDE_CHECK_DATES_APPROVAL, guideCheckDatesApproved } from "../../lib/trust/guide-check-dates-approval.mjs";
 import { checkerFingerprint } from "../../lib/trust/checker-fingerprint.mjs";
+import { answerFingerprint, answerPath, approvalAnswerProblems } from "../../lib/trust/approval-answer.mjs";
 
 /**
  * Confirmed guide check dates are coded on for the full launch, but stay locked until a named Astra pass on this full
@@ -13,7 +14,7 @@ import { checkerFingerprint } from "../../lib/trust/checker-fingerprint.mjs";
 
 const launch = readFileSync("lib/launch.ts", "utf8");
 const TODAY = "2026-12-29";
-const valid = { astraRun: "roll-31/Q01", verdict: "PASS", commit: "0123abcd".repeat(5), checker: "ab".repeat(32), passedOn: "2026-12-20", benAgreedOn: "2026-12-21" };
+const valid = { astraRun: "roll-31/Q01", verdict: "PASS", commit: "0123abcd".repeat(5), checker: "ab".repeat(32), answer: "cd".repeat(32), passedOn: "2026-12-20", benAgreedOn: "2026-12-21" };
 const git = (...args: string[]) => execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
 
 it("is coded on, and open exactly when a valid named approval is recorded", () => {
@@ -59,7 +60,7 @@ it("refuses the copied example, a short or made-up commit, no checker, impossibl
     // The reproduction, exactly as the old test and mocks wrote it.
     { astraRun: "roll-31/Q01", verdict: "PASS", commit: "0123abcd", passedOn: "2027-01-10", benAgreedOn: "2027-01-11" },
     { ...valid, commit: "0123abcd" }, { ...valid, commit: "0123ABCD".repeat(5) }, { ...valid, commit: `${valid.commit}0` },
-    withoutChecker, { ...valid, checker: "ab".repeat(31) }, { ...valid, checker: "zz".repeat(32) },
+    withoutChecker, { ...valid, answer: undefined }, { ...valid, answer: "cd".repeat(31) }, { ...valid, checker: "ab".repeat(31) }, { ...valid, checker: "zz".repeat(32) },
     // Days that don't exist.
     { ...valid, passedOn: "2026-02-30" }, { ...valid, passedOn: "2026-11-31", benAgreedOn: "2026-12-01" },
     { ...valid, passedOn: "2025-02-29" },
@@ -76,7 +77,7 @@ it("refuses the copied example, a short or made-up commit, no checker, impossibl
 
 it("fingerprints exactly the checker files, so any change to them changes it", () => {
   // The checker, the rule, the calendar-day test, the windows and the build step that runs the checker.
-  expect(CHECKER_FILES).toEqual(["lib/trust/source-review.ts", "lib/trust/check-rule.ts", "contracts/primitives.ts", "lib/trust/freshness.ts", "scripts/generate-mdx.mjs"]);
+  expect(CHECKER_FILES).toEqual(["lib/trust/source-review.ts", "lib/trust/check-rule.ts", "contracts/primitives.ts", "lib/trust/freshness.ts", "scripts/generate-mdx.mjs", "lib/trust/approval-answer.mjs"]);
   const files: Record<string, string> = Object.fromEntries(CHECKER_FILES.map((f) => [f, readFileSync(f, "utf8")]));
   const now = checkerFingerprint();
   expect(now).toMatch(/^[0-9a-f]{64}$/);
@@ -96,4 +97,48 @@ it("holds a filled-in approval to a commit in this history with the same checker
   expect(() => git("merge-base", "--is-ancestor", record.commit, "HEAD")).not.toThrow();
   expect(checkerFingerprint((f) => git("show", `${record.commit}:${f}`))).toBe(record.checker);
   expect(checkerFingerprint()).toBe(record.checker);
+  // The run it names passed that commit: its answer is saved here, PASS, no findings, that version (roll-101 Q01 J01-3).
+  const read = (f: string) => (existsSync(f) ? readFileSync(f, "utf8") : null);
+  expect(approvalAnswerProblems(record, read)).toEqual([]);
+  // The answer was saved no earlier than the day Astra passed it.
+  const added = git("log", "--diff-filter=A", "--format=%as", "--", answerPath((record as { astraRun?: string }).astraRun)!).trim().split("\n").at(-1) ?? "";
+  expect(added >= (record as { passedOn?: string }).passedOn!).toBe(true);
+});
+
+// Astra roll-101 Q01, J01-3: with the genuine commit and checker, changing only the run to roll-999999/Q99 passed.
+it("needs the named run's saved answer: PASS, no findings, that commit, the exact file", () => {
+  const commit = "9ccb0ce03fb065f026729dfdf020fa70c2e66865";
+  const answer = (over: { q?: string; version?: string; verdict?: string; failed?: number; findings?: string } = {}) => [
+    `# ${over.q ?? "Q01"}: Later recheck: Guide dates`,
+    "",
+    `Owner: site guides. Version ${over.version ?? "9ccb0ce0"}, which follows c7db749d6. Verdict: **${over.verdict ?? "PASS"}**. Passed 3, failed ${over.failed ?? 0}, not checked 0.`,
+    "",
+    "## Findings, word for word",
+    "",
+    over.findings ?? "none",
+    "",
+    "## Answers",
+    "",
+    "1. Yes.",
+    "",
+  ].join("\n");
+  const good = answer();
+  const record = { ...valid, astraRun: "roll-131/Q01", commit, answer: answerFingerprint(good) };
+  const files = (text: string | null, at = "docs/content/source-reviews/approvals/roll-131-Q01.md") => (f: string) => (f === at ? text : null);
+  expect(answerPath("roll-131/Q01")).toBe("docs/content/source-reviews/approvals/roll-131-Q01.md");
+  expect(approvalAnswerProblems(record, files(good))).toEqual([]);
+  // The reproduction: everything else right, an unrelated run named.
+  expect(approvalAnswerProblems({ ...record, astraRun: "roll-999999/Q99" }, files(good))).not.toEqual([]);
+  // No saved answer, or the build can't read it: no date.
+  expect(approvalAnswerProblems(record, files(null))).not.toEqual([]);
+  expect(approvalAnswerProblems(record, () => { throw new Error("unreadable"); })).not.toEqual([]);
+  // An answer that differs in any way that matters, with its own fingerprint so only the content is wrong.
+  for (const text of [
+    answer({ verdict: "FIX FIRST" }), answer({ verdict: "PASS WITH NOTES" }), answer({ failed: 1 }), answer({ version: "c7db749d" }),
+    answer({ q: "Q02" }), answer({ findings: "J01-1 — blocker — something is wrong." }), good.replace("Verdict: **PASS**", "Verdict: PASS"),
+    `${good}\nOwner: someone. Version 9ccb0ce0. Verdict: **PASS**. Passed 1, failed 0, not checked 0.\n`,
+  ]) expect(approvalAnswerProblems({ ...record, answer: answerFingerprint(text) }, files(text)), text).not.toEqual([]);
+  // The saved file edited after the record named it.
+  expect(approvalAnswerProblems(record, files(`${good}\nAdded later.\n`))).not.toEqual([]);
+  expect(approvalAnswerProblems(null, files(good))).not.toEqual([]);
 });

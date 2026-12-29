@@ -28,16 +28,17 @@ vi.mock("../../components/trust/FooterCheckDate", async (load) => ({
   ...(await load<typeof import("../../components/trust/FooterCheckDate")>()),
   FooterCheckDate: ({ on, dueOn }: { on: string; dueOn: string }) => <span data-footer-check={on} data-footer-due={dueOn} />,
 }));
-// What the reader's browser finds when it looks again (components/trust/still-current.ts): checks dated in `expired`
-// have run out there, as on a tab left open past the due day. Rendering on the server shows what was sent.
-const { expired } = vi.hoisted(() => ({ expired: new Set<string>() }));
+// What the reader's browser has found (components/trust/still-current.ts). By default it has looked and found each
+// check current; checks dated in `expired` have run out there, as on a tab left open past the due day; with `browser.js`
+// false it has never looked, as a page read without JavaScript or whose script failed.
+const { expired, browser } = vi.hoisted(() => ({ expired: new Set<string>(), browser: { js: true } }));
 vi.mock("../../components/trust/still-current", async (load) => ({
   ...(await load<typeof import("../../components/trust/still-current")>()),
-  useStillCurrent: (on: string, _dueOn: string, initial: boolean) => (expired.has(on) ? false : initial),
+  useCheckState: (on: string) => (!browser.js ? "unknown" : expired.has(on) ? "overdue" : "current"),
 }));
 vi.mock("../../lib/trust/guide-check-dates-approval.mjs", async (load) => ({
   ...(await load<typeof import("../../lib/trust/guide-check-dates-approval.mjs")>()),
-  GUIDE_CHECK_DATES_APPROVAL: { astraRun: "roll-31/Q01", verdict: "PASS", commit: "0123abcd".repeat(5), checker: "ab".repeat(32), passedOn: "2026-12-10", benAgreedOn: "2026-12-11" },
+  GUIDE_CHECK_DATES_APPROVAL: { astraRun: "roll-31/Q01", verdict: "PASS", commit: "0123abcd".repeat(5), checker: "ab".repeat(32), answer: "cd".repeat(32), passedOn: "2026-12-10", benAgreedOn: "2026-12-11" },
 }));
 
 const TODAY = "2027-02-01";
@@ -60,6 +61,7 @@ beforeEach(() => {
 });
 afterEach(() => {
   expired.clear();
+  browser.js = true;
   vi.useRealTimers();
   vi.restoreAllMocks();
 });
@@ -159,4 +161,24 @@ it("a check that runs out on an open page: the guide line, recent checks, next r
   expired.clear();
   expect(render(<MemberGuideChanges route="/library/whats-changed" showRecent />)).toContain("Next source review due on <time dateTime=\"2027-04-15\">");
   expect(render(await FreshnessPage())).toContain('<td data-label="Sources checked"><time dateTime="2027-01-15">');
+});
+
+// Astra roll-101 Q01 J01-2 and Q02 J01-1: a date the server sends stays on a page read without JavaScript however long
+// it is left open, so no per-guide date is sent at all; each shows only once the browser confirms it is current.
+it("without JavaScript no check date shows anywhere: guide line, recent checks, next review, guide list or footer", async () => {
+  browser.js = false;
+  const [before] = CHECK_RULE.guideChecked.split("[date]");
+  vi.spyOn(release, "servedPath").mockImplementation((href) => href);
+  const page = render(<GuidePage guide={current} today={TODAY} />);
+  expect(page).not.toContain(before);
+  expect(page).not.toContain('dateTime="2027-01-15"');
+  const member = render(<MemberGuideChanges route="/library/whats-changed" showRecent />);
+  expect(member).not.toContain('dateTime="2027-01-15"');
+  vi.mocked(guides.getGuides).mockReturnValue([current]);
+  const only = render(<MemberGuideChanges route="/library/whats-changed" showRecent />);
+  expect(only).not.toMatch(/Next source review due on|Our check was due on/);
+  const list = render(await FreshnessPage());
+  // The cell is empty: neither the date nor words that would be wrong while the check is current.
+  expect(list).toContain('<td data-label="Sources checked"></td>');
+  expect(list).not.toContain('<time dateTime="2027-01-15"');
 });
