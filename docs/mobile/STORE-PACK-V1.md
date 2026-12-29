@@ -30,8 +30,8 @@ section 7 for how the stores' release controls allow that.
 | Sign-in that stays, course resume | Yes | Yes | Steps 6, 5a |
 | Household sharing (invite, approve, remove, leave) | **Off at launch** (Ben, 29 Dec): held in code (`lib/sync/held.ts`). No store text, screenshot, reviewer note or privacy answer describes it | Same | Not tested at launch (step 6a) |
 | Membership | Sold as an Apple auto-renewing subscription in the app (A7, on the Apple subscriptions branch, see below) | Not sold: consumption-only. Members who joined on the web sign in | Steps 12, 13 |
-| Account deletion, immediate and at the end of the paid period | Yes | Yes | Step 10 |
-| Share-to-check (the checker, `CheckThis` extension) | Ben decides (see below) | Ben decides | Checker list in RELEASE.md |
+| Account deletion: immediate for every account; at the end of the paid period also offered for a membership bought on keepwise.uk | Yes | Yes | Step 10 |
+| Share-to-check | Off. No CheckThis.appex | Off. No share alias | SUBMISSION blocker 14 |
 
 **Where the Apple purchase code lives.** At 2351a56b8 none of it is in this branch. It is on the Apple
 subscriptions branch (commit 0ccfd42ee), which joins the launch build before submission: the purchase screen
@@ -64,10 +64,10 @@ before LISTING.md version 3 is approved, and the reviewer note names it.
 | Apple 3.1.1 in-app purchase | **High if not met.** The app opens member courses and the member library. 3.1.1 says unlocking "access to premium content" must use in-app purchase. 3.1.3(f) does not fit KeepWise (section 2a). | **Decided 22 Dec (Ben): Plan B1.** The membership is sold as an Apple auto-renewing subscription on iPhone and iPad (A7). The purchase screen is `/app/membership`. Since 28 Dec the plan is one January release of everything once Apple approves (section 1); the older "Android late January, iPhone early February" split is withdrawn. |
 | Apple 2.3.2 metadata for paid items | The listing must say which features need a purchase and that the membership is an auto-renewing subscription. | LISTING.md version 3 has a MEMBERSHIP section and Terms of Use and privacy links (pending Ben + Astra). |
 | Apple subscription page and metadata | Apple asks for links to the Terms of Use and privacy policy in the app and in the App Store metadata, and a purchase screen that shows the product, period, benefits, full renewal price and how to restore. | Purchase screen (A7): Apple's price per period, the renewal terms line (CLM-393-002), Restore purchases, Manage subscription, and links to /terms and /privacy (`components/apple/ApplePaywall.tsx` on the Apple subscriptions branch (commit 0ccfd42ee)). Still missing: what each tier includes (CLM-393-019, 020), the UK pre-purchase information (CLM-393-021) and the renewal line by the buttons (CLM-393-022), which wait for Ben and the legal check; no buy button shows until they are approved. |
-| Apple 5.1.1(v) account deletion | Required because the app lets people sign in. With a subscription, Apple accepts scheduled deletion only beside an option to delete the account immediately; Apple billing goes on after a KeepWise account is deleted unless the person cancels with Apple. | The deletion page must offer immediate deletion and, optionally, deletion at the end of the paid period, say that an Apple subscription must also be cancelled in Apple's settings (CLM-400-121, on the Apple subscriptions branch (commit 0ccfd42ee)), and link to managing it. RELEASE.md (commit c7ef4389) makes the immediate option a device-test requirement. The website deletion page at 2351a56b8 still offers "End my membership now and continue" or "Delete my account when my membership ends": the immediate route for an Apple subscriber, and the shared-plan treatment, are website work (Q04) and are tested in section 6, step 10. |
+| Apple 5.1.1(v) account deletion | Required because the app lets people sign in. With a subscription, Apple accepts scheduled deletion only beside an option to delete the account immediately; Apple billing goes on after a KeepWise account is deleted unless the person cancels with Apple. | The deletion page must offer immediate deletion and, for a membership bought on keepwise.uk only, deletion at the end of the paid period, say that an Apple subscription must also be cancelled in Apple's settings (CLM-400-121, on the Apple subscriptions branch (commit 0ccfd42ee)), and link to managing it. RELEASE.md (commit c7ef4389) makes the immediate option a device-test requirement. The website deletion page at 2351a56b8 still offers "End my membership now and continue" or "Delete my account when my membership ends": the immediate route for an Apple subscriber, and the shared-plan treatment, are website work (Q04) and are tested in section 6, step 10. |
 | Apple 2.1 reviewer access | Reviewers can't read an inbox for sign-in codes. | Up to four synthetic reviewer accounts (never had, expired, active, and deletion for the deletion test), each with its own fixed code, switched on with `REVIEWER_SIGN_IN` (SUBMISSION.md). Run `scripts/reviewer-accounts.mjs` a day before submission and paste the accounts in App Review Information and Play App access. |
 | Apple 2.3 accurate metadata | Listing must match the build. | LISTING.md version 3: a section stays out until its section 6 step passes on the signed release build. |
-| Apple Kids category, Play Families policy | Content is about children but accounts and purchases are for adults. Google judges the audience by who the app is designed for, its content and presentation, and supervised use does not by itself rule children out (roll-117 Q04 J01-7, Q05 J01-3). | Apple: never the Kids category, no "Made for Kids". Play target audience: **Ben decides, from an assessment written here before submission**, not fixed in advance. The assessment reads the January course, academy, emergency page, illustrations and language: adults sign in and buy; the household plan, guides and reminders are written to adults; but the family course and the academy include parts children read or answer themselves with an adult, and the emergency page speaks to children ("Tell an adult you trust now"). The two honest answers: **adults only** (18 and over, if the assessment finds no part designed for children to take part in) or **adults and children together** (add the matching younger age groups; then Google's Families policy applies before submission: no ads, no data collected from children, a neutral age question if any part is for adults only, and the Families declarations). Record the answer and the assessment here: [Ben's answer, date] |
+| Apple Kids category, Play Families policy | Content is about children but accounts and purchases are for adults. Google judges the audience by who the app is designed for, its content and presentation, and supervised use does not by itself rule children out (roll-117 Q04 J01-7, Q05 J01-3). | Apple: never the Kids category, no "Made for Kids". Play target audience: **Ben decides, from an assessment written here before submission**, not fixed in advance. The assessment reads the January course, academy, emergency page, illustrations and language: adults sign in and buy; the household plan, guides and reminders are written to adults; but the family course and the academy include parts children read or answer themselves with an adult, and the emergency page speaks to children ("Tell an adult you trust now"). The two honest answers: **adults only** (18 and over, if the assessment finds no part designed for children to take part in) or **adults and children together** (add the matching younger age groups; then Google's Families policy applies before submission: no ads; identify and disclose the technical data collected from children and users of unknown age (page address, time, IP address and the location a processor infers, as the privacy notice "For children" and section 4 say); check that only permitted identifiers and SDKs are used; a neutral age question if any part is for adults only; and complete the Families declarations (roll-129 Q04 J01-7)). Record the answer and the assessment here: [Ben's answer, date] |
 | Age rating | Emergency and guide pages name sextortion, grooming and self-harm services, and Who to contact gives crisis steps (when to call 999, keeping someone safe, overdose and self-harm routes). An adult tick is not age assurance. | **No predicted rating; use the rating the questionnaires give.** Ben answers both from the launch build as it is (household sharing off, Ben 29 Dec; answer again before sharing is ever switched on), using the full answer tables in "Age rating answers" below (roll-117 Q05 J01-2). Content-frequency answers follow a read of the whole January library, not this table alone. |
 | Play policy: billing | Low. Google's Payments policy (answer 10281818): "Google Play allows any app to be consumption-only, even if it is part of a paid service." Google allows some explanatory wording without links in consumption-only apps. | We choose a stricter line than Google requires: nothing can be bought in the Android app, no links to buy, and the only membership wording is "Memberships can't be bought in this app." Android keeps the no-purchase guards (middleware, native URL blocks, store-guard.js, data-kw-buy tags). |
 | Play: testing before production | Google's 12-tester, 14-day closed-test rule applies to new **personal** developer accounts, not to every organisation account. | Ben checks which account type the console shows. If it is an organisation account, the rule doesn't apply; run internal testing either way. If the console asks for testing, follow what it asks. |
@@ -207,8 +207,9 @@ temporary content", so:
 
 - Listing URLs must be the real pages, never the home page. Apple Support URL: the real support page
   (https://keepwise.uk/trust today; use the path the quiet-opening PR keeps open). Apple Privacy Policy URL and
-  Play privacy policy: https://keepwise.uk/privacy. Terms of Use (Apple description and License Agreement
-  decision): https://keepwise.uk/terms. Play account deletion URL: https://keepwise.uk/account/delete.
+  Play privacy policy: https://keepwise.uk/privacy. Terms of Use (EULA) in the Apple description:
+  https://www.apple.com/legal/internet-services/itunes/dev/stdeula/. Use Apple's standard EULA only. KeepWise
+  subscription terms: https://keepwise.uk/terms. Play account deletion URL: https://keepwise.uk/account/delete.
   Leave Apple's optional Marketing URL and Play's website field empty while the holding page is up.
 - Before submission, open each of those URLs signed out, on a phone, and check that each shows the real page and
   not the holding page.
@@ -389,18 +390,21 @@ a location comes from it.
 
 ### Who receives personal data, and on what basis (Apple 5.1.2(i); roll-117 Q04 J01-6)
 
-Only transfers the January app and its web view really make. None needs an extra permission prompt: each is needed
-to give the service the person asked for, and is described in the privacy notice ("Who else handles it for us").
-No blanket consent screen is added. Engineering checks this table against the section 6 proxy log and Ben confirms
-it with the privacy notice before he attests; a row the log contradicts is fixed before submission.
+Only transfers the January app, its web view and our server really make. Most are needed for the service the person
+asked for; optional reminders rely on consent (row below). Each is described in the privacy notice ("Who else
+handles it for us", "Emails we send", "What we get from Apple"). No blanket consent screen is added. Engineering
+checks this table against the section 6 proxy log **and the server's own records** (the email sender's message log,
+Apple's notifications, the database), and Ben confirms it with the privacy notice before he attests; a row either
+contradicts is fixed before submission (roll-129 Q04 J01-6).
 
 | Recipient | Data | Purpose | Basis (UK GDPR) | When | Permission needed? |
 |---|---|---|---|---|---|
 | Cloudflare (hosting and edge) | IP address, request details, security events | Serve keepwise.uk inside the app; block abuse | Contract (service); legitimate interests (security) | Every online request | No: needed to load any page. Refusal = use the bundled offline screens only |
 | Supabase (accounts database) | Email, account ID, sign-in session, and what a signed-in person chooses to save to their account (list it from the section 4 inventory) | Sign-in and the member account | Contract | At sign-in and when a signed-in person saves | No: only after the person chooses to sign in |
-| Email sender (sign-in codes) | Email address, the code email, delivery events | Send the sign-in code the person asked for | Contract | When the person asks for a code | No: only on request |
+| Email sender (sign-in codes and service notices) | Email address, the email, delivery events | Sign-in codes the person asks for; service notices about their account and membership (confirmations, cancellation and refund notices, renewal reminders the law requires) | Contract; legal obligation (required notices) | When the person asks for a code, or when the account event happens | No: part of the account the person opened |
+| Email sender (optional reminders) | Email address, the choice and when it was made, delivery events | Check-in reminders the person chooses, where available | **Consent** | Only after the person opts in; we record the choice and when | **Yes**: asked when the person turns reminders on. Refusing changes nothing else; stopping (unsubscribe link or account setting) ends them at once |
 | Stripe (web payments) | For memberships bought on keepwise.uk: payment reference, plan and status read by our server | Show the member's status and receipts | Contract; legal obligation (records) | Server side, when a web member opens Account | No: the app sends nothing to Stripe and offers no web purchase |
-| Apple (App Store purchases, iPhone and iPad) | Signed transaction, product, original transaction ID | Buy, restore and check an Apple membership | Contract | When the person buys, restores or opens the app as an Apple member | No: Apple's own purchase sheet asks the person |
+| Apple (App Store purchases, iPhone and iPad) | Outgoing: a random account number (`appAccountToken`) we give Apple with each purchase, so Apple's messages say whose payment it is. Coming back: signed transaction, product, original transaction ID | Buy, restore and check an Apple membership | Contract | When the person buys or restores | No: Apple's own purchase sheet asks the person |
 | Google | Nothing from KeepWise (no Play Billing, no Google SDKs, no analytics) | | | | |
 
 On-device only, never sent: the household lock, reminders, widgets data, the code word card and the offline plan copy.
@@ -450,8 +454,9 @@ Google Play Data safety (every answer, roll-112 Q04 J01-7):
 | Independent security review | No (no qualifying assessment has been done; Astra's review doesn't count) |
 | Account creation | Yes: email and a one-time code, on the website inside the app |
 
-Deletion (both stores): the route must offer immediate deletion beside deletion at the end of the paid period, say
-that an Apple subscription goes on being billed until it is cancelled in Apple's settings, with a link, and say
+Deletion (both stores): a free account is deleted straight away; a membership bought on keepwise.uk can be deleted
+straight away or at the end of the paid period; an Apple membership is deleted straight away (roll-129 Q05 J01-2).
+The route must say that an Apple subscription goes on being billed until it is cancelled in Apple's settings, with a link, and say
 what is kept: payment records for six years from the end of the financial year (`PAYMENT_RETENTION`), and for
 Apple subscriptions the rule in `APPLE_RETENTION` (our Apple payment records deleted with the account; a coded
 Apple reference and a date removed at the first clean-up after 24 months from deletion or from Apple's last
@@ -530,7 +535,9 @@ it proves (LISTING.md version 3); a line whose step fails or isn't run comes out
    asks to sign in again, as the note says.
 6a. Android network check for purchase data (roll-117 Q04 J01-4): with a proxy log on the test phone, open the
    receipts, the account export, cancellation and account deletion, and any other page that carries a transaction.
-   Record whether any request body from the phone carries a purchase reference, amount or plan. Write the result in
+   Look at the whole of every request that leaves the phone: address, query string, headers, cookies and body
+   (roll-129 Q04 J01-4). Record whether any of them carries a purchase reference, amount, plan or transaction
+   status, and whether a person can use the app without that request (required or optional). Write the result in
    the January Google table's Purchase history row.
 6b. Not at launch: household sharing is off for launch (Ben, 29 Dec). Run this step only in a later release that
    switches sharing on. Household sharing with two test adults on two phones: start sharing, invite, ask to join, approve, see the
@@ -550,10 +557,11 @@ it proves (LISTING.md version 3); a line whose step fails or isn't run comes out
    code word widget opens the locked code word card; there is no Lock Screen or StandBy widget (left out on
    purpose: a shared phone's Lock Screen shows to anyone); check-in shows the right days.
 10. Delete my account: offline note when offline. Online, with no membership: deletion completes and signs out.
-    With an **active** membership (web and Apple sandbox): the page offers deletion **now** and at the end of the
-    paid period, explains that Apple billing continues until cancelled in Apple's settings and links there, and
-    deletion now completes. Afterwards the Apple subscription is still visible in Apple's
-    settings until cancelled.
+    With an **active membership bought on keepwise.uk**: the page offers deletion **now** and at the end of the paid
+    period; both complete. With an **active Apple sandbox membership**: the page offers deletion **now** only,
+    explains that Apple billing continues until cancelled in Apple's settings and links to managing it, and deletion
+    completes. Afterwards the Apple subscription is still visible in Apple's settings until cancelled (roll-129 Q05
+    J01-2).
 11. Light and dark mode, largest text size, VoiceOver or TalkBack on home and Who to contact: everything reads
     and nothing overlaps.
 12. iPhone and iPad only (A7, sandbox Apple account): the purchase screen shows each product's name, period, full

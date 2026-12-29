@@ -115,6 +115,7 @@ public class EmergencyActivity extends Activity {
                 v.destroy();
                 page = null;
                 waitingForTop = false;
+                waitingLink = null;
                 showCalls();
                 return true;
             }
@@ -136,7 +137,11 @@ public class EmergencyActivity extends Activity {
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
-        if (page != null) page.loadUrl(pageFor(intent));
+        if (page == null) return;
+        // Roll-127 Q01 J01-1: a link that arrives while the neutral top is still loading (Android calls onRestart
+        // before this) waits for that page to show, then opens; loading it now would cut the neutral page off.
+        if (waitingForTop) waitingLink = pageFor(intent);
+        else page.loadUrl(pageFor(intent));
     }
 
     /** H11 J01-1: coming back from Recents, the dialer or Home shows the top of the page, with nothing opened. */
@@ -154,10 +159,16 @@ public class EmergencyActivity extends Activity {
     }
 
     private boolean waitingForTop;
+    /** A section link that came in while the neutral top was loading; opened once it shows. */
+    private String waitingLink;
 
     private void topDrawn() {
         waitingForTop = false;
-        if (page != null) page.setVisibility(View.VISIBLE);
+        if (page == null) return;
+        page.setVisibility(View.VISIBLE);
+        String link = waitingLink;
+        waitingLink = null;
+        if (link != null && !PAGE.equals(link)) page.loadUrl(link);
     }
 
     @Override

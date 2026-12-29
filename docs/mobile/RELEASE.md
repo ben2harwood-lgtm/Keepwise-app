@@ -106,8 +106,9 @@ Keep the checker off unless the archive being tested is the separately approved 
    Reconnect and tap **Continue to delete my account**. Check the signed-out instructions and email link.
 3. On an R1 test build, sign in with a disposable test account. Verify the same session from home and
    Account. With an **active** membership, the deletion page must offer **an option to delete the account
-   immediately** (Apple's account-deletion guidance for subscriptions; review finding J01-2), beside any scheduled
-   deletion at the end of the paid period, and must explain what happens to billing. A running membership must
+   immediately** (Apple's account-deletion guidance for subscriptions; review finding J01-2). Deletion at the end of
+   the paid period is offered only for a membership bought on keepwise.uk; an Apple membership is deleted straight
+   away (roll-129 Q05 J01-2). The page must explain what happens to billing. A running membership must
    never block deletion, and support email alone is not enough. Walk every step through the app: confirmation,
    cancel, done and the POST to `/auth/delete-account` (the native guards allow all deletion child routes), then
    deletion and sign-out. Check for prices or buying links on each deletion screen. The one place an iPhone build shows prices and Subscribe is Apple's own purchase screen, "Membership in the KeepWise app" (STORE-PACK-V1.md section 2); anywhere else is a fault (roll-92 Q03 J01-10).
