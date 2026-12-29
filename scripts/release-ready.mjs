@@ -44,6 +44,10 @@ export function launchChecked(release, { note = NOTE, commit = () => git("rev-pa
   } catch { return false; }
 }
 
+/** The tests set their own release, address and Worker settings, so the real ones must not reach them: deletion on, for one, fails the tests for deletion off. */
+export const plainEnv = (env = process.env) => Object.fromEntries(Object.entries(env)
+  .filter(([name]) => !/^(?:NEXT_PUBLIC_|KEEPWISE_|PRICING_|RETENTION_|SUPABASE_|RESEND_|STRIPE_|APPLE_|SUPPORT_)/.test(name) && !["PLUS_ON_SALE", "APP_URL"].includes(name)));
+
 function main() {
   rmSync(NOTE, { force: true });
   const fail = (why) => { console.error(`✖ Not ready to launch: ${why}`); process.exit(1); };
@@ -56,8 +60,7 @@ function main() {
     console.log(`\n→ ${name}`);
     if (spawnSync(command, args, { cwd: ROOT, stdio: "inherit", env }).status !== 0) fail(`${name} failed.`);
   };
-  // The tests set their own release and address, so the build's own must not reach them.
-  const plain = Object.fromEntries(Object.entries(process.env).filter(([name]) => !/^(?:NEXT_PUBLIC_|KEEPWISE_|PRICING_)/.test(name) && !["PLUS_ON_SALE", "APP_URL"].includes(name)));
+  const plain = plainEnv();
   const settings = settingsCode();
   // Next also reads these files when it builds, and the checks don't.
   const files = [".env", ".env.local", ".env.production", ".env.production.local"].filter((name) => existsSync(join(ROOT, name)));

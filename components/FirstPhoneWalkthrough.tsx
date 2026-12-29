@@ -497,6 +497,8 @@ export function CannotRead({ what, onRetry, onBlank, blankLabel }: {
  * (Astra roll-102 Q05 J01-4). A reload starts afresh.
  */
 let lostTicks = false;
+/** The page that is open now may not be the one whose save was refused. */
+const lostShown = new Set<(lost: boolean) => void>();
 /** Stays until the adult ticks something again: a save that could not go in is never dropped in silence. */
 function TicksDropped() {
   return <p role="alert" data-ticks-dropped>{TICKS_DROPPED}</p>;
@@ -604,7 +606,11 @@ export function FirstPhoneWalkthrough({ facts }: { facts: FactSet<Step> }) {
   const outstanding = () => waiting.current.some((edit) => !quiet.current.has(edit));
   // The adult's last ticks weren't saved, because the saved ones were cleared or replaced elsewhere (Astra roll-83 Q01 J01-4).
   const [dropped, showDropped] = useState(() => lostTicks);
-  const setDropped = useCallback((lost: boolean) => { lostTicks = lost; showDropped(lost); }, []);
+  const setDropped = useCallback((lost: boolean) => { lostTicks = lost; showDropped(lost); lostShown.forEach((tell) => tell(lost)); }, []);
+  useEffect(() => {
+    lostShown.add(showDropped); showDropped(lostTicks);
+    return () => { lostShown.delete(showDropped); };
+  }, []);
 
   /** Puts the waiting changes into the saved record, on top of whatever another tab has saved by then. */
   const save = useCallback(async () => {

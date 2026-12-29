@@ -467,6 +467,18 @@ describe("first-phone answers in this browser", () => {
     expect([data.get(STORAGE_KEY), b.readAnswers()]).toEqual([again, a]);
   });
 
+  it("doesn't take a replaced record's child for its own when Keep waited for its turn (roll-102 Q03 J01-1)", async () => {
+    const { b, kept } = await files();
+    const started = b.answersNow().started;
+    store(kept(a, [2], { id: "1".repeat(16), made: "1".repeat(16) }));
+    b.changeAnswers(a, started);
+    b.readAnswers();
+    const theirs = kept(a, [3], { id: "2".repeat(16), made: "2".repeat(16) });
+    store(theirs);
+    expect(b.keepAnswersFrom(a, true, started)).toBe("gone");
+    expect(data.get(STORAGE_KEY)).toBe(theirs);
+  });
+
   it("forgets a child only this tab remembered once the record is another one, or is saved (Q16 J01-1, J01-2)", async () => {
     const { b, kept } = await files();
     b.setAnswers(a, true);

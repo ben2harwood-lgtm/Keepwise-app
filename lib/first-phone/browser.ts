@@ -295,7 +295,10 @@ export function mayRemove(alone: boolean): void {
 export function keepAnswersFrom(choices: FirstPhoneChoices, keep: boolean, seen: string | null, alone = true): "done" | "changed" | "gone" {
   if (keep && !alone) throw new Error("Another tab may be writing");
   mayRemove(alone);
+  const own = temporary !== null;
   const stored = storedAnswers();
+  // This tab's own answers have just gone with a clear made elsewhere: what is kept now, even the same four answers, is another record.
+  if (own && !temporary) return "gone";
   if (stored.state === "blocked" || (stored.state === "withdrawn" && !stored.asked)) throw new Error("Could not read saved choices");
   if (!temporary && clearedSince(seen)) return "gone";
   if (stored.state === "kept" && stored.raw !== seen) {

@@ -66,7 +66,6 @@ describe("lines the outside check asked the privacy notice to add", () => {
     const ids = all.map(({ id }) => id);
     const terms = await notice(ids, { page: "terms", apple: true });
     expect(has(terms, NOTICE_ADDITIONS.termsApple.id)).toBe(true);
-    expect(has(terms, NOTICE_ADDITIONS.termsApplePrice.id)).toBe(true);
     // Before anything about our own payments, and the places it names are really there.
     const [line] = NOTICE_ADDITIONS.termsApple.lines;
     expect(terms.indexOf(line)).toBeLessThan(terms.indexOf("Membership at a glance"));

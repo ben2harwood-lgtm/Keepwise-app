@@ -114,11 +114,6 @@ export const NOTICE_ADDITIONS = {
     id: "CLM-1227-062",
     lines: ["Your plan is locked by the KeepWise page your browser loads from us, so you are trusting that page as well as the lock."],
   },
-  /** Apple's UK terms, section I: the reasons for a price rise must be set out in the app provider's own terms. */
-  termsApplePrice: {
-    id: "CLM-1227-068",
-    lines: ["If the price of your Apple subscription goes up, it will be because our costs, taxes or exchange rates have changed, or because the membership includes more."],
-  },
   appleReference: {
     id: "CLM-1227-069",
     lines: ["We have a legitimate interest in keeping this coded reference, so that one Apple subscription can’t be used for two households."],

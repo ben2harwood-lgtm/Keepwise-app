@@ -3,7 +3,7 @@ import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { forTheRealSite, launchChecked, leftOn, settingsCode } from "../scripts/release-ready.mjs";
+import { forTheRealSite, launchChecked, leftOn, plainEnv, settingsCode } from "../scripts/release-ready.mjs";
 
 const saved = (text: string) => { const note = join(mkdtempSync(join(tmpdir(), "kw-ready-")), "note.json"); writeFileSync(note, text); return note; };
 const at = (note: string, commit = "abc", changes = "") => ({ note, commit: () => commit, changes: () => changes, settings: () => "s" });
@@ -34,6 +34,10 @@ describe("a build for keepwise.uk needs every launch check to have passed", () =
     }
   });
 
+  it("keeps the real settings away from the tests, which set their own", () => {
+    expect(plainEnv({ PATH: "/bin", RETENTION_ERASE: "1", RETENTION_TIMER_SECRET: "x", SUPPORT_EMAIL: "a@b.example", SUPABASE_URL: "x", RESEND_API_KEY: "x", STRIPE_SECRET_KEY: "x",
+      APPLE_KEY: "x", APP_URL: "https://keepwise.uk", KEEPWISE_RELEASE: "r1", NEXT_PUBLIC_APP_URL: "x", PLUS_ON_SALE: "1" } as never)).toEqual({ PATH: "/bin" });
+  });
   it("knows the real address however it is written", () => {
     for (const address of ["https://keepwise.uk", "https://KEEPWISE.UK/", "https://www.keepwise.uk", "https://keepwise.uk.:443"]) {
       expect(forTheRealSite({ APP_URL: address } as never), address).toBe(true);
