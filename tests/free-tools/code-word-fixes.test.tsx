@@ -119,7 +119,7 @@ describe("family code word: Astra B35 and B36", () => {
     // 999 (a crime happening now and someone coming to collect included), the watching question, hang up and the line
     // check, the bank (shared words SETTLED order D, C, A, bank), then the callback, and only then 101, Report Fraud and Northern Ireland (Q03 J01-1 to J01-3).
     // Astra roll-53 Q02 J01-2 and shared words SETTLED 29 Dec: 101 and its Northern Ireland line come after the callback.
-    const order = [FIX.EMERGENCY.now, FIX.EMERGENCY.collect, FIX.WATCHING, `${FIX.ON_A_CALL.now} ${LANDLINE}`, `${FIX.OTHERWISE} ${BANK}`, FIX.PASSWORD_OR_CODE, `${FIX.ALREADY.ask} ${FIX.ALREADY.link}`, FIX.ON_A_CALL.callBack, FIX.STILL_101, FIX.NI_NETWORK, FIX.REPORT];
+    const order = [FIX.EMERGENCY.now, FIX.EMERGENCY.collect, FIX.WATCHING, `${FIX.ON_A_CALL.now} ${LANDLINE}`, `${FIX.OTHERWISE} ${BANK}`, FIX.PASSWORD_OR_CODE, `${FIX.ALREADY.ask} ${FIX.ALREADY.link}`, FIX.ON_A_CALL.callBack, FIX.REPORT, FIX.NI_NETWORK];
     for (const line of order) {
       expect(text.indexOf(line), line).toBeGreaterThan(-1);
       expect(text.indexOf(line), line).toBeLessThan(step1);
@@ -131,13 +131,17 @@ describe("family code word: Astra B35 and B36", () => {
     // No 101 before the line check (Q03 J01-1). Since Astra roll-53 Q02 J01-2 and shared words SETTLED 29 Dec, shared words
     // item 2's 101 sentence comes straight after the callback, with the network line straight after that (Q03 J01-2).
     expect(box.indexOf("101")).toBeGreaterThan(box.indexOf(LANDLINE));
-    expect(box.indexOf("101")).toBe(box.indexOf(FIX.STILL_101) + FIX.STILL_101.length - 4);
-    expect(box.slice(box.indexOf(FIX.ON_A_CALL.callBack) + FIX.ON_A_CALL.callBack.length, box.indexOf(FIX.STILL_101)).trim()).toBe("");
-    expect(box.slice(box.indexOf(FIX.STILL_101) + FIX.STILL_101.length, box.indexOf(FIX.NI_NETWORK)).trim()).toBe("");
-    expect(box.indexOf("101", box.indexOf(FIX.NI_NETWORK) + FIX.NI_NETWORK.length)).toBeGreaterThan(box.indexOf(FIX.ON_A_CALL.callBack));
+    // Shared words item 3, with its Scotland exception, straight after the callback, then B straight after it.
+    expect(box.indexOf("101")).toBeGreaterThan(box.indexOf(FIX.REPORT));
+    expect(box.slice(box.indexOf(FIX.ON_A_CALL.callBack) + FIX.ON_A_CALL.callBack.length, box.indexOf(FIX.REPORT)).trim()).toBe("");
+    expect(box.slice(box.indexOf(FIX.REPORT) + FIX.REPORT.length, box.indexOf(FIX.NI_NETWORK)).trim()).toBe("");
+    expect(box).not.toContain("still happening");
+    expect(FIX.REPORT).toContain("In Scotland, also call 999 if the scam is happening right now. Elsewhere, for other ongoing scams, call 101.");
+    expect(FIX.REPORT).toContain("If you live in Scotland or it happened there, and it isn't happening now, call Police Scotland");
     expect(box.indexOf("Report Fraud")).toBeGreaterThan(box.indexOf(LANDLINE));
-    expect(box.indexOf("Northern Ireland")).toBe(box.indexOf(FIX.NI_NETWORK) + "In ".length);
-    expect(box.indexOf("Northern Ireland", box.indexOf(FIX.NI_NETWORK) + FIX.NI_NETWORK.length)).toBeGreaterThan(box.indexOf(FIX.ON_A_CALL.callBack));
+    // Every Northern Ireland mention is after the callback: item 3's own, then B. B only once on the panel.
+    expect(box.indexOf("Northern Ireland")).toBeGreaterThan(box.indexOf(FIX.ON_A_CALL.callBack));
+    expect(box.split(FIX.NI_NETWORK)).toHaveLength(2);
     // The bank before ringing anyone back (Q03 J01-3).
     expect(box.indexOf(BANK)).toBeLessThan(box.indexOf(FIX.ON_A_CALL.callBack));
     // The network line right after the 101s (Q03 J01-2).
@@ -186,7 +190,6 @@ describe("family code word: Astra B35 and B36", () => {
     expect(open.split(CODE_WORD_LANDLINE).length).toBeGreaterThan(5);
     // Astra roll-39 Q01 J01-1 and J01-2, her words; the cards keep shared words item 2 without its 101 sentence.
     expect(FIX.EMERGENCY.now).toBe("Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened.");
-    expect(`${FIX.EMERGENCY.collect} ${FIX.STILL_101}`).toBe("If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don't hand anything over. If the scam is still happening and it isn't an emergency, call the police on 101.");
     expect(FIX.EMERGENCY.collect).toBe("If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don't hand anything over.");
     // Astra R39 J01-4's words, without the 999 part, which the lines above now carry.
     expect(`${FIX.ON_A_CALL.now} ${FIX.ON_A_CALL.callBack}`).toBe("Otherwise, if a call worries you, hang up. Use a different phone line if you can. On the same landline, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes after hanging up. Call the person on their usual number.");
@@ -197,9 +200,9 @@ describe("family code word: Astra B35 and B36", () => {
     const { PLAN_SAFETY } = await import("../../lib/household/plan-safety-copy");
     expect(FIX.WATCHING).toBe(PLAN_SAFETY.watched);
     expect(FIX.WATCHING).toBe("Could someone who hurts or controls you be watching this device or your accounts? If you’re afraid of them, don’t change anything yet. Use a device they can’t check and get domestic abuse advice first.");
-    // Shared words item 4, the page version (Astra Q03 J01-2), and item 3 (28 Dec), word for word.
+    // Shared words item 4, the page version (Astra Q03 J01-2), and item 3 (28 Dec, with its Scotland exception of 29 Dec), word for word.
     expect(FIX.NI_NETWORK).toBe("In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.");
-    expect(FIX.REPORT).toBe("Call 999 in an emergency, including if a crime is happening now or a serious crime is about to happen. For other ongoing scams, call 101. If you live in Scotland or it happened there, call Police Scotland on 101 from Scotland or 0300 426 0101 from elsewhere in the UK. For non-emergencies in England and Wales, call 101 if the victim is vulnerable, the suspect is known or easily identified in the UK, or a crime is about to happen. In Northern Ireland, call the police on 101 if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the victim may be vulnerable, or if the police could preserve evidence or prevent a loss. For other scams in England, Wales or Northern Ireland, report to Report Fraud at reportfraud.police.uk or on 0300 123 2040.");
+    expect(FIX.REPORT).toBe("Call 999 in an emergency, including if a crime is happening now or a serious crime is about to happen. In Scotland, also call 999 if the scam is happening right now. Elsewhere, for other ongoing scams, call 101. If you live in Scotland or it happened there, and it isn't happening now, call Police Scotland on 101 from Scotland or 0300 426 0101 from elsewhere in the UK. For non-emergencies in England and Wales, call 101 if the victim is vulnerable, the suspect is known or easily identified in the UK, or a crime is about to happen. In Northern Ireland, call the police on 101 if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the victim may be vulnerable, or if the police could preserve evidence or prevent a loss. For other scams in England, Wales or Northern Ireland, report to Report Fraud at reportfraud.police.uk or on 0300 123 2040.");
   });
 
   it("removes the unsafe and unsupported lines, and never asks for the word before hanging up", async () => {
@@ -428,7 +431,7 @@ describe("family code word: Astra B35 and B36", () => {
     const src = (await import("node:fs")).readFileSync("lib/free-tools/code-word-fixes.ts", "utf8");
     expect(src.match(/export const codeWordFixesHeld = \(\): boolean => (true|false);/g)).toHaveLength(1);
     const open = `${await page(false)} ${await answers(false)}`;
-    for (const line of [FIX.EMERGENCY.now, FIX.EMERGENCY.collect, FIX.STILL_101, FIX.UK_ONLY, FIX.RIGHT_LABEL, FIX.REPORT, FIX.NI_NETWORK, FIX.PASSWORD_OR_CODE, FIX.PRIVACY]) expect(open, line).toContain(line);
+    for (const line of [FIX.EMERGENCY.now, FIX.EMERGENCY.collect, FIX.UK_ONLY, FIX.RIGHT_LABEL, FIX.REPORT, FIX.NI_NETWORK, FIX.PASSWORD_OR_CODE, FIX.PRIVACY]) expect(open, line).toContain(line);
     const { NOW_TITLE: _label, ...rest } = FIX;
     for (const line of Object.values(rest).flatMap((line) => (typeof line === "string" ? [line] : Object.values(line)))) {
       expect(line, line).not.toMatch(/\b(?:safe|safely|protected|guarantee\w*)\b/i);

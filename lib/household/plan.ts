@@ -12,7 +12,7 @@ import { approved } from "./copy";
 import type { ProgrammeId } from "../programmes/catalogue";
 import { getCorrections, type Correction } from "../trust/corrections";
 import { CALLBACK_RULE } from "../../components/free-tools/CallbackCard";
-import { BANK, LANDLINE, SIGNED_999 } from "../free-tools/code-word-fixes";
+import { BANK, PLAN_LANDLINE, SIGNED_999 } from "../free-tools/code-word-fixes";
 import { PLAN_SAFETY as P } from "./plan-safety-copy";
 import { ACCOUNTS, AI_TOOLS, APPS, CONSOLES, DEVICES, PHONES, isMobile, type AccountId } from "./catalogue";
 import { addDays, deviceCheckPerson, isActionKey, isViewer, readMark, personPhrase, type HouseholdMap, type Person, type PersonId } from "./state";
@@ -72,10 +72,10 @@ const corrected = () => safer() ? 2 : 1;
 /** The account action's reason, also the recovery check's while plan-safety is closed (R40 J01-12). */
 const ACCOUNT_WHY = "The main account unlocks email, photos and backups. It’s the first thing to know if a phone is lost or taken over.";
 /**
- * An instruction to call back: only with the safety wording open, and always after the landline line (LANDLINE, the
+ * An instruction to call back: only with the safety wording open, and always after the landline line (PLAN_LANDLINE, the
  * shared words items 5 and 19, CLM-422-964), because the line they rang may still be connected. Closed, nothing (Astra R40 J01-11).
  */
-const callBack = (step: string): string[] => safer() ? [LANDLINE, step] : [];
+const callBack = (step: string): string[] => safer() ? [PLAN_LANDLINE, step] : [];
 /** The bedtime action's name in the household record, also its title while overnight-place is closed (R40 J01-10). */
 const bedtimeName = (who: string) => `Check the bedtime schedule on ${who === "you" ? "your" : `${who}’s`} phone`;
 
@@ -211,7 +211,7 @@ function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | nu
     steps: [
       "Your bank or the police will never ask you to move money to a “safe account”.",
       // The shared abuse question after hanging up and before any call to the bank (shared words item 1; CLM-422-401).
-      ...(safer() ? [P.bankHangUp, P.watched, LANDLINE, BANK] : []),
+      ...(safer() ? [P.bankHangUp, P.watched, PLAN_LANDLINE, BANK] : []),
       "Keep the first-hour steps somewhere you’ll find them.",
     ],
     link: { href: "/first-hour", label: "Open the first-hour steps" },

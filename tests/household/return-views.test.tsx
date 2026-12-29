@@ -63,15 +63,16 @@ describe("return state words", () => {
     expect(swapped).toContain("You changed this phone on 12 December 2026. Check it again on the new one.");
   });
 
-  it("never names the assigned adult as the one who marked it done (Astra roll-96 Q06 J01-4)", () => {
+  it("never names any adult as the one who marked it done (Astra roll-96 Q06 J01-4, roll-109 Q02 J01-3)", () => {
     const unowned = markDone(family, "codeword", 1, day);
-    expect(plan(unowned)).toContain("Marked complete by you");
+    // Not even you on a local plan: its marks may have been kept from sharing or restored from a download.
+    expect(plan(unowned)).toContain("Marked complete");
+    expect(plan(unowned)).not.toMatch(/Marked complete by/);
     expect(plan(unowned, "p2", true)).toContain("Marked complete on the shared plan");
     expect(plan(unowned, "p2", true)).not.toContain("Marked complete by you");
     // Assigned to the partner: in this browser alone, only its own adult can have pressed it; on a shared plan, anyone.
     const owned = setOwner(unowned, "codeword", "p2", day);
-    expect(plan(owned)).toContain("Marked complete by you");
-    expect(plan(owned)).not.toContain("Marked complete by Partner");
+    expect(plan(owned)).not.toMatch(/Marked complete by/);
     for (const viewer of ["p2", "p4"] as const) {
       expect(plan(owned, viewer, true)).toContain("Marked complete on the shared plan");
       expect(plan(owned, viewer, true)).not.toMatch(/Marked complete by/);
@@ -92,7 +93,7 @@ describe("return state words", () => {
     const whole = text(html.split('id="whole-plan"')[1]);
     expect(whole).toContain("Still to checkWhy we're asking again You changed this phone on 12 December 2026. Check it again on the new one.");
     expect(whole).toMatch(/Set aside for now.*back on 19 December 2026.*Still to check/);
-    expect(whole).toContain("Marked complete by you");
+    expect(whole).toContain("Marked complete");
     for (const card of html.match(/<article.*?<\/article>/g)!) expect(card).toContain("Still to check");
   });
 

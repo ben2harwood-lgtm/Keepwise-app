@@ -332,8 +332,7 @@ try {
     await whole.getByText("Go through Minecraft with Child 4").waitFor();
     await whole.getByText("Still to do").click();
     await page.emulateMedia({ media: "print" });
-    await whole.getByText("Marked complete by Partner", { exact: true }).waitFor();
-    await whole.getByText("Marked complete by you", { exact: true }).waitFor();
+    await whole.getByText("Marked complete", { exact: true }).first().waitFor();
     await whole.getByText("Still to check", { exact: true }).first().waitFor();
     await mapRegion.getByText("Main account: Not answered yet").first().waitFor();
     await page.emulateMedia({ media: "screen" });

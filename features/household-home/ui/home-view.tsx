@@ -191,7 +191,7 @@ function FirstRun({ ready, onStart }: { ready: boolean; onStart: NonNullable<Pla
         {Object.entries(EVENTS).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
       </select>
     </p>
-    <p><label htmlFor={`${id}-starter`}>Who will start the first action?</label><br />
+    <p><label htmlFor={`${id}-starter`}>Who will start the first action you can assign?</label><br />
       <select id={`${id}-starter`} value={starter} style={memberInput} disabled={!ready}
         onChange={(change) => setStarter(change.currentTarget.value as Starter)}>
         {Object.entries(STARTERS).map(([key, label]) => <option key={key} value={key}>{label}</option>)}

@@ -97,7 +97,7 @@ export const checks = [
   {
     id: "roblox", area: "gaming", title: "Roblox", guide: "/library/platforms/roblox", forChild: true,
     steps: [
-      { id: "contact", title: CONTACT, instruction: "In Settings, then Parental Controls, choose their account, then under Communication turn chat off or limit who they can chat with. Review their friends there too." },
+      { id: "contact", title: CONTACT, instruction: "In Settings, then Parental Controls, choose their account, then under Communication turn chat off or limit who they can chat with. Then go back to their Parental Controls page, scroll to Friends and choose Manage." },
       { id: "content", title: CONTENT, instruction: "In the same place, set the content maturity level." },
     ],
   },
@@ -168,13 +168,13 @@ export const checks = [
       // On the child's iPhone: the same menu on the adult's own phone shares the adult's location (Astra roll-96 Q07 J01-1).
       { id: "family", title: LOCATION, childOnly: true, instruction: "On your child’s iPhone, open Settings, then Family, then Location Sharing, and check who can see their location. Check your own sharing separately: when the organiser sets up family location sharing, the organiser’s location is shared with everyone in the group automatically." },
       { id: "apps", title: "Each app’s location access", instruction: "On this person’s iPhone, open Settings, then Privacy & Security, then Location Services. For each app, choose from the options it offers: Never, Ask Next Time Or When I Share, While Using the App, or Always." },
-      { id: "lock", title: "Stop changes", childOnly: true, instruction: "Then, in Settings, Family, the child’s name, Content & Privacy Restrictions, use Allow Changes to Settings." },
+      { id: "lock", title: "Stop changes", childOnly: true, instruction: "Then, in Settings, Family, the child’s name, Content & Privacy Restrictions, scroll to Privacy Restrictions. Choose Location Services, then Share My Location, and choose Don’t Allow for each where it’s offered." },
     ],
   },
   {
     id: "android-location", area: "location", title: "Location on Android", guide: "https://support.google.com/families/answer/7103413?hl=en-GB",
     steps: [
-      { id: "family", title: LOCATION, childOnly: true, instruction: "In Family Link, open Location and check whether sharing is on and which parents can see your child’s location. Only use Set up location if every parent who would see it should." },
+      { id: "family", title: LOCATION, childOnly: true, instruction: "In Family Link, check who has parent permissions under Manage Family, then open Location to check whether sharing is on. Only use Set up location if every parent who would see it should." },
       { id: "apps", title: "Each app’s location access", instruction: "On this person’s phone, open Settings, then Location, then App location permissions, and switch off apps that don’t need it." },
     ],
   },

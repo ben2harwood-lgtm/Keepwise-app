@@ -160,4 +160,12 @@ describe("Remove from the map while sharing says it isn't removing access (Astra
   it("says nothing of the kind on a plan kept only here", async () => {
     expect((await asked()).some((t) => t.includes(line))).toBe(false);
   });
+  // Astra roll-109 Q01 J01-14: the warning can't be skipped where the plan is shared, even with the general question off.
+  it.each(["shared", "pausedHere", "unknownHere", "clearedHere"])("asks first when %s, even with remove-confirm closed", async (flag) => {
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times");
+    flags.current = { syncOn: true, shared: false, corrections: false, [flag]: true };
+    const shown = await asked();
+    expect(save).not.toHaveBeenCalled();
+    expect(shown.some((t) => t.startsWith(line))).toBe(true);
+  });
 });

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { registrableDomain } from "../../../features/link-and-qr/logic/domain";
 import { readLink as explainAddress } from "../../../features/link-and-qr/logic/sender";
-import { linkNextStep, reportAddress } from "../../../features/link-and-qr/ui/report";
+import { UNSURE_MAIN, linkNextStep, reportAddress } from "../../../features/link-and-qr/ui/report";
 
 const lines = (address: string, from = "") => reportAddress(explainAddress(address, from)).lines;
 
@@ -30,14 +30,14 @@ describe("registrable domain", () => {
   it.each(["shop.example.unlisted", "a.shop.co.ke", "www.example.br"])("says it is unsure about %s", (host) => {
     expect(registrableDomain(host)).toMatchObject({ domain: host, sure: false });
     const result = lines(`https://${host}/`);
-    expect(result[0]).toBe("We can't tell which site this link goes to. Its full host name is under Address details.");
-    expect(result.join(" ")).not.toContain("This link starts at");
+    // The whole host leads, then the warning that its main part isn't known (Astra roll-109 Q03 J01-3).
+    expect(result.slice(0, 2)).toEqual([`This link starts at ${host}.`, UNSURE_MAIN]);
     expect(reportAddress(explainAddress(`https://${host}/`)).details).toContain(`Full host name: ${host}`);
   });
 
   it("leads with the real destination, then the next step", () => {
     const result = lines("https://royalmail-redelivery.co.pay-info.top/track", "");
-    expect(result.slice(0, 2)).toEqual(["This link starts at pay-info.top.", linkNextStep]);
+    expect(result.slice(0, 2)).toEqual(["This link starts at royalmail-redelivery.co.pay-info.top.", linkNextStep]);
     expect(result).toContain("The words in front of pay-info.top can say anything.");
     expect(result.at(-1)).toBe("That doesn't show who runs the site.");
   });
@@ -125,17 +125,22 @@ describe("lookalikes, public bodies and redirects", () => {
     "says %s may send you somewhere else", (address) => {
       const result = lines(address);
       // bit.ly has an ending this tool doesn't list, so it says it can't tell the site; the redirect line still follows.
-      expect(result[0]).toMatch(/^This link starts at |^We can't tell which site/);
-      expect(result[1]).toBe("It may send you on to another site, and we can't see where.");
+      expect(result[0]).toMatch(/^This link starts at /);
+      expect(result).toContain("It may send you on to another site, and we can't see where.");
     });
 
   it("doesn't flag an ordinary link as a redirect", () => {
     expect(lines("https://www.royalmail.com/track-your-item")).not.toContain("It may send you on to another site, and we can't see where.");
   });
 
-  it("says when it can't tell which site, without naming the whole host as the site", () => {
+  it("names the whole host when it can't tell which site, and says the start can say anything", () => {
     const result = lines("https://paypal.com.account-verify.ly/", "PayPal");
-    expect(result[0]).toBe("We can't tell which site this link goes to. Its full host name is under Address details.");
-    expect(result.join(" ")).not.toContain("starts at paypal.com.account-verify.ly");
+    expect(result.slice(0, 2)).toEqual(["This link starts at paypal.com.account-verify.ly.", UNSURE_MAIN]);
+  });
+
+  it("names a hosting company's whole host first, never only its ending (Astra roll-109 Q03 J01-3)", () => {
+    const result = lines("https://royalmail-refunds.s3.amazonaws.com/index.html");
+    expect(result[0]).toBe("This link starts at royalmail-refunds.s3.amazonaws.com.");
+    expect(result[0]).not.toBe("This link starts at amazonaws.com.");
   });
 });

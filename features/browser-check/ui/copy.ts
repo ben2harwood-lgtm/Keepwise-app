@@ -1,7 +1,7 @@
 import type { CheckDecision, Headline, SiteReason } from "../logic/classify";
 import type { NetworkComparison, Pattern } from "../logic/compare";
 import type { SavedRun } from "../logic/history";
-import { ADULT_FILTER_TEST_ENABLED, NETWORKS, TEST_SITES, type Category, type Expectation, type NetworkLabel } from "../logic/sites";
+import { ADULT_FILTER_TEST_ENABLED, EXPECTATIONS, NETWORKS, TEST_SITES, type Category, type Expectation, type NetworkLabel } from "../logic/sites";
 
 export const CHECK_NAME = "the browser set-up check";
 
@@ -11,6 +11,13 @@ export const headlines: Record<Headline, string> = {
   "no-block-observed": ADULT_FILTER_TEST_ENABLED ? "No block observed for Cloudflare’s test sites" : "No block observed for Cloudflare’s test site",
   "could-not-verify": "Couldn’t verify",
 };
+
+/** Said wherever a run's result shows, when the adult chose an adult-content filter but that test is switched off (Astra roll-109 Q03 J01-5). */
+export const ADULT_NOT_CHECKED = "Adult-content filtering was not checked.";
+export function adultUnchecked(expectation: Expectation): boolean {
+  const blocks: readonly Category[] | null = EXPECTATIONS[expectation].blocks;
+  return !ADULT_FILTER_TEST_ENABLED && !!blocks?.includes("adult");
+}
 
 export const siteNames: Record<Category, string> = {
   malware: TEST_SITES.malware.label,
@@ -69,7 +76,7 @@ export function nextSteps(decision: CheckDecision): string[] {
     case "expected-block-absent": {
       const addresses = decision.expectation === "other" ? null : filterAddresses[decision.expectation];
       return [
-        ...(blocked.length ? [`Blocked here: ${listed(blocked)}. Not blocked: ${listed(reached)}.`] : []),
+        ...(blocked.length ? [`Possible block here: ${listed(blocked)}. Loaded at least once: ${listed(reached)}.`] : []),
         "If you set the filter up in the last few minutes, wait a few minutes and run the check again.",
         ...(addresses ? [`If you typed in IPv4 DNS addresses, check they are ${addresses}.`] : []),
         "A browser’s own secure DNS setting, a VPN, or iCloud Private Relay in Safari can each go around a network filter. Check whether this browser uses one.",
@@ -84,8 +91,8 @@ export function nextSteps(decision: CheckDecision): string[] {
       ];
     case "could-not-verify":
       return [
-        ...(blocked.length ? [`Blocked here: ${listed(blocked)}.`] : []),
-        ...(reached.length ? [`Loaded here: ${listed(reached)}.`] : []),
+        ...(blocked.length ? [`Possible block here: ${listed(blocked)}.`] : []),
+        ...(reached.length ? [`Loaded at least once here: ${listed(reached)}.`] : []),
         ...unread,
         "Run the check again. If it keeps happening, try another network.",
       ];
@@ -126,33 +133,33 @@ export function dated(iso: string): string {
 }
 
 export function runSummary(run: SavedRun): string {
-  return `${NETWORKS[run.network]}, ${run.browser}, ${dated(run.at)}: ${headlines[run.headline]}`;
+  return `${NETWORKS[run.network]}, ${run.browser}, ${dated(run.at)}: ${headlines[run.headline]}${adultUnchecked(run.expectation) ? `. ${ADULT_NOT_CHECKED}` : ""}`;
 }
 
 const patternText: Record<Pattern, { title: string; body: string }> = {
   "both-filtered": {
-    title: "blocked on home Wi-Fi and on mobile data",
-    body: "The block may be set on this device or in this browser, or both networks may filter. Other browsers and apps on this device weren’t checked.",
+    title: "possible block on home Wi-Fi and on mobile data",
+    body: "If filtering caused these failures, it may be set on this device or in this browser, or both networks may filter. Other browsers and apps on this device weren’t checked.",
   },
   "home-only": {
-    title: "blocked on home Wi-Fi only",
-    body: "Your router or broadband may be doing the filtering. On mobile data, this browser reached it. To filter on mobile data as well, set up a filter on this device (see “Set the filter up”).",
+    title: "possible block on home Wi-Fi only",
+    body: "If filtering caused this failure, your router or broadband may be doing it. On mobile data, this browser loaded it at least once. To filter on mobile data as well, set up a filter on this device (see “Set the filter up”).",
   },
   "mobile-only": {
-    title: "blocked on mobile data only",
-    body: "Your mobile network, or a setting that only applies to mobile data, may be doing it. On home Wi-Fi, this browser reached it.",
+    title: "possible block on mobile data only",
+    body: "If filtering caused this failure, your mobile network, or a setting that only applies to mobile data, may be doing it. On home Wi-Fi, this browser loaded it at least once.",
   },
   neither: {
-    title: "not blocked on either network",
+    title: "loaded at least once on both networks",
     body: "If you use a different filter, check it in its own app or account page.",
   },
 };
 
 const shortPattern: Record<Pattern, string> = {
-  "both-filtered": "blocked on both networks",
-  "home-only": "blocked on home Wi-Fi only",
-  "mobile-only": "blocked on mobile data only",
-  neither: "not blocked on either network",
+  "both-filtered": "possible block on both networks",
+  "home-only": "possible block on home Wi-Fi only",
+  "mobile-only": "possible block on mobile data only",
+  neither: "loaded at least once on both networks",
 };
 
 /** Every claim names the test site it compares, so one site's result is never stated as the whole filter's. */

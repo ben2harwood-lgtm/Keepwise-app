@@ -131,7 +131,7 @@ describe("what to do next", () => {
 
   it("says which site was blocked when an expected block is absent", () => {
     expect(nextSteps(classifyRun(observe({ adult: [loaded, loaded] }), "cloudflare-family", BOTH))[0])
-      .toBe("Blocked here: Cloudflare’s malware test site. Not blocked: Cloudflare’s adult-content test site.");
+      .toBe("Possible block here: Cloudflare’s malware test site. Loaded at least once: Cloudflare’s adult-content test site.");
   });
 });
 
@@ -166,8 +166,8 @@ describe("home network check", () => {
     const result = compareNetworks(runs, BOTH);
     expect(result).toMatchObject({ kind: "neither", category: "malware", otherCategory: { category: "adult", kind: "home-only" } });
     const text = comparisonText(result);
-    expect(text.title).toBe("Cloudflare’s malware test site: not blocked on either network");
-    expect(text.body).toContain("Cloudflare’s adult-content test site gave a different result: blocked on home Wi-Fi only.");
+    expect(text.title).toBe("Cloudflare’s malware test site: loaded at least once on both networks");
+    expect(text.body).toContain("Cloudflare’s adult-content test site gave a different result: possible block on home Wi-Fi only.");
   });
 
   it("asks for a rerun when neither site was read clearly on both", () => {
@@ -514,7 +514,10 @@ describe("the adult-content filter test stays off until Ben decides", () => {
     expect(compareNetworks(runs)).toEqual({ kind: "needs-clear-result", category: "malware" });
     const both = [run("home-wifi", "2026-12-07T10:00:00Z", "reached", "blocked"), run("mobile-data", "2026-12-07T10:05:00Z", "reached", "reached")];
     expect(compareNetworks(both)).toMatchObject({ kind: "neither", category: "malware", otherCategory: null });
-    expect(runSummary(parseHistory(JSON.stringify([old]))[0])).not.toMatch(/adult|Expected block absent/i);
+    const summary = runSummary(parseHistory(JSON.stringify([old]))[0]);
+    expect(summary).not.toMatch(/Expected block absent/i);
+    // The adult-content filter was chosen but not tested, and the kept run says so (Astra roll-109 Q03 J01-5).
+    expect(summary).toMatch(/Adult-content filtering was not checked\.$/);
   });
 
   it("doesn't compare networks on a site no run loaded", () => {

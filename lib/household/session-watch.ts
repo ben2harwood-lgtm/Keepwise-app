@@ -227,8 +227,15 @@ export function watchSession(account: Opened, check: CheckSession, reload: () =>
   /** Covered from the moment the tab is out of sight, so whoever opens it next sees nothing until the server says that this
    * is still the same adult: a sign-out elsewhere may never have reached this tab (roll-106 Q05 J01-1). */
   const seen = () => { if (document.visibilityState === "visible") void ask(); else cover(true); };
+  // Back online while a check is still on its way: once it ends, this runs again, so a check that then fails for want of
+  // the old connection is asked again at once, not at the next renewal (Astra roll-109 Q02 J01-1).
+  let onlineQueued = false;
   const online = () => {
-    if (lost && !busy && !stopped && !unchecked && !hidden) { lost = false; void run(() => fresh(false)); return; }
+    if (busy && !stopped) {
+      if (!onlineQueued) { onlineQueued = true; void busy.catch(() => false).then(() => { onlineQueued = false; online(); }); }
+      return;
+    }
+    if (lost && !stopped && !unchecked && !hidden) { lost = false; void run(() => fresh(false)); return; }
     look();
   };
   page.ask?.(ask);

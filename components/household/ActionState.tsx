@@ -15,16 +15,16 @@ export function ActionState({ map, action, today }: Props) {
   const { label } = useViewer(map);
   const { shared, pausedHere, unknownHere, clearedHere, corrections } = usePageFlags();
   const local = !shared && !pausedHere && !unknownHere && !clearedHere;
-  // Who pressed Mark done isn't recorded, and anyone can press it, whoever the step is assigned to. Only a plan that has
-  // only ever been in this browser can say "you"; a shared one never names an adult (Astra roll-96 Q06 J01-4).
-  const by = local ? "you" : null;
+  // Who pressed Mark done isn't recorded, and anyone can press it, whoever the step is assigned to. So no adult is ever
+  // named: a local plan's marks may have been kept from sharing or come back from a download (Astra roll-96 Q06 J01-4,
+  // roll-109 Q02 J01-3).
   const again = action.status === "recheck" || action.status === "updated";
   const c = action.correction;
   const since = c && action.doneOn && action.doneOn < c.fixedOn;
   const practice = action.key.startsWith("practised:");
   return <span style={{ display: "block" }}>
     {practice && <strong>{label(map.people.find(p => p.id === action.people[0])!)} · </strong>}
-    {action.status === "done" ? (by ? `Marked complete by ${by}` : "Marked complete on the shared plan") : "Still to check"}
+    {action.status === "done" ? (local ? "Marked complete" : "Marked complete on the shared plan") : "Still to check"}
     {action.answer && " · Not answered yet"}
     {again && <span style={{ display: "block" }}>
       <strong>Why we&apos;re asking again</strong>{" "}

@@ -22,7 +22,7 @@ const outcomeCopy: Record<RestoreOutcome, { title: string; next: string }> = {
 const observedCopy: Record<Exclude<RestoreOutcome, "missing">, string> = {
   match: "The selected copy matched the generated sample in this comparison.",
   "wrong-version": "The selected file names a different sample version from this reference.",
-  different: "The selected file’s contents differ from the generated sample for this reference.",
+  different: "The selected file did not match the loaded reference.",
   oversize: "The selected file is larger than the sample size limit, so its contents weren’t compared.",
   unreadable: "This browser couldn’t read or check the selected file.",
 };
@@ -180,6 +180,9 @@ export default function BackupRestoreDrill() {
           title={outcomeCopy[result.outcome].title}
           examined={result.outcome === "missing"
             ? "No sample was examined."
+            // Too large or unreadable: no contents were compared (Astra roll-109 dashboard words, CLM-6690).
+            : result.outcome === "oversize" || result.outcome === "unreadable"
+            ? "The selected file could not be compared with its reference."
             : `Sample ${result.sampleId.slice(0, 8)} against its reference at ${result.checkedAt} (UTC).`}
           observations={result.outcome === "missing" ? [] : [{
             id: result.outcome === "match" ? "same-sample" : `sample-${result.outcome}`, mode: "observed-test", name: "the sample comparison",

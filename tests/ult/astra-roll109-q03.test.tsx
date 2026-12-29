@@ -1,0 +1,134 @@
+/**
+ * Astra roll-109 Q03 (member tools code recheck): J01-1 to J01-7, and the roll-109 dashboard words that touch the same code.
+ */
+import { readFileSync } from "node:fs";
+import { renderToStaticMarkup } from "react-dom/server";
+import { afterEach, describe, expect, it } from "vitest";
+import type { CheckDecision } from "../../features/browser-check/logic/classify";
+import { HISTORY_KEY, ROUTER_KEY, type SavedRun } from "../../features/browser-check/logic/history";
+import BrowserCheckScreen, { CLEAR_FAILED, clearStore, saveRun, withStoreLock } from "../../features/browser-check/ui";
+import { ADULT_NOT_CHECKED, adultUnchecked, comparisonText, nextSteps, runSummary } from "../../features/browser-check/ui/copy";
+import { DNS_WARNING, ROUTER_STEPS, ROUTER_UNDO } from "../../features/browser-check/ui/setup-steps";
+import { reportAddress } from "../../features/link-and-qr/ui/report";
+import { readLink } from "../../features/link-and-qr/logic/sender";
+import { describeQrPayload } from "../../features/link-and-qr/logic/qr-payload";
+import { BY_HAND, byHandOnly, checkPrompt } from "../../features/prompt-privacy/logic/check";
+import { checks } from "../../features/privacy-review/guidance";
+
+const read = (path: string) => readFileSync(path, "utf8");
+
+class FakeStorage {
+  data = new Map<string, string>();
+  stuck = new Set<string>();
+  getItem(key: string) { return this.data.get(key) ?? null; }
+  setItem(key: string, value: string) { this.data.set(key, value); }
+  removeItem(key: string) { if (!this.stuck.has(key)) this.data.delete(key); }
+}
+const withWindow = (storage: FakeStorage) => { (globalThis as { window?: unknown }).window = { localStorage: storage }; };
+afterEach(() => { delete (globalThis as { window?: unknown }).window; });
+
+const run = (at: string): SavedRun => ({ at, network: "home-wifi", browser: "Chrome", expectation: "cloudflare-family", headline: "block-observed", sites: { malware: "blocked", adult: "not-checked" } });
+
+describe("J01-1: the iPhone location lock names Privacy Restrictions", () => {
+  it("points to Location Services and Share My Location under Privacy Restrictions", () => {
+    const lock = checks.find((check) => check.id === "iphone-location")!.steps.find((step) => step.id === "lock")!;
+    expect(lock.instruction).toContain("Privacy Restrictions");
+    expect(lock.instruction).toContain("Share My Location");
+    expect(lock.instruction).toContain("Don’t Allow");
+    expect(lock.instruction).not.toContain("Allow Changes to Settings");
+  });
+});
+
+describe("J01-2: changing DNS can switch off existing controls", () => {
+  it("warns before the router and phone steps, and the settings are found before they are written down", () => {
+    expect(DNS_WARNING).toContain("Changing DNS could switch those controls off.");
+    const html = renderToStaticMarkup(<BrowserCheckScreen />);
+    expect(html.indexOf(DNS_WARNING)).toBeGreaterThan(-1);
+    expect(html.indexOf(DNS_WARNING)).toBeLessThan(html.indexOf("On your router"));
+    const ids = ROUTER_STEPS.map((step) => step.id);
+    expect(ids.indexOf("find-dns")).toBeLessThan(ids.indexOf("note-current"));
+    expect(ids.indexOf("note-current")).toBeLessThan(ids.indexOf("enter-addresses"));
+    expect(ROUTER_UNDO).not.toMatch(/first step|automatic,/);
+  });
+});
+
+describe("J01-3: the link checker leads with the whole host", () => {
+  it("never names only the hosting company's ending as where the link starts", () => {
+    const lines = reportAddress(readLink("https://royalmail-refunds.s3.amazonaws.com/x")).lines;
+    expect(lines[0]).toBe("This link starts at royalmail-refunds.s3.amazonaws.com.");
+  });
+  it("labels a lightning: code as a Lightning request, not a payment", () => {
+    expect(describeQrPayload("lightning:lnurl1dp68gurn8ghj7")).toEqual({ kind: "action", label: "Lightning request" });
+  });
+});
+
+describe("J01-4: clearing the browser check", () => {
+  it("says when a key couldn't be removed", () => {
+    const storage = new FakeStorage();
+    withWindow(storage);
+    storage.setItem(HISTORY_KEY, "[]");
+    storage.setItem(ROUTER_KEY, "{}");
+    expect(clearStore()).toBe(true);
+    storage.setItem(HISTORY_KEY, "[]");
+    storage.stuck.add(HISTORY_KEY);
+    expect(clearStore()).toBe(false);
+    expect(CLEAR_FAILED).toMatch(/couldn’t confirm/);
+  });
+  it("takes turns, so a save queued behind a clear can't bring cleared runs back", async () => {
+    const storage = new FakeStorage();
+    withWindow(storage);
+    saveRun(run("2026-12-29T10:00:00.000Z"));
+    const order: string[] = [];
+    await Promise.all([
+      withStoreLock(() => { order.push("clear"); return clearStore(); }),
+      withStoreLock(() => { order.push("save"); return saveRun(run("2026-12-29T10:01:00.000Z")); }),
+    ]);
+    expect(order).toEqual(["clear", "save"]);
+    expect(JSON.parse(storage.getItem(HISTORY_KEY)!)).toHaveLength(1);
+  });
+  it("drops a check that a clear in another tab overtook, and shows a failed clear", () => {
+    const source = read("features/browser-check/ui/index.tsx");
+    expect(source).toContain("withStoreLock(() => run === active.current ? saveRun(saved) : null)");
+    expect(source).toMatch(/event\.newValue === null\) \{\n\s+active\.current \+= 1;/);
+    expect(source).toContain("{clearFailed && <p role=\"alert\">{CLEAR_FAILED}</p>}");
+  });
+});
+
+describe("J01-5: possible block everywhere, and an untested adult filter is said", () => {
+  it("never states a block or a non-block as confirmed in steps or comparisons", () => {
+    const sites = { malware: { outcome: "blocked", reason: "fast-failure-with-reference" }, adult: { outcome: "reached", reason: "reached" } };
+    const text = (["expected-block-absent", "could-not-verify", "block-observed"] as const)
+      .flatMap((headline) => nextSteps({ headline, expectation: "cloudflare-family", sites } as unknown as CheckDecision)).join(" ");
+    expect(text).not.toMatch(/(?<!ossible )\b[Bb]locked here|Not blocked|Loaded here/);
+    expect(text).toContain("Possible block here: Cloudflare’s malware test site.");
+    for (const kind of ["both-filtered", "home-only", "mobile-only", "neither"] as const) {
+      const result = comparisonText({ kind, category: "malware", otherCategory: { category: "adult", kind }, home: run("2026-12-07T10:00:00.000Z"), mobile: { ...run("2026-12-07T10:05:00.000Z"), network: "mobile-data" } });
+      expect(`${result.title} ${result.body}`).not.toMatch(/(?<!possible )\bblocked on|not blocked/);
+    }
+  });
+  it("says adult-content filtering wasn't checked in the result and the kept run", () => {
+    expect(adultUnchecked("cloudflare-family")).toBe(true);
+    expect(adultUnchecked("cloudflare-security")).toBe(false);
+    expect(runSummary(run("2026-12-29T10:00:00.000Z"))).toContain(ADULT_NOT_CHECKED);
+    expect(read("features/browser-check/ui/index.tsx")).toContain("adultUnchecked(decision.expectation) ? `${ADULT_NOT_CHECKED} ${unknownText}`");
+  });
+});
+
+describe("J01-6: a password is removed by hand", () => {
+  it("offers no automatic replacement for a possible credential", () => {
+    const check = checkPrompt("Password is correct horse battery staple");
+    expect(check.status).toBe("complete");
+    const findings = check.status === "complete" ? check.findings : [];
+    expect(findings.some(byHandOnly)).toBe(true);
+    expect(BY_HAND).toMatch(/by hand/);
+    expect(read("features/prompt-privacy/ui/index.tsx")).toContain("{!byHandOnly(finding) && <button");
+  });
+});
+
+describe("J01-7: clearing the planner clears unsaved costs", () => {
+  it("remounts the cost form after each successful clear", () => {
+    const source = read("features/compatibility-planner/ui/planner.tsx");
+    expect(source).toContain("if (saved) setClears((count) => count + 1);");
+    expect(source).toContain("<CostForm key={clears}");
+  });
+});

@@ -157,6 +157,8 @@ export function CompatibilityPlanner({ baseSchema }: { baseSchema: MemberSchema 
   const schema = useMemo(() => ({ ...baseSchema, sliceReaders }), [baseSchema]);
   const { state, ready, message, update } = useMember(schema);
   const [cleared, setCleared] = useState(false);
+  // Bumped on each clear, so the cost form remounts and unsaved amounts go too (Astra roll-109 Q03 J01-7).
+  const [clears, setClears] = useState(0);
   const stored = state.version === 2 ? state.slices[SLICE] : undefined;
   // Saved choices that can't be read never reach here: useMember rejects the whole record, says so, and changes
   // nothing. change() below still refuses to overwrite a planner it can't read.
@@ -177,7 +179,10 @@ export function CompatibilityPlanner({ baseSchema }: { baseSchema: MemberSchema 
       if (current.version !== 2) return current;
       const { [SLICE]: _removed, ...slices } = current.slices;
       return { ...current, slices };
-    }), (saved) => setCleared(saved));
+    }), (saved) => {
+      setCleared(saved);
+      if (saved) setClears((count) => count + 1);
+    });
   }
 
   if (!ready) return <p role="status">Reading choices saved in this browser…</p>;
@@ -211,7 +216,7 @@ export function CompatibilityPlanner({ baseSchema }: { baseSchema: MemberSchema 
           subscription,
           costs: subscription === "none" && current.costs ? { ...current.costs, subscriptionMonthly: null } : current.costs,
         }))} />
-      <CostForm costs={planner.costs} hasSubscription={planner.subscription !== "none"} day={day}
+      <CostForm key={clears} costs={planner.costs} hasSubscription={planner.subscription !== "none"} day={day}
         save={(costs) => change((current) => ({ ...current, costs }))} />
     </section>
     <p role="status">{cleared ? "The planner was cleared from this browser." : message}</p>

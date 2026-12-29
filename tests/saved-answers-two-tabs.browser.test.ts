@@ -531,7 +531,8 @@ describe.skipIf(!existsSync(chrome))("one browser's saved choices in two tabs", 
     await press(page, "Clear everything saved in this browser");
     expect(await listed.count()).toBe(0);
     await press(page, "Confirm clear everything");
-    await page.getByText("we couldn’t clear your Something’s happened records. Try again.").first().waitFor();
+    // Unreadable: it says it couldn't check, never that records were seen (round-2 dashboard words CLM-9868).
+    await page.getByText("we couldn’t check whether any Something’s happened records remain. Try again.").first().waitFor();
     // The browser still won't say, but the next confirmation includes them.
     await press(page, "Clear everything saved in this browser");
     await listed.waitFor();

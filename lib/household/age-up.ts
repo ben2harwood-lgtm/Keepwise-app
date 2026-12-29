@@ -53,7 +53,7 @@ export const AGE_UP: Record<Threshold, AgeUpCard> = {
     threshold: 16, band: "15-16",
     title: "Handing over the day-to-day around 16",
     lines: [
-      "Many families hand the everyday phone settings to their teenager around now and keep one agreed backstop.",
+      "Consider handing the everyday phone settings to your teenager and agreeing one backstop together.",
       "Swap spot checks for a short weekly look at the settings together.",
       "Add a conversation about scams and money, and keep purchase approvals switched on for now.",
     ],

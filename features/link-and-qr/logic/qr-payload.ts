@@ -9,7 +9,7 @@ const representableActions = {
   mailto: "Email",
   "upi": "Payment request",
   "bitcoin": "Payment request",
-  "lightning": "Payment request",
+  "lightning": "Lightning request",
   "ethereum": "Ethereum transaction request",
   "payto": "Payment request",
   "otpauth": "Authenticator set-up",

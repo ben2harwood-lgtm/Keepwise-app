@@ -5,7 +5,7 @@ import { memberButton } from "../../../lib/member/ui";
 import { sliceTextSpan } from "../../_kit/text-span";
 import styles from "./prompt.module.css";
 import { watchedDeviceHeld } from "../../../lib/safety/watched-device";
-import { checkPrompt, MAX_PROMPT_LENGTH, NEXT_STEP, needsCrisisLine, REPLACEMENTS, replaceFinding, type PromptCheck } from "../logic/check";
+import { BY_HAND, byHandOnly, checkPrompt, MAX_PROMPT_LENGTH, NEXT_STEP, needsCrisisLine, REPLACEMENTS, replaceFinding, type PromptCheck } from "../logic/check";
 
 const example = "Help me write a polite note to the club. My contact is organiser@example.test. Login code: 123456.";
 const cannotSpot = [
@@ -122,15 +122,16 @@ export default function PromptPrivacyScreen() {
             {sliceTextSpan(text, finding)}
           </mark></p>
           <p>{NEXT_STEP[finding.labels[0]]}</p>
+          {byHandOnly(finding) && <p>{BY_HAND}</p>}
           <div className={styles.actions}>
             <button type="button" className="button button-secondary" style={memberButton} onClick={() => {
               editor.current?.focus();
               editor.current?.setSelectionRange(finding.start, finding.end);
             }}>Edit detail {index + 1} in text</button>
-            <button type="button" className="button button-secondary" style={memberButton} onClick={() => {
+            {!byHandOnly(finding) && <button type="button" className="button button-secondary" style={memberButton} onClick={() => {
               updateText(replaceFinding(text, finding, REPLACEMENTS[finding.labels[0]]), "Detail replaced. Check the edited text again.");
               editor.current?.focus();
-            }}>Replace detail {index + 1} with “{REPLACEMENTS[finding.labels[0]]}”</button>
+            }}>Replace detail {index + 1} with “{REPLACEMENTS[finding.labels[0]]}”</button>}
           </div>
         </li>)}
       </ol>
