@@ -9,11 +9,13 @@
  * Claude Sonnet 5.6 checks ordinary lines in Astra's place (Ben, 29 Dec 2026: "Yes, let's switch to that"). Such a claim says
  * approvedBy "Claude Sonnet 5.6", never "Astra", so nothing suggests that Astra or Ben read it. Everything on this page holds for it too: the
  * same job, answer, log, comparison and two readers. These are different:
- * - CRITICAL LINES STAY WITH ASTRA: everything Ben reads, and everything in ASTRA_KEEPS (safety, scams, buying and prices, sign-in, privacy, legal,
- *   health). Sonnet's pass counts for nothing there. The program decides, and it errs towards Astra. `node scripts/astra-approval.mjs --who`
- *   prints who checks each claim, and why. A reader who finds a line critical that the list missed marks it "Astra" (or "Astra number"), and one is enough.
+ * - EVERYTHING IS ASTRA'S UNLESS IT IS ON A SHORT LIST. No list of words can name every critical line (roll-103 J01-1), so a claim is ordinary only when
+ *   its kind, every page and every source are in ORDINARY, AND nothing in its words or its scope is in ASTRA_KEEPS (safety, scams, buying, sign-in,
+ *   privacy, legal, health), AND Ben doesn't read it, AND both readers mark it ordinary. `node scripts/astra-approval.mjs --who`
+ *   prints who checks each claim, and why. A reader who finds one critical marks it "Astra" (or "Astra number"), and one is enough.
  * - The "(safety)" job of a course or Academy line is always Astra's. The "(teaching)" one can be Sonnet's.
- * - A failure counts whoever found it. Sonnet's later pass clears Astra's failure on an ordinary line.
+ * - A failure counts whoever found it. ONLY ASTRA CAN CLEAR WHAT ASTRA FAILED: once Astra has failed a claim, that claim is Astra's from then on, whatever
+ *   its words, pages or sources become. Nor does Sonnet's pass let another claim hold words that Astra failed (roll-103 J01-2).
  * - Its record says { "checker": "Claude Sonnet 5.6", "model": "claude-sonnet-5-6", "answeredBy": "Claude reviewer S1", "authors": ["Claude writer Y"], ... }:
  *   who answered, and who wrote the lines. The one who answered never wrote a line or a job, and isn't one of the readers.
  * - Its answer file opens with the lines below, which name the model. Astra's may have them too.
@@ -23,7 +25,6 @@
  *       Finished: ...
  *       (a gap, "---" and a gap, then the answer)
  *   From 29 December, Astra's must.
- * - A line that Astra failed while it was critical stays with Astra when its words change, so nobody can reword it out of Astra's sight.
  *
  * THIS CHECK COMPARES. IT NEVER INTERPRETS. The part of a job that holds the claims is written from the register by
  * scripts/astra-job.mjs. This check writes the same part again from today's register, and a claim is passed only if every
@@ -316,30 +317,43 @@ export function benReads(claim, own = says(claim)) {
  * these subjects is enough, whatever the line means by it.
  */
 export const ASTRA_KEEPS = [
-  { why: "about safety", words: /\b(?:safe\w*|danger\w*|risk\w*|harm\w*|protect\w*|warn\w*|hurt\w*|injur\w*|afraid|scared|frighten\w*|control(?:s|led|ling)? (?:you|them|someone)|worr\w*|upset\w*|distress\w*|secret\w*|trust\w*|block\w*|report\w*|pressur\w*|manipulat\w*|urgent\w*|hate\w*|adult content|chat(?:s|ting)?|messag\w*|dms?|friend requests?|friends of friends|contacts?|followers?|selfies?|supervis\w*|parental|filter\w*|microphones?|cameras?|live ?stream\w*|age(?:s|d)?|don.?t (?:tell|reply|answer|let)|tell (?:\w+ ){0,2}(?:adults?|grown.?ups?|parents?|teachers?|person|someone|somebody)|other adults?|in trouble|fear\w*|knows? (?:the|that|this) person|strangers?|offline|alone|nobody|voice|multiplayer|communication|restrict\w*|web content|helmets?|vap(?:e|es|ing)|drugs?|alcohol|smok\w*|lonel\w*|never|explicit|inappropriate|battery|charger\w*)\b/i, places: /family-worries|\/library\/x\/(?:ai-companion-boundaries|something-happened|ask-trusted-person|help-handshake)/i },
+  { why: "about safety", words: /\b(?:safe\w*|danger\w*|risk\w*|harm\w*|protect\w*|warn\w*|hurt\w*|injur\w*|afraid|scared|frighten\w*|control(?:s|led|ling)? (?:you|them|someone)|worr\w*|upset\w*|distress\w*|secret\w*|trust\w*|block\w*|report\w*|pressur\w*|manipulat\w*|urgent\w*|hate\w*|adult content|chat(?:s|ting)?|messag\w*|dms?|friend requests?|friends of friends|contacts?|followers?|selfies?|supervis\w*|parental|filter\w*|microphones?|cameras?|live ?stream\w*|age(?:s|d)?|don.?t (?:tell|reply|answer|let)|tell (?:\w+ ){0,2}(?:adults?|grown.?ups?|parents?|teachers?|person|someone|somebody)|other adults?|in trouble|fear\w*|knows? (?:the|that|this) person|strangers?|offline|alone|nobody|voice|multiplayer|communication|restrict\w*|web content|helmets?|vap(?:e|es|ing)|drugs?|alcohol|smok\w*|lonel\w*|never|explicit|inappropriate|battery|charger\w*|meet(?:s|ing|ings|up|ups)?|in person|go(?:es|ing)? (?:out|with|to (?:his|her|their))|visit\w*|girls?|boyfriends?|girlfriends?|body|naked|kiss\w*|touch\w*)\b/i, places: /family-worries|\/library\/x\/(?:ai-companion-boundaries|something-happened|ask-trusted-person|help-handshake)/i },
   { why: "about scams or money taken", words: /\b(?:scam\w*|fraud\w*|bank\w*|phish\w*|hack\w*|impersonat\w*|impost\w*|pretend(?:s|ing)? to be|stolen|steal\w*|malware|virus\w*|code ?words?|family word|cards?|crypto\w*|invest\w*|remote access|gambl\w*|loot ?box\w*|hang(?:ing|s)? up|call(?:s|ed|ing)? (?:\w+ )?back|callbacks?|callers?|hi,? (?:mum|dad)|new number|sensitive|trick\w*|fak(?:e|es|ed|ing)|deepfakes?|disconnect\w*|(?:see|share|sharing|control|controls) (?:your|their|a|the) screen)\b/i, places: /\/(?:library\/check|code-word|check)(?:\/|$)|\/library\/x\/(?:link-and-qr|check-anything|request-check|contact-move|real-cost-lab)|hi-mum|\/trust\/evidence\/(?:call-back|code-word|dont-trust)/i },
-  { why: "about buying or prices", words: /[\u00a3$\u20ac]|\[price\]|\b(?:pric\w*|pay\w*|paid|unpaid|free|refund\w*|cancel\w*|subscri\w*|renew\w*|checkout|buy\w*|bought|purchas\w*|bill(?:s|ed|ing)?|charge[sd]?|charging|gift\w*|member\w*|trial\w*|receipts?|vat|money|costs?|spend\w*|spent|stripe|sales?|sell\w*|sold|offers?|discount\w*|founding|currency|pounds?|pence|in-app|yearly|monthly|annual\w*|upgrade\w*|expir\w*|credits|tax\w*|fees?|plan ends|access (?:continues|ends|runs)|half off)\b/i, places: /\/(?:pricing|checkout|gift|join|founding|what-you-get|plus|billing|refunds?|redeem|apple)(?:\/|$|[?#])|^(?:app store|google play|play store)\b|store listing|\b(?:refund|receipt|renewal|gift|billing|payment|membership|cancell?ation|purchase|subscription|checkout)\b|store (?:description|screenshot|listing)|(?:^|\/)lib\/(?:billing|apple-iap|gifts?|emails?)\b/i },
-  { why: "about sign-in or security", words: /\b(?:sign\w*[ -]?(?:in|out|up)s?|log\w*[ -]?(?:in|out)s?|passw\w*|passcodes?|passkeys?|pins?|two[ -](?:step|factor)|2[ -]?(?:step|factor|fa|sv)|verif\w*|authenticat\w*|accounts?|secur\w*|biometric\w*|face id|touch id|fingerprint\w*|recovery|email address|mailto|(?:un)?lock(?:s|ed|ing)?|codes?|keys?|back(?:ed|ing)? ?ups?|restor\w*)\b/i, places: /lock\.html|\/library\/x\/(?:recovery-map|account-guidance|backup-restore-drill)|(?:^|\/)lib\/auth\/|\/(?:sign-in|account|auth|emails)(?:\/|$|[?#])/i },
-  { why: "about privacy or personal data", words: /\b(?:priva\w*|personal|data|cookies?|storage|stor(?:e|es|ed|ing)|sav(?:e|es|ed|ing)|delet\w*|eras\w*|track\w*|monitor\w*|consent\w*|permission\w*|location\w*|encrypt\w*|anonym\w*|collect\w*|upload\w*|servers?|this (?:browser|device|phone|computer|app)|who can (?:see|find|contact|message)|birth\w*|(?:real|first|full|last|school) names?|names on|nicknames?|usernames?|photos?|pictures? of|find my|find hub|where (?:you|they|he|she) (?:are|is|live)|hidden information|(?:we|us|our|keepwise)\b[^.\n]{0,80}\b(?:keeps?|kept|sends?|sent|shar(?:e|es|ed|ing)|records?|sees?|reads?|knows?)|(?:keeps?|kept|sends?|sent|shar(?:e|es|ed|ing)|records?|seen|read)\b[^.\n]{0,80}\b(?:we|us|our|keepwise))\b/i, places: /\/(?:sharing|shared|cookies)(?:\/|$|[?#])|\/library\/x\/(?:prompt-privacy|privacy-review|privacy-export|photo-cleaner|clean-up-whats-public|who-can-see-this)|(?:^|\/)lib\/privacy/i },
-  { why: "about the law or a promise", words: /\b(?:laws?|lawful\w*|legal\w*|illegal\w*|rights?|terms|contract\w*|guarante\w*|promis\w*|acts?|regulat\w*|ofcom|ico|gdpr|liab\w*|complain\w*|courts?|offences?|crim\w*|copyright|licen[cs]\w*|minimum ages?|(?:under|over|aged?) \d\w*|\d+ (?:and|or) (?:over|under|older|above)|\d+(?=\+)|ban(?:s|ned|ning)?|government|accredit\w*|certif\w*|endors\w*|official partner)\b/i },
+  { why: "about buying or prices", words: /[\u00a3$\u20ac]|\[price\]|\b(?:pric\w*|pay\w*|paid|unpaid|free|refund\w*|cancel\w*|subscri\w*|renew\w*|checkout|buy\w*|bought|purchas\w*|bill(?:s|ed|ing)?|charge[sd]?|charging|gift\w*|member\w*|trial\w*|receipts?|vat|money|costs?|spend\w*|spent|stripe|sales?|sell\w*|sold|offers?|discount\w*|founding|currency|pounds?|pence|in-app|yearly|monthly|annual\w*|upgrade\w*|expir\w*|automatic\w*|start(?:s|ed)? again|your plan|credits|tax\w*|fees?|plan ends|access (?:continues|ends|runs)|half off)\b/i, places: /\/(?:pricing|checkout|gift|join|founding|what-you-get|plus|billing|refunds?|redeem|apple)(?:\/|$|[?#])|^(?:app store|google play|play store)\b|store listing|\b(?:refund|receipt|renewal|gift|billing|payment|membership|cancell?ation|purchase|subscription|checkout)\b|store (?:description|screenshot|listing)|(?:^|\/)lib\/(?:billing|apple-iap|gifts?|emails?)\b/i },
+  { why: "about sign-in or security", words: /\b(?:sign\w*[ -]?(?:in|out|up)s?|log\w*[ -]?(?:in|out)s?|passw\w*|passcodes?|passkeys?|pins?|two[ -](?:step|factor)|2[ -]?(?:step|factor|fa|sv)|verif\w*|authenticat\w*|accounts?|secur\w*|biometric\w*|face id|touch id|fingerprint\w*|recovery|email address|mailto|magic links?|inbox\w*|(?:un)?lock(?:s|ed|ing)?|codes?|keys?|back(?:ed|ing)? ?ups?|restor\w*)\b/i, places: /lock\.html|\/library\/x\/(?:recovery-map|account-guidance|backup-restore-drill)|(?:^|\/)lib\/auth\/|\/(?:sign-in|account|auth|emails)(?:\/|$|[?#])/i },
+  { why: "about privacy or personal data", words: /\b(?:priva\w*|personal|data|cookies?|storage|stor(?:e|es|ed|ing)|sav(?:e|es|ed|ing)|delet\w*|eras\w*|track\w*|monitor\w*|consent\w*|permission\w*|location\w*|encrypt\w*|anonym\w*|collect\w*|upload\w*|servers?|this (?:browser|device|phone|computer|app)|who can (?:see|find|contact|message)|birth\w*|(?:real|first|full|last|school) names?|names on|nicknames?|usernames?|photos?|pictures? of|find my|find hub|where (?:you|they|he|she) (?:are|is|live)|hidden information|postcodes?|surnames?|address\w*|phone numbers?|profiles?|histor(?:y|ies)|visib\w*|(?:anyone|everyone|someone|others?|people|they|who) (?:can|could|will|may|might)|(?:we|us|our|keepwise)\b[^.\n]{0,80}\b(?:keeps?|kept|sends?|sent|shar(?:e|es|ed|ing)|records?|sees?|reads?|knows?)|(?:keeps?|kept|sends?|sent|shar(?:e|es|ed|ing)|records?|seen|read)\b[^.\n]{0,80}\b(?:we|us|our|keepwise))\b/i, places: /\/(?:sharing|shared|cookies)(?:\/|$|[?#])|\/library\/x\/(?:prompt-privacy|privacy-review|privacy-export|photo-cleaner|clean-up-whats-public|who-can-see-this)|(?:^|\/)lib\/privacy/i },
+  { why: "about the law or a promise", words: /\b(?:laws?|lawful\w*|legal\w*|illegal\w*|rights?|terms|contract\w*|guarante\w*|promis\w*|acts?|regulat\w*|ofcom|ico|gdpr|liab\w*|complain\w*|courts?|offences?|crim\w*|copyright|licen[cs]\w*|minimum ages?|must|have to|required?|requires?|(?:aged?|under|over|be|turn(?:s|ed)?) (?:ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen)|(?:under|over|aged?) \d\w*|\d+ (?:and|or) (?:over|under|older|above)|\d+(?=\+)|ban(?:s|ned|ning)?|government|accredit\w*|certif\w*|endors\w*|official partner)\b/i },
   { why: "about health", words: /\b(?:health\w*|medic\w*|sleep\w*|anxi\w*|depress\w*|diagnos\w*|therap\w*|doctors?|gps?|nhs|eating|diet\w*|autis\w*|adhd|disab\w*|glucose|allerg\w*|epilep\w*|addict\w*|mental\w*|wellbeing|well-being|self-esteem|flash(?:es|ing))\b/i },
 ];
+/**
+ * The only claims that can be ordinary: what research and our sources say, dates of checks, and the teaching side of course and Academy lines, whose
+ * safety side Astra always checks too. To add a page, be sure that nothing on it tells a family what to do about safety, money, accounts or privacy.
+ */
+export const ORDINARY = {
+  kinds: new Set(["boundary", "sources"]),
+  /** Lines with an age-group review, which need Astra's pass for safety as well. */
+  taught: { pages: /^\/(?:course|library\/academy)(?:\/|$)/, sources: /^(?:components\/course|components\/academy|lib\/course|lib\/academy|content\/course|content\/academy)(?:\/|$)/ },
+  other: { pages: /^\/(?:research|trust\/freshness)(?:\/|$)/, sources: /^(?:content\/research|app\/research|components\/research|app\/trust\/freshness)(?:\/|$)/ },
+};
+/** Why this claim can't be an ordinary one, whatever it says, or null. */
+function notListed(claim) {
+  const list = claim.audienceReviews ? ORDINARY.taught : ORDINARY.other;
+  if (!ORDINARY.kinds.has(claim.kind)) return `its kind, ${claim.kind ?? "which it doesn't give"}, isn't on the list of ordinary ones`;
+  if (!claim.surfaces.every((page) => list.pages.test(page))) return "it is on a page that isn't on the list of ordinary ones";
+  if (!claim.sources?.length || !claim.sources.every((source) => list.sources.test(source))) return "it has a source that isn't on the list of ordinary ones";
+  return null;
+}
 /** Why only Astra can check this claim, or null when Sonnet can. */
 export function critical(claim) {
   const ben = benReads(claim);
   if (ben) return ben;
   if (claim.courseCopyFile) return "its words are in another file";
-  // A button that says only "Yes, go ahead" is about whatever its scope says, and its file shows what it belongs to.
-  const short = says(claim).some((one) => (plainly(one).match(/[\p{L}\p{N}]+/gu) ?? []).length <= 5);
-  const text = `${asRead([...says(claim), ...(short ? [String(claim.scope ?? "")] : [])])}\n${decoded(says(claim).join("\n"))}`;
-  const places = [...claim.surfaces, ...(claim.sources ?? [])];
+  const listed = notListed(claim);
+  if (listed) return listed;
+  const text = `${asRead([...says(claim), String(claim.scope ?? "")])}\n${decoded(says(claim).join("\n"))}`;
+  const places = [...claim.surfaces, ...claim.sources];
   const rule = ASTRA_KEEPS.find((one) => one.words.test(text) || (one.places && places.some((place) => one.places.test(place))));
   return rule ? `it is ${rule.why}` : null;
-}
-/** The same for a claim as it was sent, whatever it says now. */
-function criticalBlock({ id, block, words }) {
-  const [, pages, scope] = /\nPages: (.+)\nScope: (.+)/.exec(block);
-  return critical({ id, surfaces: JSON.parse(pages), scope: JSON.parse(scope), wording: words[0], lines: words.slice(1) });
 }
 /** Every string inside a scene or a piece of copy, without its field names. */
 const strings = (value) => (typeof value === "string" || typeof value === "number" ? [String(value)] : value && typeof value === "object" ? Object.values(value).flatMap(strings) : []);
@@ -468,7 +482,7 @@ const DEST = (dest) => { let one = unmarked(dest); try { one = decodeURIComponen
   one = one.trim().replace(/^callto:/i, "tel:").replace(/^(?:smsto|mmsto|mms):/i, "sms:").replace(/^facetime-audio:/i, "facetime:");
   // One WhatsApp number can be written in three ways.
   one = one.replace(/^(?:whatsapp:|(?:https?:)?(?:\/\/)?(?:api|web|www)\.whatsapp\.com\b)[^?]*\?(?:[^#]*&)?phone=([^&#]*).*$/is, "whatsapp:+$1")
-    .replace(/^tg:(?:\/\/)?resolve\?(?:.*&)?domain=([^&#]*).*$/is, "https://t.me/$1").replace(/^((?:https?:)?(?:\/\/)?(?:www\.)?)telegram\.me\//i, "$1t.me/").replace(/^(?:https?:)?(?:\/\/)?chat\.whatsapp\.com\//i, "chat:group/").replace(CHATS, (_, app) => (app.toLowerCase() === "wa" ? "whatsapp:+" : `chat:${app}/`));
+    .replace(/^tg:(?:\/\/)?resolve\/?\?(?:[^#]*&)?domain=([^&#]*).*$/is, "https://t.me/$1").replace(/^tg:(?:\/\/)?(?:resolve\/?\?(?:[^#]*&)?phone|join\/?\?(?:[^#]*&)?invite)=([^&#]*).*$/is, "https://t.me/+$1").replace(/(\.me\/)joinchat\//i, "$1+").replace(/^((?:https?:)?(?:\/\/)?(?:www\.)?)telegram\.me\//i, "$1t.me/").replace(/^(?:https?:)?(?:\/\/)?chat\.whatsapp\.com\//i, "chat:group/").replace(CHATS, (_, app) => (app.toLowerCase() === "wa" ? "whatsapp:+" : `chat:${app}/`));
   if (/^chat:/i.test(one)) one = one.replace(/^chat:signal\b/i.test(one) ? /\?.*$/s : /[?#].*$/s, "");
   if (PHONE.test(one)) one = one.replace(/[?;&,].*$/s, "").replace(/^(\w+:)\D*(?:\+|00)[\s()-]*44[\s()-]*0?/, "$10");
   return ` linkto${one.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "")}endlink `; };
@@ -496,7 +510,7 @@ function rings(text) {
       if (one === ")" && (depth -= 1) < 0) break;
       to += one;
     }
-    if (/\d/.test(to) || /(?:\.me|\.com)\/\S|domain=/i.test(to)) out.add(DEST(to));
+    if (/\d/.test(to) || /(?:\.me|\.com)\/\S|domain=|invite=/i.test(to)) out.add(DEST(to));
   }
   return [...out];
 }
@@ -727,12 +741,13 @@ export function astraProblems(claim, { root, today, now = Date.now(), files = ne
   /** Approved without Ben, by either of them. */
   const handed = byAstra || bySonnet;
   const said = marks.get(claim.id) ?? [];
-  const sentToBen = said.find((one) => one.mark === "Ben" && !said.some((later) => later.by === one.by && later.at > one.at && later.mark !== "Ben" && later.block === blockCode(claim)));
+  // Only "ordinary" withdraws a "Ben". A later "Astra" asks for more care, never less (roll-103 J01-3).
+  const sentToBen = said.find((one) => one.mark === "Ben" && !said.some((later) => later.by === one.by && later.at > one.at && later.mark.startsWith("ordinary") && later.block === blockCode(claim)));
   const block = claimBlock(claim);
   // A reader's "Astra" stands like a "Ben": until the same reader marks the exact words now in the register ordinary.
   const kept = said.find((one) => one.mark.startsWith("Astra") && !said.some((later) => later.by === one.by && later.at > one.at && later.mark.startsWith("ordinary") && later.block === blockCode(claim)));
-  const failedAs = items.find((one) => one.id === claim.id && !one.passed && one.checker === "Astra" && criticalBlock(one));
-  const needsAstra = critical(claim) ?? (failedAs ? `Astra failed it in ${failedAs.name}, when it was critical` : null) ?? (sentToBen ? `${sentToBen.by} marked it for Ben` : kept ? `${kept.by} marked it for Astra` : null);
+  const failedAs = items.find((one) => one.id === claim.id && !one.passed && one.checker === "Astra");
+  const needsAstra = critical(claim) ?? (failedAs ? `Astra failed it in ${failedAs.name}` : null) ?? (sentToBen ? `${sentToBen.by} marked it for Ben` : kept ? `${kept.by} marked it for Astra` : null);
   /**
    * Whether an answer counts here. A failure always does. Sonnet's pass doesn't for a critical line, a safety job or a claim that names
    * Astra, and Astra's doesn't for a claim that names Sonnet, but for its safety job.
@@ -758,11 +773,13 @@ export function astraProblems(claim, { root, today, now = Date.now(), files = ne
   const newest = (list) => list.reduce((last, one) => (!last || one.at > last.at || (one.at === last.at && !one.passed) ? one : last), null);
   let passedAt = Infinity;
   const passedFor = {};
+  const passedBy = {};
   for (const role of both ? ["safety", "teaching"] : [null]) {
     const last = newest(about.filter((one) => !both || one.role === role || (one.role === null && !one.passed)));
     const forRole = role ? ` for ${role}` : "";
     const good = Boolean(last?.passed) && last.block === block && (!role || last.role === role) && !claim.courseCopyFile;
     passedFor[role] = good ? last.at : -Infinity;
+    passedBy[role] = good ? last.checker : null;
     passedAt = Math.min(passedAt, passedFor[role]);
     if (good) {
       if (handed && !Number.isNaN(last.at) && claim.approvedOn < new Date(last.at).toISOString().slice(0, 10)) problems.push(`the approval is dated before ${last.checker}'s answer in ${last.name}`);
@@ -783,7 +800,9 @@ export function astraProblems(claim, { root, today, now = Date.now(), files = ne
   const places = new Set(homes.flatMap((one) => [...goesTo(one), ...rings(one)]));
   for (const { item, text, raw, wordless, squeezed: tight, to, links, forms, runs: theirs } of faults) {
     // Its own failure in a safety job is cleared by its own later pass for safety.
-    if (passedAt > item.at || (item.id === claim.id && passedFor[item.role] > item.at)) continue;
+    // What Astra failed, only Astra's pass clears, and for the same role where it has one.
+    const theirPass = passedBy[Object.hasOwn(passedBy, item.role) ? item.role : both ? "safety" : null];
+    if ((item.checker !== "Astra" || theirPass === "Astra") && (passedAt > item.at || (item.id === claim.id && passedFor[item.role] > item.at))) continue;
     if (own.has(raw) || ((wordless || to) && raw && written.includes(raw)) || (to && standsIn(to, runTo)) || (tight && standsIn(tight, run)) || forms.some((words) => all.some((one) => holds(whole, one, words)))) problems.push(`it holds words that ${item.checker === SONNET ? "Astra or Sonnet" : "Astra"} failed in ${item.name}, and no later answer passes it: "${text}"`);
     else if ((theirs.some((run) => mine.has(run)) || links.some((one) => places.has(one))) && !clear.has(`${claim.id} ${blockCode(claim)} ${item.name}`)) problems.push(`it shares ${links.some((one) => places.has(one)) ? "a link" : "six words"} with a text that Astra failed in ${item.name}. It needs a later pass, or a named reviewer in ${DIR}/shared/: "${text}"`);
   }

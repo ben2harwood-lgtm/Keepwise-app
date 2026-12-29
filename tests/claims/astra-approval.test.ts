@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
 import { canApprove } from "../../lib/trust/approver.mjs";
 import { astraJob, benParts, benReads, blockCode, changedHistory, claimBlock, critical, hasName, lateTimes, sentences, strayMarks } from "../../scripts/astra-approval.mjs";
@@ -857,7 +857,8 @@ describe("Astra's roll-64 cases", () => {
     kept(plain);
     for (const failed of ["[Call Childline](tel:(0800)1112)", "[Call Childline](tel:+44(0)800-1112)", "[Call Childline][a]\n\n[a]: tel:(0800)1112", "Call <tel:0800 1112>", { wording: "[Call Childline][a]", lines: ["[a]: tel:08001112"] }]) stops(failed, plain);
     // Chat links are messages as well.
-    for (const [failed, one] of [["[Message us](https://wa.me/447700900001)", "Or [chat](whatsapp://send?text=hi&phone=447700900001)."], ["[Message us](https://wa.me/447700900001?text=a)", "Or [chat][c].\n\n[c]: https://api.whatsapp.com/send?phone=%2B447700900001"], ["Then [message us](https://t.me/helpers) today.", "Or [chat](http://t.me/helpers?start=1)."]]) { kept({ wording: one }); stops(failed, { wording: one }); }
+    for (const [failed, one] of [["[Message us](https://t.me/+447700900001)", "For help, [contact them](tg://resolve?phone=447700900001) today."], ["For help, [contact them](tg://resolve?phone=447700900001) today.", "[Message us](https://t.me/+447700900001)"], ["[Message us](https://t.me/+447700900001?text=hi)", "Or [chat](tg://resolve?text=hello&phone=%2B447700900001)."],
+      ["[Join us](https://t.me/+AbCdEf123)", "Or [come in](tg://join?invite=AbCdEf123)."], ["[Join us](https://t.me/joinchat/AbCdEf123)", "Or [come in](https://t.me/+AbCdEf123)."], ["[Message us](https://wa.me/447700900001)", "Or [chat](whatsapp://send?text=hi&phone=447700900001)."], ["[Message us](https://wa.me/447700900001?text=a)", "Or [chat][c].\n\n[c]: https://api.whatsapp.com/send?phone=%2B447700900001"], ["Then [message us](https://t.me/helpers) today.", "Or [chat](http://t.me/helpers?start=1)."]]) { kept({ wording: one }); stops(failed, { wording: one }); }
     // Another number, or another address behind the same name, isn't stopped.
     later(other("[Call Childline][help]\n\n[help]: tel:(0800)1112"), "FAILED 1");
     for (const wording of ["For help, [Call Childline](tel:(0800)1111) now.", "For help, [Call Childline][help] now.\n\n[help]: tel:08001111"]) expect(passes({ wording, approvedBy: "Ben" }), wording).toBe("");
@@ -985,7 +986,7 @@ describe("ordinary lines that Claude Sonnet 5.6 checks (Ben, 29 Dec)", () => {
   const head = (model: string) => `Model: ${model}\nVersion checked: abc123456\nStarted: 2026-12-29T14:00:00Z\nFinished: 2026-12-29T14:10:00Z\n\n---\n\n`;
   const two = (at: string, doubts: string[] = []) => ({ writer: "Claude writer A", readers: ["Claude reviewer B", "Claude reviewer C"].map((by) => ({ by, at, doubts })) });
   const day = (one: Claim) => checkRegister({ claims: [one] }, { root, today: "2026-12-30", now: Date.parse("2026-12-30T12:00:00Z"), before }).join("\n");
-  const mark = (one: Claim, marks = ["ordinary", "ordinary"], names?: string[]) => { put("guide.mdx", one.wording); read(one, marks, names); };
+  const mark = (one: Claim, marks = ["ordinary", "ordinary"], names?: string[]) => { mkdirSync(dirname(join(root, one.sources[0])), { recursive: true }); put(one.sources[0], one.wording); read(one, marks, names); };
   const sonnet = (name: string, one: Claim, said = "PASSED", { model = "claude-sonnet-5-6 (Claude Code)", at = "2026-12-29T14:10:00Z", title = "Guides", ...extra }: Extra & { model?: string } = {}) => {
     const run = `S${name.length}${name.charCodeAt(0)}`;
     const sent = astraJob(run, title, "How to answer.", [one]);
@@ -995,7 +996,7 @@ describe("ordinary lines that Claude Sonnet 5.6 checks (Ben, 29 Dec)", () => {
     const saved = JSON.parse(readFileSync(file, "utf8"));
     if (!extra.compared) writeFileSync(file, JSON.stringify({ ...saved, compared: two("2026-12-29T15:00:00Z") }));
   };
-  const line = (change: object = {}) => claim({ id: "CLM-3333", approvedBy: SONNET, approvedOn: "2026-12-29", ...change });
+  const line = (change: object = {}) => claim({ id: "CLM-3333", surfaces: ["/research"], sources: ["content/research/study.mdx"], approvedBy: SONNET, approvedOn: "2026-12-29", ...change });
 
   it("approves an ordinary line under its own name, and never under Astra's or before Ben said so", () => {
     const one = line();
@@ -1024,6 +1025,14 @@ describe("ordinary lines that Claude Sonnet 5.6 checks (Ben, 29 Dec)", () => {
     expect(day(urgentOne)).toContain("Astra hasn't checked it");
     for (const surfaces of [["/pricing"], ["Refund email"], ["/sign-in"], ["/library/check"], ["/library/household/sharing"], ["/guides/a-new-one"], ["/privacy"], []]) expect(critical(line({ surfaces })), String(surfaces)).not.toBeNull();
     expect(critical(line({ reader: "Ben" }))).not.toBeNull();
+    expect(critical(line({ kind: "privacy" }))).not.toBeNull();
+    expect(critical(line({ kind: undefined }))).not.toBeNull();
+    // Subjects that a list of words missed (roll-103 J01-1), on a page and in a file that are ordinary.
+    for (const wording of ["Go and meet him in person.", "Enter your child's postcode and surname.", "Use the magic link in your inbox.", "Your plan will start again automatically.", "Everyone can view your browsing history.", "You must be thirteen to use it.", "Anyone can see your child's profile."]) expect(critical(line({ wording })), wording).not.toBeNull();
+    // And whatever it says, a page, a file or a kind that isn't on the short list is Astra's.
+    for (const change of [{ surfaces: ["/guides/tablets"] }, { surfaces: ["/research", "/guides/tablets"] }, { surfaces: ["/library/tools"] }, { surfaces: ["/course/our-family-plan"] }, { surfaces: ["/researchers"] }, { surfaces: ["research video"] },
+      { sources: [] }, { sources: ["components/Plan.tsx"] }, { sources: ["content/research/study.mdx", "lib/emails/leave.ts"] }, { sources: ["old/content/research/study.mdx"] }, { kind: "access" }, { kind: "comparison" }]) expect(critical(line(change)), JSON.stringify(change)).not.toBeNull();
+    expect(critical(line({ scope: "Who can see a child's details." }))).not.toBeNull();
     expect(critical(line({ copy: [{ body: "One.\nRefund it." }] }))).not.toBeNull();
     expect(critical(line())).toBeNull();
     // Its scope and its file count too.
@@ -1044,7 +1053,17 @@ describe("ordinary lines that Claude Sonnet 5.6 checks (Ben, 29 Dec)", () => {
     expect(day(astras)).toBe("");
   });
 
-  it("counts a failure whoever found it, and lets Sonnet clear Astra's on an ordinary line only", () => {
+  it("never lets a reader's \"Astra\" take back that reader's \"Ben\" (roll-103 J01-3)", () => {
+    const one = claim();
+    record("one", { claims: [one] }); read(one, ["ordinary", "Ben"]);
+    expect(check(one)).toContain("Ben must read this one");
+    for (const [name, at, mark, ok] of [["b", "2026-12-23T13:00:00Z", "Astra", false], ["c", "2026-12-23T14:00:00Z", "ordinary", true]] as [string, string, string, boolean][]) {
+      put(`docs/astra/readers/${name}.json`, JSON.stringify({ by: "Claude reviewer E", at, marks: { [one.id]: [blockCode(one), mark] } }));
+      expect(check(one).includes("Ben must read this one"), mark).toBe(!ok);
+    }
+  });
+
+  it("counts a failure whoever found it, and never lets Sonnet clear what Astra failed", () => {
     const one = line();
     mark(one);
     record("astra", { claims: [one], said: ["FAILED 1"], at: "2026-12-28T10:00:00Z", compared: undefined });
@@ -1052,14 +1071,22 @@ describe("ordinary lines that Claude Sonnet 5.6 checks (Ben, 29 Dec)", () => {
     writeFileSync(file, JSON.stringify({ ...JSON.parse(readFileSync(file, "utf8")), compared: two("2026-12-28T11:00:00Z") }));
     expect(day(one)).toContain("Astra failed");
     sonnet("s", one);
+    expect(day(one)).toContain("only Astra can check this one: Astra failed it");
+    // Nor by giving the same words another number.
+    const again = { ...one, id: "CLM-7777" };
+    mark(again); sonnet("renumbered", again);
+    expect(day(again)).toContain("holds words that Astra");
+    rmSync(file); rmSync(join(root, "docs/astra/renumbered.json")); for (const name of ["astra", "renumbered"]) for (const kind of ["sent.md", "answer.md", "log.json"]) rmSync(join(root, `docs/astra/originals/${name}.${kind}`));
+    sonnet("s", one);
     expect(day(one)).toBe("");
     sonnet("later", one, "FAILED 1", { at: "2026-12-29T14:30:00Z" });
     expect(day(one)).toContain(`${SONNET} failed`);
-    // Rewording a critical line doesn't take it out of Astra's hands.
-    const was = line({ id: "CLM-6666", wording: "Tap Leave to cancel your refund." });
+    // Rewording a line, and moving it to another file, doesn't take it out of Astra's hands (roll-103 J01-2).
+    const was = line({ id: "CLM-6666", wording: "Tap Leave to finish.", sources: ["lib/emails/refund.ts"] });
+    expect(critical(was)).not.toBeNull();
     record("astra", { claims: [was], said: ["FAILED 1"], at: "2026-12-28T10:00:00Z", compared: undefined });
     writeFileSync(file, JSON.stringify({ ...JSON.parse(readFileSync(file, "utf8")), compared: two("2026-12-28T11:00:00Z") }));
-    const now2 = { ...was, wording: "Tap Leave to finish it." };
+    const now2 = { ...was, wording: "Tap Leave to finish it.", sources: ["content/research/study.mdx"] };
     expect(critical(now2)).toBeNull();
     mark(now2); sonnet("reworded", now2);
     expect(day(now2)).toContain("only Astra can check this one: Astra failed it");
