@@ -6,7 +6,7 @@ import { claims } from "../../content/claims/register.json";
 import { unapproved } from "./approved";
 import { parsePage } from "../../scripts/content/free-launch-link-audit.mjs";
 import { HOLDS, offlineEmergencyDestination, offlineEmergencyFile, offlineEmergencyPage } from "../../scripts/build-offline-emergency.mjs";
-import { EMERGENCY_CARDS, EMERGENCY_PAGE, FIRST_HOUR_PAGE, HELP, HELP_PAGES_KEPT_LINES, HELP_PAGES_LINES, helpPagesHeld, NO_VOICE_HELP, ONLINE_HARMS_PAGE, REPORT, SPECIALIST_LINES, plain } from "../../lib/safety/help-pages";
+import { APP_MEDICAL_LINE, EMERGENCY_CARDS, EMERGENCY_PAGE, FIRST_HOUR_PAGE, HELP, HELP_PAGES_KEPT_LINES, HELP_PAGES_LINES, helpPagesHeld, NO_VOICE_HELP, ONLINE_HARMS_PAGE, REPORT, SPECIALIST_LINES, plain } from "../../lib/safety/help-pages";
 import { urgentLine } from "../../lib/safety/line-fixes";
 
 type Node = ReturnType<typeof parsePage>;
@@ -37,7 +37,15 @@ const inOrder = (words: string, lines: readonly string[]) => {
 
 describe("the help pages after the joined safeguarding check", () => {
   it("come off hold only once Ben has approved every line", () => {
-    if (!helpPagesHeld()) expect(unapproved([...HELP_PAGES_LINES, ...HELP_PAGES_KEPT_LINES()])).toEqual([]);
+    if (!helpPagesHeld()) expect(unapproved([...HELP_PAGES_LINES, ...HELP_PAGES_KEPT_LINES(), APP_MEDICAL_LINE])).toEqual([]);
+  });
+
+  it("ends the apps' offline page with the line Google Play asks for, after all the help, and leaves it off the website", async () => {
+    const offline = readFileSync(await offlineEmergencyFile(), "utf8");
+    expect(offline.match(/Consult a healthcare professional/g)).toHaveLength(1);
+    expect(offline.indexOf("Consult a healthcare professional")).toBeGreaterThan(offline.indexOf("</main>"));
+    const { emergency, firstHour } = await load(false);
+    for (const page of [emergency, firstHour]) expect(text(page)).not.toContain(APP_MEDICAL_LINE);
   });
 
   it("need an approval for every line of every card, wherever its words are written", () => {
@@ -51,7 +59,7 @@ describe("the help pages after the joined safeguarding check", () => {
     const pages = await load(false, abuseHeld);
     const { HOME_ABUSE_HELP_LINES } = await import("../../lib/safety/home-abuse-help");
     // Longest first, so a short line can't take a piece out of a longer one.
-    const checked = [...HELP_PAGES_LINES, ...HELP_PAGES_KEPT_LINES(), ...(abuseHeld ? [] : HOME_ABUSE_HELP_LINES), urgentLine()].sort((a, b) => b.length - a.length);
+    const checked = [...HELP_PAGES_LINES, ...HELP_PAGES_KEPT_LINES(), ...(abuseHeld ? [] : HOME_ABUSE_HELP_LINES), urgentLine(), APP_MEDICAL_LINE].sort((a, b) => b.length - a.length);
     /** Every piece of text on the page, wherever it sits: each run of words between two blocks, headers and footers included. */
     const BLOCKS = /^(?:p|li|h\d|div|section|article|aside|header|footer|main|nav|details|summary|button|ul|ol|dl|dt|dd|table|tbody|tr|td|th|label|body|html|br)$/i;
     const left = (page: Node) => {

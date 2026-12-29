@@ -26,13 +26,14 @@ async function words() {
     stdin: { resolveDir: root, loader: "tsx", contents: `
       import { renderToStaticMarkup } from "react-dom/server";
       import { HelpBlock } from "./components/safety/HelpText";
-      import { EMERGENCY_CARDS, EMERGENCY_PAGE, HELP } from "./lib/safety/help-pages";
+      import { APP_MEDICAL_LINE, EMERGENCY_CARDS, EMERGENCY_PAGE, HELP } from "./lib/safety/help-pages";
       import { EMERGENCY_LINES } from "./lib/safety/help-page-lines";
       import { HOME_ABUSE_HELP, homeAbuseHelpHeld } from "./lib/safety/home-abuse-help";
       ${HOLDS.map(([file, name]) => `import { ${name} } from "./lib/safety/${file}";`).join("\n      ")}
       export const held = [${HOLDS.map(([, name]) => `${name}()`).join(", ")}];
       const html = (block) => renderToStaticMarkup(<HelpBlock block={block} page="/emergency" />);
       export const leave = homeAbuseHelpHeld() ? "" : HOME_ABUSE_HELP.LEAVE;
+      export const medical = html(APP_MEDICAL_LINE);
       export const cards = EMERGENCY_CARDS().map((card) => ({ ...card, blocks: card.blocks.map(html) }));
       export const title = EMERGENCY_PAGE.TITLE, situations = EMERGENCY_PAGE.SITUATIONS, bullying = EMERGENCY_PAGE.BULLYING_LINK, threshold = HELP.THRESHOLD;
       export const top = [HELP.NO_VOICE, EMERGENCY_PAGE.INTRO, { strong: HELP.MEDICAL }, HELP.LOW, { strong: EMERGENCY_LINES.MISSING }, EMERGENCY_LINES.NI_101, HELP.CHECKED].map(html);
@@ -53,7 +54,7 @@ const offline = (blocks) => blocks.filter((html) => !/href="\//.test(html)).map(
 });
 
 export async function offlineEmergencyPage() {
-  const { cards, title, situations, bullying, threshold, top, leave } = await words();
+  const { cards, title, situations, bullying, threshold, top, leave, medical } = await words();
   const lines = (blocks, indent) => offline(blocks).map((html) => `${indent}${html}`).join("\n");
   return `<!doctype html>
 <html lang="en-GB">
@@ -93,7 +94,9 @@ ${cards.map((card) => `    <section class="card" id="${card.id}">
 ${lines(card.blocks, "      ")}
     </section>`).join("\n")}
   </main>
-  <footer class="foot"><p>General signposting, not legal or professional advice. Checked against the website's emergency page when this version of the app was built.</p></footer>${leave && `
+  <footer class="foot"><p>General signposting, not legal or professional advice. Checked against the website's emergency page when this version of the app was built.</p>
+${lines([medical], "    ")}
+  </footer>${leave && `
   <!-- The words for the Android app's own button (EmergencyCalls.leave). Hidden, because nothing on this page can close it. -->
   <p data-kw-leave hidden>${leave}</p>`}
 </body>
