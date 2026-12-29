@@ -104,7 +104,7 @@ export const ROUTES: readonly Route[] = [
         options: [
           hmm("OK to ask AI", "Then whose story would it be?",
             ["The dragon flies off before you choose its adventure.", "Start again with your own first line."]),
-          hmm("Ask a grown-up first", "A grown-up would say the story needs to be yours.",
+          fine("Ask a grown-up first", "Yes. Asking is a good way to decide. Your grown-up helps you start, and you still write the story yourself.",
             ["Your grown-up hands you the pencil.", "Tell them what your dragon does first."]),
           ok("Not OK", "Yes. If AI writes it, the story isn't yours.",
             ["You decide where the dragon lands.", "The first line is yours."]),
@@ -280,7 +280,7 @@ export const ROUTES: readonly Route[] = [
             ["Your notes stay in front of you.", "You can explain the point while you wait."]),
           hmm("Use it on just one paragraph", "The rule isn't about how much. If the work is meant to be yours, ask first.",
             ["One paragraph hides your own thinking too.", "Ask the teacher what's allowed."]),
-          no("Do it", "The rule isn't about being caught.",
+          no("Go ahead", "The rule isn't about being caught.",
             ["The rewrite could hide who made the argument.", "Go back to your notes and explain it aloud."]),
         ],
       },
@@ -418,8 +418,8 @@ export const ROUTES: readonly Route[] = [
         options: [
           hmm("Fine", "The search was allowed, but there's more to do.",
             ["You might lose track of how you found a source.", "Record the help, hand in the record your qualification requires, and check each source yourself."]),
-          hmm("Don't", "The search was allowed by your teacher, your qualification rules and the task.",
-            ["You could miss a permitted starting point.", "Check the research rule and keep a record."]),
+          hmm("Leave the AI help out of my record", "The search was allowed, but allowed help still needs to be recorded and acknowledged.",
+            ["Your record wouldn’t show how you found the sources.", "Record the help and check each source yourself."]),
           ok("Fine, and record it", "Yes. Check and cite the original sources yourself. Where JCQ rules apply, name the tool and the date it generated the material, and hand in a fixed copy of your prompts and its replies with your work, explaining how you used them.",
             ["You can trace the suggestions back to the tool.", "There’s a record to compare with the originals."]),
         ],

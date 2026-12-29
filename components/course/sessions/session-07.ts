@@ -230,11 +230,11 @@ export const ROUTES: readonly Route[] = [
           { from: "Original caption", text: "Queue for a concert in a different city." },
         ],
         options: [
-          hmm("A fake video", "This copy was online four years ago. Its caption names another city. We haven’t checked where it was filmed or whether anyone edited it.",
+          hmm("A fake video", "This copy was online four years ago. Its caption says a different city. We haven’t checked where it was filmed or whether anyone edited it.",
             ["A genuine recording could get dismissed.", "Match the earlier date and city."]),
           ok("Old video, new story", "Yes. An older video with a new caption. Sharing it could worry a lot of people.",
             ["The old clip isn’t passed on as new.", "The local warning stops here."]),
-          no("Old video, but share it in case it helps", "This copy was online four years ago. Its caption names another city. We haven’t checked where it was filmed or whether anyone edited it. Sharing it as new could worry people.",
+          no("Old video, but share it in case it helps", "This copy was online four years ago. Its caption says a different city. We haven’t checked where it was filmed or whether anyone edited it. Sharing it as new could worry people.",
             ["The old queue video spreads as a warning.", "Match the earlier date and city."]),
         ],
       },

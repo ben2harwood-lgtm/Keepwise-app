@@ -159,11 +159,11 @@ export const ROUTES: readonly Route[] = [
       ...exemplarSteps(2, "together"),
       ...WEEK_LATER,
       teachBack("Teach it back", "Tell your grown-up what we do before we use a fact from a chatbot. Then tell them how we found the real source today. You can use your notes or point.", [
-        "Example: \"We find it before we use it. The chatbot named a book, so we looked for the book.\"",
+        "Example: \"We couldn’t find the book, so we checked the fact on the aquarium sheet and named that sheet.\"",
         "Grown-up, ask one question: \"What did we do when we couldn't find the book?\" A pause is fine.",
       ]),
       ifThen("Finish this plan. Say it, point, write or pass: \"If a chatbot gives me a fact and a book or a page number, then I ...\"",
-        "Example: \"If a chatbot gives me a fact and a book, then I look for the book before I use the fact.\""),
+        "Example: \"If a chatbot gives me a fact and a book, then I check what a trusted source actually says. If I can’t check it, I leave it out.\""),
       {
         kind: "end",
         title: "Rule two: find it before you use it",
@@ -336,7 +336,7 @@ export const ROUTES: readonly Route[] = [
         title: "Who has the leaflet?",
         lead: "Which contact do you choose for the summer timetable?",
         contacts: [
-          hmm("Day trips line in the AI answer", "The planner supplied that number as well as the day.",
+          hmm("Day trips line the AI now suggests", "The planner chose that number, just as it chose the day. Who prints the leaflet?",
             ["The same trip suggestion comes back.", "Try the venue itself."]),
           hmm("Cousin", "Your cousin can come, but may not know the timetable either. Who prints the leaflet?",
             ["Your cousin hasn't seen the leaflet.", "Try the venue itself."]),
@@ -495,7 +495,7 @@ export const ROUTES: readonly Route[] = [
             ["The helpline repeats the chatbot’s fare.", "Check with whoever issued the pass."]),
           ok("Copper Loop pass office", "The pass office reads the entry. “Apprentice passes include the Sunday night shuttle.” You can count that trip as covered when deciding about the shift.",
             ["The office finds your pass type.", "You can check the Sunday entry together."]),
-          hmm("Friend with the same pass", "A friend can say what happened to them. Passes can differ. Who issued yours?",
+          hmm("Friend with the same pass", "Your friend has the same pass, but may not know the current Sunday rule. Who issued it?",
             ["Your friend has not used the Sunday shuttle.", "Check with whoever issued the pass."]),
         ],
       },

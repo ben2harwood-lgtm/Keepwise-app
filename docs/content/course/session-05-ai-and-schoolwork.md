@@ -38,7 +38,7 @@ the opening case and choose a contact before asking the one question for their r
 
 - A · Continue — “Write our own words and ask the teacher about any extra help” We can explain our own lines. The teacher can clear up what else is allowed.
 - A · Try again — “Get the tool to fill the bubbles too” The sheet only mentions colours. Who can tell us what other help is allowed?
-- A · Try again — “Let the tool fill the bubbles now and tell the teacher what it did afterwards” Telling the teacher is kind, but the sheet only mentions colours. Who can say what other help is allowed before we start?
+- A · Try again — “Let the tool fill the bubbles now and tell the teacher what it did afterwards” It’s honest to tell the teacher, but telling them afterwards doesn’t give us permission. The sheet only mentions colours. Who can say what other help is allowed before we start?
 - B · Adult, ask once. Where would you draw the line between finding a rhyme and writing the verse?
 - C · Adult, ask once. How would you use your test results to show that the whole evaluation is your own work?
 

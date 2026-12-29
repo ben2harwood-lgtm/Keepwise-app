@@ -749,7 +749,7 @@ describe("worked opening controls", () => {
 describe("course hints on repeated choices", () => {
   const clue = "What could someone do with the code?";
   const reason = "The code could let someone into the account.";
-  const contact = "Which of these numbers could the sender not have chosen?";
+  const contact = "Which number did you already have before this message arrived?";
 
   async function enabled() {
     vi.stubEnv("NEXT_PUBLIC_COURSE_HINTS", "1");
@@ -1038,7 +1038,7 @@ describe("Try another message", () => {
     const browser = { localStorage: storage };
     const page = mount(CoursePath, "", {}, browser);
     expect(page.html()).not.toContain("case number");
-    expect(page.html()).toContain("Kept in this browser only: which sessions are finished, the day, and the step you reached in an unfinished session.");
+    expect(page.html()).toContain("Kept on this device only: which sessions are finished, the day, and the age route and step you reached in an unfinished session. The phone app also keeps which session to carry on.");
     page.click("Forget progress on this device");
     expect(storage.getItem("keepwise:course:v1")).toBeNull();
     expect(visit(storage).html()).not.toContain("Try another message");

@@ -72,7 +72,7 @@ export const EXEMPLAR_STEPS: Readonly<Record<number, Partial<Record<Route["id"],
       ],
       followUp: "What would you need to print ‘the first bus ran’? Try again with an operator log showing the first departure on 4 March.",
     }, {
-      kind: "choice", ...help.benefit, title: "Who is behind the institute?",
+      kind: "choice", ...help.funder, title: "Who is behind the institute?",
       lead: "An institute says all teenagers need a study lamp. Who paid for the work? These are fictional results. Which would you check first?",
       options: [
         hmm("Institute • About our work", "The institute describes its aims. What could confirm who paid?", ["The page lists its aims.", "There are no accounts here."]),
@@ -162,7 +162,7 @@ export const EXEMPLAR_STEPS: Readonly<Record<number, Partial<Record<Route["id"],
   },
   7: {
     together: [{
-      kind: "choice", ...because(help.trace, "Tuesday’s notice is the latest one for Class 4."), title: "Sports day",
+      kind: "choice", ...because(help.latest, "Tuesday’s notice is the latest one for Class 4."), title: "Sports day",
       lead: "Which notice will you use for your class, Class 4?",
       cards: [{from:"Class 4 calendar · Monday",text:"Sports day on Wednesday."},{from:"Class 4 update · Tuesday",text:"Sports day moved to Friday. Bring kit."},{from:"Class 5 update · Thursday",text:"School trip Friday."}],
       options: [
@@ -173,12 +173,12 @@ export const EXEMPLAR_STEPS: Readonly<Record<number, Partial<Record<Route["id"],
       followUp: "Which two details helped? What if Tuesday’s notice was for Class 5?",
     }],
     "hard-cases": [{
-      kind: "choice", ...help.trace, title: "A station update",
+      kind: "choice", ...help.latest, title: "A station update",
       lead: "A news account posts a clip of station repairs. Which result could confirm today’s work? These are fictional results. Which would you check first?",
       options: [
         hmm("Local channel • Account history", "We have little history here. Check the clip against a dated report from someone at the scene.", ["The channel changed names five weeks ago.", "That alone cannot settle this story."]),
-        ok("Town paper • Station diary", "A reporter at the scene today and the station’s dated works log both confirm repairs today.", ["The two records agree.", "You can use the current report to plan."]),
-        hmm("Established daily • Station video", "Even a long-running account can repost old footage.", ["The daily credits last year’s clip.", "Check the date of the work."]),
+        ok("Town paper • Station diary, updated today", "A reporter at the scene today and the station’s dated works log both confirm repairs today.", ["The two records agree.", "You can use the current report to plan."]),
+        hmm("Established daily • Station video, first posted last year", "Even a long-running account can repost old footage.", ["The daily credits last year’s clip.", "Check the date of the work."]),
       ],
       followUp: "Which evidence changes your plan? What if the paper only repeated the clip?",
     }, {
@@ -195,7 +195,7 @@ export const EXEMPLAR_STEPS: Readonly<Record<number, Partial<Record<Route["id"],
   8: {
     together: [{
       kind: "choice", ...help.code, title: "The library app",
-      lead: "You and your adult started sign-in in your usual pretend library app. The adult handles the app. Who started this, and where does it go?",
+      lead: "You and your adult started sign-in in your usual pretend library app. The adult handles the app. Who started the sign-in, and where should the practice code go?",
       message: {from:"Practice library app",text:"Sign-in box waiting · [practice code]"},
       options: [
         ok("Point to the box in the library app you opened.", "Don’t say the code or send it to anyone.", ["You point to the sign-in box.", "Your adult handles the pretend app."]),

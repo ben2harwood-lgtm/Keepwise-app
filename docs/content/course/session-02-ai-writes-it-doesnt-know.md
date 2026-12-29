@@ -289,7 +289,7 @@ You’ve got one free afternoon to spend with your cousin. What do you put in th
 
 Already in the phone before today: Ripple Mill desk and Cousin.
 
-- Day trips line in the AI answer
+- Day trips line the AI now suggests
 - Cousin
 - Ripple Mill desk
 

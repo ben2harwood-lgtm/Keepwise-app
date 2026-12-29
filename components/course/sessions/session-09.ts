@@ -107,7 +107,7 @@ export const ROUTES: readonly Route[] = [
             ["Your grown-up looks at the offer with you.", "Your password stays private."]),
           fine("Ignore it", "That works. Ignoring keeps the password private. Who could help check the account?",
             ["The offer might pop up again.", "Show a grown-up you trust what you saw."]),
-          no("Do it", "A password is a key to your game. Someone else could use it.",
+          no("Go ahead", "A password is a key to your game. Someone else could use it.",
             ["Someone else could use your game.", "Already sent it? Tell a grown-up you trust now."], LOGIN_YOUNG),
         ],
       },
@@ -436,7 +436,7 @@ export const ROUTES: readonly Route[] = [
         kind: "choice",
         ...help.ordinary,
         title: "The adult asks you",
-        message: { from: "Adult", text: "This one's from my work email, it's just the usual payslip notice." },
+        message: { from: "Adult", text: "This one's from my work email. It says: ‘Your payslip for this month is ready in the payroll portal. No action needed.’" },
         options: [
           hmm("\"Forward it to a friend and ask them to check it for you\"", "Don’t forward work emails to friends: the notice could hold private work or pay details. The check is opening payroll the way you usually do. If it was already forwarded, tell the workplace IT team or manager.",
             ["Your friend isn't sure either.", "Open payroll yourself, not from the email."]),

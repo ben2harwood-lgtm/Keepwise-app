@@ -102,7 +102,7 @@ And the simplest rule of all, which does more than any toggle: the tablet stays 
 
 Four set-ups. If you do these, in this order, you have done the heavy lifting.
 
-Most of these apps set a minimum age of 13 in their own terms. At five to ten, the honest move on the big social apps is simply "not yet".
+Many social media apps, including Instagram and Snapchat, set a minimum age of 13 in their own terms. At five to ten, the honest move on the big social apps is simply "not yet".
 
 **Pause: two questions.** Pause the video.
 
@@ -270,7 +270,7 @@ In the Family Link app, choose your child, then Screen time, then Time limits to
 
 **Four: video, and where the phone sleeps.** Use YouTube Kids or a supervised account, not the open app. Then agree where the phone sleeps overnight, with a charging spot that is not the bed. Say you will do it too, and do. Agreeing it at eleven, before it is a battle, is far easier than at fourteen.
 
-Most of these apps set a minimum age of 13 in their own terms. At eleven or twelve the honest answer to the big social apps is "not yet", rather than installing them and policing them.
+Many social media apps, including Instagram and Snapchat, set a minimum age of 13 in their own terms. At eleven or twelve the honest answer to the big social apps is "not yet", rather than installing them and policing them.
 
 Four set-ups. In this order, they are the heavy lifting.
 
@@ -441,7 +441,7 @@ Snapchat's Family Centre shows your teen's friends, who they chat with and their
 
 Then agree where phones sleep. A charging spot that is not the bed, yours too. Sleep is the quiet one that makes every other worry worse.
 
-Most of these apps set a minimum age of 13 in their own terms, so your teenager being on them is normal for the age.
+Many social media apps, including Instagram and Snapchat, set a minimum age of 13 in their own terms, so your teenager being on them is normal for the age.
 
 **Pause: two questions.** Pause the video.
 
@@ -696,7 +696,7 @@ Now your plan. Say it aloud:
 1. The sentence: "Come to me and you won't be in trouble. That offer doesn't expire."
 2. Ask "What happened? Talk me through it." Never "You'd never fall for that."
 3. Three settings, done together: contact and privacy, purchases, device backstop. Phones sleep outside the bedroom.
-4. Money asks and urgent calls: stop, check by another route. Call your bank on the number on your card or statement, or dial 159 yourself. 159 will never call you.
+4. Money asks and urgent calls: stop, check by another route. If they rang your landline, use a different phone line or check it's clear before you call anyone but 999. Call your bank on the number on your card or statement, or dial 159 yourself. 159 will never call you.
 5. Never let anyone use your bank account for a fee.
 6. Cyberbullying: note usernames and links, block, report. If an image of anyone under 18 is involved, do not save, screenshot, copy, download or forward it.
 7. My plan: If I get a message, call or offer that asks for money, a code or my bank account, then I stop, check by another route, and show my parent or carer before I do anything.
@@ -778,7 +778,7 @@ Menus move. If a path does not match your screen, search the setting's name or u
 
 **Four: carry the basics forward.** Whatever device-layer or location settings are still running, check they are sensible, then leave them. On the newest iPhone software, Apple's help page names the Screen Time pieces Schedules, Time Allowances and Allowed Contacts; older versions say Downtime, App Limits and Communication Limits. Do not re-engineer what works.
 
-Most of these apps set a minimum age of 13 in their own terms. At 17, that is long past, and family dashboards were never designed for this age. They tend to show who, not what, and they are beside the point now.
+Many social media apps, including Instagram and Snapchat, set a minimum age of 13 in their own terms. At 17, that is long past, and family dashboards were never designed for this age. They tend to show who, not what, and they are beside the point now.
 
 **Pause: two questions.** Pause the video.
 

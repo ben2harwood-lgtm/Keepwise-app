@@ -13,7 +13,7 @@ import { Numbers } from "../safety/Dial";
  * first, then each immediate action beside its trigger, in blocks of at most three sentences.
  */
 export const HELP_URGENT = [
-  "If anyone is in immediate danger or someone is threatening violence, call 999 now. For police help that isn’t an emergency, call 101.",
+  "If anyone is in immediate danger or someone is threatening violence, call 999 now. For police help that isn’t an emergency, call 101. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
   "If you’re worried, tell an adult you trust. If they can’t help, or the worry is about the adult with you, tell another adult you trust. If you’re under 19, you can call Childline free, any time, on 0800 1111 or contact Childline online at childline.org.uk. If someone checks your phone or browser, you can ask a trusted person to use another device, or speak to them in person.",
 ] as const;
 
@@ -37,14 +37,14 @@ export const HELP_SECTIONS = [
     "A separate profile pretending to be you? Report impersonation on the platform, then block it. If it’s your own account, use the steps above.",
   ] },
   { heading: "A link", lines: [
-    "Only opened a link? Close it. Paid, approved a payment, or entered bank details or a bank code? Use the money steps now. Entered another password or code? Use the account steps.",
+    "Only opened a link? Close it. Paid, approved a payment, or entered bank details or a bank code? Use the money steps now. Entered another password or code? Use the account steps. Entered your address, timetable or ID details? Tell a trusted adult now. For ID, use the My photo or ID steps.",
     "If you entered nothing, approved nothing, paid nothing, downloaded nothing and installed nothing, watch for unusual activity.",
     "Already opened a download, or installed something someone asked you to? Stop using it. Keep that device offline if you can do that without risk, and don’t bank on it until it’s checked. If you gave the site permission to do something, get help checking that permission.",
     "Get help from someone you trust, not from the sender. On a phone, you can also contact your mobile provider. On a work or school device, tell IT now.",
   ] },
   { heading: "My photo or ID", lines: [
     "Someone pressuring or threatening you? Stop replying. Don’t send pictures or money, even if you already have. Tell a trusted adult now. For threats, follow ‘Report it’ now. If you’ve already paid or sent a gift card code or a photo of the card, use the money steps now too. More help at keepwise.uk/emergency.",
-    "Shared a photo of yourself or someone else, or a picture of an ID? Tell a trusted adult now.",
+    "Shared a photo you’re worried about, someone else’s photo without permission, or a picture of an ID? Tell a trusted adult now.",
     "Ask the service, or an organiser you trust, for help removing it. Copies may remain.",
     "For an ID document, tell the organisation that issued it. Ask your bank to watch for anything unusual.",
   ] },
@@ -88,10 +88,10 @@ export const DISCLOSURE_STEPS = [
   "Let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger. Don’t investigate or confront anyone, and don’t promise to keep it secret. Tell them who you’ll tell and what happens next.",
   "Don’t open, view, ask to see, save, screenshot, copy, download or forward any pictures or videos.",
   "If they’re frightened of you, or of someone at home or school, help them reach another adult they trust, or Childline. Don’t tell the person they fear.",
-  "If a child may be unsafe, don’t wait for a helpline to open. Call the police on 101, or contact children’s social services where the child lives. In Scotland, that’s the council’s social work service. In Northern Ireland, that’s the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times.",
+  "If a child may be unsafe, don’t wait for a helpline to open. Call the police on 101, or contact children’s social services where the child lives. In Scotland, that’s the council’s social work service. In Northern Ireland, that’s the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
   "For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
   "Children and young people under 19 can call Childline free, any time, on 0800 1111.",
-  "If the person telling you is 18 or over, they can still call Childline until they turn 19. If it isn’t an emergency, help them call the police on 101 or contact the council’s adult social care team. In Scotland, that’s the council’s social work service. In Northern Ireland, that’s the Adult Protection Gateway Service at the local Health and Social Care Trust. Don’t involve anyone who may be harming them.",
+  "If the person telling you is 18 or over, they can still call Childline until they turn 19. If it isn’t an emergency, help them call the police on 101 or contact the council’s adult social care team. In Scotland, that’s the council’s social work service. In Northern Ireland, that’s the Adult Protection Gateway Service at the local Health and Social Care Trust. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101. Don’t involve anyone who may be harming them.",
   "Afterwards, write down what they said, in their words, and when. Keep the note private and somewhere anyone who may be harming them can’t find it. Don’t use a shared device or account, or the family sheet.",
 ] as const;
 

@@ -184,3 +184,19 @@ it("never offers to carry on in a one-route academy player", () => {
   const html = renderToStaticMarkup(render());
   expect(html).not.toContain("Carry on where you left off");
 });
+
+it("keeps the place when the family stops or tries the short practice round", () => {
+  vi.stubEnv("COURSE_TWO_PART", "1");
+  vi.stubEnv("KEEPWISE_COURSE_WORKED_EXAMPLES", "1");
+  browser(tracked());
+  open().click("Start part two");
+  const kept = coursePlace("the-voice-and-the-ask");
+  expect(kept).toBeDefined();
+  const back = open();
+  back.click("Carry on where you left off");
+  back.click("Stop");
+  expect(coursePlace("the-voice-and-the-ask")).toEqual(kept);
+  const again = open();
+  again.click("Short practice round");
+  expect(coursePlace("the-voice-and-the-ask")).toEqual(kept);
+});

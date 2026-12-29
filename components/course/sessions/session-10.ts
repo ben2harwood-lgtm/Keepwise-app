@@ -31,7 +31,7 @@ const FINISH: Step[] = [
     title: "Our family plan",
     body: [
       "You can say your family plan without writing it down. If you keep a copy, leave out private details and keep it somewhere private. Choose when to look at it together again: in three months, at the next birthday or when you get a new device.",
-      "Keeping progress is optional. On a shared device, someone else could see which sessions you finished and when. If you want to, mark this session finished on this device, or tick it off on your paper record. The certificate appears on the course page once all ten are marked.",
+      "Keeping progress is optional. On a shared device, someone else could see which sessions you finished and when. If you want to, mark this session finished on this device, or tick it off on your paper record. The certificate appears on the course page once all ten are marked finished in this same browser.",
     ],
     links: [
       { label: "See your course path", href: "/course" },
@@ -309,7 +309,7 @@ export const ROUTES: readonly Route[] = [
           COURSEWORK_REPAIR,
           MISSION,
           RETURN_HOOK,
-          "Keeping progress is optional. On a shared device, someone else could see which sessions you finished and when. If you want to, mark this session finished on this device, or tick it off on your paper record. The certificate appears on the course page once all ten are marked.",
+          "Keeping progress is optional. On a shared device, someone else could see which sessions you finished and when. If you want to, mark this session finished on this device, or tick it off on your paper record. The certificate appears on the course page once all ten are marked finished in this same browser.",
         ],
         links: [
           { label: "See your course path", href: "/course" },
@@ -350,8 +350,8 @@ export const ROUTES: readonly Route[] = [
         lead: "Your teacher said AI is for ideas only: you write the answer. You asked about the old bus station for a local history task.",
         message: { from: "Chatbot", text: "The bus station closed in 1987, says driver Mrs Ali. Here is a paragraph you can paste in." },
         options: [
-          hmm("Use the date, but write it in my own words, and credit Mrs Ali", "Your own words are good. But the date and the quote are still unchecked. Where could you find a real record?", ["An unchecked date enters the essay.", "Try the decision again."]),
-          no("Paste it and add “AI helped”", "Your teacher asked for your own answer. A note doesn't change that, and a quote you can't find may not be real.", ["The draft is still someone else’s work.", "Pause and try another way."]),
+          hmm("Use the date, but write it in my own words, and credit Mrs Ali", "Your own words are good. But the date and the claim about what Mrs Ali said are still unchecked. Where could you find a real record?", ["An unchecked date enters the essay.", "Try the decision again."]),
+          no("Paste it and add “AI helped”", "Your teacher asked for your own answer. A note doesn't change that, and words said to be Mrs Ali’s may not be real if you can’t find them.", ["The draft is still someone else’s work.", "Pause and try another way."]),
           ok("Use it as a lead, find a record, write my own", "The chatbot gave you somewhere to start. A reliable record can support the date, and you do the writing.", ["A record can support the date.", "Explain what made the difference."]),
           hmm("Ask the chatbot for its sources", "It may name sources that don't exist. Look for them yourself. Where could you do that?", ["Another citation needs checking.", "Try the decision again."]),
         ],
@@ -476,7 +476,7 @@ export const ROUTES: readonly Route[] = [
           COURSEWORK_REPAIR,
           MISSION,
           RETURN_HOOK,
-          "Keeping progress is optional. On a shared device, someone else could see which sessions you finished and when. If you want to, mark this session finished on this device, or tick it off on your paper record. The certificate appears on the course page once all ten are marked.",
+          "Keeping progress is optional. On a shared device, someone else could see which sessions you finished and when. If you want to, mark this session finished on this device, or tick it off on your paper record. The certificate appears on the course page once all ten are marked finished in this same browser.",
         ],
         links: [
           { label: "See your course path", href: "/course" },
@@ -554,7 +554,7 @@ export const ROUTES: readonly Route[] = [
         lead: "Your teacher said the take-home paper is individual work.",
         message: { from: "Study group chat", text: "Here's an AI-written answer key. Just compare it with yours." },
         options: [
-          ok("Leave it unread, work alone, ask the teacher", "You kept your own work yours and sent the rule to the person who set it. Don’t pass the key on. If you’d already seen it, tell the teacher. If you see what looks like leaked exam questions or answers, don’t pass them on, even if they look fake. Tell your teacher or exams officer immediately. If it’s quicker, contact the exam board straight away too.", ["Your answer stays your own.", "Explain what made the difference."]),
+          ok("Leave it unread, work alone, ask the teacher", "You kept your own work yours and sent the rule to the person who set it. Don’t pass the key on. If you’d already seen it, tell the teacher. If you see what looks like leaked exam questions or answers, don’t open, read or pass them on, even if they look fake. Tell your teacher or exams officer immediately. If it’s quicker, contact the exam board straight away too.", ["Your answer stays your own.", "Explain what made the difference."]),
           hmm("Read it, but only to compare with my own answers", "Even if you’ve finished, reading the key could change your answers. What does “individual” mean to your teacher?", ["The key could influence your work.", "Try the decision again."]),
           no("Copy the parts you're stuck on", "That would be someone else's work on your paper. What could you ask your teacher instead?", ["Copied work could be submitted.", "Pause and try another way."]),
         ],
@@ -633,7 +633,7 @@ export const ROUTES: readonly Route[] = [
           EXAM_LEAK,
           MISSION,
           RETURN_HOOK,
-          "Keeping progress is optional. On a shared device, someone else could see which sessions you finished and when. If you want to, mark this session finished on this device, or tick it off on your paper record. The certificate appears on the course page once all ten are marked.",
+          "Keeping progress is optional. On a shared device, someone else could see which sessions you finished and when. If you want to, mark this session finished on this device, or tick it off on your paper record. The certificate appears on the course page once all ten are marked finished in this same browser.",
         ],
         links: [
           { label: "See your course path", href: "/course" },

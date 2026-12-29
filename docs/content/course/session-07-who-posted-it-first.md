@@ -326,7 +326,7 @@ If a clip rushes or worries me, I stop. I can tell a trusted adult straight away
 - The local chat page
 - The swim club newsletter
 
-*Adult key.* Think again: “The operator’s update” That one gives different details. Which result uses the post’s own words? Continue: “The local chat page” Yes. It repeats the claim. That gives us no independent confirmation. Next, who runs the pool? Think again: “The swim club newsletter” It’s older and about training. Which result uses the post’s own words?
+*Adult key.* Think again: “The operator’s update” That one gives different details. Which result repeats the post’s claim? Continue: “The local chat page” Yes. It repeats the claim. That gives us no independent confirmation. Next, who runs the pool? Think again: “The swim club newsletter” It’s older and about training. Which result repeats the post’s claim?
 
 **Who runs the pool?** Which source runs it? Choose its update and point to the words that change your decision.
 

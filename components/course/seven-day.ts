@@ -25,7 +25,7 @@ export const SEVEN_DAY_CASES: Record<number, { card: Card; key: string }> = {
   2: {
     card: { kind: "choice", title: "Seven days later", message: { from: "Quiz night helper bot", text: "The tallest waterfall in our county is 90 metres. It’s in the county walking guide. Put it in the quiz?" },
       options: [
-        ok("Find the walking guide’s page first", "Check both the height and which waterfall is tallest. The guide says ‘Our county’s tallest waterfall is 60 metres.’ Use 60 metres and name the guide."),
+        ok("Find the walking guide’s page first", "Check both the height and which waterfall is tallest. The guide says ‘Our county’s tallest waterfall is Fern Force, at 60 metres.’ Use Fern Force and 60 metres, and name the guide."),
         hmm("Ask the bot whether it’s sure", "It may just say yes. Where could you see the guide’s own page?"),
         retry("Use 90 metres because it names a guide", "Naming a guide isn’t the guide’s words. Can you find the page?"),
       ] },
@@ -79,7 +79,7 @@ export const SEVEN_DAY_CASES: Record<number, { card: Card; key: string }> = {
   8: {
     card: { kind: "choice", title: "Seven days later", lead: "Your phone already has the centre’s number from when you booked.", message: { from: "Climbing wall bookings", text: "Your session has moved to 4pm. To confirm, send us the six-digit sign-in code we just texted you." },
       options: [
-        hmm("Reply to ask why they need it", "A reply goes to the same sender, and the code is still at risk. Which number do you already have for the centre?"),
+        hmm("Reply to ask why they need it", "Replying can’t prove it’s the centre. Keep the code private. Which number do you already have for the centre?"),
         ok("Keep it private. Call the usual desk.", "You call the centre. Staff confirm your original slot. Never read out or send a sign-in code."),
         { ...retry("Send the code so you keep the slot", "Someone could use it to sign in. How could you reach the centre another way?"),
           repair: "Already shared it? Tell a trusted adult now. Show which service sent the code. Use Help now to get the account back." },

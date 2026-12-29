@@ -313,7 +313,7 @@ Pretend a week has passed. You’ve been collecting points in the library readin
 
 > Reading trail alert
 >
-> Your points expire at five. Use this link to sign in and move them to your new card.
+> Your points expire at five. Use this link to sign in and move them to your new card, or call our card transfer line.
 
 - Leave the link and check my points elsewhere
 - Reply asking how many points I have left
@@ -454,7 +454,7 @@ Pretend a week has passed. Your first wages from a new café job are due tomorro
 
 > Café payroll update
 >
-> Your bank details didn’t transfer to the new system. Enter them again on this link by noon for tomorrow’s pay run.
+> Your bank details didn’t transfer to the new system. Enter them again on this link by noon for tomorrow’s pay run. Questions? Call the new payroll line.
 
 - Leave the form and contact work separately
 - Reply with the date of my first shift as a test
