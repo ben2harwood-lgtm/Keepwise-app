@@ -69,7 +69,7 @@ export const HURT_CHILD_HELP = {
 export const FIRST_HOUR_LINES = {
   STILL_HAPPENING,
   SCREEN: "Can someone see or control your screen, or did you install an app they told you to? Disconnect that device from the internet now. Turn off Wi-Fi and mobile data and unplug any network cable. Then use a different phone if you can.",
-  PAID_BY_CARD: "Paid by card? Call your card provider in the same way.",
+  PAID_BY_CARD: "Paid by card or shared card details? Call your card provider now using the number on your card or statement, even if no money has been taken.",
   WATCHED,
   ABUSE_LINES,
   LANDLINE,

@@ -26,13 +26,55 @@ afterEach(() => {
   vi.unstubAllEnvs(); vi.resetModules();
 });
 
+const FIVE = [["help-pages-held", "helpPagesHeld"], ["help-page-lines", "helpPageLinesHeld"], ["missing-child-help", "missingChildHelpHeld"],
+  ["picture-help", "pictureHelpHeld"], ["watched-device", "watchedDeviceHeld"]] as const;
+describe("/emergency and /first-hour while the site is closed", () => {
+  const answer = async (held: readonly boolean[]) => {
+    vi.resetModules();
+    FIVE.forEach(([file, name], i) => vi.doMock(`../lib/safety/${file}`, async (original) => ({ ...(await original<object>()), [name]: () => held[i] })));
+    for (const [key, value] of Object.entries({ ...LIVE, KEEPWISE_HOLDING: "" })) vi.stubEnv(key, value);
+    const { holdingAnswer } = await import("../lib/holding");
+    return ["/emergency", "/first-hour", "/first-hour/"].flatMap((path) => [false, true].map((known) => holdingAnswer(path, known, "keepwise.uk")));
+  };
+  afterEach(() => { for (const [file] of FIVE) vi.doUnmock(`../lib/safety/${file}`); vi.unstubAllEnvs(); vi.resetModules(); });
+  it("show one short page of signed lines, to everyone, until all five switches are off", async () => {
+    for (let mix = 1; mix < 32; mix++) expect(new Set(await answer(FIVE.map((_, i) => Boolean(mix & (1 << i))))), String(mix)).toEqual(new Set(["help"]));
+    expect(new Set(await answer(FIVE.map(() => false)))).toEqual(new Set([null]));
+  });
+  it("keeps the unsigned bullying guide closed to the public until then", async () => {
+    await answer([true, false, false, false, false]);
+    expect((await import("../lib/holding")).openWhileHolding("/guides/cyberbullying/")).toBe(false);
+    await answer(FIVE.map(() => false));
+    expect((await import("../lib/holding")).openWhileHolding("/guides/cyberbullying")).toBe(true);
+  });
+  it("has only lines Ben has signed, with hanging up before the bank, and works without scripts", async () => {
+    const { HELP_COPY, helpHtml } = await import("../lib/holding");
+    const { claims } = await import("../content/claims/register.json");
+    const same = (words: string) => words.replace(/<Tel n="([^"]+)" \/>/g, "$1").replace(/<\/?a\b[^>]*>/g, "").replace(/&apos;/g, "'").replace(/\s+/g, " ");
+    for (const { id, wording } of Object.values(HELP_COPY)) {
+      const claim = claims.find((row) => row.id === id)!;
+      expect({ ...claim, wording: same(claim.wording) }, id).toMatchObject({ wording, status: "approved", approvedBy: "Ben" });
+    }
+    const html = helpHtml();
+    const words = html.replace(/<head>[\s\S]*<\/head>/, "").replace(/<\/?a\b[^>]*>/g, "").replace(/<[^>]+>/g, "|").split("|").map((s) => s.trim()).filter(Boolean);
+    const { urgent, child, distress, mentalHealth, threat, dontPay, notFault, reportThreat, picture, hangUp, screen, bank } = HELP_COPY;
+    expect(words).toEqual(["KeepWise", urgent.wording, child.wording, distress.wording, mentalHealth.wording, threat.wording, urgent.wording, distress.wording, child.wording, dontPay.wording, notFault.wording, reportThreat.wording, picture.wording, "If you’ve been scammed", hangUp.wording, screen.wording, bank.wording, "Contact us", "Privacy notice"]);
+    expect(html).toContain('<a class="tel" href="tel:999">999</a>');
+    expect(html).toContain('<a class="tel" href="tel:101">101</a>');
+    // Guides, the course and Something's happened link to both of these.
+    for (const id of ["child-threatened", "sextortion"]) expect(html).toContain(`id="${id}"`);
+    expect(html).not.toMatch(/<script|tel:159|https?:\/\/(?!www\.w3\.org)/);
+  });
+});
+
 describe("a page never opens with old words while its correction is off", () => {
   it.each(["codeWordFixesHeld", "helpPageLinesHeld", "missingChildHelpHeld", "pictureHelpHeld", "helpPagesHeld", "watchedDeviceHeld", "QUICK_EXIT_LINE"])("keeps keepwise.uk closed while %s", async name => {
     const site = await load([name]);
     expect(site.siteOpened("off")).toBe(false);
     expect(site.holdingAnswer("/", false, "keepwise.uk")).toBe("page");
-    // Urgent help stays reachable behind the "opening soon" page.
-    expect(site.holdingAnswer("/emergency", false, "keepwise.uk")).toBeNull();
+    // Urgent help stays reachable behind the "opening soon" page: the page itself, or the short one while it waits.
+    const waits = !["codeWordFixesHeld", "QUICK_EXIT_LINE"].includes(name);
+    expect(site.holdingAnswer("/emergency", false, "keepwise.uk")).toBe(waits ? "help" : null);
   });
 
   it("waits for the online harms line only while the rebuilt help, which takes its place, is off", async () => {

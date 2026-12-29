@@ -13,7 +13,6 @@ export { helpPagesHeld };
 /** The same help in the same words, wherever it appears on these pages. */
 export const HELP = {
   THRESHOLD: "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened.",
-  POLICE_101: "If it isn't an emergency, call the police on 101 now.",
   NO_VOICE: "Can't speak or hear?",
   MEDICAL: "Call 999 now for a serious injury or possible overdose, even if the person seems well. Call 999 if you can't keep yourself or someone else safe.",
   LOW: "Worried about self-harm but safe for now? Get urgent help now.",
@@ -52,7 +51,7 @@ export const NO_VOICE_HELP = {
   TEXTPHONE: { lead: "Textphone?", rest: "Dial 18000." },
   FAILS: "If one way fails, try another now or ask someone safe to call 999.",
   TEXT: "Only if your mobile number is already registered for emergencySMS and nothing else works, text 999 with the service, emergency and location. A delivery report isn't confirmation. No reply after a couple of minutes? Try another route now.",
-  NOT_EMERGENCY: "Not an emergency? With a textphone or Relay UK, call 18001 101, or report on your police force's website.",
+  NOT_EMERGENCY: "Not an emergency? In the Relay UK smartphone app, enter 101. On a textphone or separate linked phone, dial 18001 101. You can also report on your police force's website.",
   LANGUAGE: "Need another language? If safe, ask police for an interpreter.",
   CHILD: "Under 19? Childline chat needs an account. Calls and chats can leave traces.",
 } as const;
@@ -89,7 +88,7 @@ export const EMERGENCY_PAGE = {
   PAID: "Paid or shared bank details? When safe, call your bank now using your card or statement.",
   REMOVAL_TITLE: "Help to take down a nude or sexual picture or video of you",
   REMOVAL: "Is it of you? Under 18 and it's online? Report Remove can help with a Childline account. Under 18 when pictured, even if older now? Take It Down may help on participating sites if it's already on the original device. Never open it or get another copy to report it. Unsure? Ask police.",
-  REMOVAL_LIMIT: "Neither service removes copies from phones or encrypted chats. You can still ask Childline for help.",
+  REMOVAL_LIMIT: "Neither service removes copies from phones or encrypted chats. If you're under 19, you can still ask Childline for help.",
   ADULT_HELPLINE: "The Revenge Porn Helpline supports adults anywhere in the UK: 0345 6000 459, 10am to 4pm, Monday to Thursday. On Fridays it may only answer emails. It closes on bank holidays and for longer at Christmas. Check the Revenge Porn Helpline's opening times before you call. Don't wait for it to open before you call the police.",
   CEOP: "For suspected online child sexual abuse or grooming, you can also report to CEOP. If police or children's social services already know, you don't need to.",
   MISSING_CHECK: "Sure none of those risks apply? Call 101 now. Then try your child's number, check messages sent to you and contact only safe people. Any doubt about danger? Call 999 now.",
@@ -114,7 +113,7 @@ export const EMERGENCY_PAGE = {
   PLATFORM_KINDS: "Fake accounts or harmful material.",
   PLATFORM_FEAR: "Could a call or report alert someone you fear? Use a device they can't check or ask someone safe in person before making non-emergency calls or reports.",
   PLATFORM_CHANGES: "Could blocking or changes alert someone you fear? Get help privately first.",
-  PLATFORM_POLICE: "If someone is threatening a child, or may be abusing one, contact the police first.",
+  PLATFORM_POLICE: "If someone is threatening a child, or may be abusing one, contact the police first. If that isn't an emergency, call the police on 101 now.",
   FORCED: "Pressured to hurt yourself, someone else or an animal? Don't do it. Tell police and someone you trust now.",
   IWF: "Already know the picture's public address? Report it to the Internet Watch Foundation at www.iwf.org.uk/report/. Never search for it. No link? Tell police without a copy.",
   PLATFORM_BULLYING: "For bullying, get bullying help.",
@@ -138,6 +137,9 @@ export const FIRST_HOUR_PAGE = {
   SHORT: "Short steps after a scam. Do one at a time. It is not your fault.",
   NOT_FAULT: "This isn't your fault.",
   BANK_LINK: "Scammer has screen access or asked you to install an app? Follow step 1 first.",
+  // For someone who follows a link straight to a step, past the top of the page.
+  DIRECT: "Scammer there or someone coming for cash, cards or valuables? Get away if you can and call 999 now. Don't risk injury to protect valuables. In Scotland, call 999 if the scam is happening now.",
+  REPORT_FEAR: "Could a non-emergency call or report alert someone you fear? Get help privately first.",
   STOP_TITLE: "Stop contact with the scammer",
   CALLERS: "If safe, hang up on callers claiming to be police, lawyers or your bank. Don't use refund links, approve payments or share codes.",
   CALL: "From a trusted phone call the number on your card or statement. Ignore numbers callers give you. Or dial 159 yourself. It covers most UK current accounts. Charges vary by provider. If unsuccessful, use your card or statement. 159 never calls you.",
@@ -154,7 +156,7 @@ export const FIRST_HOUR_PAGE = {
   DETAILS: "If private, note what happened, when, who called and where the money went. No screenshot needed.",
   EMAIL: "If safe and already sure it's text only, forward a scam email to report@phishing.gov.uk.",
   UNSURE: "Unsure? Don't check or forward. If safe, report the account without sending pictures.",
-  SECOND: "Watch for a second scam. Don't trust anyone who contacts you offering a refund or to get your money back, by any route, even if they don't ask for a fee. It's very likely another scam.",
+  SECOND: "Watch for a second scam. Don't trust unexpected offers to refund you or get your money back, even if there's no fee. If someone says they're from your bank, check by calling the number on your card or statement.",
   TELL: "If safe, tell someone you trust and warn people at risk. Skip anyone you fear. A code word and callback rule are optional.",
   ROMANCE: "Worried about someone who believes the relationship is real? Listen without blaming them. Ask if you can pause the next payment and speak to their bank together. Keep in touch even if they say no.",
   LOST_PHONE: "On another trusted device mark your own phone lost in Find My or Find Hub. Don't wait for the lock. Contact every bank or other financial provider linked to the phone or its number straight away, even if it only sends you codes. Include any cards lost too. Use another phone and the number on your card or statement. Ask them to secure access, suspend wallet payments and block missing cards. Report unfamiliar payments. Ask your network to block the SIM even if locking failed. Change email and banking passwords.",
@@ -226,7 +228,7 @@ export const EMERGENCY_CARDS = (): readonly Card[] => [
     { strong: HURT_CHILD_HELP.EMERGENCY }, HELP.NO_VOICE, E.ARE_YOU, HELP.TRUSTED, { strong: E.CARE }, NI, SPECIALIST_LINES.NI_REPORT, E.ADULTS, HELP.NEXT_STEPS,
   ] },
   { id: "image-shared", title: PICTURE_HELP.TITLE, blocks: [
-    ...START, { strong: HELP.MEET }, HELP.PRESSURE, E.PICTURED, HELP.TRUSTED, E.HOME, { strong: HELP.PICTURE_RULE }, E.UNSURE, HELP.STAFF, E.ORDINARY,
+    ...START, { strong: HELP.MEET }, HELP.PRESSURE, E.PICTURED, E.HOME, HELP.TRUSTED, { strong: HELP.PICTURE_RULE }, E.UNSURE, HELP.STAFF, E.ORDINARY,
     { strong: E.PICTURE_POLICE }, NI, PICTURE_HELP.ADVICE, E.NI_ADVICE, E.NI_SCHOOL, E.PUPILS, HELP.LEAD, E.SAYS_NO, { strong: E.REMOVAL_TITLE }, E.REMOVAL, E.REMOVAL_LIMIT,
   ] },
   { id: "bullying", title: BULLYING_HELP.TITLE, blocks: [
@@ -242,7 +244,7 @@ export const EMERGENCY_CARDS = (): readonly Card[] => [
     HELP.NO_PHONE, { id: "another-adult", text: SPECIALIST_LINES.ADULT_AT_RISK }, SPECIALIST_LINES.ADULT_SERVICES, ...REPORT_BLOCKS, "What to do in the first hour after a scam",
   ] },
   { id: "platform", title: "Harmful content or abuse on a platform", blocks: [
-    E.PLATFORM_KINDS, { strong: HELP.THRESHOLD }, HELP.NO_VOICE, E.PLATFORM_FEAR, E.PLATFORM_POLICE, HELP.POLICE_101, NI, HELP.LOW, E.FORCED, SPECIALIST_LINES.TERRORISM,
+    E.PLATFORM_KINDS, { strong: HELP.THRESHOLD }, HELP.NO_VOICE, E.PLATFORM_FEAR, E.PLATFORM_POLICE, NI, HELP.LOW, E.FORCED, SPECIALIST_LINES.TERRORISM,
     { strong: HELP.PICTURE_RULE }, HELP.PICTURE, E.IWF, E.PLATFORM_BULLYING, E.PLATFORM_OTHER,
     "If that doesn't resolve it, use Report Harmful Content for platform-reporting guidance.", E.PLATFORM_CHANGES,
     "Hacked account? Use the service's own account recovery, from a device you trust. Report Harmful Content does not review hacked accounts.",

@@ -7,7 +7,7 @@ import styles from "../../components/free-tools/FreeTools.module.css";
 import { claims } from "../../content/claims/register.json";
 import { urgentLine } from "../../lib/safety/line-fixes";
 import { pictureHelpHeld } from "../../lib/safety/picture-help";
-import { EMERGENCY_CARDS, EMERGENCY_PAGE, HELP, helpPagesHeld, plain, REPORT, FIRST_HOUR_REUSED } from "../../lib/safety/help-pages";
+import { EMERGENCY_CARDS, EMERGENCY_PAGE, FIRST_HOUR_PAGE, HELP, helpPagesHeld, plain, REPORT, FIRST_HOUR_REUSED } from "../../lib/safety/help-pages";
 import { getGuide } from "../../lib/guides";
 import { parsePage } from "../../scripts/content/free-launch-link-audit.mjs";
 import { checkRenderedClaims } from "../../scripts/gate/rendered-claims.mjs";
@@ -136,7 +136,9 @@ describe("emergency signpost and offline help", () => {
       expect(screen.length).toBeGreaterThan(0);
       for (const node of copy.querySelectorAll(`.no-print, .${styles.screenOnly}, [hidden]`)) node.remove();
       // On paper the rebuilt pages leave out repeats of a line, never the only copy of one.
-      if (rebuilt) for (const line of screen) expect(instructions()).toContain(line);
+      // The short 999 warning that starts steps 1, 2 and 5 is the longer one at the top of the page, so that one has to be printed.
+      const onPaper = (line: string) => line === FIRST_HOUR_PAGE.DIRECT ? HELP.COLLECTOR : line;
+      if (rebuilt) for (const line of screen) expect(instructions()).toContain(onPaper(line));
       else expect(instructions()).toEqual(screen);
       expect(copy.querySelector(`.${styles.printOnly}`)).toBeNull();
     }

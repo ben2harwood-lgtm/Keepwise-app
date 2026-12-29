@@ -36,5 +36,12 @@ export const correctionsHeld = (): string[] => Object.entries(CORRECTION_HOLDS).
 /** /code-word stays behind the "opening soon" page until its corrected words are on. */
 export const codeWordWaits = (path: string): boolean => (path === "/code-word" || path.startsWith("/code-word/")) && codeWordFixesHeld();
 
+/**
+ * /emergency and /first-hour stay open while the site is closed, so until every one of these is off, and while only some are,
+ * both show one short page of signed lines instead (helpHtml in lib/holding.ts), never old or half-corrected advice.
+ */
+export const helpWaits = (path: string): boolean => /^\/(?:emergency|first-hour)(?:\/|$)/.test(path)
+  && [helpPagesHeld, helpPageLinesHeld, missingChildHelpHeld, pictureHelpHeld, watchedDeviceHeld].some((held) => held());
+
 /** Everything the one full launch still waits for in code (scripts/release-ready.mjs). */
 export const launchHolds = (): string[] => [...correctionsHeld(), ...Object.entries(NEW_PART_HOLDS).filter(([, held]) => held()).map(([what]) => what)];

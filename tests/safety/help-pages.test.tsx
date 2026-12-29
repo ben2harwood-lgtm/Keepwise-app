@@ -6,7 +6,7 @@ import { claims } from "../../content/claims/register.json";
 import { unapproved } from "./approved";
 import { parsePage } from "../../scripts/content/free-launch-link-audit.mjs";
 import { HOLDS, offlineEmergencyDestination, offlineEmergencyFile, offlineEmergencyPage } from "../../scripts/build-offline-emergency.mjs";
-import { EMERGENCY_CARDS, EMERGENCY_PAGE, FIRST_HOUR_PAGE, HELP, HELP_PAGES_KEPT_LINES, HELP_PAGES_LINES, helpPagesHeld, NO_VOICE_HELP, ONLINE_HARMS_PAGE, SPECIALIST_LINES, plain } from "../../lib/safety/help-pages";
+import { EMERGENCY_CARDS, EMERGENCY_PAGE, FIRST_HOUR_PAGE, HELP, HELP_PAGES_KEPT_LINES, HELP_PAGES_LINES, helpPagesHeld, NO_VOICE_HELP, ONLINE_HARMS_PAGE, REPORT, SPECIALIST_LINES, plain } from "../../lib/safety/help-pages";
 import { urgentLine } from "../../lib/safety/line-fixes";
 
 type Node = ReturnType<typeof parsePage>;
@@ -219,7 +219,7 @@ describe("the help pages after the joined safeguarding check", () => {
   it("give the Northern Ireland number for networks that can't reach 101 in every card that says to call it", () => {
     for (const { id, blocks } of EMERGENCY_CARDS()) {
       const words = blocks.map(plain).join(" ");
-      if (/(?<!18001 )\b101\b/.test(words)) expect(words, id).toContain("028 9065 0222");
+      if (/(?<!18001 |app, enter )\b101\b/.test(words)) expect(words, id).toContain("028 9065 0222");
     }
   });
 
@@ -246,7 +246,7 @@ describe("the help pages after the joined safeguarding check", () => {
     const words = EMERGENCY_CARDS().find(({ id }) => id === "platform")!.blocks.map(plain);
     const fear = words.indexOf(EMERGENCY_PAGE.PLATFORM_FEAR);
     expect(fear).toBeGreaterThan(words.indexOf(HELP.THRESHOLD));
-    for (const later of [EMERGENCY_PAGE.PLATFORM_POLICE, HELP.POLICE_101, EMERGENCY_PAGE.IWF, EMERGENCY_PAGE.PLATFORM_OTHER]) expect(words.indexOf(later), later).toBeGreaterThan(fear);
+    for (const later of [EMERGENCY_PAGE.PLATFORM_POLICE, EMERGENCY_PAGE.IWF, EMERGENCY_PAGE.PLATFORM_OTHER]) expect(words.indexOf(later), later).toBeGreaterThan(fear);
   });
 
   it("warn about a collector, then someone feared, then the screen and the landline, before the bank", async () => {
@@ -290,6 +290,34 @@ describe("the help pages after the joined safeguarding check", () => {
     // Only a paragraph that opens another page of the website is missing, because the apps don't hold those pages.
     const missing = EMERGENCY_CARDS().flatMap((card, i) => card.blocks.map(plain).filter((line) => !text(cards[i]).includes(line)));
     expect(missing).toEqual(["Cyberbullying: what to do first", "What to do in the first hour after a scam"]);
+  });
+});
+
+describe("someone who follows a link straight to one part of a page", () => {
+  it("gets the 999 warning, the way to call without speaking and any earlier step first, in steps 1, 2 and 5", async () => {
+    const { firstHour } = await load(false);
+    const first = [FIRST_HOUR_PAGE.DIRECT, HELP.NO_VOICE];
+    inOrder(text(firstHour.querySelector("#stop")), [...first, HELP.PRIVATE, HELP.HANG_UP]);
+    inOrder(text(firstHour.querySelector("#bank")), [...first, FIRST_HOUR_PAGE.BANK_LINK, HELP.PRIVATE, HELP.LANDLINE, FIRST_HOUR_PAGE.CALL]);
+    inOrder(text(firstHour.querySelector("#report")), [...first, FIRST_HOUR_PAGE.REPORT_FEAR, plain(REPORT.EMERGENCY), plain(REPORT.SCOTLAND), REPORT.OTHERWISE]);
+    for (const step of ["#stop", "#bank", "#report"]) expect(hrefs(firstHour.querySelector(step)), step).toContainEqual([HELP.NO_VOICE, "/emergency#no-voice"]);
+    expect(hrefs(firstHour.querySelector("#bank"))).toContainEqual(["Follow step 1 first", "#stop"]);
+    expect(hrefs(firstHour.querySelector("#report"))).toContainEqual(["Get help privately", "/emergency#support-options"]);
+  });
+  it("is asked about danger at home before being told to tell an adult, on the picture card", async () => {
+    inOrder(text((await load(false)).emergency.querySelector("#image-shared")), [HELP.NO_VOICE, EMERGENCY_PAGE.HOME, HELP.TRUSTED]);
+  });
+  it("can follow every link in the help while the site is closed", async () => {
+    const { emergency, firstHour } = await load(false);
+    const { openWhileHolding } = await import("../../lib/holding");
+    // The corrected /code-word goes on in the same release.
+    const links = [emergency, firstHour].flatMap((page) => hrefs(page.querySelector("main"))).map(([, href]) => href.split("#")[0]).filter((href) => href.startsWith("/") && href !== "/code-word");
+    expect(links).toContain("/guides/cyberbullying");
+    expect(links.filter((href) => !openWhileHolding(href))).toEqual([]);
+  });
+  it("never dials 101 from the Relay UK app's instruction, because the app has to add its own prefix", async () => {
+    const line = (await load(false)).emergency.querySelector("#no-voice").querySelectorAll("p").find((p: Node) => text(p) === NO_VOICE_HELP.NOT_EMERGENCY);
+    expect(hrefs(line)).toEqual([]);
   });
 });
 

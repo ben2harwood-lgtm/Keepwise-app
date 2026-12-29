@@ -83,9 +83,9 @@ describe.each(Object.entries(pages))("%s phone numbers", (route, page) => {
     for (const node of main.querySelectorAll("#more-help p") as Node[]) if (/^(Deaf,|If you've set up Relay UK|Only text 999|Registering to text 999)/.test(text(node))) node.remove();
     // 159 is plain text on purpose: see app/first-hour/numbers.tsx.
     expect(page.querySelector('a[href="tel:159"]')).toBeFalsy();
-    // On the rebuilt pages these are plain words on purpose: 101 where another number replaces it, the textphone number, and 999
+    // On the rebuilt pages these are plain words on purpose: 101 where another number replaces it or the reader enters it in the Relay UK app, the textphone number, and 999
     // where the reader texts it or taps it in another app. A call link there would start a call they can't make.
-    const words = helpPagesHeld() ? text(main) : text(main).replace(/(?:instead of |18001 )101\b|\b(?:text |Tap )999\b|\b999 BSL\b/g, "");
+    const words = helpPagesHeld() ? text(main) : text(main).replace(/(?:instead of |18001 |app, enter )101\b|\b(?:text |Tap )999\b|\b999 BSL\b/g, "");
     const left = words.match(/\b(999|101|111|116 123|0[38]\d\d(?: \d{3,4}){1,2})\b/g) ?? [];
     expect(left).toEqual([]);
   });
