@@ -41,9 +41,10 @@ export function AdultHelp({ child, young = false }: { child?: "script" | "link";
     </details>
     <details className={styles.help} data-print-open>
       <summary>Already paid, shared bank details or a code, or let someone into your device?</summary>
-      <p>If you’re afraid of someone who may be watching your accounts, open the first question above before you call.</p>
+      <p>Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. If safe, don’t hand anything over. In Scotland, also call 999 if the scam is happening right now, even if the scammer isn’t there with you.</p>
+      <p>If you’re afraid of someone who may be watching your accounts, open the first question above before you call your bank. Never wait to call 999.</p>
       <p>If you’re afraid of someone close to you who may be watching, get domestic abuse advice first, from a device they can’t check. Otherwise, if someone can see or control your screen, disconnect that device from the internet now. Turn off Wi-Fi and mobile data and unplug any network cable. Then use a different phone if you can.</p>
-      <p>If money or bank details may be at risk, call your bank now. Did a scammer ring you? Hang up. Use a different phone line if you can. If you call back on the landline they rang, first ring someone else whose voice you know, not the person the caller said they were, to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then use the number on your card.</p>
+      <p>If money or bank details may be at risk, call your bank now. Did a scammer ring you? Hang up. If they rang your landline, use a different phone line. If you can’t, wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Never wait to call 999. Then use the number on your card.</p>
       <p><a href="/first-hour">See the first steps after a scam</a></p>
     </details>
     <details className={styles.help} data-print-open>

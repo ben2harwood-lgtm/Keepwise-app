@@ -32,9 +32,9 @@ export const TEENS: AdvancedTrack = {
       "Some pictures must never be passed on, whatever anyone says. Don’t open, save, screenshot, copy, download or forward a nude or sexual image or video of an under-18. Tell an adult you trust now.",
     ],
     cases: [{ kind: "changed", title: "A message that worries you", lead: "This screenshot is different. Kit has written that some older pupils said they’ll be waiting for him after school tomorrow. Kit hasn’t said you can share it. What do you do?", options: [
-      ok("Tell an adult you trust now what it says, and don’t pass it round", "Yes. You don’t need Kit’s permission to get help. If anyone is in immediate danger or someone is threatening violence, call 999 now. If it isn’t an emergency, call the police on 101 with the adult. If that adult doesn’t help, tell a different one straight away."),
-      no("Post it in the year chat so that everyone can look out for Kit tomorrow", "You want to help him. More copies could reach the people he’s worried about. If anyone is in immediate danger or someone is threatening violence, call 999 now. Otherwise, tell an adult you trust now. The police are on 101. What could an adult do that the chat can’t?"),
-      hmm("Message Kit to ask if he’s all right", "That’s kind. It still leaves the two of you holding this. If anyone is in immediate danger or someone is threatening violence, call 999 now. Otherwise, tell an adult you trust now. The police are on 101. What could an adult do that you two can’t?"),
+      ok("Tell an adult you trust now what it says, and don’t pass it round", "Yes. You don’t need Kit’s permission to get help. If anyone is in immediate danger or someone is threatening violence, call 999 now. If it isn’t an emergency, call the police on 101 with the adult. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101. If that adult doesn’t help, tell a different one straight away."),
+      no("Post it in the year chat so that everyone can look out for Kit tomorrow", "You want to help him. More copies could reach the people he’s worried about. If anyone is in immediate danger or someone is threatening violence, call 999 now. Otherwise, tell an adult you trust now. The police are on 101. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101. What could an adult do that the chat can’t?"),
+      hmm("Message Kit to ask if he’s all right", "That’s kind. It still leaves the two of you holding this. If anyone is in immediate danger or someone is threatening violence, call 999 now. Otherwise, tell an adult you trust now. The police are on 101. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101. What could an adult do that you two can’t?"),
     ] }, { kind: "genuine", title: "The revision plan", lead: "Priya made a revision plan. She posts a picture of it in the chat and writes: “Pass this on to anyone who missed the lesson.” Your cousin missed it. What do you do?", options: [
       hmm("Send it straight on, as Priya has said yes", "She has said yes to this. A picture can show more than we notice, though, like someone’s name or another message. What would you look for before you send it?"),
       no("Post it on your page too, so that anyone can use it", "It’s a helpful thought. Priya said yes to people who missed the lesson, and your page could reach many more. If you’ve already posted it, take it down. Who did she say it was for?"),
@@ -44,7 +44,7 @@ export const TEENS: AdvancedTrack = {
     recall: "Without scrolling up, think of two things to check before you share a screenshot. When would you get help straight away, without asking first?",
     back: "Come back in a week and think of a way to say no to “just send it”. Your practice answers aren’t saved.",
     action: { title: "Agree a screenshot rule", steps: [
-      "If someone is being threatened for real, don’t wait for a family talk. If anyone is in immediate danger or someone is threatening violence, call 999 now. Otherwise, tell an adult you trust now, and call the police on 101. If you’re under 19 and can’t tell an adult you know, call Childline free on 0800 1111.",
+      "If someone is being threatened for real, don’t wait for a family talk. If anyone is in immediate danger or someone is threatening violence, call 999 now. Otherwise, tell an adult you trust now, and call the police on 101. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101. If you’re under 19 and can’t tell an adult you know, call Childline free on 0800 1111.",
       "Pick a day this week. Use Theo’s made-up message. What might have upset him? What could a friend do? You don’t need to talk about a real chat.",
       "Agree one family rule for sharing other people’s messages and pictures, for adults too.",
       "Write the rule down somewhere you’ll both see it.",
@@ -202,7 +202,7 @@ export const TEENS: AdvancedTrack = {
     rule: [
       "You turned gems back into pounds. In this game, the pack sizes make the cost harder to see. You’d pay eight pounds and have 350 gems left over.",
       "Then you checked it with the plan. A plan is a limit. You don’t have to spend it.",
-      "Bought something by mistake, or used someone else’s card? Stop buying and tell an adult you trust now. If the card’s owner didn’t agree to it, they should call their bank now, on the number on the card. If you’re afraid to tell someone at home, a teacher is fine too.",
+      "Bought something by mistake, or used someone else’s card? Stop buying and tell an adult you trust now. If the card’s owner didn’t agree to it, look at “Need help now?” at the top of this page together. Then they should call their bank, on the number on the card. If you’re afraid to tell someone at home, a teacher is fine too.",
     ],
     cases: [{ kind: "changed", title: "The mystery box", lead: "You want one rare hat. It isn’t sold on its own. Each mystery box costs two pounds and gives you one random thing. You might never get the hat. Your friend got it on her second go. What do you do?", options: [
       no("Keep opening boxes until the hat turns up", "Your friend’s luck doesn’t tell you what you’ll get. The hat might never turn up. If you’ve already spent more than you meant to, stop there and tell an adult you trust now. What are you sure to get for two pounds?"),
@@ -219,10 +219,10 @@ export const TEENS: AdvancedTrack = {
     action: { title: "Make a spending plan", steps: [
       "Pick a day this week. Agree a monthly amount, if any, the teenager can spend in apps and games.",
       "Agree which gift card or card is used, and who says yes to a purchase. Nobody uses a card unless its owner has said yes. Keep passwords and payment codes private.",
-      "Agree what happens if something is bought by mistake: stop buying and tell an adult you trust now. If the card’s owner didn’t agree to it, they call their bank first, on the number on the card. Then they can ask the shop or game about a refund. They may not get one.",
+      "Agree what happens if something is bought by mistake: stop buying and tell an adult you trust now. If the card’s owner didn’t agree to it, look at “Need help now?” at the top of this page together. Then they call their bank, on the number on the card. Then they can ask the shop or game about a refund. They may not get one.",
       "Finish with an if-then: “If it isn’t in the plan, then we talk before anyone pays.”",
     ] },
     talk: ["Which offers are hardest to say no to?", "What would you spend your own money on?"],
-    facilitator: "Adult: don’t call the game a waste of money. Try “what makes that one worth it to you?” If they’ve overspent, say “thanks for telling me, let’s stop it there and look at it now”. If a card was used without its owner’s yes, the owner calls the bank now. Stop if you both start adding up the past.",
+    facilitator: "Adult: don’t call the game a waste of money. Try “what makes that one worth it to you?” If they’ve overspent, say “thanks for telling me, let’s stop it there and look at it now”. If a card was used without its owner’s yes, look at “Need help now?” at the top of this page, then the owner calls the bank. Stop if you both start adding up the past.",
   }],
 };

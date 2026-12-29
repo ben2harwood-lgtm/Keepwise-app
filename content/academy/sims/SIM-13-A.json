@@ -121,7 +121,7 @@
         {
           "id": "address",
           "text": "Send the home address first",
-          "feedback": "You don't know who's asking yet, so keep your address to yourself. In this story it hasn't been sent. If you've really sent it, stop replying. If someone is threatening violence, call 999 now. For harassment or other threats, call the police on 101.",
+          "feedback": "You don't know who's asking yet, so keep your address to yourself. In this story it hasn't been sent. If you've really sent it, stop replying. If someone is threatening violence, call 999 now. For harassment or other threats, call the police on 101. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
           "nextNodeId": "next",
           "rationale": "Disclosure is a separate choice from interest in the project.",
           "kind": "repair"
@@ -195,5 +195,5 @@
   ],
   "maxDepth": 2,
   "replay": "allowed",
-  "notice": "This is a made-up story. Nothing you choose here is sent to anyone. You can pause or stop at any time. Have you already sent someone your address? If you're in immediate danger or someone is threatening violence, call 999 now. If they harass you or threaten you in another way, call the police on 101."
+  "notice": "This is a made-up story. Nothing you choose here is sent to anyone. You can pause or stop at any time. Have you already sent someone your address? If you're in immediate danger or someone is threatening violence, call 999 now. If they harass you or threaten you in another way, call the police on 101. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101."
 }
