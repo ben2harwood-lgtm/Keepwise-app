@@ -26,8 +26,8 @@ export type Handle = {
   another: (() => void) | null;
   /** What is on it is the kept record, or was until that changed. */
   joined: () => boolean;
-  /** Puts the kept record in place of what is on it, then says why not, or null once it is open. */
-  openKept: (then: (problem: string | null) => void) => void;
+  /** Puts the kept record in place of what is on it, then says why not, or null once it is open. Does neither if it is no longer `wanted` by its turn. */
+  openKept: (then: (problem: string | null) => void, wanted: () => boolean) => void;
 };
 
 /** One kind of problem from start to finish: what to do now, the steps, keeping it, and a copy to print. */
@@ -88,7 +88,8 @@ export function Path<R extends object, Step extends string, Id extends string>({
   /** Anything here that clearing would lose. */
   const touched = started || typed || others.some(({ id }) => typedIn(id));
   const kept = useKept(plan, {
-    plans: book.plans, blank: (each) => each === empty, dirty: typed || others.some(({ id }) => typedIn(id)), started, ready: today !== "",
+    plans: book.plans, blank: (each) => each === empty, dirty: typed || others.some(({ id }) => typedIn(id)),
+    halfTyped: () => JSON.stringify([...drafts.current].map(([id, forms]) => [id, [...forms]])), shown, started, ready: today !== "",
     resume, took: took ?? (() => undefined),
     adopt(found, joined) {
       // A plan with something half-typed in it, and nothing else yet, stays on the page beside what has just been kept.

@@ -33,6 +33,8 @@ export function SomethingHappened({ start = null, day }: { start?: Problem | nul
   const [askedKept, setAskedKept] = useState<Problem | null>(null);
   /** Why a saved record couldn't be opened, so the reader stays on the list. */
   const [notOpened, setNotOpened] = useState<string | null>(null);
+  /** Counts what the adult has asked for on the list. Opening a saved record may wait for another tab, and by its turn they may have cancelled or gone elsewhere. */
+  const request = useRef(0);
   const question = useRef<HTMLHeadingElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const moved = useRef(false);
@@ -41,6 +43,7 @@ export function SomethingHappened({ start = null, day }: { start?: Problem | nul
   const here = useRef<{ mark?: string; steps: number } | null>(null);
 
   function show(chosen: Problem | null) {
+    request.current += 1;
     moved.current = true;
     if (chosen !== problem) {
       // A page that is fully kept is put away, so the next person to choose this problem doesn't find it still open.
@@ -51,6 +54,9 @@ export function SomethingHappened({ start = null, day }: { start?: Problem | nul
     setAsked(null);
     setAskedKept(null);
     setNotOpened(null);
+    setResume(null);
+    // Before the list is drawn again, so what was kept is never named for a moment first.
+    setShowKept(false);
     if (chosen) setVisited((list) => list.includes(chosen) ? list : [...list, chosen]);
   }
 
@@ -90,26 +96,32 @@ export function SomethingHappened({ start = null, day }: { start?: Problem | nul
   }
   /** A saved record, by its own button. It never opens something else under that name. */
   function pickKept(chosen: Problem) {
+    request.current += 1;
     const page = pages.current.get(chosen);
     if (page?.touched() && !page.joined()) { setAsked(null); setNotOpened(null); setAskedKept(chosen); } else choose(chosen, true);
+  }
+  /** The adult has agreed to open it in place of what is there. */
+  function openKept(chosen: Problem) {
+    const mine = request.current += 1;
+    setNotOpened(null);
+    pages.current.get(chosen)?.openKept((problem) => { if (problem) setNotOpened(problem); else choose(chosen); }, () => mine === request.current);
   }
   /** Every problem open in this tab goes, with anything half-typed. What is kept on the device stays. */
   function clearAll() {
     marks.current.clear();
     setVisited([]);
-    setResume(null);
-    setShowKept(false);
     show(null);
     question.current?.focus();
   }
   /** From the list. What is already open for that problem is never shown without asking: it may be about another child. */
   function pick(chosen: Problem) {
+    request.current += 1;
     if (pages.current.get(chosen)?.touched()) { setAskedKept(null); setAsked(chosen); } else choose(chosen);
   }
 
   // Leaving clears the page, and so does coming back to a copy the browser held on to.
   useEffect(() => {
-    const wipe = () => { marks.current.clear(); setVisited([]); setProblem(null); setAsked(null); setAskedKept(null); setNotOpened(null); setResume(null); setKept([]); setShowKept(false); };
+    const wipe = () => { request.current += 1; marks.current.clear(); setVisited([]); setProblem(null); setAsked(null); setAskedKept(null); setNotOpened(null); setResume(null); setKept([]); setShowKept(false); };
     // Now, not at the next turn: the browser may freeze the page as it stands.
     const leaving = () => flushSync(wipe);
     const back = (event: PageTransitionEvent) => { if (event.persisted) { wipe(); look(); } };
@@ -147,7 +159,7 @@ export function SomethingHappened({ start = null, day }: { start?: Problem | nul
   }, [problem]);
 
   useEffect(() => {
-    if (problem === null) { look(); setShowKept(false); }
+    if (problem === null) look();
     if (!moved.current) return;
     const target = problem ? heading.current : question.current;
     target?.focus({ preventScroll: true });
@@ -184,8 +196,8 @@ export function SomethingHappened({ start = null, day }: { start?: Problem | nul
             {askedKept === id && <div className={`${styles.warning} ${styles.ask}`} role="status">
               <P>{NEW.elsewhere}</P>
               <button type="button" className="button button-primary" onClick={() => choose(id)}>{NEW.backToIt}</button>
-              <button type="button" className="button button-secondary" onClick={() => { setNotOpened(null); pages.current.get(id)?.openKept((problem) => { if (problem) setNotOpened(problem); else choose(id); }); }}>Open the kept record</button>
-              <button type="button" className="button button-secondary" onClick={() => setAskedKept(null)}>{NEW.cancel}</button>
+              <button type="button" className="button button-secondary" onClick={() => openKept(id)}>Open the kept record</button>
+              <button type="button" className="button button-secondary" onClick={() => { request.current += 1; setAskedKept(null); }}>{NEW.cancel}</button>
             </div>}
           </React.Fragment>)
           : <button type="button" className="button button-secondary" onClick={() => setShowKept(true)}>{START.saved}</button>)}

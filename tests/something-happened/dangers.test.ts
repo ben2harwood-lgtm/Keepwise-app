@@ -97,9 +97,11 @@ describe("a bank transfer refund, claimed on 5 January", () => {
     // Q01 J01-2): for the day if the bank gave none, or why, if its day is after the limit.
     for (const day of ["2027-01-20", "2027-02-22"]) {
       expect(nextAction({ ...agreed, arrivesOn: null, paused: true }, day)).toMatchObject({ id: "ask-refund", then: [{ id: "wait-refund", on: "2027-02-23" }] });
-      expect(nextAction({ ...agreed, paused: true }, day)).toMatchObject({ id: "refund-late", on: "2027-02-23" });
+      expect(nextAction({ ...agreed, paused: true }, day)).toMatchObject({ id: "refund-late", on: null, then: [{ id: "wait-refund", on: "2027-02-23" }] });
     }
-    expect(nextAction({ ...agreed, paused: true }, "2027-02-24")).toMatchObject({ id: "chase-refund", on: "2027-02-23" });
+    const late = nextAction({ ...agreed, paused: true }, "2027-02-24");
+    expect(late).toMatchObject({ id: "chase-refund", on: "2027-02-23" });
+    expect(ids(late)).not.toContain("refund-late");
     expect(nextAction({ ...agreed, arrivesOn: "2027-01-29", paused: true }, "2027-01-20")).toMatchObject({ id: "wait-refund", on: "2027-01-29" });
     expect(nextAction({ ...agreed, arrivesOn: "2027-01-08" }, "2027-01-09")).toMatchObject({ id: "chase-refund", on: "2027-01-08" });
     // No day from the bank: ask for one, with the rules' day beside it.
@@ -171,6 +173,8 @@ describe("what must stay on show", () => {
 it("refuses a card number run together with other digits", () => {
   for (const card of ["3782822463100051", "1378282246310005", "0424242424242424 2", "99378282246310005", "4242424242424242",
     // JCB and Diners Club, alone and with a digit more (roll-61 Q01 J01-4).
-    "3566002020360505", "35660020203605051", "30569309025904", "305693090259041", "938520000023237"]) expect(refProblem(card), card).toBe("card");
+    "3566002020360505", "35660020203605051", "30569309025904", "305693090259041", "938520000023237",
+    // Nineteen digits, alone and joined to an expiry date (roll-106 Q12 J01-3).
+    "4000000000000000006", "4000 0000 0000 0000 00612/30", "12/30 4000 0000 0000 0000 006"]) expect(refProblem(card), card).toBe("card");
   for (const ref of ["CAD 1234 11/01/2027", "NFRC240112345678", "PB-2027-0111-9981", "123456789012"]) expect(refProblem(ref), ref).toBeNull();
 });

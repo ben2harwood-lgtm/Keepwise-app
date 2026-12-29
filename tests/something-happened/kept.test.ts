@@ -289,6 +289,11 @@ describe("one record for each problem", () => {
     keepIn(bullying, [plan(emptyBullying)]);
     expect(openProblem("2027-01-12")).toEqual({ on: null });
   });
+  it("tells the dashboard there is something to do now when a refund is late, not on its last day (roll-106 Q12 J01-2)", () => {
+    keep({ ...record, secure: ["password", "code", "card", "device"], keep: ["details", "papers"], noReport: true, outcome: "agreed", paused: true, arrivesOn: "2027-04-01",
+      checkIns: ["today", "week", "month"] }, "2027-01-20");
+    expect(openProblem("2027-01-20")).toEqual({ on: null });
+  });
   it("sweeps each on its own date, and clears them all at sign-out or from Household", async () => {
     const keepAll = () => {
       keep(record, "2027-01-11");
