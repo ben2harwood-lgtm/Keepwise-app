@@ -103076,7 +103076,7 @@
     },
     {
       "id": "CLM-423-242",
-      "wording": "The Revenge Porn Helpline supports adults anywhere in the UK: 0345 6000 459, 10am to 4pm, Monday to Thursday. On Fridays it may only answer emails. It closes on bank holidays and for longer at Christmas. Check the Revenge Porn Helpline's opening times before you call. Don't wait for it to open before you call the police.",
+      "wording": "The Revenge Porn Helpline supports adults anywhere in the UK: 0345 6000 459, 10am to 4pm, Monday to Friday. It closes on bank holidays and for longer at Christmas. Check the Revenge Porn Helpline's opening times before you call. Don't wait for it to open before you call the police.",
       "sources": [
         "lib/safety/help-pages.ts"
       ],
@@ -103084,7 +103084,7 @@
         "/emergency"
       ],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.ADULT_HELPLINE. Astra's joined safeguarding check, roll-26 Q01 J01-15.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.ADULT_HELPLINE. Astra's joined safeguarding check, roll-26 Q01 J01-15. 29 Dec 2026, after Astra (roll-106/Q09 J01-4): the email-only Friday notice read on the helpline's home page on 27 Dec is gone. Both its home page (copy of 28 Dec) and https://revengepornhelpline.org.uk/how-can-we-help/how-to-get-in-touch/ (copy of 29 Dec) now say Monday to Friday, 10am to 4pm, excluding bank holidays.",
       "scope": "Rebuilt help pages, held.",
       "owner": "Team 6 Free tools",
       "status": "pending-ben",
