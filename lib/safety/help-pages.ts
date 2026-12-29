@@ -138,7 +138,7 @@ export const FIRST_HOUR_PAGE = {
   NOT_FAULT: "This isn't your fault.",
   BANK_LINK: "Scammer has screen access or asked you to install an app? Follow step 1 first.",
   // For someone who follows a link straight to a step, past the top of the page.
-  DIRECT: "Scammer there or someone coming for cash, cards or valuables? Get away if you can and call 999 now. Don't risk injury to protect valuables. In Scotland, call 999 if the scam is happening now.",
+  DIRECT: "Danger, threats of violence or can't stay safe? Scammer there or someone coming for cash, cards or valuables? Get away if you can and call 999 now. Don't risk injury to protect valuables. In Scotland, call 999 if the scam is happening now.",
   REPORT_FEAR: "Could a non-emergency call or report alert someone you fear? Get help privately first.",
   STOP_TITLE: "Stop contact with the scammer",
   CALLERS: "If safe, hang up on callers claiming to be police, lawyers or your bank. Don't use refund links, approve payments or share codes.",

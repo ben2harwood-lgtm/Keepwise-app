@@ -60,10 +60,20 @@ describe("/emergency and /first-hour while the site is closed", () => {
     expect(waiting).toContain('href="tel:999"');
     expect(waiting.indexOf('<a href="tel:999"')).toBeLessThan(waiting.indexOf("<h1>"));
     expect(waiting).not.toContain('href="/emergency"');
+    // Someone who can't speak: a link beside 999, and the help itself on this page, word for word.
+    const { HELP, NO_VOICE_HELP } = await import("../lib/safety/help-pages");
+    const words = (html: string) => html.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&");
+    expect(waiting.indexOf('<a href="#no-voice">')).toBeGreaterThan(waiting.indexOf('<a href="tel:999"'));
+    expect(waiting.indexOf('<a href="#no-voice">')).toBeLessThan(waiting.indexOf("<h1>"));
+    expect(words(waiting)).toContain(HELP.NO_VOICE);
+    const section = words(waiting.split('id="no-voice"')[1]);
+    for (const line of [NO_VOICE_HELP.TITLE, NO_VOICE_HELP.MOBILE, NO_VOICE_HELP.LANDLINE, NO_VOICE_HELP.FAILS, NO_VOICE_HELP.TEXT]) expect(section).toContain(line);
+    for (const { lead, rest } of [NO_VOICE_HELP.BSL, NO_VOICE_HELP.RELAY, NO_VOICE_HELP.TEXTPHONE]) expect(section).toContain(`${lead} ${rest}`);
     await answer(FIVE.map(() => false));
     const ready = (await import("../lib/holding")).holdingHtml();
     expect(ready).toContain('href="/emergency"');
     expect(ready).not.toContain("tel:999");
+    expect(ready).not.toContain("no-voice");
   });
 });
 
