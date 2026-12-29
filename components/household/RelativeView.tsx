@@ -39,7 +39,9 @@ export function RelativeView({ map, person, practice, today, save, onClose }: {
     <ol className={styles.relativeSteps}>
       <li><strong>Stop.</strong> Anyone real will wait while you check.</li>
       <li><strong>Hang up, or don’t reply.</strong> Never share a code or a password, and never move money because someone asks.</li>
-      <li><strong>Call back on a number you already know.</strong> Ignore any number they give you, even if they sound right or know our word. Use a different phone line if you can. If you call your bank on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.</li>
+      {/* Shared words A (SETTLED 29 Dec): the line check before any call back (Astra roll-90 Q01 J01-1). */}
+      <li><strong>Check the line first.</strong> Use a different phone line if you can. If you call your bank, a relative or any non-emergency number on the landline they rang, first ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Or wait at least 10 to 15 minutes after hanging up, because the scammer may still be connected. Never wait to call 999.</li>
+      <li><strong>Call back on a number you already know.</strong> Ignore any number they give you, even if they sound right or know our word.</li>
       <li><strong>Not sure? Ask first.</strong> Call the person below before you do anything. Nobody minds being asked.</li>
     </ol>
     <div>

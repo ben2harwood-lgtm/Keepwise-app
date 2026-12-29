@@ -147,7 +147,7 @@ export function PhotoEditor({ image, info, original = image, scaled = false }: {
     <section className={styles.section} aria-label="Hidden information">
       <h2>Hidden information</h2>
       <p>{info.format} photo · {pixels(original)} pixels</p>
-      {scaled && <p>This photo is larger than this tool works with. The copy will be smaller, at {pixels(image)} pixels.
+      {scaled && <p>This photo is larger than this tool works with. Before any cropping, the copy will be smaller, at {pixels(image)} pixels.
         {" "}It keeps the same shape.</p>}
       {info.metadataListed === false
         ? <p>This tool can’t list the hidden information in HEIC photos. Photos from a phone often include a location.</p>
@@ -231,7 +231,9 @@ export function PhotoEditor({ image, info, original = image, scaled = false }: {
       </ul>}
       {redactions.length === MAX_REDACTIONS && <p>20 areas are covered. You can still crop the picture or reset the edits.</p>}
       {hasSelection && <p>{validSelection
-        ? "Crop to the selection, cover it, or clear the selection before preparing a copy."
+        ? redactions.length === MAX_REDACTIONS
+          ? "20 areas are already covered, so crop to the selection or clear it before preparing a copy. To cover it, remove a cover first."
+          : "Crop to the selection, cover it, or clear the selection before preparing a copy."
         : "Enter a whole number for each field. The box needs to fit inside the preview."}</p>}
     </section>
     <section className={styles.section} aria-label="Before you share">
@@ -264,7 +266,7 @@ export function PhotoEditor({ image, info, original = image, scaled = false }: {
           title="PNG copy checked"
           examined="The new PNG, reopened in this tab: its size, pixels, covered areas and file chunks."
           observations={[
-            { id: "png-pixels", text: "The reopened copy matched the edited preview, and every covered area was solid black.", mode: "observed-test", name: "this tab" },
+            { id: "png-pixels", text: "The reopened copy matched a fresh drawing of your edits, and every covered area was solid black.", mode: "observed-test", name: "this tab" },
             { id: "png-chunks", text: "Only image-data chunks and their required headers were kept.", mode: "observed-test", name: "this tab" },
           ]}
           unknown="The remaining pixels may still reveal identifying details."
@@ -275,13 +277,13 @@ export function PhotoEditor({ image, info, original = image, scaled = false }: {
         />
         <section className={styles.outcome} aria-labelledby="photo-removed">
           <h3 id="photo-removed">Removed from this copy</h3>
-          <p>Any location, date, camera details and other hidden information saved with the original photo.
-            {" "}The copy is a new drawing of the picture’s pixels, so none of that information is carried across.</p>
+          <p>Location, date, camera details and other metadata saved in the original photo file.
+            {" "}The copy is a new drawing of the picture’s pixels, so that file metadata isn’t carried across. Anything hidden in the pixels themselves can remain.</p>
           {scaled && <p>The copy is smaller than the original, at {pixels(crop)} pixels.</p>}
         </section>
         <section className={styles.outcome} aria-labelledby="photo-kept">
-          <h3 id="photo-kept">Not removed: anything you can see</h3>
-          <p>This tool can’t find or hide things in the picture. Anything you didn’t cover is still there, such as:</p>
+          <h3 id="photo-kept">Not removed: anything left in view</h3>
+          <p>This tool can’t find sensitive details for you. Anything inside the crop that you didn’t cover is still there, such as:</p>
           <ul>
             <li>faces</li>
             <li>school badges, uniforms and name labels</li>

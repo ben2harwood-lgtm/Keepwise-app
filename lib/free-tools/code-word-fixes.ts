@@ -16,12 +16,14 @@ export const codeWordFixesHeld = (): boolean => true;
 /** Signed by Ben for /emergency on 22 Dec 2026 (CLM-421-001): the one signed 999 line, from lib/safety/line-fixes. */
 export const SIGNED_999 = urgentLine();
 /**
- * The landline line, shared words items 5 and 19 word for word (astra-batches/rolling/SAME-FAULT-landline.md, 28 Dec).
+ * The landline line: shared words A, SETTLED 29 Dec (rolling/shared-words.md), word for word after its first sentence,
+ * "Hang up.", which every place that shows this line has just said. It covers every call except 999, not only the bank.
+ * Before that, shared words items 5 and 19 (astra-batches/rolling/SAME-FAULT-landline.md, 28 Dec).
  * Astra failed Ben's signed line (CLM-3635) site-wide: "a different phone" can be a second handset on the same landline,
  * and "someone whose voice you know" can be the caller. Used by the household plan (CLM-422-964) and, as LINE_CHECK, by
  * /code-word (CLM-422-488). Needs Ben's signature again. Only this file's importers use it: lib/household/plan.ts and /code-word.
  */
-export const LANDLINE = "Use a different phone line if you can. If you call your bank on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.";
+export const LANDLINE = "Use a different phone line if you can. If you call your bank, a relative or any non-emergency number on the landline they rang, first ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Or wait at least 10 to 15 minutes after hanging up, because the scammer may still be connected. Never wait to call 999.";
 /**
  * The bank's number, after LANDLINE: Ben's /first-hour line (CLM-8309) without its "Use a different phone if you can",
  * which LANDLINE now says the safe way. Plain text, never a link. Listed under the household plan's CLM-422-964 and
@@ -147,7 +149,7 @@ export const CODE_WORD_FIXES = {
   /** Step 2's explanation, split the same way (Astra R41 J01-8). */
   RULE_WHY: {
     lead: "A voice can be copied from a few seconds of video, and a word can be overheard or said under pressure. So the rule is the same every time: hang up.",
-    callBack: "Then ring back on a number you already have saved, never the number that called you or one they give you.",
+    callBack: "Then ring their usual number from your own contacts. Don’t use the incoming call record or a number they give you.",
   },
   /** It works both ways (B35 J01-B5), split the same way (Astra R41 J01-8). */
   MESSAGE: {

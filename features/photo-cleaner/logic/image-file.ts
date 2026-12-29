@@ -6,7 +6,7 @@ export const PHOTO_LIMITS = { mib: 40, edge: 4096, pixels: 12_500_000 };
 /** Largest photo this tool will try to open before shrinking it. 48 MP phone photos fit. */
 export const SOURCE_LIMITS = { edge: 16_384, pixels: 50_000_000 };
 
-export const HEIC_HELP = "This browser can’t open HEIC photos. Share the photo as a JPEG instead. "
+export const HEIC_HELP = "This browser couldn’t open this HEIC photo. Share the photo as a JPEG instead. "
   + "On an iPhone, choose it from your photo library on this page, which usually sends a JPEG. "
   + "On a Mac, open it in Preview, choose File, then Export, and pick JPEG.";
 const HEIC_BRANDS = new Set(["heic", "heix", "hevc", "hevx", "heim", "heis", "hevm", "hevs", "mif1", "msf1"]);

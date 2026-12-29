@@ -40,10 +40,11 @@ export default function AICompanionBoundaries() {
       <ul>{adultNotes.map((note) => <li key={note}>{note}</li>)}</ul>
       <h3 id="companion-help">{helpLeads.heading}</h3>
       {/* shared-words.md items 0, 4, 13 and 20, word for word. Emergency wording: Astra, then Ben. */}
+      {/* Self-harm help first, so 101 never comes before urgent mental health help (Astra roll-84 Q01 J01-1). */}
+      <p><strong>{helpLeads.selfHarm}</strong> {TOOL_SAFETY_LINES.SELF_HARM}</p>
       <p>{TOOL_SAFETY_LINES.POLICE}</p>
       <p>{TOOL_SAFETY_LINES.NI_101}</p>
       <p><strong>{helpLeads.grooming}</strong> {TOOL_SAFETY_LINES.GROOMING_NOW}</p>
-      <p><strong>{helpLeads.selfHarm}</strong> {TOOL_SAFETY_LINES.SELF_HARM}</p>
       <p><a href="/emergency">{urgentHelpLink}</a></p>
     </section>
     <h2 ref={heading} tabIndex={-1} aria-describedby={state?.stage === "feedback" || state?.stage === "exit"

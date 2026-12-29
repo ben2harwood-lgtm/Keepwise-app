@@ -18,6 +18,8 @@ vi.mock("react", async (importOriginal) => ({
     if (!(slot in hooks.slots)) hooks.slots[slot] = { current: initial };
     return hooks.slots[slot];
   },
+  // The screen clears itself on leaving the page (Astra roll-96 Q07 J01-8); these handler tests don't leave it.
+  useEffect() {},
 }));
 vi.mock("../../../features/link-and-qr/logic/qr-image", () => ({ decodeQrFile: vi.fn() }));
 
@@ -63,7 +65,7 @@ describe("QR comparison lifecycle", () => {
     vi.mocked(decodeQrFile).mockResolvedValueOnce(address);
     await screen().choose();
     for (const [expected, observation] of [
-      ["club.example", "This matches the web address you gave."],
+      ["club.example", "The site name matches the one you gave. The rest of the address may be different."],
       ["other.example", "This link does not go to the web address you gave."],
       ["???", "Enter a name, such as Royal Mail, or a web address."],
       ["", "This link starts at club.example."],
@@ -86,10 +88,10 @@ describe("QR comparison lifecycle", () => {
     expect(screen().statuses).toContain("Reading image…");
     resolve(address);
     await reading;
-    expect(screen().observations).toContain("This matches the web address you gave.");
+    expect(screen().observations).toContain("The site name matches the one you gave. The rest of the address may be different.");
     // The UI's follow-on line (CLM-3888), straight after the match, so it is never read as the site being genuine.
     const seen = screen().observations!;
-    expect(seen[seen.indexOf("This matches the web address you gave.") + 1]).toBe("That doesn't show who runs the site.");
+    expect(seen[seen.indexOf("The site name matches the one you gave. The rest of the address may be different.") + 1]).toBe("That doesn't show who runs the site.");
   });
 
   it("does not resurrect a pending result after Clear and another host edit", async () => {

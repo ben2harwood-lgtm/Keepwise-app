@@ -7,6 +7,7 @@
 import React, { createContext, useContext, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import styles from "./household.module.css";
+import { usePageCovered } from "./covered";
 
 function hashTarget(): HTMLElement | null {
   const id = window.location?.hash.slice(1);
@@ -65,8 +66,10 @@ export function Fold({ id, title, headingId, hint, level = 2, className = "", ch
  */
 export function BodyPortal({ children }: { children: React.ReactNode }) {
   const [mounted, setMounted] = useState(false);
+  const covered = usePageCovered();
   useEffect(() => setMounted(true), []);
-  if (!mounted) return null;
+  // Outside the page's hidden wrapper, so it goes while the account check covers the page (Astra roll-96 Q06 J01-1).
+  if (!mounted || covered) return null;
   // Without a document (server tests) the dialog stays in its place.
   return typeof document === "undefined" || document.body?.nodeType !== 1 ? <>{children}</> : createPortal(children, document.body);
 }

@@ -55,7 +55,7 @@ describe("J06-2: saved choices changed after the preview opened", () => {
     expect(changedSincePreview()).toEqual({ keepPreview: false, message: "Preview closed." });
     vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,child,restore-recheck");
     expect(changedSincePreview()).toEqual({ keepPreview: true,
-      message: "Your saved choices changed after this preview opened. Restoring replaces them as they are now. Press Replace saved choices again to go ahead." });
+      message: "Your saved choices may have changed since this preview opened. Check the preview, then press Replace saved choices again to go ahead." });
   });
 
   it("reads unreadable storage as its own value, never as empty", async () => {

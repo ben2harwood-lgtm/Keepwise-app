@@ -8,6 +8,7 @@ import { answersPress, ASK_MS, beginClear, beginLeaving, CHECK_MS, beginSignOut,
 import { trustServerTime } from "../../lib/household/server-day";
 import { watchSession } from "../../lib/household/session-watch";
 import type { GateWords } from "../../lib/household/gate-words";
+import { PageCovered } from "./covered";
 
 // A failed connection must still leave the retry and sign-out controls available.
 const BrowserPrompt = lazy(() => inTime(() => import("./BrowserPrompt"))().catch(() => ({ default: ({ words }: React.ComponentProps<typeof import("./BrowserPrompt").default>) => <Blocked words={words} /> })));
@@ -352,7 +353,7 @@ export function BrowserGate({ children, checkAction, words }: Props) {
       <div style={{ display: offer ? "none" : "contents" }} {...{ inert: state === "checking" || !!offer || undefined, "data-kw-checking": state === "checking" || undefined }}>
         <Suspense fallback={checking}>
           {typeof window === "undefined" ? children : <CheckedAdult.Provider value={checked}><SignOutState.Provider value={signOut}>
-            <Page onReady={pageReady}>{children}</Page>
+            <PageCovered.Provider value={!!offer}><Page onReady={pageReady}>{children}</Page></PageCovered.Provider>
           </SignOutState.Provider></CheckedAdult.Provider>}
         </Suspense>
         {ending && <SessionEnding />}

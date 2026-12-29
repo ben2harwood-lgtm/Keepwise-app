@@ -9,6 +9,7 @@ import type { HouseholdMap } from "../../lib/household/state";
 import styles from "./kids.module.css";
 import { printPage } from "../../lib/files/output";
 import { PrintLabel } from "@/components/files/PrintLabel";
+import { usePageCovered } from "./covered";
 
 type Schedule = Pick<HouseholdMap, "times" | "free">;
 
@@ -36,7 +37,16 @@ export function ChildSheet({ times, free }: Schedule) {
   </article>;
 }
 
-export function ChildCard({ map, onClose }: { map: Schedule | null; onClose: () => void }) {
+type CardProps = { map: Schedule | null; onClose: () => void };
+/**
+ * Drawn into document.body, outside the page the account check hides, so it closes while the page is covered and opens
+ * afresh once the same adult is confirmed (Astra roll-96 Q06 J01-1).
+ */
+export function ChildCard(props: CardProps) {
+  return usePageCovered() ? null : <OpenChildCard {...props} />;
+}
+
+function OpenChildCard({ map, onClose }: CardProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const [ask, setAsk] = useState<Ask | null>(null);

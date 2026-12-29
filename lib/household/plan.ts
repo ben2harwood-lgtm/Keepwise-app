@@ -130,7 +130,7 @@ export const twoStepSources: Record<Provider, { href: string; checkedOn?: string
   },
   microsoft: {
     href: "https://support.microsoft.com/en-us/accounts-billing/security/how-to-use-two-step-verification-with-your-microsoft-account",
-    steps: ["Open Security, then Manage how I sign in.", "Under Additional security, choose Two-step verification and follow the prompts."],
+    steps: ["Open Security, then Manage how I sign in.", "Under Additional security, find Two-step verification, choose Turn on and follow the prompts."],
   },
 };
 

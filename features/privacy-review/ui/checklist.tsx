@@ -23,6 +23,17 @@ export function readMapFrom(state: ReturnType<typeof useMember>["state"]): Store
 }
 
 const external = (href: string) => href.startsWith("https://");
+/**
+ * Scrolls to a step and puts the focus on it without changing the address, so no person, app or step is left in the
+ * history or a copied link (Astra roll-96 Q07 J01-9).
+ */
+function goTo(target: string) {
+  const step = document.getElementById(target);
+  if (!step) return;
+  if (!step.hasAttribute("tabindex")) step.setAttribute("tabindex", "-1");
+  step.scrollIntoView({ block: "start" });
+  step.focus({ preventScroll: true });
+}
 const anchor = (base: string, key: string) => `${base}-${key.replace(/[^a-z0-9-]/gi, "-")}`;
 
 export function PrivacyChecklist({ baseSchema }: { baseSchema: MemberSchema }) {
@@ -47,7 +58,7 @@ export function ChecklistView({ ready, map, unreadable = false }: { ready: boole
     {/* Shared abuse question, word for word (shared-words.md item 1): these steps change contact and location
         settings, which someone controlling the household could notice. CLM-422-506. */}
     <p>{PLAN_SAFETY.watched}</p>
-    <p>Your marks stay on this page only. Nothing new is saved or sent. To keep them, print or save as PDF.</p>
+    <p>Your marks stay on this page only. KeepWise doesn’t save or send your marks. Your browser may keep a record of pages you visit. To keep them, print or save as PDF. Anyone who can use the printer, the file or shared storage may see the copy.</p>
 
     {!ready && <p aria-busy="true">Checking this browser for your household map…</p>}
     {ready && map && <p className="no-print">From your household map: each child first, then the adults, then connected devices. <a href="/library/household">Change who is on the map</a></p>}
@@ -67,7 +78,7 @@ export function ChecklistView({ ready, map, unreadable = false }: { ready: boole
 
     {sections.map((section) => <section key={section.id} className={styles.person} aria-labelledby={`${id}-${section.id}`}>
       <h2 id={`${id}-${section.id}`} tabIndex={-1}>{section.heading}</h2>
-      {section.items.length === 0 && <p>Nothing is recorded for this person yet. <a href="/library/household">Add their apps and devices on the household map</a></p>}
+      {section.items.length === 0 && <p>There are no checklist steps here for this person’s recorded apps or devices yet. <a href="/library/household">Add their apps and devices on the household map</a></p>}
       {section.items.map((entry) => <article key={entry.key} className={styles.guide} aria-labelledby={anchor(id, entry.key)}>
         <h3 id={anchor(id, entry.key)}>{entry.check.title}</h3>
         <ol className={styles.steps}>
@@ -103,7 +114,7 @@ export function ChecklistView({ ready, map, unreadable = false }: { ready: boole
       next={<>
         <p>{progress.done.length} of {progress.total} steps marked done.</p>
         {progress.next
-          ? <p><strong>Next step:</strong> {progress.next.step.title} · {progress.next.check.title} · {progress.next.section.heading}. <a className="no-print" href={`#${anchor(id, progress.next.key)}`}>Go to this step</a></p>
+          ? <p><strong>Next step:</strong> {progress.next.step.title} · {progress.next.check.title} · {progress.next.section.heading}. <button type="button" className={`no-print ${styles.goTo}`} onClick={() => goTo(anchor(id, progress.next!.key))}>Go to this step</button></p>
           : progress.later.length ? <p>Every step is marked. Come back to the steps you marked Not now.</p>
           : <p>Keep your review plan if you want a reminder.</p>}
         {progress.later.length > 0 && <>

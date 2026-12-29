@@ -18,6 +18,15 @@ const outcomeCopy: Record<RestoreOutcome, { title: string; next: string }> = {
   unreadable: { title: "Could not compare this file", next: "Try selecting the restored sample again in a browser that supports the check." },
 };
 
+/** What the comparison saw for each outcome, so a finished comparison never reads "No observation was recorded" (Astra F082). */
+const observedCopy: Record<Exclude<RestoreOutcome, "missing">, string> = {
+  match: "The selected copy matched the generated sample in this comparison.",
+  "wrong-version": "The selected file names a different sample version from this reference.",
+  different: "The selected file’s contents differ from the generated sample for this reference.",
+  oversize: "The selected file is larger than the sample size limit, so its contents weren’t compared.",
+  unreadable: "This browser couldn’t read or check the selected file.",
+};
+
 
 function chosenFile(event: ChangeEvent<HTMLInputElement>) {
   const input = event.currentTarget;
@@ -133,7 +142,7 @@ export default function BackupRestoreDrill() {
         {reference && (
           <>
             <p>Reference ready for sample {reference.sampleId.slice(0, 8)}.</p>
-            <p className={styles.hash}>Local sample SHA-256: <code>{reference.sha256}</code></p>
+            <p className={styles.hash}>Reference SHA-256: <code>{reference.sha256}</code></p>
             <p className={styles.field}>
               <label htmlFor="drill-location">Where you got the copy (reported by you)</label>
               <select
@@ -169,11 +178,13 @@ export default function BackupRestoreDrill() {
       {result && (
         <ResultCard
           title={outcomeCopy[result.outcome].title}
-          examined={`Sample ${result.sampleId.slice(0, 8)} against its reference at ${result.checkedAt} (UTC).`}
-          observations={result.outcome === "match" ? [{
-            id: "same-sample", mode: "observed-test", name: "the sample comparison",
-            text: "The selected copy matched the generated sample in this comparison.",
-          }] : []}
+          examined={result.outcome === "missing"
+            ? "No sample was examined."
+            : `Sample ${result.sampleId.slice(0, 8)} against its reference at ${result.checkedAt} (UTC).`}
+          observations={result.outcome === "missing" ? [] : [{
+            id: result.outcome === "match" ? "same-sample" : `sample-${result.outcome}`, mode: "observed-test", name: "the sample comparison",
+            text: observedCopy[result.outcome],
+          }]}
           unknown={`Location you reported: ${restoreLocations[result.adultReportedLocation]}. The backup provider and restoration route were not observed. This result applies only to this sample at this time; it does not establish that a real backup is recoverable.`}
           next={outcomeCopy[result.outcome].next}
           repeat="Select another restored copy to compare again. Use the saved reference to resume this drill later."

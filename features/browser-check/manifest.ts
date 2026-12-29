@@ -8,8 +8,8 @@ export const manifest = {
   title: "Browser set-up check",
   audience: ["adult"],
   jobToBeDone: ADULT_FILTER_TEST_ENABLED
-    ? "See whether a family filter blocks Cloudflare’s published test sites in this browser, on this network, and compare home Wi-Fi with mobile data."
-    : "See whether a family filter blocks Cloudflare’s published malware test site in this browser, on this network, and compare home Wi-Fi with mobile data.",
+    ? "See whether Cloudflare’s published test sites load in this browser, on this network, and compare home Wi-Fi with mobile data."
+    : "See whether Cloudflare’s published malware test site loads in this browser, on this network, and compare home Wi-Fi with mobile data.",
   applicability: [{ platform: "web", versions: [], locales: ["en-GB"], region: "GB" }],
   mode: "observed-test",
   requiredPermissions: [],

@@ -23,15 +23,18 @@ import { FirstPhoneStart } from "./FirstPhoneStart";
 import { FirstRun } from "./FirstRun";
 import { ViewerProvider } from "./viewer";
 import { ChildCard } from "./ChildCard";
-import { MapHome } from "./MapHome";
+import { LAST_BROWSER_ACCESS, MapHome } from "./MapHome";
 import { SHEET, sheetLines } from "../../lib/household/carer";
 import { afterSave, type Saving } from "../../lib/member/saving";
+import type { MemberState } from "../../lib/member/state";
+import { clearAlone } from "../../lib/household/clear-alone";
 import styles from "./household.module.css";
 
 export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, childCard = false }: { baseSchema: MemberSchema; syncOn?: boolean; syncPaused?: boolean; corrections?: boolean; childCard?: boolean }) {
   const schema = useMemo(() => ({ ...baseSchema, sliceReaders }), [baseSchema]);
   const member = useMember(schema);
   const { message, update } = member;
+  const snapshot = member.snapshot ?? (() => null);
   const today = useLocalDay();
   const [justMade, setJustMade] = useState(false);
   // An earlier enrolment can outlive both the live switch and the pause flag.
@@ -81,12 +84,12 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
   // its warnings about keys, tabs and the plan on screen after a retry (Astra roll-93 Q06 J01-7).
   const [unlisted, setUnlisted] = useState<{ result: StopResult; clearPlan: boolean } | null>(null);
   /** Store a new map, dropping marks for actions that no longer apply. True once saved. */
-  function save(next: HouseholdMap | null, early = true): Saving {
+  function save(next: HouseholdMap | null, early = true, seenAt?: MemberState | null): Saving {
     // This page still says "kept in this browser only", but another window has started sharing: look again, and
     // keep nothing made under that promise (it would be sent).
     if (!here.shared && sharingHint() !== null) {
       recheckSharing();
-      setCleared("This change wasn’t saved: this browser has started sharing the household plan in another window, so changes here are now sent to the other adults. Check the map, then make the change again.");
+      setCleared("This change wasn’t saved: sharing may have started in another window, so changes here could be sent to the other adults. Check the sharing status and the map, then make the change again.");
       return false;
     }
     setCleared(null);
@@ -105,7 +108,7 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
       if (display.view !== "map" && next && member.slices[SLICE] !== undefined) throw new Error("Household already started");
       const slices = storeHousehold(member.slices, next);
       return { ...member, slices };
-    }, early);
+    }, early, seenAt);
     // The change may have to wait for another tab, so what it found is known only afterwards.
     return afterSave(saving, (saved) => {
       if (stale && approved("yearly-check-in")) setCleared(YEARLY.changedElsewhere);
@@ -128,16 +131,9 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
       return;
     }
     if (!shared && !pausedHere && !clearedHere) {
-      const adult = currentAccount();
-      // Recorded in any old sharing record first (also with sharing switched off), so a refill is never merged later.
-      if (await markClearedHere().catch(() => "unknown" as const) === "unknown") {
-        setCleared("Couldn’t check whether this browser shares the plan, so nothing was cleared. Try again, or open the Sharing page.");
-        return;
-      }
-      // Another adult may have signed in while this waited. save() checks, once it is its turn, that the map is still this one
-      // (Astra roll-44 Q06 J01-3).
-      if (currentAccount() !== adult) return;
-      await save(null); return;
+      const outcome = await clearAlone({ snapshot, markClearedHere, currentAccount, save: (seen) => save(null, true, seen) });
+      if (outcome === "unknown") setCleared("Couldn’t check whether this browser shares the plan, so nothing was cleared. Try again, or open the Sharing page.");
+      return;
     }
     const result = await stopSharing(schema, false, clearPlan);
     setUnlisted(result.local !== "failed" && result.server === "failed" && result.device ? { result, clearPlan } : null);
@@ -146,8 +142,8 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
   async function retry(): Promise<void> {
     if (!unlisted?.result.device) return;
     const { result, clearPlan } = unlisted;
-    if (await retryLeave(result.device!, false) === "done") { setUnlisted(null); setCleared(stopReport({ ...result, server: "done" }, clearPlan)); }
-    else setCleared(`We still couldn’t confirm whether this browser is off the household list. Try again when you’re online. ${stopReport({ ...result, server: "not-needed" }, clearPlan)}`);
+    if (await retryLeave(result.device!, false) === "done") { setUnlisted(null); setCleared(stopReport({ ...result, server: "done" }, clearPlan, true)); }
+    else setCleared(`We still couldn’t confirm whether this browser is off the household list. Check that you’re online and signed in, then try again. ${stopReport({ ...result, server: "not-needed" }, clearPlan, true)}`);
   }
 
   // The first questions show only when no other state applies. While sharing is rechecked (another tab, coming
@@ -218,11 +214,13 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
       : display.view === "cleared" ? <section className={styles.glass} aria-labelledby="cleared-here">
         {/* Never the first questions while this browser still shares: a new map would be merged over everyone's. */}
         <h2 id="cleared-here" className={styles.h2}>{shared || pausedHere || clearedHere ? "The plan was cleared in this browser" : "Can’t start a map yet"}</h2>
-        <p>{shared || clearedHere ? "This browser still shares the household plan, so nothing is sent or brought back until you choose."
-          : pausedHere ? "Sharing is paused, but this browser is still in a shared household. Leave first, before you start a new map, or it would replace everyone’s plan if sharing comes back on. Leaving deletes this browser’s sharing keys and takes it off the household list; the other adults will see it go."
-          : "We couldn’t check whether this browser shares the household plan. Reload to try again, or stop sharing on the Sharing page before you start a new map."}{shared || pausedHere || clearedHere ? " The other adults keep their copy." : ""}</p>
-        {/* Leaving shows on the other adults' screens: the shared abuse question comes first (shared-words.md item 1). */}
+        {/* Leaving shows on the other adults' screens: the shared abuse question comes first (shared-words.md item 1),
+            before the words that tell a paused browser to leave. */}
         {(shared || pausedHere || clearedHere) && <AbuseFirst id="cleared-watched" />}
+        <p>{shared || clearedHere ? "This browser still shares the household plan, so nothing is sent or brought back until you choose."
+          : pausedHere ? "Sharing is paused, but this browser is still in a shared household. Leave first, before you start a new map, or it could overwrite parts of everyone’s plan if sharing comes back on. Leaving tries to delete this browser’s sharing keys and asks KeepWise to take it off the household list, which other adults may see. If this is the household’s last approved browser, KeepWise deletes the shared plan and its history when it leaves."
+          : "We couldn’t check whether this browser shares the household plan. Reload to try again, or stop sharing on the Sharing page before you start a new map."}{shared || pausedHere || clearedHere ? " The other adults keep their copy." : ""}</p>
+        {(shared || pausedHere || clearedHere) && <p>{LAST_BROWSER_ACCESS}</p>}
         <div className={styles.row}>
           {(shared || pausedHere || clearedHere) && <button type="button" className={`button button-primary ${styles.button}`} onClick={() => { void clear(false); }}>{pausedHere ? "Leave the household on this browser" : "Stop sharing on this browser"}</button>}
           <a className={`button button-secondary ${styles.button}`} href="/library/household/sharing">Open Sharing</a>
@@ -241,7 +239,7 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
       {display.view === "error" ? null : cleared ?? (message !== "Saved in this browser only." ? message
         : clearedHere ? "Saved here only: sharing is paused on this browser because the plan was being cleared."
         : shared ? "Saved here. While sharing works, it’s sent to the shared plan."
-        : pausedHere ? "Saved in this browser. Sharing is paused, but this browser is still in a shared household: if sharing comes back on, this change is sent to the other adults. Leave first if you don’t want that."
+        : pausedHere ? "Saved in this browser. Sharing is paused, but this browser is still in a shared household: if sharing comes back on, this change may be sent to the other adults. Leave first if you don’t want that."
         : unknownHere ? "Saved in this browser. We can’t confirm yet whether this browser shares the household plan, so this change may be sent to the other adults."
         : message)}
     </p>
@@ -252,12 +250,17 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
   </div>;
 }
 
-/** What stopping did, each part said separately and never claimed when it didn't happen (as on the Sharing page). */
-function stopReport(result: StopResult, clearPlan: boolean): string {
+export const RETRIED_CLEAR = "The plan that was here when you stopped sharing was removed. Anything saved here since then is still here.";
+/**
+ * What stopping did, each part said separately and never claimed when it didn't happen (as on the Sharing page).
+ * `retried`: said again after trying the server part later, when a new plan may have been made here since, so the
+ * clear is told as what happened then (Astra roll-100 Q03 J01-8).
+ */
+export function stopReport(result: StopResult, clearPlan: boolean, retried = false): string {
   const keys = result.local === "done" ? "This browser stopped sharing: its keys are deleted, so it can’t read or send anything new."
-    : result.local === "unconfirmed" ? "This tab’s sharing keys are deleted, but browser storage couldn’t tell your other KeepWise tabs, so one that is joining or recovering could still save new keys. Close every other KeepWise tab, then open Sharing and use Stop sharing again."
-    : "This browser’s keys couldn’t be deleted, perhaps because another KeepWise tab is open, so it still holds them. Close other KeepWise tabs, then open Sharing and use Stop sharing again.";
-  const plan = !clearPlan ? "Stopping sharing hasn’t removed any remaining copy of the plan from this browser." : result.plan === "cleared" ? "The plan is removed from this browser."
+    : result.local === "unconfirmed" ? "This tab’s sharing keys are deleted, but browser storage couldn’t tell your other KeepWise tabs, so one that is joining or recovering could still save new keys. Close every other KeepWise tab, then open Sharing and use Stop sharing again if it shows."
+    : "This browser’s keys couldn’t be deleted, perhaps because another KeepWise tab is open, so it still holds them. Close other KeepWise tabs, then open Sharing and use Stop sharing again if it shows.";
+  const plan = !clearPlan ? "Stopping sharing hasn’t removed any remaining copy of the plan from this browser." : result.plan === "cleared" ? retried ? RETRIED_CLEAR : "The plan is removed from this browser."
     : result.local === "done" ? "The plan couldn’t be removed from this browser: use “Clear only the household map” below." : "The plan was kept in this browser.";
   const list = result.server === "done" ? "This browser is off the household list, so other adults may see it leave straight away."
     : result.server === "failed" ? "We couldn’t confirm that this browser is off the household list (the request failed or its answer was lost), so other adults may still see it listed until you try again or they remove it."

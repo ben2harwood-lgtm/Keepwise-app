@@ -17,15 +17,15 @@ export function PackBuilder({ items, day }: { items: ReturnType<typeof currentPa
     }
     const outcome = await saveFile({ name: "household-offline-pack.txt", type: "text/plain", data: pack.document });
     // Only what is known: a browser download has started, the app saved the file, or the app shared it.
-    setMessage(outcome === "started" ? "The text file is ready in your browser’s downloads."
+    setMessage(outcome === "started" ? "Download started. Check your downloads."
       : outcome === "saved" ? "The text pack was saved. Open it once to check it works before you need it."
-      : outcome === "shared" ? "The text pack was shared."
-      : fileMessage(outcome, "", "The text pack couldn’t be saved. Nothing was changed. Try again."));
+      : outcome === "shared" ? "Sharing opened. Check that the pack was sent."
+      : fileMessage(outcome, "", "The text pack couldn’t be saved. An empty or incomplete file may have been created. Keep any earlier copy."));
   }
 
   return <section className={styles.builder} aria-labelledby="offline-pack">
     <h2 id="offline-pack">Choose help cards to save</h2>
-    <p>A text file works offline. It keeps the versions and dates shown, along with links to current corrections and local sources.</p>
+    <p>A text file works offline. It includes each card’s version, its check dates, a source link and a corrections link.</p>
     <p>Your household choices, agreements you filled in, and member lessons stay out of the pack.</p>
     {!items.length ? <p>No current public items are available to save.</p> : <>
       <fieldset className={styles.choices}>

@@ -60,7 +60,7 @@ export type Card = keyof typeof CARDS;
 /** Null when there is nothing to say yet: no card is chosen, so there is no drill to wait for. */
 export function authorityGap(scenario: Scenario, consenting: boolean, selected: readonly Card[] = []): string | null {
   if (scenario === "incapacity") return "This pack can’t give anyone authority to act for an organiser who can’t make decisions. In England and Wales, a lasting power of attorney is a legal document that lets people you choose make decisions for you. The drill is paused.";
-  if (scenario === "death") return "After a death, the estate is dealt with as the will or the law sets out, and probate may be needed. This pack has no part in that. The drill is paused.";
+  if (scenario === "death") return "After a death, the estate is dealt with as the will or the law sets out, and probate or, in Scotland, confirmation may be needed. This pack has no part in that. The drill is paused.";
   if (selected.length === 0) return null;
   return consenting ? "The fictional agreement covers only the selected drill task." : "The drill is waiting for the other adult to agree.";
 }

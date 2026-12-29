@@ -14,7 +14,7 @@ export const OFFLINE_NOTICE = {
 
 /** Store app offline plan wording (A4). Each line is a claim in content/claims/register.json. */
 export const OFFLINE_PLAN_COPY = {
-  chip: { id: "CLM-9461", wording: "Saved on this phone" },
+  chip: { id: "CLM-9461", wording: "Plans made here are saved on this phone" },
   offline: { id: "CLM-9462", wording: "You’re offline. Changes you make here are saved on this phone." },
   sync: { id: "CLM-9463", wording: "Sharing with other adults needs a connection." },
 } as const;

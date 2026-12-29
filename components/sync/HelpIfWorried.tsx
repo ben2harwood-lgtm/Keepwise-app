@@ -14,6 +14,15 @@ export function QuickExit() {
 }
 
 /**
+ * Beside Quick exit, in plain sight: it leaves the page but doesn't hide the visit (Astra roll-93 Q03 J01-7). The emergency
+ * thread's own sentence, shown once it is signed, like the rest of these lines.
+ */
+export function QuickExitNote() {
+  if (QUICK_EXIT_LINE.held) return null;
+  return <p className={styles.small}>{QUICK_EXIT_LINE.text}</p>;
+}
+
+/**
  * Support, behind one discreet control so the headings aren't on screen for someone looking over a shoulder.
  * Numbers checked on 22 Dec 2026 against each service's own page, with a second official source (GOV.UK's
  * "Domestic abuse: how to get help" gives a wrong Wales number, so it is not the source): nationaldahelpline.org.uk,

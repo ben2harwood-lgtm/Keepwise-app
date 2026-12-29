@@ -6,7 +6,7 @@ import {
   type AgeBand, type Homes, type Relation, type Role,
 } from "../../lib/household/catalogue";
 import { approved } from "../../lib/household/copy";
-import { allActions, bandsToConfirm, buildPlan, checkInState, nextReview, type PlannedAction } from "../../lib/household/plan";
+import { allActions, bandsToConfirm, buildPlan, checkInState, nextReview, type Plan, type PlannedAction } from "../../lib/household/plan";
 import { keepEditMarks } from "../../lib/household/store";
 import { TIMES_STEP, checkInHint, orderedWeek, setupConcern, stepId, takeStepTarget, timesFirst, todaySteps, tonightAgreed } from "../../lib/household/today";
 import { aimAtPerson, sameTabClick } from "../../lib/household/concern";
@@ -17,7 +17,7 @@ import {
 import { ActionState, CompleteButton, withdrawn } from "./ActionState";
 import { AddChild, PhoneChange, type AddSomeone } from "./PersonChanges";
 import { CheckIn } from "./CheckIn";
-import { AgeUpCards, BandReview } from "./AgeUp";
+import { AgeUpCards, BandReview, bandReviewKey } from "./AgeUp";
 import { Routines } from "./Routines";
 import { SchoolCard, SpendingRules } from "./SchoolLink";
 import { AgreementLines } from "./FirstPhoneStart";
@@ -38,6 +38,16 @@ let openedHash: string | null = null;
 type Apply = (next: HouseholdMap) => unknown;
 /** How long after a person is added a press on an add button counts as the same press. */
 const REPEAT_MS = 600;
+const TIMES_DONE = "times";
+/** Leaving from the household page, as on the Sharing page and the account page (Astra roll-93 Q03 J01-4). */
+export const LAST_BROWSER_ACCESS = "If this is your last browser in the household, any access another adult has through your membership ends straight away, unless they have their own, and they may notice. Any access you have through theirs ends too.";
+/** Whether the first step finished on this visit is still finished now: tonight's time still agreed, or the step done or gone. */
+export function stillFinished(map: HouseholdMap, plan: Plan, today: string, first: string | null): boolean {
+  if (first === null) return false;
+  if (first === TIMES_DONE) return tonightAgreed(map, today);
+  const action = plan.actions.find((a) => a.key === first);
+  return !action || action.status === "done";
+}
 
 export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] }: { onOpen?: (child: Person) => void; map: HouseholdMap; today: string; justMade: boolean; save: Save; clear: () => void | Promise<void>;
   /** Saved answers from the caregiver and two-home sheet, as question and answer (lib/household/carer.ts sheetLines). */
@@ -66,7 +76,9 @@ export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] 
     });
   };
   const [editing, setEditing] = useState<Person["id"] | null>(null);
-  const [firstDone, setFirstDone] = useState(false);
+  // The first step finished on this visit: its key, or TIMES_DONE for tonight's phone time. Kept as which step, so undoing
+  // it takes the celebration away again (Astra roll-96 Q06 J01-9).
+  const [firstDone, setFirstDone] = useState<string | null>(null);
   const [clearing, setClearing] = useState(false);
   const [relative, setRelative] = useState<Person["id"] | null>(null);
   // The carer brief and the shared rules for both homes. The Today dashboard opens the brief with #carer-brief.
@@ -101,8 +113,9 @@ export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] 
   const timesNow = step?.kind === "times";
   const [startedWithTimes] = useState(() => timesFirst(map, today, approved("times") && approved("times-step")));
   // Done only once tonight's time is actually agreed: the step also stops applying when the last child is removed (J05-26).
-  if (justMade && startedWithTimes && !timesNow && !firstDone && tonightAgreed(map, today)) setFirstDone(true);
-  const showFirst = justMade && !!step && !firstDone;
+  if (justMade && startedWithTimes && !timesNow && !firstDone && tonightAgreed(map, today)) setFirstDone(TIMES_DONE);
+  const firstFinished = stillFinished(map, plan, today, firstDone);
+  const showFirst = justMade && !!step && !firstFinished;
   // The approved order (the plan's own) until "Agree tonight's phone time" opens with its reordering (Astra B05 J05-11).
   const week = approved("times") && approved("times-step") ? orderedWeek(plan, setupConcern(map)) : plan.thisWeek;
   // The folded sections (accounts, the record) wait for Ben (group household-page); closed, they show as before.
@@ -133,7 +146,7 @@ export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] 
   const finished = (next: HouseholdMap, key: string) => { const after = buildPlan(next, today, allActions(next, viewer)).actions.find((a) => a.key === key); return !after || after.status === "done"; };
   const act = (action: PlannedAction, next: HouseholdMap) => {
     const last = justMade && action.key === first?.key && finished(next, action.key);
-    void afterSave(save(next), (saved) => { if (saved && last) setFirstDone(true); });
+    void afterSave(save(next), (saved) => { if (saved && last) setFirstDone(action.key); });
   };
   const olderPeople = map.people.filter((p) => p.role === "older");
   const children = map.people.filter((p) => p.role === "child");
@@ -209,7 +222,7 @@ export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] 
         }}>{TIMES_STEP.title}</a></p>
       </>}
     </section>}
-    {justMade && firstDone && <p className={styles.celebrate} role="status">Done. That’s the first thing in your household plan, finished today.</p>}
+    {justMade && firstFinished && <p className={styles.celebrate} role="status">Done. That’s the first thing in your household plan, finished today.</p>}
 
     <section aria-labelledby="this-week">
       <h2 tabIndex={-1} id="this-week" className={styles.h2}>This week</h2>
@@ -232,7 +245,8 @@ export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] 
       requestAnimationFrame(() => document.getElementById("the-map")?.scrollIntoView());
     }} />
 
-    {reviewed && <BandReview map={map} plan={plan} person={reviewed} label={label(reviewed)} onClose={() => setReviewing(null)} onEdit={() => {
+    {/* Keyed to the child and the day confirmed, so a finished review never carries over to the next child (Astra roll-96 Q06 J01-3). */}
+    {reviewed && <BandReview key={bandReviewKey(reviewed)} map={map} plan={plan} person={reviewed} label={label(reviewed)} onClose={() => setReviewing(null)} onEdit={() => {
       setEditing(reviewed.id);
       requestAnimationFrame(() => document.getElementById("the-map")?.scrollIntoView());
     }} />}
@@ -330,11 +344,13 @@ export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] 
           {enrolled ? <div>
             {/* Leaving shows on the other adults' screens: the shared abuse question first (shared-words.md item 1). */}
             <AbuseFirst id="clear-watched" />
-            <p style={{ marginTop: 0 }}>{pausedHere ? "Sharing is paused, but this browser is still in a shared household, so clearing it here also takes this browser out:" : "This browser shares the plan, so clearing it here also stops sharing on this browser:"}</p>
+            <p style={{ marginTop: 0 }}>{pausedHere ? "Sharing is paused, but this browser is still in a shared household, so clearing it here also asks KeepWise to take this browser out:" : "This browser shares the plan, so clearing it here also stops sharing on this browser:"}</p>
             <ul className={styles.steps}>
               <li>Its keys are deleted first, so it can’t read or send anything new.</li>
-              <li>No one is emailed, but the other adults will see this browser leave the household list the next time their screen checks, which can be straight away.</li>
-              <li>The map, its done marks and programme progress are removed from this browser only. The shared plan, its history and other adults’ copies stay.</li>
+              <li>No one is emailed. If KeepWise takes this browser off the household list, other adults may see it go straight away.</li>
+              <li>The map, its done marks and programme progress are removed from this browser only. The shared plan stays while another approved browser is in the household. If this is the last one, KeepWise deletes the shared plan and its history when it leaves, so download your household first if you want a copy.</li>
+              {/* Membership both ways, as on the account page and the Sharing page (Astra roll-93 Q03 J01-4). */}
+              <li>{LAST_BROWSER_ACCESS}</li>
             </ul>
           </div>
             : <span>This removes the map, its done marks and programme progress from this browser. Download your household first if you want a copy.</span>}
@@ -512,6 +528,8 @@ export function PersonCard({ map, person, open, editing, onEdit, save, today, on
 }) {
   const viewing = useViewer(map);
   const label = viewing.label(person);
+  const { shared, pausedHere, unknownHere, clearedHere } = usePageFlags();
+  const sharingHere = shared || pausedHere || unknownHere || clearedHere;
   const fields = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (editing) fields.current?.querySelector<HTMLElement>("select,button")?.focus();
@@ -595,6 +613,8 @@ export function PersonCard({ map, person, open, editing, onEdit, save, today, on
     {editing && removing && <div className={`${styles.row} ${styles.noPrint}`} role="group" aria-labelledby={`remove-${person.id}`}
       onKeyDown={(event) => { if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); keepPerson(); } }}>
       <p id={`remove-${person.id}`} ref={question} tabIndex={-1} style={{ margin: 0 }}>Remove {label} from the map? Their completed steps and programme progress will be deleted. Any ‘Checks with’ or ‘Who can get them back in’ answers naming them will reset to ‘Not answered yet’.</p>
+      {/* Taking someone off the map isn't taking away their access (Astra roll-93 Q03 J01-5). */}
+      {sharingHere && <p className={styles.small} style={{ margin: 0 }}>This only changes the map. It doesn’t take away anyone’s access to the shared plan. To do that, remove their browsers on the Sharing page. The other adults may see this change on the map. <a href="/library/household/sharing">Open Sharing</a></p>}
       <button type="button" className={`button button-primary ${styles.button}`} onClick={remove}>Remove from the map</button>
       <button type="button" className={`button button-secondary ${styles.button}`} onClick={keepPerson}>Keep it</button>
     </div>}

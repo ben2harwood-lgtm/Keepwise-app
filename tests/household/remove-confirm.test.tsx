@@ -20,6 +20,12 @@ vi.mock("react", async (original) => {
   };
 });
 
+// The page flags, so a test can say this browser shares the plan.
+const flags = vi.hoisted(() => ({ current: { syncOn: false, shared: false, corrections: false } as Record<string, boolean> }));
+vi.mock("../../components/household/viewer", async (original) => ({
+  ...await original<typeof import("../../components/household/viewer")>(), usePageFlags: () => flags.current,
+}));
+
 const day = "2026-12-11";
 function nodes(node: ReactNode, into: ReactElement[] = []): ReactElement[] {
   React.Children.forEach(node, (child) => {
@@ -125,5 +131,33 @@ describe("Remove from the map asks first once remove-confirm is open (flow revie
     await card(onEdit);
     for (const effect of hooks.effects) effect();
     expect(focus).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("Remove from the map while sharing says it isn't removing access (Astra roll-93 Q03 J01-5)", () => {
+  let map: HouseholdMap;
+  const save = vi.fn((next: HouseholdMap | null) => { if (next) map = next; return true; });
+  beforeEach(() => {
+    hooks.slots = []; hooks.effects = []; save.mockClear();
+    vi.stubGlobal("document", { getElementById: () => null });
+    vi.stubGlobal("window", { setTimeout: (f: () => void) => f() });
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,remove-confirm");
+    map = addPerson(startMap({ adults: [], children: ["11-12"], older: [] }, day), "adult", day);
+  });
+  afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); flags.current = { syncOn: false, shared: false, corrections: false }; });
+  const line = "This only changes the map. It doesn’t take away anyone’s access to the shared plan. To do that, remove their browsers on the Sharing page. The other adults may see this change on the map.";
+  async function asked() {
+    const { PersonCard } = await import("../../components/household/MapHome");
+    const child = map.people.find((p) => p.role === "child")!;
+    const render = () => { hooks.cursor = 0; return nodes(PersonCard({ map, person: child, open: 0, editing: true, onEdit: () => {}, save, today: day })); };
+    render().find((n) => n.type === "button" && text(n.props.children) === "Remove from the map")!.props.onClick();
+    return render().map((n) => text(n.props.children));
+  }
+  it.each(["shared", "pausedHere", "unknownHere", "clearedHere"])("says so when %s", async (flag) => {
+    flags.current = { syncOn: true, shared: false, corrections: false, [flag]: true };
+    expect((await asked()).some((t) => t.startsWith(line))).toBe(true);
+  });
+  it("says nothing of the kind on a plan kept only here", async () => {
+    expect((await asked()).some((t) => t.includes(line))).toBe(false);
   });
 });

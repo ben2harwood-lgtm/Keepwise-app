@@ -47,7 +47,7 @@ const ownerLabels = {
 const taskStateLabels = {
   "not-started": "Still open",
   "in-progress": "In progress",
-  "marked-complete": "Marked complete by you",
+  "marked-complete": "Marked complete",
   "needs-recheck": "Revisit",
 } as const;
 const reviewStatusLabels = {
@@ -59,7 +59,7 @@ const reviewStatusLabels = {
 
 const button = "button button-secondary";
 /** What this tool keeps, and where (useMember: the member record in this browser's local storage, inside the household backup file). */
-const STORED = "What this browser keeps: your agreement versions, task owners, dates and review steps. They are included in the household backup file when you download it from Household. Anyone who uses this browser profile can see them. Calendar files and printed sheets go only where you save or print them.";
+const STORED = "What this browser keeps: your agreement versions, task owners, dates and review steps. They are included in the household backup file when you download it from Household. Anyone who uses this browser profile can see them. Calendar files and printed sheets go where you save or print them, which can include a cloud service that copies them to other devices.";
 type Send = (action: CoordinationAction) => void;
 
 function Agreement({ current, send }: { current: Coordination; send: Send }) {

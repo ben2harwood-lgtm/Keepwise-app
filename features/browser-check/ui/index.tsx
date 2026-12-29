@@ -41,6 +41,23 @@ function writeStore(key: StoreKey, value: string | null): void {
   }
 }
 
+/**
+ * Saved from what storage holds now, never from this tab's own copy, so another tab's Clear everything isn't undone by a
+ * run or tick here (Astra roll-96 Q07 J01-6). Returns what is now saved.
+ */
+export function saveRun(saved: SavedRun): SavedRun[] {
+  const next = addRun(parseHistory(readStore(HISTORY_KEY)), saved);
+  writeStore(HISTORY_KEY, JSON.stringify(next));
+  return next;
+}
+export function saveMark(id: string, ticked: boolean): Record<string, string> {
+  const next = { ...parseRouterMarks(readStore(ROUTER_KEY), ROUTER_STEP_IDS) };
+  if (ticked) next[id] = new Date().toISOString();
+  else delete next[id];
+  writeStore(ROUTER_KEY, Object.keys(next).length ? JSON.stringify(next) : null);
+  return next;
+}
+
 export default function BrowserCheckScreen() {
   const headingId = useId();
   const formId = useId();
@@ -53,8 +70,15 @@ export default function BrowserCheckScreen() {
   const active = useRef(0);
 
   useEffect(() => {
-    setHistory(parseHistory(readStore(HISTORY_KEY)));
-    setMarks(parseRouterMarks(readStore(ROUTER_KEY), ROUTER_STEP_IDS));
+    const read = () => {
+      setHistory(parseHistory(readStore(HISTORY_KEY)));
+      setMarks(parseRouterMarks(readStore(ROUTER_KEY), ROUTER_STEP_IDS));
+    };
+    read();
+    // Another tab saved or cleared: show what storage holds now.
+    const changed = (event: StorageEvent) => { if (event.key === null || event.key === HISTORY_KEY || event.key === ROUTER_KEY) read(); };
+    window.addEventListener("storage", changed);
+    return () => window.removeEventListener("storage", changed);
   }, []);
 
   useEffect(() => {
@@ -81,9 +105,7 @@ export default function BrowserCheckScreen() {
     if (run !== active.current) return;
     const decision = classifyRun(observations, expectation);
     const saved = savedRun(decision, network, browserName(navigator.userAgent), new Date());
-    const next = addRun(history, saved);
-    setHistory(next);
-    writeStore(HISTORY_KEY, JSON.stringify(next));
+    setHistory(saveRun(saved));
     moveTo({ step: "result", decision, run: saved });
   }
 
@@ -97,11 +119,7 @@ export default function BrowserCheckScreen() {
   }
 
   function toggleMark(id: string, ticked: boolean) {
-    const next = { ...marks };
-    if (ticked) next[id] = new Date().toISOString();
-    else delete next[id];
-    setMarks(next);
-    writeStore(ROUTER_KEY, Object.keys(next).length ? JSON.stringify(next) : null);
+    setMarks(saveMark(id, ticked));
   }
 
   const comparison = comparisonText(compareNetworks(history));
@@ -111,12 +129,12 @@ export default function BrowserCheckScreen() {
       {screen.step === "choose" && <section aria-labelledby={headingId} className={styles.section}>
         <h2 id={headingId} tabIndex={-1}>Check a family filter in this browser</h2>
         {ADULT_FILTER_TEST_ENABLED
-          ? <p>{"This set-up check sees whether a family filter blocks Cloudflare’s published test sites in this browser, on the network you’re using now. It changes no settings."}</p>
-          : <p>{"This set-up check sees whether a family filter blocks Cloudflare’s published malware test site in this browser, on the network you’re using now. It changes no settings."}</p>}
+          ? <p>{"This set-up check sees whether this browser can load Cloudflare’s published test sites on the network you’re using now. It can’t tell what stopped a load, and it changes no settings."}</p>
+          : <p>{"This set-up check sees whether this browser can load Cloudflare’s published malware test site on the network you’re using now. It can’t tell what stopped a load, and it changes no settings."}</p>}
         {ADULT_FILTER_TEST_ENABLED
           ? <p>{"When you press Start, this browser loads a small image from two Cloudflare test sites (one for malware, one for adult content), one from Wikimedia Commons and one from KeepWise. It also asks KeepWise’s server whether it can reach the test sites right now."}</p>
           : <p>{"When you press Start, this browser loads a small image from Cloudflare’s malware test site, one from Wikimedia Commons and one from KeepWise. It also asks KeepWise’s server whether it can reach the test site right now."}</p>}
-        <p>{"The images load in the background and are never shown. Like any website, Cloudflare and Wikimedia see your connection’s address. Nothing about your household is sent."}</p>
+        <p>{"The images load in the background and are never shown. Like any website, each site this browser reaches sees your connection’s address. No household plan or saved answers are sent."}</p>
         <p>{"An adult runs this check. It never asks a child to visit or test anything."}</p>
         <form id={formId} className={styles.section} onSubmit={(event) => { event.preventDefault(); void start(); }}>
           <fieldset className={styles.choices}>
@@ -155,7 +173,7 @@ export default function BrowserCheckScreen() {
         <h3>{comparison.title}</h3>
         <p>{comparison.body}</p>
         <p>{"This is an inference from two runs in this browser. It doesn’t read your router or phone settings."}</p>
-        <p>{"This browser keeps your last 10 results (the filter and network you chose, the browser’s name, the time and what was seen) and the router steps you tick, until you clear them. They aren’t in your household backup and aren’t shared. Anyone who uses this browser profile can see them."}</p>
+        <p>{"If browser storage is available, this browser keeps your last 10 results (the filter and network you chose, the browser’s name, the time and what was seen) and the router steps you tick. Clearing browser data or closing a private window can remove them. They aren’t in your household backup and aren’t shared. Anyone who uses this browser profile can see them."}</p>
         {(history.length > 0 || Object.keys(marks).length > 0) && <>
           <h3>Kept in this browser</h3>
           <ul className={styles.list}>

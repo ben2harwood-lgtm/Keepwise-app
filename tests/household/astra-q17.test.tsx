@@ -42,7 +42,7 @@ describe("J01-6: records found at confirmation that the dialog didn't list", () 
 
   it("makes the next confirmation list them", () => {
     const household = readFileSync("components/MemberHousehold.tsx", "utf8");
-    expect(household).toContain("incidentsLeft.current = left.includes(INCIDENTS_LEFT) || left.includes(INCIDENTS_KEPT);");
+    expect(household).toContain("incidentsLeft.current = left.includes(INCIDENTS_LEFT) || left.includes(INCIDENTS_KEPT) || left.includes(INCIDENTS_UNKNOWN);");
     expect(household).toContain("incidentLine(hasIncidents() ?? (incidentsLeft.current || null))");
   });
 });

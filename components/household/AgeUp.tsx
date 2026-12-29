@@ -1,7 +1,7 @@
 "use client";
 /**
  * Wave 3, features 7 and 8 (approval group "w3-birthday").
- * - AgeUpCards: per child, what changes at the next age band (13, 16, 18), on the Today dashboard and the household page.
+ * - AgeUpCards: per child, what changes as they grow older (13, 16, 18), on the Today dashboard and the household page.
  * - BandReview: after the adult confirms a child's age band at its yearly check (the anniversary of the last
  *   confirmation, never a birthday), a short rules review for that child: phone times, apps, devices, next step.
  * Nothing new is stored. Adult-held: there is no child route or account, and nothing here reads a device.
@@ -38,8 +38,8 @@ export function AgeUpCards({ map, today, label, onPage = false, dueOnly = false 
   return <section className={`kw-glass ${styles.ageUp}`} aria-labelledby="age-up">
     <header>
       <p className={styles.eyebrow}>Growing up</p>
-      <h2 id="age-up" tabIndex={-1}>What changes at the next age band</h2>
-      <p className={styles.muted}>A look ahead for each child, so the rules can grow with them before the change arrives.</p>
+      <h2 id="age-up" tabIndex={-1}>What changes as they grow older</h2>
+      <p className={styles.muted}>A look ahead for the children shown here, so the rules can grow with them before the change arrives.</p>
     </header>
     <ul className={styles.cards}>
       {moments.map((moment) => <li key={moment.person.k ?? moment.person.id}>
@@ -70,6 +70,9 @@ function Card({ moment: { person, card, checkDue }, who, onPage }: { moment: Age
     </div>
   </article>;
 }
+
+/** One review per child and confirmation, so a finished review never shows for the next child (Astra roll-96 Q06 J01-3). */
+export const bandReviewKey = (person: Person) => `${person.k ?? person.id}:${person.bandOn ?? ""}`;
 
 /** The short rules review that follows a confirmed age band. */
 export function BandReview({ map, plan, person, label, onEdit, onClose }: {
@@ -109,13 +112,13 @@ export function BandReview({ map, plan, person, label, onEdit, onClose }: {
             const status = devices.find((s) => s.device === d);
             return <li key={d}>{DEVICES[d]}{status ? ` · ${DEVICE_STATE_WORDS[status.state]}` : ""}</li>;
           })}</ul> : <p>None on the map yet</p>}
-          <p className={styles.muted}>A new or handed-down device? Add it to the map so its checks join the plan.</p>
+          <p className={styles.muted}>A new or handed-down device? Add it to the map, then check whether the plan includes a step for it.</p>
           <button type="button" className="button button-secondary" onClick={onEdit}>Update apps and devices on the map</button>
         </li>
         <li>
           <h3>Next step</h3>
           {next ? <p>{next.title} · About {next.minutes} min · <a href={plan.thisWeek.includes(next) ? "#this-week" : "#whole-plan"}>Go to the step</a></p>
-            : <p>Nothing is open for them in the plan right now.{nextThreshold(person.ageBand) && <> <a href="#age-up">See what changes at the next age band</a></>}</p>}
+            : <p>Nothing is open for them in the plan right now.{nextThreshold(person.ageBand) && <> <a href="#age-up">See what changes as they grow older</a></>}</p>}
         </li>
       </ol>
       <div className={styles.actions}>

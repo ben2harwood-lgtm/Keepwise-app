@@ -23,7 +23,7 @@ import { KEEP_ANSWERS } from "../lib/first-phone/keep-switch";
 import { MEMBER_CHANGE_EVENT, NotPutBack, SavedChoicesChanged, downloadBackup, isUnreadable, readBackup, readBackupInTurn, restoreBackup, savedState, updateMemberHeld, withHouseholdLock } from "../lib/member/browser";
 import { inTurn } from "../lib/first-phone/lock";
 import { answersBelong } from "../lib/member/first-phone";
-import { cookieHere, dropMarkerHeld, dropRecordsHeld, forgetCookie, notifyReminders, planHereNoted, recordBackupHeld, remindersOn } from "../lib/household/storage-keep";
+import { cookieHere, dropMarkerHeld, dropRecordsHeld, forgetCookie, notifyReminders, planHereNoted, recordBackupHeld, reminderRevision, remindersOn } from "../lib/household/storage-keep";
 import { remindersAvailable } from "../lib/household/reminders-open";
 import { REMINDER_WORDS } from "../lib/household/reminder-words";
 import { PlanReminders } from "./household/PlanReminders";
@@ -65,6 +65,11 @@ export function incidentLine(records: boolean | null): string | null {
 /** Records are still here, or may be. Trying again lists them. */
 const INCIDENTS_LEFT = "Household choices were cleared, but we couldn’t clear your Something’s happened records. Try again.";
 /**
+ * Storage couldn't be read, so nobody knows whether records remain (Astra final-29-dec F061, CLM-9868): said as that.
+ * CLM-424-452, group clear-unknown, pending; closed, INCIDENTS_LEFT as before.
+ */
+export const INCIDENTS_UNKNOWN = "Household choices were cleared, but we couldn’t check whether any Something’s happened records remain. Try again.";
+/**
  * Records found at confirmation that the dialog didn't list: kept, and the parent is told the clear was incomplete and
  * that starting again lists them (Astra Q17 J01-6). CLM-422-477, group clear-kept, pending; closed, INCIDENTS_LEFT.
  */
@@ -86,9 +91,10 @@ export function clearRest(forgetCourses: () => boolean = forgetCourseProgress, i
   // Never left without a word: the next confirmation lists them (Q18 J01-14). Records the dialog didn't list are never
   // deleted, and the clear is never reported as complete while they stay (Astra Q17 J01-6).
   if (found !== false) {
-    // Only records seen to be there are said to be there; unreadable storage keeps the "may be" line.
-    if (!shown) left.push(found === true && approved("clear-kept") ? INCIDENTS_KEPT : INCIDENTS_LEFT);
-    else if (!deleteIncidents()) left.push(INCIDENTS_LEFT);
+    // Only records seen to be there are said to be there; unreadable storage says it couldn't check.
+    const line = found === null && approved("clear-unknown") ? INCIDENTS_UNKNOWN : INCIDENTS_LEFT;
+    if (!shown) left.push(found === true && approved("clear-kept") ? INCIDENTS_KEPT : line);
+    else if (!deleteIncidents()) left.push(line);
   }
   return left;
 }
@@ -116,11 +122,13 @@ function stepCount(progress: MemberBackup["progress"]) {
  * Everything a clear would delete, as one string (Astra Q17 J01-3): taken when the dialog opens and compared in the step
  * that deletes.
  */
-function clearRevision(schema: MemberSchema, scope: ClearScope): string {
+export function clearRevision(schema: MemberSchema, scope: ClearScope): string {
+  // Plan reminders go with Clear everything, so turning them on in another tab after the list was shown asks again
+  // (Astra roll-96 Q06 J01-5).
   const others = scope === "all" ? [COURSE_PROGRESS_KEY, ...INCIDENT_KEYS] : [];
   return JSON.stringify([savedState(schema), ...others.map((key) => {
     try { return window.localStorage.getItem(key); } catch { return false; }
-  })]);
+  }), scope === "all" ? reminderRevision() : null]);
 }
 /** Something was saved after the dialog opened (CLM-400-108). Until it is approved, the shorter line already in use. */
 const changedSinceAsked = () => (approved("clear-changed")
@@ -168,7 +176,7 @@ export function sameAdult(start: Adult, now: Adult = accountNow()): boolean {
  */
 export function changedSincePreview(): { keepPreview: boolean; message: string } {
   return approved("restore-recheck")
-    ? { keepPreview: true, message: "Your saved choices changed after this preview opened. Restoring replaces them as they are now. Press Replace saved choices again to go ahead." }
+    ? { keepPreview: true, message: "Your saved choices may have changed since this preview opened. Check the preview, then press Replace saved choices again to go ahead." }
     : { keepPreview: false, message: "Preview closed." };
 }
 
@@ -436,7 +444,7 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept, mar
         else if (had) left.push(REMINDER_WORDS.clearCookieLeft);
         notifyReminders();
       }
-      if (scope === "all") incidentsLeft.current = left.includes(INCIDENTS_LEFT) || left.includes(INCIDENTS_KEPT);
+      if (scope === "all") incidentsLeft.current = left.includes(INCIDENTS_LEFT) || left.includes(INCIDENTS_KEPT) || left.includes(INCIDENTS_UNKNOWN);
       if (left.length) { setMessage(left.join(" ") + pause); return; }
       setMessage((scope === "map"
         ? "Household map, done marks and programme progress cleared. Your other choices are still here."

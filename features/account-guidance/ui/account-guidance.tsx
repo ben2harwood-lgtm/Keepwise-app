@@ -67,7 +67,7 @@ function ReadinessPlanner({ schema }: { schema: MemberSchema }) {
           <label>
             <input type="checkbox" checked={checklist[key]} onChange={(event) => save({ [key]: event.target.checked })} />
             {" "}{label}
-            {checklist[key] && <small> · Marked complete by you</small>}
+            {checklist[key] && <small> · Marked complete</small>}
           </label>
         </li>)}
       </ul>

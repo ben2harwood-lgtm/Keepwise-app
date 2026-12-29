@@ -9346,7 +9346,7 @@
     },
     {
       "id": "CLM-9461",
-      "wording": "Saved on this phone",
+      "wording": "Plans made here are saved on this phone",
       "sources": ["lib/household/offline-copy.ts"],
       "surfaces": ["/library/household"],
       "kind": "privacy",
@@ -36396,7 +36396,7 @@
     },
     {
       "id": "CLM-3997",
-      "wording": "Your saved choices changed after this preview opened. Restoring replaces them as they are now. Press Replace saved choices again to go ahead.",
+      "wording": "Your saved choices may have changed since this preview opened. Check the preview, then press Replace saved choices again to go ahead.",
       "sources": [
         "components/MemberHousehold.tsx"
       ],
@@ -37440,7 +37440,7 @@
     },
     {
       "id": "CLM-6021",
-      "wording": "Choose one change and who will start. You can change any of this later.",
+      "wording": "Choose one change and who will start. For a first phone, an adult always leads the walkthrough step.",
       "sources": [
         "features/household-home/ui/home-view.tsx"
       ],
@@ -37448,7 +37448,7 @@
         "/library/x/household-home"
       ],
       "kind": "boundary",
-      "evidence": "features/household-home/ui/home-view.tsx; tests/ult/g1-tools/household-home-folds.test.tsx",
+      "evidence": "features/household-home/ui/home-view.tsx; tests/ult/g1-tools/household-home-folds.test.tsx Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F091). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool household-home. Adult-held.",
       "owner": "KW-tools/household-home",
       "status": "pending-ben",
@@ -37507,19 +37507,19 @@
         "/library/x/household-home"
       ],
       "kind": "boundary",
-      "evidence": "features/household-home/ui/home-view.tsx; tests/ult/g1-tools/household-home-folds.test.tsx",
+      "evidence": "features/household-home/ui/home-view.tsx; tests/ult/g1-tools/household-home-folds.test.tsx Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F091). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool household-home. Adult-held.",
       "owner": "KW-tools/household-home",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes.",
       "fixedParts": [
         "Plan your next step",
-        "Use the suggested order"
+        "No preference"
       ]
     },
     {
       "id": "CLM-3452",
-      "wording": "You have marked all the actions in this plan.",
+      "wording": "No actions are left to do in your current plan.",
       "sources": [
         "features/household-home/ui/home-view.tsx"
       ],
@@ -37527,7 +37527,7 @@
         "/library/x/household-home"
       ],
       "kind": "boundary",
-      "evidence": "features/household-home/ui/home-view.tsx; tests/ult/g1-tools/household-home-folds.test.tsx",
+      "evidence": "features/household-home/ui/home-view.tsx; tests/ult/g1-tools/household-home-folds.test.tsx Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F091). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool household-home. Adult-held.",
       "owner": "KW-tools/household-home",
       "status": "pending-ben",
@@ -37612,7 +37612,7 @@
     },
     {
       "id": "CLM-3456",
-      "wording": "Choose what to look at today. Each choice brings up one action from your plan.",
+      "wording": "Choose what to look at today. Each choice can suggest up to one action, including something outside your current plan.",
       "sources": [
         "features/household-home/ui/home-view.tsx"
       ],
@@ -37620,7 +37620,7 @@
         "/library/x/household-home"
       ],
       "kind": "boundary",
-      "evidence": "features/household-home/ui/home-view.tsx; tests/ult/g1-tools/household-home-folds.test.tsx",
+      "evidence": "features/household-home/ui/home-view.tsx; tests/ult/g1-tools/household-home-folds.test.tsx Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F091). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool household-home. Adult-held.",
       "owner": "KW-tools/household-home",
       "status": "pending-ben",
@@ -39532,7 +39532,7 @@
     },
     {
       "id": "CLM-3510",
-      "wording": "Disabling customization and removing text are separate choices.",
+      "wording": "If the customization switch is available, turning it off keeps your saved text but stops it being used.",
       "sources": [
         "features/ai-memory-planner/plan.ts"
       ],
@@ -39540,7 +39540,7 @@
         "/library/x/ai-memory-planner"
       ],
       "kind": "boundary",
-      "evidence": "features/ai-memory-planner/plan.ts and tests/ult/h16/practice.test.ts.",
+      "evidence": "features/ai-memory-planner/plan.ts and tests/ult/h16/practice.test.ts. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F081). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool ai-memory-planner. Adult-held.",
       "owner": "KW-tools/ai-memory-planner",
       "status": "pending-ben",
@@ -41603,7 +41603,7 @@
     },
     {
       "id": "CLM-6391",
-      "wording": "Use up to 4,000 characters.",
+      "wording": "Use up to 4,000 characters. Some characters, including many emoji, count as more than one.",
       "sources": [
         "features/prompt-privacy/ui/index.tsx"
       ],
@@ -41611,7 +41611,7 @@
         "/library/x/prompt-privacy"
       ],
       "kind": "boundary",
-      "evidence": "features/prompt-privacy/logic/check.ts, tests/ult/t6/check.test.ts and tests/ult/prompt-privacy/fixtures.test.ts.",
+      "evidence": "features/prompt-privacy/logic/check.ts, tests/ult/t6/check.test.ts and tests/ult/prompt-privacy/fixtures.test.ts. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F100). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool prompt-privacy. Adult-held.",
       "owner": "KW-tools/prompt-privacy",
       "status": "pending-ben",
@@ -41698,7 +41698,7 @@
     },
     {
       "id": "CLM-3812",
-      "wording": "KeepWise does not store it or send it anywhere, and leaving the page clears it.",
+      "wording": "KeepWise does not save or send your text. Choose Clear text and results before leaving.",
       "sources": [
         "features/prompt-privacy/ui/index.tsx"
       ],
@@ -41706,7 +41706,7 @@
         "/library/x/prompt-privacy"
       ],
       "kind": "privacy",
-      "evidence": "features/prompt-privacy/logic/check.ts, tests/ult/t6/check.test.ts, tests/ult/prompt-privacy/fixtures.test.ts and tests/ult/prompt-privacy/detectors.test.ts.",
+      "evidence": "features/prompt-privacy/logic/check.ts, tests/ult/t6/check.test.ts, tests/ult/prompt-privacy/fixtures.test.ts and tests/ult/prompt-privacy/detectors.test.ts. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F099). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool prompt-privacy. Adult-held.",
       "owner": "KW-tools/prompt-privacy",
       "status": "pending-ben",
@@ -41901,7 +41901,7 @@
         "/library/x/prompt-privacy"
       ],
       "kind": "boundary",
-      "evidence": "features/prompt-privacy/logic/check.ts, tests/ult/t6/check.test.ts, tests/ult/prompt-privacy/fixtures.test.ts and tests/ult/prompt-privacy/detectors.test.ts.",
+      "evidence": "features/prompt-privacy/logic/check.ts, tests/ult/t6/check.test.ts, tests/ult/prompt-privacy/fixtures.test.ts and tests/ult/prompt-privacy/detectors.test.ts. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F099). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool prompt-privacy. Adult-held.",
       "owner": "KW-tools/prompt-privacy",
       "status": "pending-ben",
@@ -41911,7 +41911,7 @@
         "Leave it out, or write “my number”.",
         "Remove it, or swap it for a general word.",
         "Write “our area” or “our town” instead.",
-        "Leave the link out, or remove everything after the ? or #.",
+        "Leave the whole link out, or write “a link” instead.",
         "Write “our street” or “near our home” instead.",
         "Write “a school in our town” or “their secondary school” instead.",
         "Keep a rough age only if the AI needs it, like “my 11-year-old”. Leave out birthdays.",
@@ -43080,7 +43080,7 @@
     },
     {
       "id": "CLM-3658",
-      "wording": "Check messaging is at its strictest, so only people they follow can message them.",
+      "wording": "Check messaging is at its strictest, so only people they follow or are already connected to can message them.",
       "sources": [
         "features/privacy-review/guidance.ts"
       ],
@@ -43088,7 +43088,7 @@
         "/library/x/privacy-review"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/h8/privacy-review.test.tsx and tests/ult/fin-h8/privacy-boundaries.test.tsx",
+      "evidence": "tests/ult/h8/privacy-review.test.tsx and tests/ult/fin-h8/privacy-boundaries.test.tsx Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F097). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool privacy-review. Adult-held. Step in check \"instagram\"; source /library/platforms/instagram.",
       "owner": "KW-tools/privacy-review",
       "status": "pending-ben",
@@ -43112,7 +43112,7 @@
     },
     {
       "id": "CLM-3660",
-      "wording": "Set Contact Me to Friends, not Friends and Contacts, so people who aren’t friends can’t message them.",
+      "wording": "Set Contact Me to Friends, so only friends can contact them directly. Anyone in a group chat with them can still message them there.",
       "sources": [
         "features/privacy-review/guidance.ts"
       ],
@@ -43120,7 +43120,7 @@
         "/library/x/privacy-review"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/h8/privacy-review.test.tsx and tests/ult/fin-h8/privacy-boundaries.test.tsx",
+      "evidence": "tests/ult/h8/privacy-review.test.tsx and tests/ult/fin-h8/privacy-boundaries.test.tsx Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F097). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool privacy-review. Adult-held. Step in check \"snapchat\"; source /library/platforms/snapchat.",
       "owner": "KW-tools/privacy-review",
       "status": "pending-ben",
@@ -43128,7 +43128,7 @@
     },
     {
       "id": "CLM-3661",
-      "wording": "On a supervised account, choose the content level: Explore, Explore More or Most of YouTube.",
+      "wording": "On a supervised account, choose the content level: Older children, Teens or Older teenagers.",
       "fixedParts": [
         "What it keeps"
       ],
@@ -43139,7 +43139,7 @@
         "/library/x/privacy-review"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/h8/privacy-review.test.tsx and tests/ult/fin-h8/privacy-boundaries.test.tsx",
+      "evidence": "tests/ult/h8/privacy-review.test.tsx and tests/ult/fin-h8/privacy-boundaries.test.tsx Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F097). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool privacy-review. Adult-held. Step in check \"youtube\"; source /library/platforms/youtube. Fixed parts are the labels and headings shown with it.",
       "owner": "KW-tools/privacy-review",
       "status": "pending-ben",
@@ -43198,7 +43198,7 @@
     },
     {
       "id": "CLM-3665",
-      "wording": "In Data and privacy, turn off personalised data and sponsored content.",
+      "wording": "In Data and privacy, turn off the settings that personalise sponsored content. Sponsored content can still appear, but it isn’t personalised.",
       "sources": [
         "features/privacy-review/guidance.ts"
       ],
@@ -43206,7 +43206,7 @@
         "/library/x/privacy-review"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/h8/privacy-review.test.tsx and tests/ult/fin-h8/privacy-boundaries.test.tsx",
+      "evidence": "tests/ult/h8/privacy-review.test.tsx and tests/ult/fin-h8/privacy-boundaries.test.tsx Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F097). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool privacy-review. Adult-held. Step in check \"discord\"; source /library/platforms/discord.",
       "owner": "KW-tools/privacy-review",
       "status": "pending-ben",
@@ -43230,7 +43230,7 @@
     },
     {
       "id": "CLM-3667",
-      "wording": "Set who can send chat requests and private messages to the most restrictive option available.",
+      "wording": "Set who can send chat requests to the most restrictive option available.",
       "sources": [
         "features/privacy-review/guidance.ts"
       ],
@@ -43238,7 +43238,7 @@
         "/library/x/privacy-review"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/h8/privacy-review.test.tsx and tests/ult/fin-h8/privacy-boundaries.test.tsx",
+      "evidence": "tests/ult/h8/privacy-review.test.tsx and tests/ult/fin-h8/privacy-boundaries.test.tsx Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F097). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool privacy-review. Adult-held. Step in check \"reddit\"; source /library/platforms/reddit.",
       "owner": "KW-tools/privacy-review",
       "status": "pending-ben",
@@ -43278,7 +43278,7 @@
     },
     {
       "id": "CLM-3670",
-      "wording": "In Settings, then Parental Controls, turn text or voice chat off or limit it, and review connections.",
+      "wording": "In Settings, then Parental Controls, choose their account, then under Communication turn chat off or limit who they can chat with. Review their friends there too.",
       "sources": [
         "features/privacy-review/guidance.ts"
       ],
@@ -43286,7 +43286,7 @@
         "/library/x/privacy-review"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/h8/privacy-review.test.tsx and tests/ult/fin-h8/privacy-boundaries.test.tsx",
+      "evidence": "tests/ult/h8/privacy-review.test.tsx and tests/ult/fin-h8/privacy-boundaries.test.tsx Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F097). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool privacy-review. Adult-held. Step in check \"roblox\"; source /library/platforms/roblox.",
       "owner": "KW-tools/privacy-review",
       "status": "pending-ben",
@@ -43310,7 +43310,7 @@
     },
     {
       "id": "CLM-3672",
-      "wording": "At family.microsoft.com, on the child’s profile, set Communication to Friends, or Block for the youngest.",
+      "wording": "At account.xbox.com/settings, choose the child’s account, then Privacy, and set who can communicate with voice, text or invites to Friends, or Block for the youngest.",
       "sources": [
         "features/privacy-review/guidance.ts"
       ],
@@ -43318,7 +43318,7 @@
         "/library/x/privacy-review"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/h8/privacy-review.test.tsx and tests/ult/fin-h8/privacy-boundaries.test.tsx",
+      "evidence": "tests/ult/h8/privacy-review.test.tsx and tests/ult/fin-h8/privacy-boundaries.test.tsx Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F097). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool privacy-review. Adult-held. Step in check \"minecraft\"; source /library/platforms/minecraft.",
       "owner": "KW-tools/privacy-review",
       "status": "pending-ben",
@@ -43326,7 +43326,7 @@
     },
     {
       "id": "CLM-3673",
-      "wording": "On the same profile, set Multiplayer and clubs deliberately, and restrict who can add them and see what they play.",
+      "wording": "In the same settings, under Online Safety, decide whether they can add friends, play multiplayer and join clubs.",
       "sources": [
         "features/privacy-review/guidance.ts"
       ],
@@ -43334,7 +43334,7 @@
         "/library/x/privacy-review"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/h8/privacy-review.test.tsx and tests/ult/fin-h8/privacy-boundaries.test.tsx",
+      "evidence": "tests/ult/h8/privacy-review.test.tsx and tests/ult/fin-h8/privacy-boundaries.test.tsx Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F097 also touches). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool privacy-review. Adult-held. Step in check \"minecraft\"; source /library/platforms/minecraft.",
       "owner": "KW-tools/privacy-review",
       "status": "pending-ben",
@@ -43393,7 +43393,7 @@
     },
     {
       "id": "CLM-3677",
-      "wording": "Limit friend requests and messages to friends, and review requests together.",
+      "wording": "Review friend invites together and accept only people they know.",
       "sources": [
         "features/privacy-review/guidance.ts"
       ],
@@ -43401,7 +43401,7 @@
         "/library/x/privacy-review"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/h8/privacy-review.test.tsx and tests/ult/fin-h8/privacy-boundaries.test.tsx",
+      "evidence": "tests/ult/h8/privacy-review.test.tsx and tests/ult/fin-h8/privacy-boundaries.test.tsx Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F097). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool privacy-review. Adult-held. Step in check \"steam\"; source /library/platforms/steam.",
       "owner": "KW-tools/privacy-review",
       "status": "pending-ben",
@@ -43530,7 +43530,7 @@
       "id": "CLM-3685",
       "wording": "Open the Map, then the settings cog, and check Ghost Mode is on.",
       "fixedParts": [
-        "This stops friends seeing their location on the Map.",
+        "It doesn’t stop Live Location they share with a friend, which is a separate setting, so check that too.",
         "Location on iPhone"
       ],
       "sources": [
@@ -43540,7 +43540,7 @@
         "/library/x/privacy-review"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/h8/privacy-review.test.tsx and tests/ult/fin-h8/privacy-boundaries.test.tsx",
+      "evidence": "tests/ult/h8/privacy-review.test.tsx and tests/ult/fin-h8/privacy-boundaries.test.tsx Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F097). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool privacy-review. Adult-held. Step in check \"snap-map\"; source /library/platforms/snapchat. Fixed parts are the labels and headings shown with it.",
       "owner": "KW-tools/privacy-review",
       "status": "pending-ben",
@@ -43548,7 +43548,7 @@
     },
     {
       "id": "CLM-3686",
-      "wording": "On your own iPhone, open Settings, then Family, then Location Sharing, and choose who to share with.",
+      "wording": "On your child’s iPhone, open Settings, then Family, then Location Sharing, and check who can see their location. Check your own sharing separately: when the organiser sets up family location sharing, the organiser’s location is shared with everyone in the group automatically.",
       "fixedParts": [
         "Each app’s location access"
       ],
@@ -43559,7 +43559,7 @@
         "/library/x/privacy-review"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/h8/privacy-review.test.tsx and tests/ult/fin-h8/privacy-boundaries.test.tsx",
+      "evidence": "tests/ult/h8/privacy-review.test.tsx and tests/ult/fin-h8/privacy-boundaries.test.tsx Reworded 29 Dec 2026 after Astra roll-96 Q07 J01-1: the old step sent the adult to their own iPhone, which shares the adult’s location. Source https://support.apple.com/en-gb/105107; matches CLM-499-273 (on your child’s iPhone). Second sentence checked 29 Dec 2026 against support.apple.com/en-gb/105107: The Family Sharing organiser sets up location sharing for the entire family group, and the organiser’s location will be shared automatically with everyone.",
       "scope": "Member tool privacy-review. Adult-held. Step in check \"iphone-location\"; source lib/first-phone/facts.ts (iOS 27 and Family Link paths). Fixed parts are the labels and headings shown with it.",
       "owner": "KW-tools/privacy-review",
       "status": "pending-ben",
@@ -43583,7 +43583,7 @@
     },
     {
       "id": "CLM-3688",
-      "wording": "Choose Never, Ask Next Time Or When I Share, While Using the App, or Always for each app.",
+      "wording": "For each app, choose from the options it offers: Never, Ask Next Time Or When I Share, While Using the App, or Always.",
       "sources": [
         "features/privacy-review/guidance.ts"
       ],
@@ -43591,7 +43591,7 @@
         "/library/x/privacy-review"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/h8/privacy-review.test.tsx and tests/ult/fin-h8/privacy-boundaries.test.tsx",
+      "evidence": "tests/ult/h8/privacy-review.test.tsx and tests/ult/fin-h8/privacy-boundaries.test.tsx Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F098). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool privacy-review. Adult-held. Step in check \"iphone-location\"; source lib/first-phone/facts.ts (iOS 27 and Family Link paths).",
       "owner": "KW-tools/privacy-review",
       "status": "pending-ben",
@@ -43618,7 +43618,7 @@
     },
     {
       "id": "CLM-3690",
-      "wording": "In Family Link, open Location, then Set up location, choose the child and turn it on.",
+      "wording": "In Family Link, open Location and check whether sharing is on and which parents can see your child’s location. Only use Set up location if every parent who would see it should.",
       "sources": [
         "features/privacy-review/guidance.ts"
       ],
@@ -43748,7 +43748,7 @@
     },
     {
       "id": "CLM-3697",
-      "wording": "Sign in to your broadband provider’s account and check its family filter is on, with a PIN your child doesn’t know.",
+      "wording": "Sign in to your broadband provider’s account and check its family filter is on and only an adult can change it, with a password or PIN your child doesn’t know where the provider offers one.",
       "fixedParts": [
         "Family computer",
         "Separate accounts"
@@ -43760,7 +43760,7 @@
         "/library/x/privacy-review"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/h8/privacy-review.test.tsx and tests/ult/fin-h8/privacy-boundaries.test.tsx",
+      "evidence": "tests/ult/h8/privacy-review.test.tsx and tests/ult/fin-h8/privacy-boundaries.test.tsx Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F098). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool privacy-review. Adult-held. Step in check \"router\"; source /library/platforms/broadband-router. Fixed parts are the labels and headings shown with it.",
       "owner": "KW-tools/privacy-review",
       "status": "pending-ben",
@@ -43983,7 +43983,7 @@
     },
     {
       "id": "CLM-3711",
-      "wording": "Nothing new is saved or sent.",
+      "wording": "KeepWise doesn’t save or send your marks. Your browser may keep a record of pages you visit.",
       "sources": [
         "features/privacy-review/ui/checklist.tsx"
       ],
@@ -43999,7 +43999,7 @@
     },
     {
       "id": "CLM-3712",
-      "wording": "To keep them, print or save as PDF.",
+      "wording": "To keep them, print or save as PDF. Anyone who can use the printer, the file or shared storage may see the copy.",
       "sources": [
         "features/privacy-review/ui/checklist.tsx"
       ],
@@ -44133,7 +44133,7 @@
     },
     {
       "id": "CLM-3720",
-      "wording": "Nothing is recorded for this person yet.",
+      "wording": "There are no checklist steps here for this person’s recorded apps or devices yet.",
       "sources": [
         "features/privacy-review/ui/checklist.tsx"
       ],
@@ -44319,11 +44319,23 @@
       "evidence": "tests/ult/tools-g3/photo-cleaner.test.tsx, tests/ult/t1/photo.test.ts and tests/ult/t8/compiler.test.ts",
       "scope": "Member tool photo-cleaner. Adult-held.",
       "owner": "KW-tools/photo-cleaner",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
-      "editor": "Ben",
-      "editedOn": "2026-12-22",
+      "status": "withdrawn",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-424-650",
+      "wording": "It reads only the orientation value, to show the photo the right way up, and doesn’t identify clues in the picture.",
+      "sources": [
+        "features/photo-cleaner/manifest.ts"
+      ],
+      "surfaces": [
+        "/library/x/photo-cleaner"
+      ],
+      "kind": "boundary",
+      "evidence": "features/photo-cleaner/logic/scale.ts readTiffOrientation, called from logic/image-file.ts: the Exif orientation is the one value read. Replaces Ben's signed CLM-6452 (22 Dec), withdrawn for Astra roll-73 Q01 J01-5 (final-29-dec dashboard, older pack).",
+      "scope": "Member tool photo-cleaner. Adult-held.",
+      "owner": "KW-tools/photo-cleaner",
+      "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -44595,7 +44607,7 @@
     },
     {
       "id": "CLM-6465",
-      "wording": "The reopened copy matched the edited preview, and every covered area was solid black.",
+      "wording": "The reopened copy matched a fresh drawing of your edits, and every covered area was solid black.",
       "sources": [
         "features/photo-cleaner/ui/photo-editor.tsx"
       ],
@@ -44603,7 +44615,7 @@
         "/library/x/photo-cleaner"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/tools-g3/photo-cleaner.test.tsx, tests/ult/t1/photo.test.ts and tests/ult/t8/compiler.test.ts",
+      "evidence": "tests/ult/tools-g3/photo-cleaner.test.tsx, tests/ult/t1/photo.test.ts and tests/ult/t8/compiler.test.ts Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F096). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool photo-cleaner. Adult-held.",
       "owner": "KW-tools/photo-cleaner",
       "status": "pending-ben",
@@ -45251,7 +45263,7 @@
     },
     {
       "id": "CLM-3793",
-      "wording": "Larger photos are made smaller to fit",
+      "wording": "Photos over 50 million pixels, or over 16,384 pixels on any side, can’t be opened. Other large photos are made smaller to fit",
       "sources": [
         "features/photo-cleaner/ui/index.tsx"
       ],
@@ -45259,7 +45271,7 @@
         "/library/x/photo-cleaner"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/t1/photo-scale.test.ts, tests/ult/t1/photo.test.ts and tests/ult/tools-g3/photo-cleaner.test.tsx",
+      "evidence": "tests/ult/t1/photo-scale.test.ts, tests/ult/t1/photo.test.ts and tests/ult/tools-g3/photo-cleaner.test.tsx Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F096). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool photo-cleaner. Adult-held.",
       "owner": "KW-tools/photo-cleaner",
       "status": "pending-ben",
@@ -45267,7 +45279,7 @@
     },
     {
       "id": "CLM-3794",
-      "wording": "This browser can’t open HEIC photos.",
+      "wording": "This browser couldn’t open this HEIC photo.",
       "sources": [
         "features/photo-cleaner/logic/image-file.ts"
       ],
@@ -45275,7 +45287,7 @@
         "/library/x/photo-cleaner"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/t1/photo-scale.test.ts, tests/ult/t1/photo.test.ts and tests/ult/tools-g3/photo-cleaner.test.tsx",
+      "evidence": "tests/ult/t1/photo-scale.test.ts, tests/ult/t1/photo.test.ts and tests/ult/tools-g3/photo-cleaner.test.tsx Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F095). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool photo-cleaner. Adult-held.",
       "owner": "KW-tools/photo-cleaner",
       "status": "pending-ben",
@@ -45347,7 +45359,7 @@
     },
     {
       "id": "CLM-3799",
-      "wording": "The copy will be smaller, at",
+      "wording": "Before any cropping, the copy will be smaller, at",
       "sources": [
         "features/photo-cleaner/ui/photo-editor.tsx"
       ],
@@ -45355,7 +45367,7 @@
         "/library/x/photo-cleaner"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/t1/photo-scale.test.ts, tests/ult/t1/photo.test.ts and tests/ult/tools-g3/photo-cleaner.test.tsx",
+      "evidence": "tests/ult/t1/photo-scale.test.ts, tests/ult/t1/photo.test.ts and tests/ult/tools-g3/photo-cleaner.test.tsx Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F096). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool photo-cleaner. Adult-held.",
       "owner": "KW-tools/photo-cleaner",
       "status": "pending-ben",
@@ -45427,7 +45439,7 @@
     },
     {
       "id": "CLM-3804",
-      "wording": "Any location, date, camera details and other hidden information saved with the original photo.",
+      "wording": "Location, date, camera details and other metadata saved in the original photo file.",
       "sources": [
         "features/photo-cleaner/ui/photo-editor.tsx"
       ],
@@ -45435,7 +45447,7 @@
         "/library/x/photo-cleaner"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/t1/photo-scale.test.ts, tests/ult/t1/photo.test.ts and tests/ult/tools-g3/photo-cleaner.test.tsx",
+      "evidence": "tests/ult/t1/photo-scale.test.ts, tests/ult/t1/photo.test.ts and tests/ult/tools-g3/photo-cleaner.test.tsx Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F096). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool photo-cleaner. Adult-held.",
       "owner": "KW-tools/photo-cleaner",
       "status": "pending-ben",
@@ -45443,7 +45455,7 @@
     },
     {
       "id": "CLM-3805",
-      "wording": "The copy is a new drawing of the picture’s pixels, so none of that information is carried across.",
+      "wording": "The copy is a new drawing of the picture’s pixels, so that file metadata isn’t carried across. Anything hidden in the pixels themselves can remain.",
       "sources": [
         "features/photo-cleaner/ui/photo-editor.tsx"
       ],
@@ -45451,7 +45463,7 @@
         "/library/x/photo-cleaner"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/t1/photo-scale.test.ts, tests/ult/t1/photo.test.ts and tests/ult/tools-g3/photo-cleaner.test.tsx",
+      "evidence": "tests/ult/t1/photo-scale.test.ts, tests/ult/t1/photo.test.ts and tests/ult/tools-g3/photo-cleaner.test.tsx Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F096 also touches). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool photo-cleaner. Adult-held.",
       "owner": "KW-tools/photo-cleaner",
       "status": "pending-ben",
@@ -45475,7 +45487,7 @@
     },
     {
       "id": "CLM-3807",
-      "wording": "Not removed: anything you can see",
+      "wording": "Not removed: anything left in view",
       "sources": [
         "features/photo-cleaner/ui/photo-editor.tsx"
       ],
@@ -45483,7 +45495,7 @@
         "/library/x/photo-cleaner"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/t1/photo-scale.test.ts, tests/ult/t1/photo.test.ts and tests/ult/tools-g3/photo-cleaner.test.tsx",
+      "evidence": "tests/ult/t1/photo-scale.test.ts, tests/ult/t1/photo.test.ts and tests/ult/tools-g3/photo-cleaner.test.tsx Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F096). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool photo-cleaner. Adult-held.",
       "owner": "KW-tools/photo-cleaner",
       "status": "pending-ben",
@@ -45491,7 +45503,7 @@
     },
     {
       "id": "CLM-3808",
-      "wording": "This tool can’t find or hide things in the picture.",
+      "wording": "This tool can’t find sensitive details for you.",
       "sources": [
         "features/photo-cleaner/ui/photo-editor.tsx"
       ],
@@ -45499,7 +45511,7 @@
         "/library/x/photo-cleaner"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/t1/photo-scale.test.ts, tests/ult/t1/photo.test.ts and tests/ult/tools-g3/photo-cleaner.test.tsx",
+      "evidence": "tests/ult/t1/photo-scale.test.ts, tests/ult/t1/photo.test.ts and tests/ult/tools-g3/photo-cleaner.test.tsx Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F096 also touches). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool photo-cleaner. Adult-held.",
       "owner": "KW-tools/photo-cleaner",
       "status": "pending-ben",
@@ -45507,7 +45519,7 @@
     },
     {
       "id": "CLM-3809",
-      "wording": "Anything you didn’t cover is still there, such as:",
+      "wording": "Anything inside the crop that you didn’t cover is still there, such as:",
       "lines": [
         "faces",
         "school badges, uniforms and name labels",
@@ -45521,7 +45533,7 @@
         "/library/x/photo-cleaner"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/t1/photo-scale.test.ts, tests/ult/t1/photo.test.ts and tests/ult/tools-g3/photo-cleaner.test.tsx",
+      "evidence": "tests/ult/t1/photo-scale.test.ts, tests/ult/t1/photo.test.ts and tests/ult/tools-g3/photo-cleaner.test.tsx Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F096 also touches). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool photo-cleaner. Adult-held.",
       "owner": "KW-tools/photo-cleaner",
       "status": "pending-ben",
@@ -45985,7 +45997,7 @@
     },
     {
       "id": "CLM-422-491",
-      "wording": "The address does not start with http or https.",
+      "wording": "The address does not specify http:// or https://.",
       "sources": [
         "features/link-and-qr/ui/report.ts"
       ],
@@ -45993,7 +46005,7 @@
         "/library/x/link-and-qr"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/t2/link-domain.test.ts and tests/ult/fin-t2/comparison.test.tsx. Plain words for a note from the sealed address logic, kept in ui/report.ts so address.ts stays as sealed.",
+      "evidence": "tests/ult/t2/link-domain.test.ts and tests/ult/fin-t2/comparison.test.tsx. Plain words for a note from the sealed address logic, kept in ui/report.ts so address.ts stays as sealed. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F092). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool link-and-qr. Adult-held.",
       "owner": "KW-tools/link-and-qr",
       "status": "pending-ben",
@@ -46017,7 +46029,7 @@
     },
     {
       "id": "CLM-422-492",
-      "wording": "The link is not encrypted.",
+      "wording": "The address uses HTTP, which on its own isn’t encrypted.",
       "sources": [
         "features/link-and-qr/ui/report.ts"
       ],
@@ -46025,7 +46037,7 @@
         "/library/x/link-and-qr"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/t2/link-domain.test.ts and tests/ult/fin-t2/comparison.test.tsx. Plain words for a note from the sealed address logic, kept in ui/report.ts so address.ts stays as sealed.",
+      "evidence": "tests/ult/t2/link-domain.test.ts and tests/ult/fin-t2/comparison.test.tsx. Plain words for a note from the sealed address logic, kept in ui/report.ts so address.ts stays as sealed. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F092). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool link-and-qr. Adult-held.",
       "owner": "KW-tools/link-and-qr",
       "status": "pending-ben",
@@ -46241,7 +46253,7 @@
     },
     {
       "id": "CLM-422-498",
-      "wording": "The address mixes letters from different alphabets.",
+      "wording": "The address may mix letters from different alphabets.",
       "sources": [
         "features/link-and-qr/ui/report.ts"
       ],
@@ -46249,7 +46261,7 @@
         "/library/x/link-and-qr"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/t2/link-domain.test.ts and tests/ult/fin-t2/comparison.test.tsx. Plain words for a note from the sealed address logic, kept in ui/report.ts so address.ts stays as sealed.",
+      "evidence": "tests/ult/t2/link-domain.test.ts and tests/ult/fin-t2/comparison.test.tsx. Plain words for a note from the sealed address logic, kept in ui/report.ts so address.ts stays as sealed. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F092 also touches). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool link-and-qr. Adult-held.",
       "owner": "KW-tools/link-and-qr",
       "status": "pending-ben",
@@ -46273,7 +46285,7 @@
     },
     {
       "id": "CLM-422-499",
-      "wording": "It uses lookalike letters to copy the address you gave.",
+      "wording": "It looks like the address you gave because some letters look alike.",
       "sources": [
         "features/link-and-qr/ui/report.ts"
       ],
@@ -46281,7 +46293,7 @@
         "/library/x/link-and-qr"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/t2/link-domain.test.ts and tests/ult/fin-t2/comparison.test.tsx. Plain words for a note from the sealed address logic, kept in ui/report.ts so address.ts stays as sealed.",
+      "evidence": "tests/ult/t2/link-domain.test.ts and tests/ult/fin-t2/comparison.test.tsx. Plain words for a note from the sealed address logic, kept in ui/report.ts so address.ts stays as sealed. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F092). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool link-and-qr. Adult-held.",
       "owner": "KW-tools/link-and-qr",
       "status": "pending-ben",
@@ -46337,7 +46349,7 @@
     },
     {
       "id": "CLM-422-501",
-      "wording": "This matches the web address you gave.",
+      "wording": "The site name matches the one you gave. The rest of the address may be different.",
       "sources": [
         "features/link-and-qr/ui/report.ts"
       ],
@@ -46753,7 +46765,7 @@
     },
     {
       "id": "CLM-422-515",
-      "wording": "Its full address is under Address details.",
+      "wording": "Its full host name is under Address details.",
       "sources": [
         "features/link-and-qr/ui/report.ts"
       ],
@@ -46761,11 +46773,14 @@
         "/library/x/link-and-qr"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/t2/link-domain.test.ts and tests/ult/fin-t2/comparison.test.tsx",
+      "evidence": "tests/ult/t2/link-domain.test.ts and tests/ult/fin-t2/comparison.test.tsx Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F093). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool link-and-qr. Adult-held. Follows CLM-422-514.",
       "owner": "KW-tools/link-and-qr",
       "status": "pending-ben",
-      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes.",
+      "lines": [
+        "Full host name: …"
+      ]
     },
     {
       "id": "CLM-422-516",
@@ -46817,7 +46832,8 @@
     },
     {
       "id": "CLM-422-519",
-      "wording": "Only approved organisations can get an address ending in",
+      "wording": "Registration is restricted for addresses ending in",
+      "lines": ["Registration is restricted for addresses ending in {ending}, but that doesn’t confirm who runs this site."],
       "sources": [
         "features/link-and-qr/ui/report.ts"
       ],
@@ -46865,7 +46881,7 @@
     },
     {
       "id": "CLM-422-502",
-      "wording": "This is one part of the web address you gave.",
+      "wording": "This link adds something in front of the web address you gave.",
       "sources": [
         "features/link-and-qr/ui/report.ts"
       ],
@@ -46873,7 +46889,7 @@
         "/library/x/link-and-qr"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/t2/link-domain.test.ts and tests/ult/fin-t2/comparison.test.tsx. Plain words for a note from the sealed address logic, kept in ui/report.ts so address.ts stays as sealed.",
+      "evidence": "tests/ult/t2/link-domain.test.ts and tests/ult/fin-t2/comparison.test.tsx. Plain words for a note from the sealed address logic, kept in ui/report.ts so address.ts stays as sealed. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F093). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool link-and-qr. Adult-held.",
       "owner": "KW-tools/link-and-qr",
       "status": "pending-ben",
@@ -46897,7 +46913,7 @@
     },
     {
       "id": "CLM-422-503",
-      "wording": "This link goes to a shorter form of the web address you gave.",
+      "wording": "This link leaves out part of the web address you gave. It may lead to a different site.",
       "sources": [
         "features/link-and-qr/ui/report.ts"
       ],
@@ -46905,7 +46921,7 @@
         "/library/x/link-and-qr"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/t2/link-domain.test.ts and tests/ult/fin-t2/comparison.test.tsx. Plain words for a note from the sealed address logic, kept in ui/report.ts so address.ts stays as sealed.",
+      "evidence": "tests/ult/t2/link-domain.test.ts and tests/ult/fin-t2/comparison.test.tsx. Plain words for a note from the sealed address logic, kept in ui/report.ts so address.ts stays as sealed. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F093). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool link-and-qr. Adult-held.",
       "owner": "KW-tools/link-and-qr",
       "status": "pending-ben",
@@ -47116,7 +47132,8 @@
         "Email",
         "Payment request",
         "Authenticator set-up",
-        "Contact card"
+        "Contact card",
+        "Ethereum transaction request"
       ],
       "sources": [
         "features/link-and-qr/logic/qr-payload.ts"
@@ -47125,7 +47142,7 @@
         "/library/x/link-and-qr"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/tools-g3/link-and-qr.test.tsx, tests/ult/t2/address.test.ts and tests/ult/t2/qr-image.test.ts",
+      "evidence": "tests/ult/tools-g3/link-and-qr.test.tsx, tests/ult/t2/address.test.ts and tests/ult/t2/qr-image.test.ts Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F092). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool link-and-qr. Adult-held. Labels, headings and short interface text.",
       "owner": "KW-tools/link-and-qr",
       "status": "pending-ben",
@@ -48660,7 +48677,7 @@
         "/library/x/backup-restore-drill"
       ],
       "kind": "boundary",
-      "evidence": "features/backup-restore-drill; tests/ult/t4/backup-restore-drill.test.ts, tests/ult/fin-t4/restore-boundary.test.ts, tests/ult/fin-t4/geometry.browser.mjs and tests/ult/g4/focused-release.test.tsx",
+      "evidence": "features/backup-restore-drill; tests/ult/t4/backup-restore-drill.test.ts, tests/ult/fin-t4/restore-boundary.test.ts, tests/ult/fin-t4/geometry.browser.mjs and tests/ult/g4/focused-release.test.tsx Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F082). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool backup-restore-drill. Adult-held.",
       "owner": "KW-tools/backup-restore-drill",
       "status": "pending-ben",
@@ -48675,7 +48692,7 @@
         "Download sample",
         "Download reference",
         "Choose reference file",
-        "Local sample SHA-256:",
+        "Reference SHA-256:",
         "Choose restored sample",
         "Clear drill",
         "Download receipt",
@@ -49369,7 +49386,7 @@
     },
     {
       "id": "CLM-6729",
-      "wording": "Marked complete by you",
+      "wording": "Marked complete",
       "sources": [
         "features/household-coordination/ui/coordination.tsx"
       ],
@@ -49377,7 +49394,7 @@
         "/library/x/household-coordination"
       ],
       "kind": "boundary",
-      "evidence": "features/household-coordination; tests/ult/h2/household-coordination.test.ts and tests/ult/g4/focused-release.test.tsx",
+      "evidence": "features/household-coordination; tests/ult/h2/household-coordination.test.ts and tests/ult/g4/focused-release.test.tsx Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F090). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool household-coordination. Adult-held.",
       "owner": "KW-tools/household-coordination",
       "status": "pending-ben",
@@ -52175,7 +52192,7 @@
     },
     {
       "id": "CLM-6892",
-      "wording": "· Marked complete by you",
+      "wording": "· Marked complete",
       "sources": [
         "features/account-guidance/ui/account-guidance.tsx"
       ],
@@ -52183,7 +52200,7 @@
         "/library/x/account-guidance"
       ],
       "kind": "boundary",
-      "evidence": "features/account-guidance/ui/account-guidance.tsx and tests/ult/h4/account-guidance.test.tsx.",
+      "evidence": "features/account-guidance/ui/account-guidance.tsx and tests/ult/h4/account-guidance.test.tsx. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F078). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool account-guidance. Adult-held.",
       "owner": "KW-tools/account-guidance",
       "status": "pending-ben",
@@ -52759,7 +52776,7 @@
     },
     {
       "id": "CLM-6926",
-      "wording": "The notice lists an indoor venue for this year’s fair.",
+      "wording": "The notice names the hall as the indoor venue for this year’s fair.",
       "sources": [
         "features/evidence-workspace/practice.ts"
       ],
@@ -52767,7 +52784,7 @@
         "/library/x/evidence-workspace"
       ],
       "kind": "boundary",
-      "evidence": "features/evidence-workspace/practice.ts and tests/ult/t7/evidence-workspace.test.tsx.",
+      "evidence": "features/evidence-workspace/practice.ts and tests/ult/t7/evidence-workspace.test.tsx. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F088). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool evidence-workspace. Adult-held.",
       "owner": "KW-tools/evidence-workspace",
       "status": "pending-ben",
@@ -54615,7 +54632,7 @@
     },
     {
       "id": "CLM-7600",
-      "wording": "Rechecks and set-aside steps that come back in the next seven days, from the dates in your plan.",
+      "wording": "Rechecks due now or in the next seven days, and set-aside steps coming back in that time.",
       "sources": [
         "components/household/LearnRow.tsx"
       ],
@@ -54623,7 +54640,7 @@
         "/library"
       ],
       "kind": "boundary",
-      "evidence": "lib/household/due.ts and tests/household/learn.test.tsx. Dates come from the saved plan only; check empty, due-now and returning states.",
+      "evidence": "lib/household/due.ts and tests/household/learn.test.tsx. Dates come from the saved plan only; check empty, due-now and returning states. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F127). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member dashboard and academy practice. Adult-held; local plan dates and fixed choices only.",
       "owner": "KW-352/w3-learn",
       "status": "pending-ben",
@@ -55335,7 +55352,7 @@
     },
     {
       "id": "CLM-7420",
-      "wording": "They are agreements between adults, not a way to check up on a child.",
+      "wording": "These are rules for adults to discuss, not a way to check up on a child.",
       "sources": [
         "components/household/CarerBrief.tsx"
       ],
@@ -55920,7 +55937,7 @@
     },
     {
       "id": "CLM-7004",
-      "wording": "Check that each app they join has their real date of birth.",
+      "wording": "Where an app requires a date of birth, use their real one; if it only needs an age range, share that instead.",
       "sources": [
         "lib/household/age-up.ts"
       ],
@@ -56073,7 +56090,7 @@
     },
     {
       "id": "CLM-7013",
-      "wording": "What changes at the next age band",
+      "wording": "What changes as they grow older",
       "sources": [
         "components/household/AgeUp.tsx"
       ],
@@ -56094,7 +56111,7 @@
     },
     {
       "id": "CLM-7014",
-      "wording": "A look ahead for each child, so the rules can grow with them before the change arrives.",
+      "wording": "A look ahead for the children shown here, so the rules can grow with them before the change arrives.",
       "sources": [
         "components/household/AgeUp.tsx"
       ],
@@ -56252,7 +56269,7 @@
     },
     {
       "id": "CLM-7022",
-      "wording": "A new or handed-down device? Add it to the map so its checks join the plan.",
+      "wording": "A new or handed-down device? Add it to the map, then check whether the plan includes a step for it.",
       "sources": [
         "components/household/AgeUp.tsx"
       ],
@@ -56291,7 +56308,7 @@
         "Next step",
         "About ",
         "Go to the step",
-        "See what changes at the next age band"
+        "See what changes as they grow older"
       ]
     },
     {
@@ -57461,7 +57478,7 @@
     },
     {
       "id": "CLM-1865",
-      "wording": "Under Additional security, choose Two-step verification and follow the prompts.",
+      "wording": "Under Additional security, find Two-step verification, choose Turn on and follow the prompts.",
       "sources": [
         "lib/household/plan.ts"
       ],
@@ -59662,7 +59679,7 @@
     },
     {
       "id": "CLM-422-360",
-      "wording": "Otherwise, if money or bank details may be at risk, call your bank now. Secure affected accounts. Report what happened. You don’t need to collect evidence first.",
+      "wording": "Otherwise, if money or bank details may be at risk, act now. If they rang your landline, use a different phone line. If you can’t, first ring someone else whose voice you know, not the person the caller said they were, or wait at least 10 to 15 minutes. Never wait to call 999. Then call your bank on the number on your card or statement. Secure affected accounts. Report what happened. You don’t need to collect evidence first.",
       "sources": [
         "lib/household/plan-safety-copy.ts"
       ],
@@ -60550,11 +60567,18 @@
     {
       "id": "CLM-422-461",
       "wording": "A voice can be copied from a few seconds of video, and a word can be overheard or said under pressure. So the rule is the same every time: hang up.",
-      "lines": ["A voice can be copied from a few seconds of video, and a word can be overheard or said under pressure. So the rule is the same every time: hang up.","Then ring back on a number you already have saved, never the number that called you or one they give you."],
-      "sources": ["lib/free-tools/code-word-fixes.ts"],
-      "surfaces": ["/code-word"],
+      "lines": [
+        "A voice can be copied from a few seconds of video, and a word can be overheard or said under pressure. So the rule is the same every time: hang up.",
+        "Then ring their usual number from your own contacts. Don’t use the incoming call record or a number they give you."
+      ],
+      "sources": [
+        "lib/free-tools/code-word-fixes.ts"
+      ],
+      "surfaces": [
+        "/code-word"
+      ],
       "kind": "boundary",
-      "evidence": "Astra R41 J01-8: step 2's earlier explanation, split so Ben's landline line (CLM-3635) goes between \"hang up\" and the callback, and sits above the shared callback rule (CALLBACK_RULE, unchanged). \"hang up, then call back on a number you already have saved. Not the number that called you, and not one they give you.\" becomes \"hang up.\" and \"Then ring back on a number you already have saved, never the number that called you or one they give you.\" Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line. Read 28 Dec 2026.",
+      "evidence": "Astra R41 J01-8: step 2's earlier explanation, split so Ben's landline line (CLM-3635) goes between \"hang up\" and the callback, and sits above the shared callback rule (CALLBACK_RULE, unchanged). \"hang up, then call back on a number you already have saved. Not the number that called you, and not one they give you.\" becomes \"hang up.\" and \"Then ring back on a number you already have saved, never the number that called you or one they give you.\" Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line. Read 28 Dec 2026. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F174). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Step 2. Held.",
       "owner": "KW-tools/code-word",
       "status": "pending-ben",
@@ -67875,11 +67899,15 @@
     },
     {
       "id": "CLM-8818",
-      "wording": "If you can't reach him, check with the backup person on your card before you send anything.",
-      "sources": ["app/code-word/page.tsx"],
-      "surfaces": ["/code-word"],
+      "wording": "If you can't reach him, try another person you trust on a number you already have. If you still can't check, don't send money or share details.",
+      "sources": [
+        "app/code-word/page.tsx"
+      ],
+      "surfaces": [
+        "/code-word"
+      ],
       "kind": "boundary",
-      "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
+      "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F175). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "The public pages, before the 3 January opening.",
       "owner": "KW-PUBLIC-LINES",
       "status": "pending-ben",
@@ -69208,13 +69236,13 @@
         "/code-word"
       ],
       "kind": "boundary",
-      "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck. 28 Dec 2026, Astra Q03 J01-3 (roll-27): also the callback on both corrected cards (HELD_CALLBACK in lib/free-tools/code-word-fixes.ts), after the bank line (CLM-422-482). 28 Dec 2026, Astra roll-39 Q01 (on 64000e07d): J01-5 (W1.9), Astra's words exactly, on both corrected cards after the bank line (CLM-422-482): a saved number can be the new number a scammer asked a parent to save (PSNI WhatsApp family impersonation). The held wallet card keeps the earlier words, listed under lines, in components/free-tools/CodeWordBuilder.tsx.",
+      "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck. 28 Dec 2026, Astra Q03 J01-3 (roll-27): also the callback on both corrected cards (HELD_CALLBACK in lib/free-tools/code-word-fixes.ts), after the bank line (CLM-422-482). 28 Dec 2026, Astra roll-39 Q01 (on 64000e07d): J01-5 (W1.9), Astra's words exactly, on both corrected cards after the bank line (CLM-422-482): a saved number can be the new number a scammer asked a parent to save (PSNI WhatsApp family impersonation). The held wallet card keeps the earlier words, listed under lines, in components/free-tools/CodeWordBuilder.tsx. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F174). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Both corrected cards, after the bank line (FIX.ORIGINAL). The held wallet card keeps the earlier words.",
       "owner": "KW-PUBLIC-LINES",
       "status": "pending-ben",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes.",
       "lines": [
-        "Call back on a saved number, even if they know our word."
+        "Call their original number, even if they know our word."
       ]
     },
     {
@@ -75263,11 +75291,15 @@
     },
     {
       "id": "CLM-499-500",
-      "wording": "Call 999 if anyone is in immediate danger or someone is threatening violence.",
-      "sources": ["lib/member/data/conversations.json"],
-      "surfaces": ["/library/practice"],
+      "wording": "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. If it isn’t an emergency, call the police on 101 now. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
+      "sources": [
+        "lib/member/data/conversations.json"
+      ],
+      "surfaces": [
+        "/library/practice"
+      ],
       "kind": "boundary",
-      "evidence": "Words from the outside check B20, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
+      "evidence": "Words from the outside check B20, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F069). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Members' pages and the steps they share, before sign-in opens.",
       "owner": "KW-MEMBER-LINES",
       "status": "pending-ben",
@@ -75719,7 +75751,7 @@
     },
     {
       "id": "CLM-499-538",
-      "wording": "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn’t an emergency, call the police on 101 or contact children’s social services now.",
+      "wording": "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. If it isn’t an emergency, call the police on 101 or contact children’s social services now. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
       "sources": ["lib/member/data/conversations.json"],
       "surfaces": ["/library/practice"],
       "kind": "boundary",
@@ -75755,11 +75787,15 @@
     },
     {
       "id": "CLM-499-541",
-      "wording": "If someone is using those details to follow, threaten or pressure them, call 999 if anyone is in immediate danger or someone is threatening violence.",
-      "sources": ["lib/member/data/conversations.json"],
-      "surfaces": ["/library/practice"],
+      "wording": "If someone is using those details to follow, threaten or pressure them, call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. If it isn’t an emergency, call the police on 101 now. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
+      "sources": [
+        "lib/member/data/conversations.json"
+      ],
+      "surfaces": [
+        "/library/practice"
+      ],
       "kind": "boundary",
-      "evidence": "Words from the outside check B20, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
+      "evidence": "Words from the outside check B20, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F070). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Members' pages and the steps they share, before sign-in opens.",
       "owner": "KW-MEMBER-LINES",
       "status": "pending-ben",
@@ -75851,11 +75887,15 @@
     },
     {
       "id": "CLM-499-549",
-      "wording": "If contact between the adults puts nobody at risk, use the Caregiver and Two-Home Sheet to agree one practical rule.",
-      "sources": ["lib/member/data/conversations.json"],
-      "surfaces": ["/library/practice"],
+      "wording": "If contact between the adults puts nobody at risk and fits any court order or agreed arrangement, use the Caregiver and Two-Home Sheet to agree one practical rule.",
+      "sources": [
+        "lib/member/data/conversations.json"
+      ],
+      "surfaces": [
+        "/library/practice"
+      ],
       "kind": "boundary",
-      "evidence": "Words from the outside check B20, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
+      "evidence": "Words from the outside check B20, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F070). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Members' pages and the steps they share, before sign-in opens.",
       "owner": "KW-MEMBER-LINES",
       "status": "pending-ben",
@@ -78699,10 +78739,10 @@
       "sources": ["lib/programmes/catalogue.ts"],
       "surfaces": ["/library/programmes"],
       "kind": "boundary",
-      "evidence": "Words from the outside check B19, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
+      "evidence": "Words from the outside check B19, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck. Withdrawn 29 Dec 2026: the trip step now uses shared item 1 (SETTLED C) word for word with its domestic abuse numbers, CLM-424-651.",
       "scope": "Members' pages and the steps they share, before sign-in opens.",
       "owner": "KW-MEMBER-LINES",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -78719,14 +78759,18 @@
     },
     {
       "id": "CLM-499-789",
-      "wording": "On the day you get home, turn off any trip-only location sharing.",
-      "sources": ["lib/programmes/catalogue.ts"],
-      "surfaces": ["/library/programmes"],
+      "wording": "If changing it could put someone at risk, get advice first. Otherwise, on the day you get home, turn off any trip-only location sharing.",
+      "sources": [
+        "lib/programmes/catalogue.ts"
+      ],
+      "surfaces": [
+        "/library/programmes"
+      ],
       "kind": "boundary",
-      "evidence": "Words from the outside check B19, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
+      "evidence": "Words from the outside check B19, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F073). Checked 29 Dec 2026 against the banned-words list. Withdrawn 29 Dec 2026: replaced by shared item 1 (SETTLED C) word for word with its domestic abuse numbers, CLM-424-651, then CLM-424-652.",
       "scope": "Members' pages and the steps they share, before sign-in opens.",
       "owner": "KW-MEMBER-LINES",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -78740,6 +78784,49 @@
       "owner": "KW-MEMBER-LINES",
       "status": "pending-ben",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
+    },
+    {
+      "id": "CLM-424-651",
+      "wording": "Could a call or change alert someone you fear? Stop here. Get help privately before non-emergency calls, blocking or changes.",
+      "lines": [
+        "Could a call or change alert someone you fear?",
+        "Stop here.",
+        "Get help privately before non-emergency calls, blocking or changes.",
+        "England, for women: 0808 2000 247.",
+        "England, for anyone, including men: Victim Support, 0808 168 9111.",
+        "Scotland, for anyone: 0800 027 1234.",
+        "Wales, for anyone: 0808 80 10 800.",
+        "Northern Ireland, for anyone aged 18 or over: 0808 802 1414.",
+        "If you’re under 19: Childline, 0800 1111."
+      ],
+      "sources": [
+        "lib/programmes/catalogue.ts"
+      ],
+      "surfaces": [
+        "/library/programmes"
+      ],
+      "kind": "boundary",
+      "evidence": "Shared item 1, SETTLED C first line (astra-batches/rolling/shared-words.md, 29 Dec 2026), word for word, with the domestic abuse numbers it needs on the same page, as in lib/safety/help-page-lines.ts ABUSE_LINES. Marked emergency: Ben reads it after the outside check. Replaces CLM-499-787 and 499-789 (final-29-dec review).",
+      "scope": "Members' pages and the steps they share, before sign-in opens.",
+      "owner": "KW-MEMBER-LINES",
+      "status": "pending-ben",
+      "withdrawWhen": "The shared words, a number or the official guidance changes."
+    },
+    {
+      "id": "CLM-424-652",
+      "wording": "Otherwise, if safe, on the day you get home, turn off any trip-only location sharing.",
+      "sources": [
+        "lib/programmes/catalogue.ts"
+      ],
+      "surfaces": [
+        "/library/programmes"
+      ],
+      "kind": "boundary",
+      "evidence": "SETTLED C (shared-words.md, 29 Dec 2026): after item 1, the next step starts Otherwise, if safe, word for word as the emergency thread settled it. Followed by CLM-499-790. Replaces CLM-499-789.",
+      "scope": "Members' pages and the steps they share, before sign-in opens.",
+      "owner": "KW-MEMBER-LINES",
+      "status": "pending-ben",
+      "withdrawWhen": "The shared words or what the site does changes."
     },
     {
       "id": "CLM-499-791",
@@ -153911,9 +153998,9 @@
     },
     {
       "id": "CLM-422-511",
-      "wording": "Use a different phone line if you can. If you call your bank on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
+      "wording": "Use a different phone line if you can. If you call your bank, a relative or any non-emergency number on the landline they rang, first ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Or wait at least 10 to 15 minutes after hanging up, because the scammer may still be connected. Never wait to call 999.",
       "sources": [
-        "app/code-word/page.tsx"
+        "lib/free-tools/code-word-fixes.ts"
       ],
       "surfaces": [
         "/code-word"
@@ -154047,7 +154134,7 @@
     },
     {
       "id": "CLM-422-530",
-      "wording": "What this browser keeps: your agreement versions, task owners, dates and review steps. They are included in the household backup file when you download it from Household. Anyone who uses this browser profile can see them. Calendar files and printed sheets go only where you save or print them.",
+      "wording": "What this browser keeps: your agreement versions, task owners, dates and review steps. They are included in the household backup file when you download it from Household. Anyone who uses this browser profile can see them. Calendar files and printed sheets go where you save or print them, which can include a cloud service that copies them to other devices.",
       "sources": [
         "features/household-coordination/ui/coordination.tsx"
       ],
@@ -154055,7 +154142,7 @@
         "/library/x/household-coordination"
       ],
       "kind": "privacy",
-      "evidence": "useMember (lib/member/browser.ts) saves the household-coordination slice (features/household-coordination/state.ts Coordination: agreement versions with days and reasons, task owner roles, revisit dates, statuses, review date and step) in this browser's local storage; readBackup/backupFor put it in the household backup file the adult downloads on /library/household. Household sharing (lib/sync) does not carry this slice. Calendar files (CalendarReminderButton) and printing (printPage) happen only when the adult chooses them. Every save takes the household save lock (updateMember). Follows CLM-6754. Full launch, tools group 1 (28 Dec 2026): whole feature brought back on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/ult/h2/household-coordination.test.ts.",
+      "evidence": "useMember (lib/member/browser.ts) saves the household-coordination slice (features/household-coordination/state.ts Coordination: agreement versions with days and reasons, task owner roles, revisit dates, statuses, review date and step) in this browser's local storage; readBackup/backupFor put it in the household backup file the adult downloads on /library/household. Household sharing (lib/sync) does not carry this slice. Calendar files (CalendarReminderButton) and printing (printPage) happen only when the adult chooses them. Every save takes the household save lock (updateMember). Follows CLM-6754. Full launch, tools group 1 (28 Dec 2026): whole feature brought back on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/ult/h2/household-coordination.test.ts. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F090). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool household-coordination. Adult-held.",
       "owner": "KW-tools/household-coordination",
       "status": "pending-ben",
@@ -154312,7 +154399,7 @@
     },
     {
       "id": "CLM-422-488",
-      "wording": "Use a different phone line if you can. If you call your bank on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
+      "wording": "Use a different phone line if you can. If you call your bank, a relative or any non-emergency number on the landline they rang, first ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Or wait at least 10 to 15 minutes after hanging up, because the scammer may still be connected. Never wait to call 999.",
       "sources": [
         "lib/free-tools/code-word-fixes.ts"
       ],
@@ -157413,7 +157500,7 @@
     },
     {
       "id": "CLM-422-541",
-      "wording": "See whether a family filter blocks Cloudflare’s published test sites in this browser, on this network, and compare home Wi-Fi with mobile data.",
+      "wording": "See whether Cloudflare’s published test sites load in this browser, on this network, and compare home Wi-Fi with mobile data.",
       "sources": [
         "features/browser-check/manifest.ts"
       ],
@@ -157421,7 +157508,7 @@
         "/library/x/browser-check"
       ],
       "kind": "boundary",
-      "evidence": "features/browser-check/manifest.ts:11 (? \"See whether a family filter blocks Cloudflare’s published test sites in this browser, on this network, and compare home Wi-Fi with mobile data.\"). Shows only if ADULT_FILTER_TEST_ENABLED (features/browser-check/logic/sites.ts) is switched on, which waits for Ben's decision; with it off this line never shows. Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx.",
+      "evidence": "features/browser-check/manifest.ts:11 (? \"See whether a family filter blocks Cloudflare’s published test sites in this browser, on this network, and compare home Wi-Fi with mobile data.\"). Shows only if ADULT_FILTER_TEST_ENABLED (features/browser-check/logic/sites.ts) is switched on, which waits for Ben's decision; with it off this line never shows. Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F122/F123). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool browser-check. Adult-held.",
       "owner": "KW-tools/browser-check",
       "status": "pending-ben",
@@ -157429,7 +157516,7 @@
     },
     {
       "id": "CLM-422-542",
-      "wording": "See whether a family filter blocks Cloudflare’s published malware test site in this browser, on this network, and compare home Wi-Fi with mobile data.",
+      "wording": "See whether Cloudflare’s published malware test site loads in this browser, on this network, and compare home Wi-Fi with mobile data.",
       "sources": [
         "features/browser-check/manifest.ts"
       ],
@@ -157437,7 +157524,7 @@
         "/library/x/browser-check"
       ],
       "kind": "boundary",
-      "evidence": "features/browser-check/manifest.ts:12 (: \"See whether a family filter blocks Cloudflare’s published malware test site in this browser, on this network, and compare home Wi-Fi with mobile data.\",). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx.",
+      "evidence": "features/browser-check/manifest.ts:12 (: \"See whether a family filter blocks Cloudflare’s published malware test site in this browser, on this network, and compare home Wi-Fi with mobile data.\",). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F122 also touches). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool browser-check. Adult-held.",
       "owner": "KW-tools/browser-check",
       "status": "pending-ben",
@@ -157541,7 +157628,7 @@
     },
     {
       "id": "CLM-422-549",
-      "wording": "This set-up check sees whether a family filter blocks Cloudflare’s published test sites in this browser, on the network you’re using now. It changes no settings.",
+      "wording": "This set-up check sees whether this browser can load Cloudflare’s published test sites on the network you’re using now. It can’t tell what stopped a load, and it changes no settings.",
       "sources": [
         "features/browser-check/ui/index.tsx"
       ],
@@ -157549,7 +157636,7 @@
         "/library/x/browser-check"
       ],
       "kind": "boundary",
-      "evidence": "features/browser-check/ui/index.tsx:114 (? <p>{\"This set-up check sees whether a family filter blocks Cloudflare’s published test sites in this browser, on the network you’re using now. It changes no settings.\"}</p>). Shows only if ADULT_FILTER_TEST_ENABLED (features/browser-check/logic/sites.ts) is switched on, which waits for Ben's decision; with it off this line never shows. Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx.",
+      "evidence": "features/browser-check/ui/index.tsx:114 (? <p>{\"This set-up check sees whether a family filter blocks Cloudflare’s published test sites in this browser, on the network you’re using now. It changes no settings.\"}</p>). Shows only if ADULT_FILTER_TEST_ENABLED (features/browser-check/logic/sites.ts) is switched on, which waits for Ben's decision; with it off this line never shows. Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F124/F125). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool browser-check. Adult-held.",
       "owner": "KW-tools/browser-check",
       "status": "pending-ben",
@@ -157557,7 +157644,7 @@
     },
     {
       "id": "CLM-422-550",
-      "wording": "This set-up check sees whether a family filter blocks Cloudflare’s published malware test site in this browser, on the network you’re using now. It changes no settings.",
+      "wording": "This set-up check sees whether this browser can load Cloudflare’s published malware test site on the network you’re using now. It can’t tell what stopped a load, and it changes no settings.",
       "sources": [
         "features/browser-check/ui/index.tsx"
       ],
@@ -157565,7 +157652,7 @@
         "/library/x/browser-check"
       ],
       "kind": "boundary",
-      "evidence": "features/browser-check/ui/index.tsx:115 (: <p>{\"This set-up check sees whether a family filter blocks Cloudflare’s published malware test site in this browser, on the network you’re using now. It changes no settings.\"}</p>}). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx.",
+      "evidence": "features/browser-check/ui/index.tsx:115 (: <p>{\"This set-up check sees whether a family filter blocks Cloudflare’s published malware test site in this browser, on the network you’re using now. It changes no settings.\"}</p>}). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F124 also touches). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool browser-check. Adult-held.",
       "owner": "KW-tools/browser-check",
       "status": "pending-ben",
@@ -157605,7 +157692,7 @@
     },
     {
       "id": "CLM-422-553",
-      "wording": "The images load in the background and are never shown. Like any website, Cloudflare and Wikimedia see your connection’s address. Nothing about your household is sent.",
+      "wording": "The images load in the background and are never shown. Like any website, each site this browser reaches sees your connection’s address. No household plan or saved answers are sent.",
       "sources": [
         "features/browser-check/ui/index.tsx"
       ],
@@ -157613,7 +157700,7 @@
         "/library/x/browser-check"
       ],
       "kind": "privacy",
-      "evidence": "features/browser-check/ui/index.tsx:119 (<p>{\"The images load in the background and are never shown. Like any website, Cloudflare and Wikimedia see your connection’s address. Nothing about your household is sent.\"}</p>). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx.",
+      "evidence": "features/browser-check/ui/index.tsx:119 (<p>{\"The images load in the background and are never shown. Like any website, Cloudflare and Wikimedia see your connection’s address. Nothing about your household is sent.\"}</p>). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F126/F127). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool browser-check. Adult-held.",
       "owner": "KW-tools/browser-check",
       "status": "pending-ben",
@@ -157717,7 +157804,7 @@
     },
     {
       "id": "CLM-422-560",
-      "wording": "This browser keeps your last 10 results (the filter and network you chose, the browser’s name, the time and what was seen) and the router steps you tick, until you clear them. They aren’t in your household backup and aren’t shared. Anyone who uses this browser profile can see them.",
+      "wording": "If browser storage is available, this browser keeps your last 10 results (the filter and network you chose, the browser’s name, the time and what was seen) and the router steps you tick. Clearing browser data or closing a private window can remove them. They aren’t in your household backup and aren’t shared. Anyone who uses this browser profile can see them.",
       "sources": [
         "features/browser-check/ui/index.tsx"
       ],
@@ -157725,7 +157812,7 @@
         "/library/x/browser-check"
       ],
       "kind": "privacy",
-      "evidence": "features/browser-check/ui/index.tsx:158 (<p>{\"This browser keeps your last 10 results (the network you chose, the browser’s name, the time and what was seen) and the router steps you tick, until you clear them. They aren’t in your household ). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx. Fresh reader fixes, 28 Dec 2026 (tools group 2b). Now names the saved filter choice (SavedRun.expectation).",
+      "evidence": "features/browser-check/ui/index.tsx:158 (<p>{\"This browser keeps your last 10 results (the network you chose, the browser’s name, the time and what was seen) and the router steps you tick, until you clear them. They aren’t in your household ). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx. Fresh reader fixes, 28 Dec 2026 (tools group 2b). Now names the saved filter choice (SavedRun.expectation). Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F126/F127). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool browser-check. Adult-held.",
       "owner": "KW-tools/browser-check",
       "status": "pending-ben",
@@ -157781,7 +157868,7 @@
     },
     {
       "id": "CLM-422-564",
-      "wording": "Block observed in this browser on this network",
+      "wording": "Possible block in this browser on this network",
       "sources": [
         "features/browser-check/ui/copy.ts"
       ],
@@ -157789,7 +157876,7 @@
         "/library/x/browser-check"
       ],
       "kind": "boundary",
-      "evidence": "features/browser-check/ui/copy.ts:9 (\"block-observed\": \"Block observed in this browser on this network\",). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx.",
+      "evidence": "features/browser-check/ui/copy.ts:9 (\"block-observed\": \"Block observed in this browser on this network\",). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F124/F125). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool browser-check. Adult-held.",
       "owner": "KW-tools/browser-check",
       "status": "pending-ben",
@@ -157877,7 +157964,7 @@
     },
     {
       "id": "CLM-422-570",
-      "wording": "The load failed slowly. A filter’s block usually fails at once, so this could be an ordinary network problem.",
+      "wording": "The load failed slowly, so this could be an ordinary network problem.",
       "sources": [
         "features/browser-check/ui/copy.ts"
       ],
@@ -157885,7 +157972,7 @@
         "/library/x/browser-check"
       ],
       "kind": "boundary",
-      "evidence": "features/browser-check/ui/copy.ts:24 (\"slow-failure\": \"The load failed slowly. A filter’s block usually fails at once, so this could be an ordinary network problem.\",). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx.",
+      "evidence": "features/browser-check/ui/copy.ts:24 (\"slow-failure\": \"The load failed slowly. A filter’s block usually fails at once, so this could be an ordinary network problem.\",). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F124/F125). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool browser-check. Adult-held.",
       "owner": "KW-tools/browser-check",
       "status": "pending-ben",
@@ -157957,9 +158044,9 @@
     },
     {
       "id": "CLM-422-575",
-      "wording": "This browser can reach it, which often means a second DNS address that doesn’t filter",
+      "wording": "One possible cause is a second DNS address that doesn’t filter, so check every DNS address that is set",
       "fixedParts": [
-        "… : loaded on one try and failed on the other. This browser can reach it, which often means a second DNS address that doesn’t filter."
+        "… : loaded on one try and failed on the other, so the results don’t agree. One possible cause is a second DNS address that doesn’t filter, so check every DNS address that is set."
       ],
       "sources": [
         "features/browser-check/ui/copy.ts"
@@ -157968,7 +158055,7 @@
         "/library/x/browser-check"
       ],
       "kind": "boundary",
-      "evidence": "features/browser-check/ui/copy.ts:34 (return `${siteNames[category]}: loaded on one try and failed on the other. This browser can reach it, which often means a second DNS address that doesn’t filter.`;). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx.",
+      "evidence": "features/browser-check/ui/copy.ts:34 (return `${siteNames[category]}: loaded on one try and failed on the other. This browser can reach it, which often means a second DNS address that doesn’t filter.`;). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F124/F125). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool browser-check. Adult-held.",
       "owner": "KW-tools/browser-check",
       "status": "pending-ben",
@@ -157997,7 +158084,7 @@
       "id": "CLM-422-577",
       "wording": "The image failed at once in this browser, while KeepWise’s image and an image from another site loaded, and KeepWise’s server could reach the test site",
       "fixedParts": [
-        "… : block observed. The image failed at once in this browser, while KeepWise’s image and an image from another site loaded, and KeepWise’s server could reach the test site."
+        "… : possible block. The image failed at once in this browser, while KeepWise’s image and an image from another site loaded, and KeepWise’s server could reach the test site."
       ],
       "sources": [
         "features/browser-check/ui/copy.ts"
@@ -158006,7 +158093,7 @@
         "/library/x/browser-check"
       ],
       "kind": "boundary",
-      "evidence": "features/browser-check/ui/copy.ts:38 (return `${siteNames[category]}: block observed. The image failed at once in this browser, while KeepWise’s image and an image from another site loaded, and KeepWise’s server could reach the test site.). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx.",
+      "evidence": "features/browser-check/ui/copy.ts:38 (return `${siteNames[category]}: block observed. The image failed at once in this browser, while KeepWise’s image and an image from another site loaded, and KeepWise’s server could reach the test site.). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F124 also touches). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool browser-check. Adult-held.",
       "owner": "KW-tools/browser-check",
       "status": "pending-ben",
@@ -158014,9 +158101,9 @@
     },
     {
       "id": "CLM-422-578",
-      "wording": "Blocked in this browser on this network",
+      "wording": "Possible block in this browser on this network",
       "fixedParts": [
-        "Blocked in this browser on this network: … ."
+        "Possible block in this browser on this network: … ."
       ],
       "sources": [
         "features/browser-check/ui/copy.ts"
@@ -158025,7 +158112,7 @@
         "/library/x/browser-check"
       ],
       "kind": "boundary",
-      "evidence": "features/browser-check/ui/copy.ts:64 (`Blocked in this browser on this network: ${listed(blocked)}.`,). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx.",
+      "evidence": "features/browser-check/ui/copy.ts:64 (`Blocked in this browser on this network: ${listed(blocked)}.`,). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F124 also touches). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool browser-check. Adult-held.",
       "owner": "KW-tools/browser-check",
       "status": "pending-ben",
@@ -158033,9 +158120,9 @@
     },
     {
       "id": "CLM-422-579",
-      "wording": "loaded, so it isn’t blocked here",
+      "wording": "loaded at least once here",
       "fixedParts": [
-        "… loaded, so it isn’t blocked here… ."
+        "… loaded at least once here… ."
       ],
       "sources": [
         "features/browser-check/ui/copy.ts"
@@ -158044,7 +158131,7 @@
         "/library/x/browser-check"
       ],
       "kind": "boundary",
-      "evidence": "features/browser-check/ui/copy.ts:65 (...reached.map((name) => `${name} loaded, so it isn’t blocked here${decision.expectation === \"cloudflare-security\" && name === siteNames.adult ? \" (a malware-only filter isn’t meant to block it)\" : \"\"). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx.",
+      "evidence": "features/browser-check/ui/copy.ts:65 (...reached.map((name) => `${name} loaded, so it isn’t blocked here${decision.expectation === \"cloudflare-security\" && name === siteNames.adult ? \" (a malware and phishing filter isn’t meant to block it)\" : \"\"). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F124/F125). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool browser-check. Adult-held.",
       "owner": "KW-tools/browser-check",
       "status": "pending-ben",
@@ -158052,7 +158139,7 @@
     },
     {
       "id": "CLM-422-580",
-      "wording": "(a malware-only filter isn’t meant to block it)",
+      "wording": "(a malware and phishing filter isn’t meant to block it)",
       "sources": [
         "features/browser-check/ui/copy.ts"
       ],
@@ -158060,7 +158147,7 @@
         "/library/x/browser-check"
       ],
       "kind": "boundary",
-      "evidence": "features/browser-check/ui/copy.ts:65 (...reached.map((name) => `${name} loaded, so it isn’t blocked here${decision.expectation === \"cloudflare-security\" && name === siteNames.adult ? \" (a malware-only filter isn’t meant to block it)\" : \"\"). Shows only if ADULT_FILTER_TEST_ENABLED (features/browser-check/logic/sites.ts) is switched on, which waits for Ben's decision; with it off this line never shows. Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx.",
+      "evidence": "features/browser-check/ui/copy.ts:65 (...reached.map((name) => `${name} loaded, so it isn’t blocked here${decision.expectation === \"cloudflare-security\" && name === siteNames.adult ? \" (a malware and phishing filter isn’t meant to block it)\" : \"\"). Shows only if ADULT_FILTER_TEST_ENABLED (features/browser-check/logic/sites.ts) is switched on, which waits for Ben's decision; with it off this line never shows. Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx. Reworded 29 Dec 2026 to match CLM-422-617: 1.1.1.2 blocks malware and phishing, not malware only.",
       "scope": "Member tool browser-check. Adult-held.",
       "owner": "KW-tools/browser-check",
       "status": "pending-ben",
@@ -158068,7 +158155,7 @@
     },
     {
       "id": "CLM-422-581",
-      "wording": "To see where the filter sits, run the check again on the other network (home network check, below).",
+      "wording": "For clues about where the filter sits, run the check again on the other network (home network check, below).",
       "sources": [
         "features/browser-check/ui/copy.ts"
       ],
@@ -158076,7 +158163,7 @@
         "/library/x/browser-check"
       ],
       "kind": "boundary",
-      "evidence": "features/browser-check/ui/copy.ts:67 (\"To see where the filter sits, run the check again on the other network (home network check, below).\",). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx.",
+      "evidence": "features/browser-check/ui/copy.ts:67 (\"To see where the filter sits, run the check again on the other network (home network check, below).\",). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F124/F125). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool browser-check. Adult-held.",
       "owner": "KW-tools/browser-check",
       "status": "pending-ben",
@@ -158100,9 +158187,9 @@
     },
     {
       "id": "CLM-422-583",
-      "wording": "Check the filter addresses are",
+      "wording": "If you typed in IPv4 DNS addresses, check they are",
       "fixedParts": [
-        "Check the filter addresses are … ."
+        "If you typed in IPv4 DNS addresses, check they are … ."
       ],
       "sources": [
         "features/browser-check/ui/copy.ts"
@@ -158111,7 +158198,7 @@
         "/library/x/browser-check"
       ],
       "kind": "boundary",
-      "evidence": "features/browser-check/ui/copy.ts:74 (...(addresses ? [`Check the filter addresses are ${addresses}.`] : []),). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx.",
+      "evidence": "features/browser-check/ui/copy.ts:74 (...(addresses ? [`Check the filter addresses are ${addresses}.`] : []),). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F124/F125). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool browser-check. Adult-held.",
       "owner": "KW-tools/browser-check",
       "status": "pending-ben",
@@ -158263,9 +158350,9 @@
     },
     {
       "id": "CLM-422-593",
-      "wording": "Cloudflare’s malware and adult-content test sites, loaded by",
+      "wording": "Cloudflare’s malware and adult-content test sites, checked by",
       "fixedParts": [
-        "Cloudflare’s malware and adult-content test sites, loaded by … on … , … . Filter you said you set up: … ."
+        "Cloudflare’s malware and adult-content test sites, checked by … on … , … . Filter you said you set up: … ."
       ],
       "sources": [
         "features/browser-check/ui/copy.ts"
@@ -158274,7 +158361,7 @@
         "/library/x/browser-check"
       ],
       "kind": "boundary",
-      "evidence": "features/browser-check/ui/copy.ts:115 (? `Cloudflare’s malware and adult-content test sites, loaded by ${browser} on ${networkPhrase[network]}, ${dated(at)}. Filter you said you set up: ${filter}.`). Shows only if ADULT_FILTER_TEST_ENABLED (features/browser-check/logic/sites.ts) is switched on, which waits for Ben's decision; with it off this line never shows. Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx.",
+      "evidence": "features/browser-check/ui/copy.ts:115 (? `Cloudflare’s malware and adult-content test sites, loaded by ${browser} on ${networkPhrase[network]}, ${dated(at)}. Filter you said you set up: ${filter}.`). Shows only if ADULT_FILTER_TEST_ENABLED (features/browser-check/logic/sites.ts) is switched on, which waits for Ben's decision; with it off this line never shows. Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F124/F125). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool browser-check. Adult-held.",
       "owner": "KW-tools/browser-check",
       "status": "pending-ben",
@@ -158282,9 +158369,9 @@
     },
     {
       "id": "CLM-422-594",
-      "wording": "Cloudflare’s malware test site, loaded by",
+      "wording": "Cloudflare’s malware test site, checked by",
       "fixedParts": [
-        "Cloudflare’s malware test site, loaded by … on … , … . Filter you said you set up: … ."
+        "Cloudflare’s malware test site, checked by … on … , … . Filter you said you set up: … ."
       ],
       "sources": [
         "features/browser-check/ui/copy.ts"
@@ -158293,7 +158380,7 @@
         "/library/x/browser-check"
       ],
       "kind": "boundary",
-      "evidence": "features/browser-check/ui/copy.ts:116 (: `Cloudflare’s malware test site, loaded by ${browser} on ${networkPhrase[network]}, ${dated(at)}. Filter you said you set up: ${filter}.`;). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx.",
+      "evidence": "features/browser-check/ui/copy.ts:116 (: `Cloudflare’s malware test site, loaded by ${browser} on ${networkPhrase[network]}, ${dated(at)}. Filter you said you set up: ${filter}.`;). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F124 also touches). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool browser-check. Adult-held.",
       "owner": "KW-tools/browser-check",
       "status": "pending-ben",
@@ -158317,7 +158404,7 @@
     },
     {
       "id": "CLM-422-596",
-      "wording": "The block is probably set on this device or in this browser, or both networks may filter. Other browsers and apps on this device weren’t checked.",
+      "wording": "The block may be set on this device or in this browser, or both networks may filter. Other browsers and apps on this device weren’t checked.",
       "sources": [
         "features/browser-check/ui/copy.ts"
       ],
@@ -158325,7 +158412,7 @@
         "/library/x/browser-check"
       ],
       "kind": "boundary",
-      "evidence": "features/browser-check/ui/copy.ts:135 (body: \"The block is probably set on this device or in this browser, or both networks may filter. Other browsers and apps on this device weren’t checked.\",). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx.",
+      "evidence": "features/browser-check/ui/copy.ts:135 (body: \"The block is probably set on this device or in this browser, or both networks may filter. Other browsers and apps on this device weren’t checked.\",). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F124 also touches). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool browser-check. Adult-held.",
       "owner": "KW-tools/browser-check",
       "status": "pending-ben",
@@ -158333,7 +158420,7 @@
     },
     {
       "id": "CLM-422-597",
-      "wording": "Your router or broadband is probably doing the filtering. On mobile data, this browser reached it. To filter on mobile data as well, set up a filter on this device (see “Set the filter up”).",
+      "wording": "Your router or broadband may be doing the filtering. On mobile data, this browser reached it. To filter on mobile data as well, set up a filter on this device (see “Set the filter up”).",
       "sources": [
         "features/browser-check/ui/copy.ts"
       ],
@@ -158341,7 +158428,7 @@
         "/library/x/browser-check"
       ],
       "kind": "boundary",
-      "evidence": "features/browser-check/ui/copy.ts:139 (body: \"Your router or broadband is probably doing the filtering. On mobile data, this browser reached it. To filter on mobile data as well, set up a filter on this device (see “Set the filter up”).\",). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx.",
+      "evidence": "features/browser-check/ui/copy.ts:139 (body: \"Your router or broadband is probably doing the filtering. On mobile data, this browser reached it. To filter on mobile data as well, set up a filter on this device (see “Set the filter up”).\",). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F124 also touches). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool browser-check. Adult-held.",
       "owner": "KW-tools/browser-check",
       "status": "pending-ben",
@@ -158349,7 +158436,7 @@
     },
     {
       "id": "CLM-422-598",
-      "wording": "Your mobile network, or a setting that only applies to mobile data, is probably doing it. On home Wi-Fi, this browser reached it.",
+      "wording": "Your mobile network, or a setting that only applies to mobile data, may be doing it. On home Wi-Fi, this browser reached it.",
       "sources": [
         "features/browser-check/ui/copy.ts"
       ],
@@ -158357,7 +158444,7 @@
         "/library/x/browser-check"
       ],
       "kind": "boundary",
-      "evidence": "features/browser-check/ui/copy.ts:143 (body: \"Your mobile network, or a setting that only applies to mobile data, is probably doing it. On home Wi-Fi, this browser reached it.\",). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx.",
+      "evidence": "features/browser-check/ui/copy.ts:143 (body: \"Your mobile network, or a setting that only applies to mobile data, is probably doing it. On home Wi-Fi, this browser reached it.\",). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F124 also touches). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool browser-check. Adult-held.",
       "owner": "KW-tools/browser-check",
       "status": "pending-ben",
@@ -158454,7 +158541,7 @@
     },
     {
       "id": "CLM-422-604",
-      "wording": "Write down the DNS addresses your router uses now and keep them somewhere private, so you can put them back.",
+      "wording": "Before you change anything, note whether your router’s DNS is set to automatic or to typed-in addresses, and write down any addresses. Keep this somewhere private, so you can put it back the same way.",
       "sources": [
         "features/browser-check/ui/setup-steps.ts"
       ],
@@ -158462,7 +158549,7 @@
         "/library/x/browser-check"
       ],
       "kind": "boundary",
-      "evidence": "features/browser-check/ui/setup-steps.ts:5 (text: \"Write down the DNS addresses your router uses now and keep them somewhere private, so you can put them back.\",). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx.",
+      "evidence": "features/browser-check/ui/setup-steps.ts:5 (text: \"Write down the DNS addresses your router uses now and keep them somewhere private, so you can put them back.\",). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F126/F127). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool browser-check. Adult-held.",
       "owner": "KW-tools/browser-check",
       "status": "pending-ben",
@@ -158502,7 +158589,7 @@
     },
     {
       "id": "CLM-422-607",
-      "wording": "Enter 1.1.1.3 and 1.0.0.3 for malware and adult content, or 1.1.1.2 and 1.0.0.2 for malware only. If there’s an IPv6 DNS setting, enter 2606:4700:4700::1113 and 2606:4700:4700::1003 (or ::1112 and ::1002 for malware only).",
+      "wording": "Enter 1.1.1.3 and 1.0.0.3 for malware and adult content, or 1.1.1.2 and 1.0.0.2 for malware without adult content. If there’s an IPv6 DNS setting, enter 2606:4700:4700::1113 and 2606:4700:4700::1003 (or 2606:4700:4700::1112 and 2606:4700:4700::1002 for malware without adult content).",
       "sources": [
         "features/browser-check/ui/setup-steps.ts"
       ],
@@ -158510,7 +158597,7 @@
         "/library/x/browser-check"
       ],
       "kind": "boundary",
-      "evidence": "features/browser-check/ui/setup-steps.ts:17 (text: \"Enter 1.1.1.3 and 1.0.0.3 for malware and adult content, or 1.1.1.2 and 1.0.0.2 for malware only. If there’s an IPv6 DNS setting, enter 2606:4700:4700::1113 and 2606:4700:4700::1003 (or ::1112 ). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx.",
+      "evidence": "features/browser-check/ui/setup-steps.ts:17 (text: \"Enter 1.1.1.3 and 1.0.0.3 for malware and adult content, or 1.1.1.2 and 1.0.0.2 for malware only. If there’s an IPv6 DNS setting, enter 2606:4700:4700::1113 and 2606:4700:4700::1003 (or ::1112 ). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F126/F127). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool browser-check. Adult-held.",
       "owner": "KW-tools/browser-check",
       "status": "pending-ben",
@@ -158550,7 +158637,7 @@
     },
     {
       "id": "CLM-422-610",
-      "wording": "To undo, put back the addresses you wrote down in the first step and save the settings.",
+      "wording": "To undo, set DNS back to automatic, or put back the addresses you wrote down in the first step, and save the settings.",
       "sources": [
         "features/browser-check/ui/setup-steps.ts"
       ],
@@ -158558,7 +158645,7 @@
         "/library/x/browser-check"
       ],
       "kind": "boundary",
-      "evidence": "features/browser-check/ui/setup-steps.ts:31 (export const ROUTER_UNDO = \"To undo, put back the addresses you wrote down in the first step and save the settings.\";). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx.",
+      "evidence": "features/browser-check/ui/setup-steps.ts:31 (export const ROUTER_UNDO = \"To undo, put back the addresses you wrote down in the first step and save the settings.\";). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F126 also touches). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool browser-check. Adult-held.",
       "owner": "KW-tools/browser-check",
       "status": "pending-ben",
@@ -158566,7 +158653,7 @@
     },
     {
       "id": "CLM-422-611",
-      "wording": "On Android 9 or later, in Settings, find Private DNS (often under Network & internet or Connections), choose the provider hostname option and enter family.cloudflare-dns.com (or security.cloudflare-dns.com for malware only). The menu names vary by phone. It applies on Wi-Fi and mobile data, for apps that use the phone’s own DNS.",
+      "wording": "On Android 9 or later, in Settings, find Private DNS (often under Network & internet or Connections), choose the provider hostname option and enter family.cloudflare-dns.com (or security.cloudflare-dns.com for malware without adult content), then tap Save. The menu names vary by phone. It applies on Wi-Fi and mobile data, for apps that use the phone’s own DNS.",
       "sources": [
         "features/browser-check/ui/setup-steps.ts"
       ],
@@ -158574,7 +158661,7 @@
         "/library/x/browser-check"
       ],
       "kind": "boundary",
-      "evidence": "features/browser-check/ui/setup-steps.ts:38 (text: \"On Android 9 or later, in Settings, find Private DNS (often under Network & internet or Connections), choose the provider hostname option and enter family.cloudflare-dns.com (or security.cloudf). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx.",
+      "evidence": "features/browser-check/ui/setup-steps.ts:38 (text: \"On Android 9 or later, in Settings, find Private DNS (often under Network & internet or Connections), choose the provider hostname option and enter family.cloudflare-dns.com (or security.cloudf). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F127). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool browser-check. Adult-held.",
       "owner": "KW-tools/browser-check",
       "status": "pending-ben",
@@ -158582,7 +158669,7 @@
     },
     {
       "id": "CLM-422-612",
-      "wording": "In Cloudflare’s 1.1.1.1: Faster Internet app, tap the menu button, then Advanced and Connection options, and under DNS settings choose 1.1.1.1 for Families. Typing DNS addresses into Wi-Fi settings only covers the Wi-Fi network you’re connected to, not mobile data.",
+      "wording": "Install Cloudflare’s 1.1.1.1: Faster Internet app, install its VPN profile and turn it on so it shows Connected. Then tap the menu button, then Advanced and Connection options, and under DNS settings, then 1.1.1.1 for Families, choose the filter you want. Check the app still shows Connected. Typing DNS addresses into Wi-Fi settings only covers the Wi-Fi network you’re connected to, not mobile data.",
       "sources": [
         "features/browser-check/ui/setup-steps.ts"
       ],
@@ -158590,7 +158677,7 @@
         "/library/x/browser-check"
       ],
       "kind": "boundary",
-      "evidence": "features/browser-check/ui/setup-steps.ts:44 (text: \"In Cloudflare’s 1.1.1.1: Faster Internet app, tap the menu button, then Advanced and Connection options, and under DNS settings choose 1.1.1.1 for Families. Typing DNS addresses into Wi-Fi sett). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx.",
+      "evidence": "features/browser-check/ui/setup-steps.ts:44 (text: \"In Cloudflare’s 1.1.1.1: Faster Internet app, tap the menu button, then Advanced and Connection options, and under DNS settings choose 1.1.1.1 for Families. Typing DNS addresses into Wi-Fi sett). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F126/F127). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool browser-check. Adult-held.",
       "owner": "KW-tools/browser-check",
       "status": "pending-ben",
@@ -158662,7 +158749,7 @@
     },
     {
       "id": "CLM-422-617",
-      "wording": "Cloudflare 1.1.1.1 for Families: malware only (1.1.1.2)",
+      "wording": "Cloudflare 1.1.1.1 for Families: malware and phishing (1.1.1.2)",
       "sources": [
         "features/browser-check/logic/sites.ts"
       ],
@@ -158670,7 +158757,7 @@
         "/library/x/browser-check"
       ],
       "kind": "boundary",
-      "evidence": "features/browser-check/logic/sites.ts:62 (label: \"Cloudflare 1.1.1.1 for Families: malware only (1.1.1.2)\",). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx.",
+      "evidence": "features/browser-check/logic/sites.ts:62 (label: \"Cloudflare 1.1.1.1 for Families: malware only (1.1.1.2)\",). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F122/F123). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool browser-check. Adult-held.",
       "owner": "KW-tools/browser-check",
       "status": "pending-ben",
@@ -158892,7 +158979,7 @@
     },
     {
       "id": "CLM-422-631",
-      "wording": "The listed month has passed. After the last update, Google says the device shows a “Final software update” notice and stops getting ChromeOS and browser updates, including security fixes. Make a backup plan and think about replacing it or keeping it to offline, non-sensitive tasks.",
+      "wording": "The listed month has passed. After the last update, Google says the device stops getting ChromeOS and browser updates, including security fixes, and it may show a “Final software update” notice. Make a backup plan and think about replacing it or keeping it to offline, non-sensitive tasks.",
       "sources": [
         "features/compatibility-planner/ui/planner.tsx"
       ],
@@ -158900,7 +158987,7 @@
         "/library/x/compatibility-planner"
       ],
       "kind": "boundary",
-      "evidence": "features/compatibility-planner/ui/planner.tsx:46 ({schedule.state === \"passed\" && <p>{\"The listed month has passed. After the last update, Google says the device shows a “Final software update” notice and stops getting ChromeOS and browser updates, i). Sources reread 28 Dec 2026: content/sources/compatibility-planner/*.json (Google automatic-update table, update schedule, extended updates, Family Link on Chromebook; Cloudflare router and resolver). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/ult/t12/compatibility-planner.test.ts.",
+      "evidence": "features/compatibility-planner/ui/planner.tsx:46 ({schedule.state === \"passed\" && <p>{\"The listed month has passed. After the last update, Google says the device shows a “Final software update” notice and stops getting ChromeOS and browser updates, i). Sources reread 28 Dec 2026: content/sources/compatibility-planner/*.json (Google automatic-update table, update schedule, extended updates, Family Link on Chromebook; Cloudflare router and resolver). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/ult/t12/compatibility-planner.test.ts. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F084). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool compatibility-planner. Adult-held.",
       "owner": "KW-tools/compatibility-planner",
       "status": "pending-ben",
@@ -159282,7 +159369,7 @@
     },
     {
       "id": "CLM-422-655",
-      "wording": "Select exact model codes. Changing a model clears its version and account answers.",
+      "wording": "Select exact model codes. Changing a model clears its operating system, account, network and DNS answers.",
       "sources": [
         "features/compatibility-planner/ui/planner.tsx"
       ],
@@ -159290,7 +159377,7 @@
         "/library/x/compatibility-planner"
       ],
       "kind": "boundary",
-      "evidence": "features/compatibility-planner/ui/planner.tsx:193 (<p>Select exact model codes. Changing a model clears its version and account answers.</p>). Sources reread 28 Dec 2026: content/sources/compatibility-planner/*.json (Google automatic-update table, update schedule, extended updates, Family Link on Chromebook; Cloudflare router and resolver). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/ult/t12/compatibility-planner.test.ts.",
+      "evidence": "features/compatibility-planner/ui/planner.tsx:193 (<p>Select exact model codes. Changing a model clears its operating system, account, network and DNS answers.</p>). Sources reread 28 Dec 2026: content/sources/compatibility-planner/*.json (Google automatic-update table, update schedule, extended updates, Family Link on Chromebook; Cloudflare router and resolver). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/ult/t12/compatibility-planner.test.ts.",
       "scope": "Member tool compatibility-planner. Adult-held.",
       "owner": "KW-tools/compatibility-planner",
       "status": "pending-ben",
@@ -159864,7 +159951,7 @@
     },
     {
       "id": "CLM-422-691",
-      "wording": "After a death, the estate is dealt with as the will or the law sets out, and probate may be needed. This pack has no part in that. The drill is paused.",
+      "wording": "After a death, the estate is dealt with as the will or the law sets out, and probate or, in Scotland, confirmation may be needed. This pack has no part in that. The drill is paused.",
       "sources": [
         "features/continuity-pack/pack.ts"
       ],
@@ -159872,7 +159959,7 @@
         "/library/x/continuity-pack"
       ],
       "kind": "boundary",
-      "evidence": "features/continuity-pack/pack.ts:63 (if (scenario === \"death\") return \"After a death, the estate is dealt with as the will or the law sets out, and probate may be needed. This pack has no part in that. The drill is paused.\";). Shows only if DEATH_AND_INCAPACITY_SCENARIOS_ENABLED (features/continuity-pack/pack.ts) is switched on, which waits for Ben's decision; with it off this line never shows. Source read 28 Dec 2026: content/sources/continuity-pack/continuity-govuk-lasting-power-of-attorney.json (GOV.UK). The cards and drill are fictional. Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/ult/h13/continuity.test.tsx.",
+      "evidence": "features/continuity-pack/pack.ts:63 (if (scenario === \"death\") return \"After a death, the estate is dealt with as the will or the law sets out, and probate may be needed. This pack has no part in that. The drill is paused.\";). Shows only if DEATH_AND_INCAPACITY_SCENARIOS_ENABLED (features/continuity-pack/pack.ts) is switched on, which waits for Ben's decision; with it off this line never shows. Source read 28 Dec 2026: content/sources/continuity-pack/continuity-govuk-lasting-power-of-attorney.json (GOV.UK). The cards and drill are fictional. Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/ult/h13/continuity.test.tsx. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F085). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool continuity-pack. Adult-held.",
       "owner": "KW-tools/continuity-pack",
       "status": "pending-ben",
@@ -159995,9 +160082,9 @@
     },
     {
       "id": "CLM-422-699",
-      "wording": "Nothing here is saved: your choices clear when you leave the page",
+      "wording": "KeepWise does not save your choices. Your browser may restore them if you go back",
       "fixedParts": [
-        "Use the cards with the Caregiver and Two-Home Sheet or try the caregiver conversation. Nothing here is saved: your choices clear when you leave the page."
+        "Use the cards with the Caregiver and Two-Home Sheet or try the caregiver conversation. KeepWise does not save your choices. Your browser may restore them if you go back."
       ],
       "sources": [
         "features/continuity-pack/ui/index.tsx"
@@ -160006,7 +160093,7 @@
         "/library/x/continuity-pack"
       ],
       "kind": "privacy",
-      "evidence": "features/continuity-pack/ui/index.tsx:33 (<p>Use the cards with the <Link prefetch={false} href=\"/library/tools/caregiver-sheet\">Caregiver and Two-Home Sheet</Link> or try the{\" \"}). Source read 28 Dec 2026: content/sources/continuity-pack/continuity-govuk-lasting-power-of-attorney.json (GOV.UK). The cards and drill are fictional. Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/ult/h13/continuity.test.tsx.",
+      "evidence": "features/continuity-pack/ui/index.tsx:33 (<p>Use the cards with the <Link prefetch={false} href=\"/library/tools/caregiver-sheet\">Caregiver and Two-Home Sheet</Link> or try the{\" \"}). Source read 28 Dec 2026: content/sources/continuity-pack/continuity-govuk-lasting-power-of-attorney.json (GOV.UK). The cards and drill are fictional. Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/ult/h13/continuity.test.tsx. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F086). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool continuity-pack. Adult-held.",
       "owner": "KW-tools/continuity-pack",
       "status": "pending-ben",
@@ -160250,7 +160337,7 @@
     },
     {
       "id": "CLM-422-712",
-      "wording": "Samsung Internet",
+      "wording": "Samsung Browser (formerly Samsung Internet)",
       "fixedParts": [
         "another browser"
       ],
@@ -160261,7 +160348,7 @@
         "/library/x/browser-check"
       ],
       "kind": "boundary",
-      "evidence": "features/browser-check/logic/history.ts:24 (const BROWSERS = [\"Safari\", \"Chrome\", \"Firefox\", \"Edge\", \"Samsung Internet\", \"Opera\", \"another browser\"] as const;). Labels and short phrases from this file, each shown where its code puts it. Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx.",
+      "evidence": "features/browser-check/logic/history.ts:24 (const BROWSERS = [\"Safari\", \"Chrome\", \"Firefox\", \"Edge\", \"Samsung Internet\", \"Opera\", \"another browser\"] as const;). Labels and short phrases from this file, each shown where its code puts it. Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F122/F123). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool browser-check. Adult-held.",
       "owner": "KW-tools/browser-check",
       "status": "pending-ben",
@@ -160825,7 +160912,7 @@
     },
     {
       "id": "CLM-422-735",
-      "wording": "The text pack couldn’t be saved. Nothing was changed. Try again.",
+      "wording": "The text pack couldn’t be saved. An empty or incomplete file may have been created. Keep any earlier copy.",
       "sources": [
         "features/offline-household-pack/ui/pack-builder.tsx"
       ],
@@ -160866,7 +160953,7 @@
     },
     {
       "id": "CLM-422-737",
-      "wording": "A text file works offline. It keeps the versions and dates shown, along with links to current corrections and local sources.",
+      "wording": "A text file works offline. It includes each card’s version, its check dates, a source link and a corrections link.",
       "sources": [
         "features/offline-household-pack/ui/pack-builder.tsx"
       ],
@@ -160874,7 +160961,7 @@
         "/library/x/offline-household-pack"
       ],
       "kind": "boundary",
-      "evidence": "features/offline-household-pack (pack.ts buildPack, public-items.ts publicItems, ui/pack-builder.tsx). The page lists public help cards from an explicit allowlist; each card is made only of shared-words.md lines (lib/safety/tool-lines.ts). The text file is built in the browser and saved only when the adult chooses Save text pack (lib/files/output.ts saveFile); nothing is stored or sent. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/h10/accessibility.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "evidence": "features/offline-household-pack (pack.ts buildPack, public-items.ts publicItems, ui/pack-builder.tsx). The page lists public help cards from an explicit allowlist; each card is made only of shared-words.md lines (lib/safety/tool-lines.ts). The text file is built in the browser and saved only when the adult chooses Save text pack (lib/files/output.ts saveFile); nothing is stored or sent. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/h10/accessibility.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F095). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool offline-household-pack (dark, draft). Adult-held.",
       "owner": "KW-tools/offline-household-pack",
       "status": "pending-ben",
@@ -160953,7 +161040,7 @@
     },
     {
       "id": "CLM-422-742",
-      "wording": "This copy keeps the wording it had on the date shown and won't change. When you're online again, open each corrections link to see whether anything has changed since.",
+      "wording": "This copy keeps the wording it had on the date shown and won't change. If someone may check your browser or accounts, use a device they can't check to open the corrections links when you're online again.",
       "sources": [
         "features/offline-household-pack/pack.ts"
       ],
@@ -162200,7 +162287,7 @@
     },
     {
       "id": "CLM-422-811",
-      "wording": "The text file is ready in your browser’s downloads.",
+      "wording": "Download started. Check your downloads.",
       "sources": [
         "features/offline-household-pack/ui/pack-builder.tsx"
       ],
@@ -162208,12 +162295,12 @@
         "/library/x/offline-household-pack"
       ],
       "kind": "boundary",
-      "evidence": "features/offline-household-pack/ui/pack-builder.tsx download(): the status line follows saveFile's real outcome (lib/files/output.ts): started is a browser download, so the file is in its downloads; saved is the app's own save (CLM-422-734); shared is the app's share sheet; cancelled or busy shows nothing; anything else is the failure line. Tests: tests/ult/tools-g3/g3-tools.test.tsx. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "evidence": "features/offline-household-pack/ui/pack-builder.tsx download(): the status line follows saveFile's real outcome (lib/files/output.ts): started is a browser download, so the file is in its downloads; saved is the app's own save (CLM-422-734); shared is the app's share sheet; cancelled or busy shows nothing; anything else is the failure line. Tests: tests/ult/tools-g3/g3-tools.test.tsx. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F095). Checked 29 Dec 2026 against the banned-words list.",
       "scope": "Member tool offline-household-pack (dark, draft). Adult-held.",
       "owner": "KW-tools/offline-household-pack",
       "status": "pending-ben",
       "fixedParts": [
-        "The text pack was shared."
+        "Sharing opened. Check that the pack was sent."
       ],
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
@@ -162598,7 +162685,8 @@
     },
     {
       "id": "CLM-422-960",
-      "wording": "Use a different phone line if you can. If you call your bank on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
+      "wording": "Use a different phone line if you can. If you call your bank, a relative or any non-emergency number on the landline they rang, first ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Or wait at least 10 to 15 minutes after hanging up, because the scammer may still be connected. Never wait to call 999.",
+      "fixedParts": ["Check the line first."],
       "sources": [
         "components/household/RelativeView.tsx"
       ],
@@ -162698,7 +162786,7 @@
     },
     {
       "id": "CLM-422-964",
-      "wording": "Use a different phone line if you can. If you call your bank on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
+      "wording": "Use a different phone line if you can. If you call your bank, a relative or any non-emergency number on the landline they rang, first ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Or wait at least 10 to 15 minutes after hanging up, because the scammer may still be connected. Never wait to call 999.",
       "sources": [
         "lib/free-tools/code-word-fixes.ts"
       ],
@@ -162734,9 +162822,9 @@
     },
     {
       "id": "CLM-422-968",
-      "wording": "Use a different phone line if you can. If you call your bank on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
+      "wording": "Use a different phone line if you can. If you call your bank, a relative or any non-emergency number on the landline they rang, first ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Or wait at least 10 to 15 minutes after hanging up, because the scammer may still be connected. Never wait to call 999.",
       "sources": [
-        "components/free-tools/CodeWordBuilder.tsx"
+        "lib/free-tools/code-word-fixes.ts"
       ],
       "surfaces": [
         "/code-word"
@@ -162830,7 +162918,7 @@
     },
     {
       "id": "CLM-422-984",
-      "wording": "If you turn them on, this browser keeps three records for your account: that reminders are on, a marker beside your saved choices, and the date a backup was last prepared here. Anyone using this browser could see them.",
+      "wording": "If you turn them on, this browser can keep up to three records for your account: that reminders are on, a marker beside your saved choices, and the date a backup was last prepared here. Anyone using this browser could see them.",
       "sources": [
         "lib/household/reminder-words.ts"
       ],
@@ -162878,7 +162966,7 @@
     },
     {
       "id": "CLM-422-987",
-      "wording": "You can turn reminders off at any time. Turning them off, signing out here or clearing everything removes these records and the cookie.",
+      "wording": "You can turn reminders off at any time. Turning them off, signing out here or clearing everything tries to remove these records and the cookie. If the cookie can’t be removed, it and the marker stay until the cookie is removed or expires.",
       "sources": [
         "lib/household/reminder-words.ts"
       ],
@@ -162943,7 +163031,7 @@
     },
     {
       "id": "CLM-422-991",
-      "wording": "Plan reminders are off and their records in this browser were removed. We couldn’t remove the cookie. Try again when you’re online, or remove it in your browser’s site-data settings.",
+      "wording": "Plan reminders are off. We couldn’t remove the cookie, so it and a marker beside your saved choices may still be in this browser. Try again when you’re online, or remove the cookie in your browser’s site-data settings.",
       "sources": [
         "lib/household/reminder-words.ts"
       ],
@@ -162951,7 +163039,7 @@
         "/library/household"
       ],
       "kind": "privacy",
-      "evidence": "After turning off, when forgetPlanKept failed (offline or no answer). The marker stays, so the next visit tries the cookie again and never reads it as lost choices (Astra A08 J06-7).",
+      "evidence": "After turning off, when forgetPlanKept failed (offline or no answer). The marker stays, so the next visit tries the cookie again and never reads it as lost choices (Astra A08 J06-7). Reworded 29 Dec 2026 after Astra roll-96 Q06 J01-6: the marker stays when the cookie could not be removed, so the line no longer says every record went.",
       "scope": "Plan reminders for signed-in members (lib/household/reminders-switch.ts, off). Shown only while the switch is on and the whole \"plan-reminders\" group is approved; the notes only after the adult turns reminders on. Adult-held.",
       "owner": "KW-352/plan-reminders",
       "status": "pending-ben",
@@ -163041,7 +163129,7 @@
     },
     {
       "id": "CLM-422-997",
-      "wording": "If you downloaded a backup, you can restore it under Download and restore.",
+      "wording": "If you downloaded a compatible backup for this account, you can restore it under Download and restore.",
       "sources": [
         "lib/household/reminder-words.ts"
       ],
@@ -163058,7 +163146,7 @@
     },
     {
       "id": "CLM-422-998",
-      "wording": "Plan reminders were removed from this browser with your choices. You can turn them on again under Download and restore.",
+      "wording": "Plan reminders are off here. You can turn them on again under Download and restore.",
       "sources": [
         "lib/household/reminder-words.ts"
       ],
@@ -163163,7 +163251,7 @@
     },
     {
       "id": "CLM-424-005",
-      "wording": "On a Mac, choose File > Add to Dock in Safari to create a separate web app.",
+      "wording": "On a Mac running macOS Sonoma 14 or later, choose File > Add to Dock in Safari to create a separate web app.",
       "sources": [
         "lib/household/reminder-words.ts"
       ],
@@ -163247,7 +163335,7 @@
     },
     {
       "id": "CLM-424-014",
-      "wording": "This account already shares a household plan. Leave that one first.",
+      "wording": "This account already belongs to a shared household or has asked to join one. Leave that one first.",
       "sources": [
         "components/sync/SharingApp.tsx"
       ],
@@ -163345,7 +163433,7 @@
       "id": "CLM-424-020",
       "wording": "Check the code again.",
       "lines": [
-        "That request changed. Nothing was approved. Check the code again."
+        "That request changed, so we couldn’t complete this check. Check the code again."
       ],
       "sources": [
         "components/sync/SharingApp.tsx"
@@ -163451,7 +163539,7 @@
     },
     {
       "id": "CLM-424-026",
-      "wording": "The plan was cleared in this browser, so nothing is sent or brought back. Stop sharing on this page to finish, or join again later.",
+      "wording": "Sharing is paused on this browser because the plan was being cleared or sharing changed in another tab. Reload this page to see whether this browser still shares.",
       "sources": [
         "components/sync/SharingApp.tsx"
       ],
@@ -163483,7 +163571,7 @@
     },
     {
       "id": "CLM-424-028",
-      "wording": "This browser’s sharing record doesn’t match the household, so nothing was sent. Stop sharing on this page, then join again.",
+      "wording": "This browser’s sharing record doesn’t match the household. KeepWise received a request to check sharing, but no plan changes were sent. Stop sharing on this page, then join again.",
       "sources": [
         "components/sync/SharingApp.tsx"
       ],
@@ -163491,7 +163579,7 @@
         "/library/household/sharing"
       ],
       "kind": "boundary",
-      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync. Reworded 29 Dec 2026 after Astra roll-93 Q04 J01-2.",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync. Reworded 29 Dec 2026 after Astra roll-93 Q04 J01-2. Reworded 29 Dec 2026 after Astra roll-100 Q04 J01-2.",
       "scope": "Message under the Sharing page buttons when an action fails, chosen by the error code. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
       "owner": "Team 4 Sync",
       "status": "pending-ben",
@@ -163499,7 +163587,7 @@
     },
     {
       "id": "CLM-424-029",
-      "wording": "Sharing was stopped on this browser, so nothing was sent.",
+      "wording": "Sharing stopped or changed on this browser, so we couldn’t confirm whether your last request went through. Reload this page to check.",
       "sources": [
         "components/sync/SharingApp.tsx"
       ],
@@ -163627,7 +163715,7 @@
     },
     {
       "id": "CLM-424-037",
-      "wording": "Leave anything you don’t want to share as “Not sure” where that choice is available. Changes on the Household page are sent automatically while sharing is on. Before making private changes, check that sharing has stopped on this browser and that nobody else can access it.",
+      "wording": "Leave anything you don’t want to share as “Not answered yet” where that choice is available. Changes on the Household page are sent automatically while sharing is on. Before making private changes, check that sharing has stopped on this browser and that nobody else can access it.",
       "sources": [
         "components/sync/SharingApp.tsx"
       ],
@@ -163691,7 +163779,7 @@
     },
     {
       "id": "CLM-424-041",
-      "wording": "If another adult gets into KeepWise through your membership, that access ends when you leave, unless they have their own, and they may notice.",
+      "wording": "If another adult gets into KeepWise through your membership, that access may end when you leave, unless another membership covers them, and they may notice.",
       "sources": [
         "components/sync/SharingApp.tsx"
       ],
@@ -163793,9 +163881,9 @@
     },
     {
       "id": "CLM-424-047",
-      "wording": "still shares: its keys couldn’t be deleted, perhaps because another KeepWise tab is open.",
+      "wording": "sharing may still be on: we couldn’t confirm that its keys were deleted, perhaps because another KeepWise tab is open.",
       "lines": [
-        "still shares: its keys couldn’t be deleted, perhaps because another KeepWise tab is open. Close other KeepWise tabs and press Stop sharing again below."
+        "sharing may still be on: we couldn’t confirm that its keys were deleted, perhaps because another KeepWise tab is open. Close other KeepWise tabs and press Stop sharing again below."
       ],
       "sources": [
         "components/sync/SharingApp.tsx"
@@ -163940,7 +164028,7 @@
     },
     {
       "id": "CLM-424-056",
-      "wording": "couldn’t be removed. Use Household to clear it.",
+      "wording": "couldn’t be removed. Use Household to clear it, or remove KeepWise’s data in your browser’s site-data settings.",
       "sources": [
         "components/sync/SharingApp.tsx"
       ],
@@ -164026,7 +164114,7 @@
     },
     {
       "id": "CLM-424-061",
-      "wording": "Your courses, tools, practice and first-phone answers. Those stay in this browser.",
+      "wording": "Your courses, tools, practice and first-phone answers stay in this browser. If you started the map from your first-phone answers, the age band, phones and agreement date it copied are part of the map, so they are shared.",
       "sources": [
         "components/sync/SharingApp.tsx"
       ],
@@ -164034,7 +164122,7 @@
         "/library/household/sharing"
       ],
       "kind": "privacy",
-      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync. Reworded 29 Dec 2026 after Astra roll-93 Q03 J01-11: mapFromPhone (components/household/FirstPhoneStart.tsx) copies the child’s age band, their phone and the adult’s, and the agreement date into the map, which is shared.",
       "scope": "Start panel: what is shared, what is not, what KeepWise can see, the optional recovery code. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
       "owner": "Team 4 Sync",
       "status": "pending-ben",
@@ -164074,7 +164162,7 @@
     },
     {
       "id": "CLM-424-064",
-      "wording": "When the plan was made and last changed, and how many times it has changed.",
+      "wording": "When the shared plan’s locked record was made and last updated, and how many times it has been updated.",
       "sources": [
         "components/sync/SharingApp.tsx"
       ],
@@ -164092,7 +164180,7 @@
       "id": "CLM-424-065",
       "wording": "When each account sends or fetches changes.",
       "lines": [
-        "When each account sends or fetches changes. We also count each account’s recent changes and other requests that change something (not views), to stop misuse. Our server also gets each request’s internet address and browser type, as any website does. No name is sent for any browser."
+        "When each account sends or fetches changes. We also count each account’s recent changes and other requests that change something (not views), to stop misuse. Our server normally also gets each request’s internet address and browser type, as websites do. No name is sent for any browser."
       ],
       "sources": [
         "components/sync/SharingApp.tsx"
@@ -164157,9 +164245,9 @@
     },
     {
       "id": "CLM-424-069",
-      "wording": "Invite an adult below.",
+      "wording": "Use Invite an adult on this page.",
       "lines": [
-        "Sharing is on. Invite an adult below."
+        "Sharing is on. Use Invite an adult on this page."
       ],
       "sources": [
         "components/sync/SharingApp.tsx"
@@ -164316,7 +164404,7 @@
     },
     {
       "id": "CLM-424-078",
-      "wording": "This browser no longer shares a household plan",
+      "wording": "This account doesn’t share a household plan on this browser",
       "sources": [
         "components/sync/SharingApp.tsx"
       ],
@@ -164431,7 +164519,7 @@
     },
     {
       "id": "CLM-424-084",
-      "wording": "Saying yes lets them see and change everything listed below, and invite or remove others.",
+      "wording": "Saying yes lets them see everything listed below, change the plan, and invite or remove others.",
       "sources": [
         "components/sync/SharingApp.tsx"
       ],
@@ -164463,7 +164551,7 @@
     },
     {
       "id": "CLM-424-086",
-      "wording": "Ask them to press Check again. When they see “One last check”, compare these numbers. If the numbers don’t match, remove that browser below.",
+      "wording": "Ask them to press Check again. When they see “One last check”, compare these numbers. If they don’t match, don’t continue, and remove the browser with the code shown here from the list below.",
       "sources": [
         "components/sync/SharingApp.tsx"
       ],
@@ -164471,7 +164559,7 @@
         "/library/household/sharing"
       ],
       "kind": "boundary",
-      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync. Reworded 29 Dec 2026 after Astra roll-93 Q05 J01-4.",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync. Reworded 29 Dec 2026 after Astra roll-93 Q05 J01-4. Reworded 29 Dec 2026 after Astra roll-100 Q04 J01-4.",
       "scope": "A request to join, on an approved adult's screen, then the approver's last check. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
       "owner": "Team 4 Sync",
       "status": "pending-ben",
@@ -164635,7 +164723,7 @@
     },
     {
       "id": "CLM-424-095",
-      "wording": "Takes every browser of theirs, including any they add or ask to add while you decide. They keep what they’ve already seen and any screenshots, but get nothing new. No one is emailed. They may notice straight away, including if they already have KeepWise open or lose access through your membership.",
+      "wording": "Takes every browser of theirs, including any they add or ask to add while you decide. Those browsers get nothing new. They keep what they’ve already seen and any screenshots, and could still see the plan through another adult’s account or browser. No one is emailed. They may notice straight away, including if they already have KeepWise open or lose access through your membership.",
       "sources": [
         "components/sync/SharingApp.tsx"
       ],
@@ -164643,7 +164731,7 @@
         "/library/household/sharing"
       ],
       "kind": "boundary",
-      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync. Reworded 29 Dec 2026 after Astra roll-93 Q05 J01-8.",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync. Reworded 29 Dec 2026 after Astra roll-93 Q05 J01-8. Reworded 29 Dec 2026 after Astra roll-100 Q04 J01-6.",
       "scope": "Removing an adult or browser: the list note, then the confirm panel after the abuse question. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
       "owner": "Team 4 Sync",
       "status": "pending-ben",
@@ -164911,7 +164999,7 @@
     },
     {
       "id": "CLM-424-110",
-      "wording": "This browser still has sharing keys from earlier, so it may still be in a shared household. Stop sharing here to delete them.",
+      "wording": "This browser may still have sharing keys, or may be starting to share, so it may still be in a shared household.",
       "sources": [
         "components/sync/SharingApp.tsx"
       ],
@@ -164943,7 +165031,7 @@
     },
     {
       "id": "CLM-424-112",
-      "wording": "You cleared the plan in this browser, but this browser still shares it, so nothing was sent or brought back. To keep it cleared here, stop sharing on this browser.",
+      "wording": "Sharing is paused on this browser because the plan was being cleared or sharing changed in another tab. Check whether your plan is still here, then open Sharing to check what to do next.",
       "sources": [
         "components/sync/HouseholdSync.tsx"
       ],
@@ -165050,7 +165138,7 @@
       "id": "CLM-424-118",
       "wording": "Stop sharing here, then join again.",
       "lines": [
-        "This browser’s sharing record doesn’t match the household, so nothing was sent. Stop sharing here, then join again."
+        "This browser’s sharing record doesn’t match the household. KeepWise received a request to check sharing, but no plan changes were sent. Stop sharing here, then join again."
       ],
       "sources": [
         "components/sync/HouseholdSync.tsx"
@@ -165059,7 +165147,7 @@
         "/library/household"
       ],
       "kind": "boundary",
-      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync. Reworded 29 Dec 2026 after Astra roll-100 Q04 J01-2.",
       "scope": "Status line on /library/household while this browser shares. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
       "owner": "Team 4 Sync",
       "status": "pending-ben",
@@ -165083,9 +165171,9 @@
     },
     {
       "id": "CLM-424-120",
-      "wording": "No other adult accounts are currently active. Changes here are sent automatically.",
+      "wording": "No other adult accounts were active at that check. Changes here are sent automatically.",
       "lines": [
-        "Sharing is on ({1 browser | N browsers}). No other adult accounts are currently active. Changes here are sent automatically."
+        "Sharing is on ({1 browser | N browsers} at the last check). No other adult accounts were active at that check. Changes here are sent automatically."
       ],
       "sources": [
         "components/sync/HouseholdSync.tsx"
@@ -165094,7 +165182,7 @@
         "/library/household"
       ],
       "kind": "boundary",
-      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync. Reworded 29 Dec 2026 after Astra roll-93 Q06 J01-3.",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync. Reworded 29 Dec 2026 after Astra roll-93 Q06 J01-3. Reworded 29 Dec 2026 after Astra roll-100 Q05 J01-1.",
       "scope": "Status line on /library/household while this browser shares. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
       "owner": "Team 4 Sync",
       "status": "pending-ben",
@@ -165153,7 +165241,7 @@
     },
     {
       "id": "CLM-424-124",
-      "wording": "This browser no longer shares the plan.",
+      "wording": "This account doesn’t share a household plan on this browser. If you shared a plan here with another account, sign in with that one to check.",
       "sources": [
         "components/sync/HouseholdSync.tsx"
       ],
@@ -165185,7 +165273,7 @@
     },
     {
       "id": "CLM-424-126",
-      "wording": "You and another adult changed the same person at the same time. Their version was kept. Check that person on the plan.",
+      "wording": "This browser and another one changed the same person at the same time. The other version was kept. Check that person on the plan.",
       "sources": [
         "components/sync/notices.ts"
       ],
@@ -165202,7 +165290,7 @@
     },
     {
       "id": "CLM-424-127",
-      "wording": "Your changes and another adult’s couldn’t be combined, so the shared plan was kept and your recent changes on this browser were replaced. Check the plan and make them again.",
+      "wording": "Your changes and another browser’s couldn’t be combined, so the shared plan was kept and your recent changes on this browser were replaced. Check the plan and make them again.",
       "sources": [
         "components/sync/notices.ts"
       ],
@@ -165235,7 +165323,7 @@
     },
     {
       "id": "CLM-424-129",
-      "wording": "This change wasn’t saved: this browser has started sharing the household plan in another window, so changes here are now sent to the other adults. Check the map, then make the change again.",
+      "wording": "This change wasn’t saved: sharing may have started in another window, so changes here could be sent to the other adults. Check the sharing status and the map, then make the change again.",
       "sources": [
         "components/household/HouseholdApp.tsx"
       ],
@@ -165305,7 +165393,7 @@
     },
     {
       "id": "CLM-424-133",
-      "wording": "We still couldn’t confirm whether this browser is off the household list. Try again when you’re online.",
+      "wording": "We still couldn’t confirm whether this browser is off the household list. Check that you’re online and signed in, then try again.",
       "sources": [
         "components/household/HouseholdApp.tsx"
       ],
@@ -165319,7 +165407,7 @@
       "status": "pending-ben",
       "withdrawWhen": "The sharing screens or what sharing does change.",
       "lines": [
-        "We still couldn’t confirm whether this browser is off the household list. Try again when you’re online. {What stopping did to this browser’s keys, other tabs and the plan, as first reported}"
+        "We still couldn’t confirm whether this browser is off the household list. Check that you’re online and signed in, then try again. {What stopping did to this browser’s keys, other tabs and the plan, as first reported}"
       ]
     },
     {
@@ -165465,7 +165553,7 @@
     },
     {
       "id": "CLM-424-142",
-      "wording": "Sharing is paused, but this browser is still in a shared household. Leave first, before you start a new map, or it would replace everyone’s plan if sharing comes back on. Leaving deletes this browser’s sharing keys and takes it off the household list; the other adults will see it go.",
+      "wording": "Sharing is paused, but this browser is still in a shared household. Leave first, before you start a new map, or it could overwrite parts of everyone’s plan if sharing comes back on. Leaving tries to delete this browser’s sharing keys and asks KeepWise to take it off the household list, which other adults may see. If this is the household’s last approved browser, KeepWise deletes the shared plan and its history when it leaves.",
       "sources": [
         "components/household/HouseholdApp.tsx"
       ],
@@ -165548,9 +165636,9 @@
     },
     {
       "id": "CLM-424-147",
-      "wording": "Sharing is paused, but this browser is still in a shared household: if sharing comes back on, this change is sent to the other adults. Leave first if you don’t want that.",
+      "wording": "Sharing is paused, but this browser is still in a shared household: if sharing comes back on, this change may be sent to the other adults. Leave first if you don’t want that.",
       "lines": [
-        "Saved in this browser. Sharing is paused, but this browser is still in a shared household: if sharing comes back on, this change is sent to the other adults. Leave first if you don’t want that."
+        "Saved in this browser. Sharing is paused, but this browser is still in a shared household: if sharing comes back on, this change may be sent to the other adults. Leave first if you don’t want that."
       ],
       "sources": [
         "components/household/HouseholdApp.tsx"
@@ -165621,9 +165709,9 @@
     },
     {
       "id": "CLM-424-151",
-      "wording": "Close every other KeepWise tab, then open Sharing and use Stop sharing again.",
+      "wording": "Close every other KeepWise tab, then open Sharing and use Stop sharing again if it shows.",
       "lines": [
-        "This tab’s sharing keys are deleted, but browser storage couldn’t tell your other KeepWise tabs, so one that is joining or recovering could still save new keys. Close every other KeepWise tab, then open Sharing and use Stop sharing again."
+        "This tab’s sharing keys are deleted, but browser storage couldn’t tell your other KeepWise tabs, so one that is joining or recovering could still save new keys. Close every other KeepWise tab, then open Sharing and use Stop sharing again if it shows."
       ],
       "sources": [
         "components/household/HouseholdApp.tsx"
@@ -165640,7 +165728,7 @@
     },
     {
       "id": "CLM-424-152",
-      "wording": "This browser’s keys couldn’t be deleted, perhaps because another KeepWise tab is open, so it still holds them. Close other KeepWise tabs, then open Sharing and use Stop sharing again.",
+      "wording": "This browser’s keys couldn’t be deleted, perhaps because another KeepWise tab is open, so it still holds them. Close other KeepWise tabs, then open Sharing and use Stop sharing again if it shows.",
       "sources": [
         "components/household/HouseholdApp.tsx"
       ],
@@ -165863,7 +165951,7 @@
     },
     {
       "id": "CLM-424-166",
-      "wording": "Sharing is paused, but this browser is still in a shared household, so clearing it here also takes this browser out:",
+      "wording": "Sharing is paused, but this browser is still in a shared household, so clearing it here also asks KeepWise to take this browser out:",
       "sources": [
         "components/household/MapHome.tsx"
       ],
@@ -165911,7 +165999,7 @@
     },
     {
       "id": "CLM-424-169",
-      "wording": "No one is emailed, but the other adults will see this browser leave the household list the next time their screen checks, which can be straight away.",
+      "wording": "No one is emailed. If KeepWise takes this browser off the household list, other adults may see it go straight away.",
       "sources": [
         "components/household/MapHome.tsx"
       ],
@@ -165927,7 +166015,7 @@
     },
     {
       "id": "CLM-424-170",
-      "wording": "The map, its done marks and programme progress are removed from this browser only. The shared plan, its history and other adults’ copies stay.",
+      "wording": "The map, its done marks and programme progress are removed from this browser only. The shared plan stays while another approved browser is in the household. If this is the last one, KeepWise deletes the shared plan and its history when it leaves, so download your household first if you want a copy.",
       "sources": [
         "components/household/MapHome.tsx"
       ],
@@ -166084,7 +166172,7 @@
     },
     {
       "id": "CLM-424-179",
-      "wording": "How many times the household’s key has changed and when it last changed. A key change can indicate that an adult or browser has left or been removed.",
+      "wording": "How many times the household’s key has changed. A key change can indicate that an adult or browser has left or been removed.",
       "sources": [
         "components/sync/SharingApp.tsx"
       ],
@@ -166148,7 +166236,7 @@
     },
     {
       "id": "CLM-424-183",
-      "wording": "The new recovery code couldn’t be checked in this browser, so it wasn’t saved. This attempt hasn’t replaced an earlier code. Check the household’s recovery code status and try again.",
+      "wording": "The new recovery code couldn’t be checked in this browser, so it wasn’t saved. If the household’s key changed first, an earlier code no longer works. Press Check again to see the recovery code status, then try again.",
       "sources": [
         "components/sync/SharingApp.tsx"
       ],
@@ -166234,7 +166322,7 @@
     },
     {
       "id": "CLM-424-200",
-      "wording": "The recovery code changed just now, perhaps in another tab or browser, so no new code was made. Check the household’s recovery code status on this page before making another.",
+      "wording": "The household’s recovery code was made again or removed since this page last checked, perhaps in another tab or browser. This attempt didn’t save a new code. Check the household’s recovery code status on this page before making another.",
       "sources": [
         "components/sync/SharingApp.tsx"
       ],
@@ -166242,7 +166330,7 @@
         "/library/household/sharing"
       ],
       "kind": "boundary",
-      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/server.ts, supabase/migrations/kwsync_recovery_revision.sql. tests/sync/astra-roll93.test.ts, tests-db/sync.test.ts. Astra roll-93 Q01 J01-2 (29 Dec): a new code replaces only the revision this screen showed; the database refuses a stale one (recovery_changed) and the screen reloads the code's details. Reviewed 29 Dec 2026: it also shows for another tab, or when a key change removed the code.",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/server.ts, supabase/migrations/kwsync_recovery_revision.sql. tests/sync/astra-roll93.test.ts, tests-db/sync.test.ts. Astra roll-93 Q01 J01-2 (29 Dec): a new code replaces only the revision this screen showed; the database refuses a stale one (recovery_changed) and the screen reloads the code's details. Reviewed 29 Dec 2026: it also shows for another tab, or when a key change removed the code. Reworded 29 Dec 2026 after Astra roll-100 Q04 J01-8.",
       "scope": "Message when Make a new recovery code is refused because another browser made or ended a code since this screen read it. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
       "owner": "Team 4 Sync",
       "status": "pending-ben",
@@ -166266,7 +166354,7 @@
     },
     {
       "id": "CLM-424-202",
-      "wording": "This browser can’t stop two of its tabs from saving over each other, so changes here aren’t sent. They are kept here. Try updating this browser, or stop sharing on it.",
+      "wording": "This browser can’t stop two of its tabs from saving over each other. Changes aren’t being sent now, but saved changes may reach the other adults if sharing starts working again, for example after a browser update.",
       "sources": [
         "components/sync/HouseholdSync.tsx"
       ],
@@ -166274,11 +166362,59 @@
         "/library/household"
       ],
       "kind": "boundary",
-      "evidence": "lib/sync/client.ts oneTabAtATime: without Web Locks no sync runs, so nothing is sent and the plan here is not changed by sharing. Astra roll-93 Q02 J01-3 (29 Dec). tests/sync/astra-roll93.test.ts.",
+      "evidence": "lib/sync/client.ts oneTabAtATime: without Web Locks no sync runs, so nothing is sent and the plan here is not changed by sharing. Astra roll-93 Q02 J01-3 (29 Dec). tests/sync/astra-roll93.test.ts. Reworded 29 Dec 2026 after Astra roll-100 Q05 J01-2.",
       "scope": "Sharing line on the household page in a browser without Web Locks that still has a sharing record. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
       "owner": "Team 4 Sync",
       "status": "pending-ben",
       "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-450",
+      "wording": "If this is the household’s last approved browser, KeepWise deletes the shared plan and its history when it leaves. Download your household first if you want a copy.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "supabase/migrations/kwsync_household.sql kwsync_drop_empty: deletes a household once no active browser is left. Astra final-29-dec F060 (29 Dec), the same fault as CLM-424-170: the Stop sharing panel said the shared plan stays.",
+      "scope": "Sharing page, Stop sharing panel, after the abuse question. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-451",
+      "wording": "If you shared a plan on this browser with another account, sign in with that account to check it.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "supabase/migrations/kwsync_recovery_revision.sql kwsync_state: answers none when the browser is registered under another account, so the removed screen also shows then. Astra final-29-dec F063 (CLM-424-078).",
+      "scope": "Sharing page, the screen for a browser the server no longer lists for this account. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-452",
+      "wording": "Household choices were cleared, but we couldn’t check whether any Something’s happened records remain. Try again.",
+      "sources": [
+        "components/MemberHousehold.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "components/MemberHousehold.tsx INCIDENTS_UNKNOWN, from clearRest: browser storage couldn't be read, so whether records remain is unknown. Astra final-29-dec F061 (CLM-9868). Group clear-unknown; closed, the existing line (CLM-9868) shows. tests/household/astra-final-29-dec.test.ts.",
+      "scope": "Member household page, Clear everything result. Adult-held; local record only.",
+      "owner": "KW-352/clear-unknown",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
       "id": "CLM-423-330",
@@ -166821,7 +166957,7 @@
     },
     {
       "id": "CLM-433-020",
-      "wording": "Devices stay outside the bedroom overnight.",
+      "wording": "Devices stay outside the bedroom overnight unless needed for calls, alarms, health monitoring or accessibility.",
       "sources": [
         "content/agebands/11-12.mdx"
       ],
@@ -166837,7 +166973,7 @@
     },
     {
       "id": "CLM-433-021",
-      "wording": "The tablet \"sleeps\" outside the bedroom and stays in a shared room overnight.",
+      "wording": "The tablet \"sleeps\" in a shared room overnight unless your child needs it for communication, health monitoring or accessibility.",
       "sources": [
         "content/agebands/5-10.mdx"
       ],
@@ -166853,7 +166989,7 @@
     },
     {
       "id": "CLM-433-022",
-      "wording": "Decide where the phone stays overnight (outside the bedroom) and set this as the norm from day one.",
+      "wording": "Decide where the phone stays overnight and set this as the norm from day one. Choose somewhere outside the bedroom unless it is needed for calls, alarms, health monitoring or accessibility.",
       "sources": [
         "content/playbooks/age-up-cards.mdx"
       ],
@@ -167294,6 +167430,230 @@
       "owner": "KW-EDU-ACADEMY",
       "status": "pending-ben",
       "withdrawWhen": "The course’s copy, the guidance, a number or the wording changes."
+    },
+    {
+      "id": "CLM-424-400",
+      "wording": "We couldn’t check whether this account has browsers in a shared household. If it might, you can still leave from here. Nobody is emailed, but the other adults may see that you left.",
+      "sources": [
+        "app/account/page.tsx"
+      ],
+      "surfaces": [
+        "/account"
+      ],
+      "kind": "boundary",
+      "evidence": "app/account/page.tsx: shown when sharing is disclosed and householdBrowsers failed, with the leave form; leaveAllHouseholds checks the database itself (lib/sync/leave.ts). Added 29 Dec 2026 after Astra roll-93 Q03 J01-10. tests/household/astra-fin-code.test.tsx.",
+      "scope": "Account page, Shared household section, only while sharing is live or paused (syncDisclosed) and the browser count couldn't be read. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-401",
+      "wording": "This only changes the map. It doesn’t take away anyone’s access to the shared plan. To do that, remove their browsers on the Sharing page. The other adults may see this change on the map.",
+      "sources": [
+        "components/household/MapHome.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/MapHome.tsx PersonCard: removePerson (lib/household/state.ts) edits the map only and calls no membership removal. Added 29 Dec 2026 after Astra roll-93 Q03 J01-5. tests/household/astra-fin-code.test.tsx.",
+      "scope": "Household page, the Remove from the map confirmation, only while this browser shares, is paused in a household, or can't tell (page flags). Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-402",
+      "wording": "If this is your last browser in the household, any access another adult has through your membership ends straight away, unless they have their own, and they may notice. Any access you have through theirs ends too.",
+      "sources": [
+        "components/household/MapHome.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/leave.ts, supabase/migrations/kws_household_access.sql (kws_household_window: inherited access needs an active browser on both sides). Added 29 Dec 2026 after Astra roll-93 Q03 J01-4. tests/household/astra-fin-code.test.tsx.",
+      "scope": "Household page: Start again (clear the map) while this browser shares or is paused in a household, and the plan-cleared screen's Stop sharing. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-403",
+      "wording": "If this takes away their last browser in the household, any access either of you has through the other’s membership ends straight away, unless you have your own.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/leave.ts, supabase/migrations/kws_household_access.sql (kws_household_window: inherited access needs an active browser on both sides). Added 29 Dec 2026 after Astra roll-93 Q03 J01-4. tests/household/astra-fin-code.test.tsx.",
+      "scope": "Sharing page, the confirmation before removing an adult or a browser, after the abuse question. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-404",
+      "wording": "If you leave on all your browsers, or this is your last one, any access you have through another adult’s membership ends too, unless you have your own.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/leave.ts, supabase/migrations/kws_household_access.sql (kws_household_window: inherited access needs an active browser on both sides). Added 29 Dec 2026 after Astra roll-93 Q03 J01-4. tests/household/astra-fin-code.test.tsx.",
+      "scope": "Sharing page, Stop sharing panel, shown whenever this browser shares (also when sharing is switched off), after the abuse question. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-550",
+      "wording": "No sample was examined.",
+      "sources": [
+        "features/backup-restore-drill/ui/index.tsx"
+      ],
+      "surfaces": [
+        "/library/x/backup-restore-drill"
+      ],
+      "kind": "boundary",
+      "evidence": "New 29 Dec 2026 after Astra final-29-dec dashboard F082: each finished comparison says what it saw (missing), in features/backup-restore-drill/ui/index.tsx observedCopy, checked against compareSelectedFile in features/backup-restore-drill/logic.ts. Checked 29 Dec 2026 against the banned-words list.",
+      "scope": "Member tool backup-restore-drill. Adult-held. Result card for the sample comparison.",
+      "owner": "KW-tools/group-1-shared",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-424-551",
+      "wording": "The selected file names a different sample version from this reference.",
+      "sources": [
+        "features/backup-restore-drill/ui/index.tsx"
+      ],
+      "surfaces": [
+        "/library/x/backup-restore-drill"
+      ],
+      "kind": "boundary",
+      "evidence": "New 29 Dec 2026 after Astra final-29-dec dashboard F082: each finished comparison says what it saw (wrong-version), in features/backup-restore-drill/ui/index.tsx observedCopy, checked against compareSelectedFile in features/backup-restore-drill/logic.ts. Checked 29 Dec 2026 against the banned-words list.",
+      "scope": "Member tool backup-restore-drill. Adult-held. Result card for the sample comparison.",
+      "owner": "KW-tools/group-1-shared",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-424-552",
+      "wording": "The selected file’s contents differ from the generated sample for this reference.",
+      "sources": [
+        "features/backup-restore-drill/ui/index.tsx"
+      ],
+      "surfaces": [
+        "/library/x/backup-restore-drill"
+      ],
+      "kind": "boundary",
+      "evidence": "New 29 Dec 2026 after Astra final-29-dec dashboard F082: each finished comparison says what it saw (different), in features/backup-restore-drill/ui/index.tsx observedCopy, checked against compareSelectedFile in features/backup-restore-drill/logic.ts. Checked 29 Dec 2026 against the banned-words list.",
+      "scope": "Member tool backup-restore-drill. Adult-held. Result card for the sample comparison.",
+      "owner": "KW-tools/group-1-shared",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-424-553",
+      "wording": "The selected file is larger than the sample size limit, so its contents weren’t compared.",
+      "sources": [
+        "features/backup-restore-drill/ui/index.tsx"
+      ],
+      "surfaces": [
+        "/library/x/backup-restore-drill"
+      ],
+      "kind": "boundary",
+      "evidence": "New 29 Dec 2026 after Astra final-29-dec dashboard F082: each finished comparison says what it saw (oversize), in features/backup-restore-drill/ui/index.tsx observedCopy, checked against compareSelectedFile in features/backup-restore-drill/logic.ts. Checked 29 Dec 2026 against the banned-words list.",
+      "scope": "Member tool backup-restore-drill. Adult-held. Result card for the sample comparison.",
+      "owner": "KW-tools/group-1-shared",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-424-554",
+      "wording": "This browser couldn’t read or check the selected file.",
+      "sources": [
+        "features/backup-restore-drill/ui/index.tsx"
+      ],
+      "surfaces": [
+        "/library/x/backup-restore-drill"
+      ],
+      "kind": "boundary",
+      "evidence": "New 29 Dec 2026 after Astra final-29-dec dashboard F082: each finished comparison says what it saw (unreadable), in features/backup-restore-drill/ui/index.tsx observedCopy, checked against compareSelectedFile in features/backup-restore-drill/logic.ts. Checked 29 Dec 2026 against the banned-words list.",
+      "scope": "Member tool backup-restore-drill. Adult-held. Result card for the sample comparison.",
+      "owner": "KW-tools/group-1-shared",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-424-555",
+      "wording": "20 areas are already covered, so crop to the selection or clear it before preparing a copy. To cover it, remove a cover first.",
+      "sources": [
+        "features/photo-cleaner/ui/photo-editor.tsx"
+      ],
+      "surfaces": [
+        "/library/x/photo-cleaner"
+      ],
+      "kind": "boundary",
+      "evidence": "New 29 Dec 2026 after Astra final-29-dec dashboard F096 (CLM-6460): at MAX_REDACTIONS the cover button is disabled, so this line offers crop or clear. Checked 29 Dec 2026 against the banned-words list.",
+      "scope": "Member tool photo-cleaner. Adult-held. Shown with a valid selection once 20 areas are covered.",
+      "owner": "KW-tools/photo-cleaner",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-424-405",
+      "wording": "A change made in this browser while this ran hasn’t been sent yet. Press Send and get changes now again before relying on it.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts (syncOnce reports unsent when this browser's plan differs from the one the server took). Added 29 Dec 2026 after Astra roll-100 Q02 J01-7, Q03 J01-7, Q04 J01-5. tests/sync/astra-roll100.test.ts.",
+      "scope": "Message after Send and get changes now on the Sharing page, when a change saved here during the sync is still to be sent. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-406",
+      "wording": "When you can, stop sharing on this browser. Other adults may notice if you stop sharing.",
+      "sources": [
+        "components/sync/HouseholdSync.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts (no_locks: nothing is synced without Web Locks, but the sharing record stays). Added 29 Dec 2026 after Astra roll-100 Q05 J01-2, after the shared abuse-first sentence.",
+      "scope": "Sharing line on the household page in a browser without Web Locks that still has a sharing record. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-407",
+      "wording": "The plan that was here when you stopped sharing was removed. Anything saved here since then is still here.",
+      "sources": [
+        "components/household/HouseholdApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/HouseholdApp.tsx stopReport: the retry reuses the first stop's result and clears nothing itself. Added 29 Dec 2026 after Astra roll-100 Q03 J01-8. tests/household/astra-roll100-sharing.test.tsx.",
+      "scope": "Household page, after trying again to take a stopped browser off the household list. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
     }
   ]
 }

@@ -5,7 +5,7 @@ import { memberButton } from "../../../lib/member/ui";
 import { sliceTextSpan } from "../../_kit/text-span";
 import styles from "./prompt.module.css";
 import { watchedDeviceHeld } from "../../../lib/safety/watched-device";
-import { checkPrompt, MAX_PROMPT_LENGTH, NEXT_STEP, REPLACEMENTS, replaceFinding, type PromptCheck } from "../logic/check";
+import { checkPrompt, MAX_PROMPT_LENGTH, NEXT_STEP, needsCrisisLine, REPLACEMENTS, replaceFinding, type PromptCheck } from "../logic/check";
 
 const example = "Help me write a polite note to the club. My contact is organiser@example.test. Login code: 123456.";
 const cannotSpot = [
@@ -75,11 +75,10 @@ export default function PromptPrivacyScreen() {
 
   // Text about self-harm or suicide gets the shared self-harm and suicide line (shared-words.md item 20), word for word,
   // in that order. Held with the shared safety warning: hidden until Ben signs it (lib/safety/watched-device.ts). CLM-422-522.
-  const crisis = result?.status === "complete"
-    && result.findings.some((finding) => /self[- ]?harm|suicid/i.test(sliceTextSpan(text, finding) ?? ""));
+  const crisis = result?.status === "complete" && needsCrisisLine(text);
 
   return <section aria-label="Check text before you share it">
-    <p>Paste the text you are about to give an AI tool, such as a message, an email or notes about your child. It stays in this browser. KeepWise does not store it or send it anywhere, and leaving the page clears it.</p>
+    <p>Paste the text you are about to give an AI tool, such as a message, an email or notes about your child. It stays in this browser. KeepWise does not save or send your text. Choose Clear text and results before leaving.</p>
     <p>The check runs on this page only when you choose Check this text. It does not read other text or send your extract to an AI service.</p>
     <p id="prompt-privacy-limits">This checks a small set of patterns and can miss secrets, names and other identifying details. Review the whole extract yourself before sharing. You can edit any text and check it again.</p>
     <button type="button" className="button button-secondary" style={memberButton} onClick={() => {
@@ -100,7 +99,7 @@ export default function PromptPrivacyScreen() {
       value={text}
       onChange={(event) => updateText(event.currentTarget.value)}
     />
-    <p id="prompt-privacy-note">Use up to 4,000 characters.</p>
+    <p id="prompt-privacy-note">Use up to 4,000 characters. Some characters, including many emoji, count as more than one.</p>
     <div className={styles.actions}>
       <button type="button" className="button button-primary" style={memberButton} onClick={runCheck}>Check this text</button>
       <button type="button" className="button button-secondary" style={memberButton} onClick={() => {

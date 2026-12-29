@@ -259,9 +259,13 @@ export function useMember(schema: MemberSchema) {
     load(); window.addEventListener("storage", load); window.addEventListener(MEMBER_CHANGE_EVENT, load);
     return () => { window.removeEventListener("storage", load); window.removeEventListener(MEMBER_CHANGE_EVENT, load); };
   }, [schema]);
-  /** True only once the change is stored. While it waits its turn the choice shows (unless `early` is off), but nothing says that it is saved. */
-  function update(change: (current: MemberState) => MemberState, early = true): Saving {
-    const seen = shown.current ?? undefined;
+  /**
+   * True only once the change is stored. While it waits its turn the choice shows (unless `early` is off), but nothing says that it is saved.
+   * `seenAt` is what the page showed when the adult chose, taken by a caller that waits before saving (snapshot()), so a
+   * newer save from another tab, shown meanwhile, is never what the change is checked against (Astra roll-100 Q03 J01-2).
+   */
+  function update(change: (current: MemberState) => MemberState, early = true, seenAt?: MemberState | null): Saving {
+    const seen = (seenAt === undefined ? shown.current : seenAt) ?? undefined;
     const saved = (next: MemberState) => { show(next); setMessage("Saved in this browser only."); return true; };
     const failed = (error: unknown) => {
       // The page goes back to what is stored.
@@ -280,5 +284,7 @@ export function useMember(schema: MemberSchema) {
       return saving.then(saved, failed);
     } catch (error) { return failed(error); }
   }
-  return { state, ready, readError, message, update };
+  /** What the page shows now, to keep for a change made after a wait (update's `seenAt`). */
+  const kept: { snapshot?: () => MemberState | null } = { snapshot: () => shown.current };
+  return { state, ready, readError, message, update, ...kept };
 }

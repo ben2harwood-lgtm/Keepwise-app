@@ -43,7 +43,7 @@ function SupportSchedule({ model, day }: { model: Device["model"]; day: string }
     {schedule.state === "listed" && <p>Review the schedule again before handing over or replacing this device.</p>}
     {schedule.state === "approaching" && <p>The listed update month is within six months. Plan a backup, and think about a replacement before updates stop.</p>}
     {schedule.state === "this-month" && <p>This is the listed update month. Plan a backup, and a replacement or a narrower use for the device.</p>}
-    {schedule.state === "passed" && <p>{"The listed month has passed. After the last update, Google says the device shows a “Final software update” notice and stops getting ChromeOS and browser updates, including security fixes. Make a backup plan and think about replacing it or keeping it to offline, non-sensitive tasks."}</p>}
+    {schedule.state === "passed" && <p>{"The listed month has passed. After the last update, Google says the device stops getting ChromeOS and browser updates, including security fixes, and it may show a “Final software update” notice. Make a backup plan and think about replacing it or keeping it to offline, non-sensitive tasks."}</p>}
     {model !== "other" && withinDraftWindow(chromeSchedule, day) && <p>{"On the Chromebook: Settings, About ChromeOS, Additional details, then Update schedule."} <a href={chromeSchedule.url} rel="noreferrer">{"Google’s guide to finding the update schedule on a Chromebook"}</a></p>}
   </div>;
 }
@@ -54,7 +54,7 @@ function DeviceCard({ device, day, change, remove }: {
   return <fieldset>
     <legend>{slotNames[device.slot]}</legend>
     <Choice label="Model code" choices={modelLabels} value={device.model}
-      change={(model) => change({ model, version: "unknown", profile: "unknown" })} />
+      change={(model) => change({ model, version: "unknown", profile: "unknown", network: "unknown", router: "unknown" })} />
     {device.model !== "other" && <>
       <Choice label="Operating system" choices={chromeVersions} value={device.version} change={(version) => change({ version })} />
       <Choice label="Account used to browse" choices={profiles} value={device.profile} change={(profile) => change({ profile })} />
@@ -189,7 +189,7 @@ export function CompatibilityPlanner({ baseSchema }: { baseSchema: MemberSchema 
     <p>{"What this browser keeps: the models, answers, goal, subscription choice and cost estimates you enter here. They are included in the household backup file when you download it from Household. Anyone who uses this browser profile can see them. To remove them, choose “Clear the planner”."}</p>
     <section className={styles.panel} aria-labelledby="devices-heading">
       <h2 id="devices-heading">Device list</h2>
-      <p>Select exact model codes. Changing a model clears its version and account answers.</p>
+      <p>Select exact model codes. Changing a model clears its operating system, account, network and DNS answers.</p>
       {[...planner.devices].sort((a, b) => slots.indexOf(a.slot) - slots.indexOf(b.slot)).map((device) =>
         <DeviceCard key={device.slot} device={device} day={day}
           change={(values) => void change((current) => ({

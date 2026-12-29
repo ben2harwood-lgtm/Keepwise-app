@@ -30,9 +30,9 @@ describe("registrable domain", () => {
   it.each(["shop.example.unlisted", "a.shop.co.ke", "www.example.br"])("says it is unsure about %s", (host) => {
     expect(registrableDomain(host)).toMatchObject({ domain: host, sure: false });
     const result = lines(`https://${host}/`);
-    expect(result[0]).toBe("We can't tell which site this link goes to. Its full address is under Address details.");
+    expect(result[0]).toBe("We can't tell which site this link goes to. Its full host name is under Address details.");
     expect(result.join(" ")).not.toContain("This link starts at");
-    expect(reportAddress(explainAddress(`https://${host}/`)).details).toContain(`Full address: ${host}`);
+    expect(reportAddress(explainAddress(`https://${host}/`)).details).toContain(`Full host name: ${host}`);
   });
 
   it("leads with the real destination, then the next step", () => {
@@ -115,7 +115,7 @@ describe("lookalikes, public bodies and redirects", () => {
   it("doesn't say anyone can register a gov.uk or nhs.uk address", () => {
     for (const [address, name, ending] of [["https://www.dvla.gov.uk/", "DVLA", "gov.uk"], ["https://www.nhs.uk/", "NHS", "nhs.uk"]]) {
       const result = lines(address, name);
-      expect(result).toContain(`“${name}” is in the main web address. Only approved organisations can get an address ending in ${ending}. Check it is the one you expect.`);
+      expect(result).toContain(`“${name}” is in the main web address. Registration is restricted for addresses ending in ${ending}, but that doesn’t confirm who runs this site. Check it is the one you expect.`);
       expect(result.join(" ")).not.toContain("Anyone can register");
     }
     expect(lines("https://royalmail-fees.co.uk/", "Royal Mail")).toContain("“Royal Mail” is in the main web address. Anyone can register an address with a name in it.");
@@ -135,7 +135,7 @@ describe("lookalikes, public bodies and redirects", () => {
 
   it("says when it can't tell which site, without naming the whole host as the site", () => {
     const result = lines("https://paypal.com.account-verify.ly/", "PayPal");
-    expect(result[0]).toBe("We can't tell which site this link goes to. Its full address is under Address details.");
+    expect(result[0]).toBe("We can't tell which site this link goes to. Its full host name is under Address details.");
     expect(result.join(" ")).not.toContain("starts at paypal.com.account-verify.ly");
   });
 });

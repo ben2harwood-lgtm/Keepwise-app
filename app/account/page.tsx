@@ -174,10 +174,13 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   // Any browser of this adult still registered in a shared household: always leavable, live or paused.
   // -1: not known, so nothing is said about them.
   let browsers = -1;
+  // The lookup failed while sharing is disclosed: the way to leave stays, with a line saying we couldn't check (Astra roll-93
+  // Q03 J01-10). Leaving checks the database itself.
+  let householdUnknown = false;
   // A Founding Families grant is free and invited, and is shown in its own words, never as a gift or a purchase.
   let founding: string | null = null;
   if (session.user.viaGift) { const db = getDb(); if (db) founding = await foundingEnds(db, session.user.id).catch(() => null); }
-  if (syncDisclosed()) { const db = getDb(); if (db) browsers = await householdBrowsers(db, session.user.id).catch(() => -1); }
+  if (syncDisclosed()) { const db = getDb(); if (db) browsers = await householdBrowsers(db, session.user.id).catch(() => { householdUnknown = true; return -1; }); }
   // Paid through Apple, even while a free year or someone else's membership is what opens the pages.
   let apple: AppleStanding | null = null;
   if (session.user.viaApple || appleStore()) { const db = getDb(); if (db) apple = await appleStanding(db, session.user.id).catch(() => null); }
@@ -323,9 +326,10 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
       <h2>Renewal and expiry</h2>
       <p>{accessNote}</p>
     </>}
-    {browsers > 0 && <>
+    {(browsers > 0 || householdUnknown) && <>
       <h2>Shared household</h2>
-      <p>This account has {browsers === 1 ? "a browser" : `${browsers} browsers`} in a shared household plan. You can leave from here at any time, even without the browser you joined with. Nobody is emailed, but the other adults will see that you left, and they keep their copy of the shared plan.</p>
+      {browsers > 0 ? <p>This account has {browsers === 1 ? "a browser" : `${browsers} browsers`} in a shared household plan. You can leave from here at any time, even without the browser you joined with. Nobody is emailed, but the other adults will see that you left, and they keep their copy of the shared plan.</p>
+        : <p>We couldn’t check whether this account has browsers in a shared household. If it might, you can still leave from here. Nobody is emailed, but the other adults may see that you left. <Link prefetch={false} href="/account">Check again</Link></p>}
       <p>Any access the other adults have through your membership ends straight away, and they may notice. Any access you have through theirs ends too.</p>
       <AbuseFirst id="leave-watched" />
       <form action="/api/account/household" method="post"><AdultField id={session.user.id} /><input type="hidden" name="action" value="leave" />

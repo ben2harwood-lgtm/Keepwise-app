@@ -26,7 +26,7 @@ export const sources = [
   },
   {
     id: "organiser-notice", label: "Fair organiser’s event notice", date: "2026-11-03", kind: "primary",
-    text: "The notice lists an indoor venue for this year’s fair.",
+    text: "The notice names the hall as the indoor venue for this year’s fair.",
     positions: { venue: "supports", oldPoster: "none" },
   },
   {

@@ -17,7 +17,7 @@ export const surfaces = [
   { id: "instructions", title: "Custom instructions", source: instructions,
     task: "On the web, open Settings, then Personalization and Custom instructions; in the phone app, open Settings, then Customize ChatGPT. Review what is written and consider removing the relevant text or turning customization off.",
     observation: "The selected text is absent from the Custom Instructions field on recheck.",
-    limit: "Disabling customization and removing text are separate choices." },
+    limit: "If the customization switch is available, turning it off keeps your saved text but stops it being used." },
   { id: "apps", title: "Connected apps", source: apps,
     task: "Open Settings, then Plugins, and select each connected app or account. Consider disconnecting an app whose content you no longer want ChatGPT to access.",
     observation: "The selected app appears disconnected in settings.",

@@ -119,7 +119,7 @@ export function ProgrammesApp({ baseSchema, syncOn = false }: { baseSchema: Memb
   return <div className={styles.root} data-programmes>
     {lede}
     {started && <p className={styles.celebrate} role="status">Started. The first steps are below.</p>}
-    {refused && <p role="status">{refused === "full"
+    {refused && !(refused === "full" && runs.length < MAX_RUNS) && <p role="status">{refused === "full"
       ? `You have ${MAX_RUNS} saved programmes. Remove a finished one to start another. You can finish a running one first.`
       : "This programme couldn’t be started."}</p>}
 

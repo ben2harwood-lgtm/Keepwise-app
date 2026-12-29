@@ -64,7 +64,7 @@ export default function PhotoCleaner() {
   return <div className={styles.tool}>
     <p>This tool works in this tab. Use a real photo from this phone or computer. KeepWise does not upload or keep it.</p>
     <p>Choose a JPEG or PNG photo up to {PHOTO_LIMITS.mib} MiB. Some browsers can also open HEIC photos.
-      {" "}Larger photos are made smaller to fit {(PHOTO_LIMITS.pixels / 1_000_000).toLocaleString("en-GB")} million pixels in total, keeping their shape.</p>
+      {" "}Photos over 50 million pixels, or over 16,384 pixels on any side, can’t be opened. Other large photos are made smaller to fit {(PHOTO_LIMITS.pixels / 1_000_000).toLocaleString("en-GB")} million pixels in total, keeping their shape.</p>
     <ImageWarning />
     <label>
       <strong>Choose a photo</strong>
