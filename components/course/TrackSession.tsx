@@ -46,7 +46,7 @@ export function TrackSession({ sessionId }: { sessionId: string }) {
           </p>
         ) : (
           <p className={styles.text}>
-            This keeps in this browser that session {session.number} is finished, and the day. From then on, it also keeps the step you reached in an unfinished session, so you can carry on. No names or answers, and nothing is sent to us. Anyone who uses this browser could see it, and you can forget it on the course page.
+            This keeps in this browser that session {session.number} is finished, and the day. From then on, it also keeps the age route you chose and the step you reached in an unfinished session, so you can carry on. No names or answers, and nothing is sent to us. Anyone who uses this browser could see it, and you can forget it on the course page.
           </p>
         )}
       </div>

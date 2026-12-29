@@ -74,7 +74,7 @@ const WEEK_LATER: Step[] = [
   },
 ];
 
-const MAKER = "Maker check: on a pretend picture card, write a made-up photographer’s name, then cover it. Ask your partner who took the picture and how they’d find out. Uncover it and compare.";
+const MAKER = "Maker check: on a pretend picture card, write a made-up photographer’s name, then cover it. Ask your partner who took the picture and how they’d find out. Uncover it. What does the name tell you, what is still unknown, and which separate pretend record could confirm it?";
 
 export const ROUTES: readonly Route[] = [
   {
@@ -132,12 +132,12 @@ export const ROUTES: readonly Route[] = [
         title: "3. A mountain so perfect it looks made",
         cards: [{ from: "Clue card", text: "A national park's own website shows it, with a photographer's name next to it." }],
         options: [
-          fine(TRAY, "That works. Who does the park name? Ask your teacher to check permission before putting it up. We still don’t know whether it was changed.",
-            ["The mountain waits in the tray.", "You can read the park page again."]),
+          hmm(WALL, "The park's own site names who took it, but we still don’t know whether it was changed. Keep it in the tray until we check. Then ask your teacher about permission and credit.",
+            ["Visitors might think nothing was changed.", "Move it to the tray until it’s checked."]),
           hmm(STICKER, "Nothing here says it was made. Look at what the park's page shows.",
             ["The sticker would tell visitors something we don't know.", "Read the park page again."]),
-          ok(WALL, "Yes. It looked too perfect, but the park's own site names who took it. Ask your teacher to check who owns it, whether we can show it here and how to credit the photographer. We still don’t know whether it was changed.",
-            ["Your teacher checks permission first.", "Once they confirm, the mountain goes up with the credit they agree."]),
+          ok(TRAY, "Yes. Who does the park name? It waits in the tray until we know whether it was changed. Then ask your teacher to check permission and how to credit the photographer.",
+            ["The mountain waits in the tray.", "You can read the park page again."]),
         ],
       },
       {
@@ -296,7 +296,7 @@ export const ROUTES: readonly Route[] = [
             ["Your friend isn't sure either.", "Look at the first source and the other outlets."]),
           hmm("Hold it: it looks fake", "How it looks doesn't settle it. What does the trail show?",
             ["A real report might get dismissed.", "Compare the other crews’ footage."]),
-          ok("The reports support today’s event", "Separate reporters support the event. I can’t tell whether this clip was edited.",
+          ok("The reports support today’s event", "Separate reporters support the event. I can’t tell whether this clip was edited, so I’d leave it unshared.",
             ["Other reporters have made separate recordings of the event.", "You can explain why you trust the report."]),
         ],
       },

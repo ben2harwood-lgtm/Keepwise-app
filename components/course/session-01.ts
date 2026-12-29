@@ -39,7 +39,7 @@ const makeCard = (mission: string, recovery: string[]): Step => ({
   body: [
     EMERGENCY_FIRST,
     recovery[0],
-    "For other requests, your rule: pause, and check on a trusted number you found separately, not one the message gives. If nobody answers, or someone else may have that phone, check face to face or with another trusted person. You can check even if the caller gets cross.",
+    "For other unexpected requests for money, codes, private details or a change to plans, your rule: pause, and check on a trusted number you found separately, not one the message gives. If nobody answers, or someone else may have that phone, check face to face or with another trusted person. You can check even if the caller gets cross.",
     `If you were on a call: ${CALL_LINE}`,
     ...recovery.slice(1).filter(line => line !== EMERGENCY_FIRST && !line.startsWith("Someone in danger now?")),
     MAKER,
@@ -170,7 +170,7 @@ export const ROUTES: readonly Route[] = [
         kind: "choice",
         ...help.payment,
         title: "Swap roles. Help your grown-up decide",
-        lead: "Adult, read this made-up message and say, “Oh, poor thing, I’ll just send it…” Child, tell your adult what to do. Either of you can press Stop.",
+        lead: "Adult, read this made-up message and say, “Oh, poor thing, I’ll just send it…” Child, tell your adult what to do. Either of you can stop at any time.",
         message: {
           from: "Unknown number",
           text: "Mum, it's me, phone broke, this is my new number. Can you send £20 for the bus? Don't ring, I'm on the bus.",
@@ -226,7 +226,7 @@ export const ROUTES: readonly Route[] = [
         options: [
           { repair: MONEY_REPAIR,
             label: "Send the code from the banking text now", outcome: "retry", feedback: `${RETRY} A banking code is a key to an account.`,
-            consequence: ["Someone else could get into the account.", "Rewind and leave the code unread."],
+            consequence: ["Someone else could get into the account.", "Rewind. Read the bank’s warning privately. Don’t share or use the code. Contact your bank straight away."],
           },
           {
             label: "Wait a while and see what happens", outcome: "stay", feedback: "Good that you kept the code private. If someone asks for a real banking code or one arrives unexpectedly, contact your bank straight away using the money steps in Help now. How could you also check whether Mum needs help?",
@@ -342,7 +342,7 @@ export const ROUTES: readonly Route[] = [
             ["The music can wait a moment.", "You keep control of your account."]),
           no("Send Nell my login so she can print it before lunch", "That would let someone use your account.",
             ["Someone else could use your account.", "Go back and offer help without the login."], CODE_REPAIR),
-          hmm("Ask her to sing our first line to prove it’s her", "Other people heard you rehearse too.",
+          hmm("Ask her to sing our first line to prove it’s her", "Someone else could know the song or copy her voice.",
             ["A familiar tune comes back.", "Put the recording aside and check another way."]),
         ],
       },
@@ -385,7 +385,7 @@ export const ROUTES: readonly Route[] = [
         options: [
           { repair: MONEY_REPAIR,
             label: "Move the money", outcome: "retry", feedback: `${RETRY} What is it asking you to do?`,
-            consequence: ["The balance could go where the caller chooses.", "Rewind and end the call before making a transfer."],
+            consequence: ["The balance could go where the caller chooses.", "Rewind. Don’t transfer anything. Hang up and contact your bank on a number you already have."],
           },
           {
             label: "Hang up and contact the bank yourself", outcome: "next", feedback: "Yes. A request to move your money to a new account is a warning sign. Knowing four digits doesn't tell you who is calling. Next: which number?",

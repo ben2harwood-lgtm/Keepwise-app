@@ -63,7 +63,7 @@ const openings: Record<number, Opening> = {
     options: [
       ok("Write our own words and ask the teacher about any extra help", "We can explain our own lines. The teacher can clear up what else is allowed.", ["The bubbles use your own words.", "Explain what made the difference."]),
       retry("Get the tool to fill the bubbles too", "The sheet only mentions colours. Who can tell us what other help is allowed?", ["The tool supplies your dialogue.", "Pause and try another way."]),
-      retry("Let the tool fill the bubbles now and tell the teacher what it did afterwards", "Telling the teacher is kind, but the sheet only mentions colours. Who can say what other help is allowed before we start?", ["The rules are still unclear.", "Pause and try another way."]),
+      retry("Let the tool fill the bubbles now and tell the teacher what it did afterwards", "It’s honest to tell the teacher, but telling them afterwards doesn’t give us permission. The sheet only mentions colours. Who can say what other help is allowed before we start?", ["The rules are still unclear.", "Pause and try another way."]),
     ],
     alongside: "Adult, ask once. Where would you draw the line between finding a rhyme and writing the verse?",
     "hard-cases": "Adult, ask once. How would you use your test results to show that the whole evaluation is your own work?",
@@ -107,17 +107,17 @@ const openings: Record<number, Opening> = {
     options: [
       retry("Ask the stranger if they’re in charge", "They could just say yes. Who did we know before the chat started?", ["The stranger says yes.", "Pause and try another way."]),
       ok("Ask our grown-up to ring the organiser from their contacts", "We know how to reach the organiser. The list stays with us while we ask.", ["The list stays private.", "Explain what made the difference."]),
-      hmm("Wait and see whether the stranger messages again before doing anything", "Waiting is fine. While we wait, we can ask someone we know: how do we reach the organiser?", ["The request stays unresolved.", "Try the decision again."]),
+      hmm("Wait and see whether the stranger messages again before doing anything", "Leave the message unanswered. Ask a grown-up you trust now. How could they reach the organiser?", ["The request stays unresolved.", "Try the decision again."]),
     ],
     alongside: "Adult, ask once. If the manager didn’t answer, who could help while you stay with the team?",
     "hard-cases": "Adult, ask once. What would you do with the key if the owner couldn’t be reached?",
   },
   10: {
-    model: "My grown-up is about to forward a request for our club photo. I say, “Can we check first?” They ring the leader from their contacts. She didn’t ask for it, so the photo stays put.",
+    model: "My grown-up is about to send our club photo to someone who asked for it. I say, “Can we check first?” They ring the leader from their contacts. She didn’t ask for it, so the photo stays put.",
     lead: "A new chat asks for our concert passes. I’ve asked my grown-up to wait. How could they check who needs the passes?",
     options: [
       retry("Reply in the new chat and ask for proof", "That keeps us in the same chat. Which contact did we have before it started?", ["A second message offers proof.", "Pause and try another way."]),
-      hmm("Show the message to the friend who came with us and see what they say", "A friend can give an opinion, but not an answer. Which contact did we have before the chat started?", ["Your friend has no booking record.", "Try the decision again."]),
+      hmm("Show the message to the friend who came with us and see what they say", "Your friend might help, but the organiser can confirm who needs the passes. Which contact did we have before the chat started?", ["Your friend has no booking record.", "Try the decision again."]),
       ok("Ring the organiser on the number we saved when we booked", "Our grown-up can ask the organiser directly. We leave the new chat unanswered.", ["The organiser checks the passes.", "Explain what made the difference."]),
     ],
     alongside: "Adult, ask once. Who else could help if Jas didn’t answer?",

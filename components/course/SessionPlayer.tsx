@@ -72,7 +72,7 @@ export function roles(route: Route | typeof SAMPLE, step: Step) {
 }
 
 /** Everything on a step, in reading order, for read aloud. */
-export function stepSpeech(step: Step, revealed: boolean, feedback?: string, consequenceOrDraft?: string[], recovery?: string): string {
+export function stepSpeech(step: Step, revealed: boolean, feedback?: string, consequenceOrDraft?: string[], recovery?: string, clued = false): string {
   const parts: string[] = [step.title];
   if (step.kind === "read" || step.kind === "end") parts.push(...step.body);
   if (step.kind === "read" && step.cards) parts.push(...step.cards.map((c) => `${c.from}: ${c.text}`));
@@ -86,7 +86,8 @@ export function stepSpeech(step: Step, revealed: boolean, feedback?: string, con
   }
   if (step.kind === "phrase") parts.push(step.lead, `Made up. ${step.whole}`, "Choices:", ...step.options.map((o, i) => `Choice ${i + 1}: ${o.label}`));
   if (step.kind === "contacts") parts.push(step.lead, ...(step.known ? [step.known] : []), "Contacts:", ...step.contacts.map((o) => `${playerLabel(o)}.`));
-  if (step.kind === "say") parts.push(step.prompt, ...(revealed ? [...(step.clue ? [step.clue] : []), ...step.example] : []));
+  // A clue the family asked for is read whenever it shows, before and after the example.
+  if (step.kind === "say") parts.push(step.prompt, ...(step.clue && (clued || revealed) ? [step.clue] : []), ...(revealed ? step.example : []));
   if (step.kind === "plan") {
     parts.push(step.prompt, ...step.routines.map((r, i) => `${i + 1}. ${r.when}, then I`));
     if (revealed) parts.push(...step.routines.map((r, i) => `${i + 1}. ${r.example}`));
@@ -272,8 +273,14 @@ export function SessionPlayer({
 
   useEffect(() => {
     if (!course) return;
-    const kept = coursePlace(sessionId);
-    if (kept && routes.some(option => option.id === kept.route)) setPlace(kept);
+    // Read again when another tab forgets or changes the record, so only a place that is still kept is offered.
+    const sync = () => {
+      const kept = coursePlace(sessionId);
+      setPlace(kept && routes.some(option => option.id === kept.route) ? kept : undefined);
+    };
+    sync();
+    window.addEventListener("storage", sync);
+    return () => window.removeEventListener("storage", sync);
   }, [course, sessionId, routes]);
 
   // Keep the place as the family moves on: only the session, the route and the step number (rehearsal 2, item 10).
@@ -314,7 +321,7 @@ export function SessionPlayer({
     setReviewing(false);
     setIndex(startIndex);
     // A fresh start drops an older place for this session, so "Carry on" never goes back to it.
-    if (course && startIndex === 0 && place) {
+    if (course && next && "id" in next && !next.practice && startIndex === 0 && place) {
       keepCoursePlace(sessionId, null);
       setPlace(undefined);
     }
@@ -547,7 +554,7 @@ export function SessionPlayer({
     reading.play([
       course && PRACTICE, cue,
       ...reminders.map((message) => `${message.from}: ${message.text}`),
-      stepSpeech(step, revealed, feedback, consequenceOrDraft, recoveryFor(step, picked)),
+      stepSpeech(step, revealed, feedback, consequenceOrDraft, recoveryFor(step, picked), clued),
       endReview?.title,
       step.kind === "contacts" && done(picked) && step.after?.join(" "),
       (step.kind === "choice" || step.kind === "contacts") && step.followUp && done(picked) && step.followUp,
@@ -868,7 +875,7 @@ function MessageCard({ message }: { message: Message }) {
 
 function Cards({ cards }: { cards: Message[] }) {
   return (
-    <ul className={styles.cards} aria-label="Made-up sources to check">
+    <ul className={styles.cards} aria-label="Sources to check">
       {cards.map((card) => (
         <li key={card.from + card.text} className={styles.card}>
           <span className={styles.cardFrom}>{card.from}</span>

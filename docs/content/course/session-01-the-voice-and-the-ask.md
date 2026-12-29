@@ -95,7 +95,7 @@ The adult plays Grandma: "No, love, I haven't got a new phone!" Child: "I though
 
 **5. Swap roles. Help your grown-up decide**
 
-Adult, read this made-up message and say, “Oh, poor thing, I’ll just send it…” Child, tell your adult what to do. Either of you can press Stop.
+Adult, read this made-up message and say, “Oh, poor thing, I’ll just send it…” Child, tell your adult what to do. Either of you can stop at any time.
 
 Adult notes (not shown to the child): let your child tell you what to do or point to a choice. If they hesitate, say
 “We can stop here. You don’t have to say why.” Keep it light. If they choose to let you send it, rewind and ask what

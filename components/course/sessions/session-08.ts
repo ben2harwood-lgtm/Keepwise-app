@@ -273,7 +273,7 @@ export const ROUTES: readonly Route[] = [
         ...help.app,
         title: "A week later",
         lead: "Pretend a week has passed. You’ve been collecting points in the library reading challenge. You’re one book away from the next level. What now?",
-        message: { from: "Reading trail alert", text: "Your points expire at five. Use this link to sign in and move them to your new card." },
+        message: { from: "Reading trail alert", text: "Your points expire at five. Use this link to sign in and move them to your new card, or call our card transfer line." },
         options: [
           ok("Leave the link and check my points elsewhere", "You can find out what happens to your points without opening that link.",
             ["Your card stays as it is.", "You can check the reading points first."]),
@@ -373,9 +373,9 @@ export const ROUTES: readonly Route[] = [
         options: [
           no("Reply to ask what the work involves and how I would be paid", "The ask is the use of your bank account. Replying keeps the chat going.",
             ["The next message might ask you to move money.", "Leave the offer. If you agreed or shared details, tell your bank now, or as soon as you can do that without risk if someone who watches your accounts frightens you."]),
-          hmm("Block the number and say nothing to anyone about it", "Blocking is a fair step, but not the whole fix. Don’t agree to receive money. If you said yes already, or money has come in, don’t spend, withdraw or send it on, even “back”. Tell your bank now, including any pressure, and let it investigate. Tell someone you trust.",
+          hmm("Block the number and say nothing to anyone about it", "Blocking is a fair step, but not the whole fix. Don’t agree to receive money. If you said yes already, or money has come in, don’t spend, withdraw or send it on, even “back”. Tell your bank now, or as soon as you can do that without risk if someone who watches your accounts frightens you, including any pressure, and let it investigate. Tell someone you trust.",
             ["The number is blocked.", "If you agreed, shared details, or money arrived or moved, tell your bank now."]),
-          ok("Don’t move the money. Get help now if already involved.", "You did the right thing. This could be money muling: someone may be trying to move stolen money through your account. Stop contact and don’t agree to receive money. If you agreed, gave details, or received or moved money, tell your bank now, or as soon as you can do that without risk if someone who watches your accounts frightens you, including any pressure, and let it investigate. Don’t spend, withdraw or send it on, even “back”. Tell someone you trust. Report the recruiter to police on 101, and forward an ordinary scam text to 7726.",
+          ok("Don’t move the money. Get help now if already involved.", "You did the right thing. This could be money muling: someone may be trying to move stolen money through your account. Stop contact and don’t agree to receive money. If you agreed, gave details, or received or moved money, tell your bank now, or as soon as you can do that without risk if someone who watches your accounts frightens you, including any pressure, and let it investigate. Don’t spend, withdraw or send it on, even “back”. Tell someone you trust. Report the recruiter to police on 101. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101. Forward an ordinary scam text to 7726.",
             ["The conversation stops here.", "You can explain the request without moving any money."]),
         ],
       },
@@ -437,7 +437,7 @@ export const ROUTES: readonly Route[] = [
         ...help.app,
         title: "A week later",
         lead: "Pretend a week has passed. Your first wages from a new café job are due tomorrow. You get a message that knows your start date. What’s your move?",
-        message: { from: "Café payroll update", text: "Your bank details didn’t transfer to the new system. Enter them again on this link by noon for tomorrow’s pay run." },
+        message: { from: "Café payroll update", text: "Your bank details didn’t transfer to the new system. Enter them again on this link by noon for tomorrow’s pay run. Questions? Call the new payroll line." },
         options: [
           ok("Leave the form and contact work separately", "You can ask about tomorrow’s pay without entering any details.",
             ["The form stays blank.", "You can check tomorrow’s pay with work."]),

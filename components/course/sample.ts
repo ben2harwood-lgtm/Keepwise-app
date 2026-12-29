@@ -20,7 +20,8 @@ export const SAMPLE: Pick<Route, "name" | "how" | "steps"> = {
         {
           label: "Send Pat the photo now",
           outcome: "retry",
-          feedback: "Someone could spend the gift card even if you still have it. In this practice, try another choice. Already sent a real gift card code or photo? Tell a trusted adult now and use the gift card steps in Help now.",
+          feedback: "Someone could spend the gift card even if you still have it. In this practice, try another choice.",
+          repair: "Already sent a real gift card code or photo? Tell a trusted adult now and use the gift card steps in Help now.",
         },
         ok("Check with Pat another way", "You still have the code. How could you reach Pat?"),
         hmm("Ask for a voice note", "A voice might sound like Pat’s. What else would help?"),

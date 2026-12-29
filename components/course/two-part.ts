@@ -13,7 +13,7 @@ export const RECAP_TITLE = "Welcome back";
 
 export const BREAK_NOTE = "Two sittings, with a break halfway. You can stop after any step.";
 
-export const FIRST_ROUTINE = "Pause, and check another way: a trusted number you already have, or face to face.";
+export const FIRST_ROUTINE = "Pause, and check another way: a trusted number you already have, or ask them when you next see them anyway. Don’t arrange a meeting because of the message.";
 
 export function twoPartEnabled() {
   return process.env.COURSE_TWO_PART !== "0";

@@ -79,7 +79,7 @@ const WEEK_LATER: Step[] = [
   },
 ];
 
-const MAKER = "Maker check: on paper, hide the made-up school name ‘Moon School’ in a pretend prompt. Point to it and replace it with a blank. Leave everyone’s real details out.";
+const MAKER = "Maker check: on paper, hide the made-up school name ‘Moon School’ in a pretend prompt. Ask your partner to find it, then replace it with a blank together. Leave everyone’s real details out.";
 
 export const ROUTES: readonly Route[] = [
   {
@@ -251,8 +251,8 @@ export const ROUTES: readonly Route[] = [
             ["Your name and class go into the chat.", "Send just the science question."]),
           ok("Send it", "Yes. Nothing personal. That's a good use.",
             ["The explanation starts with the question alone.", "Your details stay out of it."]),
-          hmm("Change it first", "There's nothing to take out of this one.",
-            ["You could add details nobody needs.", "Try just the science question."]),
+          hmm("Add my school so it knows what we study", "The question doesn’t need your school. Keep it to the science question.",
+            ["The tool gets a detail it doesn’t need.", "Try just the science question."]),
         ],
       },
       {

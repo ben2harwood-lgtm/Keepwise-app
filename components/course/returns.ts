@@ -81,12 +81,12 @@ const COMPARE: Partial<Record<Route["id"], Step[]>> = {
     {
       kind: "choice", ...help.source, title: "Three results", lead: COMPARE_LEAD, message: POOL_POST, cards: POOL,
       options: [
-        hmm("The operator’s update", "That one gives different details. Which result uses the post’s own words?",
-          ["The update says something new.", "Find the result that copies the post."]),
+        hmm("The operator’s update", "That one gives different details. Which result repeats the post’s claim?",
+          ["The update says something new.", "Find the result that repeats the post’s claim."]),
         ok("The local chat page", "Yes. It repeats the claim. That gives us no independent confirmation. Next, who runs the pool?",
-          ["You’ve found a copy, not a source.", "Look for whoever runs the pool."]),
-        hmm("The swim club newsletter", "It’s older and about training. Which result uses the post’s own words?",
-          ["The newsletter talks about something else.", "Find the result that copies the post."]),
+          ["You’ve found the same claim again. That doesn’t confirm it.", "Look for whoever runs the pool."]),
+        hmm("The swim club newsletter", "It’s older and about training. Which result repeats the post’s claim?",
+          ["The newsletter talks about something else.", "Find the result that repeats the post’s claim."]),
       ],
     },
     {
@@ -95,7 +95,7 @@ const COMPARE: Partial<Record<Route["id"], Step[]>> = {
         ok("The operator’s update", "Yes. The operator says the pool reopens on the 20th. The post says it closes for good. Pass on the operator’s version, or nothing.",
           ["You can tell friends the real dates.", "The post’s “for good” doesn’t spread further."]),
         hmm("The local chat page", "That one repeats the post. Who runs the pool?",
-          ["The same words appear again.", "Look for the pool operator’s own update."]),
+          ["The same claim appears again.", "Look for the pool operator’s own update."]),
         hmm("The swim club newsletter", "The club uses the pool but doesn’t run it. Which result is from the operator?",
           ["The newsletter is about training.", "Find the operator’s update."]),
       ],
@@ -118,7 +118,7 @@ const COMPARE: Partial<Record<Route["id"], Step[]>> = {
       kind: "choice", ...help.source, title: "Three results", lead: COMPARE_LEAD, message: FEST_POST, cards: FEST,
       options: [
         ok("The fan forum", "Yes. It repeats the claim. That gives us no independent confirmation. Next, who runs the festival?",
-          ["You’ve found a copy, not a source.", "Look for the organiser’s own update."]),
+          ["You’ve found the same claim again. That doesn’t confirm it.", "Look for the organiser’s own update."]),
         hmm("The organiser’s own site", "That one gives different details. Which result repeats the screenshot’s claim?",
           ["The site says something new.", "Find the result that copies the claim."]),
         hmm("The local paper", "That story is from last year. Which result repeats today’s claim?",

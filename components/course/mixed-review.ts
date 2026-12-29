@@ -61,7 +61,7 @@ const rounds: Record<number, Case[]> = {
     // 5A.9
     scene("Music practice", "Your practice partner", "Our teacher said we can quiz each other. Can you ask me to name an instrument?",
       hmm("Say no to any help with schoolwork", "Who would be doing the remembering if you asked the question?"),
-      hmm("Look up the instruments on my phone first", "That could help later. Ask your partner to name an instrument first and give them time to remember. You can check the answer together afterwards."),
+      hmm("Show my partner the instrument names before asking", "That gives away the answers before they try to remember. Ask your partner to name an instrument first and give them time to remember. You can check the answer together afterwards."),
       ok("Ask a question and let them answer", "Your partner gets to remember the name. That’s the practice your teacher agreed to.")),
     // 6A.2
     scene("The pond picture", "Club chat", "Three white foxes by the pond! Put this photo by Noor on the wildlife wall.",

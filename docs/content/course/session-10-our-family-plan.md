@@ -15,7 +15,7 @@ The [decision table](decision-table.md) numbers the cases 10A.1 to 10A.9, 10B.1 
 
 **A · Adult, read this example**
 
-> My grown-up is about to forward a request for our club photo. I say, “Can we check first?” They ring the leader from their contacts. She didn’t ask for it, so the photo stays put.
+> My grown-up is about to send our club photo to someone who asked for it. I say, “Can we check first?” They ring the leader from their contacts. She didn’t ask for it, so the photo stays put.
 
 **Finish the check** · Read the prompt, then let the child point or say which option they choose.
 
@@ -31,7 +31,7 @@ the first mixed case before asking the one question for their route.
 ### Adult key for the opening
 
 - A · Try again — “Reply in the new chat and ask for proof” That keeps us in the same chat. Which contact did we have before it started?
-- A · Think again — “Show the message to the friend who came with us and see what they say” A friend can give an opinion, but not an answer. Which contact did we have before the chat started?
+- A · Think again — “Show the message to the friend who came with us and see what they say” Your friend might help, but the organiser can confirm who needs the passes. Which contact did we have before the chat started?
 - A · Continue — “Ring the organiser on the number we saved when we booked” Our grown-up can ask the organiser directly. We leave the new chat unanswered.
 - B · Adult, ask once. Who else could help if Jas didn’t answer?
 - C · Adult, ask once. How would you get back in touch with the college IT desk after hanging up?

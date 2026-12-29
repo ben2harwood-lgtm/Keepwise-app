@@ -41,7 +41,7 @@ the opening case and choose a contact before asking the one question for their r
 
 - A · Try again — “Ask the stranger if they’re in charge” They could just say yes. Who did we know before the chat started?
 - A · Continue — “Ask our grown-up to ring the organiser from their contacts” We know how to reach the organiser. The list stays with us while we ask.
-- A · Think again — “Wait and see whether the stranger messages again before doing anything” Waiting is fine. While we wait, we can ask someone we know: how do we reach the organiser?
+- A · Think again — “Wait and see whether the stranger messages again before doing anything” Leave the message unanswered. Ask a grown-up you trust now. How could they reach the organiser?
 - B · Adult, ask once. If the manager didn’t answer, who could help while you stay with the team?
 - C · Adult, ask once. What would you do with the key if the owner couldn’t be reached?
 
@@ -430,7 +430,7 @@ Now you are the one being asked. The adult plays each family member.
 
 > Adult
 >
-> This one's from my work email, it's just the usual payslip notice.
+> This one's from my work email. It says: ‘Your payslip for this month is ready in the payroll portal. No action needed.’
 
 - "Forward it to a friend and ask them to check it for you"
 - "That looks normal. If you're unsure, open payroll the way you usually do."

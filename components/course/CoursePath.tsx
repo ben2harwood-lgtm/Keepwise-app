@@ -167,7 +167,7 @@ export function CoursePath({ clearing = "" }: { clearing?: string } = {}) {
         </ol>
         {finished > 0 && (
           <p className={styles.forget}>
-            Kept in this browser only: which sessions are finished, the day, and the step you reached in an unfinished session.{" "}
+            Kept on this device only: which sessions are finished, the day, and the age route and step you reached in an unfinished session. The phone app also keeps which session to carry on.{" "}
             <button type="button" className={styles.textButton} onClick={forget}>
               Forget progress on this device
             </button>

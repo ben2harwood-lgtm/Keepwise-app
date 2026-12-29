@@ -45,7 +45,7 @@ const practice: Partial<Record<number, Step[]>> = {
       lead: "A chatbot gives you a fact and names a book. How would you put it on your poster?",
       items: scramble(chatbot), answer: chatbot,
       hint: "What must you find before you can put the fact on the poster?",
-      feedback: "The book says the same thing. Check who wrote it and that it’s up to date for your poster. Then the fact can go up, with the book’s name under it.",
+      feedback: "Check who wrote the source you found and whether it’s up to date. If it supports the fact, put the fact on your poster and name the source you checked.",
     },
     {
       kind: "sort", title: "Homework helpers", lead: "Three messages arrive while you do your homework. What would you do with each one?",
@@ -86,7 +86,7 @@ const practice: Partial<Record<number, Step[]>> = {
       kind: "phrase", title: "The quiz app", whole: "Make your own quiz! Choose a colour for your quiz. Type your home address to start.", lead: "This is pretend. Leave the tool closed. For real practice, check the age rule and permission with your grown-up and check what your teacher allows for this task. A new quiz app wants you to start. Which words ask for something that never goes in?",
       options: [
         hmm("Make your own quiz!", "That tells you what the app does. Which words ask for something about you?"),
-        hmm("Choose a colour for your quiz.", "A colour is enough for this quiz. Which words would say who you are?"),
+        hmm("Choose a colour for your quiz.", "A colour is enough for this quiz. Which words ask where you live?"),
         ok("Type your home address to start.", "Your address is on the never-goes-in list. Close the box and show your grown-up."),
       ],
     },
@@ -100,9 +100,9 @@ const practice: Partial<Record<number, Step[]>> = {
     {
       kind: "sort", title: "Before you type", lead: "Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. Three things pop up. What would you do with each one?",
       messages: [
-        { text: "The chatbot asks for your full name and school “so it can help you better”.", action: "Don’t reply. Get help.", why: "It doesn’t need them. Leave them out, or stop and tell an adult. You can always skip the tool and ask a person instead." },
+        { text: "The chatbot asks for your full name and school “so it can help you better”.", action: "Don’t reply. Get help.", why: "It doesn’t need them. Don’t type them. Stop and tell an adult you trust. You can always skip the tool and ask a person instead." },
         { text: "Your cousin beside you asks which animal should star in your story.", action: "Go ahead", why: "That’s a fun question with nothing private in it. Pick an animal. It’s also fine to check first or ask for help." },
-        { text: "An avatar app asks to use your camera.", action: "Check first", why: "Leave it off, or check first with an adult you trust. A drawing or a made-up face may do the job, as long as it doesn’t show your name, badge or places." },
+        { text: "An avatar app asks to use your camera.", action: "Check first", why: "Leave it off and check first with an adult you trust: a camera can show your face and where you are. A drawing or a made-up face may do the job, as long as it doesn’t show your name, badge or places." },
       ],
     },
   ],
