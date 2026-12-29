@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { APPLE_PAYWALL_PATH } from "../../lib/apple-iap/config";
-import { APPLE_SUBSCRIPTIONS_URL, APPLE_UK_TERMS_URL } from "../../lib/apple-iap/paths";
+import { APPLE_SUBSCRIPTIONS_URL } from "../../lib/apple-iap/paths";
+import { brand } from "../../lib/brand";
 import { isPreviewSite } from "../../lib/preview";
 import type { ApplePaywallCopy, ApplePaywallGatedCopy } from "../../lib/apple-iap/copy";
 import { KEY_FACTS, keyFactsReady, planFacts, planIncludes } from "../../lib/apple-iap/facts";
@@ -19,14 +20,16 @@ export { appleStore, sendTransaction, type AppleStore, type StoreProduct } from 
  *    from Apple (its notifications, and the catch-up timer) instead;
  *  - otherAccount, needsSupport: the server kept the purchase (409); notNow: start refused (409), so no sheet;
  *  - signIn: the server asked for sign-in (401, or "sign in again" for an unlinked purchase): the purchase is kept;
+ *  - uncertain (roll-85 Q05 W2.11): the purchase call itself broke after Apple's sheet may have opened, so nobody knows
+ *    whether it went through: never "failed", never Subscribe again on this screen;
  *  - nothing: Restore found nothing; failed: StoreKit failed, nothing was bought; unavailable: no products.
  * Every state after a purchase or restore hides the buy buttons, so nothing ever invites a second purchase.
  * While their wording is pending Ben, awaiting falls back to the approved "confirming" line; otherAccount,
  * needsSupport, notNow and nothing show no line at all (docs/launch/APPLE-SUBSCRIPTIONS.md).
  */
-type Status = "idle" | "confirming" | "awaiting" | "otherAccount" | "needsSupport" | "notNow" | "signIn" | "nothing" |
-  "failed" | "unavailable";
-const NO_BUYING: readonly Status[] = ["confirming", "awaiting", "otherAccount", "needsSupport", "notNow", "signIn", "unavailable"];
+type Status = "idle" | "confirming" | "awaiting" | "uncertain" | "otherAccount" | "needsSupport" | "notNow" | "signIn" |
+  "nothing" | "failed" | "unavailable";
+const NO_BUYING: readonly Status[] = ["confirming", "awaiting", "uncertain", "otherAccount", "needsSupport", "notNow", "signIn", "unavailable"];
 
 /**
  * What Restore says when it brings nothing, or fails. It proves nothing about a purchase already under way (waiting for a
@@ -42,9 +45,14 @@ export const COMPLETED_PATH = "/account";
  * accountHash: the signed-in account's mark (lib/billing/apple/account-mark.ts), or null when nobody is signed in. Required,
  * so the screen always knows whose purchase it may finish.
  */
-export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash }: {
+export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash, buying = true }: {
   copy: ApplePaywallCopy; gated: ApplePaywallGatedCopy; productIds: readonly string[]; signedIn: boolean;
   accountHash: string | null;
+  /**
+   * Roll-85 Q02 J01-1, J01-4: false when this adult may not start a purchase here (sales closed, or something already pays
+   * for them): Restore and Manage only, with no plans and no Subscribe.
+   */
+  buying?: boolean;
 }) {
   const [products, setProducts] = useState<StoreProduct[] | null>(null);
   const [status, setStatus] = useState<Status>("idle");
@@ -106,11 +114,12 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash }:
         deliver(signedTransactions, false);
       } else if (unverified > 0) setStatus("awaiting");
       // Ask to Buy still waiting for a parent: not unfinished yet, so only the phone's own note says so. Another
-      // account's request on this phone is not this adult's purchase, and says nothing here.
-      else if (Array.isArray(waiting) && waiting.some(({ account }) => !account || account === accountHash)) setStatus("confirming");
+      // account's request on this phone is not this adult's purchase, and says nothing here. Roll-85 Q02 J01-6: a request
+      // a parent may yet decline is "awaiting", not "confirming" (no payment is known to be under way).
+      else if (Array.isArray(waiting) && waiting.some(({ account }) => !account || account === accountHash)) setStatus("awaiting");
       setLooked(true);
     }, () => { if (!showing.gone) setStatus("unavailable"); });
-    store.products({ ids: productIds }).then(({ products: found }) => {
+    if (buying) store.products({ ids: productIds }).then(({ products: found }) => {
       if (showing.gone) return;
       // Only one-month and one-year plans, in the order of lib/apple-iap/config.ts. Prices come from StoreKit only.
       const known = productIds.flatMap(id => found.filter(p => p.id === id && p.periodValue === 1 &&
@@ -121,28 +130,45 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash }:
     }, () => { if (!showing.gone) setStatus(now => now === "idle" ? "unavailable" : now); });
     // Renewals, Ask to Buy approvals and redelivered transactions go to the server too, while signed in.
     const listening = store.addListener("transaction", ({ signedTransaction }) => {
-      if (signedIn) deliver([signedTransaction], false);
+      if (!signedIn || showing.gone) return;
+      // Roll-85 Q05 W2.4, Q02 J01-4: Subscribe goes the moment a transaction arrives, before the server has answered.
+      setStatus("confirming");
+      deliver([signedTransaction], false);
+    });
+    // Roll-85 Q02 J01-5: one the phone couldn't verify may already be paid for: waiting, and no Subscribe.
+    const unverified = store.addListener("unverified", () => {
+      if (signedIn && !showing.gone) setStatus("awaiting");
     });
     return () => {
       showing.gone = true;
       removeListener(listening);
+      removeListener(unverified);
     };
-  }, [productIds, signedIn, accountHash]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [productIds, signedIn, accountHash, buying]); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function buy(product: StoreProduct) {
     const productId = product.id;
     const store = appleStore();
     if (!store || !signedIn || busy) return;
-    if (!informed(product)) return; // J01-2, J01-3: never a purchase without the UK information and the renewal line.
+    if (!buying || !informed(product)) return; // J01-2, J01-3: never a purchase without the UK information and the renewal line.
+    const showing = life.current;
     setBusy(true);
+    let sheet = false;
     try {
       // J01-5: the server first says whether this account may buy, and gives the token Apple links the purchase to.
       const start = await startPurchase(productId, store);
+      if (showing.gone) return; // The screen closed, or another adult signed in, while the server answered: no sheet.
       if (start.kind === "sign-in") return setStatus("signIn");
       if (start.kind === "refused") return setStatus("notNow");
       if (start.kind === "unavailable") return setStatus("unavailable"); // The server's token is unusable: no sheet.
       if (start.kind === "failed") return setStatus("failed"); // No sheet opened: nothing was bought.
-      const result = await store.purchase({ productId, appAccountToken: start.accountToken, account: start.account });
+      // Roll-85 Q02 J01-3: the server's answer must be about the adult this screen belongs to (the page always passes
+      // that adult's mark when someone is signed in). Another account has signed in since the screen was drawn: no
+      // sheet, and the screen asks to sign in again.
+      if (accountHash !== null && start.account !== accountHash) return setStatus("signIn");
+      sheet = true;
+      const result = await store.purchase({ productId, appAccountToken: start.accountToken, account: start.account,
+        ...(start.testShopOnly ? { testShopOnly: true } : {}) });
       if (result.status === "purchased-verified" && result.signedTransaction) {
         setStatus("confirming");
         deliver([result.signedTransaction], false, accountHash ?? start.account);
@@ -151,7 +177,8 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash }:
       } else if (result.status === "failed") setStatus("failed");
       // Cancelled: nothing changes.
     } catch {
-      setStatus("failed");
+      // Roll-85 Q05 W2.11: once Apple's sheet may have opened, a broken answer says nothing about the payment.
+      if (!showing.gone) setStatus(sheet ? "uncertain" : "failed");
     } finally {
       setBusy(false);
     }
@@ -163,11 +190,12 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash }:
     if (!store || !signedIn || busy) return;
     setBusy(true);
     try {
-      const { signedTransactions } = await store.restore();
+      const { signedTransactions, unverified } = await store.restore();
       if (signedTransactions.length) {
         setStatus("confirming");
         deliver(signedTransactions, true);
-      } else setStatus(afterRestore("nothing"));
+      } else if ((unverified ?? 0) > 0) setStatus("awaiting"); // Roll-85 Q02 J01-5: possibly paid, never "nothing found".
+      else setStatus(afterRestore("nothing"));
     } catch {
       setStatus(afterRestore("failed"));
     } finally {
@@ -187,10 +215,16 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash }:
   }
 
   const signIn = `/sign-in?next=${encodeURIComponent(APPLE_PAYWALL_PATH)}`;
-  const canBuy = signedIn && looked && !NO_BUYING.includes(status);
+  const canBuy = buying && signedIn && looked && !NO_BUYING.includes(status);
   // role=status only on the result of what the person just did; the screen's standing words are plain text.
   const line = (text: string | null) => text ? <p role="status">{text}</p> : null;
   const plain = (text: string | null) => text ? <p>{text}</p> : null;
+  /** Roll-85 Q05: "email us" in the line is a link to the support address (no new words). */
+  const withEmail = (text: string | null) => {
+    const at = text?.indexOf("email us") ?? -1;
+    if (!text || at < 0) return line(text);
+    return <p role="status">{text.slice(0, at)}<a href={`mailto:${brand.supportEmail}`}>email us</a>{text.slice(at + 8)}</p>;
+  };
   /** Each plan's name and price, so its Subscribe button is read with them (no new words). */
   const planId = (productId: string, part: "name" | "price") => `kw-plan-${productId.replace(/[^a-z0-9]/gi, "-")}-${part}`;
   return (
@@ -199,8 +233,11 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash }:
       {status === "unavailable" ? <p role="status">{copy.unavailable}</p> : null}
       {status === "confirming" ? <p role="status">{copy.confirming}</p> : null}
       {status === "awaiting" ? line(gated.awaiting ?? copy.confirming) : null}
+      {/* Roll-85 Q05 W2.11: its own line once approved (CLM-400-350); until then the approved "confirming" line, which
+          never says that nothing was bought. */}
+      {status === "uncertain" ? line(gated.uncertain ?? copy.confirming) : null}
       {status === "otherAccount" ? line(gated.otherAccount) : null}
-      {status === "needsSupport" ? line(gated.needsSupport) : null}
+      {status === "needsSupport" ? withEmail(gated.needsSupport) : null}
       {status === "notNow" ? line(gated.notNow) : null}
       {status === "nothing" ? line(gated.nothingToRestore) : null}
       {status === "failed" ? <p role="alert">{copy.failed}</p> : null}
@@ -214,9 +251,12 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash }:
               .map(({ id, text }) => text ? <li key={id}>{text}</li> : null)}
             {KEY_FACTS.map(key => <li key={key}>{gated[key]}</li>)}
           </ul>
-          <p><a href={APPLE_UK_TERMS_URL}>{gated.appleTermsLink}</a></p>
+          {/* Roll-85 Q05: all the subscription information in one place, which links Apple's own terms. */}
+          <p><a href="/terms#apple">{gated.appleTermsLink}</a></p>
         </section>
       ) : null}
+      {/* Roll-85 Q05: how Apple charges, on its own and above the first Subscribe button. */}
+      <p>{copy.terms}</p>
       {products?.length ? (
         <ul>
           {products.map(product => (
@@ -233,7 +273,6 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash }:
           ))}
         </ul>
       ) : null}
-      <p>{copy.terms}</p>
       <p><a href="/terms">{copy.termsLink}</a> <span aria-hidden="true">·</span> <a href="/privacy">{copy.privacyLink}</a></p>
       <p>
         <button type="button" disabled={busy || !hasStore || !signedIn} onClick={() => void restore()}>{copy.restore}</button>{" "}

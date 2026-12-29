@@ -224,6 +224,23 @@ public class StoreRulesTest {
     }
 
     @Test
+    public void onlyAServerThatIsDownCountsAsUnavailable() {
+        // Roll-86 Q03 J01-17: 502, 503 and 504 for the page itself go to the bundled Home's note.
+        for (int status : new int[] {502, 503, 504}) assertTrue(String.valueOf(status), StoreRules.isUnavailableStatus(status));
+        for (int status : new int[] {200, 301, 401, 403, 404, 409, 429, 500}) assertFalse(String.valueOf(status), StoreRules.isUnavailableStatus(status));
+    }
+
+    @Test
+    public void onlyPagesNotSiteAnswersCountForTheDownNote() {
+        assertTrue(StoreRules.isPagePath("/"));
+        assertTrue(StoreRules.isPagePath("/app/plan"));
+        assertTrue(StoreRules.isPagePath("/apiary"));
+        assertFalse(StoreRules.isPagePath("/api/account/membership"));
+        assertFalse(StoreRules.isPagePath("/auth/callback"));
+        assertFalse(StoreRules.isPagePath("/api"));
+    }
+
+    @Test
     public void onlyNetworkErrorsCountAsUnreachable() {
         assertTrue(StoreRules.isUnreachableError(android.webkit.WebViewClient.ERROR_HOST_LOOKUP));
         assertTrue(StoreRules.isUnreachableError(android.webkit.WebViewClient.ERROR_CONNECT));

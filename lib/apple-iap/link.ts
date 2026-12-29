@@ -26,7 +26,15 @@ export function appleLinkFor(userAgent: string | null | undefined, host: string 
 export async function appleOfferTo(adult: { id: string } | null | undefined): Promise<boolean> {
   const asked = await headers();
   if (!appleLinkFor(asked.get("user-agent"), asked.get("host"))) return false;
-  if (!adult) return true;
+  return !adult || await appleBuyerFree(adult);
+}
+
+/**
+ * Roll-85 Q02 J01-4: whether this adult has nothing that already pays for them (membership, gift, free year, shared
+ * household, an open checkout): the start route's own question. Any doubt means no. The purchase screen asks it too, so a
+ * member who opens the address directly sees Restore and Manage, never Subscribe.
+ */
+export async function appleBuyerFree(adult: { id: string }): Promise<boolean> {
   try {
     const answer = await getDb()?.rpc("kwa_billing_source", { adult: adult.id, sharing: syncLive() });
     return !!answer && !answer.error && answer.data === null;

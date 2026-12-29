@@ -8,7 +8,7 @@ import { reviewerAddresses as scriptAddresses, madeUpRecord } from "../scripts/r
 import { isReviewRecord, reviewerAddresses } from "../lib/auth/reviewer";
 
 const ENV = { REVIEWER_NONE_EMAIL: "review-none4821@keepwise.uk", REVIEWER_EXPIRED_EMAIL: "review-expired4821@keepwise.uk",
-  REVIEWER_ACTIVE_EMAIL: "review-active4821@keepwise.uk" };
+  REVIEWER_ACTIVE_EMAIL: "review-active4821@keepwise.uk", REVIEWER_DELETION_EMAIL: "review-deletion4821@keepwise.uk" };
 // A clean environment: no database settings, so nothing here can reach one.
 const run = (args: string[], env: Record<string, string> = ENV) =>
   spawnSync(process.execPath, ["scripts/reviewer-accounts.mjs", ...args], { encoding: "utf8", env: { PATH: process.env.PATH ?? "", ...env } as unknown as NodeJS.ProcessEnv });
@@ -20,6 +20,8 @@ describe("the reviewer accounts command", () => {
     expect(result.status).toBe(0);
     expect(result.stdout).toContain("none: review-none4821@keepwise.uk");
     expect(result.stdout).toContain("active: review-active4821@keepwise.uk");
+    // Roll-92 Q03 J01-2: the account reviewers delete, so the others keep their states.
+    expect(result.stdout).toContain("deletion: review-deletion4821@keepwise.uk");
     expect(result.stdout).toContain("Nothing changed");
   });
   it("takes no addresses on the command line and no other option", () => {

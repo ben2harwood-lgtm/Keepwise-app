@@ -246,7 +246,10 @@ final class AppleStoreTests: XCTestCase {
         XCTAssertEqual(waiting(now), ["a \(Self.family)", "b \(Self.monthly)"].sorted())
         XCTAssertEqual(waiting(now.addingTimeInterval(hour + 1)), ["b \(Self.monthly)"], "older than a day: dropped")
         XCTAssertEqual(waiting(now), ["b \(Self.monthly)"], "and gone for good")
-        marks.clear(Self.monthly, token: nil) // Names no account: could answer any of them.
+        // Roll-85 Q02 J01-6: a transaction that names no account can't say whose request it answers: every note stays.
+        marks.clear(Self.monthly, token: nil)
+        XCTAssertEqual(waiting(now), ["b \(Self.monthly)"])
+        marks.clear(Self.monthly, token: other)
         XCTAssertEqual(waiting(now), [])
         XCTAssertNil(marks.defaults.object(forKey: AskToBuyMarks.key))
     }

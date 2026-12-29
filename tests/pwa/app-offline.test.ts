@@ -117,6 +117,26 @@ it("keeps the signed-in plan page and the build files it names, then opens them 
   await expect(w.fetchEvent("/_next/static/chunks/never-saved.js", "GET", "no-cors").result).rejects.toThrow("offline");
 });
 
+it("roll-96 Q11 J01-7: a member page saved for the app opens offline for seven days at most, then everything saved for the app goes", async () => {
+  const w = await worker();
+  await w.dispatch("activate").done;
+  await w.saveApp(household);
+  const store = w.stores.get("kw-offline-app-v1")!;
+  const saved = store.get(origin + household)!;
+  const when = Number(saved.headers.get("x-kw-saved-at"));
+  expect(Math.abs(Date.now() - when)).toBeLessThan(60_000);
+  const aged = async (days: number) => {
+    const headers = [...saved.headers].map(([k, v]) => [k, k === "x-kw-saved-at" ? String(when - days * 86_400_000) : v] as [string, string]);
+    store.set(origin + household, new Response(await saved.clone().text(), { headers }));
+  };
+  w.network.mockRejectedValue(new Error("offline"));
+  await aged(6.9);
+  expect(await (await w.fetchEvent(household).result)?.text()).toBe(memberPage);
+  await aged(7.1);
+  expect(await (await w.fetchEvent(household).result)?.text()).not.toBe(memberPage);
+  expect(w.stores.has("kw-offline-app-v1")).toBe(false);
+});
+
 it("falls back to the blank outline before the app has saved the page", async () => {
   const w = await worker();
   await w.dispatch("activate").done;

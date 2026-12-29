@@ -17,6 +17,8 @@ import java.util.List;
 final class FileTickets {
     private final SecureRandom random;
     private long generation;
+    // Roll-86 Q01 J01-12: the same generation, readable from the file worker thread.
+    private volatile long published;
     private String ticket;
     private long ticketGeneration;
     // Print or PDF drawing still running for the current generation: cancelled when it moves.
@@ -34,6 +36,7 @@ final class FileTickets {
     void bump() {
         generation++;
         ticket = null;
+        published = generation;
         List<CancellationSignal> running = new ArrayList<>(drawing);
         drawing.clear();
         for (CancellationSignal signal : running) signal.cancel();
@@ -53,16 +56,22 @@ final class FileTickets {
     }
 
     /**
-     * Uses the newest ticket, once (a wrong one uses it up too): the generation the operation belongs to, or -1 if it
+     * Uses the newest ticket, once: the generation the operation belongs to, or -1 if it
      * isn't the newest ticket or the generation has moved since it was issued.
      */
     long use(String presented) {
         String newest = ticket;
+        if (newest == null || ticketGeneration != generation) { ticket = null; return -1; }
+        // Roll-86 Q01 J01-17: an older (or wrong) ticket is refused without using up the newest one.
+        if (presented == null || !MessageDigest.isEqual(newest.getBytes(StandardCharsets.UTF_8),
+            presented.getBytes(StandardCharsets.UTF_8))) return -1;
         ticket = null;
-        if (newest == null || presented == null || ticketGeneration != generation) return -1;
-        boolean same = MessageDigest.isEqual(newest.getBytes(StandardCharsets.UTF_8),
-            presented.getBytes(StandardCharsets.UTF_8));
-        return same ? generation : -1;
+        return generation;
+    }
+
+    /** Roll-86 Q01 J01-12: as current(), from any thread (the file worker checks it before creating and writing). */
+    boolean stillCurrent(long operation) {
+        return operation >= 0 && operation == published;
     }
 
     /** The operation belongs to the generation now on screen. */

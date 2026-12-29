@@ -2,7 +2,7 @@
  * Sets the store-reviewer accounts' fixed states (Q06 J01-16; lib/auth/reviewer.ts, docs/mobile/SUBMISSION.md). The core
  * of scripts/reviewer-accounts.mjs, kept apart so the tests can run it against a stand-in database.
  *
- * For each reviewer slot whose address is set (REVIEWER_NONE_EMAIL, REVIEWER_EXPIRED_EMAIL, REVIEWER_ACTIVE_EMAIL):
+ * For each reviewer slot whose address is set (REVIEWER_NONE_EMAIL, REVIEWER_EXPIRED_EMAIL, REVIEWER_ACTIVE_EMAIL, REVIEWER_DELETION_EMAIL):
  *  - makes sure the sign-in account and its adult row exist (so it also brings back an account a reviewer deleted);
  *  - "expired" and "active": writes a made-up Apple record through kwa_apply, marked Sandbox and for that account only
  *    (own_only), with ids starting "kwreview-". Apple's own ids are digits, so these can never be a real purchase.
@@ -15,7 +15,10 @@
  * so an old "active" account would stay a member.
  */
 
-export const SLOTS = ["none", "expired", "active"];
+export const SLOTS = ["none", "expired", "active", "deletion"];
+// Roll-92 Q03 J01-2: "deletion" is the account reviewers delete to try account deletion. Like "none" it holds no record, so
+// the next sign-in brings it back as it should be, and the other accounts keep their states for every review.
+const EMPTY = new Set(["none", "deletion"]);
 export const RECORD_PREFIX = "kwreview-";
 const ADDRESS = /^review-[a-z0-9]{8,30}@keepwise\.uk$/;
 
@@ -87,7 +90,7 @@ async function adultRow(db, subject, email) {
 
 /** True when the account's Apple standing is what its slot should hold. */
 function inState(slot, standing) {
-  if (slot === "none") return standing === null;
+  if (EMPTY.has(slot)) return standing === null;
   if (!standing) return false;
   return slot === "active" ? standing.open === true && standing.status === "active" : standing.open === false && standing.status === "expired";
 }
@@ -102,15 +105,15 @@ export async function setAccount(db, env, slot, email, now = new Date()) {
   const held = await db.rpc("kwa_standing", { adult });
   if (held.error) return { slot, email: address, ok: false, problem: "standing_unreadable" };
   // An account that already holds another state (two addresses swapped by mistake) is reported and left as it is.
-  if (slot !== "none" && held.data && !inState(slot, held.data)) return { slot, email: address, ok: false, problem: "not_in_state" };
-  if (slot !== "none") {
+  if (!EMPTY.has(slot) && held.data && !inState(slot, held.data)) return { slot, email: address, ok: false, problem: "not_in_state" };
+  if (!EMPTY.has(slot)) {
     const { data, error } = await db.rpc("kwa_apply", { e: madeUpRecord(slot, adult, now) });
     if (error || data?.outcome !== "recorded") return { slot, email: address, ok: false, problem: "record_not_written" };
   }
   const { data: standing, error } = await db.rpc("kwa_standing", { adult });
   if (error) return { slot, email: address, ok: false, problem: "standing_unreadable" };
   if (!inState(slot, standing ?? null)) {
-    return { slot, email: address, ok: false, problem: slot === "none" ? "has_a_membership_record" : "not_in_state" };
+    return { slot, email: address, ok: false, problem: EMPTY.has(slot) ? "has_a_membership_record" : "not_in_state" };
   }
   return { slot, email: address, ok: true };
 }

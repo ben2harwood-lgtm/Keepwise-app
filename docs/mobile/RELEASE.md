@@ -40,7 +40,7 @@ Keep all signing keys and passwords in environment secrets. Secrets never go in 
 | Command | Sets |
 | --- | --- |
 | `android` | `ANDROID_KEYSTORE_B64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` (key made in `~/KeepWise-keys`; back it up offline) |
-| `apple --key-file --key-id --issuer-id --team-id` | `ASC_KEY_P8`, `ASC_KEY_ID`, `ASC_ISSUER_ID`, `APPLE_TEAM_ID`. Create the App Store Connect key with the **Admin** role: cloud-managed distribution signing may refuse App Manager |
+| `apple --key-file --key-id --issuer-id --team-id` | `ASC_KEY_P8`, `ASC_KEY_ID`, `ASC_ISSUER_ID`, `APPLE_TEAM_ID`. Create the App Store Connect key as STORE-PACK-V1.md section 5 step 11 says: App Manager first, and Admin only if cloud-managed distribution signing refuses it, then revoke the unused key (roll-92 Q03 J01-9) |
 | `play --json-file` | `PLAY_SERVICE_ACCOUNT_JSON` (service account granted release rights in Play Console) |
 
 Before an Android release, inspect the upload certificate locally with
@@ -78,7 +78,7 @@ The listing text, privacy answers and reviewer notes for version 1 are in `SUBMI
   address, user ID, device ID, purchase history, other user content, other usage data, other data types), each
   linked to the person, not used for tracking, purpose App Functionality. Ben attests them only after his provider
   checks; until this line says "attested on <date>", they are provisional and App Store Connect must not be filled
-  from them. Required-reason APIs: UserDefaults CA92.1, file timestamps C617.1, system boot time 35F9.1 (share deadlines and the
+  from them. Required-reason APIs: UserDefaults CA92.1 for the app's own settings and 1C8F.1 wherever the App Group is read or written (the app and the widget extension; roll-92 Q03 J01-4), file timestamps C617.1, system boot time 35F9.1 (share deadlines and the
   household lock measure time between events).
 - **Third-party SDK manifest.** Capacitor (`@capacitor/ios`) is on Apple's list of SDKs that need their own privacy
   manifest. It ships one (`Capacitor_Capacitor.bundle/PrivacyInfo.xcprivacy`, no collected data, no
@@ -94,7 +94,7 @@ The listing text, privacy answers and reviewer notes for version 1 are in `SUBMI
 ## Real-device handoff (pending)
 
 Record the build revision, device, OS, date, tester and result for each step on both iPhone and Android.
-Keep the checker off. Use no real account data, calls or messages.
+Keep the checker off unless the archive being tested is the separately approved checker build; then follow the checker steps and every checker hold below. Use no real account data, calls or messages.
 
 1. Cold-start in airplane mode. Confirm the offline note, no paste box and no website tiles.
    Open **Who to contact**, check the numbers are readable, then return via **KeepWise**.
@@ -107,7 +107,7 @@ Keep the checker off. Use no real account data, calls or messages.
    deletion at the end of the paid period, and must explain what happens to billing. A running membership must
    never block deletion, and support email alone is not enough. Walk every step through the app: confirmation,
    cancel, done and the POST to `/auth/delete-account` (the native guards allow all deletion child routes), then
-   deletion and sign-out. Check for prices or buying links on each deletion screen.
+   deletion and sign-out. Check for prices or buying links on each deletion screen. The one place an iPhone build shows prices and Subscribe is Apple's own purchase screen, "Membership in the KeepWise app" (STORE-PACK-V1.md section 2); anywhere else is a fault (roll-92 Q03 J01-10).
    Keep submission blocked until both devices pass and Team 2 and Ben verify the route and store answers.
 4. Household plan offline (A4, only on an app configured with `--plan-offline` whose site has
    `KEEPWISE_APP_OFFLINE=1`; the plan opens offline only when A3's `householdUnlocked` answers true). Signed in with the test account,
@@ -229,10 +229,9 @@ Before store submission (with or without the checker):
 
 Found in the iOS simulator pass (iOS 26.5). Each needs a fix or a decision before submission.
 
-- [ ] **Widgets claimed but not built on iPhone.** The iPhone app has no widget extension yet (README: iPhone
-      "not yet"). LISTING.md and the STORE-PACK-V1 reviewer note now say "Home Screen widgets (Android)". iPhone
-      widgets are planned as N5 (WidgetKit extension `uk.keepwise.app.Widgets`); until it ships, keep the widget
-      section out of the App Store listing and the Apple reviewer note (Apple 2.3).
+- [x] **Widgets claimed but not built on iPhone.** Retired (roll-92 Q03 J01-10): the iPhone widgets (N5, extension
+      `uk.keepwise.app.Widgets`) are built. The widget lines stay in the listing and reviewer note only once
+      STORE-PACK-V1.md section 6 step 9 passes on the signed iPhone and iPad build.
 - [ ] **Largest text size breaks the layout.** At the largest accessibility text size words break mid-word
       ("KeepWis/e", tab labels "Hom/e"), the floating tab bar covers content and the "999" badge on Who to contact
       stacks as 9/9/9. At the largest standard size, the "Show" button breaks as "Sho/w". A CSS fix exists on

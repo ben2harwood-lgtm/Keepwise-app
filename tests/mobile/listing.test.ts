@@ -28,7 +28,7 @@ describe("store listing drafts (version 3)", () => {
 
   it("say on the App Store that the membership is an auto-renewing Apple subscription (Apple 2.3.2)", () => {
     const text = quoted(apple).join("\n");
-    expect(text).toMatch(/need an active membership/);
+    expect(text).toMatch(/need an active paid membership/);
     expect(text).toMatch(/subscribe in the app through Apple/);
     expect(text).toMatch(/renew automatically/);
     expect(text).toMatch(/https:\/\/keepwise\.uk\/terms/);

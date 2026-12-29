@@ -23,6 +23,10 @@
   // its prices show only under the one exemption below (applePaywall), and are hidden everywhere else.
   var COMMERCIAL = "[data-kw-commercial],[data-kw-buy],[data-buy],[data-offer],.price-card,[data-member-box],[data-key-info]," +
     "[data-kw-apple-paywall]";
+  // The attributes COMMERCIAL names, watched so a part that becomes commercial is checked again with all inside it.
+  var MARKERS = ["data-kw-commercial", "data-kw-buy", "data-buy", "data-offer", "data-member-box", "data-key-info",
+    "data-kw-apple-paywall"];
+  var CARD = /(^|\s)price-card(\s|$)/;
 
   // Tests read the rules without a browser.
   if (typeof module === "object" && module.exports) { module.exports = { CSS: CSS, PRICE: PRICE, COMMERCIAL: COMMERCIAL }; return; }
@@ -124,17 +128,22 @@
     ensureStyle();
     for (var i = 0; i < mutations.length; i++) {
       var m = mutations[i];
+      var cardChanged = m.attributeName === "class" && CARD.test(m.oldValue || "") !==
+        CARD.test((m.target.getAttribute && m.target.getAttribute("class")) || (typeof m.target.className === "string" ? m.target.className : ""));
+      // Class changes are watched only for the price-card class: any other is skipped at once.
+      if (m.attributeName === "class" && !cardChanged) continue;
       var element = m.type === "characterData" || m.attributeName === "data-kw-buy" ? m.target.parentElement : m.target;
       checkPrice(element);
-      // Marking (or unmarking) something commercial changes what inside it may be hidden.
-      if (m.attributeName === "data-kw-commercial" || m.attributeName === "data-kw-buy") scan(m.target);
+      // Marking (or unmarking) something commercial changes what inside it may be hidden (roll-92 Q02 J01-4: every
+      // marker in COMMERCIAL, and the price-card class only when it comes or goes).
+      if (MARKERS.indexOf(m.attributeName) >= 0 || cardChanged) scan(m.target);
       while (element && INLINE.test(element.tagName)) {
         element = element.parentElement;
         checkPrice(element);
       }
       for (var j = 0; j < m.addedNodes.length; j++) scan(m.addedNodes[j]);
     }
-  }).observe(document, { childList: true, subtree: true, characterData: true,
-    attributeFilter: ["data-kw-commitment", "data-kw-buy", "data-member-box", "data-kw-commercial"] });
+  }).observe(document, { childList: true, subtree: true, characterData: true, attributeOldValue: true,
+    attributeFilter: ["data-kw-commitment", "class"].concat(MARKERS) });
   refresh();
 })();

@@ -191,7 +191,7 @@ test("Android (J09-4): a page replacing a locked one shows only once drawn, neve
   assert.doesNotMatch(body(plugin, "private boolean intercept("), /View\.VISIBLE/);
   // Only a drawn document counts for #fragment-only shortcuts; a new document forgets it as it starts.
   assert.match(body(plugin, "void pageStarted("), /drawnDocument = null;/);
-  assert.match(plugin, /void pageCommitVisible\(String url\) \{\s*(\/\/[^\n]*\n\s*)*drawnDocument = url;\s*if \(awaitingLockPage && local\("lock\.html"\)\.equals\(url\)\) \{\s*awaitingLockPage = false;/);
+  assert.match(plugin, /void pageCommitVisible\(String url\) \{\s*(\/\/[^\n]*\n\s*)*if \(StoreRules\.isBlocked\(url\)\) \{\s*view\(\)\.setVisibility\(View\.INVISIBLE\);\s*leaveBlockedPage\(\);\s*return;\s*\}\s*(\/\/[^\n]*\n\s*)*drawnDocument = url;\s*if \(awaitingLockPage && local\("lock\.html"\)\.equals\(url\)\) \{\s*awaitingLockPage = false;/);
   assert.match(body(plugin, "private void showUnlessLocked()"), /!coveredUntilDrawn && widgetPage == null/);
   // Shown from onPageCommitVisible, unless it is the locked page itself; a page that never draws falls back in time.
   const drawn = body(plugin, "void pageCommitVisible(");
@@ -294,7 +294,7 @@ test("a Home tap supersedes a queued lock screen on both platforms", () => {
 test("J01-6: a sub-frame never drives the main page; a protected address there is cancelled, not queued", () => {
   const load = body(bridge, "override func shouldOverrideLoad(");
   // iOS: intercept() (which queues the lock screen over the main page) runs only for the main frame.
-  assert.match(load, /guard navigationAction\.targetFrame\?\.isMainFrame == true else \{\s*if HouseholdLock\.requiresUnlock\(url\), !session\.unlocked, enabled \{ return true \}\s*return nil\s*\}\s*if intercept\(url\) \{ return true \}/);
+  assert.match(load, /guard navigationAction\.targetFrame\?\.isMainFrame == true else \{\s*if HouseholdLock\.requiresUnlock\(url\), !session\.unlocked, enabled \{ return true \}\s*return nil\s*\}\s*(\/\/[^\n]*\n\s*)*let source: WKFrameInfo\? = navigationAction\.sourceFrame\s*if let source, !source\.isMainFrame, HouseholdLock\.requiresUnlock\(url\), !session\.unlocked, enabled \{ return true \}\s*if intercept\(url\) \{ return true \}/);
   assert.ok(load.indexOf("guard navigationAction.targetFrame?.isMainFrame") < load.indexOf("intercept(url)"));
   // Android: a sub-frame request never reaches the plugins; what it may not open is cancelled there.
   const main = source("android/app/src/main/java/uk/keepwise/app/MainActivity.java");

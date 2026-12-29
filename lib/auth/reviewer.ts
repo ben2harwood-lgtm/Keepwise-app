@@ -8,7 +8,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
  *  - none:    never had a membership (REVIEWER_NONE_EMAIL, REVIEWER_NONE_CODE);
  *  - expired: an Apple membership that has ended (REVIEWER_EXPIRED_EMAIL, REVIEWER_EXPIRED_CODE);
  *  - active:  a membership that is running; the Google Play reviewer uses this one (REVIEWER_ACTIVE_EMAIL, REVIEWER_ACTIVE_CODE).
- * A fourth account, a second adult in a shared household, waits until household sharing is released.
+ *  - deletion: never had a membership; the one reviewers delete to try account deletion (REVIEWER_DELETION_EMAIL, REVIEWER_DELETION_CODE).
+ * A fifth account, a second adult in a shared household, waits until household sharing is released.
  *
  * It is deliberately narrow:
  *  - sign-in is off unless REVIEWER_SIGN_IN is exactly "1" (a separate switch, off by default; turning it on is Ben's call).
@@ -22,7 +23,9 @@ import type { SupabaseClient } from "@supabase/supabase-js";
  * No email is sent for these accounts, and signing in grants nothing: what each account holds was written beforehand.
  */
 export const REVIEWER_DOMAIN = "@keepwise.uk";
-export const REVIEWER_SLOTS = ["none", "expired", "active"] as const;
+// Roll-92 Q03 J01-2: "deletion" never had a membership either; reviewers delete it to try account deletion, so the others stay
+// ready for every review. It can't start a test purchase.
+export const REVIEWER_SLOTS = ["none", "expired", "active", "deletion"] as const;
 export type ReviewerSlot = (typeof REVIEWER_SLOTS)[number];
 /** Only these two may start a test purchase while KEEPWISE_REVIEW_PURCHASE is on (lib/apple-iap/review.ts). */
 const PURCHASE_SLOTS: readonly ReviewerSlot[] = ["none", "expired"];

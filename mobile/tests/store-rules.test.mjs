@@ -460,7 +460,7 @@ test("A8 (J08-12): the native save and print guards stay in place", () => {
   // J01-1: each file call needs its own record that it came through the main-frame listener (on the main thread),
   // from the page now open (the same interceptor as the widgets' J01-10).
   assert.match(android, /if \(Looper\.myLooper\(\) != Looper\.getMainLooper\(\) \|\| !"StoreRules"\.equals\(message\.getString\("pluginId"\)\)/);
-  assert.match(android, /String id = message\.getString\("callbackId"\);\s*if \(id != null\) received\.put\(id, pages\);/);
+  assert.match(android, /String id = message\.getString\("callbackId"\);\s*if \(id == null\) return;\s*received\.put\(id, pages\);\s*(\/\/[^\n]*\n\s*)*if \("fileTicket"\.equals\(message\.getString\("methodName"\)\)\) receivedIn\.put\(id, liveGeneration\);/);
   assert.match(read("android/app/src/main/java/uk/keepwise/app/MainActivity.java"),
     /bridge\.registerInterceptor\("message", message -> \{\s*(WidgetsPlugin\.received\(message\);\s*)?StoreRulesPlugin\.received\(message\);\s*calls\.intercept\(message\);/);
   for (const method of ["fileSupport", "fileTicket", "saveFile", "print"]) {
@@ -520,7 +520,7 @@ test("A8 (J08-12): the native save and print guards stay in place", () => {
   assert.match(ios, /FileSheets\.shared\.closeOnMove = FileSheets\.shared\.closeForLock/);
   assert.doesNotMatch(ios + bridge, /saveStillWanted|relockedAt|getDouble\("since"\)/);
   assert.match(bridge, /func moved\(\) \{\s*tickets\.bump\(\)\s*FileSheets\.shared\.closeOnMove\?\(\)/);
-  assert.match(bridge, /func cover\(\) \{\s*covered = true\s*moved\(\)/);
+  assert.match(bridge, /func cover\(\) \{\s*(\/\/[^\n]*\n\s*)*returnTurn \+= 1\s*covered = true\s*moved\(\)/);
   assert.match(bridge, /observe\(\\\.url, options: \[\.new\]\) \{ \[weak self\] view, _ in\s*self\?\.rules\.checkVisiblePage\(view\)\s*\/\/[^\n]*\n\s*self\?\.rules\.moved\(\)/);
   assert.match(bridge, /if webView\.isLoading \{ self\?\.rules\.moved\(\) \}/);
   assert.match(bridge, /awaitingLockPage = true\s*moved\(\)/);
@@ -677,14 +677,16 @@ test("PR 414 review: a late render fails, old-account pages stay unreachable, co
   // BLOCKER 2: every Back and Forward page is recorded at the change, swiping goes off, and none is shown again.
   const changed = bridge.slice(bridge.indexOf("func accountChanged()"), bridge.indexOf("func mayShow("));
   // The page on screen is recorded too (the sign-out from /account leaves it in Back).
-  assert.match(changed, /lastAccountPages\.record\(history\.backList \+ \[history\.currentItem\]\.compactMap \{ \$0 \} \+ history\.forwardList\)\s*view\.allowsBackForwardNavigationGestures = false/);
+  assert.match(changed, /lastAccountPages\.record\(\(history\.backList \+ \[history\.currentItem\]\.compactMap \{ \$0 \} \+ history\.forwardList\)\s*\.filter \{ !bundled\(\$0\.url, "emergency\.html"\) && !bundled\(\$0\.initialURL, "emergency\.html"\) \}\)\s*view\.allowsBackForwardNavigationGestures = false/);
   assert.match(bridge, /navigationAction\.navigationType == \.backForward[\s\S]{0,120}lastAccountPages\.holds\(url: url\)[\s\S]{0,140}leaveLastAccountPage\(view\)[\s\S]{0,20}return true/);
   assert.match(bridge, /if lastAccountPages\.holds\(view\.backForwardList\.currentItem\) \{ return leaveLastAccountPage\(view\) \}/);
   assert.match(bridge, /allowsBackForwardNavigationGestures = (!onFreshHome && )?!lastAccountPages\.anyIn\(around\) &&/);
   // SHOULD-FIX 3: a site response waits for the cookie read; resume reads them too.
   assert.match(lock, /decidePolicyFor navigationResponse: WKNavigationResponse[\s\S]{0,900}check\(webView, url\) \{ allowed in\s*if allowed \{ pass\(\) \} else \{ decisionHandler\(\.cancel\) \}/);
   assert.match(bridge, /self\.rules\.readSignIn\(cookies\) \{ answer\(self\.rules\.mayShow\(url\)\) \}/);
-  assert.match(bridge, /func resume\(\) \{[\s\S]{0,300}readSignIn\(store\)/);
+  assert.match(bridge, /func resume\(\) \{[\s\S]{0,900}readSignIn\(store\) \{ \[weak self\] in\s*guard let self, turn == self\.returnTurn, self\.covered else \{ return \}\s*self\.uncover\(\)/);
+  // A cookie store that never answers can't leave the app blank: three seconds, then re-locked and uncovered.
+  assert.match(bridge, /asyncAfter\(deadline: \.now\(\) \+ 3\) \{ \[weak self\] in\s*guard let self, turn == self\.returnTurn, self\.covered else \{ return \}\s*self\.session\.unlocked = false[\s\S]{0,200}self\.uncover\(\)/);
   // Minor: only HttpOnly, path "/" cookies on the configured site host.
   assert.match(lock, /cookie\.isHTTPOnly && cookie\.path == "\/" && domain == host/);
   // SHOULD-FIX 4: same-document moves and navigation decisions check the account first (Android).
@@ -775,4 +777,11 @@ test("the signed archive check and the build-number rule are written down", () =
   assert.match(release, /Build number rule[\s\S]{0,400}CURRENT_PROJECT_VERSION=<run number>/);
   assert.match(read("../.github/workflows/mobile-release.yml"), /CURRENT_PROJECT_VERSION="\$BUILD_NUMBER"/);
   assert.match(release, /system boot time 35F9\.1/);
+});
+
+test("roll-86 Q03 J01-1, J01-17: no WebView or a dead renderer opens emergency help; a site that is down shows Home's note", () => {
+  const main = read("android/app/src/main/java/uk/keepwise/app/MainActivity.java");
+  assert.match(main, /super\.onCreate\(savedInstanceState\);\s*(\/\/[^\n]*\n\s*)*if \(bridge == null \|\| bridge\.getWebView\(\) == null\) \{\s*startActivity\(EmergencyActivity\.intent\(this\)\);\s*finish\(\);\s*return;/);
+  assert.match(main, /public boolean onRenderProcessGone\(WebView view, android\.webkit\.RenderProcessGoneDetail detail\) \{[\s\S]{0,600}if \(!detail\.didCrash\(\) && now - lastRendererRestart > 30_000\) \{ lastRendererRestart = now; recreate\(\); return true; \}\s*startActivity\(EmergencyActivity\.intent\(MainActivity\.this\)\);\s*finish\(\);\s*return true;/);
+  assert.match(main, /onReceivedHttpError[\s\S]{0,500}request\.isForMainFrame\(\) && "GET"\.equalsIgnoreCase\(request\.getMethod\(\)\) && StoreRules\.isPagePath\(request\.getUrl\(\)\.getPath\(\)\)\s*&& rules != null && StoreRules\.isUnavailableStatus\(response\.getStatusCode\(\)\)[\s\S]{0,80}rules\.siteFailed/);
 });

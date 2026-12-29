@@ -100,7 +100,10 @@ Each item below names who does it. Nothing here is claimed as done until its evi
     the subscription terms before purchase testing. **Who:** Ben, with the legal view for the terms.
 12. **Questionnaires.** Age ratings (both stores), Play target audience (18 and over), the user-generated-content
     assessment (private household sharing: written down, including how a person reports, removes or leaves a
-    household), ads (none), Google's health and financial-features declarations. **Who:** Ben, or staff he
+    household; and, before sharing is ever switched on, Google's user-generated-content rules: an in-app way to report
+    objectionable content and users, to block a person so they can't invite or reach you again, terms that forbid such
+    content, and who answers reports and how fast. Sharing stays off until these pass and section 6 tests them;
+    roll-92 Q03 J01-5), ads (none), Google's health and financial-features declarations. **Who:** Ben, or staff he
     authorises; Ben attests.
 13. **SDKs and manifests.** Archive privacy report, app and widget extension manifests (and the share extension's if
     the checker ships), Capacitor's manifest and signature, required-reason APIs, and a record of every network
@@ -118,7 +121,7 @@ Each item below names who does it. Nothing here is claimed as done until its evi
 ## Reviewer sign-in (store review accounts, Q06 J01-16)
 
 Reviewers cannot read an inbox, and Apple and Google want demo accounts that work at all times, including (for Apple)
-one whose subscription has ended. So up to three synthetic adult accounts sign in with fixed codes
+one whose subscription has ended. So up to four synthetic adult accounts sign in with fixed codes
 (`lib/auth/reviewer.ts`), each holding one fixed state:
 
 | Account | State | Who uses it | Settings (Worker secrets) |
@@ -126,8 +129,9 @@ one whose subscription has ended. So up to three synthetic adult accounts sign i
 | never had | No membership, ever | Apple (can try a purchase in Apple's test shop) | `REVIEWER_NONE_EMAIL`, `REVIEWER_NONE_CODE` |
 | expired | An Apple membership that has ended | Apple (can try a purchase in Apple's test shop) | `REVIEWER_EXPIRED_EMAIL`, `REVIEWER_EXPIRED_CODE` |
 | active | A membership that is running | Google Play, and Apple if it asks for one | `REVIEWER_ACTIVE_EMAIL`, `REVIEWER_ACTIVE_CODE` |
+| deletion | Never had a membership; the account reviewers delete | Both stores, for the deletion test | `REVIEWER_DELETION_EMAIL`, `REVIEWER_DELETION_CODE` |
 
-A fourth account, a second adult in a shared household, is left out while household sharing is held.
+A fifth account, a second adult in a shared household, is left out while household sharing is held.
 
 - **Addresses and codes:** each address is `review-` and eight or more random letters and digits, on keepwise.uk, different for
   each account. Anything else is refused. Don't make them guessable: anyone who knows one can keep it locked with wrong codes.
@@ -142,7 +146,7 @@ A fourth account, a second adult in a shared household, is left out while househ
 - **Guesses:** five wrong codes lock that account (and only that one) for six hours
   (`supabase/migrations/kws_reviewer_lock_per_account.sql`). Locked, wrong and unknown look the same from outside.
 - **Setting the states:** run `node scripts/reviewer-accounts.mjs` in Ben's terminal with `SUPABASE_URL`,
-  `SUPABASE_SERVICE_ROLE_KEY` and the three `REVIEWER_*_EMAIL` settings in that shell. Without `--write` it only says
+  `SUPABASE_SERVICE_ROLE_KEY` and the four `REVIEWER_*_EMAIL` settings in that shell. Without `--write` it only says
   what it would do. With `--write` it makes each account, and for "expired" and "active" writes a made-up Apple
   record marked Sandbox, for that account alone, numbered `kwreview-…` (never a real purchase; the daily Apple check
   skips it). It refuses any other address, and leaves an account that already holds a different state as it is. Run it again before each review, and after a reviewer deletes an account
@@ -153,8 +157,12 @@ A fourth account, a second adult in a shared household, is left out while househ
   "expired" accounts can open the purchase screen and start a purchase in Apple's test shop. "active" never can.
 - No email is sent to these addresses while the switch is on.
 
-Put each address and code in App Review Information (Apple: "never had" and "expired", plus "active" if asked) and App
-access (Play: "active"). Proposed reviewer lines, **pending Ben** (new wording, not yet in the register):
+The fourth account, "deletion", never has a membership. It is the one
+reviewers delete to try account deletion (roll-92 Q03 J01-2), so "never had", "expired" and "active" keep their states for
+every review. Signing in again recreates it as it should be, with nothing to restore. It can't start a test purchase.
+
+Put each address and code in App Review Information (Apple: "never had" and "expired", plus "active" if asked, and
+"deletion" for the deletion test) and App access (Play: "active", and "deletion" for the deletion test). Proposed reviewer lines, **pending Ben** (new wording, not yet in the register):
 "Sign in with this address; type the 10-digit code shown here instead of an emailed code." and, for Apple, "Account 1
 has never had a membership. Account 2's membership has ended. Purchases use Apple's test environment; nothing is
 charged."

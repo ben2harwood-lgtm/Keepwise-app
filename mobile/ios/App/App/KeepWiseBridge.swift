@@ -1343,6 +1343,9 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
     var tickets = FileTickets()
     /// J01-4: covers an open share sheet or print preview (they sit above the hidden web view) while the app is away.
     private var sheetCover: UIView?
+    /// Roll-86 Q02 J01-1: which return to the app is being finished. A later return (or leaving again) makes an earlier
+    /// cookie answer stale, so it never takes the cover off.
+    private var returnTurn = 0
     /// Q02 J01-1: who is signed in (a SHA-256 in memory). Between runs only a salted SHA-256 of the account's `sub` is
     /// kept (SignInMarkFile, excluded from backup), so an account that changed while the app was closed is noticed.
     /// A mark file that can't be read before the phone's first unlock is left and looked at again on the next look.
@@ -1403,6 +1406,9 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     func cover() {
+        // Review of roll-86 Q02 J01-1: any cover (going inactive too, not only leaving) makes an earlier return's cookie
+        // answer stale, so it can't take the cover off while the app switcher is taking its picture.
+        returnTurn += 1
         covered = true
         moved()
         bridge?.webView?.isHidden = true
@@ -1426,13 +1432,36 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
         let wasUnlocked = session.unlocked
         session.resume(.now)
         watchIdle()
-        // Q02 J01-1: the cookies may have changed while away (a sign-in or sign-out elsewhere, or expiry).
-        if let store = bridge?.webView?.configuration.websiteDataStore.httpCookieStore { readSignIn(store) }
         if wasUnlocked && !session.unlocked {
             // J01-4: re-locked. Close any open share sheet or print preview before the cover comes off.
             moved()
             FileSheets.shared.closeForLock?()
         }
+        // Q02 J01-1, roll-86 Q02 J01-1: the cookies may have changed while away (a sign-in or sign-out elsewhere, or
+        // expiry). The page and any file sheet stay covered until this return's cookie read has answered and any
+        // change of account has been handled; an answer from an earlier return is ignored.
+        returnTurn += 1
+        let turn = returnTurn
+        guard let store = bridge?.webView?.configuration.websiteDataStore.httpCookieStore else { return uncover() }
+        readSignIn(store) { [weak self] in
+            guard let self, turn == self.returnTurn, self.covered else { return }
+            self.uncover()
+        }
+        // If the cookie store never answers, the app must not stay blank (emergency help is in this same view): after
+        // three seconds the household re-locks, as if the account might have changed, and the cover comes off.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 3) { [weak self] in
+            guard let self, turn == self.returnTurn, self.covered else { return }
+            self.session.unlocked = false
+            self.prompt?.invalidate()
+            self.prompt = nil
+            self.moved()
+            FileSheets.shared.closeForLock?()
+            self.uncover()
+        }
+    }
+
+    /// The end of a return to the app: the cover comes off and the page on screen is checked.
+    private func uncover() {
         sheetCover?.removeFromSuperview()
         sheetCover = nil
         covered = false
@@ -1462,7 +1491,10 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
         let history = view.backForwardList
         // The page on screen too: on the usual sign-out (A on /account, a POST, a redirect to /) this runs while it is
         // still the current entry, and it then sits in Back.
-        lastAccountPages.record(history.backList + [history.currentItem].compactMap { $0 } + history.forwardList)
+        // Roll-86 Q02 J01-15: the bundled emergency page holds nothing of anyone's, so it is never one of them: someone
+        // reading it (or coming back to it from a call) when the session ends stays on it.
+        lastAccountPages.record((history.backList + [history.currentItem].compactMap { $0 } + history.forwardList)
+            .filter { !bundled($0.url, "emergency.html") && !bundled($0.initialURL, "emergency.html") })
         view.allowsBackForwardNavigationGestures = false
         if HouseholdLock.requiresUnlock(view.url) {
             supersedeQueuedLock()
@@ -1592,6 +1624,10 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
             if HouseholdLock.requiresUnlock(url), !session.unlocked, enabled { return true }
             return nil
         }
+        // Roll-86 Q02 J01-6: nor does a sub-frame that is allowed to navigate the top page: a protected address it asks
+        // for is cancelled, never queued behind the lock. (sourceFrame can be nil for a load the app itself starts.)
+        let source: WKFrameInfo? = navigationAction.sourceFrame
+        if let source, !source.isMainFrame, HouseholdLock.requiresUnlock(url), !session.unlocked, enabled { return true }
         if intercept(url) { return true }
         if !bundled(url, "lock.html") {
             pending = nil

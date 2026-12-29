@@ -141,7 +141,7 @@ test("taps are explicit, immutable and go to fixed bundled pages", () => {
   assert.match(plugin.split("void pageLoaded(WebView web) {")[1], /^[\s\S]*?if \(widgetPage != null \|\| awaitingLockPage\) return;\s*intercept\(web\.getUrl\(\)\);\s*\}/);
   // J01-15: a newer widget tap retires a share's cover and its timer, keeping its own.
   assert.match(open, /widgetFrom = drawnDocument;\s*(\/\/[^\n]*\n\s*)*coveredUntilDrawn = false;\s*drawWait\+\+;/);
-  assert.match(plugin.split("void pageCommitVisible(String url) {")[1], /^\s*(\/\/[^\n]*\n\s*)*drawnDocument = url;[\s\S]*?if \(widgetPageArrived\(url\)\) return;/);
+  assert.match(plugin.split("void pageCommitVisible(String url) {")[1], /^\s*(\/\/[^\n]*\n\s*)*if \(StoreRules\.isBlocked\(url\)\) \{\s*view\(\)\.setVisibility\(View\.INVISIBLE\);\s*leaveBlockedPage\(\);\s*return;\s*\}\s*(\/\/[^\n]*\n\s*)*drawnDocument = url;[\s\S]*?if \(widgetPageArrived\(url\)\) return;/);
   const wait = plugin.split("private void checkWidgetPage(")[1].split("\n    }")[0];
   // J01-2: if it never arrives, the bundled Home, covered until drawn (openSafeHome). Without a draw signal only a
   // #fragment change within the page already on screen counts as arrived.
@@ -389,7 +389,8 @@ test("S4: the emergency screen runs in its own task, so a launcher intent never 
   // Every way in uses it (a new task is what applies the affinity).
   const sources = ["MainActivity", "StoreRulesPlugin", "WidgetTapActivity", "EmergencyActivity"].map(name => java(name)).join("\n");
   assert.equal((sources.match(/EmergencyActivity\.class/g) || []).length, 1);
-  assert.equal((sources.match(/EmergencyActivity\.intent\(/g) || []).length, 3);
+  // Three as before, plus roll-86 Q03 J01-1's two: no WebView at start, and a renderer that died.
+  assert.equal((sources.match(/EmergencyActivity\.intent\(/g) || []).length, 5);
   assert.match(manifest, /<activity\s+android:configChanges="[^"]*"\s+android:name="\.MainActivity"[^>]*android:launchMode="singleTask"/);
 });
 

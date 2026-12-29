@@ -592,3 +592,9 @@ test("Q03 J01-4: no choice stored anywhere is unknown, not Off: scheduled remind
   assert.equal(fresh.ours().length, 0);
   assert.equal(fresh.status(), "Off.");
 });
+
+test("roll-86 Q03 J01-8: a schedule found without a saved choice is reported as set only with permission and the channel on", () => {
+  const app = read("www/app.js");
+  const body = app.slice(app.indexOf("async function unknownChoice"), app.indexOf("async function update("));
+  assert.match(body, /if \(!exactly\(list, found, tok\)\) continue;[\s\S]*const permission = await notes\.checkPermissions\(\)\.catch\(\(\) => null\);\s*if \(permission\?\.display !== "granted"\) return \[value, denied, false\];\s*if \(await channelBlocked\(\)\) return \[value, "", false\];\s*return \[value, describe\(value, list\.length\), true\];/);
+});

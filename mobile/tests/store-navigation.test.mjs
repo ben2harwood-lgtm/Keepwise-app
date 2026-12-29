@@ -71,6 +71,7 @@ function webView(pathname, commitment, paragraph = element("P", "£99 a year"), 
       target.nodeValue = value;
       changes([{ type: "characterData", target, addedNodes: [] }]);
     },
+    changes: list => changes(list),
     attribute(target, name, on) {
       target.toggleAttribute(name, on);
       changes([{ type: "attributes", target, attributeName: name, addedNodes: [] }]);
@@ -237,6 +238,22 @@ test("Q03 J01-7: marking something commercial after load rechecks what is inside
   assert.equal(line.hasAttribute("data-kw-store-price"), true);
   view.attribute(box, "data-kw-commercial", false);
   assert.equal(line.hasAttribute("data-kw-store-price"), false);
+});
+
+test("roll-92 Q02 J01-4: every commercial marker, and the price-card class, rechecks what is inside it", () => {
+  for (const marker of ["data-offer", "data-key-info", "data-kw-apple-paywall", "data-member-box", "data-buy"]) {
+    const line = element("P", "£9.99 a month");
+    const box = element("SECTION", line);
+    const view = webView("/pricing", false, box, false);
+    view.attribute(box, marker, true);
+    assert.equal(line.hasAttribute("data-kw-store-price"), true, marker);
+  }
+  const line = element("P", "£9.99 a month");
+  const box = element("SECTION", line);
+  const view = webView("/pricing", false, box, false);
+  box.className = "price-card";
+  view.changes([{ type: "attributes", target: box, attributeName: "class", oldValue: "", addedNodes: [] }]);
+  assert.equal(line.hasAttribute("data-kw-store-price"), true, "class");
 });
 
 test("Q03 J01-7: the commercial selector covers the site's markers", async () => {

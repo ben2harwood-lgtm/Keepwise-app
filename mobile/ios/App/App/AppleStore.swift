@@ -46,7 +46,11 @@ final class AppleStorePlugin: CAPPlugin, CAPBridgedPlugin {
         updates = Task.detached { [weak self] in
             for await result in Transaction.updates {
                 Self.waiting.clear(result.unsafePayloadValue)
-                guard case .verified = result else { continue }
+                // Roll-85 Q02 J01-5: one the phone couldn't verify is never sent on, but the screen is told it exists.
+                guard case .verified = result else {
+                    self?.notifyListeners("unverified", data: [:])
+                    continue
+                }
                 self?.notifyListeners("transaction", data: ["signedTransaction": result.jwsRepresentation], retainUntilConsumed: true)
             }
         }
@@ -103,8 +107,19 @@ final class AppleStorePlugin: CAPPlugin, CAPBridgedPlugin {
         }
         // The website's own mark for the signed-in account (not the account number). Kept only in an Ask to Buy note.
         let account = call.getString("account") ?? ""
+        // Roll-85 Q03 J01-5: Apple's reviewer may only buy in Apple's test shop. The server asks for this check, and it is
+        // made here, straight before the sheet: a verified App Store record that says Sandbox (TestFlight and App Review)
+        // or Xcode. Anything else, or no record, opens no sheet ("failed": nothing was bought).
+        let testShopOnly = call.getBool("testShopOnly") ?? false
         Task {
             do {
+                if testShopOnly {
+                    guard case .verified(let app)? = try? await AppTransaction.shared,
+                          app.environment == .sandbox || app.environment == .xcode else {
+                        call.resolve(["status": "failed"])
+                        return
+                    }
+                }
                 guard let product = try await Product.products(for: [productId]).first else {
                     call.reject("Unknown product")
                     return
@@ -145,11 +160,13 @@ final class AppleStorePlugin: CAPPlugin, CAPBridgedPlugin {
                 return
             }
             var signed: [String] = []
+            var unverified = 0
             for await result in Transaction.currentEntitlements {
                 Self.waiting.clear(result.unsafePayloadValue)
-                if case .verified = result { signed.append(result.jwsRepresentation) }
+                if case .verified = result { signed.append(result.jwsRepresentation) } else { unverified += 1 }
             }
-            call.resolve(["signedTransactions": signed])
+            // Roll-85 Q02 J01-5: counted, so a subscription the phone couldn't verify never reads as "nothing found".
+            call.resolve(["signedTransactions": signed, "unverified": unverified])
         }
     }
 
@@ -284,10 +301,12 @@ struct AskToBuyMarks {
         }
     }
 
-    /// token nil (a transaction that names no account): the product's notes all go, because it could answer any of them.
+    /// Only the note of the account the transaction names. Roll-85 Q02 J01-6: a transaction that names no account (token
+    /// nil) clears nothing, since it can't say whose request it answers; those notes still go after 24 hours.
     func clear(_ productId: String, token: UUID?) {
+        guard let token else { return }
         change { marks in
-            marks.removeAll { $0.productId == productId && (token == nil || $0.token == token?.uuidString) }
+            marks.removeAll { $0.productId == productId && $0.token == token.uuidString }
         }
     }
 

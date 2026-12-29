@@ -239,3 +239,12 @@ describe("store-review sign-in routes", () => {
     expect(setBy(response, "session")).toBeUndefined();
   });
 });
+
+it("roll-92 Q03 J01-2: the deletion account signs in like the others but can never start a test purchase", async () => {
+  const { REVIEWER_SLOTS, isReviewPurchaser } = await import("../lib/auth/reviewer");
+  expect(REVIEWER_SLOTS).toContain("deletion");
+  vi.stubEnv("REVIEWER_SIGN_IN", "1");
+  vi.stubEnv("REVIEWER_DELETION_EMAIL", "review-deletion4821@keepwise.uk");
+  vi.stubEnv("REVIEWER_DELETION_CODE", "4821093756");
+  expect(isReviewPurchaser("review-deletion4821@keepwise.uk")).toBe(false);
+});

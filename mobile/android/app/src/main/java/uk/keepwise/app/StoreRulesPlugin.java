@@ -132,8 +132,16 @@ public class StoreRulesPlugin extends Plugin {
         if (Looper.myLooper() != Looper.getMainLooper() || !"StoreRules".equals(message.getString("pluginId")) ||
                 !FILE_METHODS.contains(message.getString("methodName"))) return;
         String id = message.getString("callbackId");
-        if (id != null) received.put(id, pages);
+        if (id == null) return;
+        received.put(id, pages);
+        // Roll-86 Q01 J01-13: the file generation when the tap arrived, so a ticket asked for before the page, the
+        // lock or the account moved on (even back to the same address) is never issued afterwards.
+        if ("fileTicket".equals(message.getString("methodName"))) receivedIn.put(id, liveGeneration);
     }
+
+    private static final Map<String, Long> receivedIn = new ConcurrentHashMap<>();
+    // The newest activity's file generation, for received() (main thread).
+    private static volatile long liveGeneration = -1;
 
     /** The page a file call was recorded from, or null if it didn't come through the main-frame listener. Once. */
     static Integer takeReceived(String callbackId) {
@@ -142,6 +150,7 @@ public class StoreRulesPlugin extends Plugin {
 
     @Override public void load() {
         ((MainActivity) getActivity()).rules = this;
+        liveGeneration = tickets.generation();
         // Registered here (during onCreate). A result that arrives for an activity rebuilt after the picker opened
         // finds no pending save and is ignored: the pending call died with the old activity.
         savePicker = getActivity().registerForActivityResult(new ActivityResultContracts.StartActivityForResult(),
@@ -398,6 +407,13 @@ public class StoreRulesPlugin extends Plugin {
 
     /** J09-4: a page has been drawn (onPageCommitVisible). Only now does a page replacing a locked one show. */
     void pageCommitVisible(String url) {
+        // Roll-86 Q02 J01-7: a buying document that is drawn (a POST, say, which never reaches the URL check) is never
+        // uncovered: it stays covered and is left, as from the address check.
+        if (StoreRules.isBlocked(url)) {
+            view().setVisibility(View.INVISIBLE);
+            leaveBlockedPage();
+            return;
+        }
         // J01-2: the one document known to be drawn. A #fragment-only change counts only from this one.
         drawnDocument = url;
         if (awaitingLockPage && local("lock.html").equals(url)) {
@@ -466,6 +482,7 @@ public class StoreRulesPlugin extends Plugin {
     /** J01-12, J01-13: the generation moves on; every file ticket and running print or PDF drawing is dropped. */
     void moved() {
         tickets.bump();
+        liveGeneration = tickets.generation();
     }
 
     // PR 418 review: Home opened with the site-unreachable or offline note is a fresh start. Once it is drawn, the
@@ -784,6 +801,8 @@ public class StoreRulesPlugin extends Plugin {
     }
 
     private void showUnlessLocked() {
+        // Roll-86 Q02 J01-7: never over a buying page.
+        if (StoreRules.isBlocked(view().getUrl())) { if (!leavingBlocked) leaveBlockedPage(); return; }
         if (!awaitingLockPage && !coveredUntilDrawn && widgetPage == null && !intercept(view().getUrl())) {
             view().setVisibility(View.VISIBLE);
         }
@@ -1004,9 +1023,11 @@ public class StoreRulesPlugin extends Plugin {
      */
     @PluginMethod public void fileTicket(PluginCall call) {
         Integer page = takeReceived(call.getCallbackId());
+        Long askedIn = call.getCallbackId() == null ? null : receivedIn.remove(call.getCallbackId());
         String from = call.getString("page");
         getActivity().runOnUiThread(() -> {
             if (page == null || page != pages) { call.reject("unavailable"); return; }
+            if (askedIn == null || askedIn != tickets.generation()) { call.reject("unavailable"); return; }
             if (from == null || !from.equals(view().getUrl()) || !filesAllowed()) { call.reject("unavailable"); return; }
             JSObject response = new JSObject();
             response.put("ticket", tickets.issue());
@@ -1156,15 +1177,6 @@ public class StoreRulesPlugin extends Plugin {
         // J01-6: the write grant must come with this result, not from an earlier one, and be one that can be kept.
         int grants = Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION;
         if ((data.getFlags() & grants) != grants) { call.reject("failed"); return; }
-        // J01-5: keep the folder's grant, so the folder is asked for once.
-        try {
-            getContext().getContentResolver().takePersistableUriPermission(target,
-                Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
-        } catch (RuntimeException e) {
-            call.reject("failed");
-            return;
-        }
-        prefs().edit().putString(SAVE_FOLDER, target.toString()).apply();
         // J01-4: Android delivers the result before onResume. Hold the destination (and keep save and print busy)
         // until resume() has checked the lock; if the app was never left, check now.
         saving = call;
@@ -1185,6 +1197,19 @@ public class StoreRulesPlugin extends Plugin {
         }
         // A write left running by an earlier, rebuilt activity: never two at once.
         if (!WRITING.compareAndSet(false, true)) { saving = null; call.reject("busy"); return; }
+        // J01-5, roll-86 Q01 J01-16 and Q02 J01-14: the folder's grant is kept (so the folder is asked for once) only
+        // now, after the account, lock and generation checks above. A folder chosen for a save that was then refused
+        // (a re-lock, another adult signed in while the picker was open) is never remembered.
+        try {
+            getContext().getContentResolver().takePersistableUriPermission(target,
+                Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+        } catch (RuntimeException e) {
+            WRITING.set(false);
+            saving = null;
+            call.reject("failed");
+            return;
+        }
+        prefs().edit().putString(SAVE_FOLDER, target.toString()).apply();
         // The next save waits until this write has finished (saving stays set).
         if (savingPdf) { savePdfInto(call, target); return; }
         Context context = getContext().getApplicationContext();
@@ -1193,10 +1218,14 @@ public class StoreRulesPlugin extends Plugin {
         String name = savingName;
         String type = savingType;
         call.getData().remove("base64");
+        long generation = savingGeneration;
+        FileTickets live = tickets;
         FILE_WRITER.execute(() -> {
             boolean done;
             try {
-                done = writeNewDocument(context, target, name, type, base64);
+                // Roll-86 Q01 J01-12: the page, the lock and the account are checked again on the worker, just before
+                // the document is made and just before the bytes go in; a document made too late is deleted.
+                done = writeNewDocument(context, target, name, type, base64, () -> live.stillCurrent(generation));
             } finally {
                 WRITING.set(false);
             }
@@ -1330,16 +1359,18 @@ public class StoreRulesPlugin extends Plugin {
      * (no FLAG_DIR_SUPPORTS_CREATE) is refused ("failed"). On a failed write the provider is told (closeWithError,
      * where it supports it), the new document is deleted, and the call fails. Worker thread only.
      */
-    private static boolean writeNewDocument(Context context, Uri folder, String name, String type, String base64) {
+    private static boolean writeNewDocument(Context context, Uri folder, String name, String type, String base64,
+                                    java.util.function.BooleanSupplier stillWanted) {
         byte[] bytes;
         try {
             bytes = StoreRules.decodeFile(base64);
         } catch (OutOfMemoryError e) {
             bytes = null;
         }
-        if (bytes == null) return false;
+        if (bytes == null || !stillWanted.getAsBoolean()) return false;
         NewDocument document = openNewDocument(context, folder, name, type);
         if (document == null) return false;
+        if (!stillWanted.getAsBoolean()) return finishDocument(context, document, false);
         boolean written;
         try {
             // Not closed itself: the descriptor stays owned by the document, which is closed (or closed with an error) below.

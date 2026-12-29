@@ -6920,7 +6920,7 @@
     },
     {
       "id": "CLM-8803",
-      "wording": "Set a device passcode to use the lock.",
+      "wording": "Set up a passcode or screen lock on your device to use this feature.",
       "sources": [
         "mobile/www/lock-settings.js"
       ],
@@ -7070,7 +7070,7 @@
     },
     {
       "id": "CLM-8812",
-      "wording": "If a call, voice note, text or video asks for money, a code, a password or secrecy, stop and hang up. Call back on a number you already have, even if they sound right and know your code word.",
+      "wording": "If a call, voice note, text or video asks for money, a code, a password or secrecy, stop. If you're on a call, hang up. If it's a message, don't reply. If they rang your landline, use a different phone line. If you can't, first ring someone else whose voice you know, not the person the caller said they were, or wait at least 10 to 15 minutes. Never wait to call 999. Call back on a number you already have, even if they sound right and know your code word.",
       "sources": [
         "mobile/www/lock.html"
       ],
@@ -16447,7 +16447,7 @@
     },
     {
       "id": "CLM-5405",
-      "wording": "Scams, blackmail, images shared without consent, a child in distress: the right UK service for each, with tap-to-call. It opens with no signal and never sits behind a lock.",
+      "wording": "Scams, blackmail, images shared without consent, a child in distress: the right UK service for each, with tap-to-call. Read UK help contacts offline without signing in. Calls, messages and websites need a suitable connection and device.",
       "sources": [
         "docs/mobile/LISTING.md"
       ],
@@ -16527,7 +16527,7 @@
     },
     {
       "id": "CLM-5410",
-      "wording": "Choose a reminder for a ten-minute family check-in every month or every three months. It's set on your phone.",
+      "wording": "Choose a reminder for a ten-minute family check-in every month or every three months. It's set on this device.",
       "sources": [
         "docs/mobile/LISTING.md"
       ],
@@ -16591,7 +16591,7 @@
     },
     {
       "id": "CLM-9300",
-      "wording": "A family code word, check-in reminders, step-by-step guides and a family course in one calm place. Member lessons need a membership.",
+      "wording": "A code word card, check-in reminders, step-by-step guides and a family course in one calm place. Member lessons need a paid membership.",
       "sources": [
         "docs/mobile/LISTING.md"
       ],
@@ -16655,7 +16655,7 @@
     },
     {
       "id": "CLM-9304",
-      "wording": "Step-by-step guides for phones, apps, games and AI, and a family course to work through together. Some guides are free. The full guide library and member course lessons need a membership.",
+      "wording": "Step-by-step guides for phones, apps, games and AI, and a family course to work through together. Some guides are free. The full guide library and member course lessons need a paid membership.",
       "sources": [
         "docs/mobile/LISTING.md"
       ],
@@ -16671,7 +16671,7 @@
     },
     {
       "id": "CLM-9305",
-      "wording": "Sign in to see your family's plan and check-ins. Once your plan has been opened on this device, you can read it without a connection.",
+      "wording": "Sign in to see your family's plan and check-ins. With the lock on, a plan you've opened on this device can be read without a connection: for up to seven days if you chose to stay signed in on this device, or for an hour after signing in if you didn't.",
       "sources": [
         "docs/mobile/LISTING.md"
       ],
@@ -16687,7 +16687,7 @@
     },
     {
       "id": "CLM-9306",
-      "wording": "Add a widget to open Who to contact, see your next check-in or go to your family code word card.",
+      "wording": "Add a widget to open Who to contact or go to your family code word card.",
       "sources": [
         "docs/mobile/LISTING.md"
       ],
@@ -16703,7 +16703,7 @@
     },
     {
       "id": "CLM-9307",
-      "wording": "KeepWise is free to download. The family code word, check-in reminders and some guides work without a membership. The full guide library and member course lessons need an active membership. You can subscribe in the app through Apple. Subscriptions renew automatically, and you keep paying, until you cancel. You can cancel at any time in your Apple Account settings, with no notice period. To avoid the next payment, it’s best to cancel at least 24 hours before the renewal date, because Apple may take the payment up to 24 hours early. Cancelling later doesn’t take away your legal rights. If you already have a membership, sign in to use it.",
+      "wording": "KeepWise is free to download. The code word card, check-in reminders and some guides work without a membership. The full guide library and member course lessons need an active paid membership. You can subscribe in the app through Apple. Subscriptions renew automatically, and you keep paying, until you cancel. You can cancel at any time in your Apple Account settings, with no notice period. To avoid the next payment, it’s best to cancel at least 24 hours before the renewal date, because Apple may take the payment up to 24 hours early. Cancelling later doesn’t take away your legal rights. If you already have a membership, sign in to use it.",
       "sources": [
         "docs/mobile/LISTING.md"
       ],
@@ -16719,7 +16719,7 @@
     },
     {
       "id": "CLM-9308",
-      "wording": "KeepWise is free to download. The family code word, check-in reminders and some guides work without a membership. If you already have a KeepWise membership, sign in to use it. Memberships can't be bought in this app.",
+      "wording": "KeepWise is free to download. The code word card, check-in reminders and some guides work without a membership. If you already have a KeepWise membership, sign in to use it. Memberships can't be bought in this app.",
       "sources": [
         "docs/mobile/LISTING.md"
       ],
@@ -16767,7 +16767,7 @@
     },
     {
       "id": "CLM-9311",
-      "wording": "A family code word, check-in reminders, step-by-step guides and a family course.",
+      "wording": "A code word card, check-in reminders, step-by-step guides and a family course.",
       "sources": [
         "docs/mobile/LISTING.md"
       ],
@@ -16833,7 +16833,7 @@
       "id": "CLM-9315",
       "wording": "A family course to work through together",
       "lines": [
-        "Member lesson: needs a membership."
+        "Member lesson: needs a paid membership."
       ],
       "sources": [
         "docs/mobile/LISTING.md"
@@ -16873,14 +16873,14 @@
       "lines": [
         "The app has native screens (home, Who to contact, check-in reminders, the lock[, and only if section 6 step 9 passed on the signed iPhone and iPad build: widgets]) and shows keepwise.uk inside the app for the rest. Services: Cloudflare (hosting), Supabase (accounts and sign-in), [email sender] (sign-in emails), Stripe (memberships bought on our website), Apple StoreKit (memberships bought in this app).",
         "REVIEW ACCESS",
-        "Sign in with the account in the sign-in fields: enter its email, tick the adult box, and type the ten-digit code supplied instead of an emailed code. No inbox is needed. [If more accounts are supplied: their states, for example a lapsed Apple subscription, an active membership and a second adult in the same household.] All details in them are made up. You can delete the account under Account, Delete my account; it is recreated at the next sign-in [and, if a review account carries a subscription state, how that state is restored].",
+        "Sign in with the account in the sign-in fields: enter its email, tick the adult box, and type the ten-digit code supplied instead of an emailed code. No inbox is needed. [If more accounts are supplied: their states, for example a lapsed Apple subscription, an active membership and a second adult in the same household.] All details in them are made up. To try account deletion, please use the separate deletion account [deletion reviewer email], so the other accounts keep their states for every review.",
         "SUBSCRIPTIONS",
-        "Sign in, open Your account, then \"Membership in the KeepWise app\". It lists [product names and periods] ([final product ids]). Choose one to buy in the sandbox. If a purchase won't start, go back to Your account and open that screen again. After buying, open [member library route] to see the member content. Restore purchases is on the same screen. Manage subscription and refund links are on Your account. Members who joined on keepwise.uk sign in to use what they have; the app does not send anyone to buy outside the app.",
+        "Sign in, open Your account, then \"Membership in the KeepWise app\". It lists [product names and periods] ([final product ids]). Choose one to buy in the sandbox. If a purchase won't start, go back to Your account and open that screen again. After buying, open [member library route] to see the member content. To restore, return to Membership in the KeepWise app and choose Restore purchases. Manage subscription and refund links are on Your account. Members who joined on keepwise.uk sign in to use what they have; the app does not send anyone to buy outside the app.",
         "FEATURES",
         "Who to contact opens from the home screen without signing in and is bundled in the app. Please don't place real calls or texts.",
-        "Plan tab: open the household plan, then turn on airplane mode and reopen the app; the saved plan still reads.",
-        "The plan and the code word card ask for Face ID, Touch ID or the device passcode.",
-        "[Only if section 6 step 9 passed on the signed iPhone and iPad build:] Widgets: add KeepWise from the widget gallery. The code word widget opens the app's locked code word card.",
+        "Plan tab: with the household lock turned on, open the household plan, then, within an hour of signing in, turn on airplane mode, check in Control Center that Wi-Fi is off too, and reopen the app; the saved plan still reads (a review account isn't kept signed in, so after an hour it asks for a connection).",
+        "With the household lock turned on, the plan and the code word card ask for Face ID, Touch ID or the device passcode. The lock can be turned off in the app's settings; then they open without it.",
+        "[Only if section 6 step 9 passed on the signed iPhone and iPad build:] Widgets: add KeepWise from the widget gallery. The code word widget opens the app's code word card, behind the lock when the lock is on.",
         "Reminders: [exact route], choose Every month or Every three months.",
         "Course: Learn, Courses, open a session, leave, and reopen to resume.",
         "[Only if household sharing ships in this build. Household sharing: the steps between the two adult accounts.]",
@@ -16907,8 +16907,8 @@
       "wording": "KeepWise is a free companion to the KeepWise household plan. Families set up and pay for their plan on keepwise.uk; the app has no purchase offers or purchase links.",
       "lines": [
         "Native features: fingerprint, face or screen lock on the household plan and family code word card; Home Screen widgets; offline \"Who to contact\" page with tap-to-call; local check-in reminders; offline reading of the plan and course lessons.",
-        "\"Who to contact\" never needs unlocking and works without a connection. Calls, texts and websites need service.",
-        "Demo sign-in: [reviewer email] and code [ten digits], entered in Play Console App access. It stays valid at all times while the app is published. The account holds only made-up details. It can be deleted in the app under Account, Delete my account; it is recreated on the next sign-in."
+        "\"Who to contact\" can be read offline without KeepWise sign-in or the KeepWise household lock. Calls, texts and websites need service.",
+        "Demo sign-in: [reviewer email] and code [ten digits], entered in Play Console App access. It stays valid at all times while the app is published. The account holds only made-up details. To try account deletion, please use the separate deletion account [deletion reviewer email] with the same kind of code, so the demo account stays ready for every review."
       ],
       "sources": [
         "docs/mobile/STORE-PACK-V1.md"
@@ -16941,7 +16941,7 @@
     },
     {
       "id": "CLM-9321",
-      "wording": "© 2027 Frm Systems Ltd",
+      "wording": "2026 FRM SYSTEMS LTD",
       "sources": [
         "docs/mobile/LISTING.md"
       ],
@@ -58283,7 +58283,7 @@
     },
     {
       "id": "CLM-418-002",
-      "wording": "You're offline. Website links need a connection. If money or a child is at risk, use the routes under \"Something happening now?\".",
+      "wording": "You're offline. Most website links need a connection. If money or a child is at risk, use the routes under \"Something happening now?\".",
       "sources": [
         "mobile/www/index.html"
       ],

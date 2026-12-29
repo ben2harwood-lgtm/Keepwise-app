@@ -54,5 +54,6 @@ test("both apps say which, and only to the lock screen; the words are unchanged"
   const plist = read("ios/App/App/Info.plist");
   const register = JSON.parse(read("../content/claims/register.json")).claims.find(claim => claim.id === "CLM-414-003");
   assert.match(plist, new RegExp("<key>NSFaceIDUsageDescription</key>\\s*<string>" + register.wording.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "</string>"));
-  assert.equal(register.status, "pending-ben");
+  // Approved by Ben on 28 Dec 2026 (the words are unchanged).
+  assert.equal(register.status, "approved");
 });

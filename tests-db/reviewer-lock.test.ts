@@ -93,6 +93,9 @@ describe("review sign-in lockout", () => {
     expect(await locked("expired")).toBe(false);
     expect(await reserve("expired")).not.toBeNull();
     expect(await reserve("active")).not.toBeNull();
+    // Roll-92 Q03 J01-2: the deletion account has its own guesses too (kws_reviewer_lock_deletion.sql).
+    expect(await reserve("deletion")).not.toBeNull();
+    expect(await locked("deletion")).toBe(false);
     await expect(reserve("someone")).rejects.toThrow();
     await reset(await reserve("expired"), "expired");
     expect(await reserve("none")).toBeNull();

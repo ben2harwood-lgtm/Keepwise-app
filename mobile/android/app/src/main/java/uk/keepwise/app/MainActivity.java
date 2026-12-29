@@ -40,6 +40,9 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 
 public class MainActivity extends BridgeActivity {
+    /** When the app last restarted for a renderer Android reclaimed (elapsedRealtime). */
+    private static long lastRendererRestart = -30_001;
+
     StoreRulesPlugin rules;
     private String storeGuard = "";
     /** A shared screenshot waiting for the checker page, in memory only (PendingShare.java). */
@@ -84,6 +87,13 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(WidgetsPlugin.class);
         registerPlugin(StoreRulesPlugin.class);
         super.onCreate(savedInstanceState);
+        // Roll-86 Q03 J01-1: no WebView could be made (Capacitor then makes no bridge): emergency help, natively, rather
+        // than a crash.
+        if (bridge == null || bridge.getWebView() == null) {
+            startActivity(EmergencyActivity.intent(this));
+            finish();
+            return;
+        }
         EdgeToEdge.enable(this);
         smallestWidth = getResources().getConfiguration().smallestScreenWidthDp;
 
@@ -143,6 +153,35 @@ public class MainActivity extends BridgeActivity {
                 // N6: the 8 s wait for the site starts when the load is asked for, not when it commits.
                 if (!handled && rules != null) rules.siteLoadRequested(request.getUrl().toString());
                 return handled;
+            }
+
+            // Roll-86 Q03 J01-1: the page's renderer crashed or was killed (it can be shared with the emergency screen's).
+            // The unusable view is retired and emergency help opens natively, instead of the whole app being taken down.
+            @Override
+            public boolean onRenderProcessGone(WebView view, android.webkit.RenderProcessGoneDetail detail) {
+                if (view.getParent() instanceof android.view.ViewGroup) ((android.view.ViewGroup) view.getParent()).removeView(view);
+                view.destroy();
+                // Android ended a renderer it needed the memory back from (often while the app was away): a fresh app,
+                // which starts at the bundled Home and the lock. A renderer that crashed: native emergency help.
+                // Once only in 30 seconds, so a phone short of memory can't restart the app over and over.
+                long now = android.os.SystemClock.elapsedRealtime();
+                if (!detail.didCrash() && now - lastRendererRestart > 30_000) { lastRendererRestart = now; recreate(); return true; }
+                startActivity(EmergencyActivity.intent(MainActivity.this));
+                finish();
+                return true;
+            }
+
+            // Roll-86 Q03 J01-17: the site answered the page itself with 502, 503 or 504 (it is down): the bundled Home's
+            // offline note, as for a connection error. Sub-resources and other answers are left alone.
+            @Override
+            public void onReceivedHttpError(WebView view, WebResourceRequest request, android.webkit.WebResourceResponse response) {
+                super.onReceivedHttpError(view, request, response);
+                // Only a page being opened (GET), never a form sent to the site or a sign-in or account answer, which has
+                // its own message for a 503 (cancelling, say).
+                if (request.isForMainFrame() && "GET".equalsIgnoreCase(request.getMethod()) && StoreRules.isPagePath(request.getUrl().getPath())
+                        && rules != null && StoreRules.isUnavailableStatus(response.getStatusCode())) {
+                    rules.siteFailed(request.getUrl().toString());
+                }
             }
 
             // N6: the site couldn't be reached for the page itself: the bundled Home's offline note instead.

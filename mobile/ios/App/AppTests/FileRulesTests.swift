@@ -246,6 +246,15 @@ final class FileRulesTests: XCTestCase {
         XCTAssertFalse(tickets.current(nil))
     }
 
+    func testAnOlderTicketLeavesTheNewestOneUsable() {
+        // Roll-86 Q01 J01-17: two exports overlap and the older one is ready first.
+        var tickets = FileTickets()
+        let older = tickets.issue()
+        let newer = tickets.issue()
+        XCTAssertNil(tickets.use(older))
+        XCTAssertTrue(tickets.current(tickets.use(newer)))
+    }
+
     func testPushStateAwayAndBackRefusesTheOldTicket() {
         var tickets = FileTickets()
         let ticket = tickets.issue()

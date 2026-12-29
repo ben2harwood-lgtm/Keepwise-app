@@ -67,8 +67,8 @@ then the App Store copy leaves the HOME SCREEN WIDGETS section out (it is marked
 ### App Store (iPhone and iPad)
 
 - **Subtitle (30 max):** Family safety for the AI age
-- **Copyright:** © 2027 Frm Systems Ltd
-- **Promotional text (170 max):** A family code word, check-in reminders, step-by-step guides and a family course in one calm place. Member lessons need a membership.
+- **Copyright:** 2026 FRM SYSTEMS LTD
+- **Promotional text (170 max):** A code word card, check-in reminders, step-by-step guides and a family course in one calm place. Member lessons need a paid membership.
 - **Keywords (100 max):** family,parents,scam,deepfake,code word,online,guides,course,phone,fraud,grandparent,check-in
 - **Description:**
 
@@ -81,23 +81,23 @@ then the App Store copy leaves the HOME SCREEN WIDGETS section out (it is marked
 > What to do, in order, if money has moved or an account has been taken over.
 >
 > GUIDES AND A FAMILY COURSE
-> Step-by-step guides for phones, apps, games and AI, and a family course to work through together. Some guides are free. The full guide library and member course lessons need a membership.
+> Step-by-step guides for phones, apps, games and AI, and a family course to work through together. Some guides are free. The full guide library and member course lessons need a paid membership.
 >
 > YOUR HOUSEHOLD PLAN
-> Sign in to see your family's plan and check-ins. Once your plan has been opened on this device, you can read it without a connection.
+> Sign in to see your family's plan and check-ins. With the lock on, a plan you've opened on this device can be read without a connection: for up to seven days if you chose to stay signed in on this device, or for an hour after signing in if you didn't.
 >
 > QUIET CHECK-IN REMINDERS
-> Choose a reminder for a ten-minute family check-in every month or every three months. It's set on your phone.
+> Choose a reminder for a ten-minute family check-in every month or every three months. It's set on this device.
 
 *Conditional: the HOME SCREEN WIDGETS section below goes into each store's description only once STORE-PACK-V1.md
 section 6 step 9 has passed on that platform's signed release build (iPhone and iPad for the App Store, Android for
 Google Play). Until then, delete it, as the note at the top of this file says.*
 
 > HOME SCREEN WIDGETS
-> Add a widget to open Who to contact, see your next check-in or go to your family code word card.
+> Add a widget to open Who to contact or go to your family code word card.
 >
 > MEMBERSHIP
-> KeepWise is free to download. The family code word, check-in reminders and some guides work without a membership. The full guide library and member course lessons need an active membership. You can subscribe in the app through Apple. Subscriptions renew automatically, and you keep paying, until you cancel. You can cancel at any time in your Apple Account settings, with no notice period. To avoid the next payment, it’s best to cancel at least 24 hours before the renewal date, because Apple may take the payment up to 24 hours early. Cancelling later doesn’t take away your legal rights. If you already have a membership, sign in to use it.
+> KeepWise is free to download. The code word card, check-in reminders and some guides work without a membership. The full guide library and member course lessons need an active paid membership. You can subscribe in the app through Apple. Subscriptions renew automatically, and you keep paying, until you cancel. You can cancel at any time in your Apple Account settings, with no notice period. To avoid the next payment, it’s best to cancel at least 24 hours before the renewal date, because Apple may take the payment up to 24 hours early. Cancelling later doesn’t take away your legal rights. If you already have a membership, sign in to use it.
 >
 > PRIVATE BY DESIGN
 > No ads, and no tracking across other companies' apps or websites.
@@ -117,10 +117,10 @@ purchase journey is tested (Q06 J01-2; STORE-PACK-V1.md section 5, steps 5 and 8
 
 ### Google Play (Android)
 
-- **Short description (80 max):** A family code word, check-in reminders, step-by-step guides and a family course.
+- **Short description (80 max):** A code word card, check-in reminders, step-by-step guides and a family course.
 - **Full description:** the App Store description above, with these two changes:
   1. In A FAMILY CODE WORD, the last sentence reads: "You can keep your code word card and saved plan behind your fingerprint, face or screen lock, where your phone supports it."
-  2. The MEMBERSHIP section reads: "KeepWise is free to download. The family code word, check-in reminders and some guides work without a membership. If you already have a KeepWise membership, sign in to use it. Memberships can't be bought in this app."
+  2. The MEMBERSHIP section reads: "KeepWise is free to download. The code word card, check-in reminders and some guides work without a membership. If you already have a KeepWise membership, sign in to use it. Memberships can't be bought in this app."
 - **Data safety:** STORE-PACK-V1.md section 4, the full-launch inventory. There is no short answer: the website
   inside the app is part of the app for both stores, so sign-in, payment records, household sharing and security records
   all count (Q06 J01-10).
@@ -196,7 +196,7 @@ Replaced by version 3 above. Kept so the claim history (CLM-5402 to CLM-5413) st
 > Voices, faces and texts can now be faked with AI. KeepWise gives your family one plan for it: what to check, who to call and what to agree together, from a child's first phone to a grandparent's landline.
 >
 > WHO TO CONTACT, EVEN OFFLINE
-> Scams, blackmail, images shared without consent, a child in distress: the right UK service for each, with tap-to-call. It opens with no signal and never sits behind a lock.
+> Scams, blackmail, images shared without consent, a child in distress: the right UK service for each, with tap-to-call. Read UK help contacts offline without signing in. Calls, messages and websites need a suitable connection and device.
 >
 > A FAMILY CODE WORD
 > Agree a word only your family knows, for any call or message that asks for money. Keep it behind Face ID or your fingerprint.
@@ -211,7 +211,7 @@ Replaced by version 3 above. Kept so the claim history (CLM-5402 to CLM-5413) st
 > Sign in to see your family's plan, this week's actions and check-ins. The plan stays readable with no signal and opens with Face ID or your fingerprint.
 >
 > QUIET CHECK-IN REMINDERS
-> Choose a reminder for a ten-minute family check-in every month or every three months. It's set on your phone.
+> Choose a reminder for a ten-minute family check-in every month or every three months. It's set on this device.
 >
 > PRIVATE BY DESIGN
 > No ads, no tracking, no third-party analytics.
@@ -258,7 +258,7 @@ planning only. Final store images come from the signed release builds on real de
 | 2 | Who to contact, top of the page, with no call or text started | CLM-168 (approved, unchanged): "Read UK contact numbers offline. Calls, texts and websites need service." Held for Ben with the emergency wording above |
 | 3 | Family code word, locked or with the word hidden | CLM-9313: "A code word card on when to call back" |
 | 4 | Guides | CLM-9314: "Step-by-step guides for phones, apps, games and AI" |
-| 5 | A course session | CLM-9315: "A family course to work through together". If the session shown needs a membership, add the line "Member lesson: needs a membership." |
+| 5 | A course session | CLM-9315: "A family course to work through together". If the session shown needs a membership, add the line "Member lesson: needs a paid membership." |
 | 6 | iPhone and iPad: the Apple purchase screen (`/app/membership`), showing Apple's price, period, renewal terms and the Terms and privacy links. Android: the reminder screen with a reminder really scheduled on that phone | iPhone and iPad: CLM-9316: "Membership through Apple" with "Renews automatically unless cancelled. Manage it in your Apple Account settings." Android: CLM-167 (approved, unchanged): "Family check-in reminders" |
 
 Rules for every image (Apple 2.3.3, 2.3.8, 2.3.9):
