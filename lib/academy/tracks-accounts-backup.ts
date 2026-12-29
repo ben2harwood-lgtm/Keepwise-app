@@ -28,6 +28,7 @@ export const L2_ADULTS: Activity[] = [{
       "The rule: one password for each account, and email first. Take extra care of your email and your password manager, because either could open the way to other accounts.",
       "NCSC, the UK’s National Cyber Security Centre, says a password manager can help you create and store strong, unique passwords.",
       "Email matters most because many services send a reset link to it. A password manager may already be built into your phone or browser. Menus move, so search for “passwords” in your settings.",
+      "Plan a way back in too. Sam’s email account gives Sam backup codes. Sam writes them on paper and keeps them somewhere private, away from the phone. If the phone goes missing, Sam can still get in with a code.",
       "Some accounts offer a passkey. NCSC says passkeys are an easier and more secure way to sign in than passwords.",
     ] },
     { kind: "choice", title: "A computer other people use", lead: "Sam is on a shared family computer. Everyone uses the same profile. The browser asks: “Save this password?”", options: [

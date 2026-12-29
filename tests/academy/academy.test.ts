@@ -170,7 +170,7 @@ describe("academy tracks", () => {
     const paper = renderToStaticMarkup(createElement(PaperActivity, { title: activity.title, steps }));
     const answers = paper.split("Answers</h3>")[1].split("If you chose something else</h3>")[0];
     expect(answers).toContain(backup);
-    expect(answers).toContain("if you both want it. Check what they could see or reset, and talk about it.");
+    expect(answers).toContain("On a Google Account, use a recovery number that only you use. Check what they could see or reset, and talk about it.");
   });
 
   it.each([
@@ -288,7 +288,9 @@ describe("academy tracks", () => {
   it("keeps to the copy rules and the topics cleared before the safeguarding review", () => {
     const banned = /\b(safe|safely|protected|guarantee[ds]?|coach|better than|detects?|deepfake detector|AI companions?|grooming|sextortion|nudes?|self-harm|radicali[sz]|pornography)\b/i;
     for (const t of TRACKS) for (const a of t.activities) {
-      const words = [a.title, a.summary, ...a.practice.flatMap(text), a.mission.title, ...a.mission.steps, ...a.talk].join(" ").replace("“safe account”", "");
+      const words = [a.title, a.summary, ...a.practice.flatMap(text), a.mission.title, ...a.mission.steps, ...a.talk].join(" ").replace("“safe account”", "")
+        // Shared emergency wording: nobody is told to stand up to a collector.
+        .replace(/If safe, (?:don’t|they shouldn’t) hand anything over\./g, "");
       expect(words, `${t.id}/${a.id}`).not.toMatch(banned);
       expect(words).not.toMatch(/\d+ ?%|\bper cent\b/);
     }

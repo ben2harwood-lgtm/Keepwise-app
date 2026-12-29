@@ -83,7 +83,7 @@ export const AGES_8_10: Activity[] = [{
       ok("Say, “Please don’t send it,” and ask a grown-up you trust to help", "Yes. You get a say about photos of you. “No” is enough, and so is “I’m not sure”. You can change your mind too. If a photo like this has already been sent, tell a grown-up you trust now."),
     ] },
     { kind: "say", title: "Say it as an if-then", prompt: "What were the two clues in the story of Kit’s first photo? Say it, point to it or think it. Then finish this: “If we want to share a photo, then first I ...”", example: ["Example: “If we want to share a photo, then first I look for clues and ask everyone in it. If anyone says no or isn’t sure, we don’t share it.”"] },
-    end("make up three photos and find the clues.", ["Without scrolling up, can you name the two places a clue can be?", "Come back in a week and be a detective with one new made-up photo. Your practice answers aren’t saved."]),
+    end("make up three photos and find the clues.", ["Without scrolling up, what two places can you check just by looking and reading?", "Come back in a week and be a detective with one new made-up photo. Your practice answers aren’t saved."]),
   ],
   mission: { title: "Photo detectives at home", steps: [
     "Pick a grown-up to be your detective partner, and pick a day this week.",

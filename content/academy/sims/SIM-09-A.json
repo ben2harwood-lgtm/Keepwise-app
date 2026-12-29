@@ -171,7 +171,7 @@
       "prompt": "You found a way to stop",
       "choices": [],
       "outcome": "completed",
-      "feedback": "You can enjoy playing and still stop in time for dinner. Your plan: If a game offers another round near dinner, I say that was my last one and agree when I stop next time. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
+      "feedback": "You can enjoy playing and still stop in time for dinner. Your plan: If a game offers another round near dinner, I say that was my last one and agree when I stop next time. You can keep your practice answer private. If something real worries you, tell an adult you trust. Try it again on a new made-up example next time.",
       "assetIds": []
     },
     {
@@ -179,7 +179,7 @@
       "prompt": "How much time is left?",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "Before you start another round, ask how long you have. You can also stop here. Stopping is always fine. Your plan: If a game offers another round near dinner, I say that was my last one and agree when I stop next time. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
+      "feedback": "Before you start another round, ask how long you have. You can also stop here. Stopping is always fine. Your plan: If a game offers another round near dinner, I say that was my last one and agree when I stop next time. You can keep your practice answer private. If something real worries you, tell an adult you trust. Try it again on a new made-up example next time.",
       "assetIds": []
     }
   ],

@@ -181,7 +181,7 @@
       "prompt": "You put the call first",
       "choices": [],
       "outcome": "completed",
-      "feedback": "The practice call was missed, so the old settings went back. This story hasn’t tested a real phone. Your plan: If a chat keeps buzzing, I quiet just that chat. I check that the call I need still gets through. If it doesn’t, I put the old settings back straight away. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
+      "feedback": "The practice call was missed, so the old settings went back. This story hasn’t tested a real phone. Your plan: If a chat keeps buzzing, I quiet just that chat. I check that the call I need still gets through. If it doesn’t, I put the old settings back straight away. You can keep your practice answer private. If something real worries you, tell an adult you trust. Try it again on a new made-up example next time.",
       "assetIds": []
     },
     {
@@ -189,7 +189,7 @@
       "prompt": "The call still has to get through",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "If nothing has changed, keep the settings that work. If you changed something and the practice call was missed, put the old settings back now and check again. Don’t rely on a new setting until a call gets through. Your plan: If a chat keeps buzzing, I quiet just that chat. I check that the call I need still gets through. If it doesn’t, I put the old settings back straight away. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
+      "feedback": "If nothing has changed, keep the settings that work. If you changed something and the practice call was missed, put the old settings back now and check again. Don’t rely on a new setting until a call gets through. Your plan: If a chat keeps buzzing, I quiet just that chat. I check that the call I need still gets through. If it doesn’t, I put the old settings back straight away. You can keep your practice answer private. If something real worries you, tell an adult you trust. Try it again on a new made-up example next time.",
       "assetIds": []
     }
   ],

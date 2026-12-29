@@ -167,7 +167,7 @@
       "prompt": "Audience preview complete",
       "choices": [],
       "outcome": "completed",
-      "feedback": "If only A is allowed in, passing on the link doesn't let B in. If anyone with the link can open it, B can too. Before you share real pictures, check that the people in them are happy with who could see them. If you've already shared one too widely, turn the link off in its settings, unless that could put you at risk. People may still have copies. Your plan: If I share an album, then I check who can open it and who can pass it on. If it's for certain people only, I keep link sharing off.",
+      "feedback": "If only A is allowed in, passing on the link doesn't let B in. If anyone with the link can open it, B can too. Before you share real pictures, check that the people in them are happy with who could see them. Already shared one too widely? If a change could put you at risk, get advice first. Otherwise, turn off link sharing and remove anyone who shouldn’t have access. If it isn’t your album, ask the owner to do both. People may still have copies. Your plan: If I share an album, then I check who can open it and who can pass it on. If it's for certain people only, I keep link sharing off.",
       "assetIds": []
     },
     {
@@ -175,7 +175,7 @@
       "prompt": "Live access remains unknown",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "A preview can't show who has opened an album or what copies exist. Check the real service's sharing settings before you change anything. If you've already shared one too widely, turn the link off in its settings, unless that could put you at risk. People may still have copies. Your plan: If I share an album, then I check who can open it and who can pass it on. If it's for certain people only, I keep link sharing off.",
+      "feedback": "A preview can't show who has opened an album or what copies exist. Check the real service's sharing settings before you change anything. Already shared one too widely? If a change could put you at risk, get advice first. Otherwise, turn off link sharing and remove anyone who shouldn’t have access. If it isn’t your album, ask the owner to do both. People may still have copies. Your plan: If I share an album, then I check who can open it and who can pass it on. If it's for certain people only, I keep link sharing off.",
       "assetIds": []
     }
   ],

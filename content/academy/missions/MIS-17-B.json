@@ -119,7 +119,7 @@
     },
     {
       "id": "record-stage",
-      "instruction": "Who bills you? In this example, the receipt says Google Play, so that’s where you’d check. For a real trial, look at your own receipt. If it doesn’t say, leave it as ‘not sure yet’ and find out soon. To stop a trial, you have to cancel with whoever bills you, then check that it says cancelled. Deleting an app may not cancel it.",
+      "instruction": "Who bills you? In this example, the receipt says Google Play, so that’s where you’d check. For a real trial, look at your own receipt. If it doesn’t say, leave it as ‘not sure yet’ and find out soon. To stop a trial, you have to cancel with whoever bills you, then check they confirm it won’t renew. Deleting an app may not cancel it.",
       "alternative": null
     },
     {

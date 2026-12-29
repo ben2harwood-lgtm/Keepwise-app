@@ -5,7 +5,8 @@
  * whether a real message is fake. Nothing chosen is saved or sent. Only the server imports this file: see look-closer-deal.ts.
  */
 import type { Card, CardTrack } from "./look-closer-deal";
-import { TRACKS, type TrackId } from "./tracks";
+import { openTracks } from "./open-tracks";
+import { TRACKS, type Track, type TrackId } from "./tracks";
 
 /** Steps that lean on an earlier one ("the same serum"), so they make no sense dealt on their own. By title. */
 const LINKED = new Set([
@@ -27,5 +28,8 @@ export function cardsFor(track: TrackId): Card[] {
   return CARDS.filter((c) => c.track === track);
 }
 
-/** What the page passes to the player: each age with its own cards. */
-export const cardTracks = (): CardTrack[] => CARD_TRACKS.map((t) => ({ id: t.id, name: t.name, cards: cardsFor(t.id) }));
+/** What the page passes to the player: each age with its own cards, from lessons a member can open now. */
+export const cardTracks = (tracks: readonly Track[] = openTracks()): CardTrack[] => tracks.flatMap(({ id, name, activities }) => {
+  const cards = cardsFor(id).filter((card) => activities.some((activity) => activity.id === card.activity));
+  return cards.length ? [{ id, name, cards }] : [];
+});

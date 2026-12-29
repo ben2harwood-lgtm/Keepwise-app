@@ -1,6 +1,6 @@
 /** Academy, ages 17 to 18, and adults. Copy rules: see tracks.ts. */
 import { end, hmm, no, ok } from "./steps";
-import { REPORT_17_18 } from "./tracks-scams-money";
+import { REPORT_17_18, STILL_HAPPENING_17_18 } from "./tracks-scams-money";
 import type { Step } from "../../components/course/types";
 import type { Activity } from "./tracks";
 
@@ -11,6 +11,8 @@ const NOTE_17_18 = "If someone is helping you, they can ask what made a wrong an
 const THINK_BACK = "If you’ve done the payments activity, think back first: what do you check before you pay someone new? Now try this.";
 /** The same reporting advice, for someone helping a relative: the relative's own bank comes first. */
 const REPORT_FOR_A_RELATIVE = REPORT_17_18.replace("Has this really happened? Call your bank first, then report it.", "Has a relative shared a code, or sent money? Help them call their own bank straight away, on the number on their card, then report it. If someone rang them, they should hang up first and use a different phone line if they can. If they call back on the landline the caller rang, they should first ring someone else whose voice they know to check the line is clear, or wait at least 10 to 15 minutes. If it happened to you, call your own bank first.");
+/** And the same emergency advice, about the relative. It comes before the bank and the report. */
+const STILL_HAPPENING_FOR_A_RELATIVE = STILL_HAPPENING_17_18.replace(/there with you/g, "there with them").replace("If safe, don’t hand anything over.", "If safe, they shouldn’t hand anything over.");
 const done17 = (mission: string, back: string, recall: string[] = []): Step => end(mission, [
   ...recall,
   "Look back at your if-then. Say it aloud, or think it through on your own. You can skip this.",
@@ -36,7 +38,7 @@ export const AGES_17_18: Activity[] = [{
     { kind: "choice", title: "Your bank warns you", lead: "You’re about to pay a landlord whose agent gave you the account details. Your bank app shows a warning. What do you do?", cards: [{ from: "Bank app (made up)", text: "The account name doesn’t match the name you entered." }], options: [
       hmm("Ring the number the landlord texted from, and ask if the name is right", "Checking is a good idea, but not on this number. It came from the message, so the person who answers may not be the agent. Hold the payment, and ring the agent’s number from their own website instead. Type the address in yourself."),
       no("Send £1 first to see if it works", "A small payment can go through and still tell you nothing about who owns the account. Hold the payment, and check with the agent first."),
-      ok("Stop the payment, and check the details with the agent on a number you already trust", "Yes. Ask them to confirm the account name and number. A matching name is only one check. You still need to know you’re paying the right person. If you can’t confirm it, don’t pay."),
+      ok("Stop the payment, and check the details with the agent on a number you already trust", "Yes. Ask them to confirm the account name, sort code and account number. A matching name is only one check. You still need to know you’re paying the right person. If you can’t confirm it, don’t pay."),
       no("Send it anyway, the name is probably just spelled differently on the account", "It might be. If you can’t tell, don’t guess with money. Hold the payment, and check with the agent first."),
     ] },
     { kind: "choice", title: "A bank you know, and a deadline", lead: "You get a text while you’re at work. It uses your bank’s name and a clock is ticking. What do you do?", cards: [{ from: "Northbank (made up)", text: "Northbank fraud team: £850 payment to “A. Turner” is pending. Not you? Move your money to a holding account within 30 minutes: northbank-help.example" }], options: [
@@ -58,7 +60,7 @@ export const AGES_17_18: Activity[] = [{
       ok("Leave it until tonight and ask Dana if it’s hers", "Yes. Asking Dana yourself is a good check, and it can wait until tonight. Pay once Dana says it’s right."),
     ] },
     { kind: "say", title: "Say it as an if-then", prompt: "Say it aloud, or think it through on your own. Finish this in your own words: “If someone new asks me to pay, or a message says to hurry, then I ...”", example: ["Example: “If someone new asks me to pay, or a message says to hurry, then I hold the payment and check who they are through a contact I already trust. If I can’t check, I don’t pay.”"] },
-    done17("practise setting up alerts and a limit on a made-up bank app.", "think of your payment check without looking, then try one scene again.", ["Recall, aloud or in your head: what do you check before you pay someone new, and what do you do if you can’t check?", REPORT_17_18]),
+    done17("practise setting up alerts and a limit on a made-up bank app.", "think of your payment check without looking, then try one scene again.", ["Recall, aloud or in your head: what do you check before you pay someone new, and what do you do if you can’t check?", STILL_HAPPENING_17_18, REPORT_17_18]),
   ],
   mission: { title: "Payment set-up", steps: [
     "Use this made-up bank app. Alerts are off. The most you can send in a day is £10,000. Your £450 rent goes out on Friday.",
@@ -98,7 +100,7 @@ export const AGES_17_18: Activity[] = [{
       ok("Turn it down, because you can’t be sure about the ticket", "Yes. You can always say no, even if the ticket turns out to be real. You don’t have to give a reason."),
     ] },
     { kind: "say", title: "Explain it, then plan", prompt: "Say it aloud, or think it through on your own. Why is “bank transfer only” a warning sign? Then finish: “If a ticket offer says first to DM or bank transfer only, then I ...”", example: ["Example: “It asks me to send money to a stranger before I can check. If a ticket offer says first to DM or bank transfer only, then I walk away and look for official resale. If there isn’t any, I give it a miss.”"] },
-    done17("see if one event names an official resale service.", "think of the two warning signs from the post, then look up one more event.", [REPORT_17_18]),
+    done17("see if one event names an official resale service.", "think of the two warning signs from the post, then look up one more event.", [STILL_HAPPENING_17_18, REPORT_17_18]),
   ],
   mission: { title: "Know the official route", steps: [
     "Pick one event you’d like to go to. You don’t need to sign in or buy anything.",
@@ -112,11 +114,11 @@ export const AGES_17_18: Activity[] = [{
   id: "moving-out-accounts", title: "Accounts when you leave home", pillar: "setup", minutes: 6,
   summary: "Worried that someone is watching your accounts? Start with “Need help now?” on this page, before you change anything. After this, you can plan a way back into your own account, and sort out shared logins by agreement when someone moves in or out.",
   practice: [
-    { kind: "choice", title: "Recovery details", lead: `${THINK_BACK} You’re packing to move out. Your own Apple or Google account can still send a code to a parent’s phone. You get on well, and you’re not worried about how they’d react. What do you do?`, options: [
+    { kind: "choice", title: "Recovery details", lead: `${THINK_BACK} You’re packing to move out. Your own Apple Account can still send a code to a parent’s phone. You get on well, and you’re not worried about how they’d react. What do you do?`, options: [
       hmm("Leave it for now, a parent can read you a code if you’re ever locked out", "That works while the number stays the same and they are around. If they change number, you could be locked out. When you’re ready, plan a way in of your own. If a change could put you at risk, leaving it alone is the right choice for now."),
-      ok("Add your own number first, then agree with them when theirs comes off", "Yes. Check that your own number works before theirs comes off. Old details may still get codes for a week or so. This scene is about a parent you’re not worried about. If someone may be watching your account, don’t tell them or change anything yet. Get advice first, from a device they can’t check."),
-      no("Delete the recovery number and add nothing", "Then it can be much harder to get back in if you forget your password. Add your own and check it works before you remove theirs."),
-      ok("Add your own number and leave theirs as a back-up", "That’s a fair choice if you both want it. Check what they could see or reset, and talk about it. This is only for someone you’re not worried about."),
+      ok("Add your own number first, then agree with them when theirs comes off", "Yes. Check that your own number works before theirs comes off. On a Google Account, the old number may still get codes for about a week. This scene is about a parent you’re not worried about. If someone may be watching your account, don’t tell them or change anything yet. Get advice first, from a device they can’t check."),
+      no("Take their number off and add nothing", "Then it can be much harder to get back in if you forget your password. Add your own and check it works before you remove theirs."),
+      ok("Add your own number and leave theirs as a back-up", "That’s a fair choice on an Apple Account if you both want it, because it can have more than one trusted number. On a Google Account, use a recovery number that only you use. Check what they could see or reset, and talk about it. This is only for someone you’re not worried about."),
     ] },
     { kind: "read", title: "What you just did", body: [
       "Moving out doesn’t change whose account it is. Your own account can have recovery details that only you control. For an account or bill you share with family, check who can make changes and who’s responsible for paying. More than one person can be responsible.",
@@ -130,7 +132,7 @@ export const AGES_17_18: Activity[] = [{
     ] },
     { kind: "choice", title: "A housemate moves out", lead: "Sam has moved out on good terms. Sam still has your streaming login and the bills app. The streaming account is yours. Another housemate runs the bills app. Sam’s family still use your streaming login on their TV. What do you do?", options: [
       hmm("Message Sam and ask them to delete the app and the saved login on their devices", "Asking is kind. But deleting the app on Sam’s phone may not remove the login on other devices. As it’s your account, you can also look at its own settings for signed-in devices."),
-      ok("Tell the house, sign Sam’s devices out of your account, and leave the bills app to whoever runs it", "Yes. It’s your account, so you choose who uses it. Let anyone else who shares it know first, and change the password if you need to. The person who runs the bills app can ask the company how to change who has access, without losing records. If you’re afraid of how someone would react, get advice before you change anything."),
+      ok("Tell the house, sign Sam’s devices out of your account, and leave the bills app to whoever runs it", "Yes. It’s your account, so you can take access away. Check the service’s sharing rules before you give anyone access. Let anyone else who shares it know first, and change the password if you need to. The person who runs the bills app can ask the company how to change who has access, without losing records. If you’re afraid of how someone would react, get advice before you change anything."),
       no("Leave it, Sam is a friend and wouldn’t misuse it", "Sam may well be a friend. The login may still be saved on TVs and phones you can’t see. It’s your account, so look at who is signed in, and agree changes with the people who share it."),
     ] },
     { kind: "say", title: "Say it as an if-then", prompt: "Say it aloud, or think it through on your own. Finish this in your own words: “If I move home, change number or someone leaves the house, then I ...”", example: ["Example: “If I move home, change number or someone leaves the house, then I check which accounts are mine, and agree changes with anyone who shares them. If a change could put me at risk, I get advice first.”"] },
@@ -139,7 +141,7 @@ export const AGES_17_18: Activity[] = [{
   mission: { title: "Make it yours", steps: [
     "Use this made-up account. Riley is moving out. Riley’s own email account sends its codes to an old phone number. Riley also shares a parent’s streaming login.",
     "Put these in order for Riley: take the old number off, check it’s Riley’s own account, check the new way in works, add a way in only Riley controls.",
-    "Decide what Riley would ask the parent about the streaming login. It’s the parent’s account.",
+    "Decide what Riley would ask the parent about the streaming login. It’s the parent’s account, and the service may not let people in different homes share it. Riley checks its rules first.",
     "Looking at your own account is optional. Could a partner, an ex or someone close to you be watching your accounts or your phone? If you’re afraid of them, get domestic abuse advice first, from a device they can’t check.",
     "Otherwise, if you’d like to, check one account of your own privately, on a device only you control. Follow the provider’s own help. Leave it alone if you’re not sure, or if a change could put you at risk or tip someone off. You don’t need to write a list or tell anyone.",
     "Choose one if-then: “If I change number or move, then I check my own recovery details in private.”",
@@ -172,7 +174,7 @@ export const AGES_17_18: Activity[] = [{
       ok("Hang up, use her mobile, and ring the number on her card", "Yes. Her mobile is a separate line, so she can ring now. If she’s already shared a code or moved money, she should tell the bank that first."),
     ] },
     { kind: "say", title: "Say it as an if-then", prompt: "Say it aloud, or think it through on your own. Finish this in your own words: “If a relative asks me to set up or fix something with money or logins, then I ...” Then think how you’d explain the callback rule to a grandparent.", example: ["Example: “If a relative asks me to set up something with money or logins, then I explain, they do it, I look away, and I never keep their passwords or codes.”", "The callback rule: “If a caller asks for money or a code, hang up. Don’t pay, and don’t share the code. Use a different phone line if you can. If you call back on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then ring a number you found yourself, such as the one on your card.”"] },
-    done17("help with one small thing, or practise with the made-up grandad.", "think of the one thing you never keep, and one helpful thing you tried.", [REPORT_FOR_A_RELATIVE]),
+    done17("help with one small thing, or practise with the made-up grandad.", "think of the one thing you never keep, and one helpful thing you tried.", [STILL_HAPPENING_FOR_A_RELATIVE, REPORT_FOR_A_RELATIVE]),
   ],
   mission: { title: "Help one person", steps: [
     "Has a relative asked for your help? If nobody has, or you’d rather not, use the made-up grandad. You can say no to helping.",
@@ -325,7 +327,7 @@ export const ADULTS: Activity[] = [{
     "Domestic abuse advice, free, any time: England, for women: 0808 2000 247. England, for anyone, including men: Victim Support, 0808 168 9111. Scotland, for anyone: 0800 027 1234. Wales, for anyone: 0808 80 10 800. Northern Ireland, for anyone aged 18 or over: 0808 802 1414."],
 }, {
   id: "help-without-taking-over", title: "Help an older relative without taking over", pillar: "setup", minutes: 7,
-  summary: "After this, you can help an older relative with a login or a worrying call, and still leave them in charge. If money or bank details are at risk, contact the bank first, before telling anyone else.",
+  summary: "After this, you can help an older relative with a login or a worrying call, and still leave them in charge. If a scam is still happening, or your relative is afraid of someone who may be watching their accounts, start with “Need help now?” on this page. Otherwise, if money or bank details are at risk, contact the bank first.",
   practice: [
     { kind: "choice", title: "Passwords", lead: "Your mum offers to give you all her passwords “just in case”. What do you say?", options: [
       hmm("“No thanks, that’s your business”", "It respects her. But she’s trying to plan for a problem, and a flat no leaves that worry. Offer another way back in."),
@@ -335,7 +337,7 @@ export const ADULTS: Activity[] = [{
     ] },
     { kind: "read", title: "What you just did", body: [
       "Aim: after this, you can help a parent or grandparent online and leave them in charge.",
-      "If money has already gone, or someone has their bank details or a code, contact the bank first, before telling anyone else.",
+      "If a scam is still happening, or they’re afraid of someone who may be watching their accounts, start with “Need help now?” on this page. Otherwise, if money has gone, or someone has their bank details or a code, contact the bank first.",
       "Helping can drift into doing everything for them. Show, don’t do. They decide who helps, and “no” is a complete answer. Don’t ask for, watch or keep their passwords or codes.",
       "Tell them the callback rule. If a caller asks for money or a code, hang up. Don’t pay, and don’t share the code. Use a different phone line if you can. If you call back on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then ring a number you found yourself, such as the one on your card.",
     ] },
@@ -361,9 +363,9 @@ export const ADULTS: Activity[] = [{
     "Choose one relative who’d like some help, and agree a day this week.",
     "On the day, open Programmes and start “A relative going online”. Do the first step together, with them tapping.",
     "Ask if they’d like a callback card. If they would, make one together and let them choose where to keep it. The rule is: if a caller asks for money or a code, hang up. Don’t pay, and don’t share the code. Use a different phone line if you can. If you have to use the landline the caller rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes. Then ring a number you found yourself, such as the one on your card.",
-    "If they’d like one, help them choose an if-then: “If I’m unsure about a call or message, then I pause and check with someone I choose. If my money or bank details are at risk, I contact my bank first.”",
+    "If they’d like one, help them choose an if-then: “If I’m unsure about a call or message, then I pause and check with someone I choose. If I’m in danger, I call 999. If I’m afraid of someone who may be watching my accounts, I get advice first. Otherwise, if my money or bank details are at risk, I contact my bank first.”",
   ], link: { href: "/library/programmes", label: "Open Programmes" } },
-  talk: ["Where do I step in too fast?", "What help have they asked for, and where would they like me to step back?", "If anyone is in immediate danger or someone is threatening violence, call 999 now. Is a scam still happening? Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. Don’t hand anything over. Use a different phone line if you can, because the scammer may still be on the landline. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. In England, Wales or Northern Ireland, if the scam is still happening and it isn’t an emergency, call the police on 101.",
+  talk: ["Where do I step in too fast?", "What help have they asked for, and where would they like me to step back?", "If anyone is in immediate danger or someone is threatening violence, call 999 now. Is a scam still happening? Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. If safe, don’t hand anything over. Use a different phone line if you can, because the scammer may still be on the landline. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. In England, Wales or Northern Ireland, if the scam is still happening and it isn’t an emergency, call the police on 101. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
     "Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check. Otherwise, if money or bank details may be at risk, call your bank now. Did a scammer ring you? Hang up. Use a different phone line if you can. If you call back on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then ring the number on your card.",
     "After the bank, report it. If you live in Scotland or the fraud happened there, call Police Scotland on 101 from Scotland or 0300 426 0101 from elsewhere in the UK. In England or Wales, call 101 if the victim is vulnerable, the suspect is known or easily identified in the UK, or a crime is about to happen. In Northern Ireland, call 101 if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the victim may be vulnerable, or if the police could preserve evidence or prevent a loss. For other cases in England, Wales or Northern Ireland, call Report Fraud on 0300 123 2040. In an emergency, call 999 now.",
     "Who else could I talk to? Someone you choose and trust. It doesn’t have to be a relative, and you don’t have to tell anyone else.",

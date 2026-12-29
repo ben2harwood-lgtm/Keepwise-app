@@ -32,21 +32,21 @@ export const L3_13_14: Activity[] = [{
       "You looked in three places for a clue to where a photo was taken: the picture, the words, and the file itself.",
       "A phone camera can save where a photo was taken along with the photo.",
       "Don’t count on an app to take that saved place out when you post. The rule: check the picture, the words and the saved place, then choose who sees it. Not posting is always fine too.",
-      "Already posted something that shows where you live? If someone is coming, nearby or threatening violence, call 999 first. Otherwise, take it down now and tell an adult you trust. It can be someone outside home, such as a teacher.",
+      "Already posted something that shows where you live? If you think someone is coming to hurt you, you’re in immediate danger or someone is threatening violence, call 999 first. Otherwise, take it down now and tell an adult you trust. It can be someone outside home, such as a teacher.",
     ] },
     { kind: "choice", title: "The place is off, but the caption isn’t", lead: "Mia turns the camera’s location setting off. The first photo still has its saved location. Mia retakes the bike photo and checks that it has no saved location. She posts the new photo with the caption “Home sweet home, 7 Oak Road”. The school bus stop sign is clear behind the bike. Has she hidden where she lives?", options: [
       no("Yes. The saved place is off, so the photo doesn’t say where it is", "The new photo has no saved location. But something else still shows where she lives, so Mia should take the post down now and tell an adult she trusts. Then look again at the words and the picture."),
-      ok("No. The caption and the sign still give the place away", "That’s right, she hasn’t. Mia should take the post down now and tell an adult she trusts, because someone may have seen or copied it. If someone is coming, nearby or threatening violence, call 999 first. She doesn’t have to post it again."),
+      ok("No. The caption and the sign still give the place away", "That’s right, she hasn’t. If this happens to you and you think someone is coming to hurt you, you’re in immediate danger or someone is threatening violence, call 999 first. Mia should take the post down now and tell an adult she trusts, because someone may have seen or copied it. She doesn’t have to post it again."),
       hmm("Nearly. She only needs to crop out the sign", "The sign is one clue. Mia should take the post down now and tell an adult she trusts. What else still gives away where she lives?"),
     ] },
     { kind: "choice", title: "Small clues that add up", lead: "A made-up account posts three things in one week. Monday: a photo at the school gate. Wednesday: a caption, “Bus at 8:05 as always”. Friday: a photo with a bag that shows the name of a sports club. Which clues would you take out, so a stranger couldn’t work out this person’s week?", options: [
-      ok("The school, the bus time and the club name, because they add up", "Yes. Small clues add up. If this was your account, you could take those posts down and check who can see the rest. If someone has already used clues like these to find you or worry you, tell an adult you trust now. If they’re coming, nearby or threatening violence, call 999 first."),
+      ok("The school, the bus time and the club name, because they add up", "Yes. Small clues add up. If you think someone is coming to hurt you, you’re in immediate danger or someone is threatening violence, call 999 first. If someone has already used clues like these to find you or worry you, tell an adult you trust now. If this was your account, you could take those posts down and check who can see the rest."),
       no("None, because each post alone doesn’t say much, and none of them has an address in it", "Each post alone is small. Together they can show where someone is, and when. Which clues would you take out?"),
       hmm("Only the Wednesday caption, because it has a time", "The time is a big clue, so that helps. The school gate and the club name still show places. What would you do about those?"),
     ] },
     { kind: "choice", title: "Your friend posts you", lead: "Your friend posts a photo of you outside your front door and tags you. Their camera saves the place. You’d rather it wasn’t up. There’s no adult at home right now. What do you do?", options: [
       no("Do nothing. It’s their photo and their account", "It’s their account, but it’s you and your home in the photo, so you get a say. Tell an adult you trust now. You can ring them if they aren’t with you."),
-      ok("Ask your friend to take it down, and tell an adult you trust now", "Yes. You can tell them what happened. You don’t have to show them. If your friend says no, or doesn’t reply, the adult can help you report the post. If someone is coming, nearby or threatening violence, call 999 first."),
+      ok("Ask your friend to take it down, and tell an adult you trust now", "Yes. If you think someone is coming to hurt you, you’re in immediate danger or someone is threatening violence, call 999 first. If not, tell the adult what happened. You don’t have to show them. If your friend says no, or doesn’t reply, the adult can help you report the post."),
       hmm("Wait until an adult is home before you do anything", "Getting help is right, and you don’t have to wait for it. Ring an adult you trust now, or tell a different one, such as a teacher. You can also ask your friend to take it down."),
       ok("Ring an adult you trust, and leave the message to your friend for now", "Yes. Asking for help is always right. You can tell them what happened. You don’t have to show them, and you don’t have to message your friend yourself."),
     ] },
@@ -54,7 +54,7 @@ export const L3_13_14: Activity[] = [{
     end("check Mia’s made-up photo in all three places.", ["Recall: without scrolling up, think of the three places a clue can hide.", "Come back in a week and try the recall again. Your practice answers aren’t saved."]),
   ],
   mission: { title: "Three places, one photo", steps: [
-    "Use Mia’s made-up bike photo. There’s a bus stop sign behind the bike, the caption is “Home sweet home, 7 Oak Road”, and the camera saved the place.",
+    "Here’s a different version of Mia’s made-up story. This time, she left the camera’s location setting on. There’s a bus stop sign behind the bike, the caption is “Home sweet home, 7 Oak Road”, and the camera saved the place.",
     "Find the clue in each of the three places. What would you change, or would you not post it at all? Say it, point to it or think it.",
     "If you want to, check one of your own photos in private. You don’t have to say the place or show anyone the photo. If you can’t tell what it gives away, don’t share it.",
     "Your phone’s camera settings may let you stop saving the place on new photos. Older photos can still have it. If changing a setting could cause trouble, leave it and ask an adult you trust for help first.",
@@ -123,14 +123,14 @@ export const L3_17_18: Activity[] = [{
       "You turned a monthly price into a yearly cost. The rule: multiply to the year, and find out what happens when the free time ends.",
       "Before you sign up, look for three things: the price after any free time, how often it is charged, and how to stop it, including the last day you can cancel without paying. If any of the three is missing or unclear, don’t sign up yet.",
     ] },
-    { kind: "choice", title: "A free month with your card", lead: "A streaming site offers “1 month free, then £10.99 a month”. You sign up and the screen says “Welcome!”. What do you do first?", options: [
-      ok("Find the last day to cancel, and set yourself a private reminder today", "Yes. The last day to cancel can come before the free month ends. Set the reminder a few days earlier, with the price in it, so you have time to decide."),
-      hmm("Remember the date in your head", "A date in your head is easy to lose. Set a private reminder a few days before the last day you can cancel."),
-      no("Cancel later, once the bill email arrives and I can see the price", "By then you may already have been charged. Find the last day to cancel, and set a private reminder today."),
+    { kind: "choice", title: "A free month with your card", lead: "A made-up streaming site offers a free month, then £10.99 a month. You sign up with your card. What’s the last day you can cancel without paying?", cards: [{ from: "The site’s terms (made up)", text: "Your free month ends at 11.59pm on 30 June. To avoid being charged, cancel at least 24 hours before it ends." }], options: [
+      ok("29 June, so I’ll set a private reminder for a few days before", "Yes. 24 hours before 11.59pm on 30 June is 11.59pm on 29 June. Set the reminder today, for a few days earlier, with the price in it. Then you have time to decide."),
+      hmm("30 June, the day the free month ends", "That’s when it ends. The terms ask you to cancel sooner than that. What is 24 hours before 11.59pm on 30 June?"),
+      no("1 July, once I can see the first payment", "By then you may already have been charged. Look for two things in the terms: when the free month ends, and how much notice they want."),
     ] },
     { kind: "choice", title: "A charge you don’t recognise", lead: "You’re away from home. Your bank app shows £4.99 to “APPSTORE-SUB”. You don’t recognise it. You share an app store family plan with an adult at home, who isn’t around. What do you do?", options: [
       no("Ignore it for now. It’s only £4.99, and it’s probably something one of us signed up for", "It’s easy to let a small one go. But it could repeat, or be a sign that someone else is using your card. If you don’t recognise it, call your bank now on the number on your card."),
-      ok("Look in your own subscriptions list, and call your bank if it isn’t there", "Yes. The list may show which app it is. If you still don’t recognise it, call your bank straight away on the number on your card. Don’t wait for the adult to reply. You only need to ask them if you want to."),
+      ok("Check my subscriptions, and call my bank straight away if I still don’t recognise the payment", "Yes. The list may show which app it is. If you still don’t recognise it, call your bank straight away on the number on your card. Don’t wait for the adult to reply. You only need to ask them if you want to."),
       ok("Call your bank about it straight away", "Yes. Use the number on your card. You don’t have to find out what it is first, or wait for anyone to reply."),
     ] },
     { kind: "choice", title: "Monthly or yearly", lead: "Back to the fitness app. It offers £7.99 a month, or £59.99 charged once for a year. You think you’ll use it for about four months, and you can cancel the monthly plan at any time. Which costs less?", options: [
@@ -174,7 +174,7 @@ export const L3_17_18: Activity[] = [{
       ok("Check the account says cancelled or renewal is off, and save the confirmation", "Yes. An end date on its own may only be the end of the month he’s paid for. If he can’t tell, he can ask the company before the next payment. Then he checks his statement on the day that payment would have been due."),
     ] },
     { kind: "choice", title: "The hard-to-cancel site", lead: "Another site only offers “Pause” and “Call us on a number during office hours”. Tom is at school until 4. What does he do?", options: [
-      ok("Ask to cancel in writing, keep a copy, and check the company confirms it", "Yes. He uses the contact details on the company’s own site, and looks at its terms for how to cancel. His copy shows he asked. It isn’t proof that it’s cancelled, so he looks for a reply before the next payment. If there isn’t one, he can ask his card provider to stop that payment."),
+      ok("Ask to cancel in writing, keep a copy, and check the company confirms it", "Yes. He uses the contact details on the company’s own site, and looks at its terms for how to cancel. His copy shows he asked. It isn’t proof that it’s cancelled, so he looks for a reply before the next payment. If nobody has confirmed it in time, he asks his card provider to stop that payment. He has to ask by the end of the working day before it’s due."),
       no("Choose “Pause” and think of it as cancelled, because the page says it stops the charge", "It’s the easy button. But a pause can end, and then the payments start again. Check what the page says about when. Then ask to cancel."),
       hmm("Set a reminder and ring them when he’s next free", "Ringing can work. He should note the date and what they said, and ask them to confirm in writing. A payment could go out first, though. What could he send today?"),
     ] },
@@ -223,7 +223,7 @@ export const L3_ADULTS: Activity[] = [{
       hmm("Say it didn’t work and go back to normal", "You can end a trial. First ask what you learned from the four evenings you tried it."),
     ] },
     { kind: "say", title: "Say it as an if-then", prompt: "Say it aloud, or think it through: what is the one change you would try? Then finish: “If we try a change, then we ...” If someone is with you, they can ask “what is the exception?”", example: ["Example: “If we try a change, then we do it for one week, name one exception, and look at it together on a set day.”"] },
-    end("choose one small change and a day to review it, for yourself or with anyone who wants to join in.", ["Recall: without scrolling up, name the three parts of a trial: the change, the exception, the review.", "Run another trial next month with a different change. Your practice answers aren’t saved."]),
+    end("choose one small change and a day to review it, for yourself or with anyone who wants to join in.", ["Recall: without scrolling up, name the three parts of a trial.", "Run another trial next month with a different change. Your practice answers aren’t saved.", "To check your answer: the three parts are the change, the exception and the review."]),
   ],
   mission: { title: "One change, one week", steps: [
     "Pick a day to start this week, and a review day seven days later. Do this for yourself, or with people in this home who want to join in. Children don’t have to explain or change what happens in another home.",
@@ -294,7 +294,7 @@ export const L3_ADULTS: Activity[] = [{
       "In ChatGPT on a personal account, you can turn off “Improve the model for everyone” and keep your chat history.",
       "The rule: check what goes in, then make the four checks, one at a time. Tools differ, and some don’t have every setting. Menus move, so search the tool’s own settings and help.",
     ] },
-    { kind: "choice", title: "Training is off. Is the chat gone?", lead: "Sam turns off “Improve the model for everyone”. Later Sam looks in the chat list. The pasted email is still there. Why?", options: [
+    { kind: "choice", title: "Training is off. Is the chat gone?", lead: "Last month, Sam sent a different school email to the chat without taking anything out. Now Sam turns off “Improve the model for everyone” and looks in the chat list. Last month’s email is still there. Why?", options: [
       no("The setting didn’t work, so Sam should turn it off and on again to try once more", "It worked. OpenAI says that with this off, new chats aren’t used to train its models. It doesn’t delete saved chats, and it may not cover what was shared before. If you send feedback on a reply, check first whether that chat could be used."),
       ok("It’s a different setting. Sam can delete the chat in the chat list", "Yes. Saving and training are two different checks. Turning training off doesn’t clear the chat list."),
       no("It will disappear after a few days, as chats often do", "Don’t count on a chat going by itself. Check what your tool’s own help says. If you want a chat gone, look for how to delete it."),

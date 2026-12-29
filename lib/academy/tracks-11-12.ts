@@ -113,6 +113,7 @@ export const AGES_11_12: Activity[] = [{
     { kind: "read", title: "What you just did", body: [
       "You didn’t share where you are just because a box asked. “No” is a full answer, also to family and friends.",
       "The rule: leave it off, unless you want to share and you’ve agreed it with a grown-up you trust. Even then, ask three things. Who sees it? For how long? How do I turn it off?",
+      "There are two things to check. Can the app use where you are? A map can use it to show you the way, without showing it to your friends. Can other people see where you are? That’s sharing. They can be two different settings.",
       "If you can’t find all three answers, leave it off. Never share where you are with someone you only know online.",
       "Has someone pushed you to share, or does someone checking on you worry you? Tell a grown-up you trust now. It can be a different one, like a teacher. If you’re afraid of the person, don’t tell them. Tell a different grown-up you trust before you change any settings.",
     ] },
@@ -140,7 +141,7 @@ export const AGES_11_12: Activity[] = [{
     "Pick a day this week to do this with a grown-up you trust.",
     "Make up a phone with three apps: a map, a drawing app and a game. You don’t need to open a real phone.",
     "Look at each made-up app. Does it need to know where you are? If it doesn’t, turn it off on your made-up phone.",
-    "Now make up the answers for the map: who sees it, for how long, and how to turn it off. You don’t have to talk about anyone’s real phone.",
+    "The map needs to know where you are to show you the way. That doesn’t mean other people have to see it. So check sharing too, and make up the answers: who sees it, for how long, and how to turn it off. You don’t have to talk about anyone’s real phone.",
     "Agree one if-then: “If an app or a person asks where I am, then I leave it off and check with a grown-up I trust. I can still say no.”",
     "Up to you: the person whose phone it is can look at its real settings in private. If a change could upset someone or put anyone at risk, leave it alone. Tell a grown-up you trust first.",
   ], link: { href: "/guides/snapchat-family-center", label: "For grown-ups: open the Snapchat guide (for ages 13 and over)" } },

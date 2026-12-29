@@ -175,7 +175,7 @@
       "prompt": "There are ways to get help",
       "choices": [],
       "outcome": "completed",
-      "feedback": "The person in the picture decides if it’s shared. They can ask for it to come down, get help from a trusted adult, or report the post in the app. Even if the post comes down, someone may still have a copy. Your plan: If someone posts a picture I wanted kept private, I can ask them to take it down if that feels OK. If it doesn’t, or they say no, I tell an adult I trust. I don’t pass the picture on. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
+      "feedback": "People should ask before sharing a picture of you. If they don’t, you can ask for it to come down, get help from an adult you trust, or report the post in the app. Even if the post comes down, someone may still have a copy. Your plan: If someone posts a picture I wanted kept private, I can ask them to take it down if that feels OK. If it doesn’t, or they say no, I tell an adult I trust. I don’t pass the picture on. You can keep your practice answer private. If something real worries you, tell an adult you trust. Try it again on a new made-up example next time.",
       "assetIds": []
     },
     {
@@ -183,7 +183,7 @@
       "prompt": "The picture is still up",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "You can still get help now. Tell an adult you trust, or ask the friend privately if that feels OK. You can also report the post in the app. Your plan: If someone posts a picture I wanted kept private, I can ask them to take it down if that feels OK. If it doesn’t, or they say no, I tell an adult I trust. I don’t pass the picture on. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
+      "feedback": "You can still get help now. Tell an adult you trust, or ask the friend privately if that feels OK. You can also report the post in the app. Your plan: If someone posts a picture I wanted kept private, I can ask them to take it down if that feels OK. If it doesn’t, or they say no, I tell an adult I trust. I don’t pass the picture on. You can keep your practice answer private. If something real worries you, tell an adult you trust. Try it again on a new made-up example next time.",
       "assetIds": []
     }
   ],
