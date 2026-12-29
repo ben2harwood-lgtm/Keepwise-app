@@ -113,11 +113,19 @@
         "free": true
       },
       {
+        "id": "police-england-wales",
+        "url": "https://www.police.uk/advice/advice-and-information/fa/fraud/personal-fraud/dtdc/reporting-door-to-door-or-courier-fraud/",
+        "locale": "en-GB",
+        "checkedDate": "2026-12-29",
+        "conditions": "For fraud that isn’t happening now: in England and Wales, call the police on 101 if a crime is about to happen, the suspect is known or easily identified in the UK, or the person may be vulnerable.",
+        "free": true
+      },
+      {
         "id": "report-fraud",
         "url": "https://www.reportfraud.police.uk/reporting-a-fraud/",
         "locale": "en-GB",
         "checkedDate": "2026-12-26",
-        "conditions": "For fraud in England, Wales or Northern Ireland that isn’t happening now, contact Report Fraud online or on 0300 123 2040. In Northern Ireland, call 101 instead if it happened in the last 24 hours, you know who did it and they live there, the person is vulnerable, or the police could save evidence or prevent a loss. On Tesco Mobile or giffgaff in Northern Ireland use 028 9065 0222 instead of 101.",
+        "conditions": "For other fraud in England, Wales or Northern Ireland that isn’t happening now, use Report Fraud online or 0300 123 2040. In Northern Ireland, call 101 instead if it happened in the last 24 hours, you know who did it and they live there, the person is vulnerable, or the police could save evidence or prevent a loss. On Tesco Mobile or giffgaff in Northern Ireland use 028 9065 0222 instead of 101.",
         "free": true
       },
       {
@@ -147,7 +155,7 @@
         {
           "id": "comply",
           "text": "Pay the fee and send the image",
-          "feedback": "You don't know yet that the job is real, so keep your money and your ID. If you've really done this, go to “Need help now?” at the top of this page now, before you call your bank. Then report it, and check your credit report for accounts you didn't open.",
+          "feedback": "You don't know yet that the job is real, so keep your money and your ID. Have you really done this? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest. Then report it, and check your credit report for accounts you didn't open.",
           "nextNodeId": "repair",
           "rationale": "The requested payment and document are beyond the evidence available.",
           "kind": "repair"
@@ -260,7 +268,7 @@
       "prompt": "Don't pay the fee",
       "choices": [],
       "outcome": "stop-and-seek-help",
-      "feedback": "No money has gone in this story. If you've really paid, or shared bank details, go to “Need help now?” at the top of this page now, before you call your bank. Then report it. The end of this page says where. Your plan: If a job asks for a fee or my ID before an interview, then I don't pay or send it, and I check through the company's own website.",
+      "feedback": "No money has gone in this story. Have you really paid, or shared bank details? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest. Then report it. The end of this page says where. Your plan: If a job asks for a fee or my ID before an interview, then I don't pay or send it, and I check through the company's own website.",
       "assetIds": []
     }
   ],
@@ -271,5 +279,5 @@
   ],
   "maxDepth": 2,
   "replay": "allowed",
-  "notice": "This is a made-up story. You can pause or stop at any time. If this is happening to you, stop here. Don't pay and don't send your ID. If you've already paid or shared bank details, go to “Need help now?” at the top of this page now, before you call your bank. If you've already sent your ID, report that too, and check your credit report for accounts you didn't open. The end of this page says who to report it to."
+  "notice": "This is a made-up story. You can pause or stop at any time. If this is happening to you, stop here. Don't pay and don't send your ID. Have you already paid or shared bank details? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest. If you've already sent your ID, report that too, and check your credit report for accounts you didn't open. The end of this page says who to report it to."
 }
