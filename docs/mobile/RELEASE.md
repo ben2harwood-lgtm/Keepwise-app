@@ -145,6 +145,10 @@ subscription, so "no sales offers" is no longer true there. Use the Apple and Go
 
 ## Checks before each submission
 
+- [ ] **Sticky parts in the app (emergency thread 791131dce made them stick again).** On the smallest iPhone and a
+      small Android phone, open one course session (controls and phone frame), a research topic (contents list) and the
+      member menu: each sticks just under the status bar, with no header-sized gap and nothing under the clock. Also
+      the quick exit on /first-hour and Something's happened stays in view while scrolling.
 - [ ] **Offline emergency page rebuilt — submission blocker (roll-112 Q05 J01-10, J01-11).** Today's
       `mobile/www/emergency.html` is the old page and still has both faults Astra found. The rebuilt page is
       `mobile/held/emergency.html`. Before the store build: the five help switches in `lib/safety` (HOLDS in

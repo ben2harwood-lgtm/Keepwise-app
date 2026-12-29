@@ -55,6 +55,8 @@ public class EmergencyCallsTest {
         assertEquals("Leave this page now", EmergencyCalls.leave("<a href=\"#\" class=\"x\" data-kw-leave>Leave this page now</a>"));
         assertEquals("Leave this page now", EmergencyCalls.leave("<p data-kw-leave=\"\"> Leave this page now </p>"));
         assertNull(EmergencyCalls.leave("<p data-kw-leaver>Leave</p>"));
+        // What build-offline-emergency.mjs writes (hidden in the page: on the iPhone it would do nothing).
+        assertEquals("Leave this page now", EmergencyCalls.leave("<p data-kw-leave hidden>Leave this page now</p>"));
     }
 
     @Test
