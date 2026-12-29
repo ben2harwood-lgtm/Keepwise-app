@@ -405,7 +405,7 @@ export const ROUTES: readonly Route[] = [
         known: "Practice bank card · 03069 990003 · pretend only. The caller rang from 07700 900441 and gave you 07700 900442.",
         contacts: [
           {
-            label: "Practice bank card · 03069 990003 · pretend only", outcome: "next", feedback: "Yes. If they rang your landline, use a different phone line. If you can’t, wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. It only counts if they answer and you recognise them. Never wait to call 999. Then use the number on the card or the bank’s own app. You can also dial 159 if your bank and phone provider take part.",
+            label: "Practice bank card · 03069 990003 · pretend only", outcome: "next", feedback: "Yes. If they rang your landline, use a different phone line. If you can’t, hang up and wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. It only counts if they answer and you recognise them. Never wait to call 999. Then use the number on the card or the bank’s own app. You can also dial 159 if your bank and phone provider take part.",
             consequence: ["You make the call on your own terms.", "There’s time to explain what the caller wanted."],
           },
           {
@@ -541,7 +541,7 @@ export const ROUTES: readonly Route[] = [
       },
       teachBack("Teach it back", "Explain to the adult why knowing a detail about you, like four card digits, doesn't prove who is calling. Then say what you check instead. You can use your notes.", [
         "Example: \"A caller can know a few details and still not be my bank. So I hang up and use a number I already have.\"",
-        "Adult, ask one question: \"Who would you call first if money had already moved?\" Answer: the bank, on the number on the card or statement. If they rang your landline, use a different phone line. If you can’t, wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. It only counts if they answer and you recognise them. Never wait to call 999. Call the bank now, or as soon as you can do that without risk if someone who watches your accounts frightens you.",
+        "Adult, ask one question: \"Who would you call first if money had already moved?\" Answer: the bank, on the number on the card or statement. If they rang your landline, use a different phone line. If you can’t, hang up and wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. It only counts if they answer and you recognise them. Never wait to call 999. Call the bank now, or as soon as you can do that without risk if someone who watches your accounts frightens you.",
       ]),
       ifThen("Finish this plan. Say it, point, write or pass: \"If a call, text or voicemail asks me to move money, share a code or pay in a hurry, then I ...\"",
         "Example: \"If a call asks me to move money fast, then I hang up. If they rang my landline, I use a different phone line. If I can’t, I wait at least 15 minutes, then ring someone else whose voice I know, not the person the caller said they were, to check the line is clear. It only counts if they answer and I recognise them. I never wait to call 999. Then I call the number on my card.\""),
