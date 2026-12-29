@@ -18,16 +18,23 @@ import { createHash } from "node:crypto";
  *    have bad days.)
  */
 export const SIGNPOST = `**If something is happening right now:**
-- **Immediate danger or risk to life — call 999.** Urgent but not life-threatening — **101**.
+- **Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened.** If it isn't an emergency, call the police on **101** now. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.
 - **Online sexual abuse, grooming, or pressure to move to a private/secret app → CEOP**: ceop.police.uk/ceop-reporting/
 - **A nude or sexual image of an under-18 (including fake/AI "nudify" images) → Report Remove** (Childline + IWF): childline.org.uk
 - **Worried about a child and not sure where to start → NSPCC Helpline 0808 800 5000** (phone Mon–Fri 10am–4pm; email help@nspcc.org.uk 11am–4pm, every day).
 - **Your child wants to talk to someone → Childline 0800 1111** (free, confidential, under-19s).
 These services help, advise and act. This plan does not — it points you to them.`;
 
-/** SHA-256 of SIGNPOST, pinned at last hand-verification (2026-11-20). */
+/**
+ * SHA-256 of SIGNPOST, pinned at last hand-verification (2026-11-20). The police line changed on 29 December 2026
+ * (Astra roll-96 Q12, J01-1): "urgent but not life-threatening — 101" could send a crime in progress to 101. It is now
+ * the site's shared police line, word for word (lib/safety/tool-lines.ts TOOL_SAFETY_LINES.POLICE), which matches
+ * GOV.UK's contact-the-police page: 999 if a crime is happening now or someone is in immediate danger, 101 otherwise.
+ * The Northern Ireland line follows the first 101, as on every page (EMERGENCY_LINES.NI_101). The other routes are
+ * unchanged.
+ */
 export const SIGNPOST_SHA256 =
-  "1fe15ffae9ddf3856b0de5d267fea4ef92e2cfb4f7d6bac88cab29fd1ed6f61f";
+  "4c7d2919043674c817d39a650d5602e90759fdbb4d8bc6633bcf123bba73d5d1";
 
 export function signpostHash(): string {
   return createHash("sha256").update(SIGNPOST, "utf8").digest("hex");

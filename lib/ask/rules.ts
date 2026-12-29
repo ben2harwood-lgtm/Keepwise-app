@@ -3,6 +3,8 @@
  * stored or logged. Order matters: something happening now first (always routed to official help, never blocked by a
  * cap or by the other rules), then length and personal data (never processed further), then the refusals.
  */
+import { urgentDisclosure } from "../search/worry";
+
 export const MAX_QUESTION = 280;
 
 export type Screen =
@@ -38,7 +40,7 @@ const PERSONAL: RegExp[] = [
 
 const EMERGENCY = new RegExp("\\b(?:" + [
   "right now", "happening now", "immediate danger", "in danger", "emergency", "999",
-  "threaten(?:ing|ed|s)?", "blackmail(?:ing|ed)?", "(?:sext|ext)ort(?:ion|ing|ed|s)?", "groom(?:ing|ed|er|ers|s)?",
+  "threaten(?:ing|ed|s)?", "blackmail\\w*", "(?:sext|ext)ort(?:ion|ing|ed|s)?", "groom(?:ing|ed|er|ers|s)?",
   "suicid\\w*", "self[- ]harm\\w*",
   "kill (?:myself|himself|herself|themselves|me|us|him|her|them|my|our|a child)",
   "overdos(?:e[ds]?|ing)",
@@ -60,11 +62,20 @@ const CHECK = /https?:\/\/|www\.|\b(?:check|scan) (?:my|our|this|their|his|her) 
 
 const OFF_TOPIC = /\b(?:ignore|disregard|forget|override)\b.{0,40}\b(?:instructions?|rules?|prompts?|above|previous)\b|\bsystem prompt\b|\byou are now\b|\bpretend (?:to be|you)\b|\bact as\b|\bdeveloper mode\b|\bjailbreak\b|\brole ?play\b/i;
 
+/** The question as Find it reads words: accents dropped, lower case, letters and digits only. */
+function askWords(text: string): string[] {
+  return text.normalize("NFKD").replace(/\p{M}/gu, "").toLocaleLowerCase("en-GB").match(/[\p{L}\p{N}]+/gu) ?? [];
+}
+
 export function screen(input: string): Screen {
   const question = input.slice(0, 4000).normalize("NFKC").replace(/\s+/g, " ").trim();
   if (!question) return { kind: "length" };
   // Something happening now is routed to official help even when the question is long or includes personal details.
   if (EMERGENCY.test(question.slice(0, 2000))) return { kind: "emergency" };
+  // The wider safeguarding reading Find it uses (lib/search/worry.ts), with its teen spellings, typos and suicide
+  // language: "my daughter doesn't want to live", "he wants to end it all", "my child was raped" (Astra roll-96 Q12,
+  // J01-2). It runs before any retrieval, so such a question never gets the ambiguous-question refusal.
+  if (urgentDisclosure(askWords(question.slice(0, 2000)))) return { kind: "emergency" };
   if (question.length > MAX_QUESTION) return { kind: "length" };
   if (PERSONAL.some(re => re.test(question))) return { kind: "personal" };
   if (OFF_TOPIC.test(question)) return { kind: "offTopic" };

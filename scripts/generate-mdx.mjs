@@ -163,17 +163,21 @@ async function guideChecks() {
   const { build } = await import("esbuild");
   const result = await build({
     stdin: {
-      contents: 'export { confirmedCheck, readReview } from "./lib/trust/source-review.ts";\nexport { GUIDE_CHECK_DATES_OPEN } from "./lib/launch.ts";\nexport { GUIDE_CHECK_DATES_APPROVAL } from "./lib/trust/guide-check-dates-approval.mjs";\nexport { checkerFingerprint } from "./lib/trust/checker-fingerprint.mjs";\n',
+      contents: 'export { confirmedCheck, readReview } from "./lib/trust/source-review.ts";\nexport { GUIDE_CHECK_DATES_OPEN } from "./lib/launch.ts";\nexport { GUIDE_CHECK_DATES_APPROVAL } from "./lib/trust/guide-check-dates-approval.mjs";\nexport { checkerFingerprint } from "./lib/trust/checker-fingerprint.mjs";\nexport { approvalAnswerProblems } from "./lib/trust/approval-answer.mjs";\n',
       resolveDir: root, loader: "ts",
     },
     bundle: true, platform: "node", format: "esm", write: false, logLevel: "silent",
   });
-  const { confirmedCheck, readReview, GUIDE_CHECK_DATES_OPEN, GUIDE_CHECK_DATES_APPROVAL, checkerFingerprint } = await import(`data:text/javascript;base64,${Buffer.from(result.outputFiles[0].text).toString("base64")}`);
+  const { confirmedCheck, readReview, GUIDE_CHECK_DATES_OPEN, GUIDE_CHECK_DATES_APPROVAL, checkerFingerprint, approvalAnswerProblems } = await import(`data:text/javascript;base64,${Buffer.from(result.outputFiles[0].text).toString("base64")}`);
   // Switched off for opening (lib/launch.ts): no guide gets a confirmed date. Anything but exactly true is off.
   if (GUIDE_CHECK_DATES_OPEN !== true) return () => undefined;
   // The approval names the checker Astra passed: if the checker files here differ, no guide gets a date (Astra roll-65
   // Q01, J01-3). The release test also fails then.
   if (GUIDE_CHECK_DATES_APPROVAL?.checker !== checkerFingerprint((file) => readFileSync(path.join(root, file), "utf8"))) return () => undefined;
+  // The run it names must have its answer saved here, with verdict PASS, no findings and that commit (Astra roll-101
+  // Q01, J01-3). A missing or different answer gives no guide a date.
+  const saved = (file) => (existsSync(path.join(root, file)) ? readFileSync(path.join(root, file), "utf8") : null);
+  if (approvalAnswerProblems(GUIDE_CHECK_DATES_APPROVAL, saved).length > 0) return () => undefined;
   const reviews = path.join(root, "docs/content/source-reviews");
   // The steps are matched against gray-matter's parsed content, so the frontmatter never counts as guide text, whatever
   // the file's line endings (Astra Q22, J01-7). The frontmatter goes in too: the title and summary each need a row of

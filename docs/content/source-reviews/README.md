@@ -52,11 +52,14 @@ any other kind counts as 90 days.
 | /trust | The meaning and the overdue sentences, with the windows | | |
 
 Guide pages are rendered when asked for while dates are unlocked, so an overdue
-check never shows as current. In the browser, every per-guide check date (the guide's own
-line, the footer date, the member pages' recent checks and next review, and the
-/trust/freshness list) is looked at again at least once a minute and whenever
-the reader comes back to the page (the tab shown again, the window focused, or
-the page brought back from history). Once overdue it is hidden: the recent
+check never shows as current. Every per-guide check date (the guide's own line, the footer
+date, the member pages' recent checks and next review, and the /trust/freshness
+list) is drawn in the reader's browser, and only once the browser has confirmed
+the check is current: the page sent from the server carries none, so a page read
+without JavaScript, or whose script failed, never shows one (Astra roll-101 Q01
+J01-2). The browser looks again at least once a minute and whenever the reader
+comes back to the page (the tab shown again, the window focused, or the page
+brought back from history). Once overdue it is hidden: the recent
 check drops out, the next review reads as overdue, and the freshness list shows
 Check overdue (Astra roll-65 Q01 and Q02, J01-2, and their review). The footer sits on pages built ahead of time, so
 its date is drawn in the reader's browser; without JavaScript it doesn't show.
@@ -224,11 +227,12 @@ Q02, J01-3). Leave a removed step out of the table instead.
 
 ## The approval record (changed 29 December 2026, Astra roll-65 Q01, J01-3)
 
-lib/trust/guide-check-dates-approval.mjs unlocks dates only with all six fields:
+lib/trust/guide-check-dates-approval.mjs unlocks dates only with all seven fields:
 the Astra run (`roll-31/Q01`), its verdict `PASS`, the full 40-character hash of
 the commit Astra passed, `checker` (the sha256 fingerprint of the checker files
 at that commit: lib/trust/source-review.ts, lib/trust/check-rule.ts,
-contracts/primitives.ts, lib/trust/freshness.ts and scripts/generate-mdx.mjs,
+contracts/primitives.ts, lib/trust/freshness.ts, scripts/generate-mdx.mjs and
+lib/trust/approval-answer.mjs,
 listed as `CHECKER_FILES` and printed by `checkerFingerprint` in
 lib/trust/checker-fingerprint.mjs), the day Astra
 passed it and the day Ben agreed. Both days must be real calendar days, Ben's
@@ -239,6 +243,18 @@ and the release test (tests/trust/guide-check-dates-lock.test.ts, run by
 `npm run release:ready`) fails unless the commit is in this version's history
 and the checker files there are the ones here, byte for byte. Any change to the
 checker after the approval locks dates again until a new approval names it.
+
+The run must be real (changed 29 December 2026, Astra roll-101 Q01, J01-3). Its
+answer is saved word for word at
+docs/content/source-reviews/approvals/<run>.md (`roll-31/Q01` is
+`roll-31-Q01.md`), and the record carries a seventh field, `answer`, that file's
+sha256 (`answerFingerprint` in lib/trust/approval-answer.mjs). The saved answer
+must be the question the run names, give once Astra's line `Owner: ... Version
+<hash>... Verdict: **PASS**. Passed <n>, failed 0, not checked 0.` with the
+record's commit as the version, and say `none` under "Findings, word for word".
+While the file is missing, differs or says anything else, the build gives no
+guide a date and the release test fails; the release test also needs the file
+saved no earlier than the day Astra passed it.
 
 ## History of the switch
 

@@ -128,7 +128,8 @@ export function GuidePage({ guide, showFreshness, today = ruleToday() }: { guide
             <p className={styles.note}>Updated <time dateTime={guide.updatedAt}>{checkedLabel(guide.updatedAt)}</time></p>
           )}
           {/* Locked (lib/launch.ts): no check line at all. Otherwise exactly one, by the rule. */}
-          {/* Hidden in the browser once the check runs out, even on a tab left open (WhileCurrent). */}
+          {/* Shown only once the reader's browser confirms the check is current, and hidden when it runs out, even on a
+              tab left open; without JavaScript it never shows (WhileCurrent). */}
           {check.state === "current" && ruleLine("guideChecked") && (
             <WhileCurrent on={check.on} dueOn={check.dueOn}>
               <p className={styles.note}>{dated(CHECK_RULE.guideChecked, check.on)}</p>

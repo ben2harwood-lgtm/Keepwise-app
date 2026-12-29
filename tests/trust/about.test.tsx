@@ -211,7 +211,10 @@ it("links the reachable page, research, company and recorded checks only after c
   expect(render(<GuidePage guide={{ ...guide, updatedAt: "2999-12-01" }} />)).not.toContain("Updated <time");
   // The one guide check rule (lib/trust/check-rule.ts): current, overdue or none.
   const checked = render(<GuidePage guide={{ ...guide, sourcesCheckedOn: "2026-12-01" }} today="2026-12-21" />);
-  expect(checked).toContain('An AI model checked every part of this version of the guide against the sources it lists on <time dateTime="2026-12-01">1 December 2026</time>.');
+  // The dated line is drawn in the reader's browser once it confirms the check is current, so the page sent from the
+  // server carries no date (Astra roll-101 Q01 J01-2; tests/trust/guide-check-dates-unlocked.test.tsx shows it drawn).
+  expect(checked).not.toMatch(/An AI model checked|dateTime="2026-12-01"/);
+  expect(checked).toContain("Checked against");
   expect(checked).not.toContain("No full source check confirmed");
   const overdue = render(<GuidePage guide={{ ...guide, sourcesCheckedOn: "2026-12-01" }} today="2027-06-01" />);
   expect(overdue).toContain("This guide&#x27;s source check is overdue, so we no longer show its date.");
