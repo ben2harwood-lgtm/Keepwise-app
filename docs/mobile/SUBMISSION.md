@@ -31,8 +31,9 @@ Each item below names who does it. Nothing here is claimed as done until its evi
    requests reach that inbox. Check the deployed privacy notice and terms for draft banners.
    **Who:** the privacy-notice owner makes the changes in the Q06 privacy-notice change list
    (store-apps/q06-privacy-notice-changes.md in the project files); Ben does the provider checks and attests.
-2. **Account deletion (Apple 5.1.1(v), Google).** The route must offer deletion **now** and, as an option, at the
-   end of the paid period; a running membership never blocks it. It says that an Apple subscription goes on being
+2. **Account deletion (Apple 5.1.1(v), Google).** A free account: deleted straight away. A membership bought on
+   keepwise.uk: straight away, or at the end of the paid period. An Apple membership: straight away. A running
+   membership never blocks it. It says that an Apple subscription goes on being
    billed until cancelled in Apple's settings, links to managing it, and says what is kept (six-year payment
    records from the end of the financial year; for Apple subscriptions, our payment records deleted with the account
    and a coded Apple reference removed at the first clean-up after 24 months from deletion or Apple's last message,

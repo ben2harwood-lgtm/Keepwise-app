@@ -341,7 +341,7 @@ test("J01-11: the check-in count shows only where the widget certainly isn't on 
 
 test("J01-1: if the emergency page's renderer dies, the view goes and the call buttons show", () => {
   const screen = java("EmergencyActivity");
-  assert.match(screen, /public boolean onRenderProcessGone\(WebView v, RenderProcessGoneDetail detail\) \{[\s\S]*?removeView\(v\);\s*v\.destroy\(\);\s*page = null;\s*waitingForTop = false;\s*showCalls\(\);\s*return true;\s*\}/);
+  assert.match(screen, /public boolean onRenderProcessGone\(WebView v, RenderProcessGoneDetail detail\) \{[\s\S]*?removeView\(v\);\s*v\.destroy\(\);\s*page = null;\s*waitingForTop = false;\s*waitingLink = null;\s*showCalls\(\);\s*return true;\s*\}/);
 });
 
 test("J01-1: with no working WebView, Who to contact shows the bundled page's own numbers as call buttons", () => {
@@ -413,7 +413,10 @@ test("H11 J01-1, H10 J01-2: in Recents the emergency screen is only \"KeepWise\"
   // hidden until the neutral top itself has drawn. No timer uncovers it.
   assert.match(screen, /protected void onRestart\(\) \{\s*super\.onRestart\(\);\s*setIntent\(intent\(this\)\);\s*if \(page != null\) \{[\s\S]*?waitingForTop = true;\s*page\.setVisibility\(View\.INVISIBLE\);\s*page\.loadUrl\(PAGE\);\s*\}/);
   assert.match(screen, /public void onPageCommitVisible\(WebView v, String url\) \{\s*(\/\/[^\n]*\n\s*)?if \(waitingForTop && PAGE\.equals\(url\)\) topDrawn\(\);/);
-  assert.match(screen, /private void topDrawn\(\) \{\s*waitingForTop = false;\s*if \(page != null\) page\.setVisibility\(View\.VISIBLE\);/);
+  assert.match(screen, /private void topDrawn\(\) \{\s*waitingForTop = false;\s*if \(page == null\) return;\s*page\.setVisibility\(View\.VISIBLE\);\s*String link = waitingLink;\s*waitingLink = null;\s*if \(link != null && !PAGE\.equals\(link\)\) page\.loadUrl\(link\);/);
+  // Roll-127 Q01 J01-1: a second link while the neutral top loads waits for it, then opens.
+  const again = screen.split("protected void onNewIntent(Intent intent) {")[1].split("\n    }")[0];
+  assert.match(again, /if \(waitingForTop\) waitingLink = pageFor\(intent\);\s*else page\.loadUrl\(pageFor\(intent\)\);/);
   assert.doesNotMatch(screen, /postDelayed/);
   // Roll-115 Q01 J01-2: rebuilt after the process ended, or opened from Recents: the top, never the old section.
   assert.match(screen, /boolean fromHistory = savedInstanceState != null\s*\|\| \(getIntent\(\)\.getFlags\(\) & Intent\.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY\) != 0;\s*view\.loadUrl\(fromHistory \? PAGE : pageFor\(getIntent\(\)\)\);/);
