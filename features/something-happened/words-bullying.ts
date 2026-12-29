@@ -99,8 +99,8 @@ export const FURTHER: Record<keyof ByNation, { text: string; link: string; url: 
   },
 };
 export const PARENT_LINE: ByNation = {
-  england: "Coram Family Lives is free on 0808 800 2222, Monday to Friday 9am to 9pm, and weekends 10am to 3pm.",
-  wales: "Coram Family Lives is free on 0808 800 2222, Monday to Friday 9am to 9pm, and weekends 10am to 3pm.",
+  england: "Coram Family Lives is free on 0808 800 2222, normally Monday to Friday 9am to 9pm, and weekends 10am to 3pm. It closes on bank holidays, and the hours are different over Christmas and New Year, so check coramfamilylives.org.uk.",
+  wales: "Coram Family Lives is free on 0808 800 2222, normally Monday to Friday 9am to 9pm, and weekends 10am to 3pm. It closes on bank holidays, and the hours are different over Christmas and New Year, so check coramfamilylives.org.uk.",
   scotland: "Children First is free on 08000 28 22 33, normally Monday to Friday 9am to 9pm, and weekends 9am to noon. The hours are different over Christmas and New Year, so check childrenfirst.org.uk.",
   ni: "Parentline NI is free on 0808 802 0400, Monday to Thursday 9am to 9pm, Friday 9am to 5pm, and Saturday 9am to 1pm.",
 };

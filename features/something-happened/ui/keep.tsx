@@ -28,10 +28,14 @@ export function useCanPrint(): boolean {
  * null. `dirty` is true while something is typed that hasn't been added yet. `resume` is true once, when the adult asks for
  * the saved record: nothing kept is shown until they do, and `took` says it has been dealt with.
  */
-export function useKept<R>(slot: Slot<R>, { plans, blank, dirty, started, ready, resume, took, adopt }: {
+export function useKept<R>(slot: Slot<R>, { plans, blank, dirty, halfTyped, shown, started, ready, resume, took, adopt }: {
   plans: readonly Entry<R>[];
   /** A plan nobody has put anything in. It is never kept. */
-  blank: (record: R) => boolean; dirty: boolean; started: boolean; ready: boolean; resume: boolean; took: () => void;
+  blank: (record: R) => boolean; dirty: boolean;
+  /** Everything half-typed just now, to tell whether any of it changes while a request waits. */
+  halfTyped: () => string;
+  /** False while the adult is looking at something else. */
+  shown: boolean; started: boolean; ready: boolean; resume: boolean; took: () => void;
   /** `joined` when what is on the page is in the copy too, so nothing half-typed goes. */
   adopt: (plans: readonly Entry<R>[] | null, joined?: boolean) => void;
 }) {
@@ -174,15 +178,29 @@ export function useKept<R>(slot: Slot<R>, { plans, blank, dirty, started, ready,
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only while it can't be read
   }, [outOfReach, ready]);
 
-  function openOther(then?: (problem: string | null) => void) {
+  /** The latest request to open the kept record. It may wait for another tab, and only the latest still counts by its turn. */
+  const request = useRef(0);
+  // Going to another screen, coming back from one, or clearing the page drops whatever is still waiting.
+  useEffect(() => () => { request.current += 1; }, [shown]);
+
+  /** The page has been cleared or left. A press to keep it that was still waiting goes with it. */
+  const cleared = useRef(false);
+  useEffect(() => { cleared.current = false; return () => { cleared.current = true; }; }, []);
+
+  function openOther(then?: (problem: string | null) => void, wanted: () => boolean = () => true) {
     setNote(null);
+    const mine = request.current += 1, { plans: before } = latest.current, half = halfTyped();
+    const dropped = () => mine !== request.current || !wanted();
     exclusive(() => {
+      if (dropped()) return;
+      // Something was put in while this waited. The adult hasn't agreed to lose that.
+      if (latest.current.plans !== before || halfTyped() !== half) { setNote("busy"); then?.(KEEP_NOTES.busy); return; }
       const found = openRecord(slot);
       then?.(found.state === "kept" ? null : found.state === "none" ? KEEP_NOTES.gone : found.state === "unreadable" ? NEW.unreadable : KEEP_NOTES.busy);
       if (found.state === "kept") show(found);
       else if (latest.current.stale) look();
       else { become(found.state === "none" ? "off" : found.state); if (found.state === "none") setNote("gone"); }
-    }, () => { setNote("busy"); then?.(KEEP_NOTES.busy); });
+    }, () => { if (!dropped()) { setNote("busy"); then?.(KEEP_NOTES.busy); } });
   }
 
   return {
@@ -193,12 +211,15 @@ export function useKept<R>(slot: Slot<R>, { plans, blank, dirty, started, ready,
     settled: () => latest.current.state === "on" && !pending() && !outOfReach,
     recheck: lookNow,
     retry() { exclusive(() => { if (seen.current !== null && write(seen.current.version)) setNote("kept"); }, () => failed("busy")); },
-    keep() { setNote(null); exclusive(() => { if (latest.current.state === "off" && write(null)) setNote("kept"); }, () => setNote("busy")); },
-    openOther: (then?: (problem: string | null) => void) => openOther(then),
+    keep() { setNote(null); exclusive(() => { if (!cleared.current && latest.current.state === "off" && write(null)) setNote("kept"); }, () => setNote("busy")); },
+    openOther: (then?: (problem: string | null) => void, wanted?: () => boolean) => openOther(then, wanted),
     /** Puts the plans on this page beside the ones already kept, and changes none of those. */
     join() {
       setNote(null);
+      // Instead of opening the kept record, if that was pressed first and is still waiting.
+      request.current += 1;
       exclusive(() => {
+        if (cleared.current) return;
         if (latest.current.state !== "elsewhere" || latest.current.stale) return;
         const found = openRecord(slot);
         if (found.state !== "kept") { look(); return; }

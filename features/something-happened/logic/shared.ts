@@ -32,13 +32,13 @@ function looksLikeCard(value: string): boolean {
   return (value.match(/\d(?:[ ./-]*\d)+/g) ?? []).some((run) => {
     // A card may sit anywhere among more digits than it has.
     const digits = run.replace(/\D/g, "");
-    if ([...digits].some((_, from) => [14, 15, 16].some((length) => digits.length > length && startsLikeCard(digits.slice(from, from + length))))) return true;
+    if ([...digits].some((_, from) => [14, 15, 16, 19].some((length) => digits.length > length && startsLikeCard(digits.slice(from, from + length))))) return true;
     const parts = run.split(/\D+/);
     return parts.some((_, from) => parts.some((__, to) => to >= from && isCard(parts.slice(from, to + 1).join(""))));
   });
 }
-/** Fourteen digits for Diners Club, fifteen for American Express, sixteen for the others. Stricter than a number on its own, so few real references are refused. */
-const startsLikeCard = (digits: string) => /^(3(0[0-5]|[689]\d)\d{11}|3[47]\d{13}|(4\d|5[1-5]|2[2-7]|35|6\d)\d{14})$/.test(digits) && isCard(digits);
+/** Fourteen digits for Diners Club, fifteen for American Express, sixteen for most others, and nineteen for the longest. Stricter than a number on its own, so few real references are refused. */
+const startsLikeCard = (digits: string) => /^(3(0[0-5]|[689]\d)\d{11}|3[47]\d{13}|(4\d|5[1-5]|2[2-7]|35|6\d)\d{14}|(4\d|35|6\d)\d{17})$/.test(digits) && isCard(digits);
 function isCard(digits: string): boolean {
   if (!/^[2-6]\d{12,18}$/.test(digits)) return false;
   const sum = [...digits].reverse().reduce((total, digit, index) => {

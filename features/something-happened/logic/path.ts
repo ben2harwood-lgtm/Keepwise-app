@@ -85,9 +85,10 @@ function claimNext(record: PathRecord, today: string): Next[] {
   if (outcome === "agreed") {
     const due = refundDate(record);
     // Agreeing usually ends a pause, so the money may be due well before the outside limit. Only the bank can say when (Astra
-    // roll-61 Q01 J01-2). With no day from it, ask for one. With a day after the limit, ask why.
-    const wait = arrivesOn && record.paused && due?.from === "rules" ? "refund-late" : "wait-refund";
-    return [...undated, ...(arrivesOn ? [] : [chase("ask-refund")]), ...(due ? [chase(today > due.on ? "chase-refund" : wait, due.on)] : [])];
+    // roll-61 Q01 J01-2). With no day from it, ask for one. With a day after the limit, ask why. Either is for now, with
+    // the limit beside it (roll-106 Q12 J01-2).
+    const ask = !arrivesOn ? [chase("ask-refund")] : record.paused && due?.from === "rules" && today <= due.on ? [chase("refund-late")] : [];
+    return [...undated, ...ask, ...(due ? [chase(today > due.on ? "chase-refund" : "wait-refund", due.on)] : [])];
   }
   if (undated.length) return undated;
   if (last && today > last) return [chase("claim-late", last)];
@@ -111,7 +112,7 @@ function complaintNext(record: PathRecord, today: string): Next | null {
 
 /** Money steps with a deadline that has passed or is running out. */
 const PRESSING: readonly NextId[] = ["claim-late", "chase-bank", "chase-refund", "chase-complaint", "claim-undated", "ombudsman", "ombudsman-late"];
-const WAITING: readonly NextId[] = ["wait-bank", "wait-claim", "refund-late", "wait-refund", "wait-complaint", "wait-ombudsman"];
+const WAITING: readonly NextId[] = ["wait-bank", "wait-claim", "wait-refund", "wait-complaint", "wait-ombudsman"];
 /** Something to do before something to wait for, then the soonest day. */
 const order = ({ id, on }: Next) => `${PRESSING.includes(id) ? 0 : WAITING.includes(id) ? 2 : 1}${on ?? "9"}`;
 

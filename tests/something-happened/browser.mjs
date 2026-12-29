@@ -667,6 +667,55 @@ await Promise.all([
     ok('stays on the list and says so, never showing the other work instead', !/OLD 1|NEW 2/.test(await p.locator('#root').innerText()) && await p.locator('#root h2').first().innerText() === 'What happened?');
     await w.c.close();
   }),
+  run('a saved record that waits for its turn', async () => {
+    const w = await world();
+    const p = await w.open(), q = await w.open('http://localhost/library');
+    const body = () => p.locator('#root').innerText();
+    const hold = () => q.evaluate(() => new Promise((held) => { navigator.locks.request('keepwise:incidents', () => new Promise((done) => { window.letGo = done; held(); })); }));
+    const letGo = async () => { await q.evaluate(() => window.letGo()); await p.waitForTimeout(400); };
+    const button = (name) => p.getByRole('button', { name }).and(p.locator(':visible'));
+    const other = () => button('Choose a different problem').click();
+    const ask = async () => { if (await button('Open a saved record').count()) await button('Open a saved record').click(); await button(/^Carry on/).click(); };
+    const both = async () => { await other(); await ask(); await hold(); await button('Open the kept record').click(); };
+    await bank(p, 'OLD 1'); await keep(p); await p.waitForTimeout(150);
+    await p.reload(); await choose(p, 'Money was sent'); await p.waitForTimeout(150); await bank(p, 'NEW 2');
+    await both(); await button('Go back without changing anything').click(); await letGo();
+    ok('cancelled while it waits, it never opens (roll-106 Q12 J01-1)', !/OLD 1|NEW 2/.test(await body()) && !(await txt(p)).includes('Kept on this device'), await body());
+    await button(/^Money was sent/).click(); await button('Go back to it').click();
+    ok('and the new work is still there', (await body()).includes('NEW 2') && !(await body()).includes('OLD 1'));
+    await both(); await button('Go back to it').click(); await letGo();
+    ok('nor after going back to the new work', (await body()).includes('NEW 2') && !(await body()).includes('OLD 1'), await body());
+    await both(); await choose(p, 'A phone is lost'); await letGo();
+    ok('nor after choosing another problem', await p.locator('#phone-lock').isVisible() && !/OLD 1|NEW 2/.test(await body()), await body());
+    await both(); await button("Clear what's open on this page").click(); await letGo();
+    ok('nor after clearing', !/OLD 1|NEW 2/.test(await body()) && await p.locator('#root h2').first().innerText() === 'What happened?', await body());
+    // From the page itself, then something more is typed.
+    await button(/^Money was sent/).click(); await p.waitForTimeout(150);
+    await hold(); await button('Open the kept record').click();
+    await p.locator('#money-bank input[type=text]').fill('HALF 3'); await letGo();
+    ok('nor over something typed while it waits', !(await body()).includes('OLD 1') && await p.locator('#money-bank input[type=text]').inputValue() === 'HALF 3' && (await txt(p)).includes("We couldn't finish that just now"), await txt(p));
+    await p.locator('#money-bank input[type=text]').fill(''); await bank(p, 'NEW 4'); await hold();
+    await button('Open the kept record').click(); await button('Add this to the kept record').click(); await letGo();
+    const refs = async () => JSON.parse(await raw(p)).plans.map((plan) => plan.record.contacts.bank.ref).join();
+    ok('Add, pressed after Open, keeps both', await refs() === 'OLD 1,NEW 4' && (await txt(p)).includes('Kept on this device'), await raw(p));
+    await p.reload(); await choose(p, 'Money was sent'); await p.waitForTimeout(150); await bank(p, 'NEW 5'); await hold();
+    await button('Add this to the kept record').click(); await other(); await button("Clear what's open on this page").click(); await letGo();
+    ok('clearing drops an Add that is still waiting', await refs() === 'OLD 1,NEW 4', await raw(p));
+    await p.evaluate((k) => localStorage.removeItem(k), KEY); await p.reload(); await choose(p, 'A phone is lost'); await p.waitForTimeout(150);
+    await p.locator('#phone-lock').getByLabel(/marked as lost/).check(); await hold();
+    await button('Keep this on this device').first().click(); await other(); await button("Clear what's open on this page").click(); await letGo();
+    ok('and a Keep', await p.evaluate(() => Object.keys(localStorage).filter((key) => key.startsWith('member:incident')).length) === 0);
+    await p.reload(); await choose(p, 'Money was sent'); await p.waitForTimeout(150); await bank(p, 'OLD 1'); await keep(p); await p.waitForTimeout(150);
+    // Asked for from the list, then the browser's own Back.
+    await p.reload(); await p.waitForSelector('#root h2'); await p.waitForTimeout(150);
+    await button('Open a saved record').click(); await hold(); await button(/^Carry on/).click(); await p.waitForTimeout(100);
+    await p.goBack(); await letGo();
+    ok('nor on a page the reader has gone back from', !(await p.evaluate(() => document.getElementById('root').innerHTML)).includes('OLD 1'));
+    await ask(); await p.waitForTimeout(400);
+    ok('and it opens when asked for again', (await body()).includes('OLD 1'), await body());
+    ok('waiting: no errors', !w.errs.length, w.errs.join('|').slice(0, 300));
+    await w.c.close();
+  }),
   run('corrected on opening', async () => {
     const w = await world();
     const p = await w.open(P, '2027-01-11T10:00:00Z', null);
