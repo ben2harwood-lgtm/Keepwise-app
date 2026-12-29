@@ -124,7 +124,10 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         siteLoads.inner = webView?.navigationDelegate
         webView?.navigationDelegate = siteLoads
         siteLoads.started = { [weak self] view in self?.siteLoadStarted(view) }
-        siteLoads.committed = { [weak self] _ in self?.siteWait += 1 }
+        // roll-112 Q02 J01-4: a page that starts arriving and then stalls is covered too: after the first bytes the
+        // load has a longer bound (loadTimeout) to finish; only a finished load ends the wait.
+        siteLoads.committed = { [weak self] view in self?.siteLoadCommitted(view) }
+        siteLoads.finished = { [weak self] _ in self?.siteWait += 1 }
         siteLoads.failed = { [weak self] view, error in
             guard let self else { return }
             self.siteWait += 1
@@ -560,6 +563,19 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         }
     }
 
+    /// roll-112 Q02 J01-4: the site's page has started arriving. It must finish within loadTimeout, or the note shows.
+    private func siteLoadCommitted(_ view: WKWebView) {
+        siteWait += 1
+        guard SiteUnreachable.isSite(view.url) else { return }
+        let wait = siteWait
+        DispatchQueue.main.asyncAfter(deadline: .now() + SiteUnreachable.loadTimeout) { [weak self, weak view] in
+            guard let self, let view, self.siteWait == wait else { return }
+            self.siteWait += 1
+            view.stopLoading()
+            self.loadHomeNote(view, SiteUnreachable.note)
+        }
+    }
+
     /// The bundled home screen with one of its notes showing (#offline-share, #share-failed), instead of an error
     /// page holding what was shared.
     private func loadHomeNote(_ webView: WKWebView, _ note: String) {
@@ -600,6 +616,8 @@ enum KeepWiseLink: Equatable {
 enum SiteUnreachable {
     static let note = "site-unreachable"
     static let firstPaintTimeout: TimeInterval = 8
+    /// After the first bytes arrive, how long the page may take to finish loading (roll-112 Q02 J01-4).
+    static let loadTimeout: TimeInterval = 20
 
     /// A KeepWise site address (not the app's own bundled pages, nor another site).
     static func isSite(_ url: URL?) -> Bool {
@@ -629,6 +647,7 @@ final class SiteLoadWatch: NSObject, WKNavigationDelegate {
     weak var inner: WKNavigationDelegate?
     var started: ((WKWebView) -> Void)?
     var committed: ((WKWebView) -> Void)?
+    var finished: ((WKWebView) -> Void)?
     var failed: ((WKWebView, Error) -> Void)?
 
     override func responds(to aSelector: Selector!) -> Bool {
@@ -647,6 +666,11 @@ final class SiteLoadWatch: NSObject, WKNavigationDelegate {
     func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
         inner?.webView?(webView, didCommit: navigation)
         committed?(webView)
+    }
+
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        inner?.webView?(webView, didFinish: navigation)
+        finished?(webView)
     }
 
     func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {

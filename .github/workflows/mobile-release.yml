@@ -94,6 +94,15 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: "21" }
       - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Launch settings (roll-112 Q02 J01-1)
+        run: |
+          node scripts/configure.mjs --launch
+          grep -q 'window.KW_SITE = "https://keepwise.uk";' www/site.js
+          grep -q 'window.KW_CHECKER_LIVE = false;' www/site.js
+          grep -q 'window.KW_ACCOUNTS = true;' www/site.js
+          grep -q 'window.KW_PLAN_OFFLINE = true;' www/site.js
+          tr -d '[:space:]' < ios/App/App/Info.plist | grep -q '<key>KWAppleIAP</key><true/>'
+          tr -d '[:space:]' < ios/App/App/Info.plist | grep -q '<key>KWCheckerLive</key><false/>'
       - run: npx cap sync android
       - name: Build the signed bundle
         env:
@@ -113,6 +122,10 @@ jobs:
         env:
           ANDROID_UPLOAD_CERT_SHA256: ${{ vars.ANDROID_UPLOAD_CERT_SHA256 }}
         run: java scripts/VerifyBundle.java android/app/build/outputs/bundle/release/app-release.aab
+      - name: The bundle carries the launch settings
+        run: |
+          site=$(unzip -p android/app/build/outputs/bundle/release/app-release.aab base/assets/public/site.js)
+          echo "$site" | grep -q 'KW_ACCOUNTS = true;' && echo "$site" | grep -q 'KW_PLAN_OFFLINE = true;' && echo "$site" | grep -q 'KW_CHECKER_LIVE = false;' || { echo "bundle is not the launch configuration"; exit 1; }
       - name: Check the signed bundle before upload
         run: |
           aab=android/app/build/outputs/bundle/release/app-release.aab
@@ -153,6 +166,22 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: "24" }
       - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Launch settings (roll-112 Q02 J01-1)
+        run: |
+          node scripts/configure.mjs --launch
+          grep -q 'window.KW_SITE = "https://keepwise.uk";' www/site.js
+          grep -q 'window.KW_CHECKER_LIVE = false;' www/site.js
+          grep -q 'window.KW_ACCOUNTS = true;' www/site.js
+          grep -q 'window.KW_PLAN_OFFLINE = true;' www/site.js
+          tr -d '[:space:]' < ios/App/App/Info.plist | grep -q '<key>KWAppleIAP</key><true/>'
+          tr -d '[:space:]' < ios/App/App/Info.plist | grep -q '<key>KWCheckerLive</key><false/>'
+      - name: Xcode 26 or later with the iOS 26 SDK (Apple, since 28 April 2026)
+        run: |
+          xcodebuild -version
+          major=$(xcodebuild -version | awk '/^Xcode/{split($2,v,"."); print v[1]}')
+          [ "${major:-0}" -ge 26 ] || { echo "Apple needs Xcode 26 or later for uploads"; exit 1; }
+          sdk=$(xcodebuild -showsdks | awk '/-sdk iphoneos/{sub(/.*iphoneos/,""); print int($0)}' | sort -n | tail -1)
+          [ "${sdk:-0}" -ge 26 ] || { echo "Apple needs the iOS 26 SDK or later"; exit 1; }
       - run: npx cap sync ios
       - name: Archive (signed by Apple's cloud-managed certificates)
         env:
@@ -168,6 +197,11 @@ jobs:
             -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER" \
             DEVELOPMENT_TEAM="$TEAM" MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$BUILD_NUMBER" | tail -n 40
           python3 ../../scripts/check-package.py "$RUNNER_TEMP/App.xcarchive/Products/Applications/App.app"
+          app="$RUNNER_TEMP/App.xcarchive/Products/Applications/App.app"
+          grep -q 'KW_ACCOUNTS = true;' "$app/public/site.js" && grep -q 'KW_PLAN_OFFLINE = true;' "$app/public/site.js" || { echo "archive is not the launch configuration"; exit 1; }
+          # roll-112 Q02 J01-9: the widgets ship, as a WidgetKit extension.
+          [ "$(/usr/libexec/PlistBuddy -c 'Print :NSExtension:NSExtensionPointIdentifier' "$app/PlugIns/Widgets.appex/Info.plist")" = "com.apple.widgetkit-extension" ] || { echo "Widgets.appex missing from the archive"; exit 1; }
+          codesign -d --entitlements - --xml "$app/PlugIns/Widgets.appex" 2>/dev/null | grep -q 'group.uk.keepwise.app' || { echo "Widgets.appex lacks the App Group"; exit 1; }
       - name: Export (and upload to TestFlight when asked)
         env:
           UPLOAD: ${{ inputs.upload }}

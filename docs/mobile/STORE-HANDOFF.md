@@ -37,8 +37,10 @@ Confirm the current console prompts, fees, eligibility and agreements yourself b
 
 7. Use a reviewed revision with passing [mobile CI](../../.github/workflows/mobile.yml), including Android unit tests
    and iOS AppTests. CI produces no signed store uploads. From `mobile/` run `npm ci`, `npm test`,
-   `node scripts/configure.mjs` with no arguments, then `npx cap sync`. Verify `https://keepwise.uk`, the checker
-   switch false in `www/site.js`, both iOS Info.plists and Android strings, and no live billing. Stop on any drift.
+   `node scripts/configure.mjs --launch` (the January store build: accounts, offline plan and Apple purchases on,
+   checker off; never commit its changes), then `npx cap sync`. Verify `https://keepwise.uk`, `KW_ACCOUNTS = true`,
+   `KW_PLAN_OFFLINE = true` and the checker switch false in `www/site.js`, KWAppleIAP true and KWCheckerLive false in
+   the iOS Info.plist, the checker false in Android strings, and no live billing. Stop on any drift (roll-112 Q02 J01-1).
 8. On your Mac open `mobile/ios/App/App.xcodeproj`. In Signing & Capabilities select the verified team for App and
    CheckThis, use automatic signing and verify the profiles include the shared group. Match version and build
    numbers on both targets and increment the build for each upload. Select App and a device destination,

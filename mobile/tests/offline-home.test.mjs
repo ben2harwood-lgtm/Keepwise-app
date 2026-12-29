@@ -314,7 +314,11 @@ test("N6: a failed or stalled main-frame load of the site opens Home with #site-
   assert.match(bridge, /if e\.domain == NSURLErrorDomain && e\.code == NSURLErrorCancelled \{ return false \}/);
   assert.match(bridge, /static let firstPaintTimeout: TimeInterval = 8/);
   assert.match(bridge, /guard let self, let view, self\.siteWait == wait else \{ return \}[\s\S]*?self\.loadHomeNote\(view, SiteUnreachable\.note\)/);
-  assert.match(bridge, /siteLoads\.committed = \{ \[weak self\] _ in self\?\.siteWait \+= 1 \}/);
+  // roll-112 Q02 J01-4: the first bytes don't end the wait: the page then has loadTimeout to finish.
+  assert.match(bridge, /siteLoads\.committed = \{ \[weak self\] view in self\?\.siteLoadCommitted\(view\) \}\s*siteLoads\.finished = \{ \[weak self\] _ in self\?\.siteWait \+= 1 \}/);
+  assert.match(bridge, /static let loadTimeout: TimeInterval = 20/);
+  assert.match(bridge, /func webView\(_ webView: WKWebView, didFinish navigation: WKNavigation!\) \{\s*inner\?\.webView\?\(webView, didFinish: navigation\)\s*finished\?\(webView\)/);
+  assert.match(bridge, /private func siteLoadCommitted\(_ view: WKWebView\) \{\s*siteWait \+= 1\s*guard SiteUnreachable\.isSite\(view\.url\) else \{ return \}\s*let wait = siteWait\s*DispatchQueue\.main\.asyncAfter\(deadline: \.now\(\) \+ SiteUnreachable\.loadTimeout\)/);
   assert.match(bridge, /static let note = "site-unreachable"/);
   // Android: onReceivedError for the main frame (unreachable errors only), and no answer within 8 seconds.
   const main = src("android/app/src/main/java/uk/keepwise/app/MainActivity.java");
@@ -526,4 +530,12 @@ test("Q03: the apps send #share-text-failed only for text, and only while shares
   // The switches stay off.
   assert.match(swift, /static let approved = false/);
   assert.match(hold, /static final boolean APPROVED = false;/);
+});
+
+test("roll-112 Q02 J01-8: with the checker off the home never shows the 'opens soon' note", async () => {
+  const { readFileSync } = await import("node:fs");
+  const app = readFileSync(new URL("../www/app.js", import.meta.url), "utf8");
+  assert.doesNotMatch(app, /"#checker-soon": "checker-soon-note",/);
+  assert.match(app, /if \(window\.KW_CHECKER_LIVE === true\) notes\["#checker-soon"\] = "checker-soon-note";/);
+  assert.match(app, /if \(hash === "#checker-soon" && !notes\[hash\]\) \{ history\.replaceState/);
 });

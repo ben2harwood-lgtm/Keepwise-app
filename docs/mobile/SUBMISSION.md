@@ -25,8 +25,8 @@ Each item below names who does it. Nothing here is claimed as done until its evi
 1. The privacy notice must be out of draft (record complete, ICO number, support address) before submit.
    Check the [evidence checklist](STORE-HANDOFF.md#privacy-evidence-checklist) and seller details.
    Reconcile Apple App Privacy labels and Google Play Data safety against the published privacy notice, using
-   the full-launch inventory in STORE-PACK-V1.md section 4 (it covers the web view, household sharing, Apple and
-   Stripe purchases, the IP request limit and household relationships).
+   the January launch answers in STORE-PACK-V1.md section 4 (household sharing and the checker off; the web view,
+   Apple and Stripe purchases and the IP request limit included).
    Set `NEXT_PUBLIC_SUPPORT_EMAIL=hello@keepwise.uk` at build. Verify that support, privacy and deletion
    requests reach that inbox. Check the deployed privacy notice and terms for draft banners.
    **Who:** the privacy-notice owner makes the changes in the Q06 privacy-notice change list
@@ -34,8 +34,9 @@ Each item below names who does it. Nothing here is claimed as done until its evi
 2. **Account deletion (Apple 5.1.1(v), Google).** The route must offer deletion **now** and, as an option, at the
    end of the paid period; a running membership never blocks it. It says that an Apple subscription goes on being
    billed until cancelled in Apple's settings, links to managing it, and says what is kept (six-year payment
-   records; a coded Apple reference for 24 months). It settles what happens to the departing adult's details and
-   entries in a shared plan that other adults keep. The web route at https://keepwise.uk/account/delete stays for
+   records from the end of the financial year; for Apple subscriptions, our payment records deleted with the account
+   and a coded Apple reference removed at the first clean-up after 24 months from deletion or Apple's last message,
+   whichever is later: `lib/payment-retention.ts`). The web route at https://keepwise.uk/account/delete stays for
    Google. **Who:** website team (Q04) builds it; RELEASE.md (commit c7ef4389) makes the immediate option a device
    test; testers run STORE-PACK-V1.md section 6 step 10; Ben signs off.
 3. Web `/emergency` matches the offline copy (PR 71), and the whole emergency directory is checked against
@@ -46,7 +47,8 @@ Each item below names who does it. Nothing here is claimed as done until its evi
 5. **Reviewer access** ("Reviewer sign-in" below; roll-106 Q09 J01-6): `REVIEWER_SIGN_IN` stays on at all times while
    an app is in review or published; the four accounts ("never had", "expired", "active", "deletion") are set with
    `scripts/reviewer-accounts.mjs` before each review; `KEEPWISE_REVIEW_PURCHASE=1` only with Ben's yes and only during
-   the Apple review. Shared membership can't be shown while household sharing is held; the note says so.
+   the Apple review. All four accounts go in App Review Information at once (Apple), and "active" and "deletion" in
+   App access (Play). Household sharing is off at launch and is not mentioned.
    **Who:** Ben (settings, decisions).
 6. **Claims.** Ben and Astra approve LISTING.md version 3 (CLM-9300 to CLM-9316), the screenshot captions and the
    reviewer notes (CLM-9317, CLM-9318). Ben decides each line in "Emergency wording held for Ben" in LISTING.md;
@@ -131,7 +133,6 @@ one whose subscription has ended. So up to four synthetic adult accounts sign in
 | active | A membership that is running | Google Play, and Apple if it asks for one | `REVIEWER_ACTIVE_EMAIL`, `REVIEWER_ACTIVE_CODE` |
 | deletion | Never had a membership; the account reviewers delete | Both stores, for the deletion test | `REVIEWER_DELETION_EMAIL`, `REVIEWER_DELETION_CODE` |
 
-A fifth account, a second adult in a shared household, is left out while household sharing is held.
 
 - **Addresses and codes:** each address is `review-` and eight or more random letters and digits, on keepwise.uk, different for
   each account. Anything else is refused. Don't make them guessable: anyone who knows one can keep it locked with wrong codes.
@@ -161,13 +162,14 @@ The fourth account, "deletion", never has a membership. It is the one
 reviewers delete to try account deletion (roll-92 Q03 J01-2), so "never had", "expired" and "active" keep their states for
 every review. Signing in again recreates it as it should be, with nothing to restore. It can't start a test purchase.
 
-Put each address and code in App Review Information (Apple: "never had" and "expired", plus "active" if asked, and
-"deletion" for the deletion test) and App access (Play: "active", and "deletion" for the deletion test). Proposed reviewer lines, **pending Ben** (new wording, not yet in the register):
+Put each address and code in App Review Information (Apple: all four, "never had", "expired", "active" and
+"deletion", so every paid page can be seen at once; roll-112 Q01 J01-3, Q05 J01-15) and App access (Play: "active", and
+"deletion" for the deletion test). Proposed reviewer lines, **pending Ben** (new wording, not yet in the register):
 "Sign in with this address; type the 10-digit code shown here instead of an emailed code." and, for Apple, "Account 1
 has never had a membership. Account 2's membership has ended. Purchases use Apple's test environment; nothing is
 charged."
 
-**The reviewer's path to the iPhone purchase screen** (`/app/membership`, for the App Review notes; iPhone only):
+**The reviewer's path to the purchase screen on iPhone and iPad** (`/app/membership`, for the App Review notes):
 sign in with the "never had" or "expired" review account, then **Account** (the account page) and the link under the membership section.
 While Apple sales are closed that link exists for those two review accounts alone and reads as the purchase screen's heading
 (`app/account/page.tsx`, `reviewScreen`). Once sales are open in the app it reads **See the membership**, for anyone
@@ -182,10 +184,12 @@ still needs Ben's approval with the other reviewer notes above.
 2. Capture the six screens per device in the order of [the screenshot specification](LISTING.md#screenshots-the-one-specification-submissionmd-follows-it).
    Who to contact: the top of the page; do not make calls or send texts. Family code word: locked or hidden, never
    a word. A member-only course session: its caption marks it as member content.
-3. iPhone and iPad image 6: the Apple purchase screen with a sandbox account, showing Apple's price, period,
-   renewal terms and the Terms and privacy links. Also save one purchase-screen review screenshot per subscription
-   for App Store Connect. Android image 6: allow notifications, choose Every month and verify the reminder really is
-   scheduled on that device. Never edit screen text or simulate a state.
+3. Image 6 on every device: the check-in reminders screen. Allow notifications, choose Every month and verify the
+   reminder really is scheduled on that device. No public screenshot shows a price (Apple 2.3.7; roll-112 Q05 J01-1).
+   Separately, on iPhone, save one unedited purchase-screen **review** screenshot per subscription for App Store
+   Connect (it goes with the subscription, never in the listing). Never edit screen text or simulate a state.
+   Image 2, Who to contact: crop from the 999 band to the line under the heading ("KeepWise doesn't handle
+   emergencies..."), ending above the first card, so no card title shows (Apple 2.3.8; roll-112 Q05 J01-12).
 4. Inspect every crop for personal data, a code word, checker wording (unless the checker ships), Android prices or
    buying links, and anything unsuitable for a general audience. Reject any that contain them.
 5. `mobile/store/shots.cjs` still frames the old three-image set and checks the old `review.json` fields. Engineering
