@@ -17,6 +17,11 @@ export interface SavedRun {
 
 export const HISTORY_KEY = "keepwise:set-up-check:browser:v1";
 export const ROUTER_KEY = "keepwise:set-up-check:router-steps:v1";
+/**
+ * Checks running now, by a random token and the time each began, so a clear in any tab stops them saving (Astra Q03
+ * J01-1). Clear everything removes it with the rest, so nothing stays behind.
+ */
+export const RUNNING_KEY = "keepwise:set-up-check:running:v1";
 export const MAX_RUNS = 10;
 
 const HEADLINES: readonly Headline[] = ["block-observed", "expected-block-absent", "no-block-observed", "could-not-verify"];

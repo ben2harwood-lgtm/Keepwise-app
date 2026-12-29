@@ -1,4 +1,4 @@
-/** Router walkthrough (KW163). Each step can be ticked; a tick always reads "Marked complete by you". The settings are found before they are written down (Astra roll-109 dashboard words). */
+/** Router walkthrough (KW163). Each step can be ticked; a tick always reads "Marked complete" (anyone using this browser may have ticked it, CLM-422-708). The settings are found before they are written down (Astra roll-109 dashboard words). */
 export const ROUTER_STEPS = [
   {
     id: "open-settings",

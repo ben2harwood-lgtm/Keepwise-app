@@ -98,7 +98,7 @@ export const checks = [
     id: "roblox", area: "gaming", title: "Roblox", guide: "/library/platforms/roblox", forChild: true,
     steps: [
       { id: "contact", title: CONTACT, instruction: "In Settings, then Parental Controls, choose their account. Under Communication, where available, turn chat off or limit who they can chat with. Then go back to their Parental Controls page, scroll to Friends and choose Manage or More." },
-      { id: "content", title: CONTENT, instruction: "On their Parental Controls page, under Settings you manage, choose Content restrictions, then Content maturity, and set the level." },
+      { id: "content", title: CONTENT, instruction: "If your child is under 16, on their Parental Controls page, under Settings you manage, choose Content restrictions, then Content maturity, and set the level." },
     ],
   },
   {

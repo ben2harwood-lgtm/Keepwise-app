@@ -5,7 +5,7 @@ import { ResultCard, type ResultObservation } from "@/features/_kit/result";
 import { classifyRun, type CheckDecision } from "../logic/classify";
 import { compareNetworks } from "../logic/compare";
 import {
-  HISTORY_KEY, ROUTER_KEY, addRun, browserName, parseHistory, parseRouterMarks, savedRun, type SavedRun,
+  HISTORY_KEY, RUNNING_KEY, ROUTER_KEY, addRun, browserName, parseHistory, parseRouterMarks, savedRun, type SavedRun,
 } from "../logic/history";
 import { browserImageLoader, freshToken, runBrowserCheck, serverReference } from "../logic/probe";
 import {
@@ -23,7 +23,7 @@ type Screen =
   | { step: "running" }
   | { step: "result"; decision: CheckDecision; run: SavedRun };
 
-type StoreKey = typeof HISTORY_KEY | typeof ROUTER_KEY;
+type StoreKey = typeof HISTORY_KEY | typeof ROUTER_KEY | typeof RUNNING_KEY;
 
 function readStore(key: StoreKey): string | null {
   try {
@@ -59,7 +59,38 @@ function gone(key: StoreKey): boolean {
 export function clearStore(): boolean {
   writeStore(HISTORY_KEY, null);
   writeStore(ROUTER_KEY, null);
-  return gone(HISTORY_KEY) && gone(ROUTER_KEY);
+  writeStore(RUNNING_KEY, null);
+  return gone(HISTORY_KEY) && gone(ROUTER_KEY) && gone(RUNNING_KEY);
+}
+
+const STALE_RUN_MS = 5 * 60 * 1000;
+function runningNow(): Record<string, number> {
+  try {
+    const parsed: unknown = JSON.parse(readStore(RUNNING_KEY) ?? "{}");
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+    const now = Date.now();
+    return Object.fromEntries(Object.entries(parsed).filter(([, at]) => typeof at === "number" && now - at < STALE_RUN_MS)) as Record<string, number>;
+  } catch {
+    return {};
+  }
+}
+function writeRunning(running: Record<string, number>): void {
+  writeStore(RUNNING_KEY, Object.keys(running).length ? JSON.stringify(running) : null);
+}
+/**
+ * Called inside the store lock when a check starts: notes it as running. A clear in any tab removes every note, so a
+ * clear and then a new tick still stop an older check saving, and the clear leaves nothing behind (Astra Q03 J01-1).
+ */
+export function beginRun(token: string): void {
+  writeRunning({ ...runningNow(), [token]: Date.now() });
+}
+/** Called inside the store lock before saving: true only if no clear came since beginRun. Takes the note away. */
+export function endRun(token: string): boolean {
+  const running = runningNow();
+  const ours = token in running;
+  delete running[token];
+  writeRunning(running);
+  return ours;
 }
 
 /** What this check had saved when a run began: both records as stored. */
@@ -87,14 +118,15 @@ export const CLEAR_FAILED = "This browser couldn’t confirm that everything thi
 export function saveRun(saved: SavedRun): SavedRun[] {
   const next = addRun(parseHistory(readStore(HISTORY_KEY)), saved);
   writeStore(HISTORY_KEY, JSON.stringify(next));
-  return next;
+  // What storage really holds, so nothing shows as kept in this browser after a save that failed (CLM-422-708).
+  return parseHistory(readStore(HISTORY_KEY));
 }
 export function saveMark(id: string, ticked: boolean): Record<string, string> {
   const next = { ...parseRouterMarks(readStore(ROUTER_KEY), ROUTER_STEP_IDS) };
   if (ticked) next[id] = new Date().toISOString();
   else delete next[id];
   writeStore(ROUTER_KEY, Object.keys(next).length ? JSON.stringify(next) : null);
-  return next;
+  return parseRouterMarks(readStore(ROUTER_KEY), ROUTER_STEP_IDS);
 }
 
 export default function BrowserCheckScreen() {
@@ -144,6 +176,8 @@ export default function BrowserCheckScreen() {
   async function start() {
     const run = ++active.current;
     const before = storeNow();
+    const token = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    await withStoreLock(() => beginRun(token));
     moveTo({ step: "running" });
     const observations = await runBrowserCheck({
       load: browserImageLoader(),
@@ -155,8 +189,13 @@ export default function BrowserCheckScreen() {
     const decision = classifyRun(observations, expectation);
     const saved = savedRun(decision, network, browserName(navigator.userAgent), new Date());
     // Checked again inside the lock: a clear that got there first means this run is dropped, not saved.
-    const next = await withStoreLock(() => run === active.current && !clearedSince(before) ? saveRun(saved) : null);
-    if (!next || run !== active.current) return;
+    const next = await withStoreLock(() => run === active.current && !clearedSince(before) && endRun(token) ? saveRun(saved) : null);
+    if (run !== active.current) return;
+    // Dropped because a clear came first: back to the choice screen, not left on Checking (Astra Q03 J01-2).
+    if (!next) {
+      moveTo({ step: "choose" });
+      return;
+    }
     setHistory(next);
     moveTo({ step: "result", decision, run: saved });
   }
@@ -232,10 +271,12 @@ export default function BrowserCheckScreen() {
             {history.map((run) => <li key={run.at}>
               <time dateTime={run.at}>{runSummary(run)}</time>
             </li>)}
-            {Object.keys(marks).length > 0 && <li>Router steps marked complete by you: {Object.keys(marks).length}</li>}
+            {Object.keys(marks).length > 0 && <li>Router steps marked complete: {Object.keys(marks).length}</li>}
           </ul>
-          <button className={styles.control} type="button" onClick={() => void clearHistory()}>Clear everything this check saved</button>
         </>}
+        {/* The button the failed message names shows with it, even when nothing can be read (CLM-424-557). */}
+        {(history.length > 0 || Object.keys(marks).length > 0 || clearFailed) &&
+          <button className={styles.control} type="button" onClick={() => void clearHistory()}>Clear everything this check saved</button>}
         {clearFailed && <p role="alert">{CLEAR_FAILED}</p>}
       </section>
 
@@ -251,7 +292,7 @@ export default function BrowserCheckScreen() {
                 <span>{step.text}</span>
               </label>
               {marks[step.id] && <p className={styles.mark}>
-                Marked complete by you, <time dateTime={marks[step.id]}>{dated(marks[step.id])}</time>
+                Marked complete, <time dateTime={marks[step.id]}>{dated(marks[step.id])}</time>
               </p>}
             </li>)}
           </ol>

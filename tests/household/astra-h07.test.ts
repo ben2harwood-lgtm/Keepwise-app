@@ -96,6 +96,8 @@ describe("SWEEP Dashboard words (29 Dec)", () => {
     expect(contact).toContain("choose Manage or More");
     expect(content).toContain("under Settings you manage, choose Content restrictions, then Content maturity");
     expect(content).not.toContain("In the same place");
+    // Round 4 Q03 J01-3, CLM-3671: from 16, a linked parent only gets notification and activity settings.
+    expect(content).toBe("If your child is under 16, on their Parental Controls page, under Settings you manage, choose Content restrictions, then Content maturity, and set the level.");
   });
 
   it("CLM-422-610: undo never asks for addresses an automatic setting showed", async () => {
@@ -108,7 +110,8 @@ describe("SWEEP Dashboard words (29 Dec)", () => {
     const { getConversations } = await import("../../lib/member/content").catch(() => ({ getConversations: undefined }));
     const { readFileSync } = await import("node:fs");
     const text = getConversations ? JSON.stringify(getConversations()) : readFileSync("lib/member/data/conversations.json", "utf8");
-    expect(text).toContain("Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. If it isn’t an emergency, call the police on 101 now.");
+    // Round 4: shared-words.md item 0, The one exception, word for word, after the follow-or-threaten question.
+    expect(text).toContain("Is someone using those details to follow, threaten or pressure them? Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now or has just happened, the suspect is still at the scene, or a serious crime is about to happen. If it isn’t an emergency, call the police on 101 now.");
   });
 
   it("CLM-422-551, 552, 3886 and 8843: no promise wider than the code", async () => {

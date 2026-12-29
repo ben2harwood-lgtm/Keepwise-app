@@ -100,6 +100,14 @@ it("allows only the named worker through the release filter and keeps the househ
   expect(w.entries()).toEqual([origin + "/guides"]);
 });
 
+it("does not save or replay the code word page offline", async () => {
+  const w = await worker();
+  await w.dispatch("activate").done;
+  await w.save("/code-word");
+  expect(w.navigate("/code-word").result).toBeUndefined();
+  expect(w.entries()).not.toContain(origin + "/code-word");
+});
+
 it("serves visited public guides and a generic plan outline offline, never the member response", async () => {
   const w = await worker();
   await w.dispatch("activate").done;

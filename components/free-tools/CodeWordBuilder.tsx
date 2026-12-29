@@ -8,7 +8,7 @@ import styles from "./FreeTools.module.css";
 import { PrintButton } from "./PrintButton";
 import { printPage } from "../../lib/files/output";
 import { forgetOnLeave, forgetWhenHidden } from "../../features/library-search/ui/forget";
-import { CODE_WORD_FIXES as FIX, HELD_BANK, CODE_WORD_LANDLINE as LANDLINE, SIGNED_999 } from "../../lib/free-tools/code-word-fixes";
+import { type CODE_WORD_FIXES, CODE_WORD_LANDLINE, HELD_BANK, SIGNED_999 } from "../../lib/free-tools/code-word-fixes";
 
 /**
  * Family code word and callback card (signature moment 1, free, no account).
@@ -129,8 +129,9 @@ export const cardPeople = (people: readonly Person[], fixed: boolean) =>
 /** Which card a print button prints: both, or one of them (Astra R41 J01-12: different contacts on each card). */
 type Only = "wallet" | "fridge" | null;
 
-/** `fixed`: Astra B35 and B36 corrections (lib/free-tools/code-word-fixes.ts), held by the page until Ben signs them. */
-export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
+/** Only the corrected server page sends the new wording to the browser. */
+export function CodeWordBuilder({ fixes: FIX }: { fixes?: typeof CODE_WORD_FIXES } = {}) {
+  const fixed = FIX !== undefined;
   const [suggestion, setSuggestion] = useState<string | null>(null);
   const [family, setFamily] = useState("");
   const [people, setPeople] = useState<Person[]>(EMPTY);
@@ -179,7 +180,7 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
               <li><strong>Avoid:</strong> pet names, birthdays, street names, football teams, or anything that has ever been posted online or in a group chat.</li>
               <li><strong>Keep it spoken:</strong> don&apos;t text it, email it or type it into an app, including this one. Tell only family or close friends you trust, face to face.</li>
               {/* Hang up, the landline check, then call back (Astra R41 J01-8). */}
-              <li><strong>{FIX.HANG_UP_FIRST.lead}</strong> {LANDLINE} {FIX.HANG_UP_FIRST.rest}</li>
+              <li><strong>{FIX.HANG_UP_FIRST.lead}</strong> {FIX.LINE_CHECK} {FIX.HANG_UP_FIRST.rest}</li>
               <li>{FIX.PRIVATELY}</li>
             </ul>
           ) : (
@@ -229,12 +230,12 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
             // Hang up, Ben's landline line, then call back. The landline line is above the shared rule too (Astra R41 J01-8).
             <>
               <p>{FIX.RULE_WHY.lead}</p>
-              <p>{LANDLINE}</p>
+              <p>{FIX.LINE_CHECK}</p>
               <p>{FIX.RULE_WHY.callBack}</p>
             </>
           ) : (
           <p>
-            A voice can be copied from a few seconds of video, and a word can be overheard or said under pressure. So the rule is the same every time: hang up, then call back on a number you already have saved. Not the number that called you, and not one they give you. Use a different phone line if you can. If you call your bank on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.
+            A voice can be copied from a few seconds of video, and a word can be overheard or said under pressure. So the rule is the same every time: hang up, then call back on a number you already have saved. Not the number that called you, and not one they give you. {CODE_WORD_LANDLINE}
           </p>
           )}
           {/* Corrected: no "Our rule" box. The shared rule (unchanged, other pages use it) goes from hanging up straight to
@@ -320,7 +321,7 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
                   <div className={styles.walletFace}>
                     <p><strong>{FIX.EMERGENCY.now}</strong> {FIX.EMERGENCY.collect}</p>
                     <p>{FIX.WALLET_ASKED}</p>
-                    <p>{LANDLINE}</p>
+                    <p>{FIX.LINE_CHECK}</p>
                   </div>
                   <div className={styles.walletFace}>
                     <p>{FIX.PAID}</p>
@@ -354,7 +355,7 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
                     <p><strong>{FIX.EMERGENCY.now}</strong> {FIX.EMERGENCY.collect}</p>
                     <h3>{heading}</h3>
                     <p>{FIX.WALLET_ASKED}</p>
-                    <p>{LANDLINE}</p>
+                    <p>{FIX.LINE_CHECK}</p>
                     <p>{FIX.PAID}</p>
                     <p>{FIX.ORIGINAL}</p>
                     <Numbers people={filled} fixed />

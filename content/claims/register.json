@@ -43299,7 +43299,7 @@
     },
     {
       "id": "CLM-3671",
-      "wording": "On their Parental Controls page, under Settings you manage, choose Content restrictions, then Content maturity, and set the level.",
+      "wording": "If your child is under 16, on their Parental Controls page, under Settings you manage, choose Content restrictions, then Content maturity, and set the level.",
       "sources": [
         "features/privacy-review/guidance.ts"
       ],
@@ -43307,7 +43307,7 @@
         "/library/x/privacy-review"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/h8/privacy-review.test.tsx and tests/ult/fin-h8/privacy-boundaries.test.tsx Reworded 29 Dec 2026 after Astra roll-113 Q06 J01-3: the step before now ends in Friends, so the route to content maturity is given in full. Source: Roblox Parental Controls Overview (en.help.roblox.com/hc/en-us/articles/30428310121620-Parental-Controls-Overview), as quoted by Astra roll-113 Q06 J01-3 and roll-114 I-batch: content maturity is under Settings you manage, Content restrictions, Content maturity; the Friends button may say More for teens; Communication is not available to parents of teens aged 16 or over. Not re-read here: this session can't reach that host.",
+      "evidence": "tests/ult/h8/privacy-review.test.tsx and tests/ult/fin-h8/privacy-boundaries.test.tsx Reworded 29 Dec 2026 after Astra roll-113 Q06 J01-3: the step before now ends in Friends, so the route to content maturity is given in full. Source: Roblox Parental Controls Overview (en.help.roblox.com/hc/en-us/articles/30428310121620-Parental-Controls-Overview), as quoted by Astra roll-113 Q06 J01-3 and roll-114 I-batch: content maturity is under Settings you manage, Content restrictions, Content maturity; the Friends button may say More for teens; Communication is not available to parents of teens aged 16 or over. Not re-read here: this session can't reach that host. Reworded 29 Dec 2026 after Astra round 4 (Q03 J01-3): from 16, a linked parent only gets notification and activity settings, so the step is for under-16s. The age 16 is as Astra quotes Roblox's Parental Controls Overview; not re-read here, this session can't reach that host.",
       "scope": "Member tool privacy-review. Adult-held. Step in check \"roblox\"; source /library/platforms/roblox.",
       "owner": "KW-tools/privacy-review",
       "status": "pending-ben",
@@ -60334,11 +60334,11 @@
     {
       "id": "CLM-422-166",
       "wording": "On a call, hang up. For a message, don't reply. Never share a sign-in code or password.",
-      "lines": ["On a call, hang up. For a message, don't reply. Never share a sign-in code or password.","Call the person using a number you already know."],
+      "lines": ["On a call, hang up. For a message, don't reply. Never share a sign-in code or password.","Ask the adult to check who contacted you."],
       "sources": ["lib/free-tools/code-word-fixes.ts"],
       "surfaces": ["/code-word"],
       "kind": "boundary",
-      "evidence": "Astra B35 J01-B5, then R41 J01-8: split so Ben's landline line (CLM-3635) goes before \"Call the person using a number you already know.\" Words unchanged. Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line. Read 28 Dec 2026.",
+      "evidence": "Astra B35 J01-B5, then R41 J01-8: split so Ben's landline line (CLM-3635) goes before \"Call the person using a number you already know.\" Words unchanged. Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line. Read 28 Dec 2026. Round 4 (29 Dec 2026, Astra RB10 J01-2): its second line is now Ask the adult to check who contacted you., after the trusted-adult lines; the landline line and Call the person using a number you already know. are gone from the child's part.",
       "scope": "It works both ways. Held.",
       "owner": "KW-tools/code-word",
       "status": "pending-ben",
@@ -60346,11 +60346,11 @@
     },
     {
       "id": "CLM-422-167",
-      "wording": "You can tell a trusted adult, even if you already replied.",
+      "wording": "Tell an adult you trust, even if you already replied.",
       "sources": ["lib/free-tools/code-word-fixes.ts"],
       "surfaces": ["/code-word"],
       "kind": "boundary",
-      "evidence": "Astra B35 J01-B6, her proposed words. Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word, which shows its earlier words until Ben signs every line. Read 26 Dec 2026.",
+      "evidence": "Astra B35 J01-B6, her proposed words. Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word, which shows its earlier words until Ben signs every line. Read 26 Dec 2026. Reworded 29 Dec 2026 after Astra RB10 J01-2 (blocker): the child's part sends them to a trusted adult before any checking or ringing back, in RB10's words (Childline). Now shown before the landline and callback lines, which the child's part no longer gives.",
       "scope": "It works both ways. Held.",
       "owner": "Team 6 Free tools",
       "status": "pending-ben",
@@ -60406,11 +60406,11 @@
     },
     {
       "id": "CLM-422-172",
-      "wording": "Otherwise, if money or bank details may be at risk, call your bank now.",
+      "wording": "Otherwise, if safe, and money or bank details may be at risk, call your bank now.",
       "sources": ["lib/free-tools/code-word-fixes.ts"],
       "surfaces": ["/code-word"],
       "kind": "boundary",
-      "evidence": "Shared line, word for word: chosen-words-2026-12-26.md, part 2 (\"Then\"). Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word, which shows its earlier words until Ben signs every line. Read 26 Dec 2026.",
+      "evidence": "Shared line, word for word: chosen-words-2026-12-26.md, part 2 (\"Then\"). Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word, which shows its earlier words until Ben signs every line. Read 26 Dec 2026. Round 4 fresh reader (29 Dec 2026): shared words C, the step after item 1's words starts Otherwise, if safe, with the same meaning.",
       "scope": "If it has already happened. Held.",
       "owner": "Team 6 Free tools",
       "status": "pending-ben",
@@ -60727,11 +60727,11 @@
     },
     {
       "id": "CLM-422-471",
-      "wording": "Hang up, check the line, then ring his saved number.",
+      "wording": "Hang up, then ring his saved number from a different phone line.",
       "sources": ["lib/free-tools/code-word-fixes.ts"],
       "surfaces": ["/code-word"],
       "kind": "boundary",
-      "evidence": "Astra Q18 J01-1 (blocker): the correct practice answer said call back before the precaution. Replaces CLM-422-163 (\"Say you'll call back, hang up, and ring his saved number.\"). Its explanation now starts with Ben's 999 line (CLM-421-001), then CLM-422-164 and Ben's landline line (CLM-3635). Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line; the corrected version is the one that opens. Read 28 Dec 2026.",
+      "evidence": "Astra Q18 J01-1 (blocker): the correct practice answer said call back before the precaution. Replaces CLM-422-163 (\"Say you'll call back, hang up, and ring his saved number.\"). Its explanation now starts with Ben's 999 line (CLM-421-001), then CLM-422-164 and Ben's landline line (CLM-3635). Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line; the corrected version is the one that opens. Read 28 Dec 2026. Reworded 29 Dec 2026 after Astra round 4 (project review CLM-422-471): the label no longer says check the line, which its answer explains with the shared landline words.",
       "scope": "Practice call, right answer. Held.",
       "owner": "KW-tools/code-word",
       "status": "pending-ben",
@@ -60771,11 +60771,11 @@
     },
     {
       "id": "CLM-422-474",
-      "wording": "Gave away a password or a sign-in code? If you can still get in, change the password if there is one, then sign out all other devices. If you can't, start the service's own account recovery now. Type its address yourself. If you used that password anywhere else, change it there too.",
+      "wording": "Gave away a password or a sign-in code? If someone who hurts or controls you could be watching, get domestic abuse advice first from a device they can’t check. Otherwise, if safe, change the password if there is one, then sign out all other devices. If you can't get in, start the service's own account recovery now. Type its address yourself. If you used that password anywhere else, change it there too.",
       "sources": ["lib/free-tools/code-word-fixes.ts"],
       "surfaces": ["/code-word"],
       "kind": "boundary",
-      "evidence": "Astra Q18 J01-3 (blocker): recovery must cover a disclosed password as well as a sign-in code, with the monitored-device precaution first. Ben's approved line (CLM-8313) with \"a password or\" added, and one new sentence for a reused password (NCSC hacked accounts guidance; Stop Think Fraud, what to do if you've shared personal information). After shared words item 1 (CLM-422-401, FIX.WATCHING) on the page. Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line; the corrected version is the one that opens. Read 28 Dec 2026.",
+      "evidence": "Astra Q18 J01-3 (blocker): recovery must cover a disclosed password as well as a sign-in code, with the monitored-device precaution first. Ben's approved line (CLM-8313) with \"a password or\" added, and one new sentence for a reused password (NCSC hacked accounts guidance; Stop Think Fraud, what to do if you've shared personal information). After shared words item 1 (CLM-422-401, FIX.WATCHING) on the page. Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line; the corrected version is the one that opens. Read 28 Dec 2026. Reworded 29 Dec 2026 after Astra RB10 J01-1 (blocker): the watched-person condition comes before the password advice, in RB10's words (Refuge tech safety: security changes can alert an abuser). If you can't became If you can't get in, so the account-access distinction stays.",
       "scope": "Box above step 1, after the watching question and the bank. Held.",
       "owner": "KW-tools/code-word",
       "status": "pending-ben",
@@ -67885,7 +67885,7 @@
       "sources": ["app/code-word/page.tsx"],
       "surfaces": ["/code-word"],
       "kind": "boundary",
-      "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck. Reworded 28 Dec 2026: “from another phone” failed Astra's landline check site-wide (SAME-FAULT-landline.md: another handset can share the landline). Reworded 29 Dec 2026 after Astra round-2 dashboard words (CLM-8817): the line check comes before ringing back; its answer gives shared words block A, SETTLED round 2, short (PLAN_LANDLINE, CLM-422-964). Reworded 29 Dec 2026 after Astra round-2 dashboard words (CLM-8817): the line check comes before ringing back. Its answer keeps the landline line (LANDLINE) before the callback.",
+      "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck. Reworded 28 Dec 2026: “from another phone” failed Astra's landline check site-wide (SAME-FAULT-landline.md: another handset can share the landline). Reworded 29 Dec 2026 after Astra round-2 dashboard words (CLM-8817): the line check comes before ringing back; its answer gives shared words block A, SETTLED round 2, short (PLAN_LANDLINE, CLM-422-964). Reworded 29 Dec 2026 after Astra round-2 dashboard words (CLM-8817): the line check comes before ringing back. Its answer keeps the landline line (LANDLINE) before the callback. Round 4 (29 Dec 2026): not withdrawn. The held page (codeWordFixesHeld() true) still shows it as the practice answer, as on 5dfe892d8; the corrected page uses CLM-422-471 instead. Withdraw it when the corrected page opens.",
       "scope": "The public pages, before the 3 January opening.",
       "owner": "KW-PUBLIC-LINES",
       "status": "pending-ben",
@@ -69199,11 +69199,13 @@
     },
     {
       "id": "CLM-8948",
-      "wording": "Use a different phone line if you can. If you call your bank on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
-      "sources": ["app/code-word/page.tsx"],
+      "wording": "If they rang your landline, use a different phone line. If you can't, wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. It only counts if they answer and you recognise them. Never wait to call 999.",
+      "sources": [
+        "lib/free-tools/code-word-fixes.ts"
+      ],
       "surfaces": ["/code-word"],
       "kind": "boundary",
-      "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck. Reworded 28 Dec 2026: Shared words items 5 and 19, word for word (astra-batches/rolling/SAME-FAULT-landline.md, 28 Dec 2026): Astra failed the older landline line site-wide (roll-49 Q01 W5.2; roll-41 Q01 J01-1), because “a different phone” can be a second handset on the same landline, where the scammer may still be connected (Report Fraud courier fraud: a different phone line; BT: several handsets share one line), and “someone whose voice you know” can be the caller whose voice was copied. Held “If it has already happened”, before the bank's number.",
+      "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck. Reworded 28 Dec 2026: Shared words items 5 and 19, word for word (astra-batches/rolling/SAME-FAULT-landline.md, 28 Dec 2026): Astra failed the older landline line site-wide (roll-49 Q01 W5.2; roll-41 Q01 J01-1), because “a different phone” can be a second handset on the same landline, where the scammer may still be connected (Report Fraud courier fraud: a different phone line; BT: several handsets share one line), and “someone whose voice you know” can be the caller whose voice was copied. Held “If it has already happened”, before the bank's number. Reworded 29 Dec 2026 after Astra round 4 (project review CLM-8948): shared-words.md item 5, newest form, word for word. Shown by the held page, before the bank line in If it has already happened and in step 2's rule. Round 4 follow-up (29 Dec 2026): CODE_WORD_LANDLINE in lib/free-tools/code-word-fixes.ts, the one landline line on /code-word: held and corrected page, practice answers and both cards. The household plan keeps CLM-422-964.",
       "scope": "The public pages, before the 3 January opening.",
       "owner": "KW-PUBLIC-LINES",
       "status": "pending-ben",
@@ -75782,7 +75784,7 @@
     },
     {
       "id": "CLM-499-541",
-      "wording": "Is someone using those details to follow, threaten or pressure them? Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. If it isn’t an emergency, call the police on 101 now. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
+      "wording": "Is someone using those details to follow, threaten or pressure them? Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now or has just happened, the suspect is still at the scene, or a serious crime is about to happen. If it isn’t an emergency, call the police on 101 now. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
       "sources": [
         "lib/member/data/conversations.json"
       ],
@@ -75790,7 +75792,7 @@
         "/library/practice"
       ],
       "kind": "boundary",
-      "evidence": "Words from the outside check B20, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F070). Checked 29 Dec 2026 against the banned-words list. Reworded 29 Dec 2026 after Astra (CLM-499-541): shared item 0's CHANGED first sentence now stands as its own sentence, word for word, starting Call 999 now, after a question.",
+      "evidence": "Words from the outside check B20, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F070). Checked 29 Dec 2026 against the banned-words list. Reworded 29 Dec 2026 after Astra (CLM-499-541): shared item 0's CHANGED first sentence now stands as its own sentence, word for word, starting Call 999 now, after a question. Reworded 29 Dec 2026 after Astra round 4 (CLM-499-541): shared-words.md item 0, The one exception, word for word (Police.uk stalking page: a crime taking place or one just happened). CLM-499-500 keeps the general sentence.",
       "scope": "Members' pages and the steps they share, before sign-in opens.",
       "owner": "KW-MEMBER-LINES",
       "status": "pending-ben",
@@ -155431,7 +155433,7 @@
     },
     {
       "id": "CLM-422-479",
-      "wording": "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened.",
+      "wording": "Danger, threats of violence or can't stay safe? Scammer there or someone coming for cash, cards or valuables? Get away if you can and call 999 now. Don't risk injury to protect valuables. Live in Scotland or did it happen there? Call 999 now if the scam is happening right now. Use another line if possible. Hang up on the scammer if safe. Can't get through or still connected? If safe, ask someone nearby to call 999.",
       "sources": [
         "lib/free-tools/code-word-fixes.ts"
       ],
@@ -155439,7 +155441,7 @@
         "/code-word"
       ],
       "kind": "sources",
-      "evidence": "Shared words item 0 (rolling shared-words.md, 28 Dec 09:00), its 999 sentence word for word, as passed on /emergency (CLM-8517). Astra Q03 J01-2 (blocker): a crime happening now goes to 999 at the point of action, on the page and both cards. No 101 sentence here, because 101 comes only after the line check (J01-1). police.uk contact us; Police Scotland. Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line; the corrected version is the one that opens. Read 28 Dec 2026. 28 Dec 2026, Astra roll-39 Q01 (on 64000e07d): J01-1 (W1.1), Astra's words exactly: a suspect still at the scene added (Police Scotland non-emergencies). It is now shared words item 0's first sentence word for word (rolling shared-words.md, changed 28 Dec 11:40, line 12); the emergency thread is settling it site-wide. Also opens each practice answer on the corrected page, in place of Ben's shorter 999 line (CLM-421-001), so two different 999 lists never sit on the same screen (shared words item 0; fresh reader on e264201c8).",
+      "evidence": "Shared words item 0 (rolling shared-words.md, 28 Dec 09:00), its 999 sentence word for word, as passed on /emergency (CLM-8517). Astra Q03 J01-2 (blocker): a crime happening now goes to 999 at the point of action, on the page and both cards. No 101 sentence here, because 101 comes only after the line check (J01-1). police.uk contact us; Police Scotland. Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line; the corrected version is the one that opens. Read 28 Dec 2026. 28 Dec 2026, Astra roll-39 Q01 (on 64000e07d): J01-1 (W1.1), Astra's words exactly: a suspect still at the scene added (Police Scotland non-emergencies). It is now shared words item 0's first sentence word for word (rolling shared-words.md, changed 28 Dec 11:40, line 12); the emergency thread is settling it site-wide. Also opens each practice answer on the corrected page, in place of Ben's shorter 999 line (CLM-421-001), so two different 999 lists never sit on the same screen (shared words item 0; fresh reader on e264201c8). Round 4 fresh reader (29 Dec 2026): shared words D, first passed line, word for word, in place of item 0 mixed with item 2's collect line. First on the corrected page, both cards and each practice answer.",
       "scope": "First thing in the box above step 1, on both cards and in each practice answer, in bold where it opens a box or card. Held.",
       "owner": "KW-tools/code-word",
       "status": "pending-ben",
@@ -155449,13 +155451,15 @@
       "id": "CLM-422-480",
       "wording": "If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don't hand anything over.",
       "sources": [
-        "lib/free-tools/code-word-fixes.ts"
+        "content/guides/hi-mum-texts.mdx",
+        "content/guides/parcel-texts.mdx"
       ],
       "surfaces": [
-        "/code-word"
+        "/guides/hi-mum-texts",
+        "/guides/parcel-texts"
       ],
       "kind": "sources",
-      "evidence": "Shared words item 2 (rolling shared-words.md, 28 Dec), its first four sentences word for word, without its 101 sentence. Corrected after a fresh reader on 64000e07d: the earlier wording was a paraphrase that dropped hanging up and using a different line before calling 999, so someone could dial 999 on a landline the scammer still holds. Astra Q03 J01-1 and J01-2: the 999 cases first, and no 101 before the line check. Police.uk and Police Scotland courier fraud advice. Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line; the corrected version is the one that opens. Read 28 Dec 2026. 28 Dec 2026, Astra roll-39 Q01 (on 64000e07d) J01-2 (W1.2): Astra's replacement is shared words item 2 whole, 101 sentence included (Suffolk Police and Avon and Somerset Police courier fraud). This row is its first four sentences, in the 999 step on the page and on both cards. Its 101 sentence is its own row, CLM-422-489, on the page only, straight after the line check (CLM-422-488) with the Northern Ireland network line (CLM-422-485) after it, because 101 before the line check fails Astra Q03 J01-1 (fresh reader on e264201c8). The cards carry no 101 (roll-39 Q02 answer 1).",
+      "evidence": "Shared words item 2 (rolling shared-words.md, 28 Dec), its first four sentences word for word, without its 101 sentence. Corrected after a fresh reader on 64000e07d: the earlier wording was a paraphrase that dropped hanging up and using a different line before calling 999, so someone could dial 999 on a landline the scammer still holds. Astra Q03 J01-1 and J01-2: the 999 cases first, and no 101 before the line check. Police.uk and Police Scotland courier fraud advice. Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line; the corrected version is the one that opens. Read 28 Dec 2026. 28 Dec 2026, Astra roll-39 Q01 (on 64000e07d) J01-2 (W1.2): Astra's replacement is shared words item 2 whole, 101 sentence included (Suffolk Police and Avon and Somerset Police courier fraud). This row is its first four sentences, in the 999 step on the page and on both cards. Its 101 sentence is its own row, CLM-422-489, on the page only, straight after the line check (CLM-422-488) with the Northern Ireland network line (CLM-422-485) after it, because 101 before the line check fails Astra Q03 J01-1 (fresh reader on e264201c8). The cards carry no 101 (roll-39 Q02 answer 1). Round 4 (29 Dec 2026): kept, not withdrawn. B10 replaced it on the corrected /code-word with CLM-522-001, but the same sentence still shows on /guides/hi-mum-texts and /guides/parcel-texts (tests/guides/catalogue-labels.test.tsx).",
       "scope": "Straight after CLM-422-479 in the 999 step on the page and on both cards. Held.",
       "owner": "KW-tools/code-word",
       "status": "pending-ben",
@@ -155477,6 +155481,42 @@
       "kind": "boundary",
       "evidence": "Astra R39 J01-4's words (CLM-422-151, passed roll-22 Q02), without the 999 part, which CLM-422-479 and CLM-422-480 now carry. Followed by Ben's landline line (CLM-3635); the callback comes after the bank (Astra Q03 J01-3). Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line; the corrected version is the one that opens. Read 28 Dec 2026. 28 Dec 2026, Astra roll-39 Q01 (on 64000e07d): J01-3 (W1.4), Astra's words exactly replace Call the person on a number you already know. (Police Scotland phone scams; Age UK avoiding scams, page 15).",
       "scope": "Box above step 1: after the 999 lines; the callback after the watching question and the bank. Held.",
+      "owner": "KW-tools/code-word",
+      "status": "withdrawn",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-522-001",
+      "wording": "Your bank or the police will never come to your home to collect money or your card. If safe, don't hand anything over.",
+      "sources": [
+        "lib/free-tools/code-word-fixes.ts"
+      ],
+      "surfaces": [
+        "/code-word"
+      ],
+      "kind": "sources",
+      "evidence": "CLM-422-480 with the conditional final sentence from CLM-423-326. The 999 instruction still comes first. Round 4 fresh reader (29 Dec 2026): shared words D, second passed line, word for word.",
+      "scope": "Corrected 999 step on the page, wallet and fridge cards, including print. Held.",
+      "owner": "KW-tools/code-word",
+      "status": "pending-ben",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-522-002",
+      "wording": "Otherwise, if safe, hang up if a call worries you.",
+      "lines": [
+        "Otherwise, if safe, hang up if a call worries you.",
+        "Call the person on their usual number."
+      ],
+      "sources": [
+        "lib/free-tools/code-word-fixes.ts"
+      ],
+      "surfaces": [
+        "/code-word"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces CLM-422-481. The lead-in follows CLM-424-652. The final callback sentence is unchanged. Shared words A (CLM-422-964) already precede both calls, so there is no second waiting instruction.",
+      "scope": "Corrected panel after the watching question. The callback follows the bank step. Held.",
       "owner": "KW-tools/code-word",
       "status": "pending-ben",
       "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
@@ -155572,7 +155612,7 @@
       ],
       "kind": "boundary",
       "evidence": "Astra roll-41 Q01 J01-1 (W1.7), her words exactly. Replaces Ben's signed landline line CLM-3635 on /code-word (corrected version only: the box above step 1, step 1, step 2, both cards, the practice answers and It works both ways), because ringing someone whose voice you know could mean ringing the very person whose voice was copied (Police Scotland voice cloning scams; Virgin Media O2 scams advice; Age UK phone scams). It needs Ben's signature again. CLM-3635 and the LANDLINE constant are unchanged for the other pages that use them. FIX.LINE_CHECK and CODE_WORD_LANDLINE in lib/free-tools/code-word-fixes.ts. Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line; the corrected version is the one that opens. Read 28 Dec 2026. Reworded 28 Dec 2026: Shared words items 5 and 19, word for word (astra-batches/rolling/SAME-FAULT-landline.md, 28 Dec 2026): Astra failed the older landline line site-wide (roll-49 Q01 W5.2; roll-41 Q01 J01-1), because “a different phone” can be a second handset on the same landline, where the scammer may still be connected (Report Fraud courier fraud: a different phone line; BT: several handsets share one line), and “someone whose voice you know” can be the caller whose voice was copied. LINE_CHECK is now the same constant as LANDLINE. The same day, BANK (after “Otherwise, if money or bank details may be at risk, call your bank now.” in What to do now) lost its “Use a different phone if you can.”, Ben's CLM-8309 words that failed the same check; it is listed under lines.",
-      "scope": "Corrected /code-word, everywhere it used CLM-3635. Held.",
+      "scope": "Original /code-word practice answer only. The corrected page uses CLM-422-964. The bank sentence remains shared.",
       "owner": "KW-tools/code-word",
       "status": "pending-ben",
       "lines": ["Call your bank on the number on your card or statement, or dial 159 yourself."],
@@ -161496,10 +161536,10 @@
         "Checking",
         "Home network check",
         "Kept in this browser",
-        "Router steps marked complete by you: …",
+        "Router steps marked complete: …",
         "Clear everything this check saved",
         "Set the filter up",
-        "Marked complete by you, …",
+        "Marked complete, …",
         "Sources",
         "Last checked … .",
         "Run the check again"
@@ -161511,7 +161551,7 @@
         "/library/x/browser-check"
       ],
       "kind": "boundary",
-      "evidence": "features/browser-check/ui/index.tsx:112 (<h2 id={headingId} tabIndex={-1}>Check a family filter in this browser</h2>). Labels and short phrases from this file, each shown where its code puts it. Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx.",
+      "evidence": "features/browser-check/ui/index.tsx:112 (<h2 id={headingId} tabIndex={-1}>Check a family filter in this browser</h2>). Labels and short phrases from this file, each shown where its code puts it. Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx. Round 4 (29 Dec 2026, CLM-422-708): Kept in this browser shows only what storage really holds after a save, and both tick labels drop by you, as anyone using this browser may have ticked them.",
       "scope": "Member tool browser-check. Adult-held.",
       "owner": "KW-tools/browser-check",
       "status": "pending-ben",
@@ -164055,7 +164095,7 @@
       ],
       "kind": "boundary",
       "evidence": "Shared words items 5 and 19, word for word (astra-batches/rolling/SAME-FAULT-landline.md, 28 Dec 2026): Astra failed the older landline line site-wide (roll-49 Q01 W5.2; roll-41 Q01 J01-1), because “a different phone” can be a second handset on the same landline, where the scammer may still be connected (Report Fraud courier fraud: a different phone line; BT: several handsets share one line), and “someone whose voice you know” can be the caller whose voice was copied. LANDLINE in lib/free-tools/code-word-fixes.ts, used by lib/household/plan.ts before the bank's number in “Read the first-hour steps once” and before every instruction to call back. It replaces Ben's signed CLM-3635 there. Group plan-safety, closed: the plan as before, with no landline or callback lines. tests/household/plan-safety.test.ts. The bank step after it, BANK, is Ben's CLM-8309 without “Use a different phone if you can.” (listed under lines), the same constant as /code-word's. Replaced 29 Dec 2026 with shared words block A, SETTLED round 2, the short line, word for word (PLAN_LANDLINE). The plan uses only the short line, never the full one.",
-      "scope": "Member dashboard and household page, household plan steps. Fixed words only.",
+      "scope": "Member dashboard and household plan steps. Fixed words only. /code-word uses CLM-8948 instead (round 4).",
       "owner": "KW-352/plan-safety",
       "status": "pending-ben",
       "lines": [
@@ -169114,7 +169154,7 @@
         "/library/x/browser-check"
       ],
       "kind": "boundary",
-      "evidence": "New 29 Dec 2026 after Astra roll-109 Q03 J01-4: clearStore reads both keys back after removing them. Checked 29 Dec 2026 against the banned-words list. Reworded 29 Dec 2026 after Astra roll-113 Q06 J01-2: clearing the whole site's data would also erase the household plan and other saved choices.",
+      "evidence": "New 29 Dec 2026 after Astra roll-109 Q03 J01-4: clearStore reads both keys back after removing them. Checked 29 Dec 2026 against the banned-words list. Reworded 29 Dec 2026 after Astra roll-113 Q06 J01-2: clearing the whole site's data would also erase the household plan and other saved choices. Round 4 (29 Dec 2026, CLM-424-557): the button it names now shows whenever this message shows, even when the store can't be read. Words unchanged.",
       "scope": "Member tool browser-check. Adult-held. Shown when Clear everything this check saved leaves a key behind.",
       "owner": "KW-tools/browser-check",
       "status": "pending-ben",
