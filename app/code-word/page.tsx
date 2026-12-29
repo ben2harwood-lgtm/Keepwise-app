@@ -105,7 +105,8 @@ export default function CodeWordPage() {
                   // Held: the joined build's answer (Astra A3.52), led by Ben's signed 999 line. Its landline words are the shared
                   // words items 5 and 19 (SAME-FAULT-landline.md, 28 Dec): a different phone line, someone else's voice.
                   // Signed lines only. The line check before ringing back (Astra round-2 CLM-8817) is in the corrected version above.
-                  { label: "Hang up and ring his saved number, from a different phone line if you can.", right: true, why: `${SIGNED_999} ${LANDLINE} If you can't reach him, try another person you trust on a number you already have. If you still can't check, don't send money or share details.` },
+                  // The line check before ringing back, in the label too (round-2 dashboard words CLM-8817).
+                  { label: "Hang up and check the line first. Then ring his saved number.", right: true, why: `${SIGNED_999} ${LANDLINE} If you can't reach him, try another person you trust on a number you already have. If you still can't check, don't send money or share details.` },
                 ]}
               />
             </div>

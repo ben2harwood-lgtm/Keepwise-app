@@ -10,6 +10,8 @@ import { assemblePlan, type FactSet } from "../lib/first-phone/assemble";
 import { EMPTY_PROGRESS, migrateProgress, progressFor, todayLocal } from "../lib/first-phone/progress";
 import { MARKS_SLICE, SLICE } from "../lib/household/state";
 import { approved } from "../lib/household/copy";
+import { clearWithPlan, ticksRevision } from "../lib/household/check-in-ticks";
+import { YEARLY } from "../lib/household/yearly-copy";
 import { PROGRAMMES_SLICE } from "../lib/programmes/state";
 import type { Course, MemberSchema, Tool } from "../lib/member/types";
 import { checkMember, verifyAccount } from "../lib/household/browser-privacy";
@@ -20,7 +22,7 @@ import { copyIsOlder } from "../lib/member/copy-date";
 import { formatDay } from "../lib/first-phone/assemble";
 import { keptOnDevice, mayRemove } from "../lib/first-phone/browser";
 import { KEEP_ANSWERS } from "../lib/first-phone/keep-switch";
-import { MEMBER_CHANGE_EVENT, NotPutBack, SavedChoicesChanged, downloadBackup, isUnreadable, readBackup, readBackupInTurn, restoreBackup, savedState, updateMemberHeld, withHouseholdLock } from "../lib/member/browser";
+import { MEMBER_CHANGE_EVENT, NotPutBack, SavedChoicesChanged, downloadBackup, isUnreadable, readBackup, readBackupInTurn, restoreBackup, restorePlan, savedState, updateMemberHeld, withHouseholdLock } from "../lib/member/browser";
 import { inTurn } from "../lib/first-phone/lock";
 import { answersBelong } from "../lib/member/first-phone";
 import { cookieHere, dropMarkerHeld, dropRecordsHeld, forgetCookie, notifyReminders, planHereNoted, recordBackupHeld, reminderRevision, remindersOn } from "../lib/household/storage-keep";
@@ -126,9 +128,10 @@ export function clearRevision(schema: MemberSchema, scope: ClearScope): string {
   // Plan reminders go with Clear everything, so turning them on in another tab after the list was shown asks again
   // (Astra roll-96 Q06 J01-5).
   const others = scope === "all" ? [COURSE_PROGRESS_KEY, ...INCIDENT_KEYS] : [];
+  // Check-in ticks go with the plan in both, so a tick saved after the list was shown asks again too (Astra H07 J01-3).
   return JSON.stringify([savedState(schema), ...others.map((key) => {
     try { return window.localStorage.getItem(key); } catch { return false; }
-  }), scope === "all" ? reminderRevision() : null]);
+  }), scope === "all" ? reminderRevision() : null, ticksRevision()]);
 }
 /** Something was saved after the dialog opened (CLM-400-108). Until it is approved, the shorter line already in use. */
 const changedSinceAsked = () => (approved("clear-changed")
@@ -178,6 +181,17 @@ export function changedSincePreview(): { keepPreview: boolean; message: string }
   return approved("restore-recheck")
     ? { keepPreview: true, message: "Your saved choices may have changed since this preview opened. Check the preview, then press Replace saved choices again to go ahead." }
     : { keepPreview: false, message: "Preview closed." };
+}
+
+/**
+ * The preview, when the restore will leave this browser's first-phone steps as they are: said whether or not the file
+ * holds answers, from the decision the restore acts on (Astra H07 J01-2). CLM-424-410, group restore-kept, pending;
+ * closed, nothing is added.
+ */
+export function keptStepsLine(plan: ReturnType<typeof restorePlan>): string | null {
+  return plan !== "blocked" && plan.keepProgress && approved("restore-kept")
+    ? "Your first-phone answers and dated steps in this browser stay as they are. The steps in this download won’t replace them."
+    : null;
 }
 
 /** After a restore that kept this device's first-phone answers (Astra A08 J06-3; CLM-3998, group restore-kept, pending). */
@@ -326,13 +340,17 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept, mar
    * press or a change of adult while waiting writes nothing (R40 J01-2). False when nothing was written.
    */
   async function applyBackup(incoming: MemberBackup, expected: string, still: () => boolean): Promise<boolean> {
-    const keptAnswers = !!incoming.choices && keptOnDevice();
+    // What the restore really does with first-phone steps, decided in the same step that writes (Astra H07 J01-2): kept
+    // steps stay whether or not the file holds answers, and damaged ones are replaced (J01-1).
+    let keptAnswers = false;
     // The household lock first, then the first-phone writers' turn, so a tick being saved in another tab is never
     // undone by this restore (Astra R38 J01-2). The checks and the write stay one synchronous step inside both.
     const written = await withHouseholdLock(() => inTurn((alone) => {
       if (!still()) return false;
       // Without the lock, a save in another tab could be lost, even in a browser that looks empty (Astra Q17 J01-1, roll-44 Q06 J01-2).
       if (!(alone && canHoldHouseholdLock())) return "no-lock" as const;
+      const plan = restorePlan(schema);
+      keptAnswers = plan !== "blocked" && plan.keepProgress;
       restoreBackup(incoming, schema, { expected });
       return true;
     }));
@@ -438,6 +456,10 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept, mar
       // Cleared on purpose: no note later saying the plan has gone. Its cookie goes before the page says that it's done,
       // and the page says so if it couldn't (Astra A08 J06-7).
       const left = [...cleared];
+      // Check-in ticks go with the plan: deleted and checked before the page says the clear is done, not left to the
+      // household page's own tidy-up, which needs that page to stay open (Astra H07 J01-3). Ticks are only ever saved
+      // while yearly-check-in is open, so its line is the one that says they stayed.
+      if (!await clearWithPlan() && approved("yearly-check-in")) left.push(YEARLY.notCleared);
       if (scope === "all" && forgetKept) {
         const had = remindersAvailable() && (reminders || planHereNoted() || cookieHere());
         if (await forgetCookie(forgetKept)) await withHouseholdLock(() => dropMarkerHeld(null, planSaved(schema)));
@@ -584,6 +606,7 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept, mar
         <p>{Object.keys(pendingBackup.member.lessons).length} lesson records, {Object.keys(pendingBackup.member.tools).length} saved sheets and {stepCount(pendingBackup.progress)} step records.</p>
         <p>{pendingSlices.length > 0 ? `This download includes choices for ${pendingSlices.map((slug) => slug.replace(/-/g, " ")).join(", ")}.` : "No choices from additional tools."}</p>
         <p>Restoring replaces this browser’s household choices and progress.</p>
+        {(() => { const line = keptStepsLine(restorePlan(schema)); return line && <p>{line}</p>; })()}
         <button type="button" style={memberButton} className="button button-primary" onClick={async () => {
           const sequence = selection.current;
           const owner = previewFor.current;

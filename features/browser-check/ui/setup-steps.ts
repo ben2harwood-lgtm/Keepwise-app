@@ -31,7 +31,7 @@ export const DNS_WARNING = "Check whether your broadband’s or device’s exist
 
 export const ROUTER_STEP_IDS = ROUTER_STEPS.map((step) => step.id);
 
-export const ROUTER_UNDO = "To undo, choose the DNS option you wrote down before changing anything, put back any addresses you noted, and save the settings.";
+export const ROUTER_UNDO = "To undo, choose the DNS option you wrote down before changing anything. If that was Automatic or your provider’s DNS, choosing it again is enough: don’t type in the addresses it showed. Put back the addresses you noted only if the option was custom. Then save the settings.";
 
 export const PHONE_STEPS = [
   {

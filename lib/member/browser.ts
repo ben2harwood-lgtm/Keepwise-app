@@ -16,7 +16,7 @@ import { MEMBER_CHANGE_EVENT } from "./change-event";
 import { saveFile as saveOutput, saveOrigin, type SaveOutcome } from "../files/output";
 import {
   MAX_MEMBER_FILE_CHARS, MAX_SLICES_CHARS, MEMBER_KEY, MEMBER_SLICES_KEY,
-  emptyBackup, emptyMember, parseBackup, parseMember, type MemberState, type MemberBackup,
+  emptyBackup, emptyMember, parseBackup, parseMember, parseStoredProgress, type MemberState, type MemberBackup,
 } from "./state";
 
 export { MEMBER_CHANGE_EVENT };
@@ -119,8 +119,30 @@ function replaceEntries(entries: readonly StorageEntry[], seen: readonly Storage
  * record exists, it and its dated steps stay exactly as stored, and the Keep box stays ticked, whatever the file holds.
  * The file's answers and steps are restored only where nothing is kept (for this tab, as the file holds no Keep tick).
  * Only `clear` (Clear everything) removes the kept record. A record that is damaged for certain is replaced, because the
- * file is how a parent recovers. When the browser won't say what is there, nothing changes (Astra roll-6 J01-2).
+ * file is how a parent recovers, and so are kept answers' steps that are damaged (restorePlan, Astra H07 J01-1). When the browser won't say what is there, nothing changes (Astra roll-6 J01-2).
  */
+/**
+ * First-phone progress stored here that can't be read for certain: too long, not a sealed record, or not valid steps.
+ * A missing record is not damaged.
+ */
+function progressDamaged(schema: MemberSchema): boolean {
+  const raw = window.localStorage.getItem(PROGRESS_KEY);
+  if (raw === null) return false;
+  if (raw.length > MAX_MEMBER_FILE_CHARS) return true;
+  try { return parseStoredProgress(openRecord(raw).saved, schema) === null; } catch { return true; }
+}
+/**
+ * What a restore will do with first-phone answers and steps, the same decision restoreBackup acts on, so the preview and
+ * the message after it say what really happens (Astra H07 J01-2). Kept answers keep their dated steps, unless those
+ * steps are damaged: then the file's steps go in beside the kept answers, as the file is how a parent recovers
+ * (Astra H07 J01-1). "blocked" when the browser won't say what is kept.
+ */
+export function restorePlan(schema: MemberSchema, clear = false): { keepAnswers: boolean; keepProgress: boolean } | "blocked" {
+  const stored = storedAnswers();
+  if (stored.state === "blocked" || (stored.state === "withdrawn" && !clear)) return "blocked";
+  const keepAnswers = !clear && stored.state === "kept";
+  return { keepAnswers, keepProgress: keepAnswers && !progressDamaged(schema) };
+}
 export function restoreBackup(backup: MemberBackup, schema: MemberSchema, { clear = false, expected }: { clear?: boolean; expected?: string } = {}): void {
   const parsed = parseBackup(backup, schema);
   if (!parsed) throw new Error("Invalid backup");
@@ -138,13 +160,19 @@ export function restoreBackup(backup: MemberBackup, schema: MemberSchema, { clea
   // When the browser won't say what first-phone answers are kept, nothing changes (Astra roll-6 J01-2).
   const stored = storedAnswers();
   // Nor when a removal couldn't be confirmed: what is there may be another tab's healthy answers (Q18 J01-2).
-  if (stored.state === "blocked" || (stored.state === "withdrawn" && !clear)) throw new Error("Could not read saved choices");
-  const keep = !clear && stored.state === "kept";
+  const plan = restorePlan(schema, clear);
+  if (plan === "blocked" || stored.state === "blocked") throw new Error("Could not read saved choices");
+  const { keepAnswers: keep, keepProgress } = plan;
+  // Kept answers with damaged steps: the file's steps go in beside them, but only if the two read together as a valid
+  // household download, so the next save works; checked before anything is written (Astra H07 J01-1).
+  if (keep && !keepProgress && !parseBackup({ version: parsed.version, member: parsed.member, choices: answersToBackUp(), progress: parsed.progress }, schema)) {
+    throw new Error("Invalid backup");
+  }
   replaceEntries([
     ...memberEntries(parsed.member),
     // While answers can't be kept, an earlier record is never shown, so only Clear everything removes it.
     ...(clear || (KEEP_ANSWERS && !keep) ? [[STORAGE_KEY, null] as const] : []),
-    ...(keep ? [] : [[PROGRESS_KEY, clear ? null : sealRecord(parsed.progress)] as const]),
+    ...(keepProgress ? [] : [[PROGRESS_KEY, clear ? null : sealRecord(parsed.progress)] as const]),
   ], clear || stored.state === "none" ? [] : [[STORAGE_KEY, stored.raw]]);
   // The saved record is already as it should be, so this only sets what this tab shows.
   restoreTemporaryAnswers(keep ? null : parsed.choices);

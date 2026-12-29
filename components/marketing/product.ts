@@ -55,7 +55,7 @@ export const PILLARS: Record<Pillar, { n: string; title: string; promise: string
   setup: {
     n: "02",
     title: "Set up right and live well",
-    promise: "Guided set-up for the people, devices, apps and AI tools you add, and reminders to check them again.",
+    promise: "Guided set-up for supported devices, apps and AI tools in your household, and reminders to check them again.",
   },
   grow: {
     n: "03",

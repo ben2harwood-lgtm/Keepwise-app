@@ -88,7 +88,7 @@ describe("J01-4: clearing the browser check", () => {
   });
   it("drops a check that a clear in another tab overtook, and shows a failed clear", () => {
     const source = read("features/browser-check/ui/index.tsx");
-    expect(source).toContain("withStoreLock(() => run === active.current ? saveRun(saved) : null)");
+    expect(source).toContain("withStoreLock(() => run === active.current && !clearedSince(before) ? saveRun(saved) : null)");
     expect(source).toMatch(/event\.newValue === null\) \{\n\s+active\.current \+= 1;/);
     expect(source).toContain("{clearFailed && <p role=\"alert\">{CLEAR_FAILED}</p>}");
   });
@@ -130,5 +130,33 @@ describe("J01-7: clearing the planner clears unsaved costs", () => {
     const source = read("features/compatibility-planner/ui/planner.tsx");
     expect(source).toContain("if (saved) setClears((count) => count + 1);");
     expect(source).toContain("<CostForm key={clears}");
+  });
+});
+
+describe("Astra roll-113 Q06 J01-1 and J01-2 (browser check)", () => {
+  it("J01-1: a run started before Clear everything in another tab isn't saved, even when the clear sent no storage event", async () => {
+    const { clearedSince, storeNow } = await import("../../features/browser-check/ui");
+    const storage = new FakeStorage();
+    withWindow(storage);
+    // Router ticks saved, no results yet: the clear removes nothing new from the history key.
+    storage.setItem(ROUTER_KEY, JSON.stringify({ a: "2026-12-29T10:00:00.000Z" }));
+    const before = storeNow();
+    expect(clearedSince(before)).toBe(false);
+    expect(clearStore()).toBe(true);
+    expect(clearedSince(before)).toBe(true);
+    const source = read("features/browser-check/ui/index.tsx");
+    expect(source).toContain("run === active.current && !clearedSince(before) ? saveRun(saved) : null");
+  });
+  it("a save or tick since the run began is not taken for a clear", async () => {
+    const { clearedSince, storeNow } = await import("../../features/browser-check/ui");
+    const storage = new FakeStorage();
+    withWindow(storage);
+    const before = storeNow();
+    storage.setItem(HISTORY_KEY, "[]");
+    expect(clearedSince(before)).toBe(false);
+  });
+  it("J01-2: a clear that fails never sends the parent to the whole site's data, which holds the household plan", () => {
+    expect(CLEAR_FAILED).not.toMatch(/site’s data|site data/);
+    expect(CLEAR_FAILED).toContain("Press Clear everything this check saved to try again.");
   });
 });
