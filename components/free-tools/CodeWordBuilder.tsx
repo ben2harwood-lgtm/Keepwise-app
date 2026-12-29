@@ -63,11 +63,12 @@ export { CALLBACK_RULE };
 export const halfFilled = (p: Person) => !p.name.trim() !== !p.number.trim();
 
 /**
- * The areas where some numbers have only nine digits after the zero: Bolton (01204), Blackburn (01254) and the others, and 016977. Anywhere
- * else a digit is missing (Astra roll-106 Q11 J01-5). From Google's libphonenumber metadata for the UK, read 29 December 2026, which
- * follows Ofcom's numbering data. By area, not by block, so that a real number is never refused.
+ * The numbers that have only nine digits after the zero: 016977, and the listed blocks in Bolton (01204), Blackburn (01254) and a few other
+ * areas. Anywhere else a digit is missing, also where the start looks the same: 017683 2345 is an Appleby number cut short, not a Penrith one
+ * (Astra roll-106 Q11 J01-5, roll-113 Q03 J01-1). From Google's libphonenumber metadata for the UK (GB, fixedLine), read 29 December 2026,
+ * which follows Ofcom's numbering data. No new number is this short.
  */
-const SHORT_AREA = /^(?:16977\d{4}|1(?:2(?:0[48]|54|76|9[78])|3(?:6[34]|8[46])|4(?:04|20|6[01]|8[08])|5(?:2[47]|6[26])|6(?:06|29|35|47|59|95)|7(?:26|44|50|68)|8(?:27|37|84)|9(?:0[05]|35|4[69]|63|95))\d{5})$/;
+const SHORT_AREA = /^(?:16977\d{4}|1(?:2(?:0(?:46[1-4]|87[2-9])|545[1-79]|76(?:2\d|3[1-8]|6[1-6])|9(?:7(?:2[0-4]|3[2-5])|8(?:2[2-8]|7[0-47-9]|8[3-5])))|3(?:6(?:38[2-5]|47[23])|8(?:47[04-9]|64[0157-9]))|4(?:044[1-7]|20(?:2[23]|8\d)|6(?:0(?:30|5[2-57]|6[1-8]|7[2-8])|140)|8(?:052|87[1-3]))|5(?:2(?:4(?:3[2-79]|6\d)|76\d)|6(?:26[06-9]|686))|6(?:06(?:4\d|7[4-79])|295[5-7]|35[34]\d|47(?:24|61)|59(?:5[08]|6[67]|74)|9(?:55[0-4]|77[23]))|7(?:26(?:6[13-9]|7[0-7])|(?:442|688)\d|50(?:2[0-3]|[3-68]2|76))|8(?:27[56]\d|37(?:5[2-5]|8[239])|843[2-58])|9(?:0(?:0(?:6[1-8]|85)|52\d)|3583|4(?:66[1-8]|9(?:2[01]|81))|63(?:23|3[1-4])|9561))\d{3})$/;
 
 /**
  * A complete UK number's national digits, without the domestic zero ("7700900123"), or null (Astra R41 J01-13, Q18

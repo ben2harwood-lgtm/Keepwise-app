@@ -298,7 +298,6 @@ function AccountPrivacy({ checked, running, membership, course, email }: { check
           <p>{claimSignedOff("CLM-400-175") ? "We use your email address for sign-in codes, membership and gift purchase confirmations, cancellation records, refund notices, renewal reminders, notices about failed payments and notices about your cancellation rights."
             : "We use your email address for sign-in codes, subscription confirmations, renewal reminders and notices about your cancellation rights."} We send no marketing emails.</p>
           {applePays() && <Added line="appleEmails" />}
-          {claimSignedOff("CLM-400-353") && <Added line="deletedEmail" />}
           <p>We record your current choices and when you opted in. We send optional emails only with your consent. You can choose quarterly check-in reminders when available. Weekly scam radar sign-up is closed. To stop either email, use its unsubscribe link or your email settings.</p>
           <p>For membership notices, we record the message reference and any reports of sending, delivery or failure. We use these to retry failed notices and calculate cancellation and refund deadlines. Deleting your account removes your email choices and linked delivery history. The date we gave you cancellation information can stay on the payment record.</p>
         </> : <>
@@ -306,6 +305,8 @@ function AccountPrivacy({ checked, running, membership, course, email }: { check
           {/* Free accounts and invited families can't have them yet: kwn_due_optin() sends only to paid members (lib/notices/choices.ts). */}
           <p>{CHECKINS_FOR_FREE_ACCOUNTS ? "If you ask for quarterly reminders, we record your choice and when you opted in. We keep message references, sending attempts and delivery or failure reports so we can send reminders reliably. You can stop them in Email settings or through the link in each reminder." : "Quarterly email reminders are not available yet."}</p>
         </>}
+        {/* The timer deletes free accounts too (roll-113 H05 J01-3). */}
+        {claimSignedOff("CLM-400-353") && <Added line="deletedEmail" />}
         {foundingDisclosed() && <p>If you join as a Founding Family, we would also like to ask you for feedback, and we will send a service message before your free year ends.</p>}
       </section>
       <section>

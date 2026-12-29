@@ -163238,7 +163238,7 @@
     },
     {
       "id": "CLM-1227-054",
-      "wording": "If you pay us through Stripe, you can choose to end your running membership and permanently delete your account now. You lose any time you have left, and the deletion page tells you about refunds first. After your membership ends, you can return to finish deletion straight away. If you don’t return, our next clean-up deletes your account. Or you can choose to have your account deleted when the time you’ve paid for ends. In other cases, including if you pay through Apple or have a gift or a free year, your access ends when you confirm deletion and you lose any time you have left.",
+      "wording": "If you pay us through Stripe, you can choose to end your running membership and permanently delete your account now. You lose any time you have left, and the deletion page tells you about refunds first. After your membership ends, you can return to finish deletion straight away. If you don’t return, we normally delete your account within a day of Stripe confirming your membership has ended. It can take longer if a payment or refund is still being settled. Or you can choose to have your account deleted when the time you’ve paid for ends. In other cases, including if you pay through Apple or have a gift or a free year, your access ends when you confirm deletion and you lose any time you have left.",
       "sources": [
         "lib/privacy-app-words.ts"
       ],
@@ -163246,7 +163246,7 @@
         "/privacy"
       ],
       "kind": "privacy",
-      "evidence": "app/account/delete/page.tsx, DELETE_NOW (CLM-400-120) and scheduled deletion. Only a running Stripe subscription gets the later date; Apple, gift and free-year members get immediate deletion. Reworded on 29 December 2026 in the outside check's own words (roll-88 Q01). Shown only while automatic deletion runs (app/privacy/page.tsx, Astra roll-107 G027).",
+      "evidence": "app/account/delete/page.tsx, DELETE_NOW (CLM-400-120) and scheduled deletion. Only a running Stripe subscription gets the later date; Apple, gift and free-year members get immediate deletion. Reworded on 29 December 2026 in the outside check's own words (roll-88 Q01). Shown only while automatic deletion runs (app/privacy/page.tsx, Astra roll-107 G027). The words on when it goes are the deletion page's own (DELETE_NOW.after), as Astra roll-114 I015 asked.",
       "scope": "Privacy notice, hidden until approved (lib/privacy-app-words.ts). From the outside check roll-46 Q06. Renumber to the real pull request.",
       "owner": "Project review",
       "status": "pending-ben",
@@ -163403,7 +163403,7 @@
     },
     {
       "id": "CLM-1227-065",
-      "wording": "If a purchase in our iPhone app needs another step before it can finish, such as approval from someone in your Apple family group, the phone keeps a note of the membership you chose, when you asked and two codes that stand for your account. The note holds no name or email address. We use it to avoid offering you the same purchase again while you wait. It counts for 24 hours. The app deletes the note when it receives the matching purchase or when it next checks after 24 hours. If Apple sends a purchase for that membership without an account code, the app clears all waiting notes for that membership on this phone. Signing out doesn’t delete it.",
+      "wording": "If a purchase in our iPhone app needs another step before it can finish, such as approval from someone in your Apple family group, the phone keeps a note of the membership you chose, when you asked and two codes that stand for your account. The note holds no name or email address. We use it to avoid offering you the same purchase again while you wait. It counts for 24 hours. The app deletes the note when it receives the matching purchase or when it next checks after 24 hours. If Apple sends a purchase without an account code, the waiting notes stay until a matching purchase arrives or the app next checks after 24 hours. Signing out doesn’t delete it.",
       "sources": [
         "lib/privacy-app-words.ts"
       ],
@@ -163411,7 +163411,7 @@
         "/privacy"
       ],
       "kind": "privacy",
-      "evidence": "mobile/ios/App/App/AppleStore.swift (AskToBuyMarks): product, account token, account mark and date in the app's own settings on the phone; dropped after 24 hours the next time the list is read, or when a transaction for it arrives; not cleared at sign-out. Reworded on 29 December 2026 in the outside check's own words (roll-88 Q01).",
+      "evidence": "mobile/ios/App/App/AppleStore.swift (AskToBuyMarks): product, account token, account mark and date in the app's own settings on the phone; dropped after 24 hours the next time the list is read, or when a transaction naming the same account arrives. One that names no account clears nothing (clear(_:token:), roll-114 I015); not cleared at sign-out. Reworded on 29 December 2026 in the outside check's own words (roll-88 Q01).",
       "scope": "Privacy notice, hidden until approved (lib/privacy-app-words.ts), and shown only while memberships can be bought through Apple. Renumber to the real pull request.",
       "owner": "Project review",
       "status": "pending-ben",
@@ -168202,7 +168202,7 @@
     },
     {
       "id": "CLM-1227-073",
-      "wording": "FRM Systems Ltd runs KeepWise. When you open this page, Cloudflare, which runs our website for us, receives your internet address, the page you asked for, the time and some details of your browser. We use them to show you the page and to stop attacks, which is our legitimate interest. We can see some of these records for up to 31 days. Cloudflare may keep its own for longer and may use computers outside the UK. To ask for your information, object or complain, email hello@keepwise.uk. You can also complain to the Information Commissioner’s Office at ico.org.uk.",
+      "wording": "FRM Systems Ltd runs KeepWise and is responsible for your information. When you open this page, Cloudflare, which runs our website for us, receives your internet address, the page you asked for, the time and some details of your browser. It can work out from your internet address which country you are probably in. We use these to show you the page and to stop attacks. Our legal basis is our legitimate interest in running the site and keeping it secure. We can see some of these records for up to 31 days. Cloudflare may keep its own for longer and may handle them outside the UK. Its standard agreement covers transfers from the UK. For the United States it relies on the UK Extension to the EU-US Data Privacy Framework. Where UK adequacy rules don’t cover a transfer, it uses approved contract terms with the UK Addendum. If you email us, Zoho, which runs our inbox for us, handles your message and may do so outside the UK. We remove ordinary messages within 12 months of the last one. You can ask for a copy of the protections used. You can ask to see, correct or delete what we hold about you, ask us to restrict how we use it, or object to how we use it. To do any of this or to complain, email hello@keepwise.uk. You can also complain to the Information Commissioner’s Office at ico.org.uk.",
       "sources": [
         "lib/holding-privacy.ts"
       ],
@@ -168549,7 +168549,7 @@
     },
     {
       "id": "CLM-1227-074",
-      "wording": "If you ask us to delete your account on a later date, or we delete it after your cover ends, we email you once to say it’s done.",
+      "wording": "If you ask us to delete your account on a later date, or our clean-up deletes it under the time limits below, we try to send you one confirmation email. We don’t send it if our email provider has blocked messages to your address.",
       "sources": [
         "lib/privacy-app-words.ts"
       ],
@@ -168557,8 +168557,8 @@
         "/privacy"
       ],
       "kind": "privacy",
-      "evidence": "lib/billing/retention.ts (one email to each account the timer deletes, only once CLM-400-353 is approved) and supabase/migrations/kws_r106_fixes.sql part 4. The address is read from the sign-in account just before it goes, never kept for this.",
-      "scope": "The privacy notice, under Emails we send, while buying is open.",
+      "evidence": "lib/billing/retention.ts: tellDeleted tries twice, only once CLM-400-353 is approved, and an address on our email provider's own list is never written to (Astra roll-114 I015). It covers every account the timer deletes, free ones too. The address is read from the sign-in account just before it goes, never kept for this.",
+      "scope": "The privacy notice, under Emails we send.",
       "owner": "KW-PRIVACY-OPENING",
       "status": "pending-ben",
       "withdrawWhen": "That email is dropped or sent at other times."

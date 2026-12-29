@@ -37,7 +37,7 @@ export const NOTICE_ADDITIONS = {
   },
   appleWaiting: {
     id: "CLM-1227-065",
-    lines: ["If a purchase in our iPhone app needs another step before it can finish, such as approval from someone in your Apple family group, the phone keeps a note of the membership you chose, when you asked and two codes that stand for your account. The note holds no name or email address. We use it to avoid offering you the same purchase again while you wait. It counts for 24 hours. The app deletes the note when it receives the matching purchase or when it next checks after 24 hours. If Apple sends a purchase for that membership without an account code, the app clears all waiting notes for that membership on this phone. Signing out doesn’t delete it."],
+    lines: ["If a purchase in our iPhone app needs another step before it can finish, such as approval from someone in your Apple family group, the phone keeps a note of the membership you chose, when you asked and two codes that stand for your account. The note holds no name or email address. We use it to avoid offering you the same purchase again while you wait. It counts for 24 hours. The app deletes the note when it receives the matching purchase or when it next checks after 24 hours. If Apple sends a purchase without an account code, the waiting notes stay until a matching purchase arrives or the app next checks after 24 hours. Signing out doesn’t delete it."],
   },
   appleHandles: {
     id: "CLM-1227-048",
@@ -65,7 +65,7 @@ export const NOTICE_ADDITIONS = {
   },
   deleteNow: {
     id: "CLM-1227-054",
-    lines: ["If you pay us through Stripe, you can choose to end your running membership and permanently delete your account now. You lose any time you have left, and the deletion page tells you about refunds first. After your membership ends, you can return to finish deletion straight away. If you don’t return, our next clean-up deletes your account. Or you can choose to have your account deleted when the time you’ve paid for ends. In other cases, including if you pay through Apple or have a gift or a free year, your access ends when you confirm deletion and you lose any time you have left."],
+    lines: ["If you pay us through Stripe, you can choose to end your running membership and permanently delete your account now. You lose any time you have left, and the deletion page tells you about refunds first. After your membership ends, you can return to finish deletion straight away. If you don’t return, we normally delete your account within a day of Stripe confirming your membership has ended. It can take longer if a payment or refund is still being settled. Or you can choose to have your account deleted when the time you’ve paid for ends. In other cases, including if you pay through Apple or have a gift or a free year, your access ends when you confirm deletion and you lose any time you have left."],
   },
   deleteApple: {
     id: "CLM-1227-055",
@@ -140,7 +140,7 @@ export const NOTICE_ADDITIONS = {
   /** Sent only once its own words, CLM-400-353, are approved (lib/billing/retention.ts). */
   deletedEmail: {
     id: "CLM-1227-074",
-    lines: ["If you ask us to delete your account on a later date, or we delete it after your cover ends, we email you once to say it’s done."],
+    lines: ["If you ask us to delete your account on a later date, or our clean-up deletes it under the time limits below, we try to send you one confirmation email. We don’t send it if our email provider has blocked messages to your address."],
   },
 } as const;
 
