@@ -10,7 +10,7 @@ import { ASKS, WORRIES, childCardShown, standingHelp } from "../../lib/household
 import { actionName, allActions, buildPlan, twoStepSources } from "../../lib/household/plan";
 import {
   MARKS_SLICE, MAX_CHECK_INS, MAX_MAP_CHARS, SLICE, addPerson, joinHousehold, markDone, readHouseholdMap, readHouseholdMarks, removePerson,
-  setFamilyTime, splitHousehold, startMap, tagEveryone, updatePerson, type HouseholdMap,
+  replacePhone, setFamilyTime, setLater, splitHousehold, startMap, tagEveryone, updatePerson, type HouseholdMap,
 } from "../../lib/household/state";
 import { storeHousehold } from "../../lib/household/store";
 import { mergeHousehold } from "../../lib/sync/merge";
@@ -119,6 +119,43 @@ describe("sign-in health and device status", () => {
     expect(page).toContain("iPhone · Marked done on 11 Dec · Review 10 Apr");
     expect(page).toContain("Nintendo Switch · No check recorded");
     expect(page).not.toContain("settings checked");
+  });
+
+  it("counts every device in an unchecked console group, even though its action has one status row", () => {
+    const map = updatePerson(family(), "p3", { devices: ["iphone", "android-phone", "switch", "xbox"] });
+    const dashboard = (m: HouseholdMap, today = day) => text(renderToStaticMarkup(<Glance map={m} viewer={null} today={today} />));
+    expect(dashboard(map)).toContain("4 people · 4 devices · 4 to check");
+    expect(deviceStatuses(buildPlan(map, day), map.people[2])).toHaveLength(2);
+    const checked = save(markDone(map, "console:p3", 1, day));
+    expect(dashboard(checked)).toContain("4 people · 4 devices · 2 to check");
+    expect(dashboard(checked, "2027-06-11")).toContain("4 people · 4 devices · 4 to check");
+    const deferred = setLater(map, "console:p3", "2026-12-19");
+    expect(dashboard(deferred)).toContain("4 people · 4 devices · 2 to check");
+  });
+
+  it("shows a replacement iPhone as due on return, keeps the other child's check and only clears the due count on a new mark", () => {
+    const tomorrow = "2026-12-12";
+    let map = addPerson(family(), "child", day, "13-14");
+    map = updatePerson(updatePerson(map, "p3", { devices: ["iphone"] }), "p5", { devices: ["android-phone"] });
+    map = save(markDone(markDone(map, "phone:p3", 1, day), "phone:p5", 1, day));
+    const dashboard = (m: HouseholdMap, today: string) => text(renderToStaticMarkup(<Glance map={m} viewer={null} today={today} />));
+    const before = dashboard(map, day);
+    expect(before).toContain("5 people · 2 devices · 0 to check");
+    expect(before).toContain("iPhone · Marked done on 11 Dec");
+    expect(before).toContain("Android phone · Marked done on 11 Dec");
+    const replaced = save(replacePhone(map, "p3", "iphone", tomorrow));
+    const plan = buildPlan(replaced, tomorrow);
+    expect(plan.actions.find(a => a.key === "phone:p3")).toMatchObject({ status: "updated", doneOn: day, swapped: tomorrow });
+    expect(plan.actions.find(a => a.key === "phone:p5")).toMatchObject({ status: "done", doneOn: day });
+    const returned = dashboard(replaced, tomorrow);
+    expect(returned).toContain("5 people · 2 devices · 1 to check");
+    expect(returned).toContain("iPhone · time to look again");
+    expect(returned).not.toContain("iPhone · Marked done on");
+    expect(returned).toContain("Android phone · Marked done on 11 Dec");
+    const rechecked = dashboard(save(markDone(replaced, "phone:p3", 1, tomorrow)), tomorrow);
+    expect(rechecked).toContain("5 people · 2 devices · 0 to check");
+    expect(rechecked).toContain("iPhone · Marked done on 12 Dec");
+    expect(rechecked).toContain("Android phone · Marked done on 11 Dec");
   });
 
   it("labels the console group once and identifies uncovered devices", () => {

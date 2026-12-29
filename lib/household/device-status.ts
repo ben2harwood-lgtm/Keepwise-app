@@ -46,6 +46,16 @@ export function uncoveredDevices(plan: Plan, person: Person) {
   });
 }
 
+/** Count physical devices needing attention, not display rows. The console group is a single
+ * row/check but represents each of its consoles; uncovered secondary phones/tablets still count. */
+export function devicesNeedingCheck(plan: Plan, person: Person): number {
+  const consoles = person.devices.filter(d => CONSOLES.includes(d)).length;
+  return uncoveredDevices(plan, person).length + deviceStatuses(plan, person).reduce((count, status) => {
+    if (status.state !== "due" && status.state !== "not-checked") return count;
+    return count + (CONSOLES.includes(status.device) ? consoles : 1);
+  }, 0);
+}
+
 export const DEVICE_STATE_WORDS: Record<DeviceState, string> = {
   checked: "Marked done on",
   due: "time to look again",

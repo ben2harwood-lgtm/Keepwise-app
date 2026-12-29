@@ -7,7 +7,7 @@ import type { MemberSchema } from "../../lib/member/types";
 import { AGE_BAND_LABELS, DEVICES, SPEND_RULES } from "../../lib/household/catalogue";
 import { allActions, bandsToConfirm, buildPlan, checkInState, nextReview, yearlyCheckIn, type Pillar } from "../../lib/household/plan";
 import { modeLabel, modeOf, nightOf } from "../../lib/household/routine";
-import { DEVICE_STATE_WORDS, deviceStatuses, uncoveredDevices } from "../../lib/household/device-status";
+import { DEVICE_STATE_WORDS, deviceStatuses, devicesNeedingCheck, uncoveredDevices } from "../../lib/household/device-status";
 import { personLabel, personPhrase, type HouseholdMap, type PersonId } from "../../lib/household/state";
 import { approved } from "../../lib/household/copy";
 import { YEARLY } from "../../lib/household/yearly-copy";
@@ -104,8 +104,7 @@ export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_
     return person ? personLabel(map, person, viewer) : null;
   };
   const devices = map.people.reduce((n, p) => n + p.devices.length, 0);
-  const toCheck = map.people.reduce((n, p) => n + uncoveredDevices(plan, p).length +
-    deviceStatuses(plan, p).filter(d => d.state === "due" || d.state === "not-checked").length, 0);
+  const toCheck = map.people.reduce((n, p) => n + devicesNeedingCheck(plan, p), 0);
   const tiles = TILES.filter(t => servedPath(t.href) && (!("group" in t) || approved(t.group))).slice(0, 3);
   // Wave 3 school link: each child's spending rule on their tile, and the way into the school and spending cards.
   const rules = approved("w3-school");
