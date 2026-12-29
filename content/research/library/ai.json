@@ -5899,7 +5899,7 @@
       "authors": "Appel M, Prietzel F",
       "venue": "Journal of Computer-Mediated Communication",
       "caveats": [
-        "Adults.",
+        "Participants aged 16 to 71.",
         "Deepfake quality has improved since."
       ],
       "verified": {
@@ -5927,7 +5927,7 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "Three preregistered experiments with adults."
+          "certaintyWhy": "Three preregistered studies with participants aged 16 to 71."
         }
       ],
       "doi": "10.1093/jcmc/zmac008"
