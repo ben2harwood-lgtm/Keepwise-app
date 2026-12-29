@@ -67210,7 +67210,7 @@
         "If your email provider permanently rejects a message or reports a spam complaint, … can keep your address and the reason on a separate list.",
         "We use your email choices to send reminders you ask for.",
         "Founding Family feedback requests are an exception to the opt-in emails described above. We may send them because we have a legitimate interest in improving KeepWise. You can decline or stop them at any time without losing your free year. We send a separate message before your free year ends as part of our agreement with you.",
-        "We have a legitimate interest in delivering emails reliably and avoiding duplicate or unwanted messages. We use delivery records to check this. If your email provider permanently rejects a message or reports a spam complaint, Resend can keep your address and the reason on a separate list. This stops further emails, including sign-in codes. The entry can remain after the delivery logs expire. You can ask us to remove it, for example so that our emails reach you again. When your account is deleted, we try to remove it too. It can stay if that doesn’t work, or if you asked us by email and removing it might not be safe for you. You can still ask us to take it off later. If you need help receiving a code, email hello@keepwise.uk from an address only you can open."
+        "We have a legitimate interest in delivering emails reliably and avoiding duplicate or unwanted messages. We use delivery records to check this. If your email provider permanently rejects a message or reports a spam complaint, Resend can keep your address and the reason on a separate list. This stops further emails, including sign-in codes. The entry can remain after the delivery logs expire. You can ask us to remove it, for example so that our emails reach you again. When your account is deleted, we try to remove it too. It can stay if that doesn’t work, or if you asked us by email and removing it could put you at risk. You can still ask us to take it off later. If you need help receiving a code, email hello@keepwise.uk from an address only you can open."
       ],
       "sources": [
         "app/privacy/page.tsx"
@@ -68243,6 +68243,7 @@
       "id": "CLM-8849",
       "wording": "When a call, voice note or message asks for money or details, end it.",
       "lines": [
+        "Hang up and call back on a number you already have",
         "Then contact the person or organisation using a number you know is real."
       ],
       "sources": ["content/evidence/call-back-on-a-number-you-know.json"],

@@ -329,17 +329,11 @@ describe.skipIf(!existsSync(chrome))("one browser's saved choices in two tabs", 
     const one = await open("/start");
     await toLast(one);
     await context.setOffline(true);
-    // The moment this tab lets go of the lock, another one saves.
-    const saves = other.evaluate(([lock, key, value]) => new Promise<void>((done) => {
-      const wait = setInterval(() => {
-        if (!localStorage.getItem(key!)!.includes('"id"')) return;
-        clearInterval(wait);
-        void navigator.locks.request(lock!, () => { localStorage.setItem(key!, value!); done(); });
-      }, 1);
-    }), [PROGRESS_KEY, STORAGE_KEY, serialiseKeptChoices(B)]);
+    // Changed answers never reach the device from here, so another tab's save stands however often this is pressed (roll-106 Q11 J01-1).
+    await put(other, serialiseKeptChoices(B));
     await press(one, "See my plan");
-    await saves;
-    await one.locator(".fp-problem").waitFor();
+    await one.waitForTimeout(200);
+    expect(await stored(other)).toBe(serialiseKeptChoices(B));
     await press(one, "See my plan");
     await one.waitForTimeout(200);
     expect(await stored(other)).toBe(serialiseKeptChoices(B));
