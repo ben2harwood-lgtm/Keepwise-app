@@ -232,6 +232,7 @@ it("with the flag on outside preview (after the hold), the screen opens in the i
   const { serve: gated } = await import("../../middleware");
   const { isLaunchPath } = await import("@/lib/launch");
   vi.stubEnv("KEEPWISE_RELEASE", "r1");
+  vi.stubEnv("KEEPWISE_READY", "1"); // An unchecked build shows nobody but urgent help there (tests/opening-holds.test.ts).
   expect(isLaunchPath("/app/membership")).toBe(false); // Not a page of the website.
   const status = () => gated(new NextRequest("https://keepwise.uk/app/membership", { headers: { "user-agent": IOS, host: "keepwise.uk" } })).status;
   expect(status()).toBe(404); // The site hasn't opened.

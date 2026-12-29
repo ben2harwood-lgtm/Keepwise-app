@@ -135,12 +135,12 @@ export async function noticeDetails() {
 /**
  * The privacy notice's retention periods and transfer safeguards stay provisional, and the notice stays a draft,
  * until every provider check it needs is recorded in lib/privacy-verification.ts (a reviewed PR; there is no setting).
- * Without a scope, every check is needed.
+ * Without a scope, every check is needed. With `published`, one that has only become overdue still counts, for the pages.
  */
-export function privacyChecked(scope?: NoticeScope): boolean {
+export function privacyChecked(scope?: NoticeScope, published = false): boolean {
   // The free site's notice names neither the database nor the email sender.
   const named = scope === "site" || (legal.dataProvider === VERIFIED_DATABASE && legal.emailSender === VERIFIED_EMAIL_SENDER);
-  return named && legal.hostingProvider === VERIFIED_HOST && verificationComplete(PRIVACY_VERIFICATION, scope);
+  return named && legal.hostingProvider === VERIFIED_HOST && verificationComplete(PRIVACY_VERIFICATION, scope, published);
 }
 
 /**
@@ -157,10 +157,13 @@ function setUpAsChecked(scope: NoticeScope | undefined, email: string | null, de
   return host === `${databaseProject}.supabase.co` && senderSettings()?.kind === "resend" && deletionRuns;
 }
 
-/** The notice and the terms leave Draft only together: company details, the ICO line, every provider check and a matching set-up. */
-export function noticesReady(scope: NoticeScope | undefined, email: string | null, icoShown: boolean, deletionRuns = false): boolean {
+/** The notice and the terms leave Draft only together: company details, the ICO line, every provider check and a matching set-up.
+ * The pages pass `published`, so a check that is only overdue never turns a notice in force back into a draft. */
+export function noticesReady(scope: NoticeScope | undefined, email: string | null, icoShown: boolean, deletionRuns = false, published = false): boolean {
   // Accounts come with the household tools, so their part of the notice ("notice", lib/household/approval.mjs) must be approved too.
-  return legalReady() && icoShown && privacyChecked(scope) && setUpAsChecked(scope, email, deletionRuns) && (scope === "site" || groupApproved("notice"));
+  // A missed run, or a database that can't answer, is reported to us (app/api/ops/notices) and never undoes a notice in force.
+  const deletes = deletionRuns || (published && retentionRunning());
+  return legalReady() && icoShown && privacyChecked(scope, published) && setUpAsChecked(scope, email, deletes) && (scope === "site" || groupApproved("notice"));
 }
 
 function companyReady(): boolean {

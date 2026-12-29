@@ -17,6 +17,7 @@ import {
 import { formatDay, type FactSet, type FirstPhonePlan as Plan, type PlanAppLine } from "../lib/first-phone/assemble";
 import { STORAGE_KEY, type AgeBand, type AppId } from "../lib/first-phone/choices";
 import type { Step } from "../lib/first-phone/facts";
+import { selectionKey } from "../lib/household/concern";
 import { EMPTY_PROGRESS, PROGRESS_KEY, progressFor, taskKey, todayLocal, type PhonePlans, type Progress } from "../lib/first-phone/progress";
 import { answersBelong, mapChildNumber, readSavedPlan, readSavedProgress, storedHouseholdMap } from "../lib/member/first-phone";
 import { MEMBER_SLICES_KEY } from "../lib/member/state";
@@ -235,16 +236,20 @@ interface Loaded {
   /** False until an adult has said that the answers are for the child whose ticks are open. */
   belong: boolean;
   onMap: number | null;
+  /** Which household map it was made with. Another map ends a check and the ticked promises (Astra roll-83 Q01 J01-1). */
+  map: string;
   unreadable: "answers" | "ticks" | null;
 }
 
 export function readPack(facts: FactSet<Step>): Loaded {
-  const loaded: Loaded = { plan: null, plans: null, belong: false, onMap: null, unreadable: "answers" };
+  const loaded: Loaded = { plan: null, plans: null, belong: false, onMap: null, map: "", unreadable: "answers" };
   try {
     loaded.plan = readSavedPlan(facts, todayLocal());
     loaded.unreadable = "ticks";
     if (loaded.plan) {
-      loaded.onMap = mapChildNumber(storedHouseholdMap(), loaded.plan.choices.ageBand);
+      const map = storedHouseholdMap();
+      loaded.map = selectionKey(map ?? undefined);
+      loaded.onMap = mapChildNumber(map, loaded.plan.choices.ageBand);
       const { plans } = readSavedProgress(allKeys(facts), loaded.plan.choices.childPhone);
       loaded.belong = answersBelong(plans, loaded.plan.choices);
       loaded.plans = plans;
@@ -308,7 +313,7 @@ export function FirstPhonePack({ facts, signpost }: { facts: FactSet<Step>; sign
   // An unticked pack stays unticked, even if the saved ticks can be read again when it prints.
   const plans = blank ? null : loaded.plans;
   // Everything the pack is made from. A choice or a ticked promise ends when any of it changes, or when it goes.
-  const from = plan && !unreadable || blank ? JSON.stringify([plans?.child ?? null, plan?.choices ?? null]) : "";
+  const from = plan && !unreadable || blank ? JSON.stringify([plans?.child ?? null, plan?.choices ?? null, loaded.map]) : "";
   // Cleared, not hidden: they never come back when the answers do.
   if (agreement.for !== from) setAgreement({ for: from, ticks: {} });
   if (checked !== null && checked !== `${from} ${onMap}`) setChecked(null);

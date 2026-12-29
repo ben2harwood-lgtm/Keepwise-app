@@ -300,7 +300,7 @@ describe("the doors", () => {
     const START = "/api/billing/apple/start"; const LIVE = "https://keepwise.uk";
     const record = (more: object = {}) => apple.signed({ receiptType: "Sandbox", bundleId: APPLE_BUNDLE, applicationVersion: "1", receiptCreationDate: NOW, ...more });
     const review = (release = "r0m") => {
-      for (const [name, value] of Object.entries({ KEEPWISE_PREVIEW: "", KEEPWISE_APPLE_IAP: "", KEEPWISE_RELEASE: release, KEEPWISE_HOLDING: "", APP_URL: LIVE, KEEPWISE_REVIEW_PURCHASE: "1",
+      for (const [name, value] of Object.entries({ KEEPWISE_PREVIEW: "", KEEPWISE_APPLE_IAP: "", KEEPWISE_RELEASE: release, KEEPWISE_HOLDING: "", KEEPWISE_READY: "1", APP_URL: LIVE, KEEPWISE_REVIEW_PURCHASE: "1",
         REVIEWER_NONE_EMAIL: reviewer.email, REVIEWER_NONE_CODE: "0123456789", REVIEWER_SIGN_IN: "1",
         REVIEWER_ACTIVE_EMAIL: active.email, REVIEWER_ACTIVE_CODE: "1234567890" })) vi.stubEnv(name, value);
     };

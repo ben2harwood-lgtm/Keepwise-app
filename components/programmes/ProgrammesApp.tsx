@@ -66,9 +66,11 @@ export function ProgrammesApp({ baseSchema, syncOn = false }: { baseSchema: Memb
     else if (/^#person=/.test(window.location.hash)) setAim({ person: "older", on });
     setAimTaken(true);
   }, [memberReady, loaded, aimTaken]); // eslint-disable-line react-hooks/exhaustive-deps
-  // An older address opened while this page is already open changes only the fragment.
+  // An older address opened while this page is already open changes only the fragment. Each one starts the cards afresh, so
+  // nobody chosen for one link stays chosen for the next (Astra roll-83 Q01 J01-2).
+  const [olderLinks, setOlderLinks] = useState(0);
   useEffect(() => {
-    const older = () => { if (/^#person=/.test(window.location.hash)) setAim({ person: "older", on }); };
+    const older = () => { if (/^#person=/.test(window.location.hash)) { setAim({ person: "older", on }); setOlderLinks((n) => n + 1); } };
     window.addEventListener("hashchange", older);
     return () => window.removeEventListener("hashchange", older);
   }, [on]);
@@ -130,7 +132,7 @@ export function ProgrammesApp({ baseSchema, syncOn = false }: { baseSchema: Memb
 
     <section aria-labelledby="start-one">
       <h2 id="start-one" className={styles.h2}>{focus ? `Start a programme for ${personPhrase(map, focus, viewer)}` : "Start a programme"}</h2>
-      <ul className={styles.grid}>{PROGRAMME_IDS.map((id) => <li key={`${id}/${on}`}>
+      <ul className={styles.grid}>{PROGRAMME_IDS.map((id) => <li key={`${id}/${on}/${olderLinks}`}>
         <StartCard map={map} viewer={viewer} id={id} runs={running} preselect={link}
           replaces={(who, pick) => wouldReplace(programmes, id, who, pick, today)} onStart={(who, pick, replace) => {
             const full = runs.length >= MAX_RUNS && !runs.some((run) => run.p === id && run.who === who && run.on === today);

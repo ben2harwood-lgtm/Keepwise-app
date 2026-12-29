@@ -2,11 +2,12 @@
 
 **Draft until Ben adopts it.** These are the working steps behind the [privacy notice](../../app/privacy/page.tsx). The notice makes
 promises, and each one needs a person and a date. Ben is responsible for all of it. While Ben is away for more than three days, a named
-stand-in reads the inbox or the site says replies will be slower. Keep every record below in a private place, never in this repository.
+stand-in reads the inbox or the site says replies will be slower. That choice is for ordinary messages only. **There must always be a briefed person
+who can decide about a leak when Ben can't be reached,** because the time to tell the ICO doesn't wait. Without one, KeepWise doesn't open. Keep every record below in a private place, never in this repository.
 
 ## Every month: clear the inbox
 
-1. Search the inbox, sent messages and every folder for conversations whose last message is more than 12 months old. **Leave out every
+1. Search the inbox, sent messages and every folder for conversations whose last message **will be 12 months old before the next clear-out**, so none is ever kept past 12 months. **Leave out every
    safeguarding record, however old.** They have their own review, under "Someone may be in danger", on the same day.
 2. Of the rest, keep only what an open complaint or legal claim needs. Write down why, and the date to look again. If a message turns out to be about
    someone's safety, stop, move it to the safeguarding folder and review it there instead.
@@ -81,7 +82,7 @@ A parent may name a child or a relative in an email. The website's tools don't s
 1. If anyone could be in danger because of it, act on that first: call 999, or follow "Someone may be in danger". Someone abusive may have seen what a
    child told us. Don't wait for Ben, and don't let anything below hold it up.
 2. Tell Ben at once and write down what happened and when we found out. Stop it spreading.
-3. Ben decides whether it could harm anyone. **If Ben can't be reached within two hours, the briefed stand-in decides and acts**, including telling the ICO
+3. Ben decides whether it could harm anyone. **If Ben can't be reached within two hours, the briefed stand-in decides and acts** (there is always one, see the top of this page), including telling the ICO
    and the people affected, and tells Ben afterwards. Unless a risk to people is unlikely, tell the ICO without undue delay, and within 72 hours of finding out.
    The 72 hours don't stop for Ben, a weekend or a holiday. If we don't know everything yet, report what we know and send the rest later.
 4. If the risk to people is high, tell them without undue delay too, but check first that it is safe to contact them.
@@ -98,11 +99,12 @@ The guides are free to read without an account. Don't ask for proof of age. If a
 | --- | --- | --- |
 | Internet address, page and time | Legitimate interests | No page can be sent without them. Nothing is used for adverts or profiles. Pages can hint at a worry, so we keep no request logs of our own and nobody studies who reads what |
 | Counting repeated requests | Legitimate interests | Stops attacks. Held in working memory only, for signing in and other actions, not for reading guides |
-| Messages to us | Legitimate interests. Legal duty for complaints and rights | People expect an answer. We ask them to leave out children's details, and clear messages within 12 months |
+| Messages to us | Legitimate interests. Legal duty for complaints and rights | People expect an answer. We ask them to leave out children's details, and clear each message before it is 12 months old |
 | Account, sign-in codes and a free year | The agreement with the adult | Nothing works without an email address. Children have no accounts |
 | Email delivery records | Legitimate interests | Shows whether an email arrived. Kept with the account and deleted with it |
 | Inviting Founding Families to give feedback, and using their replies | Legitimate interests, for improving KeepWise. It isn't marketing, so those emails never sell anything | We need to hear what doesn't work, and asking is the only way. At most three short emails, only to adults who joined. They can say no at the start or later, and keep the free year |
-| Resend's list of addresses it can't send to | Legitimate interests, for reliable email | It stops emails to an address that refused them. We remove the entry when the person asks us to start again, after checking who is asking, and whenever an account is deleted: by the member, by email or automatically. The deletion looks up that one address first, keeps only Resend's id for the entry, and removes the entry by that id. If that fails, the clean-up tries again every six hours and reports a fault. Never compare the whole list with our accounts: someone may have joined again with the same address, and the list covers every site that shares the Resend team. KeepWise uses a Resend team of its own. Not covered yet: someone who asked for a code and never signed in. Their sign-in record goes within 30 days without a look at Resend's list, because there can be too many to ask about one at a time |
+| Resend's list of addresses it can't send to | Legitimate interests, for reliable email | It stops emails to an address that refused them. We remove the entry when the person asks us to start again, after checking who is asking, and whenever an account is deleted: by the member, by email or automatically. The deletion looks up that one address first, keeps only Resend's id for the entry, and removes the entry by that id. If that fails, the clean-up tries again every six hours and reports a fault. Never compare the whole list with our accounts: someone may have joined again with the same address, and the list covers every site that shares the Resend team. KeepWise uses a Resend team of its own. Not covered yet: someone who asked for a code and never signed in. Their sign-in record goes within 30 days without a look at Resend's list, because there can be too many to ask about one at a time. An entry is there only if an email to them failed for good or was reported as spam. It holds the address and why, nothing else, and goes when they ask. We keep it because without it we would go on sending codes to an address that refused them |
+| A plan shared between adults, and who shares it | The agreement, for the adult whose membership it is. Legitimate interests for the other adults and for the children in the plan | Adults who look after the same child need the same rules. We hold only a locked copy that we can't read. The weighing for a child, and why every approved adult sees and can approve, is in section 4 of the [children's privacy assessment](CHILDRENS_PRIVACY_ASSESSMENT.md) |
 | Safeguarding records | Legal duty, the recognised legitimate interest in safeguarding, or vital interests | See "Someone may be in danger". These are never part of the ordinary 12-month clear-out. In their own monthly review, look at every one. Keep it only while there is a continuing risk, follow-up still to do, an investigation or legal claim, or a legal duty. Otherwise delete it, and write down that you did and why |
 | Quotes | Permission | Asked for each quote, with the words, the place and how long |
 | Purchases, refunds and gifts | The agreement with the adult, then legal duty for tax records | Card details go only to Stripe. We keep payment records for six years after the financial year, and nothing about a child |

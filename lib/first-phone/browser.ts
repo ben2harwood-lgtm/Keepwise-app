@@ -200,10 +200,13 @@ export function childrenFor(choices: FirstPhoneChoices): number[] {
  * now say so. "here" when the kept record couldn't be changed, or store is off: only this tab remembers, until it is
  * reloaded. Call it in the writers' turn (lock.ts) to change the kept record.
  * False, with nothing changed, when the answers here are no longer these ones: another tab has kept others.
+ * `seen` is the kept record the page began from. Another record with the same answers may be another child's, so nobody is
+ * named on it (Astra roll-72 Q02 J01-2).
  */
-export function answersAreFor(child: number, choices: FirstPhoneChoices, store = true): "saved" | "here" | false {
+export function answersAreFor(child: number, choices: FirstPhoneChoices, store = true, seen?: string | null): "saved" | "here" | false {
   const now = answersNow();
   if (!sameChoices(now.choices, choices)) return false;
+  if (seen !== undefined && !temporary && (contents(seen)?.made ?? null) !== (contents(now.started)?.made ?? null)) return false;
   const children = [...new Set([...now.children, child])];
   if (temporary) { temporaryFor = children; return "saved"; }
   const kept = contents(now.record);
@@ -227,6 +230,9 @@ function write(choices: FirstPhoneChoices, children: readonly number[], made: st
   lastKept = { raw: record, made };
   return record;
 }
+
+/** Whether two are the same record as it was kept, not cleared and kept again: every record begun has its own mark. */
+const sameRecord = (a: string | null, b: string | null) => a === b || (contents(a)?.made ?? null) === (contents(b)?.made ?? undefined);
 
 /** The same four answers, whoever they are for. */
 export function sameChoices(a: FirstPhoneChoices | null, b: FirstPhoneChoices | null): boolean {
@@ -281,7 +287,7 @@ export function keepAnswersFrom(choices: FirstPhoneChoices, keep: boolean, seen:
       setTabAnswers(choices, null); // They are in no record now, so this tab holds them.
       return "changed";
     }
-    if (!keep && !sameContents(stored.raw, seen)) return "changed";
+    if (!keep && (!sameRecord(stored.raw, seen) || !sameContents(stored.raw, seen))) return "changed";
   }
   setAnswers(choices, keep);
   return "done";
@@ -301,7 +307,8 @@ export function clearAnswersFrom(seen: string | null, alone = true): "done" | "c
     return "done";
   }
   const stored = storedAnswers();
-  if (stored.state === "kept" && !sameContents(stored.raw, seen)) {
+  // The same answers kept again after a clear are a new record, which nobody has asked to clear (Astra roll-72 Q02 J01-3).
+  if (stored.state === "kept" && (!sameRecord(stored.raw, seen) || !sameContents(stored.raw, seen))) {
     dropTemporary(); // The adult asked for these to go, and the saved ones can only be shown without them.
     return "changed";
   }
@@ -352,8 +359,10 @@ export function setAnswers(choices: FirstPhoneChoices | null, keep = false) {
     // Nor does it undo another tab's word on whose the same answers are.
     const now = answersNow();
     const kept = contents(now.record);
-    const children = new Set([...(sameChoices(now.choices, choices) ? now.children : []), ...(sameChoices(kept?.choices ?? null, choices) ? kept!.children : [])]);
-    lastShown = write(choices, [...children], kept ? kept.made : newMark());
+    // Answers from a file don't say whose they are, so they take nobody from the record they replace (Astra roll-72 Q02 J01-2).
+    const theirs = from !== "file" && sameChoices(kept?.choices ?? null, choices) ? kept!.children : [];
+    const children = new Set([...(sameChoices(now.choices, choices) ? now.children : []), ...theirs]);
+    lastShown = write(choices, [...children], kept && from !== "file" ? kept.made : newMark());
     dropTemporary();
     return;
   }
@@ -376,7 +385,7 @@ export function setAnswers(choices: FirstPhoneChoices | null, keep = false) {
  */
 export function setTabAnswers(choices: FirstPhoneChoices, why: "file" | null = "file") {
   const unreadable = savedUnreadable();
-  temporaryFor = childrenFor(choices);
+  temporaryFor = why === "file" ? [] : childrenFor(choices);
   temporary = checkedCopy(choices);
   from = why;
   meantToReplace = null;
@@ -404,7 +413,10 @@ export function changeAnswers(choices: FirstPhoneChoices, started: string | null
   };
   if (temporary && from !== "unsaved") return inTab(from as null);
   if (started === null || stored.state !== "kept" || stored.raw !== started) {
+    // Another record kept since, even with the same answers, may be another child's: nobody named on it is named here.
+    const theirs = !temporary && stored.state === "kept" && !sameRecord(stored.raw, started);
     setTabAnswers(choices, null);
+    if (theirs) temporaryFor = [];
     return { started: null };
   }
   try {

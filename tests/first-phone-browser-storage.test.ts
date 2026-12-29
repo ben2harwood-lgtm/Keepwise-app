@@ -485,4 +485,37 @@ describe("first-phone answers in this browser", () => {
     await Promise.resolve();
     expect(bare()).toBe(kept(other as never));
   });
+
+  it("takes no child's number from the kept answers for a file with the same four answers (roll-72 Q02 J01-2)", async () => {
+    const b = await import("../lib/first-phone/browser");
+    b.setAnswers(a, true);
+    expect(b.answersAreFor(2, a)).toBe("saved");
+    const before = JSON.parse(data.get(STORAGE_KEY)!).made;
+    b.setTabAnswers(a);
+    expect(b.answersFor()).toEqual([]);
+    b.setAnswers(a, true);
+    expect(b.answersFor()).toEqual([]);
+    expect(JSON.parse(data.get(STORAGE_KEY)!).made).not.toBe(before);
+  });
+
+  it("takes no child's number from the same answers another tab kept while these were being given", async () => {
+    const b = await import("../lib/first-phone/browser");
+    const { started } = b.answersNow();
+    b.setAnswers(a, true); b.answersAreFor(2, a);
+    b.changeAnswers(a, started);
+    expect(b.readAnswers()).toEqual(a);
+    expect(b.answersFor()).toEqual([]);
+  });
+
+  it("asks again before clearing the same answers kept afresh after a clear (roll-72 Q02 J01-3)", async () => {
+    const b = await import("../lib/first-phone/browser");
+    b.setAnswers(a, true);
+    const seen = b.keptRecord();
+    b.setAnswers(null); b.setAnswers(a, true);
+    const now = data.get(STORAGE_KEY);
+    expect(b.clearAnswersFrom(seen)).toBe("changed");
+    expect(data.get(STORAGE_KEY)).toBe(now);
+    expect(b.clearAnswersFrom(now!)).toBe("done");
+    expect(data.has(STORAGE_KEY)).toBe(false);
+  });
 });

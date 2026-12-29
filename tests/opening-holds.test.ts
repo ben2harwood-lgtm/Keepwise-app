@@ -79,6 +79,16 @@ describe("a page never opens with old words while its correction is off", () => 
     for (const ready of ["", "0", "true"]) expect((await load([], { KEEPWISE_READY: ready })).holdingAnswer("/", false, "keepwise.uk"), ready).toBe("page");
   });
 
+  it("shows nobody an unchecked build at the real address, and keeps only urgent help (roll-75 Q01 J01-2)", async () => {
+    const site = await load([], { KEEPWISE_READY: "", APP_URL: "https://rehearsal.example" });
+    for (const path of ["/", "/guides", "/library", "/privacy", "/sign-in", "/guides/picture-help"]) for (const known of [true, false])
+      expect(site.holdingAnswer(path, known, "keepwise.uk"), path).toBe("page");
+    for (const path of ["/emergency", "/first-hour", "/icon.svg", "/fonts/manrope-var.woff2"]) expect(site.holdingAnswer(path, false, "keepwise.uk"), path).toBeNull();
+    // The same build is itself at its own address, and a checked one lets invited families in.
+    expect(site.holdingAnswer("/guides", true, "rehearsal.example")).toBeNull();
+    expect((await load([], { KEEPWISE_HOLDING: "" })).holdingAnswer("/guides", true, "keepwise.uk")).toBeNull();
+  });
+
   it("sorts every hold, so a new one can't be forgotten", async () => {
     const files = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap(entry => entry.isDirectory() ? files(join(dir, entry.name)) : /\.(?:ts|tsx|mjs)$/.test(entry.name) ? [join(dir, entry.name)] : []);
     const found = files("lib").concat(files("features")).flatMap(file => [...readFileSync(file, "utf8").matchAll(/export const (\w+Held) = \(\): boolean =>/g)].map(match => match[1]));

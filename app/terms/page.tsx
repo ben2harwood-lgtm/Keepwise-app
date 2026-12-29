@@ -33,10 +33,10 @@ export default async function TermsPage() {
         <section className="section">
           <div className="container legal-content">
             {/* The same test as the privacy notice, so the terms never leave Draft alone. */}
-            {!noticesReady(membership ? "payments" : accounts ? "accounts" : "site", email, !!icoRegistration(legal.icoNumber, legal.name), running)
+            {!noticesReady(membership ? "payments" : accounts ? "accounts" : "site", email, !!icoRegistration(legal.icoNumber, legal.name), running, true)
               && <p role="status">Draft. These terms are not yet in force.</p>}
             <h1 className="page-title">Terms, in plain English</h1>
-            {membership && appleStore() !== null && addition("termsApple").map(words => <p key={words}>{words}</p>)}
+            {membership && appleStore() !== null && [...addition("termsApple"), ...addition("termsApplePrice")].map(words => <p key={words}>{words}</p>)}
             {membership && <dl className="card" aria-label="Membership at a glance">
               <dt><strong>Who can buy</strong></dt>
               <dd>{supplyLimits}</dd>

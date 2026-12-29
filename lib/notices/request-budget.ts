@@ -6,6 +6,12 @@ import type { SupabaseClient } from "@supabase/supabase-js";
  */
 export const RUN_REQUESTS = 45;
 
+/**
+ * The only places a run's own calls may go: payments, Apple's subscriptions and email (Astra roll-83 Q02 J01-7). The
+ * database has its own client, so it isn't one of them.
+ */
+const PLACES = ["https://api.stripe.com", "https://api.storekit.apple.com", "https://api.storekit-sandbox.apple.com", "https://api.resend.com"];
+
 export class RequestBudget {
   used = 0;
   constructor(readonly limit = RUN_REQUESTS) {}
@@ -26,8 +32,13 @@ export class RequestBudget {
     } });
   }
 
-  /** Every try counts, also one that fails. */
+  /** Every try counts, also one that fails. Nothing goes anywhere but PLACES. */
   fetch(fetcher: typeof fetch = fetch): typeof fetch {
-    return ((...args: Parameters<typeof fetch>) => { this.spend(); return fetcher(...args); }) as typeof fetch;
+    return (async (...args: Parameters<typeof fetch>) => {
+      this.spend();
+      const to = args[0] instanceof Request ? args[0].url : String(args[0]);
+      if (!URL.canParse(to) || !PLACES.includes(new URL(to).origin)) throw new Error("unexpected_destination");
+      return fetcher(...args);
+    }) as typeof fetch;
   }
 }

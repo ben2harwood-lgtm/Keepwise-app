@@ -75,13 +75,22 @@ const OPEN = ["/sign-in", "/auth", "/privacy", "/terms", "/trust", "/account", "
   "/emergency", "/first-hour", "/code-word", "/guides/hacked-account-or-lost-phone", "/guides/picture-help",
   "/guides/ai-photo-apps", "/guides/ai-companions"];
 
-export function openWhileHolding(pathname: string): boolean {
+/** What anyone can open on keepwise.uk from a build that never passed the launch checks: urgent help and nothing else. */
+const URGENT = ["/emergency", "/first-hour"];
+/**
+ * A build that didn't pass every launch check, at the real address by mistake: one for a rehearsal, say. Its pages haven't
+ * been checked, so nobody is let past the "opening soon" page, invited families and the apps included (Astra roll-75 Q01
+ * J01-2). Urgent help stays: taking it away would be worse, and a correction that waits keeps its signed words there.
+ */
+const uncheckedLive = (host?: string | null) => maybeLive(host) && process.env.KEEPWISE_READY !== "1";
+
+export function openWhileHolding(pathname: string, open = OPEN): boolean {
   const path = pathname.replace(/\/+$/, "") || "/";
   if (/^\/api(\/|$)/.test(path)) return true; // Not pages. Each route checks its own caller.
   if (/^\/[^/]+\.(ico|png|svg|txt|xml|webmanifest)$/.test(path) || OCR_ASSETS.includes(path)) return true;
   if (/^\/(fonts|images)\//.test(path)) return true;
   if (codeWordWaits(path)) return false;
-  return OPEN.some(open => path === open || path.startsWith(`${open}/`));
+  return open.some(page => path === page || path.startsWith(`${page}/`));
 }
 
 export type HoldingAnswer = "page" | "closed" | null;
@@ -91,6 +100,7 @@ export function holdingAnswer(pathname: string, known: boolean, host: string | n
   if (!holdingOn(host)) return null;
   // Invited families and the apps too: nobody sees the code word's old words.
   if (codeWordWaits(pathname.replace(/\/+$/, "") || "/")) return "page";
+  if (uncheckedLive(host)) return isSalesPath(pathname) ? "closed" : openWhileHolding(pathname, URGENT) ? null : "page";
   if (known || openWhileHolding(pathname)) return isSalesPath(pathname) ? "closed" : null;
   return "page";
 }

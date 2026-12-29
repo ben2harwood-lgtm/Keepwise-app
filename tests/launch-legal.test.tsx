@@ -321,6 +321,9 @@ describe("legal notices by release", () => {
     vi.stubEnv("KEEPWISE_RELEASE", "r0m");
     const { noticesReady } = await import("../lib/legal");
     expect(noticesReady("accounts", "support@fixture.example", true, true)).toBe(true);
+    // A late or unanswered deletion run stops a new release, and never turns a notice in force back into a draft.
+    expect(noticesReady("accounts", "support@fixture.example", true, false)).toBe(false);
+    expect(noticesReady("accounts", "support@fixture.example", true, false, true)).toBe(true);
     vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "");
     expect(noticesReady("accounts", "support@fixture.example", true, true)).toBe(false);
     expect(noticesReady("site", "support@fixture.example", true)).toBe(true);

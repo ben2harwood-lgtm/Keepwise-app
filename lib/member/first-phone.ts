@@ -49,11 +49,12 @@ export class ProgressCleared extends Error {}
  * back or change the new one. The answer says what to pass as `known` next.
  * `first` runs in the same turn, before the ticks: it may name the child on the answers, and throw ProgressCleared.
  */
-export function changeProgress(phoneStepKeys: string[], phone: ChildPhone, changes: readonly ProgressChange[], known: Known = false, first?: () => void): Promise<{ plans: PhonePlans; known: Known }> {
+export function changeProgress(phoneStepKeys: string[], phone: ChildPhone, changes: readonly ProgressChange[], known: Known, first?: () => void): Promise<{ plans: PhonePlans; known: Known }> {
   return onlyWriter(() => {
     checkMember();
     const before = window.localStorage.getItem(PROGRESS_KEY);
-    if (known !== false && (before === null || (openRecord(before).made ?? true) !== known)) throw new ProgressCleared();
+    // A page that saw no ticks may not add to any that are there now: they can be another child's (Astra roll-72 Q02 J01-1).
+    if (known === false ? before !== null : before === null || (openRecord(before).made ?? true) !== known) throw new ProgressCleared();
     first?.();
     const plans = changes.reduce((current, change) => change(current), readSavedProgress(phoneStepKeys, phone).plans);
     const raw = before === null ? sealRecord(plans) : sealRecord(plans, openRecord(before).made);

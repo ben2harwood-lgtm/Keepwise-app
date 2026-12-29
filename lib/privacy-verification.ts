@@ -132,20 +132,20 @@ const UNFINISHED = /\[|\bto (?:confirm|do|check)\b|\bto be (?:confirmed|checked)
 /** Evidence says something: more than a word or two. */
 const saysSomething = (value: string) => value.trim().length >= 20 && value.trim().split(/\s+/).length >= 4;
 /** A real day, no later than today and no older than RECHECK_DAYS. */
-const pastDay = (value: string) => /^\d{4}-\d{2}-\d{2}$/.test(value) && new Date(`${value}T00:00:00Z`).getTime() <= Date.now()
-  && new Date(`${value}T00:00:00Z`).toISOString().startsWith(value) && Date.now() - new Date(`${value}T00:00:00Z`).getTime() <= RECHECK_DAYS * 86_400_000;
+const pastDay = (value: string, lapsed = false) => /^\d{4}-\d{2}-\d{2}$/.test(value) && new Date(`${value}T00:00:00Z`).getTime() <= Date.now()
+  && new Date(`${value}T00:00:00Z`).toISOString().startsWith(value) && (lapsed || Date.now() - new Date(`${value}T00:00:00Z`).getTime() <= RECHECK_DAYS * 86_400_000);
 const blank = (value: unknown) => value == null || (typeof value === "string" && !value.trim());
-function valid(record: PrivacyVerification, field: string): boolean {
+function valid(record: PrivacyVerification, field: string, lapsed = false): boolean {
   const written = read(record, field);
   // A line break is only a space, so it can't cut a sentence in two (Astra roll-44 Q05 J01-11).
   const value = typeof written === "string" ? written.replace(/\s+/g, " ") : written;
   if (field.endsWith("Days")) return Number.isSafeInteger(value) && (value as number) > 0 && (FIXED_DAYS[field] ?? value) === value;
-  if (/checkedOn$/i.test(field)) return typeof value === "string" && pastDay(value);
+  if (/checkedOn$/i.test(field)) return typeof value === "string" && pastDay(value, lapsed);
   if (typeof value !== "string" || blank(value) || UNFINISHED.test(value)) return false;
   // A real run, on or shortly before the day the sign-in checks were dated, and not long ago today.
   if (field === "accountRetentionRunOn") {
-    const age = typeof value === "string" && pastDay(value) && record.accountsCheckedOn ? Date.parse(record.accountsCheckedOn) - Date.parse(value) : NaN;
-    return age >= 0 && age <= RUN_DAYS * 86_400_000 && Date.now() - Date.parse(value) <= RUN_RECHECK_DAYS * 86_400_000;
+    const age = typeof value === "string" && pastDay(value, lapsed) && record.accountsCheckedOn ? Date.parse(record.accountsCheckedOn) - Date.parse(value) : NaN;
+    return age >= 0 && age <= RUN_DAYS * 86_400_000 && (lapsed || Date.now() - Date.parse(value) <= RUN_RECHECK_DAYS * 86_400_000);
   }
   if (/checkedBy$/i.test(field)) return value.trim().length >= 3;
   if (field === "supportInboxAddress") return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
@@ -160,12 +160,16 @@ function valid(record: PrivacyVerification, field: string): boolean {
   if (field === "accountRetention" && !(record.databaseProject && value.trim().replace(/\.$/, "") === runSentence(record.databaseProject))) return false;
   return saysSomething(value) && (!company || value.toLowerCase().includes(COMPANY[company].toLowerCase()));
 }
-const partComplete = (record: PrivacyVerification, part: NoticeScope) => SCOPE_FIELDS[part].every(field => valid(record, field));
+const partComplete = (record: PrivacyVerification, part: NoticeScope, lapsed = false) => SCOPE_FIELDS[part].every(field => valid(record, field, lapsed));
 const partEmpty = (record: PrivacyVerification, part: NoticeScope) => SCOPE_FIELDS[part].every(field => blank(read(record, field)));
 
-/** Every check this notice needs is recorded. */
-export function verificationComplete(record: PrivacyVerification = PRIVACY_VERIFICATION, scope: NoticeScope = "payments"): boolean {
-  return SCOPES.slice(0, SCOPES.indexOf(scope) + 1).every(part => partComplete(record, part));
+/**
+ * Every check this notice needs is recorded, and none is overdue. With `lapsed`, checks that were whole when they were done
+ * still count: a published notice must go on naming the companies that handle people's information while a re-check is
+ * late (UK GDPR Article 13; Astra roll-67 Q01 J01-2). A new release always needs them in date (tests/gate/launch-ready.ts).
+ */
+export function verificationComplete(record: PrivacyVerification = PRIVACY_VERIFICATION, scope: NoticeScope = "payments", lapsed = false): boolean {
+  return SCOPES.slice(0, SCOPES.indexOf(scope) + 1).every(part => partComplete(record, part, lapsed));
 }
 /** Each part is empty or whole, and none is filled before the part it builds on: anything else is a mistake. */
 export function verificationConsistent(record: PrivacyVerification = PRIVACY_VERIFICATION): boolean {

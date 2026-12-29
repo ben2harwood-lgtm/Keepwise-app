@@ -40,7 +40,7 @@ const printPage = vi.hoisted(() => vi.fn());
 vi.mock("../lib/files/output", async (original) => ({ ...await original<object>(), printPage }));
 
 import { FirstPhonePack } from "../components/FirstPhonePack";
-import { FirstPhoneWalkthrough, keysFor } from "../components/FirstPhoneWalkthrough";
+import { FirstPhoneWalkthrough, TICKS_DROPPED, keysFor } from "../components/FirstPhoneWalkthrough";
 import { SLICE } from "../lib/household/state";
 import { MEMBER_SLICES_KEY } from "../lib/member/state";
 import { buildFirstPhonePlan } from "../lib/first-phone/plan";
@@ -165,6 +165,22 @@ describe("a pack's answers to earlier questions never come back (Q16 J01-9, J01-
       expect(props().agreementTicks).toEqual({ "A promise": true });
       change(); listeners.storage({ key: STORAGE_KEY }); pack(); start();
     }
+    (pack().props.onPrint as () => void)();
+    expect(props().agreementTicks).toEqual({});
+  });
+
+  it("asks again, and clears the promises, when the household map is replaced by one that gives the same number (roll-83 Q01 J01-1)", () => {
+    mapFor.children = ["5-10", "13-14"];
+    data.set(MEMBER_SLICES_KEY, JSON.stringify({ [SLICE]: {} }));
+    answers("13-14", [1]); ticks(1, { 1: {} });
+    const props = () => (pack().props.children as El).props as unknown as { agreementTicks: object; onAgreementTick: (line: string, on: boolean) => void };
+    expect(html(pack())).toContain("as Child 2");
+    (pack().props.onPrint as () => void)();
+    props().onAgreementTick("A promise", true);
+    expect(props().agreementTicks).toEqual({ "A promise": true });
+    mapFor.children = ["11-12", "13-14"];
+    listeners.storage({ key: MEMBER_SLICES_KEY });
+    expect(html(pack())).toContain("as Child 2");
     (pack().props.onPrint as () => void)();
     expect(props().agreementTicks).toEqual({});
   });
@@ -359,6 +375,11 @@ describe("saves and answers that change while a page is open (fresh review, 27 D
     open = hold(); (walk().props as unknown as { onStage: (stage: string) => void }).onStage("today"); await settle();
     expect(seen().record).toBe(true);
     open(); await settle();
+    // A child chosen and then changed back is still two changes to save (roll-83 Q01 J01-3).
+    open = hold(); child().onChild(2); child().onChild(1); await settle();
+    expect(seen()).toEqual({ record: false, notes: false, saving: true });
+    open(); await settle();
+    expect(seen()).toEqual({ record: true, notes: true, saving: false });
     // Another child's tick on its way counts too, whichever child is open.
     open = hold(); child().onChild(2); child().onConfirm(); steps().onToggle(first, true); child().onChild(1); await settle();
     expect(seen()).toEqual({ record: false, notes: false, saving: true });
@@ -440,6 +461,31 @@ describe("saves and answers that change while a page is open (fresh review, 27 D
     data.delete(PROGRESS_KEY); open(); await settle();
     expect(data.has(PROGRESS_KEY)).toBe(false);
     expect(steps().progress!.completed).toEqual({});
+    // The adult is told, until they tick something again (roll-83 Q01 J01-4).
+    expect(html(walk())).toContain(TICKS_DROPPED);
+    steps().onToggle(first, true); await settle();
+    expect(html(walk())).not.toContain(TICKS_DROPPED);
+    expect(Object.keys(saved())).toEqual([first]);
+  });
+
+  it("adds no first tick to ticks restored while it waited, and says so (roll-72 Q02 J01-1)", async () => {
+    answers("11-12", [1]); walk();
+    const open = hold(); steps().onToggle(first, true);
+    ticks(2, { 2: { [second]: tick } });
+    const restored = data.get(PROGRESS_KEY);
+    open(); await settle();
+    expect(data.get(PROGRESS_KEY)).toBe(restored);
+    expect(kept().children).toEqual([1]);
+    expect(html(walk())).toContain(TICKS_DROPPED);
+  });
+
+  it("names no child on answers cleared and kept again with the same choices (roll-72 Q02 J01-2)", async () => {
+    const again = (made: string) => data.set(STORAGE_KEY, serialiseKeptChoices({ ageBand: "11-12", childPhone: "iphone", parentPhone: "iphone", apps: [] }, [], { id: made, made }));
+    again("a".repeat(16)); walk();
+    const open = hold(); steps().onToggle(first, true);
+    again("b".repeat(16)); open(); await settle();
+    expect(kept().children).toBeUndefined();
+    expect(data.has(PROGRESS_KEY)).toBe(false);
   });
 
   it("keeps unsaved ticks when one look at the saved answers fails, and shows the note above the question", async () => {

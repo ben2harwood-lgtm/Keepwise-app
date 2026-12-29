@@ -98,6 +98,10 @@ describe("evidence that proves nothing (outside check A16, J01-3)", () => {
     expect(verificationComplete({ ...full, transfers: { ...full.transfers, supportInbox: full.transfers.cloudflare } }, "site")).toBe(false);
     const old = new Date(Date.now() - (RECHECK_DAYS + 2) * 86_400_000).toISOString().slice(0, 10);
     expect(verificationComplete({ ...full, checkedOn: old }, "site")).toBe(false);
+    // Overdue only: a notice in force keeps its words, and a new release still needs the check again (roll-67 Q01 J01-2).
+    expect(verificationComplete({ ...full, checkedOn: old }, "site", true)).toBe(true);
+    for (const value of [null, "", "soon", "2999-01-01"]) expect(verificationComplete({ ...full, checkedOn: value }, "site", true), String(value)).toBe(false);
+    expect(verificationComplete({ ...full, supportInboxWords: null }, "site", true)).toBe(false);
     expect(verificationComplete({ ...full, emailSenderRetentionDays: 7 }, "accounts")).toBe(false);
     expect(verificationComplete({ ...full, databaseProject: "keepwise" }, "accounts")).toBe(false);
     expect(verificationComplete({ ...full, supportInboxAddress: "the inbox" }, "site")).toBe(false);

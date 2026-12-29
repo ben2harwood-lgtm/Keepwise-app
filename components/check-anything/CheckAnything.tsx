@@ -677,7 +677,7 @@ function ReportIt() {
       <p className={styles.stepStrong}>Sent money, approved a payment, or shared a bank login, bank code or card details? Call your bank or card provider now on the number on your card or statement, even if nothing has left your account. Then see <a href="/first-hour">the first hour after a scam</a>.</p>
       <h3 className={styles.h3}>Report it (optional)</h3>
       <ul className={styles.report}>
-        <li>Scam text: forward it to <strong>7726</strong>, free on most UK networks.</li>
+        <li>Scam text (SMS): forward the text only to <strong>7726</strong>, free on most UK networks. Never forward a nude or sexual image or video of anyone who may be under 18.</li>
         <li>Scam email: forward it to <strong>report@phishing.gov.uk</strong>.</li>
       </ul>
     </>

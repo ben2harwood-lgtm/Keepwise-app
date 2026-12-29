@@ -134,6 +134,14 @@ describe("the deadline of a cancellation record", () => {
 });
 
 describe("one run's calls", () => {
+  it("go only to Stripe, Apple and the email sender (roll-83 Q02 J01-7)", async () => {
+    const budget = new RequestBudget(); const asked = vi.fn(async () => new Response("ok")); const send = budget.fetch(asked);
+    for (const to of ["https://api.stripe.com/v1/refunds", "https://api.storekit.apple.com/x", "https://api.storekit-sandbox.apple.com/x", "https://api.resend.com/emails"]) await send(to);
+    expect(asked).toHaveBeenCalledTimes(4);
+    for (const to of ["https://api.stripe.com.example.test/v1", "http://api.stripe.com/v1", "https://example.test", "/api/x"]) await expect(send(to), to).rejects.toThrow("unexpected_destination");
+    await expect(send(new Request("https://example.test/"))).rejects.toThrow("unexpected_destination");
+    expect(asked).toHaveBeenCalledTimes(4); expect(budget.used).toBe(9);
+  });
   it("never pass the host's limit, and a queue that can't be taken yet doesn't use them up", async () => {
     const many = Array.from({ length: 60 }, (_, i) => reminder(i)); const budget = new RequestBudget();
     const w = world({ kwn_due_renewals: many }, (name) => name === "kwn_not_ready" ? { data: many.slice(0, 50).map((r) => ({ kind: r.kind, key: r.key })), error: null } : undefined);

@@ -18,11 +18,11 @@ export const NOTICE_ADDITIONS = {
   },
   appLock: {
     id: "CLM-1227-045",
-    lines: ["The app can ask for your face, fingerprint or phone passcode before it opens your household pages. Your phone does the check and tells the app only whether it worked. We never receive your face, fingerprint or passcode."],
+    lines: ["The app can ask for your face, fingerprint or phone passcode before it opens your household pages. Your phone checks these and tells the app whether the check worked. On Android it may also tell the app which kind of check you used. We never receive your face, fingerprint or passcode."],
   },
   appRemoval: {
     id: "CLM-1227-046",
-    lines: ["Deleting the app removes what it keeps on that phone, but your phone’s own backups may hold a copy."],
+    lines: ["Deleting the app removes its own stored information from that phone. Files you saved outside the app and copies in your phone’s backups may remain."],
   },
   appAccount: {
     id: "CLM-1227-058",
@@ -30,11 +30,14 @@ export const NOTICE_ADDITIONS = {
   },
   applePays: {
     id: "CLM-1227-047",
-    lines: ["Apple takes the payment and deals with refunds. Apple also tells us when something about your subscription changes, and we check with Apple regularly, so we know whether your membership is running. If you restore a purchase, Apple gives us the same details again."],
+    lines: [
+      "Apple takes the payment and handles Apple refund requests. Apple tells us about changes to your subscription, and we check its current status regularly. If you restore a purchase, we receive Apple’s signed details of subscriptions you are currently entitled to and check them with Apple again.",
+      "When you start a purchase, the app may also send us Apple’s signed record of your app download, including an identifier linked to that download. We use it to distinguish Apple’s test purchases from real ones. Our legal basis is our legitimate interest in checking purchases and preventing mistakes. We use this record only while we answer that request, and we don’t keep it.",
+    ],
   },
   appleWaiting: {
     id: "CLM-1227-065",
-    lines: ["If a purchase in our iPhone app has to wait for someone in your Apple family group to approve it, the phone keeps a note of the membership you chose, when you asked and two codes that stand for your account. The note holds no name or email address. It counts for 24 hours. The app deletes it when the purchase comes through, or the next time it checks after that. Signing out doesn’t delete it."],
+    lines: ["If a purchase in our iPhone app needs another step before it can finish, such as approval from someone in your Apple family group, the phone keeps a note of the membership you chose, when you asked and two codes that stand for your account. The note holds no name or email address. We use it to avoid offering you the same purchase again while you wait. It counts for 24 hours. The app deletes it when it receives the matching purchase or when it next checks after the 24 hours have passed. Signing out doesn’t delete it."],
   },
   appleHandles: {
     id: "CLM-1227-048",
@@ -62,7 +65,7 @@ export const NOTICE_ADDITIONS = {
   },
   deleteNow: {
     id: "CLM-1227-054",
-    lines: ["If you pay us through Stripe, you can end a running membership and then confirm that you want your account deleted. You lose any time you have left, and the deletion page tells you about refunds first. Or you can have your account deleted when the time you’ve paid for ends. In other cases, including if you pay through Apple or have a gift or a free year, we delete your account as soon as you confirm, and you lose any time you have left."],
+    lines: ["If you pay us through Stripe, you can choose to end your running membership and permanently delete your account now. You lose any time you have left, and the deletion page tells you about refunds first. After your membership ends, you can return to finish deletion straight away. If you don’t return, our next clean-up deletes your account. Or you can choose to have your account deleted when the time you’ve paid for ends. In other cases, including if you pay through Apple or have a gift or a free year, your access ends when you confirm deletion and you lose any time you have left."],
   },
   deleteApple: {
     id: "CLM-1227-055",
@@ -79,7 +82,12 @@ export const NOTICE_ADDITIONS = {
   /** First on /terms: it says which parts of the page are only for memberships bought on our website. */
   termsApple: {
     id: "CLM-1227-059",
-    lines: ["If you pay through Apple, Apple takes your payments, renews your membership, tells you about price rises and sends the renewal reminders. We don’t send renewal reminders for those payments. Cancel in your Apple subscriptions settings, and ask Apple for any refund. These parts of the terms are only for memberships bought on keepwise.uk: “Payment and commitment” and “Renewal” just below, sections 4, 5 and 6 (including our own 14-day refund promise), the purchase and renewal emails in section 7, and the billing dates at the end. The rest of these terms still apply to you, including our promises in sections 11 and 12. Nothing here takes away your legal rights, whether against us or Apple."],
+    lines: [
+      "If you buy through Apple, Apple takes your payments and automatically renews your subscription until you cancel. Apple sends renewal reminders at the intervals set out in its UK terms and tells you about price rises. We don’t send those reminders ourselves. Apple may charge you up to 24 hours before renewal, so cancel before then in your Apple subscription settings to avoid another charge.",
+      "You can also change your mind within 14 days of receiving your initial subscription receipt and within 14 days of each yearly renewal. To use this right, go to Purchase History in your Apple Account and choose “Withdraw Transaction”, or tell Apple clearly that you want to withdraw. Apple refunds the initial payment in full. After a yearly renewal it can deduct an amount for the service already provided. Turning off renewal alone does not request a refund.",
+      "For other Apple payment refunds, contact Apple. If something is wrong with KeepWise, or we owe you a refund under these terms or the law, you can contact us directly. You do not have to give up a claim against us.",
+      "“Payment and commitment” and “Renewal” below, sections 4, 5 and 6 (including our own 14-day refund promise), the purchase and renewal emails in section 7 and the billing dates at the end apply only to memberships bought on keepwise.uk. All other sections apply to you, including sections 11, 12 and 13. Nothing here takes away your legal rights against us or Apple.",
+    ],
   },
   /** Only while the website keeps guides to read offline (lib/pwa/config.ts). app/kw-offline.js leaves the sensitive ones out. */
   offlineGuides: {
@@ -90,6 +98,11 @@ export const NOTICE_ADDITIONS = {
     id: "CLM-1227-060",
     lines: ["If your household has a recovery code, we also keep when the current one was made and which account made it. Every approved adult sees the date, and whether they or another adult made it. Any of them can make a new code, and then the old one stops working. We delete this record with the code. If the account that made the code is deleted, we no longer hold who made it."],
   },
+  /** The adult's contract can't be the reason for using a child's details (roll-67 Q02 J01-15). */
+  sharingBasis: {
+    id: "CLM-1227-072",
+    lines: ["A shared plan can also say things about a child. Our legal basis for holding the locked copy of those is legitimate interests: the adults who look after a child need to agree the same rules. We weighed this against the child’s own interests. You or the child can object."],
+  },
   sharingInvites: {
     id: "CLM-1227-061",
     lines: ["The browser that invites someone makes the invitation code. We receive the code itself only when someone uses the invitation, and we don’t keep it."],
@@ -97,6 +110,19 @@ export const NOTICE_ADDITIONS = {
   sharingPage: {
     id: "CLM-1227-062",
     lines: ["Your plan is locked by the KeepWise page your browser loads from us, so you are trusting that page as well as the lock."],
+  },
+  /** Apple's UK terms, section I: the reasons for a price rise must be set out in the app provider's own terms. */
+  termsApplePrice: {
+    id: "CLM-1227-068",
+    lines: ["If the price of your Apple subscription goes up, it will be because our costs, taxes or exchange rates have changed, or because the membership includes more."],
+  },
+  appleReference: {
+    id: "CLM-1227-069",
+    lines: ["We have a legitimate interest in keeping this coded reference, so that one Apple subscription can’t be used for two households."],
+  },
+  appleItself: {
+    id: "CLM-1227-070",
+    lines: ["This doesn’t cover what Apple does for itself with payments made in our iPhone app."],
   },
 } as const;
 

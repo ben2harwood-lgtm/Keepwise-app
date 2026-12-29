@@ -16,8 +16,8 @@ import { parseBackupFile } from "../lib/member/state";
 
 const facts = { apps, pairings, steps };
 const readSavedProgress = (_facts: typeof facts, phone: "iphone" | "android") => read(allKeys(facts), phone);
-/** Makes one change and gives the saved record back. */
-const change = async (phone: "iphone" | "android", edit: (plans: PhonePlans) => PhonePlans) => (await changeProgress(allKeys(facts), phone, [edit])).plans;
+/** Makes one change, from a page that has seen the record as it is now, and gives the saved record back. */
+const change = async (phone: "iphone" | "android", edit: (plans: PhonePlans) => PhonePlans) => (await changeProgress(allKeys(facts), phone, [edit], readSavedProgress(facts, phone).known)).plans;
 const day = "2026-12-12";
 const plan = buildFirstPhonePlan({ ageBand: "11-12", childPhone: "iphone", parentPhone: "android", apps: [] }, day);
 const keys = keysFor(plan);
@@ -87,6 +87,12 @@ describe("first-phone plans in this browser", () => {
     const tick = (plans: PhonePlans) => withProgress(plans, "iphone", complete);
     const save = (known: Known) => changeProgress(allKeys(facts), "iphone", [tick], known);
     const { known } = await save(false);
+    // A page that saw no ticks can't add to ticks that are there now (Astra roll-72 Q02 J01-1), and names nobody first.
+    const first = vi.fn();
+    const held = store.raw();
+    await expect(changeProgress(allKeys(facts), "iphone", [tick], false, first)).rejects.toBeInstanceOf(ProgressCleared);
+    expect(first).not.toHaveBeenCalled();
+    expect(store.raw()).toBe(held);
     expect(known).toMatch(/^[0-9a-f]{16}$/);
     expect(readSavedProgress(facts, "iphone").known).toBe(known);
     // Another tab's ticks in the same record keep it the same record.
@@ -172,7 +178,8 @@ describe("first-phone plans in this browser", () => {
     const store = browser();
     const ticked = (key: string) => (plans: PhonePlans) =>
       withProgress(plans, "iphone", setTick(progressFor(plans, "iphone"), key, true, day));
-    await Promise.all(keys.map((key) => change("iphone", ticked(key))));
+    await change("iphone", ticked(keys[0]));
+    await Promise.all(keys.slice(1).map((key) => change("iphone", ticked(key))));
     expect(Object.keys(progressFor(readSavedProgress(facts, "iphone").plans, "iphone").completed).sort()).toEqual([...keys].sort());
     const before = store.raw();
     vi.stubGlobal("navigator", {});

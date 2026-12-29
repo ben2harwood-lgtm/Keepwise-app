@@ -456,3 +456,9 @@ describe("who else can see it", () => {
     }
   });
 });
+
+it("keeps the six keys the privacy list names, and no other (roll-83 Q02 J01-6)", () => {
+  const list = JSON.parse(readFileSync("scripts/gate/privacy-allow.json", "utf8")) as { localStorage: Record<string, string> };
+  const entry = Object.entries(list.localStorage).find(([key]) => key.startsWith("<dynamic key> in features/something-happened/browser.ts"))![1];
+  expect((entry.match(/member:incident:\w+:v1/g) ?? []).sort()).toEqual([...INCIDENT_KEYS].sort());
+});

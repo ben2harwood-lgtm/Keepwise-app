@@ -85,7 +85,7 @@ describe("J01-5: a replacement map never inherits a selection", () => {
     expect(programmes).toContain("const on = selectionKey(map ?? undefined);");
     expect(programmes).toContain('const person = aim === null ? null : aim.on === on ? aim.person : "unknown";');
     expect(programmes).toContain("const started = startedOn?.on === on ? startedOn.run : null;");
-    expect(programmes).toContain("<li key={`${id}/${on}`}>");
+    expect(programmes).toContain("<li key={`${id}/${on}/${olderLinks}`}>");
     expect(programmes).toContain("<li key={`${run.p}/${run.who}/${run.on}/${on}`}>");
     expect(programmes).toContain("Your household map has changed since you followed that link. Choose who this is for.");
     expect(programmes).not.toContain("isn’t on your household map now");

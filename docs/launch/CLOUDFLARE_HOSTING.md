@@ -43,5 +43,8 @@ words are ever on that address. Until then, test on another address, and don't a
 3. To open the site with sales, first switch on `SUBSCRIPTION_BILLING_READY` (Ben's paid release decision). Until then an `r1`
    build keeps the "opening soon" page on keepwise.uk whatever this setting says. Then deploy the `r1` build, then set `KEEPWISE_HOLDING` to `off` and deploy that change in
    the dashboard. The setting itself needs no rebuild. Opening is Ben's decision.
+   **On the day, before setting it:** if this build's pass is more than a day old, run `npm run release:ready` again on the same
+   commit with the same settings. If it doesn't pass, don't open. If anything had to change, build and deploy again first.
 4. To close it again, delete the setting and deploy that change in the dashboard. After any rollback, open the site in a
-   private window: a version from before this page existed (or one with the setting at `off`) shows the whole site.
+   private window: a version from before this page existed (or one with the setting at `off`) shows the whole site. The same goes for going back to an older version that did pass: run `npm run release:ready` on its commit
+   first, unless it was the live site within the last day. If you can't, close the site as above until you can.

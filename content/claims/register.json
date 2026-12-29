@@ -18217,16 +18217,14 @@
     },
     {
       "id": "CLM-9656",
-      "wording": "Scam text: forward it to <strong>7726</strong>, free on most UK networks.",
+      "wording": "Scam text (SMS): forward the text only to <strong>7726</strong>, free on most UK networks. Never forward a nude or sexual image or video of anyone who may be under 18.",
       "sources": ["components/check-anything/CheckAnything.tsx"],
       "surfaces": ["/library/check"],
       "kind": "boundary",
-      "evidence": "Check anything wording that was not yet in the register, found during the 22 Dec 2026 emergency-wording alignment and registered for Ben's review. Source: report it block in components/check-anything/CheckAnything.tsx. No independent source check yet. See tests/check-anything/results.test.tsx.",
+      "evidence": "Check anything wording that was not yet in the register, found during the 22 Dec 2026 emergency-wording alignment and registered for Ben's review. Source: report it block in components/check-anything/CheckAnything.tsx. No independent source check yet. See tests/check-anything/results.test.tsx. Ben approved the shorter line on 22 December 2026. Reworded on 29 December 2026 in the outside check's own words (roll-83 Q03), because the line also shows after a blackmail or grooming warning, so it needs approving again.",
       "scope": "Check anything, report it block.",
       "owner": "Team 5 Check anything",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "pending-ben",
       "withdrawWhen": "The checker's signals, verdicts, recommended actions, privacy handling or the routes it names change."
     },
     {
@@ -20591,7 +20589,7 @@
     },
     {
       "id": "CLM-9869",
-      "wording": "If you choose to keep a record in Something’s happened, this browser stores which kind of problem it is, with your dates, ticks, choices and reference numbers, and a code that links it to your account. Later changes are saved automatically. We don’t receive them. For a picture of a child, we never keep what the picture shows or your answers about threats. Anyone using this browser may be able to see a record, and your dashboard may show a link to carry on, with a date but not the subject. You can delete a record at any time. We also try to delete it when you sign out here or another account signs in here. When your sign-in expires, the record is hidden but not deleted. If you choose ‘Sign out everywhere’ on another device, this browser may still show the record until its current sign-in expires, normally within an hour. An open page may still be visible. It is due to be deleted 30 days after you finish or 12 months after your last change, whichever comes first. After that date, we try to delete it the next time someone who is signed in opens the library or account in the same browser and profile. It may stay there longer if nobody signs in. Deleting it doesn’t remove printouts, calendar reminders or your device’s own backups. Avoid saving a record on a device that isn’t safe, and check that deleting it worked.",
+      "wording": "If you choose to keep a record in Something’s happened, this browser stores which kind of problem it is, with your dates, ticks, choices and reference numbers, and a code that links it to your account. Later changes are saved automatically. We don’t receive them. For a picture of a child, we never keep what the picture shows or your answers about threats. Anyone using this browser may be able to see a record, and your dashboard may show a link to carry on, with a date but not the subject. You can delete a record at any time. We also try to delete it when you sign out here or another account signs in here. When your sign-in expires, the record is hidden but not deleted. If you choose ‘Sign out everywhere’ on another device, this browser may still show the record until its current sign-in expires, normally within an hour. An open page may still be visible. We normally count 30 days from when you finish or 12 months from your last change, whichever ends first. If we cannot get the date from our server when you finish or make a change, we start that count when we next get the date, which may be much later. Once either period ends, we try to delete the record the next time someone who is signed in opens the library or account in this browser and profile and we can check the date. It may stay here longer. Deleting it doesn’t remove printouts, calendar reminders or your device’s own backups. Avoid saving a record on a device that isn’t safe, and check that deleting it worked.",
       "sources": ["app/privacy/page.tsx"],
       "surfaces": ["/privacy"],
       "kind": "privacy",
@@ -66997,7 +66995,7 @@
         "email … from an address only you can open.",
         "If your email provider permanently rejects a message or reports a spam complaint, … can keep your address and the reason on a separate list.",
         "We use your email choices to send reminders you ask for.",
-        "We have a legitimate interest in improving KeepWise, so we may email Founding Families to ask for optional feedback. You can stop these requests at any time. We send the message before your free year ends as part of our agreement with you.",
+        "Founding Family feedback requests are an exception to the opt-in emails described above. We may send them because we have a legitimate interest in improving KeepWise. You can decline or stop them at any time without losing your free year. We send a separate message before your free year ends as part of our agreement with you.",
         "We have a legitimate interest in delivering emails reliably and avoiding duplicate or unwanted messages. We use delivery records to check this. If your email provider permanently rejects a message or reports a spam complaint, Resend can keep your address and the reason on a separate list. This stops further emails, including sign-in codes. The entry can remain after the delivery logs expire. We remove it when you ask us to start emailing you again or to delete your information. If you need help receiving a code, email hello@keepwise.uk from an address only you can open."
       ],
       "sources": ["app/privacy/page.tsx"],
@@ -160742,7 +160740,7 @@
     },
     {
       "id": "CLM-1227-045",
-      "wording": "The app can ask for your face, fingerprint or phone passcode before it opens your household pages. Your phone does the check and tells the app only whether it worked. We never receive your face, fingerprint or passcode.",
+      "wording": "The app can ask for your face, fingerprint or phone passcode before it opens your household pages. Your phone checks these and tells the app whether the check worked. On Android it may also tell the app which kind of check you used. We never receive your face, fingerprint or passcode.",
       "sources": [
         "lib/privacy-app-words.ts"
       ],
@@ -160750,7 +160748,7 @@
         "/privacy"
       ],
       "kind": "privacy",
-      "evidence": "The apps' own code (local/apps-launch, fa6860c78): KeepWiseBridge.swift uses LAContext with the device owner policy; HouseholdLock.java and StoreRulesPlugin.java use the phone's own prompt. Both return only a result.",
+      "evidence": "The apps' own code (local/apps-launch, fa6860c78): KeepWiseBridge.swift uses LAContext with the device owner policy; HouseholdLock.java and StoreRulesPlugin.java use the phone's own prompt. Both return only a result. Reworded on 29 December 2026 in the outside check's own words (roll-88 Q01).",
       "scope": "Privacy notice, hidden until approved (lib/privacy-app-words.ts). From the outside check roll-46 Q06. Renumber to the real pull request.",
       "owner": "Project review",
       "status": "pending-ben",
@@ -160758,7 +160756,7 @@
     },
     {
       "id": "CLM-1227-046",
-      "wording": "Deleting the app removes what it keeps on that phone, but your phone’s own backups may hold a copy.",
+      "wording": "Deleting the app removes its own stored information from that phone. Files you saved outside the app and copies in your phone’s backups may remain.",
       "sources": [
         "lib/privacy-app-words.ts"
       ],
@@ -160766,7 +160764,7 @@
         "/privacy"
       ],
       "kind": "privacy",
-      "evidence": "App settings go with the app on both systems. Android turns app backup off (AndroidManifest.xml); an iPhone backup includes app settings.",
+      "evidence": "App settings go with the app on both systems. Android turns app backup off (AndroidManifest.xml); an iPhone backup includes app settings. Reworded on 29 December 2026 in the outside check's own words (roll-88 Q01).",
       "scope": "Privacy notice, hidden until approved (lib/privacy-app-words.ts). From the outside check roll-46 Q06. Renumber to the real pull request.",
       "owner": "Project review",
       "status": "pending-ben",
@@ -160790,7 +160788,10 @@
     },
     {
       "id": "CLM-1227-047",
-      "wording": "Apple takes the payment and deals with refunds. Apple also tells us when something about your subscription changes, and we check with Apple regularly, so we know whether your membership is running. If you restore a purchase, Apple gives us the same details again.",
+      "wording": "Apple takes the payment and handles Apple refund requests. Apple tells us about changes to your subscription, and we check its current status regularly. If you restore a purchase, we receive Apple’s signed details of subscriptions you are currently entitled to and check them with Apple again.",
+      "lines": [
+        "When you start a purchase, the app may also send us Apple’s signed record of your app download, including an identifier linked to that download. We use it to distinguish Apple’s test purchases from real ones. Our legal basis is our legitimate interest in checking purchases and preventing mistakes. We use this record only while we answer that request, and we don’t keep it."
+      ],
       "sources": [
         "lib/privacy-app-words.ts"
       ],
@@ -160798,7 +160799,7 @@
         "/privacy"
       ],
       "kind": "privacy",
-      "evidence": "lib/billing/apple/catch-up.ts asks Apple every hour, app/api/billing/apple/notifications takes Apple's messages, and the app's Restore sends the same signed purchase to lib/billing/apple/record.ts.",
+      "evidence": "lib/billing/apple/catch-up.ts asks Apple every hour, app/api/billing/apple/notifications takes Apple's messages, and the app's Restore sends the same signed purchase to lib/billing/apple/record.ts. The start request may carry Apple's signed record of the app download (AppTransaction). app/api/billing/apple/start/route.ts reads it only to tell Apple's test shop from the real one and stores nothing. Reworded on 29 December 2026 in the outside check's own words (roll-88 Q01).",
       "scope": "Privacy notice, hidden until approved (lib/privacy-app-words.ts). From the outside check roll-46 Q06. Renumber to the real pull request.",
       "owner": "Project review",
       "status": "pending-ben",
@@ -160902,7 +160903,7 @@
     },
     {
       "id": "CLM-1227-054",
-      "wording": "If you pay us through Stripe, you can end a running membership and then confirm that you want your account deleted. You lose any time you have left, and the deletion page tells you about refunds first. Or you can have your account deleted when the time you’ve paid for ends. In other cases, including if you pay through Apple or have a gift or a free year, we delete your account as soon as you confirm, and you lose any time you have left.",
+      "wording": "If you pay us through Stripe, you can choose to end your running membership and permanently delete your account now. You lose any time you have left, and the deletion page tells you about refunds first. After your membership ends, you can return to finish deletion straight away. If you don’t return, our next clean-up deletes your account. Or you can choose to have your account deleted when the time you’ve paid for ends. In other cases, including if you pay through Apple or have a gift or a free year, your access ends when you confirm deletion and you lose any time you have left.",
       "sources": [
         "lib/privacy-app-words.ts"
       ],
@@ -160910,7 +160911,7 @@
         "/privacy"
       ],
       "kind": "privacy",
-      "evidence": "app/account/delete/page.tsx, DELETE_NOW (CLM-400-120) and scheduled deletion. Only a running Stripe subscription gets the later date; Apple, gift and free-year members get immediate deletion.",
+      "evidence": "app/account/delete/page.tsx, DELETE_NOW (CLM-400-120) and scheduled deletion. Only a running Stripe subscription gets the later date; Apple, gift and free-year members get immediate deletion. Reworded on 29 December 2026 in the outside check's own words (roll-88 Q01).",
       "scope": "Privacy notice, hidden until approved (lib/privacy-app-words.ts). From the outside check roll-46 Q06. Renumber to the real pull request.",
       "owner": "Project review",
       "status": "pending-ben",
@@ -160966,11 +160967,16 @@
     },
     {
       "id": "CLM-1227-059",
-      "wording": "If you pay through Apple, Apple takes your payments, renews your membership, tells you about price rises and sends the renewal reminders. We don’t send renewal reminders for those payments. Cancel in your Apple subscriptions settings, and ask Apple for any refund. These parts of the terms are only for memberships bought on keepwise.uk: “Payment and commitment” and “Renewal” just below, sections 4, 5 and 6 (including our own 14-day refund promise), the purchase and renewal emails in section 7, and the billing dates at the end. The rest of these terms still apply to you, including our promises in sections 11 and 12. Nothing here takes away your legal rights, whether against us or Apple.",
+      "wording": "If you buy through Apple, Apple takes your payments and automatically renews your subscription until you cancel. Apple sends renewal reminders at the intervals set out in its UK terms and tells you about price rises. We don’t send those reminders ourselves. Apple may charge you up to 24 hours before renewal, so cancel before then in your Apple subscription settings to avoid another charge.",
+      "lines": [
+        "You can also change your mind within 14 days of receiving your initial subscription receipt and within 14 days of each yearly renewal. To use this right, go to Purchase History in your Apple Account and choose “Withdraw Transaction”, or tell Apple clearly that you want to withdraw. Apple refunds the initial payment in full. After a yearly renewal it can deduct an amount for the service already provided. Turning off renewal alone does not request a refund.",
+        "For other Apple payment refunds, contact Apple. If something is wrong with KeepWise, or we owe you a refund under these terms or the law, you can contact us directly. You do not have to give up a claim against us.",
+        "“Payment and commitment” and “Renewal” below, sections 4, 5 and 6 (including our own 14-day refund promise), the purchase and renewal emails in section 7 and the billing dates at the end apply only to memberships bought on keepwise.uk. All other sections apply to you, including sections 11, 12 and 13. Nothing here takes away your legal rights against us or Apple."
+      ],
       "sources": ["lib/privacy-app-words.ts"],
       "surfaces": ["/terms"],
       "kind": "privacy",
-      "evidence": "docs/launch/APPLE-SUBSCRIPTIONS.md; Apple alone bills, cancels and refunds App Store subscriptions: https://support.apple.com/en-gb/118428 and https://support.apple.com/en-gb/118223. Apple's UK terms (apple.com/uk/legal/internet-services/itunes/uk/terms.html, updated 9 December 2026) say Apple sends the renewal reminders and tells people about price rises. Whether any duty stays with us is still a legal question: change this line if the answer changes. Reworded and moved to the top of the page on 28 December 2026, because the card there and section 4 also describe only our own payments.",
+      "evidence": "docs/launch/APPLE-SUBSCRIPTIONS.md; Apple alone bills, cancels and refunds App Store subscriptions: https://support.apple.com/en-gb/118428 and https://support.apple.com/en-gb/118223. Apple's UK terms (apple.com/uk/legal/internet-services/itunes/uk/terms.html, updated 9 December 2026) say Apple sends the renewal reminders and tells people about price rises. Whether any duty stays with us is still a legal question: change this line if the answer changes. Reworded and moved to the top of the page on 28 December 2026, because the card there and section 4 also describe only our own payments. Reworded on 29 December 2026 in the outside check's own words (roll-88 Q01).",
       "scope": "Terms, first on the page, only while memberships can be bought through Apple and once approved. From the outside check roll-46 Q06 and a fresh review. Renumber to the real pull request.",
       "owner": "Project review",
       "status": "pending-ben",
@@ -161058,7 +161064,7 @@
     },
     {
       "id": "CLM-1227-065",
-      "wording": "If a purchase in our iPhone app has to wait for someone in your Apple family group to approve it, the phone keeps a note of the membership you chose, when you asked and two codes that stand for your account. The note holds no name or email address. It counts for 24 hours. The app deletes it when the purchase comes through, or the next time it checks after that. Signing out doesn’t delete it.",
+      "wording": "If a purchase in our iPhone app needs another step before it can finish, such as approval from someone in your Apple family group, the phone keeps a note of the membership you chose, when you asked and two codes that stand for your account. The note holds no name or email address. We use it to avoid offering you the same purchase again while you wait. It counts for 24 hours. The app deletes it when it receives the matching purchase or when it next checks after the 24 hours have passed. Signing out doesn’t delete it.",
       "sources": [
         "lib/privacy-app-words.ts"
       ],
@@ -161066,7 +161072,7 @@
         "/privacy"
       ],
       "kind": "privacy",
-      "evidence": "mobile/ios/App/App/AppleStore.swift (AskToBuyMarks): product, account token, account mark and date in the app's own settings on the phone; dropped after 24 hours the next time the list is read, or when a transaction for it arrives; not cleared at sign-out.",
+      "evidence": "mobile/ios/App/App/AppleStore.swift (AskToBuyMarks): product, account token, account mark and date in the app's own settings on the phone; dropped after 24 hours the next time the list is read, or when a transaction for it arrives; not cleared at sign-out. Reworded on 29 December 2026 in the outside check's own words (roll-88 Q01).",
       "scope": "Privacy notice, hidden until approved (lib/privacy-app-words.ts), and shown only while memberships can be bought through Apple. Renumber to the real pull request.",
       "owner": "Project review",
       "status": "pending-ben",
@@ -165294,6 +165300,110 @@
       "owner": "Team 13 Store apps",
       "status": "pending-ben",
       "withdrawWhen": "A lost share is no longer reported after a restart, or what the apps keep between runs changes."
+    },
+    {
+      "id": "CLM-1227-067",
+      "wording": "Your saved answers or ticks were cleared or replaced somewhere else in this browser, so your last changes on this page were not saved. The page now shows what is saved.",
+      "sources": [
+        "components/FirstPhoneWalkthrough.tsx"
+      ],
+      "surfaces": [
+        "/library/first-phone"
+      ],
+      "kind": "boundary",
+      "evidence": "Shown when a save is refused because the kept answers or ticks were cleared or replaced in another tab (ProgressCleared). tests/first-phone-pack-current.test.tsx.",
+      "scope": "First-phone set-up steps. Stays until the adult ticks something again. Asked for by the outside check, roll-83 Q01 J01-4.",
+      "owner": "Project review",
+      "status": "pending-ben",
+      "withdrawWhen": "What the page does when a save is refused changes."
+    },
+    {
+      "id": "CLM-1227-068",
+      "wording": "If the price of your Apple subscription goes up, it will be because our costs, taxes or exchange rates have changed, or because the membership includes more.",
+      "sources": [
+        "lib/privacy-app-words.ts"
+      ],
+      "surfaces": [
+        "/terms"
+      ],
+      "kind": "privacy",
+      "evidence": "Apple's UK terms (apple.com/uk/legal/internet-services/itunes/uk/terms.html, section I, read 29 December 2026): for other companies' apps, the reasons for a price rise are set out in that company's own terms. The reasons are KeepWise's own promise, so Ben decides them.",
+      "scope": "Terms, straight after CLM-1227-059, only while memberships can be bought through Apple and once approved. Asked for by the outside check, roll-88 Q01 J01-1.",
+      "owner": "Project review",
+      "status": "pending-ben",
+      "withdrawWhen": "What the notice describes changes."
+    },
+    {
+      "id": "CLM-1227-069",
+      "wording": "We have a legitimate interest in keeping this coded reference, so that one Apple subscription can’t be used for two households.",
+      "sources": [
+        "lib/privacy-app-words.ts"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "The coded reference is kept by the Apple subscription records after an account is deleted and is only used to refuse a second claim on the same subscription (lib/billing/apple/record.ts, mobile/account deletion tests).",
+      "scope": "Privacy notice, after the line about deleting Apple's records (CLM-400-238), hidden until approved. The outside check asked for the legal basis, roll-88 Q01.",
+      "owner": "Project review",
+      "status": "pending-ben",
+      "withdrawWhen": "What the notice describes changes."
+    },
+    {
+      "id": "CLM-1227-070",
+      "wording": "This doesn’t cover what Apple does for itself with payments made in our iPhone app.",
+      "sources": [
+        "lib/privacy-app-words.ts"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "Apple is its own controller for App Store purchases: https://www.apple.com/legal/privacy/data/en/app-store/. CLM-1227-048 says the same further down the page.",
+      "scope": "Privacy notice, straight after the line that says suppliers handle information for us, while memberships can be bought through Apple, hidden until approved. Asked for by the outside check, roll-88 Q01.",
+      "owner": "Project review",
+      "status": "pending-ben",
+      "withdrawWhen": "What the notice describes changes."
+    },
+    {
+      "id": "CLM-1227-071",
+      "wording": "A spending limit or purchase approval on the console or app store can help reduce surprise bills and gives you a reason to talk about it.",
+      "sources": [
+        "content/evidence/limit-in-game-spending.json"
+      ],
+      "surfaces": [
+        "/guides/roblox-chat-and-spending",
+        "/guides/fortnite-settings",
+        "/guides/game-consoles",
+        "/guides/steam-families",
+        "/guides/first-android",
+        "/guides/first-iphone",
+        "/guides/mac-screen-time",
+        "/guides/minecraft-settings",
+        "/guides/tablets"
+      ],
+      "kind": "boundary",
+      "evidence": "The outside check's own words (roll-83 Q03 J01-2): purchase controls can't promise to stop every bill. Google Play's approvals cover only purchases through its own billing: https://support.google.com/googleplay/answer/7039872",
+      "scope": "The spending answer on guides about games and devices.",
+      "owner": "Project review",
+      "status": "pending-ben",
+      "withdrawWhen": "The evidence card's answer or its sources change."
+    },
+    {
+      "id": "CLM-1227-072",
+      "wording": "A shared plan can also say things about a child. Our legal basis for holding the locked copy of those is legitimate interests: the adults who look after a child need to agree the same rules. We weighed this against the child’s own interests. You or the child can object.",
+      "sources": [
+        "lib/privacy-app-words.ts"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "docs/launch/CHILDRENS_PRIVACY_ASSESSMENT.md section 4 holds the weighing. The server holds the plan only as a locked copy (lib/sync/client.ts).",
+      "scope": "Privacy notice, household sharing, hidden until approved (lib/privacy-app-words.ts), only while sharing is described. The outside check asked for the legal basis, roll-67 Q02 J01-15.",
+      "owner": "Project review",
+      "status": "pending-ben",
+      "withdrawWhen": "What the notice describes changes."
     }
   ]
 }
