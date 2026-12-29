@@ -66,20 +66,22 @@ describe("help for abuse at home", () => {
     for (const line of HOME_ABUSE_HELP_LINES) if (!shared.includes(line)) expect(text(held)).not.toContain(line);
   });
 
-  it("puts the way out and 999 first, and dials each helpline's own number", async () => {
+  it.each([true, false])("puts the way out and 999 first, and dials each helpline's own number (rebuilt page: %s)", async (rebuilt) => {
+    vi.doMock("../../lib/safety/help-pages-held", () => ({ helpPagesHeld: () => !rebuilt }));
     const page = await load(false);
     const { HOME_ABUSE_HELP: H, HOME_ABUSE_HELP_LINES } = await import("../../lib/safety/home-abuse-help");
     const card = page.querySelector("#more-help");
     const words = text(card);
     expect(card.getAttribute("class").split(" ")).toContain("no-print");
-    const order = HOME_ABUSE_HELP_LINES.map((line) => words.indexOf(line));
+    // The rebuilt page has one way out for every card, above them all, so its card doesn't repeat it.
+    const order = HOME_ABUSE_HELP_LINES.filter((line) => !rebuilt || line !== H.LEAVE).map((line) => words.indexOf(line));
     expect(order).not.toContain(-1);
     expect(order).toEqual([...order].sort((a, b) => a - b));
     expect(text(page.querySelector('nav a[href="#more-help"]'))).toBe(H.TITLE);
 
     const links: Link[] = card.querySelectorAll("a");
     expect(links.map((a) => a.getAttribute("href"))).toEqual([
-      "https://www.bbc.co.uk/weather", "tel:999", "https://999bsl.co.uk/", "tel:08082000247", "tel:08081689111", "tel:08000271234", "tel:08088010800", "tel:08088021414", "tel:08088010327",
+      ...(rebuilt ? [] : ["https://www.bbc.co.uk/weather"]), "tel:999", "https://999bsl.co.uk/", "tel:08082000247", "tel:08081689111", "tel:08000271234", "tel:08088010800", "tel:08088021414", "tel:08088010327",
       "sms:07860077333", "sms:07401288595", "https://www.victimsupport.org.uk/help-and-support/get-help/support-near-you/live-chat/", "https://dsahelpline.org/", "tel:08001111", "https://www.childline.org.uk/get-support/1-2-1-counsellor-chat/",
     ]);
     for (const link of links.filter((a) => /^(tel|sms):/.test(a.getAttribute("href")))) expect(link.getAttribute("href").slice(4)).toBe(link.text.replace(/ /g, ""));
@@ -90,7 +92,7 @@ describe("help for abuse at home", () => {
   it("covers a quick tap on a slow connection, before its first link", async () => {
     // The skip link in app/layout.tsx is the first link on every page, so the script goes in the head, above it.
     const layout = readFileSync("app/layout.tsx", "utf8");
-    const script = layout.indexOf('{!homeAbuseHelpHeld() && <EarlyLeave path="/emergency" />}');
+    const script = layout.indexOf('{!homeAbuseHelpHeld() && <><EarlyLeave path="/emergency" /><EarlyLeave path="/first-hour" /></>}');
     expect(script).toBeGreaterThan(layout.indexOf("<head>"));
     expect(script).toBeLessThan(layout.indexOf("</head>"));
     expect(layout.indexOf("<SkipLink />")).toBeGreaterThan(layout.indexOf("</head>"));
@@ -99,6 +101,36 @@ describe("help for abuse at home", () => {
   it("keeps the way out in view while the card is on screen", () => {
     const leave = readFileSync("app/emergency/print.module.css", "utf8").match(/\n\.leave \{([^}]*)\}/)![1];
     expect(leave).toMatch(/position: sticky;\s+top: calc\(80px/);
+  });
+
+  it("has one way out for the whole rebuilt page, on /emergency and /first-hour, straight after the 999 line (Astra H11 J01-3)", async () => {
+    vi.doMock("../../lib/safety/help-pages-held", () => ({ helpPagesHeld: () => false }));
+    for (const held of [false, true]) {
+      const emergency = await load(held);
+      const { default: FirstHourPage } = await import("../../app/first-hour/page");
+      const firstHour = parsePage(renderToStaticMarkup(<FirstHourPage />));
+      for (const [page, top] of [[emergency, ".emergency-band"], [firstHour, "aside"]] as const) {
+        const exits = page.querySelectorAll("a[data-leave]");
+        expect(exits.length).toBe(held ? 0 : 1);
+        if (held) continue;
+        expect(text(exits[0])).toBe("Leave this page now");
+        // Beside the main content, not inside one card, so it stays in view for the whole page.
+        const bar = exits[0].parentNode;
+        expect(bar.getAttribute("class").split(" ")).toContain("no-print");
+        expect(bar.parentNode).toBe(page.querySelector("main").parentNode);
+        const beside = bar.parentNode.childNodes;
+        expect(beside.indexOf(page.querySelector(top))).toBeLessThan(beside.indexOf(bar));
+        expect(beside.indexOf(bar)).toBeLessThan(beside.indexOf(page.querySelector("main")));
+      }
+    }
+    expect(readFileSync("components/free-tools/PageExit.module.css", "utf8")).toMatch(/\.exit \{\s+position: sticky;/);
+  });
+
+  it("hands its words to the Android app's own button, and only once they are signed (Astra H11 J01-1)", () => {
+    const build = readFileSync("scripts/build-offline-emergency.mjs", "utf8");
+    expect(build).toContain('export const leave = homeAbuseHelpHeld() ? "" : HOME_ABUSE_HELP.LEAVE;');
+    // Hidden: this page has no scripts, so words that look like a button would do nothing.
+    expect(build).toContain("<p data-kw-leave hidden>${leave}</p>");
   });
 
   it("never names the subject in an address", async () => {

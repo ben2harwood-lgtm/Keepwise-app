@@ -244,6 +244,11 @@ html[data-app="1"] .page-lede[style*="font-size"] {
 html[data-app="1"] {
   overflow-x: clip;
 }
+/* With that on the page, the website's overflow-x: hidden on the body makes the body a scroller of its own, and nothing inside
+   it stays in view: the quick exit on /first-hour and Something's happened scrolled away in the apps. */
+html[data-app="1"] body {
+  overflow-x: clip;
+}
 html[data-app="1"] .button {
   white-space: normal;
   text-align: center;

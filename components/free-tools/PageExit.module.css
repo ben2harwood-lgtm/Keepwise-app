@@ -1,0 +1,22 @@
+/* The same place as the one in features/something-happened: on the right, below the site's header, which grows with the text. */
+.exit {
+  position: sticky;
+  top: calc(max(80px, 3rem) + env(safe-area-inset-top, 0px));
+  z-index: 5;
+  width: fit-content;
+  margin: var(--kw-space-3) max(var(--kw-space-4), calc((100% - 1224px) / 2)) var(--kw-space-3) auto;
+}
+
+/* The store apps hide the header. */
+:global(html[data-app="1"]) .exit {
+  top: calc(8px + env(safe-area-inset-top, 0px));
+}
+
+/* A link to a card or step, and the keyboard, stop below the button instead of behind it. */
+:global(html):has(.exit) {
+  scroll-padding-top: calc(max(80px, 3rem) + 4.5rem + env(safe-area-inset-top, 0px));
+}
+
+:global(html[data-app="1"]):has(.exit) {
+  scroll-padding-top: calc(5rem + env(safe-area-inset-top, 0px));
+}

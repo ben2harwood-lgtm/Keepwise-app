@@ -65975,7 +65975,7 @@
       "sources": ["lib/safety/home-abuse-help.ts"],
       "surfaces": ["/emergency"],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: homeAbuseHelpHeld() keeps it off every page. Sources are in the abuse at home draft, 22 December 2026. Line LEAVE.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: homeAbuseHelpHeld() keeps it off every page. Sources are in the abuse at home draft, 22 December 2026. Line LEAVE. 29 Dec 2026 (Astra H11 J01-1 and J01-3): also the one quick exit on /first-hour, and the button on the Android app's emergency screen. The same hold covers them.",
       "scope": "Help for abuse at home, held card.",
       "owner": "Team 6 Free tools",
       "status": "pending-ben",

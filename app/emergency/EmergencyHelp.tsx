@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { brand } from "../../lib/brand";
 import { HelpBlock, HelpText } from "../../components/safety/HelpText";
+import { PageExit } from "../../components/free-tools/PageExit";
 import { WhatNext } from "../../components/free-tools/WhatNext";
 import { EMERGENCY_CARDS, EMERGENCY_PAGE, HELP, SPECIALIST_LINES, plain, type Block, type Card } from "../../lib/safety/help-pages";
 import { EMERGENCY_LINES } from "../../lib/safety/help-page-lines";
@@ -58,6 +59,7 @@ export function EmergencyHelp({ children }: { children: React.ReactNode }) {
           <HelpText line={HELP.THRESHOLD} page={PAGE} tel={styles.tel} />
         </div>
       </div>
+      <PageExit />
 
       <main className={`${styles.sheet} ${styles.fourSheets}`}>
         <section className="page-hero">
@@ -87,7 +89,7 @@ export function EmergencyHelp({ children }: { children: React.ReactNode }) {
             <div className={`container narrow ${styles.crisis}`}>{cards.slice(0, 2).map(article)}</div>
             <div className="container two-card-grid">
               {cards.slice(2).map(article)}
-              {!homeAbuseHelpHeld() && <HomeAbuseCard />}
+              {!homeAbuseHelpHeld() && <HomeAbuseCard exit={false} />}
             </div>
           </div>
         </section>
