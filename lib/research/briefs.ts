@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 // The slim register (lib/trust/claims-slim.generated.json) keeps lines only for approved claims, which is all a gate needs.
 import claimsData from "../trust/claims-slim.generated.json";
-import { CERTAINTY, digestClaimIds, G2_HELD_TERMS, getDigests, getLibrarySourcesForChecks, getSourcesForChecks, KIND_NAMES, type Answer, type Digest, type Source } from "./library";
+import { CERTAINTY, LEGAL_STATUS, digestClaimIds, G2_HELD_TERMS, getDigests, getLibrarySourcesForChecks, getSourcesForChecks, KIND_NAMES, type Answer, type Digest, type Source } from "./library";
 import { inDate } from "../trust/approver.mjs";
 import { HELD_TOPICS, TOPICS, type TopicId } from "./topics";
 
@@ -101,6 +101,10 @@ export function digestLines(d: Digest): string[] {
     ...parts.flatMap((p) => [p.text ?? "", ...(p.links ?? []).map((l) => l.label)]),
     d.wedDo.text, `Why: ${d.wedDo.why}`, d.changeMind ?? "",
     ...d.links.map((l) => l.label), ...d.events.map((e) => e.what),
+    // The whole legal row and every dated or undated watch item, so a changed status, date or place needs a new approval.
+    ...(d.legal ?? []).map((l) => `Rule: ${l.measure} | Status: ${LEGAL_STATUS[l.status]} | Date: ${l.dateMeaning} ${l.date} | Who: ${l.affects} | Where: ${l.territory}`),
+    ...d.events.map((e) => `${e.date}: ${e.what}`),
+    ...(d.watchEvents ?? []).map((w) => `${w} (date not yet known)`),
     ...digestClaimIds(d).map((id) => getSourcesForChecks().flatMap((s) => s.claims).find((c) => c.id === id)?.statement ?? ""),
   ].filter((l) => l.trim());
   return [...new Set(lines)];

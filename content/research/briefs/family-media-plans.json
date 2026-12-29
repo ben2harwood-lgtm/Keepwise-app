@@ -6,7 +6,7 @@
       "heading": "Do family rules about screens make a difference?",
       "certainty": "limited",
       "why": "This rests mainly on one large US survey of young teenagers taken at a single point in time, plus a workgroup review. Families who set limits may differ in other ways, so it cannot show the rules caused the difference.",
-      "text": "In a large US survey of young teenagers, parents keeping an eye on screens and setting limits were linked with less screen time and less problem use. Screens at meals, screens in bedrooms and using screens as a reward or punishment were linked with more.",
+      "text": "In a large US survey of young teenagers, setting limits on screens was linked with less screen time and fewer problems with social media, gaming and phones. Keeping an eye on screens was linked with less screen time and fewer problems with social media and phones. Screens at meals and in bedrooms were linked with more screen time and more of all three problems. Using screens as a reward or punishment was linked with more screen time and more problems with gaming.",
       "claims": [
         "nagata-2025-media-parenting-practices-2",
         "nagata-2025-media-parenting-practices-1",
@@ -17,7 +17,7 @@
       "heading": "Does cutting evening screens help my child sleep?",
       "certainty": "limited",
       "why": "One review pooled a small number of trials of mixed quality, and the programmes changed several things at once. The Swiss study had no comparison group and students reported their own screen time.",
-      "text": "Programmes that helped families cut screen time led to a little less screen use and slightly longer sleep on average. In Switzerland, students who stopped screens after nine on school nights tended to fall asleep earlier and sleep longer, but that study cannot separate the screen change from other changes.",
+      "text": "Programmes that helped families cut screen time led to a little less screen use and slightly longer sleep on average. In Switzerland, students who cut their screen use after nine on school nights tended to fall asleep earlier and sleep longer, but that study cannot separate the screen change from other changes.",
       "claims": [
         "martin-2021-screen-sleep-interventions-1",
         "perrault-2019-screens-off-9pm-1"
@@ -34,7 +34,7 @@
       ]
     }
   ],
-  "uncertainty": "Nobody can yet say which parts of a family media plan matter most, or whether plans change children's wellbeing rather than just their minutes. Almost all the evidence is from snapshot surveys or small studies, and little of it is from the UK.",
+  "uncertainty": "The studies summarised here can't show which parts of a family media plan matter most, or whether plans change children's wellbeing rather than just their minutes. Little of this evidence is from the UK.",
   "forYou": {
     "text": "Agree a few house rules together, such as no screens at meals or in bedrooms and screens off in the evening on school nights, and try not to use screens as a reward or punishment.",
     "why": "Limits, screen-free meals and bedrooms went with less problem use in a large survey, and cutting evening screens went with a little more sleep, though neither shows cause."

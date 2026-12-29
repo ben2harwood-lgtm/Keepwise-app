@@ -1108,7 +1108,7 @@
       "year": 2025,
       "design": "qualitative",
       "country": "Belgium",
-      "headline": "Some young people described comparing themselves with edited pictures.",
+      "headline": "Some young people said idealised pictures often set off unhealthy comparisons.",
       "authors": "Maes C, Fardouly J, Vandenbosch L",
       "venue": "Body Image",
       "caveats": [
@@ -1586,7 +1586,7 @@
       "url": "https://doi.org/10.1177/20563051241228811",
       "kind": "study",
       "where": "United Kingdom",
-      "method": "Analysed a prominent misogynist influencer's videos and held a small focus group study with London schoolboys.",
+      "method": "Analysed a prominent misogynist influencer's videos and held two small focus groups with London schoolboys.",
       "topics": [
         "extremism-and-misogyny",
         "influencers"
@@ -1602,7 +1602,7 @@
       "authors": "Haslop C, Ringrose J, Cambazoglu I, Milne B",
       "venue": "Social Media + Society",
       "caveats": [
-        "A small focus group in one city cannot tell us how common these views were among boys."
+        "Two small focus groups in one city cannot tell us how common these views were among boys."
       ],
       "verified": {
         "exists": "crossref",
@@ -1635,7 +1635,7 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "A small focus group in one city cannot tell us how common these views were."
+          "certaintyWhy": "Two small focus groups in one city cannot tell us how common these views were."
         },
         {
           "id": "haslop-2024-teen-boys-misogynist-influencer-2",
@@ -2011,7 +2011,7 @@
       "authors": "Evans RK, Christiansen P, Finlay A, Jones A, Maden M, Boyland E",
       "venue": "Obesity Reviews",
       "caveats": [
-        "Few studies looked at livestreams."
+        "No included studies tested food marketing on livestreams."
       ],
       "verified": {
         "exists": "crossref",
@@ -2273,7 +2273,7 @@
       "authors": "Shen C, Girela-Serrano BM, Di Simplicio M, Spiers A, Dumontheil I, Thomas MSC et al.",
       "venue": "BMC Medicine",
       "caveats": [
-        "The fieldwork ran from 2014 to 2018 at 31 London schools.",
+        "Fieldwork ran from 2014 to 2018, with 39 London schools at the start and 31 at follow-up.",
         "Part of the study’s funding came through a partnership between public funders and the mobile phone industry."
       ],
       "verified": {
@@ -2464,11 +2464,11 @@
       "year": 2025,
       "design": "meta-analysis",
       "country": "International",
-      "headline": "Pooling experiments where people gave up social media found no clear overall effect on mental health, with very different results between studies.",
+      "headline": "Pooling experiments that changed how people used social media, including giving it up or cutting back, found no clear overall effect on mental health, with very different results between studies.",
       "authors": "Ferguson CJ",
       "venue": "Psychology of Popular Media",
       "caveats": [
-        "The journal published a correction to some sample and effect sizes; we read the corrected record.",
+        "The journal published a correction to some sample and effect sizes.",
         "Participants usually know they are cutting back, which can colour their answers."
       ],
       "verified": {
@@ -2479,9 +2479,9 @@
       "claims": [
         {
           "id": "ferguson-2025-experiments-meta-1",
-          "statement": "Across abstinence experiments, the pooled effect of cutting social media on wellbeing was statistically no different from zero, with large differences between studies.",
+          "statement": "Across experiments on different kinds of social media use, the pooled effect on wellbeing was statistically no different from zero, with large differences between studies.",
           "question": "Does social media harm teenagers' mental health?",
-          "population": "Participants in experiments where people cut or stopped social media",
+          "population": "Participants in experiments that changed how people used social media",
           "geography": "International",
           "period": "Studies to 2024",
           "locator": "Abstract",
@@ -4924,7 +4924,7 @@
       "claims": [
         {
           "id": "hunt-2018-no-more-fomo-1",
-          "statement": "Students who limited each platform to 10 minutes a day reported less loneliness and depression after three weeks than those who used social media as usual.",
+          "statement": "Students asked to limit each platform to 10 minutes a day reported less loneliness and depression after three weeks than those who used social media as usual.",
           "question": "Does social media harm teenagers' mental health?",
           "population": "Undergraduates at one US university",
           "geography": "United States",

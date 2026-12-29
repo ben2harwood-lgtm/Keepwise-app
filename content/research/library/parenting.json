@@ -378,7 +378,7 @@
       "authors": "Ghosh AK, Badillo-Urquiola K, Guha S, LaViola Jr JJ, Wisniewski PJ",
       "venue": "Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems",
       "caveats": [
-        "The reviewers gave their own ages, which ranged from eight to nineteen.",
+        "The researchers reported an age range of eight to nineteen.",
         "People chose to post reviews, so their views may not represent those of other young users."
       ],
       "verified": {
@@ -744,7 +744,7 @@
       "year": 2019,
       "design": "rct",
       "country": "Vancouver, Canada (museum experiment)",
-      "headline": "At a science museum, parents asked to use their phones often felt more distracted and less connected to their children than those asked to use them rarely.",
+      "headline": "At a science museum, parents asked to use their phones often felt more distracted and less socially connected than those asked to use them rarely.",
       "authors": "Kushlev K, Dunn EW",
       "venue": "Journal of Social and Personal Relationships",
       "caveats": [
@@ -759,7 +759,7 @@
       "claims": [
         {
           "id": "kushlev-2019-smartphones-distract-parents-1",
-          "statement": "At a science museum, parents asked to use their phones often felt more distracted and less connected to their children than those asked to use them rarely.",
+          "statement": "At a science museum, parents asked to use their phones often felt more distracted and less socially connected than those asked to use them rarely.",
           "question": "Does our own phone use affect our children?",
           "population": "Parents visiting a science museum with their children, and parents in a week-long diary study",
           "geography": "Vancouver, Canada (museum experiment)",
@@ -804,7 +804,7 @@
       "authors": "McDaniel BT, Radesky JS",
       "venue": "Child Development",
       "caveats": [
-        "Parents described their experiences in a one-time survey. It cannot show which came first."
+        "Parents described their experiences in the initial survey. It cannot show which came first."
       ],
       "verified": {
         "exists": "crossref",

@@ -909,6 +909,15 @@
   font-size: var(--kw-text-small);
 }
 
+.searchHelp {
+  margin: 0;
+  font-weight: 600;
+}
+
+.searchHelp a {
+  color: var(--kw-band-label);
+}
+
 .results {
   display: grid;
   gap: var(--kw-space-1);

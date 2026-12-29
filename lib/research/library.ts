@@ -246,6 +246,8 @@ export function isApprovedStudy(s: Source): boolean {
   const main = mainClaim(s);
   const lines = [s.headline, ...s.claims.map((c) => c.statement), ...s.caveats];
   if (main?.certainty) lines.push(main.certaintyWhy ?? "");
+  // KeepWise's own suggestion to families is shown on the card, so it must be approved too.
+  if (s.keepwiseSuggestion?.trim()) lines.push(s.keepwiseSuggestion);
   return lines.every((line) => approvedLines.has(line));
 }
 

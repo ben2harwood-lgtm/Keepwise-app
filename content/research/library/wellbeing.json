@@ -287,7 +287,7 @@
       "authors": "Primack BA, Shensa A, Sidani JE, Whaite EO, Lin Ly, Rosen D et al.",
       "venue": "American Journal of Preventive Medicine",
       "caveats": [
-        "Young adults, not teenagers.",
+        "Adults aged 19 to 32.",
         "Cannot show which came first.",
         "Both time and isolation were self-reported in 2014."
       ],
@@ -345,7 +345,7 @@
       "year": 2014,
       "design": "report",
       "country": "Southern California, US",
-      "headline": "Pupils who attended camp improved more on tests of reading emotions than classmates who stayed at school.",
+      "headline": "Pupils who attended camp improved more on tests of reading emotions than a separate group of pupils from the same school who stayed at school.",
       "authors": "Uhls YT, Michikyan M, Morris J, Garcia D, Small GW, Zgourou E et al.",
       "venue": "Computers in Human Behavior",
       "caveats": [
@@ -360,7 +360,7 @@
       "claims": [
         {
           "id": "uhls-2014-screen-free-camp-1",
-          "statement": "At one school in Southern California, 51 campers improved more on tests of reading emotions than 54 classmates who stayed at school.",
+          "statement": "At one school in Southern California, 51 campers improved more on tests of reading emotions than a separate group of 54 pupils from the same school who stayed at school.",
           "question": "Do screens help or harm children's friendships?",
           "population": "Preteens at an outdoor camp and matched school controls",
           "geography": "Southern California, US",
@@ -1980,7 +1980,7 @@
       "authors": "Robinson TN, Banda JA, Hale L, Lu AS, Fleming-Milici F, Calvert SL et al.",
       "venue": "Pediatrics",
       "caveats": [
-        "Most trials focused on television. What children watch and when they use a screen can differ across types of media."
+        "The trials looked at several screen activities together. What children watch and when they use a screen can differ across types of media."
       ],
       "verified": {
         "exists": "crossref",
@@ -2007,7 +2007,7 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "Most trials focused on television, so the findings may not apply to other screen activities."
+          "certaintyWhy": "The trials looked at several screen activities together."
         },
         {
           "id": "robinson-2017-screen-media-obesity-2",

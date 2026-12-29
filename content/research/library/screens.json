@@ -114,7 +114,7 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "All the studies were snapshots. Results differed by screen activity, not because studies disagreed."
+          "certaintyWhy": "All the studies were snapshots. Results differed by screen activity and varied between studies."
         }
       ],
       "lastSearch": "Through September 2018",
@@ -597,7 +597,7 @@
       "authors": "Mueller PA, Oppenheimer DM",
       "venue": "Psychological Science",
       "caveats": [
-        "The authors corrected data and analysis errors in 2018. These experiments used university lectures.",
+        "The authors corrected data and analysis errors in 2018. University students watched recorded presentations.",
         "The experiments involved university students, not children."
       ],
       "verified": {
@@ -1149,7 +1149,7 @@
       "venue": "Archives of Pediatrics & Adolescent Medicine",
       "caveats": [
         "Observational.",
-        "Recorded television sound only, not other screens.",
+        "The software grouped television and radio sounds together.",
         "Five authors worked at the LENA Foundation, which developed the recording system."
       ],
       "verified": {
@@ -1626,7 +1626,7 @@
         },
         {
           "id": "gao-2022-gaming-disorder-prevalence-2",
-          "statement": "Internet gaming disorder was linked with stress, long gaming sessions, family problems, poor school results, bullying, anxiety and depression.",
+          "statement": "Internet gaming disorder was linked with stress, more time spent gaming on average, family problems, poor school results, bullying, anxiety and depression.",
           "question": "Is gaming good or bad for children?",
           "population": "Adolescents and young adults in 33 countries",
           "geography": "International",
@@ -2176,7 +2176,7 @@
       "year": 2017,
       "design": "systematic-review",
       "country": "International",
-      "headline": "Estimates of how common gaming disorder is varied hugely, and it was more common in boys and younger people.",
+      "headline": "Estimates of how common gaming disorder is varied hugely, and it was more common in boys. Some studies also found it more common in younger people.",
       "authors": "Mihara S, Higuchi S",
       "venue": "Psychiatry and Clinical Neurosciences",
       "caveats": [
@@ -2214,7 +2214,7 @@
         },
         {
           "id": "mihara-2017-gaming-disorder-epidemiology-review-2",
-          "statement": "Prevalence was higher in males than females in most studies, and tended to be more stable among adolescents than adults.",
+          "statement": "Prevalence was higher in males than females in most studies, and in some studies higher in younger people. Gaming problems tended to persist more often among adolescents than adults.",
           "question": "Is gaming good or bad for children?",
           "population": "37 snapshot and 13 long-term studies of gaming disorder",
           "geography": "International",
@@ -2669,7 +2669,7 @@
         },
         {
           "id": "mavc-2025-school-programmes-screen-time-meta-2",
-          "statement": "Programmes involving parents or outside leaders tended to show bigger reductions in problem use. Programmes lasting at least three months showed slightly larger reductions in screen time.",
+          "statement": "Programmes involving parents or outside leaders tended to show bigger reductions in problem use. Programmes lasting more than three months showed slightly larger reductions in screen time.",
           "question": "What does screen time do to primary-age children?",
           "population": "Children and teenagers aged 6 to 19 in 34 studies",
           "geography": "International",
@@ -3621,7 +3621,7 @@
             "of": "more screen time per day during the pandemic"
           },
           "certainty": "limited",
-          "certaintyWhy": "We read only the abstract. Studies agreed that screen time rose, but the size of the rise depended on how families recorded their use."
+          "certaintyWhy": "We read only the abstract. Screen time rose on average, but the size of the change varied between studies and with how it was measured."
         }
       ],
       "lastSearch": "Studies to March 2022",
@@ -3656,7 +3656,7 @@
       "authors": "Orben A, Przybylski AK",
       "venue": "Nature Human Behaviour",
       "caveats": [
-        "Measures total technology use, not what teenagers do online.",
+        "The surveys measured time spent on several activities but provided limited detail about the content teenagers encountered.",
         "Average effects can hide larger effects for some young people.",
         "These surveys relied on estimates of technology use. The small average link cannot tell us what happens when one teenager changes their habits."
       ],
@@ -3721,7 +3721,7 @@
       "venue": "Psychological Science",
       "caveats": [
         "Diaries capture time but may miss what young people were doing or seeing.",
-        "A correction clarified how the Irish and US surveys measured use."
+        "A correction clarified how the Irish and US surveys measured wellbeing."
       ],
       "verified": {
         "exists": "crossref",
@@ -4619,7 +4619,7 @@
       "authors": "Hutton JS, Dudley J, Horowitz-Kraus T, DeWitt T, Holland SK",
       "venue": "JAMA Pediatrics",
       "caveats": [
-        "Only 47 children took part.",
+        "Of 69 children recruited, 47 completed the brain scan.",
         "A single snapshot, so the brain differences could come from other parts of home life."
       ],
       "verified": {
@@ -5386,12 +5386,12 @@
       "year": 2014,
       "design": "longitudinal",
       "country": "8 European countries",
-      "headline": "Across eight European countries, young children who watched more TV were more likely to have emotional and family problems two years later.",
+      "headline": "Across eight European countries, young children who watched more television on weekdays were more likely to have family problems two years later. Girls who used computers or electronic games more on weekdays were more likely to have emotional problems.",
       "authors": "Hinkley T, Verbestel V, Ahrens W, Lissner L, Molnár D, Moreno LA et al.",
       "venue": "JAMA Pediatrics",
       "caveats": [
         "Parent-reported media use.",
-        "Data from before tablets and smartphones."
+        "Data collected in 2007 to 2010, before widespread smartphone and tablet use."
       ],
       "verified": {
         "exists": "crossref",
@@ -5401,7 +5401,7 @@
       "claims": [
         {
           "id": "hinkley-2014-idefics-media-wellbeing-1",
-          "statement": "Each extra hour of television or games was linked with a higher chance of emotional problems and poorer family functioning later, with TV more consistently linked than games.",
+          "statement": "Each extra hour of weekday television was linked with a higher chance of poorer family functioning later in boys and girls. Each extra hour of weekday electronic game or computer use was linked with a higher chance of emotional problems in girls.",
           "question": "How much screen time is right for babies and toddlers?",
           "population": "Children aged 2 to 6 in eight European countries",
           "geography": "8 European countries",
@@ -5703,7 +5703,7 @@
       "year": 2010,
       "design": "longitudinal",
       "country": "United States",
-      "headline": "Babies with more media exposure at six months had slightly lower development scores at fourteen months, mainly from adult content.",
+      "headline": "Babies with more media exposure at six months had slightly lower development scores at fourteen months, with the link seen for programmes aimed at older children or adults.",
       "authors": "Tomopoulos S, Dreyer BP, Berkule S, Fierman AH, Brockmeyer C, Mendelsohn AL",
       "venue": "Archives of Pediatrics & Adolescent Medicine",
       "caveats": [
@@ -6298,7 +6298,7 @@
             "of": "more sleep a night"
           },
           "certainty": "limited",
-          "certaintyWhy": "Only a few trials, of mixed quality, and programmes often changed several things at once. The trials did not disagree with each other."
+          "certaintyWhy": "Only a few trials, of mixed quality, and programmes often changed several things at once. Results varied between studies."
         }
       ],
       "lastSearch": "Searches to February 2019",
@@ -6789,12 +6789,12 @@
       "year": 2015,
       "design": "systematic-review",
       "country": "International",
-      "headline": "Nine in ten studies found that more screen time goes with shorter or later sleep in school-age children and teenagers.",
+      "headline": "Nine in ten studies linked more screen time with poorer sleep, mainly shorter or later sleep.",
       "authors": "Hale L, Guan S",
       "venue": "Sleep Medicine Reviews",
       "caveats": [
         "Most studies were observational.",
-        "It predates widespread smartphone and social media use."
+        "The review covered studies published from 1999 to early 2014. Technology use has changed since."
       ],
       "verified": {
         "exists": "crossref",
@@ -7005,7 +7005,7 @@
       "authors": "Gradisar M, Wolfson AR, Harvey AG, Hale L, Rosenberg R, Czeisler CA",
       "venue": "Journal of Clinical Sleep Medicine",
       "caveats": [
-        "Data from 2011.",
+        "Data collected in 2010 for the 2011 poll.",
         "Self-reported sleep.",
         "The poll covered people aged thirteen to sixty-four, so most findings include adults."
       ],

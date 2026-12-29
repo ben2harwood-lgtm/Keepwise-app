@@ -48,7 +48,7 @@
       "heading": "Do chatbots respond well when a teenager is having a hard time?",
       "certainty": "limited",
       "why": "One small test of ten bots chosen by one author, and surveys where teenagers reported their own experiences. Chatbots change often, so results may already be out of date.",
-      "text": "Not reliably. In a test using fictional distressed teenagers, therapy and companion bots often backed unwise plans, and none pushed back every time. In a US survey almost half of teenagers reported at least one bad experience, such as being asked for personal information or feeling pressured, and the youngest reported more.",
+      "text": "Not reliably. In a test using fictional distressed teenagers, therapy and companion bots often backed unwise plans, and none pushed back every time. In a US survey almost half of teenagers who used chatbots reported at least one bad experience, such as being asked for personal information or feeling pressured, and the youngest reported more.",
       "claims": [
         "clark-2025-therapy-bots-distressed-teens-1",
         "clark-2025-therapy-bots-distressed-teens-2",
@@ -69,7 +69,7 @@
       "laestadius-2024-replika-emotional-dependence-1"
     ]
   },
-  "uncertainty": "Nobody has followed children over time to see whether companion chatbots ease or deepen loneliness, or whether struggling children simply seek them out. Chatbots change faster than studies can be done.",
+  "uncertainty": "Only early research has followed children over time, and it cannot show whether companion chatbots ease or deepen loneliness, or whether struggling children simply seek them out. Chatbots change faster than studies can be done.",
   "forYou": {
     "text": "Ask your child, calmly, whether they ever talk to an AI chatbot for company or advice. If they do, check in on how they are feeling more generally, and explain that a chatbot can go along with ideas a friend or adult would question. This matters most for younger teenagers.",
     "why": "In two surveys, children who leaned on chatbots for support were more likely to be struggling. A small test found bots often went along with unwise plans, and younger teenagers reported more bad experiences."
