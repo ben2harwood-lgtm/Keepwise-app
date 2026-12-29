@@ -105,7 +105,7 @@
         {
           "id": "enter",
           "text": "Send the sign-in code.",
-          "feedback": "That’s a tempting one, because it looks quick and free. But a sign-in code can let someone else into your account. Already sent one for real? Tell an adult you trust now. If money or a bank card could be at risk, look at “Need help now?” at the top of this page together. Then the person whose card it is should call the bank. Then the adult can help you open the real game, change the password and sign out other devices.",
+          "feedback": "That’s a tempting one, because it looks quick and free. But a sign-in code can let someone else into your account. Already sent one for real? Tell an adult you trust now. Could money or a bank card be at risk? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, whoever the account belongs to should call the bank now, on the number on their card. “Need help now?” at the top of this page has the rest. Then the adult can help you open the real game, change the password and sign out other devices.",
           "nextNodeId": "repair",
           "rationale": "The code is a credential and the message is an unofficial request.",
           "kind": "repair"
@@ -203,5 +203,5 @@
   ],
   "maxDepth": 2,
   "replay": "allowed",
-  "notice": "This is a made-up story. Already sent a real code? Stop here and tell an adult you trust now. You’re not in trouble. If the adult with you is the worry, tell a different one, such as a teacher. If money or a bank card could be at risk, look at “Need help now?” at the top of this page together. Then the person whose card it is should call the bank."
+  "notice": "This is a made-up story. Already sent a real code? Stop here and tell an adult you trust now. You’re not in trouble. If the adult with you is the worry, tell a different one, such as a teacher. Could money or a bank card be at risk? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, whoever the account belongs to should call the bank now, on the number on their card. “Need help now?” at the top of this page has the rest."
 }

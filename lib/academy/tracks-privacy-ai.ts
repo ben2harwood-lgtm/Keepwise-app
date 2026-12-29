@@ -112,7 +112,7 @@ export const L3_15_16: Activity[] = [{
 
 export const L3_17_18: Activity[] = [{
   id: "what-it-really-costs", title: "What a subscription really costs", pillar: "setup", minutes: 8,
-  summary: "Seen a payment you don’t recognise? Go to “Need help now?” at the top of this page now, before you call your bank. This lesson can wait. After this, you can work out what a subscription costs over a year, find the last day to cancel a free trial, and choose between a monthly and a yearly plan.",
+  summary: "Seen a payment you don’t recognise? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest. This lesson can wait. After this, you can work out what a subscription costs over a year, find the last day to cancel a free trial, and choose between a monthly and a yearly plan.",
   practice: [
     { kind: "choice", title: "A free week", lead: "A made-up fitness app says: “7 days free, then £7.99 a month”. You sign up with your card and don’t cancel. What will it cost you over the 12 months after the free week?", options: [
       no("£0. It says free, so there is nothing to pay", "Only the first week is free. After that it’s £7.99 each month. Multiply it out."),
@@ -129,9 +129,9 @@ export const L3_17_18: Activity[] = [{
       no("1 July, once I can see the first payment", "By then you may already have been charged. Look for two things in the terms: when the free month ends, and how much notice they want."),
     ] },
     { kind: "choice", title: "A charge you don’t recognise", lead: "You’re away from home. Your bank app shows £4.99 to “APPSTORE-SUB”. You don’t recognise it. You share an app store family plan with an adult at home, who isn’t around. What do you do?", options: [
-      no("Ignore it for now. It’s only £4.99, and it’s probably something one of us signed up for", "It’s easy to let a small one go. But it could repeat, or be a sign that someone else is using your card. If you don’t recognise it, go to “Need help now?” at the top of this page now, before you call your bank."),
-      ok("Check my subscriptions, and call my bank straight away if I still don’t recognise the payment", "Yes. The list may show which app it is. If you still don’t recognise it, start with “Need help now?” at the top of this page, then call your bank straight away on the number on your card. Don’t wait for the adult to reply. You only need to ask them if you want to."),
-      ok("Call your bank about it straight away", "Yes. If this is real, start with “Need help now?” at the top of this page. Then use the number on your card. You don’t have to find out what it is first, or wait for anyone to reply."),
+      no("Ignore it for now. It’s only £4.99, and it’s probably something one of us signed up for", "It’s easy to let a small one go. But it could repeat, or be a sign that someone else is using your card. If you don’t recognise it, act now. If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest."),
+      ok("Check my subscriptions, and call my bank straight away if I still don’t recognise the payment", "Yes. The list may show which app it is. If you still don’t recognise it, act now. If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest. Don’t wait for the adult to reply. You only need to ask them if you want to."),
+      ok("Call your bank about it straight away", "Yes. If this is real, act now. If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest. You don’t have to find out what it is first, or wait for anyone to reply."),
     ] },
     { kind: "choice", title: "Monthly or yearly", lead: "Back to the fitness app. It offers £7.99 a month, or £59.99 charged once for a year. You think you’ll use it for about four months, and you can cancel the monthly plan at any time. Which costs less?", options: [
       hmm("Yearly, because £59.99 is less than the £95.88 you’d pay by the month for a whole year", "That is true if you use it all year. You said four months. Work out four months on the monthly plan."),
@@ -245,7 +245,7 @@ export const L3_ADULTS: Activity[] = [{
     { kind: "read", title: "What you just did", body: [
       "You looked at four things a helper could do: read, draft, send and spend. Sending and spending can be hard to undo. Reading matters too, because it can show the helper private things.",
       "Real tools can join these together, so check exactly what you’re being asked to allow. If a tool wants your whole inbox, you can say no. Use a made-up message instead, or write the reply yourself.",
-      "If you’ve already paid someone or shared card details and you’re worried, go to “Need help now?” at the top of this page now, before you call your bank. Then follow the first-hour steps, linked under your mission.",
+      "Worried because you’ve already paid someone or shared card details? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest. Then follow the first-hour steps, linked under your mission.",
       "The NCSC advises never to give an AI agent unrestricted access to sensitive data or critical systems.",
       "The rule: allow the fewest permissions the task needs, and ask “what is the worst it could do with this?”",
     ] },
@@ -261,7 +261,7 @@ export const L3_ADULTS: Activity[] = [{
     { kind: "choice", title: "The deposit", lead: "The restaurant wants a £30 deposit. The helper says “Shall I pay it for you? I just need your card number”. What do you do?", options: [
       hmm("Ask it to show you the price and who it is paying first, then decide", "A good thing to ask, but its answer isn’t proof. Keep your card number to yourself, and check the deposit with the restaurant."),
       ok("Say no, and check the deposit with the restaurant before I pay it myself", "Yes. Use contact details you found yourself, not ones from the helper. Check the amount and how to pay. Then you decide."),
-      no("Give it the card number so it can finish", "A helper that holds your card number could spend more than you planned. Keep the number to yourself. If you’ve already shared it and you’re worried, go to “Need help now?” at the top of this page now, before you call your bank."),
+      no("Give it the card number so it can finish", "A helper that holds your card number could spend more than you planned. Keep the number to yourself. Worried because you’ve already shared it? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest."),
     ] },
     { kind: "choice", title: "Stopping for good", lead: "A week later you’re done with the helper. You delete the app from your phone. Is it finished?", options: [
       ok("Not yet. I still need to remove its access in each account I linked", "Yes. Open each account on its own website or app, and look for connected apps. Remove the helper’s access there. It can take time for access to stop. The helper may still have copies of what it has already read."),
