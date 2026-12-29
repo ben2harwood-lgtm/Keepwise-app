@@ -14,7 +14,7 @@ import { salesOpen } from "../../../lib/sales-open";
 import { offersAllowed } from "../../../lib/billing/offers";
 import { brand } from "../../../lib/brand";
 import { DELETED_COPIES, DELETION_COPIES, SHARED_COPIES } from "../../../lib/deletion-copies";
-import { PAYMENT_RETENTION } from "../../../lib/payment-retention";
+import { APPLE_RETENTION, PAYMENT_RETENTION } from "../../../lib/payment-retention";
 import { AdultField } from "../../../components/household/AdultField";
 import { AdultPage } from "../../../components/household/AdultPage";
 import { adultTag } from "../../../lib/household/adult-tag";
@@ -31,9 +31,11 @@ const support = <a href={`mailto:${brand.supportEmail}`}>{brand.supportEmail}</a
 // Google Play needs this page to name the app the account belongs to.
 const covers = <p>This deletes your account for the KeepWise app on iPhone and Android and for keepwise.uk.</p>;
 const removed = <p>Deletion permanently removes your sign-in account, account email address and any households, questionnaires and plans we hold for you alone. Support emails you sent us and records held by our payment provider are handled separately under our privacy notice.</p>;
+/** Straight after the general line, which is only about payments made on our website. */
+const AppleKeeps = () => appleStore() !== null && claimSignedOff("CLM-400-351") && <p>{APPLE_RETENTION}</p>;
 const explanation = <>
   {removed}
-  <p>{PAYMENT_RETENTION}</p>
+  <p>{PAYMENT_RETENTION}</p><AppleKeeps />
   <p>{DELETION_COPIES}</p>
 </>;
 const finishing = <p role="status">We are finishing your cancellation. Try again in a few minutes. <Link prefetch={false} href="/account/delete">Check again</Link></p>;
@@ -138,7 +140,7 @@ export default async function DeleteAccountPage({ searchParams }: { searchParams
         {removed}
         <p>This cannot be undone. {DELETION_COPIES}</p>
         {syncLive() && <p>{SHARED_COPIES}</p>}
-        <p>{PAYMENT_RETENTION}</p>
+        <p>{PAYMENT_RETENTION}</p><AppleKeeps />
         <p>Deleting your account does not give you a refund. Request any refund first.</p>
         {appleBilling()}
         {state === "payment" && <p role="status">We cannot yet confirm that an unfinished checkout has ended without payment. Nothing has changed. If a payment is in progress, wait for its result, then try again. If you left checkout or it failed, retry here so we can check its status again. If this continues, <a href={`mailto:${brand.supportEmail}`}>contact support</a> for help resolving the checkout before deleting your account.</p>}

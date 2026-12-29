@@ -14,7 +14,7 @@ import { Numbers } from "../../components/safety/Dial";
 import { foundingDisclosed } from "../../lib/billing/founding";
 import { INTERIM_TRANSFER_WORDS, PRIVACY_VERIFICATION, PROVIDER_WORDS, VERIFIED_HOST } from "../../lib/privacy-verification";
 import { PLAN_REMINDERS } from "../../lib/household/reminders-switch";
-import { PAYMENT_RETENTION } from "../../lib/payment-retention";
+import { APPLE_RETENTION, PAYMENT_RETENTION } from "../../lib/payment-retention";
 import { approved as groupApproved } from "../../lib/household/copy";
 import { capabilityVisible } from "../../features/_shell/catalogue";
 import { manifest as somethingHappened } from "../../features/something-happened/manifest";
@@ -226,7 +226,7 @@ function AccountPrivacy({ checked, running, membership, course, email }: { check
         <p>If you subscribe in our iPhone app, Apple tells us your plan, the price and dates of each payment, its references, and whether it was refunded or will renew. Apple doesn’t give us your card details. We give Apple a random account number, so it can tell us whose payment it is.</p>
         <Added line="applePays" />
         <Added line="appleWaiting" />
-        <p>If you delete your account, we delete these records. We keep only a coded form of Apple’s reference, so nobody else can claim your subscription, until 24 months after Apple last tells us about it.</p>
+        <p>{APPLE_RETENTION}</p>
       </section>}
       <section>
         <h2>What stays on your device.</h2>

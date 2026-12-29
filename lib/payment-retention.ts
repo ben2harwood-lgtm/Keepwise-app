@@ -1,2 +1,5 @@
 // The offline app repeats this policy as plain HTML. Its copy test checks the full text.
 export const PAYMENT_RETENTION = "Our policy is to keep payment records for six years from the end of the financial year the payment relates to, to meet UK tax and accounting law, even if you delete your account, and then delete or anonymise them (automatic removal is not running yet). These records include amounts, currency, dates, status, payment provider references and minimal billing event records. Our payment provider also keeps its own payment records under its legal obligations.";
+
+/** The exception for Apple. Wherever PAYMENT_RETENTION or its short form shows to somebody who can buy through Apple, this follows it. */
+export const APPLE_RETENTION = "For subscriptions bought through Apple, we delete our payment records when you delete your account. To prevent someone else claiming your subscription, we keep a coded version of Apple’s reference until 24 months after Apple last tells us about it.";

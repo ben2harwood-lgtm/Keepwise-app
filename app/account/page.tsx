@@ -45,6 +45,7 @@ import { isReviewPurchaser } from "../../lib/auth/reviewer";
 import { adultTag } from "../../lib/household/adult-tag";
 import { APPLE_ACCOUNT, APPLE_MANAGE, APPLE_REFUND, appleLine, appleLinesReady, appleStanding, appleTwiceReady, type AppleStanding } from "../../lib/billing/apple/standing";
 import { appleStore } from "../../lib/billing/apple/store";
+import { APPLE_RETENTION } from "../../lib/payment-retention";
 import AppSaveLink from "../../components/AppSaveLink";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Your account" };
@@ -344,6 +345,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
       {deletion && <p><Link prefetch={false} href="/account/delete">Delete my account</Link></p>}
       <p>Contact <a href={`mailto:${brand.supportEmail}`}>{brand.supportEmail}</a> to correct or delete your account. No deletion request has been submitted by viewing this page.</p>
       <p>After account deletion we keep payment records, including amounts, dates and provider references. See the <Link href="/privacy">privacy notice</Link> for retention and provider details.</p>
+      {appleStore() !== null && claimSignedOff("CLM-400-351") && <p>{APPLE_RETENTION}</p>}
       <p>Remove downloaded files and backups separately on each device, especially if you share it.</p>
       {clearsHere}
       <form action="/auth/sign-out" method="post"><AdultField id={session.user.id} /><button className="button button-secondary">Sign out</button></form>

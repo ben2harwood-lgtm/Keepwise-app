@@ -76,10 +76,17 @@ export const NOTICE_ADDITIONS = {
     id: "CLM-1227-057",
     lines: ["Each record in Something’s happened also holds random codes: one for the record, one for its latest change and one for each plan in it. They say nothing about who it is about."],
   },
-  /** First on /terms: it says which parts of the page are only for memberships bought on our website. */
+  /**
+   * First on /terms: what someone who pays Apple needs, in one place. The purchase screen links here for the full information,
+   * so app/terms/page.tsx shows its summary lines underneath.
+   */
   termsApple: {
     id: "CLM-1227-059",
-    lines: ["If you pay through Apple, Apple takes your payments, renews your membership, tells you about price rises and sends the renewal reminders. We don’t send renewal reminders for those payments. Cancel in your Apple subscriptions settings, and ask Apple for any refund. These parts of the terms are only for memberships bought on keepwise.uk: “Payment and commitment” and “Renewal” just below, sections 4, 5 and 6 (including our own 14-day refund promise), the purchase and renewal emails in section 7, and the billing dates at the end. The rest of these terms still apply to you, including our promises in sections 11 and 12. Nothing here takes away your legal rights, whether against us or Apple."],
+    lines: [
+      "If you pay through Apple, Apple takes your payments, renews your membership, tells you about price rises and sends the renewal reminders. We don’t send renewal reminders for those payments. Cancel automatic renewal in your Apple subscription settings. Ask Apple for a refund of a payment it took. If your claim concerns our service or our promises in sections 11, 12 or 13, you can also contact us directly using the details in section 1. We remain responsible for honouring those promises and your legal rights against us, including if Apple declines your request. These parts of the terms are only for memberships bought on keepwise.uk: “Payment and commitment” and “Renewal” just below, sections 4, 5 and 6 (including our own 14-day refund promise), the purchase and renewal emails in section 7, and the billing dates at the end. The rest of these terms still apply to you. Nothing here takes away your legal rights, whether against us or Apple.",
+      "Your membership opens when we have verified your Apple purchase and linked it to your KeepWise account. If confirmation is delayed, you do not need to buy again. Contact us using the details in section 1 if you need help.",
+      "Your initial cancellation period begins when you subscribe and normally ends at the end of the 14th day afterwards. On the yearly plan, a new cancellation period begins on each yearly renewal day and normally ends at the end of the 14th day afterwards. These periods can be longer if the required information or notice is late. Withdrawing ends your subscription. Cancelling automatic renewal alone lets you use the remaining time you have paid for.",
+    ],
   },
   /** Only while the website keeps guides to read offline (lib/pwa/config.ts). app/kw-offline.js leaves the sensitive ones out. */
   offlineGuides: {

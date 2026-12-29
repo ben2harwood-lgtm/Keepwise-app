@@ -1,4 +1,6 @@
 import { appleStore } from "../../lib/billing/apple/store";
+import { applePaywallGatedCopy } from "../../lib/apple-iap/copy";
+import { APPLE_UK_TERMS_URL } from "../../lib/apple-iap/paths";
 import { addition } from "../../lib/privacy-app-words";
 import { claimSignedOff } from "../../lib/trust/claims";
 import { searchMetadata } from "@/lib/search";
@@ -36,7 +38,7 @@ export default async function TermsPage() {
             {!noticesReady(membership ? "payments" : accounts ? "accounts" : "site", email, !!icoRegistration(legal.icoNumber, legal.name), running)
               && <p role="status">Draft. These terms are not yet in force.</p>}
             <h1 className="page-title">Terms, in plain English</h1>
-            {membership && appleStore() !== null && addition("termsApple").map(words => <p key={words}>{words}</p>)}
+            {membership && appleStore() !== null && <AppleTerms />}
             {membership && <dl className="card" aria-label="Membership at a glance">
               <dt><strong>Who can buy</strong></dt>
               <dd>{supplyLimits}</dd>
@@ -62,6 +64,17 @@ export default async function TermsPage() {
       <SiteFooter companySurface="/terms" />
     </>
   );
+}
+
+/** Everything somebody who pays Apple needs, in one place and first on the page. The iPhone app's purchase screen links here. */
+function AppleTerms() {
+  const words = addition("termsApple");
+  if (!words.length) return null;
+  const { renewal, reminders, priceChanges, prePurchase } = applePaywallGatedCopy();
+  return <section id="apple">
+    {[...words, renewal, reminders, priceChanges, prePurchase].map(line => line && <p key={line}>{line}</p>)}
+    <p><a href={APPLE_UK_TERMS_URL}>Apple’s terms</a></p>
+  </section>;
 }
 
 function FreeTerms({ accounts, membershipProposed, email }: { accounts: boolean; membershipProposed: boolean; email: string | null }) {

@@ -24,15 +24,15 @@ export const APPLE_REFUND = "https://reportaproblem.apple.com";
 
 /** CLM-400-236 and 237. Hidden until approved, like every line with an id. */
 export const APPLE_ACCOUNT = {
-  paid: "You pay for this subscription through Apple.",
+  paid: "You bought this subscription through Apple.",
   renews: (date: string) => `It renews automatically. Your current period ends on ${date}.`,
   stopped: (date: string) => `It will not renew. It ends on ${date}.`,
   grace: "Apple could not take your last payment. Check your payment details with Apple to keep your membership.",
-  retry: "Apple could not take your last payment, so your membership is paused. Check your payment details with Apple.",
+  retry: "Apple couldn’t take your last payment. Access through this subscription is paused. Apple may try to charge you again. Check your payment details or cancel with Apple.",
   ended: "It has ended.",
   manage: "Manage or cancel with Apple",
   refund: "Ask Apple for a refund",
-  twice: "You’re paying for KeepWise twice: through Apple and another way. Cancel one of them. If you need help, email us.",
+  twice: "Your household is paying for KeepWise twice. One subscription is through Apple. Check which subscription to keep before cancelling the other. If you need help, email us.",
 } as const;
 export const appleLinesReady = () => claimSignedOff("CLM-400-236");
 export const appleTwiceReady = () => claimSignedOff("CLM-400-237");
