@@ -538,6 +538,13 @@ describe("first-phone answers in this browser", () => {
     b.changeAnswers(a, started);
     expect(b.readAnswers()).toEqual(a);
     expect(b.answersFor()).toEqual([]);
+    // Nor when the adult then ticks Keep, or opens them again later (roll-102 Q03 J01-1).
+    const { made } = JSON.parse(data.get(STORAGE_KEY)!);
+    b.setAnswers(a, true);
+    expect(b.answersFor()).toEqual([]);
+    expect(JSON.parse(data.get(STORAGE_KEY)!).made).not.toBe(made);
+    vi.resetModules();
+    expect((await import("../lib/first-phone/browser")).answersFor()).toEqual([]);
   });
 
   it("asks again before clearing the same answers kept afresh after a clear (roll-72 Q02 J01-3)", async () => {

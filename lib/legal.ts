@@ -111,6 +111,9 @@ async function buyingFromApple() {
   return isReviewPurchaser((await getCurrentUser())?.email);
 }
 
+/** The address people really write to: the one set on the Worker, or the one in the build. */
+export const supportEmailNow = (): string | null => supportAddress(process.env.SUPPORT_EMAIL?.trim()) ?? supportAddress(legal.supportEmail) ?? null;
+
 /** Follow the same release and launch lists as navigation. Preview has no sign-in or payments. */
 export async function noticeDetails() {
   const accounts = !isPreviewSite() && !!servedPath("/account");
@@ -120,7 +123,7 @@ export async function noticeDetails() {
   // stripeConfig checks the system price too. The local billing adapter and file outbox never open sales.
   const selling = membershipProposed && await salesOpen() && checkoutOpenNow() && !!(await paymentsHere());
   // This server-side override cannot open checkout.
-  const email = supportAddress(process.env.SUPPORT_EMAIL?.trim()) ?? supportAddress(legal.supportEmail) ?? null;
+  const email = supportEmailNow();
   return {
     identity: [legal.name, legal.address].filter(value => value !== "to be confirmed").join(", "),
     seller: companyReady() ? companyDisclosure(email) : null,
@@ -165,6 +168,12 @@ export function noticesReady(scope: NoticeScope | undefined, email: string | nul
   const deletes = deletionRuns || (published && retentionRunning());
   return legalReady() && icoShown && privacyChecked(scope, published) && setUpAsChecked(scope, email, deletes) && (scope === "site" || groupApproved("notice"));
 }
+
+/**
+ * For the launch check: the notice as this build and its settings would show it, with the address people really write to, and automatic deletion
+ * switched on in the same settings (Astra roll-102 Q01 J01-1). That the timer then runs is looked at on the site itself.
+ */
+export const noticeReadyToOpen = (icoShown: boolean): boolean => noticesReady("payments", supportEmailNow(), icoShown, retentionRunning());
 
 function companyReady(): boolean {
   return [legal.name, legal.companyNumber, legal.registeredIn, legal.registeredOffice, legal.address]

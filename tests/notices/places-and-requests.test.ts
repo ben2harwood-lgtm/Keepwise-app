@@ -180,9 +180,16 @@ describe("one run's calls", () => {
   });
   it("starts no outside call once only the last ones are left, so what was done can still be recorded", async () => {
     const budget = new RequestBudget(5); const fetcher = vi.fn(async () => new Response("{}")); const get = budget.fetch(fetcher as never, 2);
-    for (let i = 0; i < 3; i++) await get("https://api.stripe.test/");
-    await expect(get("https://api.stripe.test/")).rejects.toThrow("requests_spent");
+    for (let i = 0; i < 3; i++) await get("https://api.stripe.com/");
+    await expect(get("https://api.stripe.com/")).rejects.toThrow("requests_spent");
     expect(fetcher).toHaveBeenCalledTimes(3); expect(budget.used).toBe(3); expect(budget.room(2)).toBe(true);
+  });
+  it("sends nothing on to another place, and says so when it is asked to (roll-102)", async () => {
+    for (const status of [301, 307, 308]) {
+      const fetcher = vi.fn(async (..._: unknown[]) => new Response(null, { status, headers: { location: "https://elsewhere.example/" } })); const get = new RequestBudget(5).fetch(fetcher as never);
+      await expect(get("https://api.resend.com/emails", { method: "POST", body: "a@b.example" })).rejects.toThrow("unexpected_destination");
+      expect(fetcher).toHaveBeenCalledTimes(1); expect(fetcher.mock.calls[0][1]).toMatchObject({ redirect: "manual" });
+    }
   });
   it("counts support's own email", async () => {
     const failing = { kwn_cancellation_work: [{ key: "case", user_id: "u", subscription_id: "s", action: "cancel", invoice_id: null, notified_at: NOW.toISOString(), channel: "account",

@@ -123,8 +123,8 @@ export async function appRecord(store: AppleStore | null | undefined): Promise<s
 }
 
 /**
- * Asked before Apple's sheet. Only a 200 with a UUID token and a well-formed hash opens it. With the plugin, the app's
- * signed record goes too, when StoreKit has one; without it the request is {productId} alone.
+ * Asked before Apple's sheet. Only a 200 with a UUID token and a well-formed hash opens it. For Apple's
+ * reviewer the caller gives the plugin, and the app's signed record goes too. For everyone else the request is {productId} alone.
  */
 export async function startPurchase(productId: string, store: AppleStore | null = null): Promise<Start> {
   const appTransaction = await appRecord(store);

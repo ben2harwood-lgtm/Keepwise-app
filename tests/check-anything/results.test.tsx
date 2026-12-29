@@ -88,7 +88,7 @@ describe("Checker verdict summaries", () => {
       const html = message(text, options);
       expect(html).toContain("Check incomplete");
       expect(summary(html)[0]).toMatch(/part/i);
-      expect(html).toMatch(/first part of this message|part of the picture/i);
+      expect(html).toMatch(/only part of this message|part of the picture/i);
     }
     for (const input of ["x".repeat(20_000), "Привет, это мой новый номер"]) {
       const html = message(input);

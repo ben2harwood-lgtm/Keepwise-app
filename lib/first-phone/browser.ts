@@ -133,6 +133,9 @@ export function clearedSince(started: string | null): boolean {
   return stored.state === "none" || (stored.state === "withdrawn" && stored.asked) || (stored.state === "kept" && stored.made !== (contents(started)?.made ?? null));
 }
 
+/** Which record the kept answers are in, for a page that must notice when another takes its place. */
+export const answersMark = (): string | null => contents(answersNow().record)?.made ?? null;
+
 /** Where answers taken from this record came from. Null when it isn't one. */
 function copyFrom(raw: string | null): typeof copyOf {
   const kept = contents(raw);
@@ -375,10 +378,12 @@ export function setAnswers(choices: FirstPhoneChoices | null, keep = false) {
     // Nor does it undo another tab's word on whose the same answers are.
     const now = answersNow();
     const kept = contents(now.record);
-    // Answers from a file don't say whose they are, so they take nobody from the record they replace (Astra roll-72 Q02 J01-2).
-    const theirs = from !== "file" && sameChoices(kept?.choices ?? null, choices) ? kept!.children : [];
+    // Only answers that came from this very record carry on in it. Answers from a file, or given here on their own, don't say
+    // whose they are, so they take nobody from the record they replace, and begin a new one (Astra roll-72 Q02 J01-2, roll-102 Q03 J01-1).
+    const same = kept !== null && (!temporary || (from === "unsaved" ? sameRecord(now.record, meantToReplace) : copyOf !== null && copyOf.made === kept.made));
+    const theirs = same && sameChoices(kept.choices, choices) ? kept.children : [];
     const children = new Set([...(sameChoices(now.choices, choices) ? now.children : []), ...theirs]);
-    lastShown = write(choices, [...children], kept && from !== "file" ? kept.made : newMark());
+    lastShown = write(choices, [...children], same ? kept.made : newMark());
     dropTemporary();
     return;
   }

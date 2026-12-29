@@ -132,7 +132,7 @@ export const AREAS: readonly TopicArea[] = [
     line: "Phones, tablets, computers, consoles, school devices and the router.",
     items: ["Apple Screen Time", "Google Family Link", "Your broadband router", "School devices", "A first phone"],
     pillar: "Set up right and live well",
-    aiAge: "Phones, speakers and computers now come with AI assistants built in. Start with the device settings and your home wi-fi, then check each app. Home broadband filters don’t cover mobile data or other networks.",
+    aiAge: "Phones, speakers and computers now come with AI assistants built in. Start with the device settings and your home wi-fi, then check each app. Don’t assume your home broadband filters cover mobile data or other networks. Check with your provider.",
     links: {
       "Apple Screen Time": "/apps/apple-screen-time",
       "Google Family Link": "/apps/google-family-link",

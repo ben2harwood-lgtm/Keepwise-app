@@ -7,7 +7,7 @@ import { ShareToFamily } from "./ShareToFamily";
 import styles from "./FreeTools.module.css";
 import { PrintButton } from "./PrintButton";
 import { printPage } from "../../lib/files/output";
-import { forgetOnLeave } from "../../features/library-search/ui/forget";
+import { forgetOnLeave, forgetWhenHidden } from "../../features/library-search/ui/forget";
 import { CODE_WORD_FIXES as FIX, HELD_BANK, CODE_WORD_LANDLINE as LANDLINE, SIGNED_999 } from "../../lib/free-tools/code-word-fixes";
 
 /**
@@ -82,7 +82,8 @@ export function ukNational(number: string): string | null {
     if (!international.startsWith("44")) return null;
     national = international.slice(2).replace(/^0/, "");
   }
-  return /^(?:[237]\d{9}|1\d{8,9})$/.test(national) ? national : null;
+  // Big city areas, 011x and 01x1, always have ten digits after the zero (Ofcom), so a digit is missing there.
+  return /^(?:[237]\d{9}|1\d{8,9})$/.test(national) && !/^1(?:1\d|\d1)\d{6}$/.test(national) ? national : null;
 }
 
 /** A number nobody could dial, or one that isn't a complete UK number. Blank is fine. type="tel" checks none of this. */
@@ -139,6 +140,8 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
   }
   // Corrected: what was typed goes when the page is left, so the browser's back button doesn't bring it back (Astra R41 J01-14).
   useEffect(() => (fixed ? forgetOnLeave(window, clear) : undefined), [fixed]);
+  // A suggested word goes when the parent switches app or tab too. Names and numbers stay (Astra roll-96 Q14 J01-5).
+  useEffect(() => (fixed ? forgetWhenHidden(document, () => setSuggestion(null)) : undefined), [fixed]);
   function print(which: Only) {
     if (check) { setBlocked(true); return; }
     setBlocked(false);

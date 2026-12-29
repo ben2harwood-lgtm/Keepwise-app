@@ -16,7 +16,7 @@ import { dashboardApprovals } from "../../lib/household/approval.mjs";
 import { PLAN_REMINDERS } from "../../lib/household/reminders-switch";
 import { COURSE_SESSIONS } from "../../lib/course/sessions";
 import { FRESHNESS_OPEN, GUIDE_CHECK_DATES_OPEN } from "../../lib/launch";
-import { legal, noticesReady } from "../../lib/legal";
+import { legal, noticeReadyToOpen, retentionRunning } from "../../lib/legal";
 import { launchHolds } from "../../lib/opening-holds";
 import { servedPath } from "../../lib/release";
 import { claimSignedOff } from "../../lib/trust/claims";
@@ -61,7 +61,7 @@ describe("the one full launch", () => {
   it("shows a finished privacy notice, with the postal address people can complain to", () => {
     // Every version of the complaints line points to the address, so an email alone isn't enough.
     expect(legal.address, "no postal address").not.toBe("to be confirmed");
-    // The daily deletion is checked on the live project itself, and recorded in lib/privacy-verification.ts.
-    expect(noticesReady("payments", legal.supportEmail, !!icoRegistration(legal.icoNumber, legal.name), true), "the notice is still a draft").toBe(true);
+    expect(retentionRunning(), "automatic deletion is off: set RETENTION_ERASE=1 and RETENTION_TIMER_SECRET as on the Worker").toBe(true);
+    expect(noticeReadyToOpen(!!icoRegistration(legal.icoNumber, legal.name)), "the notice is still a draft").toBe(true);
   });
 });

@@ -18422,9 +18422,13 @@
     },
     {
       "id": "CLM-9671",
-      "wording": "Only the first part of this message arrived from the app. Copy the whole message and paste it in the box to check all of it.",
-      "sources": ["components/check-anything/CheckAnything.tsx"],
-      "surfaces": ["/library/check"],
+      "wording": "The app may have shared only part of this message. Copy the whole message and paste it in the box to check all of it.",
+      "sources": [
+        "components/check-anything/CheckAnything.tsx"
+      ],
+      "surfaces": [
+        "/library/check"
+      ],
       "kind": "boundary",
       "evidence": "Check anything result wording that was not yet in the register, found by tests/check-anything/claims-coverage.test.tsx on 22 Dec 2026 and registered for Ben's review. Source: message note \"shared-text-cut\" in components/check-anything/CheckAnything.tsx.",
       "scope": "Check anything, message note \"shared-text-cut\".",
@@ -18520,9 +18524,13 @@
     },
     {
       "id": "CLM-9678",
-      "wording": "Passes you on to a different website than the one it starts with.",
-      "sources": ["components/check-anything/CheckAnything.tsx"],
-      "surfaces": ["/library/check"],
+      "wording": "Looks like it may pass you on to a different website.",
+      "sources": [
+        "components/check-anything/CheckAnything.tsx"
+      ],
+      "surfaces": [
+        "/library/check"
+      ],
       "kind": "boundary",
       "evidence": "Check anything result wording that was not yet in the register, found by tests/check-anything/claims-coverage.test.tsx on 22 Dec 2026 and registered for Ben's review. Source: link finding \"redirects-elsewhere\" in components/check-anything/CheckAnything.tsx.",
       "scope": "Check anything, link finding \"redirects-elsewhere\".",
@@ -18534,9 +18542,13 @@
     },
     {
       "id": "CLM-9679",
-      "wording": "Uses the name ${l.brand}, but it isn't ${l.brand}'s own web address.",
-      "sources": ["components/check-anything/CheckAnything.tsx"],
-      "surfaces": ["/library/check"],
+      "wording": "Uses the name ${l.brand}, but we don't recognise this as one of its own addresses.",
+      "sources": [
+        "components/check-anything/CheckAnything.tsx"
+      ],
+      "surfaces": [
+        "/library/check"
+      ],
       "kind": "boundary",
       "evidence": "Check anything result wording that was not yet in the register, found by tests/check-anything/claims-coverage.test.tsx on 22 Dec 2026 and registered for Ben's review. Source: link finding \"brand-name-elsewhere\" in components/check-anything/CheckAnything.tsx. The brand name is filled in at run time, so the wording is quoted in its source form.",
       "scope": "Check anything, link finding \"brand-name-elsewhere\".",
@@ -18548,9 +18560,13 @@
     },
     {
       "id": "CLM-9680",
-      "wording": "Spelt to look like ${l.brand}, but it isn't ${l.brand}'s own web address.",
-      "sources": ["components/check-anything/CheckAnything.tsx"],
-      "surfaces": ["/library/check"],
+      "wording": "Looks similar to ${l.brand}'s address, but we don't recognise it as one of its own.",
+      "sources": [
+        "components/check-anything/CheckAnything.tsx"
+      ],
+      "surfaces": [
+        "/library/check"
+      ],
       "kind": "boundary",
       "evidence": "Check anything result wording that was not yet in the register, found by tests/check-anything/claims-coverage.test.tsx on 22 Dec 2026 and registered for Ben's review. Source: link finding \"brand-lookalike\" in components/check-anything/CheckAnything.tsx. The brand name is filled in at run time, so the wording is quoted in its source form.",
       "scope": "Check anything, link finding \"brand-lookalike\".",
@@ -18618,9 +18634,13 @@
     },
     {
       "id": "CLM-9685",
-      "wording": "Opens a private chat with a number or account the message gives you.",
-      "sources": ["components/check-anything/CheckAnything.tsx"],
-      "surfaces": ["/library/check"],
+      "wording": "Looks like a link to a messaging account or chat.",
+      "sources": [
+        "components/check-anything/CheckAnything.tsx"
+      ],
+      "surfaces": [
+        "/library/check"
+      ],
       "kind": "boundary",
       "evidence": "Check anything result wording that was not yet in the register, found by tests/check-anything/claims-coverage.test.tsx on 22 Dec 2026 and registered for Ben's review. Source: link finding \"chat-redirect\" in components/check-anything/CheckAnything.tsx.",
       "scope": "Check anything, link finding \"chat-redirect\".",
@@ -18632,9 +18652,13 @@
     },
     {
       "id": "CLM-9686",
-      "wording": "The message mentions ${l.brand}, but this link doesn't go to ${l.brand}'s own website.",
-      "sources": ["components/check-anything/CheckAnything.tsx"],
-      "surfaces": ["/library/check"],
+      "wording": "The message mentions ${l.brand}, but we don't recognise this link as one of its own addresses.",
+      "sources": [
+        "components/check-anything/CheckAnything.tsx"
+      ],
+      "surfaces": [
+        "/library/check"
+      ],
       "kind": "boundary",
       "evidence": "Check anything result wording that was not yet in the register, found by tests/check-anything/claims-coverage.test.tsx on 22 Dec 2026 and registered for Ben's review. Source: link finding \"mentioned-brand-elsewhere\" in components/check-anything/CheckAnything.tsx. The brand name is filled in at run time, so the wording is quoted in its source form.",
       "scope": "Check anything, link finding \"mentioned-brand-elsewhere\".",
@@ -34892,7 +34916,7 @@
     },
     {
       "id": "CLM-855",
-      "wording": "Named educator and safeguarding lead for the course",
+      "wording": "Named educator for the course",
       "sources": [
         "content/trust/people.json"
       ],
@@ -54210,7 +54234,7 @@
     },
     {
       "id": "CLM-3886",
-      "wording": "If you turn on plan reminders and have saved choices, a cookie called kw_plan_kept tells us that this browser previously held saved choices for your account. It holds a random value and a code linked to your account, but none of those choices. It lasts up to a year. This browser also keeps the date you turned reminders on, a marker beside your saved choices, and the date a backup was last prepared here. Both dates are kept with a coded reference to your account. Reminders stop after a year, and these records are removed the next time you open your library here. We use the cookie and records with your consent to show backup and recovery reminders. You can turn reminders off at any time. Turning them off, signing out here or clearing everything removes the records and the cookie. If you turn reminders off or clear everything and we can’t remove the cookie, for example because you’re offline, we’ll tell you.",
+      "wording": "If you turn on plan reminders and have saved choices, a cookie called kw_plan_kept tells us that this browser previously held saved choices for your account. It holds a random value and a code linked to your account, but none of those choices. It lasts up to a year. This browser also keeps the date you turned reminders on, a marker beside your saved choices, and the date a backup was last prepared here. Both dates are kept with a coded reference to your account. Reminders stop after a year, and these records are removed the next time you open your library here. We use the cookie and records with your consent to show backup and recovery reminders. You can turn reminders off at any time. Turning reminders off removes the two dates. If we can’t remove the cookie, the marker may stay too. We’ll tell you if this happens when you turn reminders off or clear everything.",
       "sources": [
         "app/privacy/page.tsx"
       ],
@@ -59418,7 +59442,7 @@
     },
     {
       "id": "CLM-437-017",
-      "wording": "This browser also keeps two random codes with your ticks: one for your plan and one for your last change. They help it tell old ticks from new ones.",
+      "wording": "This browser also keeps a random code for your last change and, if your plan has one, a random code for your plan. They help it tell old ticks from new ones.",
       "sources": [
         "app/privacy/page.tsx"
       ],
@@ -66401,7 +66425,7 @@
     },
     {
       "id": "CLM-1227-032",
-      "wording": "Zoho runs our inbox for us. It may handle your message outside the UK. Zoho says it uses approved contract terms when its support teams in other countries need to see information. We remove ordinary support messages from our inbox within 12 months of the last message, or sooner if appropriate. We keep messages needed for a complaint or legal claim until that matter is settled. After a message leaves the bin, Zoho normally keeps it recoverable for 30 days and removes it from its standard backups after three months. It keeps delivery records for six months from delivery.",
+      "wording": "Zoho runs our inbox for us. It may handle your message outside the UK. Its support teams, including in India, may need to see information to help us. We remove ordinary support messages from our inbox within 12 months of the last message, or sooner if appropriate. We keep messages needed for a complaint or legal claim until that matter is settled. After a message leaves the bin, Zoho normally keeps it recoverable for 30 days and removes it from its standard backups after three months. It keeps delivery records for six months from delivery.",
       "sources": [
         "app/privacy/page.tsx"
       ],
@@ -66463,7 +66487,7 @@
       "evidence": "Written 28 Dec 2026 after the outside check (roll-12 Q23, J01-1 and J01-2): the free site must say who handles visitors' details before our own provider checks are finished. Cloudflare's published agreement, version 6.4, 3 April 2026, clauses 1.1(h), 1.1(q) and 6.2(b). Reworded 28 Dec after roll-30 Q02 and Q03 with the published figures: Cloudflare's security events and analytics (31 days on our plan), Zoho's deletion policy (30 days, then three months), its message trace (six months) and its privacy FAQ (standard contract terms for support access from India). Its recheck, then Ben, due before merge.",
       "scope": "The opening privacy notice, while the provider checks for the free site aren't recorded.",
       "owner": "KW-PRIVACY-OPENING",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The provider checks are recorded, or a provider or what the site collects changes."
     },
     {
@@ -67328,9 +67352,13 @@
     },
     {
       "id": "CLM-8707",
-      "wording": "We plan to remove these unused sign-in records 30 days after you last asked for a code.",
-      "sources": ["app/privacy/page.tsx"],
-      "surfaces": ["/privacy"],
+      "wording": "We plan to remove these unused sign-in records within 30 days of when you last asked for a code.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
       "kind": "privacy",
       "evidence": "Follows the outside check A16, 26 Dec 2026, in our own words. Checked against the code in this branch. Its recheck, then Ben, due before merge.",
       "scope": "The opening privacy notice, terms and account deletion.",
@@ -68062,9 +68090,13 @@
     },
     {
       "id": "CLM-8842",
-      "wording": "Call back on a number you already have before acting.",
-      "sources": ["components/marketing/product.ts"],
-      "surfaces": ["/what-you-get"],
+      "wording": "Check who is really calling before you act.",
+      "sources": [
+        "components/marketing/product.ts"
+      ],
+      "surfaces": [
+        "/what-you-get"
+      ],
       "kind": "boundary",
       "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
       "scope": "The public pages, before the 3 January opening.",
@@ -68110,9 +68142,13 @@
     },
     {
       "id": "CLM-8846",
-      "wording": "Answer the scariest AI trick, a cloned voice, with a rule the whole family can hold: hang up and call back on a number you already have.",
-      "sources": ["components/marketing/product.ts"],
-      "surfaces": ["/what-you-get"],
+      "wording": "Answer the scariest AI trick, a cloned voice, with a rule the whole family can hold: hang up, then call the real person from a different phone line, on a number you already have.",
+      "sources": [
+        "components/marketing/product.ts"
+      ],
+      "surfaces": [
+        "/what-you-get"
+      ],
       "kind": "boundary",
       "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
       "scope": "The public pages, before the 3 January opening.",
@@ -69058,9 +69094,13 @@
     },
     {
       "id": "CLM-8944",
-      "wording": "Home broadband filters don’t cover mobile data or other networks.",
-      "sources": ["lib/topics/areas.ts"],
-      "surfaces": ["/topics"],
+      "wording": "Don’t assume your home broadband filters cover mobile data or other networks. Check with your provider.",
+      "sources": [
+        "lib/topics/areas.ts"
+      ],
+      "surfaces": [
+        "/topics"
+      ],
       "kind": "boundary",
       "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
       "scope": "The public pages, before the 3 January opening.",
@@ -69753,14 +69793,21 @@
     {
       "id": "CLM-499-048",
       "wording": "This pack uses the answers and ticks saved in this browser.",
-      "sources": ["components/FirstPhonePack.tsx"],
-      "surfaces": ["/library/first-phone/pack"],
+      "sources": [
+        "components/FirstPhonePack.tsx"
+      ],
+      "surfaces": [
+        "/library/first-phone/pack"
+      ],
       "kind": "boundary",
       "evidence": "Words from the outside check B16, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
       "scope": "Members' pages and the steps they share, before sign-in opens.",
       "owner": "KW-MEMBER-LINES",
       "status": "pending-ben",
-      "withdrawWhen": "The source, the maker's instructions or what the site does changes."
+      "withdrawWhen": "The source, the maker's instructions or what the site does changes.",
+      "lines": [
+        "This pack uses your saved answers without your saved ticks."
+      ]
     },
     {
       "id": "CLM-499-049",
@@ -79053,9 +79100,17 @@
     {
       "id": "CLM-499-825",
       "wording": "Ticks you make here last only while this page is open. We couldn’t read your saved ticks, and we have not changed them.",
-      "lines": ["We still couldn’t read your saved ticks.", "The ones on this page are still here."],
-      "sources": ["components/FirstPhoneWalkthrough.tsx"],
-      "surfaces": ["/library/first-phone"],
+      "lines": [
+        "We still couldn’t read your saved ticks.",
+        "The ones on this page are still here.",
+        "Your saved answers are no longer in this browser. The ticks on this page are still here."
+      ],
+      "sources": [
+        "components/FirstPhoneWalkthrough.tsx"
+      ],
+      "surfaces": [
+        "/library/first-phone"
+      ],
       "kind": "boundary",
       "evidence": "Shown for ticks made after the saved record couldn't be read. Nothing is written (tests/first-phone-pack-current.test.tsx).",
       "scope": "Members' pages and the steps they share, before sign-in opens.",
@@ -79066,9 +79121,16 @@
     {
       "id": "CLM-499-826",
       "wording": "The ones on this page are still here, but they are not saved.",
-      "lines": ["We couldn’t read your saved ticks."],
-      "sources": ["components/FirstPhoneWalkthrough.tsx"],
-      "surfaces": ["/library/first-phone"],
+      "lines": [
+        "We couldn’t read your saved ticks.",
+        "Your saved answers are no longer in this browser. The ticks on this page are still here, but they are not saved."
+      ],
+      "sources": [
+        "components/FirstPhoneWalkthrough.tsx"
+      ],
+      "surfaces": [
+        "/library/first-phone"
+      ],
       "kind": "boundary",
       "evidence": "Shown when going back to the saved ticks fails. The ticks on the page stay (tests/first-phone-pack-current.test.tsx).",
       "scope": "Members' pages and the steps they share, before sign-in opens.",
@@ -79965,9 +80027,13 @@
     },
     {
       "id": "CLM-1227-011",
-      "wording": "Being blackmailed? If anyone is in immediate danger or someone is threatening violence, call 999 now. Otherwise call the police on 101 now. Don’t pay.",
-      "sources": ["lib/safety/printed-pack-lines.ts"],
-      "surfaces": ["/library/first-phone/pack"],
+      "wording": "Being blackmailed? If anyone is in immediate danger, someone is threatening violence or the blackmail is happening now, call 999 now. Otherwise call the police on 101 now. Don’t pay.",
+      "sources": [
+        "lib/safety/printed-pack-lines.ts"
+      ],
+      "surfaces": [
+        "/library/first-phone/pack"
+      ],
       "kind": "boundary",
       "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held, so it shows on no page. Sources and reasons: emergency-pages/after-astra-26-dec/. The printed pack.",
       "scope": "Held safety correction.",
@@ -162088,7 +162154,7 @@
     },
     {
       "id": "CLM-1227-043",
-      "wording": "The KeepWise app on iPhone and Android shows this website and a few pages of its own, so everything in this notice applies there too. The app also keeps a few things on your phone: your reminder and lock choices, which family course session to go back to, and whether a household plan is saved for use without a connection. While you’re signed in, it keeps a scrambled mark for your account, so it can notice if your sign-in ends or a different adult signs in. The mark doesn’t show your email address, and it can’t be used to sign in. The app removes it when you sign out, or when it notices your sign-in has ended. The random code used to make the mark stays until you delete the app. On Android the app also keeps the folder you chose for saved files and a random code that shows a reminder really came from the app. It doesn’t send these to us.",
+      "wording": "The KeepWise app on iPhone and Android shows this website and a few pages of its own, so everything in this notice applies there too. The app also keeps a few things on your phone: your reminder and lock choices, which family course session to go back to, and whether a household plan is saved for use without a connection. While you’re signed in, it keeps a scrambled mark for your account, so it can notice if your sign-in ends or a different adult signs in. The mark doesn’t show your email address, and it can’t be used to sign in. The app removes it when you sign out, or when it notices your sign-in has ended. The random code used to make the mark stays until you delete the app or clear its storage on Android. On Android the app also keeps the folder you chose for saved files and a random code that shows a reminder really came from the app. It doesn’t send these to us.",
       "lines": [
         "If you use the KeepWise app."
       ],
@@ -162155,7 +162221,7 @@
     },
     {
       "id": "CLM-1227-058",
-      "wording": "When you sign out in the app, its lock goes back on. The app also forgets which course session to go back to, whether a plan is saved and any folder you chose. If your sign-in runs out while the app is closed, the lock goes back on and the app forgets these things the next time it opens. Your reminders stay until you turn them off in the app or delete the app, even if you delete your account. Deleting the app doesn’t delete your KeepWise account.",
+      "wording": "When you sign out in the app, its lock goes back on. The app also forgets which course session to go back to, whether a plan is saved and any folder you chose. If your sign-in runs out while the app is closed, the lock goes back on and the app forgets these things when it next detects that your sign-in has ended. On iPhone, this may have to wait until the website responds. Until then, your previous settings may remain. Your reminders stay until you turn them off in the app, delete the app or clear its storage on Android, even if you delete your account. Deleting the app doesn’t delete your KeepWise account.",
       "sources": [
         "lib/privacy-app-words.ts"
       ],
@@ -162173,7 +162239,7 @@
       "id": "CLM-1227-047",
       "wording": "Apple takes the payment and handles Apple refund requests. Apple tells us about changes to your subscription, and we check its current status regularly. If you restore a purchase, we receive Apple’s signed details of subscriptions you are currently entitled to and check them with Apple again.",
       "lines": [
-        "When you start a purchase, the app may also send us Apple’s signed record of your app download, including an identifier linked to that download. We use it to distinguish Apple’s test purchases from real ones. Our legal basis is our legitimate interest in checking purchases and preventing mistakes. We use this record only while we answer that request, and we don’t keep it."
+        "When Apple’s reviewers test a purchase, the app may send us Apple’s signed record of the app download, including an identifier linked to their Apple Account and this app. We use it to check that the purchase is a test. Our legal basis is our legitimate interest in preventing mistaken purchases. We use this record only while answering that request and don’t keep it."
       ],
       "sources": [
         "lib/privacy-app-words.ts"
@@ -162451,7 +162517,7 @@
     },
     {
       "id": "CLM-1227-065",
-      "wording": "If a purchase in our iPhone app needs another step before it can finish, such as approval from someone in your Apple family group, the phone keeps a note of the membership you chose, when you asked and two codes that stand for your account. The note holds no name or email address. We use it to avoid offering you the same purchase again while you wait. It counts for 24 hours. The app deletes it when it receives the matching purchase or when it next checks after the 24 hours have passed. Signing out doesn’t delete it.",
+      "wording": "If a purchase in our iPhone app needs another step before it can finish, such as approval from someone in your Apple family group, the phone keeps a note of the membership you chose, when you asked and two codes that stand for your account. The note holds no name or email address. We use it to avoid offering you the same purchase again while you wait. It counts for 24 hours. The app deletes the note when it receives the matching purchase or when it next checks after 24 hours. If Apple sends a purchase for that membership without an account code, the app clears all waiting notes for that membership on this phone. Signing out doesn’t delete it.",
       "sources": [
         "lib/privacy-app-words.ts"
       ],
@@ -162516,7 +162582,7 @@
     },
     {
       "id": "CLM-422-963",
-      "wording": "On a call with them? Hang up. Use a different phone line if you can. If you call your bank on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then contact the organisation on a number from a card, bill or statement, or its own website that you type in yourself. Don't use a number from a search advert. If they said they were the police, call 101.",
+      "wording": "On a call with them? Hang up. Use a different phone line if you can. If you call your bank, a relative or any non-emergency number on the landline they rang, first ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Or wait at least 10 to 15 minutes after hanging up, because the scammer may still be connected. Never wait to call 999. Then contact the organisation on a number from a card, bill or statement, or its own website that you type in yourself. Don't use a number from a search advert. If they said they were the police, call 101. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
       "sources": [
         "components/check-anything/CheckAnything.tsx"
       ],
@@ -162551,7 +162617,7 @@
     },
     {
       "id": "CLM-422-967",
-      "wording": "Use a different phone line if you can. If you call your bank on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Call your bank on the number on your card or statement, or dial 159 yourself. 159 will never call you. It connects you to participating UK banks only. If it doesn't work for your bank or from your phone network, use the number on your card or statement. For anyone else, call them back from a different phone line if you can, on a number you already have, not one they gave you.",
+      "wording": "Hang up. Use a different phone line if you can. If you call your bank, a relative or any non-emergency number on the landline they rang, first ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Or wait at least 10 to 15 minutes after hanging up, because the scammer may still be connected. Never wait to call 999. Call your bank on the number on your card or statement, or dial 159 yourself. 159 will never call you. It connects you only to participating banks and other financial providers. If it doesn't work for your bank or from your phone network, use the number on your card or statement. For anyone else, call them back from a different phone line if you can, on a number you already have, not one they gave you.",
       "sources": [
         "features/check-anything/ui/next-step.ts"
       ],
@@ -166754,7 +166820,7 @@
     },
     {
       "id": "CLM-433-026",
-      "wording": "Keep phones outside the bedroom overnight.",
+      "wording": "Keep phones outside the bedroom overnight unless needed for calls, alarms, health monitoring or accessibility.",
       "sources": [
         "lib/quiz-result.ts"
       ],
@@ -166818,7 +166884,7 @@
     },
     {
       "id": "CLM-1227-066",
-      "wording": "So that you can read them with no connection, this browser keeps copies of the free guides you open and our list of guides. Our app keeps the course session you’re on and the next one instead. The copies hold nothing you’ve told us, but someone who checks this device could see which guides you opened. We don’t keep copies of our guides about bullying, sexual pictures and AI companions. Signing out or deleting your account in this browser deletes the copies. Otherwise they stay until we replace them or you clear them in this browser’s site-data settings.",
+      "wording": "So that you can read them with no connection, this browser keeps copies of the free guides you open and our list of guides. Our app keeps the course session you’re on and the next one instead. The copies hold nothing you’ve told us, but someone who checks this device could see which guides you opened. We don’t keep copies of our guides about bullying, sexual pictures and AI companions. Signing out or deleting your account in this browser deletes the copies. Otherwise they stay until we replace them or you clear them in this browser’s site-data settings. Your browser may also remove them automatically.",
       "sources": [
         "lib/privacy-app-words.ts"
       ],

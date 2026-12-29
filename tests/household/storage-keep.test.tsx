@@ -224,6 +224,14 @@ describe("J06-7, J06-8: what the notes do", () => {
     expect(await setCookie(mark)).toBe(true);
     expect((mark.mock.calls[0] as unknown as [number])[0]).toBeLessThanOrEqual(355 * 86_400);
   });
+  it("takes the cookie away again when reminders were turned off while it was on its way (roll-102 Q08 W2.1)", async () => {
+    account.current = { owner: "owner-a" };
+    turnOnHeld("owner-a", today(), true);
+    const forget = vi.fn(async () => true);
+    expect(await setCookie(async () => { dropRecordsHeld(); return true; }, true, forget)).toBe(false);
+    expect(forget).toHaveBeenCalledTimes(1);
+    expect(cookieHere()).toBe(false);
+  });
 });
 
 describe("J06-9: the backup date", () => {

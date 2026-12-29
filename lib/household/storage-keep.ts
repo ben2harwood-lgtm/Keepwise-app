@@ -122,8 +122,11 @@ export function cookieHere(): boolean {
   if (cookie?.owner === who) return cookie.set;
   try { return currentAccount().kept === true; } catch { return false; }
 }
-/** Set or renew the cookie for what is left of the year. mark is the server action markPlanKept. */
-export async function setCookie(mark: (seconds: number) => Promise<boolean>, pressed = false): Promise<boolean> {
+/**
+ * Set or renew the cookie for what is left of the year. mark is the server action markPlanKept. If reminders were turned off while the
+ * answer was on its way, forget takes the cookie away again (Astra roll-102 Q08 W2.1).
+ */
+export async function setCookie(mark: (seconds: number) => Promise<boolean>, pressed = false, forget?: () => Promise<boolean | void>): Promise<boolean> {
   const who = owner();
   const seconds = cookieSeconds();
   if (!who || seconds <= 0 || !remindersOn(who)) return false;
@@ -133,6 +136,7 @@ export async function setCookie(mark: (seconds: number) => Promise<boolean>, pre
   let done = false;
   try { done = await mark(seconds) === true; } catch { /* Not set. */ }
   if (done && owner() === who) cookie = { owner: who, set: true };
+  if (done && forget && owner() === who && !remindersOn(who)) { await forgetCookie(forget); return false; }
   if (!done) refusedUntil = Date.now() + RETRY_MS;
   return done;
 }

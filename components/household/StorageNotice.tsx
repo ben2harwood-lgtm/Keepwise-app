@@ -136,7 +136,7 @@ export function StorageNotice({ baseSchema, markKept, forgetKept, restoreHref = 
           if (step.drop) dropRecordsHeld();
           return step;
         });
-        if (step.mark) await mark(markKept);
+        if (step.mark) await mark(markKept, forgetKept);
         if (step.forget && await forgetCookie(forgetKept) && step.dropMarker) {
           await withHouseholdLock(() => dropMarkerHeld(adult, planSaved(baseSchema)));
         } else if (!step.forget && step.dropMarker) await withHouseholdLock(() => dropMarkerHeld(adult, planSaved(baseSchema)));
@@ -182,8 +182,8 @@ export function StorageNotice({ baseSchema, markKept, forgetKept, restoreHref = 
 
 /** One cookie request at a time in this tab; a failed one is tried again on the next change. */
 let marking = false;
-async function mark(markKept: (seconds?: number) => Promise<boolean>) {
+async function mark(markKept: (seconds?: number) => Promise<boolean>, forgetKept: () => Promise<boolean>) {
   if (marking) return;
   marking = true;
-  try { await setCookie(markKept); } finally { marking = false; }
+  try { await setCookie(markKept, false, forgetKept); } finally { marking = false; }
 }

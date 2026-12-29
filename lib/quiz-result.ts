@@ -36,7 +36,7 @@ export function quizReducer(state: QuizState, action: QuizAction): QuizState {
 // Short actions reused from existing playbooks; no separate guidance catalogue.
 function firstAction(question: number): string {
   switch (question) {
-    case 1: return "Keep phones outside the bedroom overnight.";
+    case 1: return "Keep phones outside the bedroom overnight unless needed for calls, alarms, health monitoring or accessibility.";
     case 2: return "Review and tighten location permissions and contact settings together.";
     case 3: return "Agree they can come to you if something goes wrong and they will not lose the device.";
     case 4: return "Make clear that if a young person is targeted, they can come to you and it will not be treated as their fault.";

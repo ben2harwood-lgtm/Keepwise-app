@@ -137,6 +137,9 @@ describe("the quiet opening", () => {
     vi.stubEnv("KEEPWISE_RELEASE", "r0");
     expect(holdingHtml()).not.toContain('href="/sign-in"');
   });
+  it("offers nothing that an unchecked build at the real address wouldn't open (roll-102 Q06 J01-8)", () => {
+    expect(holdingHtml(true).match(/href="(?!\/icon|\/fonts)[^"]+"/g)).toEqual(['href="mailto:hello@keepwise.uk"', 'href="/emergency"']);
+  });
   it("shows only the words Ben approved, and loads nothing from elsewhere", () => {
     const register = JSON.parse(readFileSync("content/claims/register.json", "utf8"));
     const rows = (Array.isArray(register) ? register : register.claims) as { id: string; wording: string; status: string; approvedBy?: string }[];

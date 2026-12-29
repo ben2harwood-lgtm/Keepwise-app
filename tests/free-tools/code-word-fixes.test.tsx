@@ -299,6 +299,8 @@ describe("family code word: Astra B35 and B36", () => {
     }
     // What printing reads is what the check passed: every accepted UK form prints with no domestic zero after +44.
     const { unusableNumber } = await import("../../components/free-tools/CodeWordBuilder");
+    // A number with a digit missing in a big city area can't be dialled (roll-96 Q14 J01-3).
+    for (const n of ["0121 496 000", "0118 496 000", "+44 161 496 000"]) expect(unusableNumber(n), n).toBe(true);
     for (const n of ["+44 (0)20 7946 0000", "+44 (020) 7946 0000", "+44 020 7946 0000", "0044 (0)16977 0123"]) {
       expect(unusableNumber(n), n).toBe(false);
       expect(cardNumber(n), n).toMatch(/^\+44 [1-9]/);

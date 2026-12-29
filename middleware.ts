@@ -7,7 +7,7 @@ import { isStudyBuild, shouldServe } from "./lib/launch";
 import { membershipAccessDays } from "./lib/membership";
 import { accountPathAllowed, deletionRollback, isFreeSiteOnly, isFreeSitePath, isMembersNoCheckout, isSalesPath } from "./lib/release";
 import { PREVIEW_ROBOTS_HEADER, PREVIEW_ROBOTS_TXT, isPreviewSite } from "./lib/preview";
-import { HOLDING_HEADERS, HOLDING_ROBOTS, helpHtml, holdingAnswer, holdingHtml, holdingOn, LIVE_HOST, openWhileHolding, siteHost } from "./lib/holding";
+import { HOLDING_HEADERS, HOLDING_ROBOTS, helpHtml, holdingAnswer, holdingHtml, holdingOn, LIVE_HOST, openWhileHolding, siteHost, uncheckedLive } from "./lib/holding";
 import { isStoreApp, isStoreAppBlockedPath } from "./lib/store-app";
 import { syncPaused } from "./lib/sync/switch";
 import { allowHeader, clientIp, isLimitedPath, methodSupported, overLimit } from "./lib/edge-guard";
@@ -58,8 +58,9 @@ export function serve(request: NextRequest) {
   const holding = holdingAnswer(request.nextUrl.pathname,
     storeApp || signInHere(request.cookies) !== null, request.headers.get("host"));
   let response: NextResponse;
-  if (holding === "page") response = holdingPage();
-  else if (holding === "help") response = holdingPage(helpHtml());
+  const urgentOnly = uncheckedLive(request.headers.get("host"));
+  if (holding === "page") response = holdingPage(holdingHtml(urgentOnly));
+  else if (holding === "help") response = holdingPage(helpHtml(urgentOnly));
   else if ((holding === "closed" && !isReviewStart(request)) || (storeAppPath && storeApp)) response = notFound();
   else if (applePaywall) response = !isIosStoreApp(request.headers.get("user-agent")) ? notFound()
     // Its own switches decide, not the launch list, because no website visitor can open it. While sales are closed the page
@@ -188,7 +189,7 @@ function releaseResponse(request: NextRequest) {
   return notFound();
 }
 
-function holdingPage(html = holdingHtml()) {
+function holdingPage(html: string) {
   return new NextResponse(html, { headers: {
     "content-type": "text/html; charset=utf-8", "Cache-Control": "no-store", ...HOLDING_HEADERS } });
 }

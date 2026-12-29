@@ -83,7 +83,7 @@ const URGENT = ["/emergency", "/first-hour"];
  * been checked, so nobody is let past the "opening soon" page, invited families and the apps included (Astra roll-75 Q01
  * J01-2). Urgent help stays: taking it away would be worse, and a correction that waits keeps its signed words there.
  */
-const uncheckedLive = (host?: string | null) => maybeLive(host) && process.env.KEEPWISE_READY !== "1";
+export const uncheckedLive = (host?: string | null) => maybeLive(host) && process.env.KEEPWISE_READY !== "1";
 
 export function openWhileHolding(pathname: string, open = OPEN): boolean {
   const path = pathname.replace(/\/+$/, "") || "/";
@@ -146,11 +146,12 @@ ${body}
 </html>
 `;
 
-export function holdingHtml(): string {
+/** `urgentOnly`: a build that didn't pass every launch check opens nothing but urgent help, so nothing else is offered (Astra roll-102 Q06 J01-8). */
+export function holdingHtml(urgentOnly = false): string {
   const [signIn, contact, privacy, scammed] = HOLDING_COPY.links.wording.split(" · ").map(escape);
   const heading = escape(HOLDING_COPY.heading.wording);
   return shell(heading, "", `<main><h1>${heading}</h1><p>${escape(HOLDING_COPY.text.wording)}</p></main>
-<footer><nav aria-label="KeepWise"><ul>${isFreeSiteOnly() ? "" : `<li><a href="/sign-in">${signIn}</a></li>`}<li><a href="mailto:hello@keepwise.uk">${contact}</a></li><li><a href="/privacy">${privacy}</a></li><li><a href="/emergency">${scammed}</a></li></ul></nav></footer>`);
+<footer><nav aria-label="KeepWise"><ul>${isFreeSiteOnly() || urgentOnly ? "" : `<li><a href="/sign-in">${signIn}</a></li>`}<li><a href="mailto:hello@keepwise.uk">${contact}</a></li>${urgentOnly ? "" : `<li><a href="/privacy">${privacy}</a></li>`}<li><a href="/emergency">${scammed}</a></li></ul></nav></footer>`);
 }
 
 /**
@@ -175,11 +176,11 @@ export const HELP_COPY = {
 /** 159 stays plain text: this phone may be the one the scammer can control. */
 const dial = (line: string) => escape(line).replace(/\b(?:999|101|111|116 123|0800 1111|0808 808 8000)\b/g, (n) => `<a class="tel" href="tel:${n.replace(/ /g, "")}">${n}</a>`);
 
-export function helpHtml(): string {
+export function helpHtml(urgentOnly = false): string {
   const [, contact, privacy, scammed] = HOLDING_COPY.links.wording.split(" · ").map(escape);
   const { urgent, child, distress, mentalHealth, threat, dontPay, notFault, reportThreat, picture, hangUp, screen, bank } = HELP_COPY;
   const lines = (...of: { wording: string }[]) => of.map(({ wording }) => `<p>${dial(wording)}</p>`).join("");
   return shell(escape(urgent.wording), `h1.help{max-width:22ch;font-size:clamp(2rem,6vw,3.25rem);line-height:1.15}h2{max-width:28ch;margin-top:2.5rem;font:400 clamp(1.5rem,4vw,2rem)/1.2 Newsreader,Georgia,serif}main.help p{max-width:38rem;color:#fbfbf3}.tel{display:inline;font-weight:700;color:#f4d49e}`,
     `<main class="help"><h1 class="help">${dial(urgent.wording)}</h1>${lines(child, distress, mentalHealth)}<section id="child-threatened"><h2 id="sextortion">${escape(threat.wording)}</h2>${lines(urgent, distress, child, dontPay, notFault, reportThreat, picture)}</section><h2>${scammed}</h2>${lines(hangUp, screen, bank)}</main>
-<footer><nav aria-label="KeepWise"><ul><li><a href="mailto:hello@keepwise.uk">${contact}</a></li><li><a href="/privacy">${privacy}</a></li></ul></nav></footer>`);
+<footer><nav aria-label="KeepWise"><ul><li><a href="mailto:hello@keepwise.uk">${contact}</a></li>${urgentOnly ? "" : `<li><a href="/privacy">${privacy}</a></li>`}</ul></nav></footer>`);
 }

@@ -34,7 +34,8 @@ export default async function AppleMembershipPage() {
   // for them. Otherwise Restore and Manage only.
   const buying = (open || reviewing) && (user === null || await appleBuyerFree(user));
   const paywall = <ApplePaywall copy={copy} gated={applePaywallGatedCopy()} productIds={buying ? appleProductsOnSale() : []}
-    signedIn={user !== null} accountHash={user ? accountMark(user.id) : null} buying={buying} />;
+    signedIn={user !== null} accountHash={user ? accountMark(user.id) : null} buying={buying}
+    reviewer={session.status === "authenticated" && isReviewPurchaser(session.user.email)} />;
   // Buying is for this adult alone, so the browser check refuses the page to anyone else who has since signed in.
   return user ? <AdultPage owner={adultTag(user.id)}>{paywall}</AdultPage> : paywall;
 }

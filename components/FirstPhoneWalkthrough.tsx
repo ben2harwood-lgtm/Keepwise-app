@@ -492,6 +492,11 @@ export function CannotRead({ what, onRetry, onBlank, blankLabel }: {
   );
 }
 
+/**
+ * Whether the last ticks could not go in. Kept outside the page, because the answer can come after the adult has left it by a link
+ * (Astra roll-102 Q05 J01-4). A reload starts afresh.
+ */
+let lostTicks = false;
 /** Stays until the adult ticks something again: a save that could not go in is never dropped in silence. */
 function TicksDropped() {
   return <p role="alert" data-ticks-dropped>{TICKS_DROPPED}</p>;
@@ -505,8 +510,8 @@ function UnsavedNote({ unsaved, dropped, reloadFailed, onRetry, onReload }: {
     <div role="alert" data-unsaved>
       <p>Ticks you make here last only while this page is open. We couldn’t read your saved ticks, and we have not changed them.</p>
       <button type="button" className="button button-secondary" onClick={onReload}>Try to read the saved ticks again</button>
-      {reloadFailed && <p>We still couldn’t read your saved ticks. The ones on this page are still here.</p>}
-      {reloadFailed === "answers" && <NoAnswersYet />}
+      {reloadFailed === "ticks" && <p>We still couldn’t read your saved ticks. The ones on this page are still here.</p>}
+      {reloadFailed === "answers" && <><p>Your saved answers are no longer in this browser. The ticks on this page are still here.</p><NoAnswersYet /></>}
     </div>
   );
   if (unsaved === "failed") return (
@@ -515,8 +520,8 @@ function UnsavedNote({ unsaved, dropped, reloadFailed, onRetry, onReload }: {
       {/* Without the saved answers there is nothing to save these ticks for. */}
       {reloadFailed !== "answers" && <><button type="button" className="button button-primary" onClick={onRetry}>Try saving again</button>{" "}</>}
       <button type="button" className="button button-secondary" onClick={onReload}>Go back to the saved ticks</button>
-      {reloadFailed && <p>We couldn’t read your saved ticks. The ones on this page are still here, but they are not saved.</p>}
-      {reloadFailed === "answers" && <NoAnswersYet />}
+      {reloadFailed === "ticks" && <p>We couldn’t read your saved ticks. The ones on this page are still here, but they are not saved.</p>}
+      {reloadFailed === "answers" && <><p>Your saved answers are no longer in this browser. The ticks on this page are still here, but they are not saved.</p><NoAnswersYet /></>}
     </div>
   );
   return dropped ? <TicksDropped /> : null;
@@ -598,7 +603,8 @@ export function FirstPhoneWalkthrough({ facts }: { facts: FactSet<Step> }) {
   const quiet = useRef(new WeakSet<ProgressChange>());
   const outstanding = () => waiting.current.some((edit) => !quiet.current.has(edit));
   // The adult's last ticks weren't saved, because the saved ones were cleared or replaced elsewhere (Astra roll-83 Q01 J01-4).
-  const [dropped, setDropped] = useState(false);
+  const [dropped, showDropped] = useState(() => lostTicks);
+  const setDropped = useCallback((lost: boolean) => { lostTicks = lost; showDropped(lost); }, []);
 
   /** Puts the waiting changes into the saved record, on top of whatever another tab has saved by then. */
   const save = useCallback(async () => {
@@ -618,6 +624,9 @@ export function FirstPhoneWalkthrough({ facts }: { facts: FactSet<Step> }) {
             const named = answersAreFor(child, choices, true, keptHere.current);
             // Only this tab would remember whose answers they are, so nothing here counts as saved yet (Q16 J01-6).
             if (named === "here") throw new Error("Could not save whose answers these are");
+            // This tab's own answers have gone, and what is kept now may be another child's: nothing is ticked on it (Astra roll-102
+            // Q03 J01-2). A kept record that was only changed is still this one, so the ticks stay and the page asks whose it is.
+            if (!named && keptHere.current === null) throw new ProgressCleared();
             if (!named) next.current ??= "look";
           }
         });
@@ -643,7 +652,7 @@ export function FirstPhoneWalkthrough({ facts }: { facts: FactSet<Step> }) {
       const { choices, problem } = answersNow();
       if (after || (!problem && !sameChoices(choices, latest.current!.plan!.choices))) reload.current();
     }
-  }, [facts, show]);
+  }, [facts, show, setDropped]);
 
   /** Shows what is saved. `asked` is a press of the adult's, whose unsaved ticks stay if there is nothing to replace them. */
   const load = useCallback((asked = false) => {
@@ -721,7 +730,7 @@ export function FirstPhoneWalkthrough({ facts }: { facts: FactSet<Step> }) {
   const change = (edit: ProgressChange, stage = false) => {
     const now = latest.current!;
     if (next.current === "drop") return; // The adult has asked for the saved ticks, and they are on their way.
-    if (stage) quiet.current.add(edit); else setDropped(false);
+    if (stage) quiet.current.add(edit);
     const plans = edit(now.plans);
     if (now.unsaved === "blank") return show({ ...now, plans, belong: plans.child === now.plans.child ? now.belong : confirmed.current.has(plans.child) });
     waiting.current.push(edit);
@@ -763,6 +772,8 @@ export function FirstPhoneWalkthrough({ facts }: { facts: FactSet<Step> }) {
       onRetry={onRetry}
       onReload={onReload}
       onToggle={(key, checked) => {
+        // Only a new tick puts the note away. Choosing a child or saying whose the answers are doesn't.
+        if (next.current !== "drop") setDropped(false);
         // Ticking under a child's number says whose answers these are.
         name();
         // The day of the press, however long the save takes (Q16 J01-11).

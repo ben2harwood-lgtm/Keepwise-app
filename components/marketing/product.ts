@@ -50,7 +50,7 @@ export const PILLARS: Record<Pillar, { n: string; title: string; promise: string
   spot: {
     n: "01",
     title: "Spot the fakes",
-    promise: "Question a message, image or link. Know what to ask on a call. Call back on a number you already have before acting.",
+    promise: "Question a message, image or link. Know what to ask on a call. Check who is really calling before you act.",
   },
   setup: {
     n: "02",
@@ -101,7 +101,7 @@ export const FEATURES: Feature[] = [
 
 /** The six journeys that define KeepWise ("Check a message" is held until the tool exists). */
 export const MOMENTS: (Availability & { title: string; line: string })[] = [
-  { title: "The family code word", line: "Answer the scariest AI trick, a cloned voice, with a rule the whole family can hold: hang up and call back on a number you already have.", ...availability.codeWord },
+  { title: "The family code word", line: "Answer the scariest AI trick, a cloned voice, with a rule the whole family can hold: hang up, then call the real person from a different phone line, on a number you already have.", ...availability.codeWord },
   { title: "The Family AI and Trust Pact", line: "Turn the AI worry into family rules in five minutes, with your child’s voice in them.", ...availability.pact },
   { title: "The first hour", line: "The calmest, clearest page for the worst hour of someone’s year. Free, with no account.", ...availability.firstHour },
   { title: "Your household, whole", line: "Answer three questions about one person to start your household map, and see one thing to do first.", ...availability.household },

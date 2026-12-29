@@ -47,7 +47,7 @@ export function PlanReminders({ schema, markKept, forgetKept }: {
       if (!done) { setMessage(W.failed); return; }
       askToKeepStorage();
       // The cookie only once there are saved choices. If it can't be set now, the notes try again on the next change.
-      if (planSaved(schema) === true) await setCookie(markKept, true);
+      if (planSaved(schema) === true) await setCookie(markKept, true, forgetKept);
       setOn(remindersOn(who));
       notifyReminders();
     } catch { setMessage(W.failed); }

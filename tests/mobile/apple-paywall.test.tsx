@@ -483,10 +483,10 @@ function server(start: Reply = STARTED, transaction: Reply = RECORDED) {
 const STATUS = 1; // The screen's second piece of state.
 let label0 = 0; // Each held purchase its own, because a delivery still retrying is shared.
 async function screen(store: ReturnType<typeof plugin>, { signedIn = true, gated = GATED_OFF as object, accountHash = null as string | null,
-  preview = true } = {}) {
+  preview = true, reviewer = false } = {}) {
   vi.stubEnv("KEEPWISE_PREVIEW", preview ? "1" : "");
   const { ApplePaywall } = await import("@/components/apple/ApplePaywall");
-  const props = { copy, gated: gated as typeof GATED_OFF, productIds: APPLE_PRODUCT_IDS, signedIn, accountHash };
+  const props = { copy, gated: gated as typeof GATED_OFF, productIds: APPLE_PRODUCT_IDS, signedIn, accountHash, reviewer };
   page.at = 0;
   ApplePaywall(props); // mount
   await settle();
@@ -517,7 +517,7 @@ it("J01-5: asks the server before Apple's sheet, buys with its token, finishes o
   expect(window.location.assign).toHaveBeenCalledWith("/account");
 });
 
-it("sends the app's signed record with the start request when the plugin has one, and buys without it when not", async () => {
+it("sends the app's signed record with the start request only for Apple's reviewer, and buys without it when there is none", async () => {
   const body = (fetch: ReturnType<typeof server>["fetch"]) => JSON.parse(String(fetch.mock.calls[0][1]?.body));
   type WithRecord = ReturnType<typeof plugin> & { appTransaction?: () => Promise<{ appTransaction?: string }> };
   // Given: the record goes with the product, as the app really sends it.
@@ -525,9 +525,16 @@ it("sends the app's signed record with the start request when the plugin has one
   store.appTransaction = vi.fn(async () => ({ appTransaction: "app.signed.record" }));
   stubDevice(IOS, store);
   let fake = server();
-  await buyFirst(await screen(store));
+  await buyFirst(await screen(store, { reviewer: true }));
   expect(body(fake.fetch)).toEqual({ productId: "uk.keepwise.family.monthly", appTransaction: "app.signed.record" });
   expect(store.purchase).toHaveBeenCalledTimes(1);
+  // A family's own purchase never sends it, as the privacy notice says (CLM-1227-047; roll-102 Q07 W1.1).
+  page.states = [];
+  store = plugin(); store.appTransaction = vi.fn(async () => ({ appTransaction: "app.signed.record" }));
+  stubDevice(IOS, store); fake = server();
+  await buyFirst(await screen(store));
+  expect(body(fake.fetch)).toEqual({ productId: "uk.keepwise.family.monthly" });
+  expect(store.appTransaction).not.toHaveBeenCalled();
   // Not given (none, empty, refused, an older app without the method): left out, and the purchase goes ahead.
   const answers: (undefined | (() => Promise<{ appTransaction?: string }>))[] = [async () => ({}), async () => ({ appTransaction: "" }),
     async () => { throw new Error("Unavailable"); }, undefined];
@@ -537,7 +544,7 @@ it("sends the app's signed record with the start request when the plugin has one
     if (answer) store.appTransaction = vi.fn(answer);
     stubDevice(IOS, store);
     fake = server();
-    await buyFirst(await screen(store));
+    await buyFirst(await screen(store, { reviewer: true }));
     expect(body(fake.fetch), String(answer)).toEqual({ productId: "uk.keepwise.family.monthly" });
     expect(store.purchase, String(answer)).toHaveBeenCalledWith({ productId: "uk.keepwise.family.monthly", appAccountToken: TOKEN, account: HASH });
   }

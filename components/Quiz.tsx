@@ -2,6 +2,8 @@
 
 import React, { useEffect, useReducer, useRef } from "react";
 import Link from "next/link";
+import { flushSync } from "react-dom";
+import { forgetOnLeave } from "@/features/library-search/ui/forget";
 import { quizQuestions } from "@/lib/quiz-data";
 import { initialQuizState, quizReducer, quizSnapshot, type QuizAction, type QuizState } from "@/lib/quiz-result";
 
@@ -10,6 +12,8 @@ export function Quiz({ prices }: { prices: string }) {
   const [state, dispatch] = useReducer(quizReducer, undefined, initialQuizState);
   const heading = useRef<HTMLHeadingElement>(null);
   const mounted = useRef(false);
+  // Leaving clears the answers, as the page says, so the Back button can't bring them back to somebody else.
+  useEffect(() => forgetOnLeave(window, () => flushSync(() => dispatch({ type: "reset" }))), []);
   useEffect(() => {
     if (mounted.current && heading.current) {
       // Keep keyboard focus visible instead of letting default focus scrolling

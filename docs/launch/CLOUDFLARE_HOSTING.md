@@ -47,4 +47,4 @@ words are ever on that address. Until then, test on another address, and don't a
    commit with the same settings. If it doesn't pass, don't open. If anything had to change, build and deploy again first.
 4. To close it again, delete the setting and deploy that change in the dashboard. After any rollback, open the site in a
    private window: a version from before this page existed (or one with the setting at `off`) shows the whole site. The same goes for going back to an older version that did pass: run `npm run release:ready` on its commit
-   first, unless it was the live site within the last day. If you can't, close the site as above until you can.
+   first, however lately it was the live site. Never put a version from before the opening-soon page back on the public address. If you can't, close the site as above until you can.

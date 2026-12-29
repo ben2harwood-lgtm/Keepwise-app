@@ -329,6 +329,17 @@ describe("legal notices by release", () => {
     expect(noticesReady("site", "support@fixture.example", true)).toBe(true);
   });
 
+  it("stops the launch when deletion is off or people would write to another address (roll-102 Q01 J01-1)", async () => {
+    fixture();
+    vi.stubEnv("KEEPWISE_RELEASE", "r1");
+    const { noticeReadyToOpen } = await import("../lib/legal");
+    expect(noticeReadyToOpen(true)).toBe(true);
+    vi.stubEnv("RETENTION_ERASE", "");
+    expect(noticeReadyToOpen(true)).toBe(false);
+    vi.stubEnv("RETENTION_ERASE", "1"); vi.stubEnv("SUPPORT_EMAIL", "someone@else.example");
+    expect(noticeReadyToOpen(true)).toBe(false);
+  });
+
   it("offers inherited access only while sharing is live", async () => {
     fixture();
     vi.stubEnv("SYNC_PAUSED", "1");

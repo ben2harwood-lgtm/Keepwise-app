@@ -9,7 +9,7 @@ export const NOTICE_ADDITIONS = {
     id: "CLM-1227-043",
     lines: [
       "If you use the KeepWise app.",
-      "The KeepWise app on iPhone and Android shows this website and a few pages of its own, so everything in this notice applies there too. The app also keeps a few things on your phone: your reminder and lock choices, which family course session to go back to, and whether a household plan is saved for use without a connection. While you’re signed in, it keeps a scrambled mark for your account, so it can notice if your sign-in ends or a different adult signs in. The mark doesn’t show your email address, and it can’t be used to sign in. The app removes it when you sign out, or when it notices your sign-in has ended. The random code used to make the mark stays until you delete the app. On Android the app also keeps the folder you chose for saved files and a random code that shows a reminder really came from the app. It doesn’t send these to us.",
+      "The KeepWise app on iPhone and Android shows this website and a few pages of its own, so everything in this notice applies there too. The app also keeps a few things on your phone: your reminder and lock choices, which family course session to go back to, and whether a household plan is saved for use without a connection. While you’re signed in, it keeps a scrambled mark for your account, so it can notice if your sign-in ends or a different adult signs in. The mark doesn’t show your email address, and it can’t be used to sign in. The app removes it when you sign out, or when it notices your sign-in has ended. The random code used to make the mark stays until you delete the app or clear its storage on Android. On Android the app also keeps the folder you chose for saved files and a random code that shows a reminder really came from the app. It doesn’t send these to us.",
     ],
   },
   appReminders: {
@@ -26,18 +26,18 @@ export const NOTICE_ADDITIONS = {
   },
   appAccount: {
     id: "CLM-1227-058",
-    lines: ["When you sign out in the app, its lock goes back on. The app also forgets which course session to go back to, whether a plan is saved and any folder you chose. If your sign-in runs out while the app is closed, the lock goes back on and the app forgets these things the next time it opens. Your reminders stay until you turn them off in the app or delete the app, even if you delete your account. Deleting the app doesn’t delete your KeepWise account."],
+    lines: ["When you sign out in the app, its lock goes back on. The app also forgets which course session to go back to, whether a plan is saved and any folder you chose. If your sign-in runs out while the app is closed, the lock goes back on and the app forgets these things when it next detects that your sign-in has ended. On iPhone, this may have to wait until the website responds. Until then, your previous settings may remain. Your reminders stay until you turn them off in the app, delete the app or clear its storage on Android, even if you delete your account. Deleting the app doesn’t delete your KeepWise account."],
   },
   applePays: {
     id: "CLM-1227-047",
     lines: [
       "Apple takes the payment and handles Apple refund requests. Apple tells us about changes to your subscription, and we check its current status regularly. If you restore a purchase, we receive Apple’s signed details of subscriptions you are currently entitled to and check them with Apple again.",
-      "When you start a purchase, the app may also send us Apple’s signed record of your app download, including an identifier linked to that download. We use it to distinguish Apple’s test purchases from real ones. Our legal basis is our legitimate interest in checking purchases and preventing mistakes. We use this record only while we answer that request, and we don’t keep it.",
+      "When Apple’s reviewers test a purchase, the app may send us Apple’s signed record of the app download, including an identifier linked to their Apple Account and this app. We use it to check that the purchase is a test. Our legal basis is our legitimate interest in preventing mistaken purchases. We use this record only while answering that request and don’t keep it.",
     ],
   },
   appleWaiting: {
     id: "CLM-1227-065",
-    lines: ["If a purchase in our iPhone app needs another step before it can finish, such as approval from someone in your Apple family group, the phone keeps a note of the membership you chose, when you asked and two codes that stand for your account. The note holds no name or email address. We use it to avoid offering you the same purchase again while you wait. It counts for 24 hours. The app deletes it when it receives the matching purchase or when it next checks after the 24 hours have passed. Signing out doesn’t delete it."],
+    lines: ["If a purchase in our iPhone app needs another step before it can finish, such as approval from someone in your Apple family group, the phone keeps a note of the membership you chose, when you asked and two codes that stand for your account. The note holds no name or email address. We use it to avoid offering you the same purchase again while you wait. It counts for 24 hours. The app deletes the note when it receives the matching purchase or when it next checks after 24 hours. If Apple sends a purchase for that membership without an account code, the app clears all waiting notes for that membership on this phone. Signing out doesn’t delete it."],
   },
   appleHandles: {
     id: "CLM-1227-048",
@@ -95,7 +95,7 @@ export const NOTICE_ADDITIONS = {
   /** Only while the website keeps guides to read offline (lib/pwa/config.ts). app/kw-offline.js leaves the sensitive ones out. */
   offlineGuides: {
     id: "CLM-1227-066",
-    lines: ["So that you can read them with no connection, this browser keeps copies of the free guides you open and our list of guides. Our app keeps the course session you’re on and the next one instead. The copies hold nothing you’ve told us, but someone who checks this device could see which guides you opened. We don’t keep copies of our guides about bullying, sexual pictures and AI companions. Signing out or deleting your account in this browser deletes the copies. Otherwise they stay until we replace them or you clear them in this browser’s site-data settings."],
+    lines: ["So that you can read them with no connection, this browser keeps copies of the free guides you open and our list of guides. Our app keeps the course session you’re on and the next one instead. The copies hold nothing you’ve told us, but someone who checks this device could see which guides you opened. We don’t keep copies of our guides about bullying, sexual pictures and AI companions. Signing out or deleting your account in this browser deletes the copies. Otherwise they stay until we replace them or you clear them in this browser’s site-data settings. Your browser may also remove them automatically."],
   },
   sharingRecovery: {
     id: "CLM-1227-060",

@@ -43,7 +43,7 @@ export const TEXT_ISSUES: Record<string, string> = {
   "unsupported-format": "Paste the words as plain text.",
   "insufficient-context": "Paste the part of the message that asks you to do something.",
   "too-many-links": "There were too many links to check them all. Paste the part that asks you to do something.",
-  "shared-text-cut": "Only the first part of this message arrived from the app. Copy the whole message and paste it in the box to check all of it.",
+  "shared-text-cut": "The app may have shared only part of this message. Copy the whole message and paste it in the box to check all of it.",
   "match-limit-reached": "There was too much to check at once. Paste the part that asks you to do something.",
   "analysis-timeout": "The check took too long. Paste the part that asks you to do something.",
   "screenshot-partly-read": "We could only read part of the picture. Check the words above, or paste the message instead.",
@@ -57,15 +57,15 @@ export const SCREENSHOT_ISSUES: Record<Exclude<ScreenshotRead["kind"], "read">, 
 };
 
 export const LINK_COPY: Record<string, (link: LinkResult) => string> = {
-  "redirects-elsewhere": () => "Passes you on to a different website than the one it starts with.",
-  "brand-name-elsewhere": (l) => `Uses the name ${l.brand}, but it isn't ${l.brand}'s own web address.`,
-  "brand-lookalike": (l) => `Spelt to look like ${l.brand}, but it isn't ${l.brand}'s own web address.`,
+  "redirects-elsewhere": () => "Looks like it may pass you on to a different website.",
+  "brand-name-elsewhere": (l) => `Uses the name ${l.brand}, but we don't recognise this as one of its own addresses.`,
+  "brand-lookalike": (l) => `Looks similar to ${l.brand}'s address, but we don't recognise it as one of its own.`,
   "user-info": () => "Has an @ sign before the real address. The words before it are there to mislead.",
   "lookalike-characters": () => "Uses letters from other alphabets, which can make a fake address look real.",
   "ip-address": () => "Goes to a number, not a named website. Organisations rarely send links like this.",
   shortener: () => "Is a shortened link, so you can't see where it really goes.",
-  "chat-redirect": () => "Opens a private chat with a number or account the message gives you.",
-  "mentioned-brand-elsewhere": (l) => `The message mentions ${l.brand}, but this link doesn't go to ${l.brand}'s own website.`,
+  "chat-redirect": () => "Looks like a link to a messaging account or chat.",
+  "mentioned-brand-elsewhere": (l) => `The message mentions ${l.brand}, but we don't recognise this link as one of its own addresses.`,
   "not-encrypted": () => "Isn't a secure (https) address.",
   "unusual-port": () => "Uses an unusual technical setting (a port number).",
   "risky-host-words": () => "The address is made of words scam sites often use, like “verify”, “refund” or “redelivery”.",
@@ -95,7 +95,7 @@ export const SIGNAL_COPY: Record<SignalId, string> = {
   "too-good-to-be-true": "Offers money, a reward or easy earnings that sound too good to be true.",
   "asks-to-click": "Asks you to tap a link, reply or call a number it gives. Use the website, app or number you already know instead.",
   "moves-to-private-chat": "Asks to carry on in a private chat app, a common step in job and investment scams.",
-  "authority-story": "Says it's from the police, a fraud team or tech support. On a call with them? Hang up. Use a different phone line if you can. If you call your bank on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then contact the organisation on a number from a card, bill or statement, or its own website that you type in yourself. Don't use a number from a search advert. If they said they were the police, call 101.",
+  "authority-story": "Says it's from the police, a fraud team or tech support. On a call with them? Hang up. Use a different phone line if you can. If you call your bank, a relative or any non-emergency number on the landline they rang, first ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Or wait at least 10 to 15 minutes after hanging up, because the scammer may still be connected. Never wait to call 999. Then contact the organisation on a number from a card, bill or statement, or its own website that you type in yourself. Don't use a number from a search advert. If they said they were the police, call 101. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
   "payment-alert": "Asks about a payment or charge you may not know about. Check it in your banking app, or call the number on the back of your card, not through this message.",
   "job-offer": "Offers work out of the blue, a common start to job scams.",
   "famous-name": `Uses a famous name or a "mentor" to sell an investment. Scammers often fake these.`,
@@ -360,7 +360,7 @@ export function CheckAnything() {
               if (box.selectionStart === 0 && box.selectionEnd === box.value.length) setSharedCut(false);
             }}
           />
-          {sharedCut && <p role="note">Only the first part of this message arrived from the app. Paste the whole message here to check all of it.</p>}
+          {sharedCut && <p role="note">The app may have shared only part of this message. Paste the whole message here to check all of it.</p>}
           <div className={styles.buttons}>
             <button type="button" className="button button-primary" onClick={runCheck}>Check it</button>
             <button type="button" className="button button-secondary" onClick={clearAll} disabled={!text && !outcome}>Clear</button>

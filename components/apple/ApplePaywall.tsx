@@ -45,7 +45,7 @@ export const COMPLETED_PATH = "/account";
  * accountHash: the signed-in account's mark (lib/billing/apple/account-mark.ts), or null when nobody is signed in. Required,
  * so the screen always knows whose purchase it may finish.
  */
-export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash, buying = true }: {
+export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash, buying = true, reviewer = false }: {
   copy: ApplePaywallCopy; gated: ApplePaywallGatedCopy; productIds: readonly string[]; signedIn: boolean;
   accountHash: string | null;
   /**
@@ -53,6 +53,8 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash, b
    * for them): Restore and Manage only, with no plans and no Subscribe.
    */
   buying?: boolean;
+  /** Apple's own reviewer. Only then is Apple's signed record of the app download sent, as the privacy notice says (CLM-1227-047). */
+  reviewer?: boolean;
 }) {
   const [products, setProducts] = useState<StoreProduct[] | null>(null);
   const [status, setStatus] = useState<Status>("idle");
@@ -156,7 +158,7 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash, b
     let sheet = false;
     try {
       // J01-5: the server first says whether this account may buy, and gives the token Apple links the purchase to.
-      const start = await startPurchase(productId, store);
+      const start = await startPurchase(productId, reviewer ? store : null);
       if (showing.gone) return; // The screen closed, or another adult signed in, while the server answered: no sheet.
       if (start.kind === "sign-in") return setStatus("signIn");
       if (start.kind === "refused") return setStatus("notNow");

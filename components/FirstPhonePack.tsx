@@ -15,6 +15,7 @@ import {
   tickLine,
 } from "./FirstPhoneWalkthrough";
 import { formatDay, type FactSet, type FirstPhonePlan as Plan, type PlanAppLine } from "../lib/first-phone/assemble";
+import { answersMark } from "../lib/first-phone/browser";
 import { STORAGE_KEY, type AgeBand, type AppId } from "../lib/first-phone/choices";
 import type { Step } from "../lib/first-phone/facts";
 import { selectionKey } from "../lib/household/concern";
@@ -157,7 +158,7 @@ export function FirstPhonePackView({
         </Link>
         {onSavedTicks && <button type="button" className="button button-secondary" onClick={onSavedTicks}>Go back to your saved ticks</button>}
         <p className="fine">
-          This pack uses the answers and ticks saved in this browser. Changes to the agreement boxes last only while this
+          {onSavedTicks ? "This pack uses your saved answers without your saved ticks." : "This pack uses the answers and ticks saved in this browser."} Changes to the agreement boxes last only while this
           page is open. Other people may see a printed copy or PDF, so keep it somewhere private.
         </p>
       </div>
@@ -238,11 +239,13 @@ interface Loaded {
   onMap: number | null;
   /** Which household map it was made with. Another map ends a check and the ticked promises (Astra roll-83 Q01 J01-1). */
   map: string;
+  /** Which saved answers and ticks it was made with. New ones end them too, even with the same words (roll-102 Q03 J01-3). */
+  records: string;
   unreadable: "answers" | "ticks" | null;
 }
 
 export function readPack(facts: FactSet<Step>): Loaded {
-  const loaded: Loaded = { plan: null, plans: null, belong: false, onMap: null, map: "", unreadable: "answers" };
+  const loaded: Loaded = { plan: null, plans: null, belong: false, onMap: null, map: "", records: "", unreadable: "answers" };
   try {
     loaded.plan = readSavedPlan(facts, todayLocal());
     loaded.unreadable = "ticks";
@@ -250,9 +253,10 @@ export function readPack(facts: FactSet<Step>): Loaded {
       const map = storedHouseholdMap();
       loaded.map = selectionKey(map ?? undefined);
       loaded.onMap = mapChildNumber(map, loaded.plan.choices.ageBand);
-      const { plans } = readSavedProgress(allKeys(facts), loaded.plan.choices.childPhone);
+      const { plans, known } = readSavedProgress(allKeys(facts), loaded.plan.choices.childPhone);
       loaded.belong = answersBelong(plans, loaded.plan.choices);
       loaded.plans = plans;
+      loaded.records = JSON.stringify([answersMark(), known]);
     }
     loaded.unreadable = null;
   } catch { /* unreadable says which record it was */ }
@@ -313,7 +317,7 @@ export function FirstPhonePack({ facts, signpost }: { facts: FactSet<Step>; sign
   // An unticked pack stays unticked, even if the saved ticks can be read again when it prints.
   const plans = blank ? null : loaded.plans;
   // Everything the pack is made from. A choice or a ticked promise ends when any of it changes, or when it goes.
-  const from = plan && !unreadable || blank ? JSON.stringify([plans?.child ?? null, plan?.choices ?? null, loaded.map]) : "";
+  const from = plan && !unreadable || blank ? JSON.stringify([plans?.child ?? null, plan?.choices ?? null, loaded.map, loaded.records]) : "";
   // Cleared, not hidden: they never come back when the answers do.
   if (agreement.for !== from) setAgreement({ for: from, ticks: {} });
   if (checked !== null && checked !== `${from} ${onMap}`) setChecked(null);

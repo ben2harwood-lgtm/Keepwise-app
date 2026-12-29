@@ -186,6 +186,17 @@ describe("a pack's answers to earlier questions never come back (Q16 J01-9, J01-
   });
 });
 
+it("clears the promises when new answers or ticks take the place of the same ones, for the same child and map (roll-102 Q03 J01-3)", () => {
+  const props = () => (pack().props.children as El).props as unknown as { agreementTicks: object; onAgreementTick: (line: string, on: boolean) => void };
+  const again = (made: string) => data.set(STORAGE_KEY, serialiseKeptChoices({ ageBand: "11-12", childPhone: "iphone", parentPhone: "iphone", apps: [] }, [1], { id: made, made }));
+  again("a".repeat(16)); ticks(1, { 1: {} });
+  props().onAgreementTick("A promise", true);
+  listeners.storage({ key: STORAGE_KEY });
+  expect(props().agreementTicks).toEqual({ "A promise": true });
+  again("b".repeat(16)); listeners.storage({ key: STORAGE_KEY });
+  expect(props().agreementTicks).toEqual({});
+});
+
 describe("a pack never prints an older version (J01-10)", () => {
   it("reads answers and ticks again on a change in another tab, on our button and on the browser's own print", () => {
     answers("11-12");
@@ -437,7 +448,8 @@ describe("saves and answers that change while a page is open (fresh review, 27 D
     data.delete(STORAGE_KEY); steps().onReload();
     const page = html(walk());
     expect(page).toContain("1 of 21 marked complete");
-    expect(page).toMatch(/The ones on this page are still here\. .*Answer the .*four questions/);
+    expect(page).toMatch(/Your saved answers are no longer in this browser\. The ticks on this page are still here\. .*Answer the .*four questions/);
+    expect(page).not.toContain("couldn’t read your saved ticks. The ones");
   });
 
   it("goes back to the saved ticks only when a save being tried has finished, and loses no newer tick", async () => {
@@ -462,6 +474,11 @@ describe("saves and answers that change while a page is open (fresh review, 27 D
     expect(data.has(PROGRESS_KEY)).toBe(false);
     expect(steps().progress!.completed).toEqual({});
     // The adult is told, until they tick something again (roll-83 Q01 J01-4).
+    expect(html(walk())).toContain(TICKS_DROPPED);
+    // Nor does leaving the page and coming back, or choosing a child, put the note away (roll-102 Q05 J01-4).
+    hooks.slots = []; hooks.effects = []; walk();
+    expect(html(walk())).toContain(TICKS_DROPPED);
+    (walk().props as unknown as { onChild: (child: number) => void }).onChild(1); await settle();
     expect(html(walk())).toContain(TICKS_DROPPED);
     steps().onToggle(first, true); await settle();
     expect(html(walk())).not.toContain(TICKS_DROPPED);
