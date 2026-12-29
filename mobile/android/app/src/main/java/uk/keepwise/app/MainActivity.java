@@ -159,8 +159,9 @@ public class MainActivity extends BridgeActivity {
             // The unusable view is retired and emergency help opens natively, instead of the whole app being taken down.
             @Override
             public boolean onRenderProcessGone(WebView view, android.webkit.RenderProcessGoneDetail detail) {
+                // Roll-106 Q08 J01-3: only taken off the screen. Capacitor destroys it, once, when the activity goes
+                // (Bridge.onDestroy destroys a view that is in no window).
                 if (view.getParent() instanceof android.view.ViewGroup) ((android.view.ViewGroup) view.getParent()).removeView(view);
-                view.destroy();
                 // Android ended a renderer it needed the memory back from (often while the app was away): a fresh app,
                 // which starts at the bundled Home and the lock. A renderer that crashed: native emergency help.
                 // Once only in 30 seconds, so a phone short of memory can't restart the app over and over.
@@ -171,8 +172,8 @@ public class MainActivity extends BridgeActivity {
                 return true;
             }
 
-            // Roll-86 Q03 J01-17: the site answered the page itself with 502, 503 or 504 (it is down): the bundled Home's
-            // offline note, as for a connection error. Sub-resources and other answers are left alone.
+            // Roll-86 Q03 J01-17, roll-106 Q08 J01-6: the site answered the page itself with a 5xx (it is down, or
+            // Cloudflare couldn't reach it): the bundled Home's offline note, as for a connection error. Sub-resources and other answers are left alone.
             @Override
             public void onReceivedHttpError(WebView view, WebResourceRequest request, android.webkit.WebResourceResponse response) {
                 super.onReceivedHttpError(view, request, response);

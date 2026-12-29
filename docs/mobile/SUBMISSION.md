@@ -43,11 +43,11 @@ Each item below names who does it. Nothing here is claimed as done until its evi
 4. **Real-device evidence** on the signed release build, iPhone, iPad and Android: every step of STORE-PACK-V1.md
    section 6, recorded with build, device, OS, date and result, and each listing line ticked against its step.
    **Who:** testers other than the builder, and Ben. A line without a passed step comes out of the listing.
-5. **Reviewer access** (STORE-PACK-V1.md section 3): the reviewer sign-in stays valid through the whole Apple
-   review and any resubmission, and at all times on Play while the app is published; review accounts for the
-   states Apple asks for (a lapsed subscription; active and shared membership) or a note saying which can't be
-   shown; `KEEPWISE_REVIEW_PURCHASE=1` only with Ben's yes and only during the Apple review. **Who:** engineering
-   (more than one reviewer address; whether the 45-day limit is lifted) and Ben (settings, decisions).
+5. **Reviewer access** ("Reviewer sign-in" below; roll-106 Q09 J01-6): `REVIEWER_SIGN_IN` stays on at all times while
+   an app is in review or published; the four accounts ("never had", "expired", "active", "deletion") are set with
+   `scripts/reviewer-accounts.mjs` before each review; `KEEPWISE_REVIEW_PURCHASE=1` only with Ben's yes and only during
+   the Apple review. Shared membership can't be shown while household sharing is held; the note says so.
+   **Who:** Ben (settings, decisions).
 6. **Claims.** Ben and Astra approve LISTING.md version 3 (CLM-9300 to CLM-9316), the screenshot captions and the
    reviewer notes (CLM-9317, CLM-9318). Ben decides each line in "Emergency wording held for Ben" in LISTING.md;
    nothing in these papers changes emergency wording. **Who:** Ben, Astra.
@@ -149,8 +149,8 @@ A fifth account, a second adult in a shared household, is left out while househo
   `SUPABASE_SERVICE_ROLE_KEY` and the four `REVIEWER_*_EMAIL` settings in that shell. Without `--write` it only says
   what it would do. With `--write` it makes each account, and for "expired" and "active" writes a made-up Apple
   record marked Sandbox, for that account alone, numbered `kwreview-…` (never a real purchase; the daily Apple check
-  skips it). It refuses any other address, and leaves an account that already holds a different state as it is. Run it again before each review, and after a reviewer deletes an account
-  (the deletion test): it brings the account back in its state. If it reports that "never had" has a membership record,
+  skips it). It refuses any other address, and leaves an account that already holds a different state as it is. Run it again before each review, and if "expired" or "active" was deleted by mistake:
+  it brings the account back in its state. If it reports that "never had" has a membership record,
   delete that account in the app and run it again. Before giving a slot a new address, delete its old account in the app:
   the script only touches the addresses set now, so an old "active" account would stay a member. No website code grants a membership because of who is asking.
 - **Test purchases:** with `KEEPWISE_REVIEW_PURCHASE=1` (docs/launch/APPLE-SUBSCRIPTIONS.md) only the "never had" and

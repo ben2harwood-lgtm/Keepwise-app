@@ -1377,7 +1377,8 @@ public class StoreRulesPlugin extends Plugin {
             FileOutputStream out = new FileOutputStream(document.file.getFileDescriptor());
             out.write(bytes);
             out.flush();
-            written = true;
+            // Roll-106 Q08 J01-1: a re-lock or account change while the bytes were going out cancels it too.
+            written = stillWanted.getAsBoolean();
         } catch (Exception | OutOfMemoryError e) {
             written = false;
         }

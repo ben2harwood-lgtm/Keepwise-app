@@ -117,7 +117,7 @@ it("keeps the signed-in plan page and the build files it names, then opens them 
   await expect(w.fetchEvent("/_next/static/chunks/never-saved.js", "GET", "no-cors").result).rejects.toThrow("offline");
 });
 
-it("roll-96 Q11 J01-7: a member page saved for the app opens offline for seven days at most, then everything saved for the app goes", async () => {
+it("roll-96 Q11 J01-7: a member page saved for the app opens offline for seven days at most, then that page goes", async () => {
   const w = await worker();
   await w.dispatch("activate").done;
   await w.saveApp(household);
@@ -134,7 +134,24 @@ it("roll-96 Q11 J01-7: a member page saved for the app opens offline for seven d
   expect(await (await w.fetchEvent(household).result)?.text()).toBe(memberPage);
   await aged(7.1);
   expect(await (await w.fetchEvent(household).result)?.text()).not.toBe(memberPage);
-  expect(w.stores.has("kw-offline-app-v1")).toBe(false);
+  // Roll-106 Q09 J01-3: only the expired page goes; the build files and any other saved page stay.
+  expect(store.has(origin + household)).toBe(false);
+  expect(store.size).toBeGreaterThan(0);
+});
+
+it("roll-106 Q09 J01-1: every page saved for the app is the same shell for every member: the session is read only to admit or refuse, and nothing rendered depends on who", async () => {
+  const { readFileSync } = await import("node:fs");
+  const { APP_OFFLINE_PAGES } = await import("../../lib/pwa/config");
+  const files = [...APP_OFFLINE_PAGES.map(path => `app${path}/page.tsx`), "app/layout.tsx", "app/library/layout.tsx",
+    "lib/member/ui.tsx", "components/SiteHeader.tsx", "components/SiteFooter.tsx", "components/member/MenuShell.tsx"];
+  // The gate (requireLibraryAccess, canAccessLibrary in the menu) answers yes or no; nothing else reads who is signed in.
+  for (const file of files) {
+    const source = readFileSync(file, "utf8").replace(/requireLibraryAccess|canAccessLibrary/g, "");
+    expect(source, file).not.toMatch(/getAdultSession|getCurrentUser|getUser\(|cookies\(\)|headers\(\)|\.email\b|session\./);
+  }
+  expect(readFileSync("components/member/MenuShell.tsx", "utf8")).not.toMatch(/canAccessLibrary\(\)\)?\.[a-z]/i);
+  // The only check the pages make returns nothing: the household details are in the app's own storage, behind the lock.
+  expect(readFileSync("lib/guard.ts", "utf8")).toMatch(/export async function requireLibraryAccess\(\): Promise<void>/);
 });
 
 it("falls back to the blank outline before the app has saved the page", async () => {

@@ -197,7 +197,7 @@ contact details in the repo.
 > With the household lock turned on, the plan and the code word card ask for Face ID, Touch ID or the device passcode. The lock can be turned off in the app's settings; then they open without it.
 > [Only if section 6 step 9 passed on the signed iPhone and iPad build:] Widgets: add KeepWise from the widget gallery. The code word widget opens the app's code word card, behind the lock when the lock is on.
 > Reminders: [exact route], choose Every month or Every three months.
-> Course: Learn, Courses, open a session, leave, and reopen to resume.
+> Course: Learn, Courses. Reopening a session starts it from the beginning. To test resuming at the exact step, first mark one session finished (progress is kept only after that), then open the next session, go a few steps in, leave, and reopen the app: Home shows Continue where you left off, which opens that session at the step reached.
 > [Only if household sharing ships in this build. Household sharing: the steps between the two adult accounts.]
 > [Checker: only if Ben ships it; how to test it with harmless sample text.]
 > Account deletion: Account, Delete my account. It offers deletion now or at the end of the paid period, and says an Apple subscription must also be cancelled in Apple's settings.
@@ -212,23 +212,10 @@ CLM-400-121 and CLM-400-123 are approved (the HOLD in RELEASE.md).
 Apple's contact fields (name, a monitored email, a phone number in international format) are filled in App Store
 Connect by Ben, not here.
 
-**Review accounts (Q06 J01-16): what the code does and what is still open.** *Since the reviewer accounts merged (commit 70119cbf1), SUBMISSION.md "Reviewer sign-in" is the current description: three accounts, `REVIEWER_SIGN_IN`, no end date. The text below is the earlier review's record.* `lib/auth/reviewer.ts` supports one
-synthetic address on keepwise.uk with a fixed ten-digit code, switched off after `REVIEWER_UNTIL` (at most 45 days
-per setting). `KEEPWISE_REVIEW_PURCHASE=1` (Ben's yes) lets that account, and nobody else, start a purchase in
-Apple's sandbox while sales are closed (docs/launch/APPLE-SUBSCRIPTIONS.md, "While Apple reviews the app"). Both are
-on the Apple subscriptions branch (commit 0ccfd42ee), not in 2351a56b8. Open items:
-- Apple says the demo account must not expire, and Google needs working access at all times. Until the code
-  changes, Ben keeps `REVIEWER_UNTIL` set beyond the end of the review and any resubmission and renews it before it
-  lapses, and keeps the reviewer sign-in on while the Android app is published. Whether to lift the 45-day limit
-  for the store account is a decision for Ben with engineering.
-- Apple asks for an account with an **expired** subscription. The one account starts with no membership. Before
-  submission, engineering checks whether the reviewer account can carry a lapsed sandbox subscription (bought in
-  TestFlight and left to expire) and still let the reviewer buy again; until checked, the note does not claim it.
-- Active and shared-membership accounts need more than one reviewer address. The code supports one. Engineering
-  either adds a short list of reviewer addresses or the note says which states can't be shown.
-- Deleting the reviewer account (the deletion test) also removes any subscription record on it, so the state
-  must be set up again before a resubmission. Each review account holds only made-up data, so one reviewer can't
-  see another person's information.
+**Review accounts.** SUBMISSION.md "Reviewer sign-in" is the procedure (roll-106 Q09 J01-6): four made-up accounts, "never
+had", "expired", "active" and "deletion", each with its own fixed code, switched on with `REVIEWER_SIGN_IN` and no end
+date, so they work at all times. `scripts/reviewer-accounts.mjs` sets their states: run it before each review, and again if "expired" or "active" was
+deleted by mistake. Reviewers try deletion on the "deletion" account, which signing in again recreates as it should be. The earlier one-address record is retired.
 
 ## 4. Privacy answers (full-launch inventory, provisional)
 
@@ -513,9 +500,10 @@ dates below replace the older plan (Android and web late January, iPhone early F
   releases it. Apple says it can then take up to 24 hours to appear in every storefront.
 - **Google Play:** managed publishing can't be used for an app's first publication, so an approved first
   production release can go live as soon as Google approves it. So (roll-92 Q03 J01-7):
-  keep Android in closed or internal testing, and send the production release for review only once Apple shows
-  "Pending Developer Release" and Ben is ready to open, accepting that Google's review may take some days and that
-  the store can take a while to show it everywhere. Android never goes to production before the public opening.
+  keep Android in closed or internal testing until the public opening (roll-106 Q09 J01-2). Send the production
+  release for review only on or after the opening day, unless Google then offers a publishing control that has been
+  checked to hold an approved first release back. Android may therefore appear some days after the opening, while
+  Google reviews it; it never appears before.
 - **Website:** the holding page (section 2b) stays until Ben opens it, after the App Store shows the app.
 - So no exact simultaneous minute can be promised. The services stay fully working for reviewers throughout.
 

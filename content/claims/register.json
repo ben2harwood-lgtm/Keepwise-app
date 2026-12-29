@@ -7107,7 +7107,7 @@
     },
     {
       "id": "CLM-8812",
-      "wording": "If a call, voice note, text or video asks for money, a code, a password or secrecy, stop. If you're on a call, hang up. If it's a message, don't reply. If they rang your landline, use a different phone line. If you can't, first ring someone else whose voice you know, not the person the caller said they were, or wait at least 10 to 15 minutes. Never wait to call 999. Call back on a number you already have, even if they sound right and know your code word.",
+      "wording": "If a call, voice note, text or video asks for money, a code, a password or secrecy, stop. If you're on a call, hang up. If it's a message, don't reply. If they rang your landline, use a different phone line. If you can't, wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Never wait to call 999. Call back on a number you already have, even if they sound right and know your code word.",
       "sources": [
         "mobile/www/lock.html"
       ],
@@ -16934,7 +16934,7 @@
         "With the household lock turned on, the plan and the code word card ask for Face ID, Touch ID or the device passcode. The lock can be turned off in the app's settings; then they open without it.",
         "[Only if section 6 step 9 passed on the signed iPhone and iPad build:] Widgets: add KeepWise from the widget gallery. The code word widget opens the app's code word card, behind the lock when the lock is on.",
         "Reminders: [exact route], choose Every month or Every three months.",
-        "Course: Learn, Courses, open a session, leave, and reopen to resume.",
+        "Course: Learn, Courses. Reopening a session starts it from the beginning. To test resuming at the exact step, first mark one session finished (progress is kept only after that), then open the next session, go a few steps in, leave, and reopen the app: Home shows Continue where you left off, which opens that session at the step reached.",
         "[Only if household sharing ships in this build. Household sharing: the steps between the two adult accounts.]",
         "[Checker: only if Ben ships it; how to test it with harmless sample text.]",
         "Account deletion: Account, Delete my account. It offers deletion now or at the end of the paid period, and says an Apple subscription must also be cancelled in Apple's settings.",

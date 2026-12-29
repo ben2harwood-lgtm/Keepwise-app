@@ -1345,7 +1345,11 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
     private var sheetCover: UIView?
     /// Roll-86 Q02 J01-1: which return to the app is being finished. A later return (or leaving again) makes an earlier
     /// cookie answer stale, so it never takes the cover off.
-    private var returnTurn = 0
+    private(set) var returnTurn = 0
+    /// Roll-106 Q08 J01-2: the cookie read timed out on a return, so who is signed in isn't known yet.
+    var accountUnchecked = false
+    /// The last return in which a cookie read answered (so the account is known for it).
+    var accountKnownTurn = -1
     /// Q02 J01-1: who is signed in (a SHA-256 in memory). Between runs only a salted SHA-256 of the account's `sub` is
     /// kept (SignInMarkFile, excluded from backup), so an account that changed while the app was closed is noticed.
     /// A mark file that can't be read before the phone's first unlock is left and looked at again on the next look.
@@ -1444,6 +1448,7 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
         let turn = returnTurn
         guard let store = bridge?.webView?.configuration.websiteDataStore.httpCookieStore else { return uncover() }
         readSignIn(store) { [weak self] in
+            // Roll-106 Q08 J01-2: readSignIn itself clears accountUnchecked for any read of this return.
             guard let self, turn == self.returnTurn, self.covered else { return }
             self.uncover()
         }
@@ -1456,6 +1461,9 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
             self.prompt = nil
             self.moved()
             FileSheets.shared.closeForLock?()
+            // Roll-106 Q08 J01-2: until the cookie read answers, no protected page shows, whether or not the lock is on
+            // (it may be the last adult's choice): bundled Home instead (checkVisiblePage).
+            if self.accountKnownTurn != turn { self.accountUnchecked = true }
             self.uncover()
         }
     }
@@ -1554,6 +1562,8 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
             }
             return
         }
+        // Roll-106 Q08 J01-2: after a cookie timeout, no protected page until a read answers, lock on or off.
+        if accountUnchecked, HouseholdLock.requiresUnlock(view.url) { return leaveLastAccountPage(view) }
         if awaitingLockPage {
             guard finished, bundled(view.url, "lock.html") else { return }
             awaitingLockPage = false
