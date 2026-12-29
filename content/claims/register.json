@@ -62405,7 +62405,7 @@
     },
     {
       "id": "CLM-415-020",
-      "wording": "Hang up now. Stop replying and don’t send more money. Can someone see or control your screen, or did you install an app they told you to? Disconnect that device from the internet now. Turn off Wi-Fi and mobile data and unplug any network cable.",
+      "wording": "Hang up now. Stop replying and don’t send more money. Can the scammer see or control your screen, or did you install an app they suggested? Keep a way to get help. If safe, disconnect that device now. Turn off its Wi-Fi and mobile data. Unplug any network cable from that device. Don’t bank on it.",
       "sources": [
         "app/library/tools/family-worries/words.ts"
       ],
@@ -62413,7 +62413,7 @@
         "/library/tools/family-worries"
       ],
       "kind": "boundary",
-      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A09 J01-21). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open. Reworded 28 Dec 2026: “Then use a different phone if you can.” taken out (Astra's landline check, SAME-FAULT-landline.md: another handset can share the landline). The landline line that follows it (CLM-422-962) says to use a different phone line.",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Its first two sentences passed Astra on 28 Dec 2026; the rest is shared words C, settled 29 December 2026 (astra-batches/rolling/shared-words.md). Shown only while worries-help is open.",
       "scope": "Worries 8 and 16, members' What is worrying your family? page, UK.",
       "owner": "KW-352/worries-help",
       "status": "pending-ben",
@@ -62439,7 +62439,7 @@
     },
     {
       "id": "CLM-415-022",
-      "wording": "Sent money, approved a payment, or shared a bank login, bank code or card details? Call your bank or card provider now on the number on your card or statement, or dial 159 yourself, even if nothing has left your account.",
+      "wording": "Sent money, approved a payment, or shared a bank login, bank code or card details? Call your bank or card provider now on the number on your card or statement, or dial 159 yourself if your bank takes part, even if nothing has left your account. Your phone provider may charge for 159.",
       "sources": [
         "app/library/tools/family-worries/words.ts"
       ],
@@ -62447,7 +62447,7 @@
         "/library/tools/family-worries"
       ],
       "kind": "boundary",
-      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A09 question 5 (159)). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A09 question 5 (159)). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open. Reworded 29 December 2026 after Astra's words batch (F074; Stop Scams UK, get help now: participating banks only, and the cost depends on the phone provider).",
       "scope": "Worries 8 and 16, members' What is worrying your family? page, UK.",
       "owner": "KW-352/worries-help",
       "status": "pending-ben",
@@ -62456,7 +62456,7 @@
     },
     {
       "id": "CLM-415-023",
-      "wording": "If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don’t hand anything over. If the scam is still happening and it isn’t an emergency, call the police on 101.",
+      "wording": "Danger, threats of violence or can’t stay safe? Scammer there or someone coming for cash, cards or valuables? Get away if you can and call 999 now. Don’t risk injury to protect valuables. Live in Scotland or did it happen there? Call 999 now if the scam is happening right now. Use another line if possible. Hang up on the scammer if safe. Can’t get through or still connected? If safe, ask someone nearby to call 999.",
       "sources": [
         "app/library/tools/family-worries/words.ts"
       ],
@@ -62464,7 +62464,7 @@
         "/library/tools/family-worries"
       ],
       "kind": "boundary",
-      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A09 J01-23). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Shared words D, settled 29 December 2026 (astra-batches/rolling/shared-words.md), after Astra's words batch (F074) failed the older line. Shown only while worries-help is open.",
       "scope": "Worries 8 and 16, members' What is worrying your family? page, UK.",
       "owner": "KW-352/worries-help",
       "status": "pending-ben",
@@ -62822,7 +62822,7 @@
       ],
       "kind": "boundary",
       "evidence": "Emergency or child safety: Ben reads it after the outside check. The same helpline line as the held abuse at home card on /emergency (lib/safety/home-abuse-help.ts), registered here so worries-help can't open before it is approved. Shown only while worries-help is open.",
-      "scope": "Worry 17, members' What is worrying your family? page, UK.",
+      "scope": "Worries 8, 16 and 17, members' What is worrying your family? page, UK.",
       "owner": "KW-352/worries-help",
       "status": "pending-ben",
       "reader": "Ben",
@@ -62839,7 +62839,7 @@
       ],
       "kind": "boundary",
       "evidence": "Emergency or child safety: Ben reads it after the outside check. The same helpline line as the held abuse at home card on /emergency (lib/safety/home-abuse-help.ts), registered here so worries-help can't open before it is approved. Shown only while worries-help is open.",
-      "scope": "Worry 17, members' What is worrying your family? page, UK.",
+      "scope": "Worries 8, 16 and 17, members' What is worrying your family? page, UK.",
       "owner": "KW-352/worries-help",
       "status": "pending-ben",
       "reader": "Ben",
@@ -62856,7 +62856,7 @@
       ],
       "kind": "boundary",
       "evidence": "Emergency or child safety: Ben reads it after the outside check. The same helpline line as the held abuse at home card on /emergency (lib/safety/home-abuse-help.ts), registered here so worries-help can't open before it is approved. Shown only while worries-help is open.",
-      "scope": "Worry 17, members' What is worrying your family? page, UK.",
+      "scope": "Worries 8, 16 and 17, members' What is worrying your family? page, UK.",
       "owner": "KW-352/worries-help",
       "status": "pending-ben",
       "reader": "Ben",
@@ -62873,7 +62873,7 @@
       ],
       "kind": "boundary",
       "evidence": "Emergency or child safety: Ben reads it after the outside check. The same helpline line as the held abuse at home card on /emergency (lib/safety/home-abuse-help.ts), registered here so worries-help can't open before it is approved. Shown only while worries-help is open.",
-      "scope": "Worry 17, members' What is worrying your family? page, UK.",
+      "scope": "Worries 8, 16 and 17, members' What is worrying your family? page, UK.",
       "owner": "KW-352/worries-help",
       "status": "pending-ben",
       "reader": "Ben",
@@ -62890,7 +62890,7 @@
       ],
       "kind": "boundary",
       "evidence": "Emergency or child safety: Ben reads it after the outside check. The same helpline line as the held abuse at home card on /emergency (lib/safety/home-abuse-help.ts), registered here so worries-help can't open before it is approved. Shown only while worries-help is open.",
-      "scope": "Worry 17, members' What is worrying your family? page, UK.",
+      "scope": "Worries 8, 16 and 17, members' What is worrying your family? page, UK.",
       "owner": "KW-352/worries-help",
       "status": "pending-ben",
       "reader": "Ben",
@@ -63094,7 +63094,7 @@
     },
     {
       "id": "CLM-415-061",
-      "wording": "For assessed work where AI is allowed, first keep the prompts, the replies, the original work and a note of how the tool was used. Then close the tool and ask the learner to explain the idea or try a fresh example.",
+      "wording": "For assessed work where AI is allowed, first keep copies of the prompts and replies that can’t be edited, such as screenshots. Keep the original work and a note of how the tool was used. Acknowledge the AI and hand in this evidence as the awarding body requires. Then close the tool and ask the learner to explain the idea or try a fresh example.",
       "sources": [
         "lib/member/course-fixes.ts"
       ],
@@ -63102,7 +63102,7 @@
         "/library/courses/ai-and-homework"
       ],
       "kind": "boundary",
-      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer). Reworded 29 December 2026 after Astra's words batch (F121; JCQ, AI in assessments: non-editable copies, acknowledgement, submitted with the work).",
       "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
       "owner": "PR 415 course sources",
       "status": "pending-ben",
@@ -63742,7 +63742,7 @@
       ],
       "kind": "boundary",
       "evidence": "Emergency or child safety: Ben reads it after the outside check. The emergency thread's shared abuse line (rolling/shared-words.md, item 1, 27 December 2026), which goes before any step that disconnects a device, locks a phone or calls the bank. Shown only while worries-help is open.",
-      "scope": "Worries 8, 16 and 17, members' What is worrying your family? page, UK.",
+      "scope": "Worry 17, members' What is worrying your family? page, UK.",
       "owner": "KW-352/worries-help",
       "status": "pending-ben",
       "reader": "Ben",
@@ -63760,6 +63760,74 @@
       "kind": "boundary",
       "evidence": "Emergency or child safety: Ben reads it after the outside check. The emergency thread's shared line (rolling/shared-words.md, item 10, 28 December 2026), straight after the bank line for a missing phone. Shown only while worries-help is open.",
       "scope": "Worry 17, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-102",
+      "wording": "Your bank or the police will never come to your home to collect money or your card. If safe, don’t hand anything over.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Shared words D, settled 29 December 2026 (astra-batches/rolling/shared-words.md), after Astra's words batch (F074) failed the older line. Shown only while worries-help is open.",
+      "scope": "Worries 8 and 16, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-103",
+      "wording": "In England, Wales or Northern Ireland, if the scam is still happening and it isn’t an emergency, call the police on 101.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Shared words item 2, 28 December 2026 (astra-batches/rolling/shared-words.md), after Astra's words batch (F074) failed the older line. Shown only while worries-help is open. Kept after the landline line, because a held landline can connect the caller back to the scammer.",
+      "scope": "Worries 8 and 16, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-104",
+      "wording": "Could a call or change alert someone you fear? Stop here. Get help privately before non-emergency calls, blocking or changes.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Shared words C, settled 29 December 2026 (astra-batches/rolling/shared-words.md), in place of CLM-415-100 on the two scam answers, where “don’t change anything yet” was followed at once by “disconnect”. The free helplines (CLM-415-044 to 048) follow it. Shown only while worries-help is open.",
+      "scope": "Worries 8 and 16, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-105",
+      "wording": "Afraid of someone who hurts or controls you? Use a device they can’t check. For free domestic abuse help at any time of day:",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. The rebuilt /emergency page's own line above the same helplines (CLM-423-229), so “Get help privately” leads to numbers that say what they are for. Shown only while worries-help is open.",
+      "scope": "Worries 8 and 16, members' What is worrying your family? page, UK.",
       "owner": "KW-352/worries-help",
       "status": "pending-ben",
       "reader": "Ben",
@@ -161106,7 +161174,7 @@
     },
     {
       "id": "CLM-422-962",
-      "wording": "On a call with them? Hang up. Use a different phone line if you can. If you call your bank on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
+      "wording": "Hang up. Use a different phone line if you can. If you call your bank, a relative or any non-emergency number on the landline they rang, first ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Or wait at least 10 to 15 minutes after hanging up, because the scammer may still be connected. Never wait to call 999.",
       "sources": [
         "app/library/tools/family-worries/words.ts"
       ],
@@ -161114,7 +161182,7 @@
         "/library/tools/family-worries"
       ],
       "kind": "boundary",
-      "evidence": "Shared words items 5 and 19, word for word (astra-batches/rolling/SAME-FAULT-landline.md, 28 Dec 2026): Astra failed the older landline line site-wide (roll-49 Q01 W5.2; roll-41 Q01 J01-1), because “a different phone” can be a second handset on the same landline, where the scammer may still be connected (Report Fraud courier fraud: a different phone line; BT: several handsets share one line), and “someone whose voice you know” can be the caller whose voice was copied. WORDS.landline, in place of the /emergency scam card's signed line (CLM-8321, unchanged for its own page). Shown in both the open list and the closed fallback of “I already acted” and “Details or money already sent” (journeys.ts), so the old words never show. Group worries-help.",
+      "evidence": "Shared words A, word for word (astra-batches/rolling/shared-words.md, settled 29 Dec 2026), after Astra's words batch (F074): the wait has to cover the police on 101 as well as the bank, because scammers can hold the line and pose as police. Age UK's phone scams page gives a different phone, ringing someone you know, or waiting. WORDS.landline, in place of the /emergency scam card's signed line (CLM-8321, unchanged for its own page). Shown in both the open list and the closed fallback of “I already acted” and “Details or money already sent” (journeys.ts), so the old words never show. Group worries-help.",
       "scope": "Worries 8 and 16, members' What is worrying your family? page, UK.",
       "owner": "KW-352/worries-help",
       "status": "pending-ben",
