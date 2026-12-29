@@ -125,7 +125,7 @@ purchase journey is tested (Q06 J01-2; STORE-PACK-V1.md section 5, steps 5 and 8
   2. The MEMBERSHIP section reads: "KeepWise is free to download. Who to contact, the code word card, check-in reminders and some guides work without signing in. The full guide library, member course lessons and your household plan need an active paid membership. If you already have a KeepWise membership, sign in to use it. Memberships can't be bought in this app."
   3. Apple's licence agreement line is left out (Android has none), and after the 999 line comes this line (roll-112
      Q03 J01-4, Google's government-information rule; CLM-9323, pending Ben + Astra):
-     > KeepWise is independent and doesn't represent the government, the police or the NHS. The UK contact details in the app come from each service's own official website.
+     > KeepWise is independent and doesn't represent the government, the police or the NHS. Official sources for the public service contacts in the app: 999 and 101, police.uk; 111, nhs.uk; CEOP, ceop.police.uk; Report Fraud, reportfraud.police.uk; government help pages, gov.uk, gov.wales, mygov.scot and nidirect.gov.uk.
 - **Data safety:** STORE-PACK-V1.md section 4, the full-launch inventory. There is no short answer: the website
   inside the app is part of the app for both stores, so sign-in, payment records and security records
   all count. Household sharing is off at launch (Ben, 29 Dec): leave out the lines only sharing collects (Q06 J01-10).

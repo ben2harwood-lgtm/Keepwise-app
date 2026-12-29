@@ -172,7 +172,7 @@ Google Play (App access, "All or some functionality is restricted"). CLM-9318, p
 not the base for Apple's note any more; Apple's is below.
 
 > KeepWise helps UK families agree a household plan for online risks, with guides and a family course. Existing members sign in to use what they have. No purchases or purchase links are available in this Android app.
-> Native features: fingerprint, face or screen lock on the household plan and family code word card; Home Screen widgets; an offline Who to contact page; local check-in reminders; offline reading of the household plan.
+> Native features: fingerprint, face or screen lock on the household plan and family code word card; Home Screen widgets; an offline Who to contact page; local check-in reminders; offline reading of a previously opened household plan with the household lock on.
 > Who to contact is bundled in the app and can be read without KeepWise sign-in or an internet connection. Calls, texts and websites need a suitable connection and device. Please don't place real calls or send messages during review.
 > Sign-in, no inbox needed: on the app's home tap Sign in, enter the email below, tick the adult box and ask for a code, then type the ten-digit code below in "Code from the email". No email is sent to these accounts.
 > Account with a running membership (all member pages): [active reviewer email], code [ten digits].
@@ -191,7 +191,7 @@ contact details in the repo.
 
 > KeepWise helps adults and families in the UK agree a household plan for online risks, with guides and a family course. Accounts and purchases are for adults.
 >
-> The app has native screens (home, Who to contact, check-in reminders, the lock and Home Screen widgets) and shows keepwise.uk inside the app for the rest. Services: Cloudflare (hosting), Supabase (accounts and sign-in), [email sender] (sign-in emails), Stripe (memberships bought on our website), Apple StoreKit (memberships bought in this app).
+> The app has bundled screens with native device features (home, Who to contact, check-in reminders, the lock and Home Screen widgets) and shows keepwise.uk inside the app for the rest. Services: Cloudflare (hosting), Supabase (accounts and sign-in), [email sender] (sign-in emails), Stripe (memberships bought on our website), Apple StoreKit (memberships bought in this app).
 >
 > REVIEW ACCESS (no inbox needed)
 > On the app's home tap Sign in, enter one of the emails below, tick the adult box and ask for a code, then type that account's ten-digit code in "Code from the email". No email is sent to these accounts, and they work at all times. All details in them are made up.

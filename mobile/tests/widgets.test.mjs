@@ -336,7 +336,7 @@ test("J01-11: the check-in count shows only where the widget certainly isn't on 
 
 test("J01-1: if the emergency page's renderer dies, the view goes and the call buttons show", () => {
   const screen = java("EmergencyActivity");
-  assert.match(screen, /public boolean onRenderProcessGone\(WebView v, RenderProcessGoneDetail detail\) \{[\s\S]*?removeView\(v\);\s*v\.destroy\(\);\s*page = null;\s*showCalls\(\);\s*return true;\s*\}/);
+  assert.match(screen, /public boolean onRenderProcessGone\(WebView v, RenderProcessGoneDetail detail\) \{[\s\S]*?removeView\(v\);\s*v\.destroy\(\);\s*page = null;\s*waitingForTop = false;\s*showCalls\(\);\s*return true;\s*\}/);
 });
 
 test("J01-1: with no working WebView, Who to contact shows the bundled page's own numbers as call buttons", () => {
@@ -398,10 +398,14 @@ test("S4: the emergency screen runs in its own task, so a launcher intent never 
 test("H11 J01-1, H10 J01-2: in Recents the emergency screen is only \"KeepWise\", with no picture, and comes back at the top", () => {
   const screen = java("EmergencyActivity");
   assert.match(screen, /setTaskDescription\(new ActivityManager\.TaskDescription\("KeepWise"\)\);/);
-  assert.match(screen, /if \(Build\.VERSION\.SDK_INT >= Build\.VERSION_CODES\.TIRAMISU\) setRecentsScreenshotEnabled\(false\);/);
+  assert.match(screen, /if \(Build\.VERSION\.SDK_INT >= Build\.VERSION_CODES\.TIRAMISU\) setRecentsScreenshotEnabled\(false\);\s*else getWindow\(\)\.addFlags\(WindowManager\.LayoutParams\.FLAG_SECURE\);/);
   assert.match(screen, /protected void onPause\(\) \{\s*\/\/[^\n]*\n\s*if \(Build\.VERSION\.SDK_INT < Build\.VERSION_CODES\.TIRAMISU && screen != null && !isInMultiWindowMode\(\)\) \{\s*screen\.setVisibility\(View\.INVISIBLE\);/);
-  assert.match(screen, /protected void onResume\(\) \{\s*super\.onResume\(\);\s*if \(screen != null\) screen\.setVisibility\(View\.VISIBLE\);/);
-  assert.match(screen, /protected void onRestart\(\) \{\s*super\.onRestart\(\);\s*setIntent\(intent\(this\)\);\s*if \(page != null\) page\.loadUrl\(PAGE\);/);
+  assert.match(screen, /protected void onResume\(\) \{\s*super\.onResume\(\);\s*if \(screen != null && !waitingForTop\) screen\.setVisibility\(View\.VISIBLE\);/);
+  // Roll-115 Q01 J01-3: back at the top, with the last section covered until the top is drawn (or 1.5 s at most).
+  assert.match(screen, /protected void onRestart\(\) \{\s*super\.onRestart\(\);\s*setIntent\(intent\(this\)\);\s*if \(page != null\) \{[\s\S]*?waitingForTop = true;\s*if \(screen != null\) screen\.setVisibility\(View\.INVISIBLE\);\s*page\.loadUrl\(PAGE\);[\s\S]*?page\.postDelayed\(\(\) -> \{ if \(waitingForTop\) topDrawn\(\); \}, 1_500\);/);
+  assert.match(screen, /public void onPageCommitVisible\(WebView v, String url\) \{\s*if \(waitingForTop\) topDrawn\(\);/);
+  // Roll-115 Q01 J01-2: rebuilt after the process ended, or opened from Recents: the top, never the old section.
+  assert.match(screen, /boolean fromHistory = savedInstanceState != null\s*\|\| \(getIntent\(\)\.getFlags\(\) & Intent\.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY\) != 0;\s*view\.loadUrl\(fromHistory \? PAGE : pageFor\(getIntent\(\)\)\);/);
   // The way out: only with the page's own approved words, and it takes the screen out of Recents.
   assert.match(screen, /if \(leave != null && !leave\.isEmpty\(\)\) header\.button\(leave, this::finishAndRemoveTask\);/);
   assert.doesNotMatch(screen, /"Leave this page now"/);
@@ -412,7 +416,7 @@ test("H10 J01-3: an emergency link's section opens on Android, only from the fix
   assert.match(java("MainActivity"), /startActivity\(EmergencyActivity\.intent\(this, section\)\);/);
   const screen = java("EmergencyActivity");
   assert.match(screen, /String open = intent == null \? null : EmergencyCalls\.emergencySection\(intent\.getStringExtra\(SECTION\)\);\s*return open == null \? PAGE : PAGE \+ "#" \+ open;/);
-  assert.match(screen, /view\.loadUrl\(pageFor\(getIntent\(\)\)\);/);
+  assert.match(screen, /view\.loadUrl\(fromHistory \? PAGE : pageFor\(getIntent\(\)\)\);/);
   assert.match(java("EmergencyCalls"), /static String emergencySection\(String asked\) \{\s*return asked != null && EMERGENCY_SECTIONS\.contains\(asked\) \? asked : null;/);
 });
 

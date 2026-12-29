@@ -98,8 +98,9 @@ jobs:
         run: |
           # Submit only an app built after the help switches are off and scripts/build-offline-emergency.mjs has
           # rewritten mobile/www/emergency.html from the rebuilt page (today in mobile/held/emergency.html).
-          grep -q 'possible overdose, even if the person seems well' www/emergency.html || {
-            echo "::error::mobile/www/emergency.html is still the old offline page. Turn the help switches off, run node scripts/build-offline-emergency.mjs, then rebuild."; exit 1; }
+          # Roll-115 Q01 J01-1: byte for byte the rebuilt page that was checked (mobile/held/emergency.html), not one sentence.
+          cmp -s www/emergency.html held/emergency.html || {
+            echo "::error::mobile/www/emergency.html is not the rebuilt page in mobile/held/emergency.html. Turn the help switches off, run node scripts/build-offline-emergency.mjs, then rebuild."; exit 1; }
       - name: Launch settings (roll-112 Q02 J01-1)
         run: |
           node scripts/configure.mjs --launch
@@ -132,6 +133,7 @@ jobs:
         run: |
           site=$(unzip -p android/app/build/outputs/bundle/release/app-release.aab base/assets/public/site.js)
           echo "$site" | grep -q 'KW_ACCOUNTS = true;' && echo "$site" | grep -q 'KW_PLAN_OFFLINE = true;' && echo "$site" | grep -q 'KW_CHECKER_LIVE = false;' || { echo "bundle is not the launch configuration"; exit 1; }
+          unzip -p android/app/build/outputs/bundle/release/app-release.aab base/assets/public/emergency.html | cmp -s - held/emergency.html || { echo "::error::the bundle's emergency page is not the rebuilt page"; exit 1; }
       - name: Check the signed bundle before upload
         run: |
           aab=android/app/build/outputs/bundle/release/app-release.aab
@@ -176,8 +178,9 @@ jobs:
         run: |
           # Submit only an app built after the help switches are off and scripts/build-offline-emergency.mjs has
           # rewritten mobile/www/emergency.html from the rebuilt page (today in mobile/held/emergency.html).
-          grep -q 'possible overdose, even if the person seems well' www/emergency.html || {
-            echo "::error::mobile/www/emergency.html is still the old offline page. Turn the help switches off, run node scripts/build-offline-emergency.mjs, then rebuild."; exit 1; }
+          # Roll-115 Q01 J01-1: byte for byte the rebuilt page that was checked (mobile/held/emergency.html), not one sentence.
+          cmp -s www/emergency.html held/emergency.html || {
+            echo "::error::mobile/www/emergency.html is not the rebuilt page in mobile/held/emergency.html. Turn the help switches off, run node scripts/build-offline-emergency.mjs, then rebuild."; exit 1; }
       - name: Launch settings (roll-112 Q02 J01-1)
         run: |
           node scripts/configure.mjs --launch
@@ -211,6 +214,7 @@ jobs:
           python3 ../../scripts/check-package.py "$RUNNER_TEMP/App.xcarchive/Products/Applications/App.app"
           app="$RUNNER_TEMP/App.xcarchive/Products/Applications/App.app"
           grep -q 'KW_ACCOUNTS = true;' "$app/public/site.js" && grep -q 'KW_PLAN_OFFLINE = true;' "$app/public/site.js" || { echo "archive is not the launch configuration"; exit 1; }
+          cmp -s "$app/public/emergency.html" ../../held/emergency.html || { echo "::error::the archive's emergency page is not the rebuilt page"; exit 1; }
           # roll-112 Q02 J01-9: the widgets ship, as a WidgetKit extension.
           [ "$(/usr/libexec/PlistBuddy -c 'Print :NSExtension:NSExtensionPointIdentifier' "$app/PlugIns/Widgets.appex/Info.plist")" = "com.apple.widgetkit-extension" ] || { echo "Widgets.appex missing from the archive"; exit 1; }
           codesign -d --entitlements - --xml "$app/PlugIns/Widgets.appex" 2>/dev/null | grep -q 'group.uk.keepwise.app' || { echo "Widgets.appex lacks the App Group"; exit 1; }

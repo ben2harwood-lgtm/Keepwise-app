@@ -320,6 +320,8 @@ test("N6: a failed or stalled main-frame load of the site opens Home with #site-
   assert.match(bridge, /static let loadTimeout: TimeInterval = 20/);
   assert.match(bridge, /func webView\(_ webView: WKWebView, didFinish navigation: WKNavigation!\) \{\s*inner\?\.webView\?\(webView, didFinish: navigation\)\s*finished\?\(webView\)/);
   assert.match(bridge, /private func siteLoadCommitted\(_ view: WKWebView\) \{\s*siteWait \+= 1\s*guard SiteUnreachable\.isSite\(view\.url\) else \{ return \}\s*let wait = siteWait\s*DispatchQueue\.main\.asyncAfter\(deadline: \.now\(\) \+ SiteUnreachable\.loadTimeout\)/);
+  // Roll-115 Q01 J01-4: only a page that still shows nothing is replaced; anything drawn (a form included) stays.
+  assert.match(bridge, /let blank = "document\.readyState === 'loading' && !\(document\.body && document\.body\.innerText\.trim\(\)\)"\s*view\.evaluateJavaScript\(blank\)[\s\S]*?if let stalled = result as\? Bool, !stalled \{ return \}/);
   assert.match(bridge, /static let note = "site-unreachable"/);
   // Android: onReceivedError for the main frame (unreachable errors only), and no answer within 8 seconds.
   const main = src("android/app/src/main/java/uk/keepwise/app/MainActivity.java");

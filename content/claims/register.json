@@ -16927,23 +16927,25 @@
       "id": "CLM-9317",
       "wording": "KeepWise helps adults and families in the UK agree a household plan for online risks, with guides and a family course. Accounts and purchases are for adults.",
       "lines": [
-        "The app has native screens (home, Who to contact, check-in reminders, the lock[, and only if section 6 step 9 passed on the signed iPhone and iPad build: widgets]) and shows keepwise.uk inside the app for the rest. Services: Cloudflare (hosting), Supabase (accounts and sign-in), [email sender] (sign-in emails), Stripe (memberships bought on our website), Apple StoreKit (memberships bought in this app).",
-        "REVIEW ACCESS",
-        "Sign in with the account in the sign-in fields: enter its email, tick the adult box, and type the ten-digit code supplied instead of an emailed code. No inbox is needed. [If more accounts are supplied: their states, for example a lapsed Apple subscription, an active membership and a second adult in the same household.] All details in them are made up. To try account deletion, please use the separate deletion account [deletion reviewer email], so the other accounts keep their states for every review.",
+        "The app has bundled screens with native device features (home, Who to contact, check-in reminders, the lock and Home Screen widgets) and shows keepwise.uk inside the app for the rest. Services: Cloudflare (hosting), Supabase (accounts and sign-in), [email sender] (sign-in emails), Stripe (memberships bought on our website), Apple StoreKit (memberships bought in this app).",
+        "REVIEW ACCESS (no inbox needed)",
+        "On the app's home tap Sign in, enter one of the emails below, tick the adult box and ask for a code, then type that account's ten-digit code in \"Code from the email\". No email is sent to these accounts, and they work at all times. All details in them are made up.",
+        "1. Never had a membership: [email], code [ten digits]. Use it to buy in the sandbox.",
+        "2. Membership ended (an expired Apple subscription): [email], code [ten digits]. Use it to subscribe again.",
+        "3. Running membership: [email], code [ten digits]. Every member page opens at once: Library, Courses and the household Plan.",
+        "4. For account deletion: [email], code [ten digits]. Signing in to it again brings it back, so the other three keep their states.",
         "SUBSCRIPTIONS",
-        "Sign in, open Your account, then \"Membership in the KeepWise app\". It lists [product names and periods] ([final product ids]). Choose one to buy in the sandbox. If a purchase won't start, go back to Your account and open that screen again. After buying, open [member library route] to see the member content. To restore, return to Membership in the KeepWise app and choose Restore purchases. Manage subscription and refund links are on Your account. Members who joined on keepwise.uk sign in to use what they have; the app does not send anyone to buy outside the app.",
+        "Sign in with account 1 or 2, open Your account, then \"Membership in the KeepWise app\". It lists [product names and periods] ([final product ids]). Choose one to buy in the sandbox. After buying, open Library to see the member content. To restore, open Membership in the KeepWise app again and choose Restore purchases. Manage subscription is on Your account. Members who joined on keepwise.uk sign in to use what they have; the app does not send anyone to buy outside the app. Purchases use Apple's test environment and the app's ordinary sales open with our public launch, so until then only these review accounts see the Subscribe buttons.",
         "FEATURES",
         "Who to contact opens from the home screen without signing in and is bundled in the app. Please don't place real calls or texts.",
-        "Plan tab: with the household lock turned on, open the household plan, then, within an hour of signing in, turn on airplane mode, check in Control Center that Wi-Fi is off too, and reopen the app; the saved plan still reads (a review account isn't kept signed in, so after an hour it asks for a connection).",
-        "With the household lock turned on, the plan and the code word card ask for Face ID, Touch ID or the device passcode. The lock can be turned off in the app's settings; then they open without it.",
-        "[Only if section 6 step 9 passed on the signed iPhone and iPad build:] Widgets: add KeepWise from the widget gallery. The code word widget opens the app's code word card, behind the lock when the lock is on.",
-        "Reminders: [exact route], choose Every month or Every three months.",
+        "Lock: on the home, turn on the household lock. The plan and the family code word card then ask for Face ID, Touch ID or the device passcode. Turning the lock off opens them without it.",
+        "Plan: signed in with account 3 and the lock on, open Plan, then the household plan. Within an hour of signing in, turn on airplane mode (check in Control Center that Wi-Fi is off too) and reopen the app: the saved plan still opens behind the lock. Review accounts aren't kept signed in, so after an hour it asks for a connection.",
+        "Widgets: add KeepWise from the widget gallery. Who to contact opens the app at Who to contact; the code word widget opens the code word card, behind the lock when the lock is on.",
+        "Reminders: on the home, under Next family check-in, choose Every month or Every 3 months and allow notifications.",
         "Course: Learn, Courses. Reopening a session starts it from the beginning. To test resuming at the exact step, first mark one session finished (progress is kept only after that), then open the next session, go a few steps in, leave, and reopen the app: Home shows Continue where you left off, which opens that session at the step reached.",
-        "[Only if household sharing ships in this build. Household sharing: the steps between the two adult accounts.]",
-        "[Checker: only if Ben ships it; how to test it with harmless sample text.]",
-        "Account deletion: Account, Delete my account. It offers deletion now or at the end of the paid period, and says an Apple subscription must also be cancelled in Apple's settings.",
+        "Account deletion: sign in with account 4, then Delete my account on the home or in Your account. It offers deletion now, and for a running membership also at the end of the paid period, and says an Apple subscription must also be cancelled in Apple's settings.",
         "[While the holding page is up: keepwise.uk shows a short holding page to visitors until our public opening. The app, the reviewer sign-in, and the support, privacy, terms and account-deletion pages are the full, live service.]",
-        "Tested on [devices, iOS and iPadOS versions, build number]. Available in [storefronts]."
+        "Tested on [iPhone and iPad models, iOS and iPadOS versions, build number]. Available in the United Kingdom only."
       ],
       "sources": [
         "docs/mobile/STORE-PACK-V1.md"
@@ -16962,9 +16964,12 @@
       "id": "CLM-9318",
       "wording": "KeepWise helps UK families agree a household plan for online risks, with guides and a family course. Existing members sign in to use what they have. No purchases or purchase links are available in this Android app.",
       "lines": [
-        "Native features: fingerprint, face or screen lock on the household plan and family code word card; Home Screen widgets; offline \"Who to contact\" page with tap-to-call; local check-in reminders; offline reading of the plan and course lessons.",
-        "\"Who to contact\" can be read offline without KeepWise sign-in or the KeepWise household lock. Calls, texts and websites need service.",
-        "Demo sign-in: [reviewer email] and code [ten digits], entered in Play Console App access. It stays valid at all times while the app is published. The account holds only made-up details. To try account deletion, please use the separate deletion account [deletion reviewer email] with the same kind of code, so the demo account stays ready for every review."
+        "Native features: fingerprint, face or screen lock on the household plan and family code word card; Home Screen widgets; an offline Who to contact page; local check-in reminders; offline reading of a previously opened household plan with the household lock on.",
+        "Who to contact is bundled in the app and can be read without KeepWise sign-in or an internet connection. Calls, texts and websites need a suitable connection and device. Please don't place real calls or send messages during review.",
+        "Sign-in, no inbox needed: on the app's home tap Sign in, enter the email below, tick the adult box and ask for a code, then type the ten-digit code below in \"Code from the email\". No email is sent to these accounts.",
+        "Account with a running membership (all member pages): [active reviewer email], code [ten digits].",
+        "To try account deletion, please use the separate account [deletion reviewer email], code [ten digits]: Delete my account is on the app's home and in Your account. Signing in to it again brings it back, so it is ready for every review.",
+        "All details in these accounts are made up, and they work at all times."
       ],
       "sources": [
         "docs/mobile/STORE-PACK-V1.md"
@@ -168404,7 +168409,7 @@
     },
     {
       "id": "CLM-9323",
-      "wording": "KeepWise is independent and doesn't represent the government, the police or the NHS. The UK contact details in the app come from each service's own official website.",
+      "wording": "KeepWise is independent and doesn't represent the government, the police or the NHS. Official sources for the public service contacts in the app: 999 and 101, police.uk; 111, nhs.uk; CEOP, ceop.police.uk; Report Fraud, reportfraud.police.uk; government help pages, gov.uk, gov.wales, mygov.scot and nidirect.gov.uk.",
       "sources": [
         "docs/mobile/LISTING.md"
       ],
