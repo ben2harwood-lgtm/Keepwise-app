@@ -5,21 +5,22 @@ import { nextAccount, parseAccount } from "./logic/account";
 import { nextBullying, parseBullying } from "./logic/bullying";
 import { nextAction } from "./logic/path";
 import { nextPhone, parsePhone } from "./logic/phone";
-import { nextPicture, parsePicture } from "./logic/picture";
+import { nextPicture, parsePicture, pictureAsks } from "./logic/picture";
 import { parseRecord } from "./logic/record";
 import type { Next } from "./logic/shared";
 import { nextSpending, parseSpending } from "./logic/spending";
 
-const read = <R>(parse: Slot<R>["parse"], next: (record: R, today: string) => Next<string, string>) => (problem: Problem, today: string) => {
+const read = <R>(parse: Slot<R>["parse"], next: (record: R, today: string) => Next<string, string>, asking?: (record: R) => boolean) => (problem: Problem, today: string) => {
   const found = peekRecord({ problem, parse });
   if (found.state !== "kept") return [];
-  // A finished picture plan asks its questions again if it's opened, so what was kept says it's finished. Everything still
-  // open counts, not only what comes first: the soonest day may belong to something shown beside it.
-  return found.plans.filter(({ done }) => !done).map(({ record }) => next(record, today)).flatMap((step) => [step, ...(step.then ?? [])]);
+  // A finished picture plan asks its questions again if it's opened, so what was kept with it says it's finished. Any other plan is
+  // worked out from its answers, which reading it may have corrected. Everything still open counts, not only what comes
+  // first: the soonest day may belong to something shown beside it.
+  return found.plans.filter(({ done, record }) => !(done && asking?.(record))).map(({ record }) => next(record, today)).flatMap((step) => [step, ...(step.then ?? [])]);
 };
 const PATHS: [Problem, ReturnType<typeof read>][] = [
   ["money", read(parseRecord, nextAction)], ["phone", read(parsePhone, nextPhone)], ["account", read(parseAccount, nextAccount)],
-  ["bullying", read(parseBullying, nextBullying)], ["picture", read(parsePicture, nextPicture)], ["spending", read(parseSpending, nextSpending)],
+  ["bullying", read(parseBullying, nextBullying)], ["picture", read(parsePicture, nextPicture, pictureAsks)], ["spending", read(parseSpending, nextSpending)],
 ];
 
 /**

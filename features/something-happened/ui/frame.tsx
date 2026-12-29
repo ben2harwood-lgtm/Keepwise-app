@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { WatchedDevice } from "../../../components/safety/WatchedDevice";
 import { shownDay } from "../../../lib/household/server-day";
-import { another, answered, describe, MAX_PLANS, newBook, onShow, opened, redacted, turnTo, untouched, type Book, type Entry } from "../logic/book";
+import { another, answered, describe, MAX_PLANS, newBook, onShow, opened, rechecked, redacted, turnTo, untouched, type Book, type Entry } from "../logic/book";
 import { longDay } from "../logic/days";
 import type { Person } from "../logic/shared";
 import { KEEP_NOTES, NEW, START } from "../words";
@@ -22,18 +22,26 @@ export type Handle = {
   touched: () => boolean;
   /** Everything on it is kept, or there is nothing on it, so it can be put away. */
   settled: () => boolean;
-  /** Starts a plan for someone else, beside the ones already there. */
-  another: () => void;
+  /** Starts a plan for someone else, beside the ones already there. Null when there is no room for one. */
+  another: (() => void) | null;
+  /** What is on it is the kept record, or was until that changed. */
+  joined: () => boolean;
+  /** Puts the kept record in place of what is on it, then says why not, or null once it is open. */
+  openKept: (then: (problem: string | null) => void) => void;
 };
 
 /** One kind of problem from start to finish: what to do now, the steps, keeping it, and a copy to print. */
-export function Path<R extends object, Step extends string, Id extends string>({ plan, initial, day, headingRef, shown = true, resume = false, took, handle }: {
+export function Path<R extends object, Step extends string, Id extends string>({ plan, initial, day, headingRef, shown = true, resume = false, took, handle, alone = true, onClear }: {
   plan: Plan<R, Step, Id>; initial?: R | Book<R>; day?: string; headingRef?: React.RefObject<HTMLHeadingElement>;
   /** False while the adult is choosing a different problem. */
   shown?: boolean;
   /** The adult has just asked for the saved record. `took` is called once that has been dealt with. */
   resume?: boolean; took?: () => void;
   handle?: (now: Handle | null) => void;
+  /** False while another problem is open in this tab too. */
+  alone?: boolean;
+  /** Clears every problem open in this tab, and leaves what is kept alone. */
+  onClear?: () => void;
 }) {
   const { problem, steps, empty } = plan;
   const [today, setToday] = useState(day ?? "");
@@ -85,7 +93,7 @@ export function Path<R extends object, Step extends string, Id extends string>({
     adopt(found, joined) {
       // A plan with something half-typed in it, and nothing else yet, stays on the page beside what has just been kept.
       const typing = (last: Book<R>) => joined ? last.plans.filter(({ id }) => typedIn(id) && !found?.some((each) => each.id === id)) : [];
-      setBook((last) => found ? opened([...found, ...typing(last)], last.current) : newBook(empty));
+      setBook((last) => found ? opened([...rechecked(plan, found), ...typing(last)], last.current) : newBook(empty));
       if (joined) return;
       // Every form starts again from the new copy. What was typed for another one never joins it.
       blank();
@@ -99,13 +107,6 @@ export function Path<R extends object, Step extends string, Id extends string>({
   function toTop() {
     heading.current?.focus({ preventScroll: true });
     heading.current?.scrollIntoView?.({ block: "start" });
-  }
-  function clear() {
-    setBook(newBook(empty));
-    blank();
-    setOpen(firstStep(plan));
-    kept.forget();
-    toTop();
   }
   const room = book.plans.length < MAX_PLANS;
   function start(first: Partial<R> | null) {
@@ -134,7 +135,7 @@ export function Path<R extends object, Step extends string, Id extends string>({
   };
 
   useEffect(() => {
-    handle?.({ touched: () => touched, settled: () => !touched || kept.settled(), another: () => { if (room) start(null); } });
+    handle?.({ touched: () => touched, settled: () => !touched || kept.settled(), another: room ? () => start(null) : null, joined: () => kept.state === "on", openKept: kept.openOther });
     return () => handle?.(null);
   });
 
@@ -260,13 +261,13 @@ export function Path<R extends object, Step extends string, Id extends string>({
               </div> : <P>{NEW.gone}{(kept.state === "elsewhere" || kept.state === "unreadable") && started && <> {toKeep(undefined, keepTitle)}</>}</P>}
               <P className={styles.privacy}>{kept.state === "unavailable" ? NEW.notSaved : NEW.notKeptYet}</P>
             </>}
-            {isOpen && keptIn === id && kept.note && <p ref={answer} tabIndex={-1} className={styles.note}>{KEEP_NOTES[kept.note]}{kept.note === "kept" && plan.neverKept && ` ${plan.neverKept}`}{kept.state === "on" && typed && ` ${NEW.unsaved}`}</p>}
+            {isOpen && keptIn === id && kept.note && <p ref={answer} tabIndex={-1} className={styles.note}>{kept.unsure ? NEW.unsure : KEEP_NOTES[kept.note]}{!kept.unsure && kept.note === "kept" && plan.neverKept && ` ${plan.neverKept}`}{!kept.unsure && kept.state === "on" && typed && ` ${NEW.unsaved}`}</p>}
           </div>
         </li>;
       })}
     </ol>
 
-    <KeepPanel problem={problem} keepNote={plan.keepNote} kept={{ ...kept, keep() { setKeptIn(null); kept.keep(); }, remove(version) { setKeptIn(null); kept.remove(version); } }} started={started} touched={touched} finished={!othersOpen && onShow(book).done} prints={prints} title={keepTitle} waiting={waiting} onOpen={go} onClear={clear} />
+    <KeepPanel problem={problem} keepNote={plan.keepNote} kept={{ ...kept, keep() { setKeptIn(null); kept.keep(); }, remove(version) { setKeptIn(null); kept.remove(version); } }} started={started} alone={alone} clearable={(touched && kept.state !== "on") || !alone} finished={!othersOpen && onShow(book).done} prints={prints} title={keepTitle} waiting={waiting} onOpen={go} onClear={() => onClear?.()} />
     {started && !held && <section className={styles.copy}>
       <h2>Dates and references</h2>
       <P>Printed {today && longDay(today)}. {NEW.printKeep}</P>

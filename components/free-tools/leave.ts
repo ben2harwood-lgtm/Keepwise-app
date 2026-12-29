@@ -1,5 +1,5 @@
 declare global {
-  interface Window { kwLeaving?: boolean }
+  interface Window { kwLeaving?: boolean; kwToHelp?: boolean; kwNext?: string; kwBefore?: { state: unknown; url: string } }
 }
 
 /** A neutral page to leave to. Leaving does not clear browser history or call logs, and each screen says so. */
@@ -13,15 +13,24 @@ export const STALLED_LINK = "Open another page";
  */
 export const STEPS_KEY = "kwSteps";
 
+/** How long the browser has to get back to the first step. It can be slow, and it can ignore the call altogether. */
+const BACK_MS = 1500;
+
 /**
  * Goes back to the page's first step, gives it the address of KeepWise's first page, and opens `next` after it. That clears
  * the steps ahead too, which replacing the address can't do. Called on the prototype, because Next changes its own copy.
+ * Only the first step is cleared this way: clearing another by mistake would leave the ones behind it. If the browser never
+ * gets there, this leaves from where it is, and still does it properly if the browser arrives late.
+ * Two presses never go back twice, which would pass the first step: the second only changes where the first one ends up.
  */
-function leaveOver(steps: number, next: string) {
-  let done = false;
+export function leaveOver(steps: number, next: string) {
+  if (window.kwNext) { window.kwNext = next; return; }
+  window.kwNext = next;
   const out = () => {
-    if (done) return;
-    done = true;
+    next = window.kwNext ?? next;
+    window.kwNext = undefined;
+    // If `next` never comes, a page that is still in use can put its own step back.
+    if (window.history.state) window.kwBefore = { state: window.history.state, url: window.location.href };
     // Opening the address a page already has replaces it and keeps the steps ahead, so in the apps this one differs by "?".
     History.prototype.replaceState.call(window.history, null, "", next === "/" ? "/?" : "/");
     window.location.assign(next);
@@ -29,9 +38,33 @@ function leaveOver(steps: number, next: string) {
   // Back may bring this cleared page out of the browser's memory. It then loads what its address says.
   window.addEventListener("pageshow", (event) => { if (event.persisted) window.location.reload(); });
   if (!steps) { out(); return; }
-  window.addEventListener("popstate", out, { once: true });
-  setTimeout(out, 500);
+  const arrived = () => {
+    if (window.history.state?.[STEPS_KEY]) return;
+    window.removeEventListener("popstate", arrived);
+    clearTimeout(late);
+    out();
+  };
+  const late = setTimeout(() => {
+    out();
+    // If `next` never comes, a press of Back much later is the reader's own.
+    setTimeout(() => window.removeEventListener("popstate", arrived), BACK_MS);
+  }, BACK_MS);
+  window.addEventListener("popstate", arrived);
   window.history.go(-steps);
+}
+
+/**
+ * Emergency help has its own way out, and Back from wherever that goes must not find the page before it. So on a page with
+ * a quick exit, going there leaves that page's steps behind first. A new tab or window leaves the page where it is.
+ * EarlyLeave.tsx does the same before the scripts load.
+ */
+export function toHelp(event: MouseEvent) {
+  const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[href]") : null;
+  if (!link || link.target === "_blank" || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  if (link.origin !== window.location.origin || link.pathname.replace(/\/$/, "") !== "/emergency") return;
+  event.preventDefault();
+  window.kwToHelp = true;
+  leaveOver(Number(window.history.state?.[STEPS_KEY] ?? 0), link.href);
 }
 
 /**

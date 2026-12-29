@@ -207,19 +207,21 @@ export const inIncidentTurn = <T>(work: () => T) => new Promise<T>((done, fail) 
   try { done(work()); } catch (error) { fail(error); }
 }, () => fail(new Error("Another tab is using the kept records"))));
 
-/** Names what is stored for a problem now: its version, or the whole of it if it can't be opened. Compared before deleting it. */
+/** Names what is stored for a problem now: its version, or the whole of it if it can't be opened. Throws if that can't be read. */
+const versionNow = (problem: Problem) => { const found = mine(problem); return found && (found.kept?.version ?? found.raw); };
+/** The same, before the adult is asked about deleting it. Null if nothing is there, or it can't be read. */
 export function storedVersion(problem: Problem): string | null {
-  try { const found = mine(problem); return found && (found.kept?.version ?? found.raw); } catch { return null; }
+  try { return versionNow(problem); } catch { return null; }
 }
 
 /** Deletes the one record this page showed the adult, and nothing that has replaced it since. */
-export function deleteSeen(problem: Problem, seen: string | null): "deleted" | "changed" | "failed" {
-  try {
-    adult();
-    const now = storedVersion(problem);
-    if (now !== null && now !== seen) return "changed";
-    return deleteRecords([problem]) ? "deleted" : "failed";
-  } catch { return "failed"; }
+export function deleteSeen(problem: Problem, seen: string | null): "deleted" | "changed" | "unchecked" | "failed" {
+  try { adult(); } catch { return "failed"; }
+  let now: string | null;
+  // Not knowing what is there isn't the same as nothing being there.
+  try { now = versionNow(problem); } catch { return "unchecked"; }
+  if (now !== null && now !== seen) return "changed";
+  return deleteRecords([problem]) ? "deleted" : "failed";
 }
 
 /** True only once the record, or every record, is gone. */

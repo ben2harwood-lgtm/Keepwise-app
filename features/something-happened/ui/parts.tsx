@@ -320,6 +320,11 @@ export function Harmful({ first }: { first: string }) {
   </>;
 }
 
+/** For a scam nobody in the police lines above it covers. Scotland's scams go to Police Scotland, wherever the adult lives. */
+export function ReportFraud() {
+  return <>If you live outside Scotland and the scam happened outside Scotland, and none of the police warnings above applies, use <Outside href="https://www.reportfraud.police.uk/">Report Fraud</Outside>{numbers(" online or call 0300 123 2040.")}</>;
+}
+
 export function Outside({ href, children }: { href: string; children: ReactNode }) {
   return <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
 }

@@ -82,7 +82,7 @@ export const COMPLAIN: ByNation = {
 };
 export const FURTHER: Record<keyof ByNation, { text: string; link: string; url: string }> = {
   england: {
-    text: "If you've finished the school's complaints procedure and it wasn't followed properly, you can complain to the Department for Education. You can also complain if the school won't let you finish it. For an academy, that's normally within 12 months.",
+    text: "If you've finished the school's complaints procedure and it wasn't followed properly, you can complain to the Department for Education. You can also complain if the school won't let you finish it. For an academy, the Department should normally get your complaint within 12 months of the decision or the academy's last action.",
     link: "GOV.UK: complain about a school", url: "https://www.gov.uk/complain-about-school",
   },
   wales: {
@@ -101,7 +101,7 @@ export const FURTHER: Record<keyof ByNation, { text: string; link: string; url: 
 export const PARENT_LINE: ByNation = {
   england: "Coram Family Lives is free on 0808 800 2222, Monday to Friday 9am to 9pm, and weekends 10am to 3pm.",
   wales: "Coram Family Lives is free on 0808 800 2222, Monday to Friday 9am to 9pm, and weekends 10am to 3pm.",
-  scotland: "Children First is free on 08000 28 22 33, Monday to Friday 9am to 9pm, and weekends 9am to noon.",
+  scotland: "Children First is free on 08000 28 22 33, normally Monday to Friday 9am to 9pm, and weekends 9am to noon. The hours are different over Christmas and New Year, so check childrenfirst.org.uk.",
   ni: "Parentline NI is free on 0808 802 0400, Monday to Thursday 9am to 9pm, Friday 9am to 5pm, and Saturday 9am to 1pm.",
 };
 

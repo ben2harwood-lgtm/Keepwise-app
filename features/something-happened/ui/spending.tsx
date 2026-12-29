@@ -59,7 +59,8 @@ function Refund(part: SpendingPart) {
         <P className={styles.warning}>{SPENDING.otherShop} <strong>{SHOP_WORDS[record.askedShop!]}</strong>. {SPENDING.otherShopHow}</P>
         <button type="button" className="button button-secondary" onClick={() => change({ askedShop: record.shop })}>{SPENDING.sameRequest}</button>
         <P>{SPENDING.newClears}</P>
-        <button type="button" className="button button-secondary" onClick={() => change(newRequest)}>{SPENDING.newRequest}</button>
+        {/* A second request half-typed for the old company would otherwise come back for the new one. */}
+        <button type="button" className="button button-secondary" onClick={() => { drafts.delete("again"); change(newRequest); }}>{SPENDING.newRequest}</button>
       </>}
       {!other && <ContactForm key={record.shop} draft={draft} id="refund" words={CONTACT_WORDS.refund} max={record.contacts.again?.on} part={{ ...part, typing: noted }} />}
     </>}

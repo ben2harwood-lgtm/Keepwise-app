@@ -20,7 +20,7 @@ export const SPENDING = {
   otherShopHow: "Is this the same request, or a new one to a different company?",
   sameRequest: "It's the same request",
   newRequest: "It's a new request",
-  newClears: "Choosing a new request clears the last one's date, reference and answers from this page. Write down anything you need first.",
+  newClears: "Choosing a new request clears the previous request's dates, references, answers and anything half-typed for it. Write down anything you need first.",
   unfinished: "You've started typing a refund request. Changing the company clears it.",
   changeShop: "Change the company",
   keepShop: "Don't change it",
@@ -50,7 +50,7 @@ export const SHOP_HELP: Record<NonNullable<SpendingRecord["shop"]>, { text: stri
     link: "Google Play: request a refund", url: "https://support.google.com/googleplay/answer/15575720?hl=en-GB",
   },
   playstation: {
-    text: "Don't open the game until you've asked. PlayStation says you can cancel game money or items within 14 days if the game hasn't been opened since they were bought. Things bought while playing can't usually be refunded, and money added to a wallet can't be cancelled. Ask anyway, and explain that a child bought them.",
+    text: "Don't open the game until you've asked. PlayStation says you can cancel game money, or other items that get used up, within 14 days if they were bought from PlayStation Store outside the game and the game hasn't been opened since. Things bought while playing can't usually be refunded, and money added to a wallet can't be cancelled. Ask anyway, and explain that a child bought them.",
     link: "PlayStation: refund request", url: "https://www.playstation.com/en-gb/support/store/ps-store-refund-request/",
   },
   xbox: {

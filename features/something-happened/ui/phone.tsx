@@ -91,7 +91,7 @@ function Report(part: PhonePart) {
   return <>
     {record.kind !== "lost" && callPolice}
     {record.kind === "stolen" && <ContactForm id="police" words={CONTACT_WORDS.police} part={part} />}
-    {record.kind === null && <P>Say in step 2 whether it was lost or stolen, to add the day you reported it.</P>}
+    {record.kind === null && <P>Say in step 2 whether it was lost or stolen. If it was stolen, you can add the day you reported it.</P>}
     <Choice legend="Is it insured?" options={YES_NO} words={INSURED_WORDS} value={record.insured} onChange={(insured) => change({ insured })} />
     {record.insured === "yes" && <>
       <P>{PHONE.insurer}</P>

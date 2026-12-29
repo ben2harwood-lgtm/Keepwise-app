@@ -6,6 +6,8 @@ import { ClearSharedFragment } from "@/components/check-anything/ClearSharedFrag
 import { approved } from "@/lib/household/copy";
 import { urgentLine } from "@/lib/safety/line-fixes";
 import { MenuShell } from "@/components/member/MenuShell";
+import { getCapability } from "@/features/_shell";
+import { LeaveNow } from "@/features/something-happened/ui/leave";
 
 /**
  * Chrome for all /library/** routes. force-dynamic makes the subtree render per
@@ -32,6 +34,8 @@ export default function LibraryLayout({
   return (
     <>
       <SiteHeader descriptor="Library" />
+      {/* Not in the page, which waits for the sign-in check. It shows on that one page, and only once the feature is open. */}
+      {getCapability("something-happened", process.env.LAUNCH_ALL === "1") && <LeaveNow path="/library/x/something-happened" />}
       <ClearSharedFragment />
       {/* A labelled landmark, so screen reader users can find it and no content sits outside a landmark. */}
       <aside className={`emergency-band ${styles.emergency}`} aria-label="Emergency help">

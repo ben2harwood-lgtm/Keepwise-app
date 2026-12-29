@@ -37,6 +37,7 @@ export const onShow = <R>(book: Book<R>): Entry<R> => book.plans.find((plan) => 
 /** Nothing but who it is about has been answered. */
 export const untouched = <R>(record: R, empty: R) => JSON.stringify({ ...record, who: null, startedOn: null }) === JSON.stringify({ ...empty, who: null, startedOn: null });
 
+/** Whether a plan is finished, by its own answers. When some of those are never stored, what was kept with it says. */
 const finished = <R>(rules: Rules<R>, { record, done }: Entry<R>) => rules.asking?.(record) ? done : rules.next(record, "").id === "finished";
 
 /** One answer, in the plan on show. An answer that leaves the page still asking for more means the plan isn't finished. */
@@ -50,6 +51,12 @@ export function answered<R>(rules: Rules<R>, book: Book<R>, next: Partial<R>, to
       return { ...plan, record, done: !rules.asking?.(record) && finished(rules, { ...plan, record }) };
     }),
   };
+}
+
+/** What was kept, with "finished" worked out again: opening it may have corrected an answer. The same list if nothing differs. */
+export function rechecked<R>(rules: Rules<R>, plans: readonly Entry<R>[]): readonly Entry<R>[] {
+  const now = plans.map((plan) => finished(rules, plan) === plan.done ? plan : { ...plan, done: !plan.done });
+  return now.some((plan, index) => plan !== plans[index]) ? now : plans;
 }
 
 /** The plan being left stays, unless nobody has put anything in it. `typed` says whether it holds something half-typed. */

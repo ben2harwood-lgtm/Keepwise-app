@@ -9,7 +9,7 @@ export const manifest = {
   applicability: [{ platform: "web", versions: [], locales: ["en-GB"], region: "GB" }],
   mode: "self-reported",
   requiredPermissions: [],
-  evidenceMethod: "The adult ticks steps and types dates and reference numbers. We estimate when to follow up using published time limits. Others are the ones the adult was given.",
+  evidenceMethod: "The adult ticks steps and types dates and reference numbers. We use published time limits, dates the adult was given and our own suggested follow-up dates. We label our suggestions.",
   limitations: [
     "This covers six kinds of problem: a scam where money was sent, a lost or stolen phone, someone getting into an account, a child being bullied online, a picture of a child being shared, and a child spending money without asking. For anything else, use the emergency signpost.",
     "KeepWise can’t contact your bank, the police or a school for you, and can’t see what they decide.",

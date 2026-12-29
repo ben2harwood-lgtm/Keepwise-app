@@ -114,22 +114,44 @@ try {
     await page.close();
   }
 
-  // On a member page nothing can be pressed while the sign-in is checked, though the words show. A tap still leaves.
+  // Going back over the page's steps can be slow, or never happen. Only the first step is ever cleared, and there is always a
+  // way out (roll-61 Q03 J01-3).
+  for (const early of [false, true]) for (const slow of [800, "one at a time", null]) {
+    const page = await browser.newPage({ viewport: { width: 390, height: 700 } });
+    const waiting = `<!doctype html><html lang="en-GB"><head><script>${earlyScript}</script></head><body><a href="https://www.bbc.co.uk/weather" data-leave="">Leave</a></body></html>`;
+    await page.route("**/*", (route) => route.fulfill({ contentType: "text/html", body: route.request().url() === `${site}/help` ? (early ? waiting : help) : "<p>Another page</p>" }));
+    await page.goto(`${site}/before`);
+    await page.goto(`${site}/help`);
+    await page.evaluate((wait) => {
+      history.replaceState({ kwSteps: 0 }, ""); history.pushState({ kwSteps: 1 }, ""); history.pushState({ kwSteps: 2 }, "");
+      const go = history.go.bind(history);
+      history.go = (by) => {
+        // Landing on a step in between isn't arriving.
+        if (wait === "one at a time") { go(-1); setTimeout(() => go(by + 1), 300); } else if (wait) setTimeout(() => go(by), wait);
+      };
+    }, slow);
+    await page.getByText("Leave", { exact: true }).click();
+    await page.waitForURL("https://www.bbc.co.uk/weather");
+    if (slow) {
+      assert.equal(await page.goForward(), null, `nothing ahead after a slow way back (early ${early})`);
+      await page.goBack();
+      assert.equal(page.url(), `${site}/`);
+      await page.goBack();
+      assert.equal(page.url(), `${site}/before`, `no step is left after a slow way back (early ${early})`);
+    }
+    await page.close();
+  }
+
+  // On a member page the way out is beside the words that wait for the sign-in, so it can be pressed and reached by keyboard.
   {
     const page = await browser.newPage({ viewport: { width: 390, height: 700 } });
-    const held = `<!doctype html><html lang="en-GB"><head><script>${earlyScript}</script></head><body><main><div inert><p>Help words</p><a href="https://www.bbc.co.uk/weather" data-leave="">Leave</a></div></main><nav hidden style="position:fixed;inset:0;background:white">Menu</nav></body></html>`;
+    const held = `<!doctype html><html lang="en-GB"><head><script>${earlyScript}</script></head><body><p><a href="https://www.bbc.co.uk/weather" data-leave="">Leave</a></p><main><div inert><p>Help words</p><a href="#card">Card</a></div></main></body></html>`;
     await page.route("**/*", (route) => route.fulfill({ contentType: "text/html", body: route.request().url() === `${site}/help` ? held : "<p>Another page</p>" }));
     await page.goto(`${site}/before`);
     await page.goto(`${site}/help`);
-    const box = await page.getByText("Leave", { exact: true }).boundingBox(), words = await page.getByText("Help words").boundingBox();
-    await page.mouse.click(words.x + 5, words.y + 5);
-    assert.equal(page.url(), `${site}/help`, "a tap anywhere else stays");
-    await page.evaluate(() => { document.querySelector("nav").hidden = false; });
-    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
-    await page.waitForTimeout(100);
-    assert.equal(page.url(), `${site}/help`, "a tap on a menu open over the button stays");
-    await page.evaluate(() => { document.querySelector("nav").hidden = true; });
-    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    await page.keyboard.press("Tab");
+    assert.equal(await page.evaluate(() => document.activeElement.textContent), "Leave", "it is the first thing the keyboard reaches");
+    await page.keyboard.press("Enter");
     await page.waitForURL("https://www.bbc.co.uk/weather");
     await page.goBack();
     assert.equal(page.url(), `${site}/before`);
