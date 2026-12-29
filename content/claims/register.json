@@ -155130,8 +155130,8 @@
     },
     {
       "id": "CLM-400-236",
-      "wording": "You pay for this subscription through Apple.",
-      "lines": ["It renews automatically. Your current period ends on", "It will not renew. It ends on", "Apple could not take your last payment. Check your payment details with Apple to keep your membership.", "Apple could not take your last payment, so your membership is paused. Check your payment details with Apple.", "It has ended.", "Manage or cancel with Apple", "Ask Apple for a refund"],
+      "wording": "You bought this subscription through Apple.",
+      "lines": ["It renews automatically. Your current period ends on", "It will not renew. It ends on", "Apple could not take your last payment. Check your payment details with Apple to keep your membership.", "Apple couldn’t take your last payment. Access through this subscription is paused. Apple may try to charge you again. Check your payment details or cancel with Apple.", "It has ended.", "Manage or cancel with Apple", "Ask Apple for a refund"],
       "sources": ["lib/billing/apple/standing.ts"],
       "surfaces": ["/account"],
       "kind": "access",
@@ -155143,7 +155143,7 @@
     },
     {
       "id": "CLM-400-237",
-      "wording": "You’re paying for KeepWise twice: through Apple and another way. Cancel one of them. If you need help, email us.",
+      "wording": "Your household is paying for KeepWise twice. One subscription is through Apple. Check which subscription to keep before cancelling the other. If you need help, email us.",
       "sources": ["lib/billing/apple/standing.ts"],
       "surfaces": ["/account"],
       "kind": "access",
@@ -155156,7 +155156,7 @@
     {
       "id": "CLM-400-238",
       "wording": "If you subscribe in our iPhone app, Apple tells us your plan, the price and dates of each payment, its references, and whether it was refunded or will renew. Apple doesn’t give us your card details. We give Apple a random account number, so it can tell us whose payment it is.",
-      "lines": ["What we get from Apple.", "If you delete your account, we delete these records. We keep only a coded form of Apple’s reference, so nobody else can claim your subscription, until 24 months after Apple last tells us about it."],
+      "lines": ["What we get from Apple.", "For subscriptions bought through Apple, we delete our payment records when you delete your account. To prevent someone else claiming your subscription, we keep a coded version of Apple’s reference until 24 months after Apple last tells us about it."],
       "sources": ["app/privacy/page.tsx"],
       "surfaces": ["/privacy"],
       "kind": "privacy",
@@ -155264,9 +155264,9 @@
     },
     {
       "id": "CLM-400-247",
-      "wording": "We can change the price when your subscription renews, but not how often you pay. Apple will tell you at least 30 days before a price goes up, so you can cancel first. For some rises Apple asks you to agree, and your subscription ends if you don’t.",
+      "wording": "We may increase your renewal price to reflect increases in the cost of providing KeepWise, changes in taxes or the cost of significant improvements to the service. We can change the price only at renewal. We cannot change how often you pay. Apple will tell you at least 30 days before a price goes up, so you can cancel first. For some rises Apple asks you to agree, and your subscription ends if you don’t.",
       "sources": ["lib/apple-iap/copy.ts"],
-      "surfaces": ["/app/membership"],
+      "surfaces": ["/app/membership", "/terms"],
       "kind": "access",
       "scope": "The KeepWise iPhone app's purchase screen only. Never on Android or the website. Shown nowhere until approved.",
       "owner": "Team 13 Store apps",
@@ -155278,7 +155278,7 @@
       "id": "CLM-400-248",
       "wording": "Apple sends the renewal reminders. If you pay yearly, you get two before each renewal: one 30 to 40 days before your last day to stop it, and one 5 to 10 days before that day. If you pay monthly, you get one every six months, 14 to 30 days before your last day to stop the next payment.",
       "sources": ["lib/apple-iap/copy.ts"],
-      "surfaces": ["/app/membership"],
+      "surfaces": ["/app/membership", "/terms"],
       "kind": "access",
       "scope": "The KeepWise iPhone app's purchase screen only. Never on Android or the website. Shown nowhere until approved.",
       "owner": "Team 13 Store apps",
@@ -155288,7 +155288,7 @@
     },
     {
       "id": "CLM-400-249",
-      "wording": "Full details of these rights are in Apple’s terms",
+      "wording": "Full subscription information, including your cancellation and refund rights",
       "sources": ["lib/apple-iap/copy.ts"],
       "surfaces": ["/app/membership"],
       "kind": "access",
@@ -155297,6 +155297,30 @@
       "status": "pending-ben",
       "withdrawWhen": "Apple in-app subscriptions are removed from the iPhone app, or Apple's UK terms or the law change.",
       "evidence": "Facts read 28 December 2026. Link to Apple's UK terms (apple.com/uk/legal/internet-services/itunes/uk/terms.html, last updated 9 December 2026), for the full details that Digital Markets, Competition and Consumers Act 2024, section 256 and Schedule 23 Part 1 (from 1 January 2027 for new contracts), paragraph 11, says the summary must point to. Gated off: lib/apple-iap/copy.ts applePaywallGatedCopy() returns it only once this exact wording is approved, on every site including preview, and lib/apple-iap/facts.ts shows the UK information all together or not at all; without it nobody can buy. Tests: tests/mobile/apple-paywall.test.tsx."
+    },
+    {
+      "id": "CLM-400-350",
+      "wording": "We couldn’t confirm whether your purchase went through. Check your Apple subscriptions before trying again.",
+      "sources": ["lib/apple-iap/copy.ts"],
+      "surfaces": ["/app/membership"],
+      "kind": "access",
+      "evidence": "roll-85 Q05 J01-5: the phone's purchase call can fail after Apple took the payment, so a failure without a clear answer never invites another purchase. Apple: https://support.apple.com/en-gb/108096. Gated off: lib/apple-iap/copy.ts applePaywallGatedCopy() returns it only once this exact wording is approved.",
+      "scope": "The KeepWise iPhone app's purchase screen only. Never on Android or the website. Shown nowhere until approved.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "Apple in-app subscriptions are removed from the iPhone app, or the outcome it describes changes."
+    },
+    {
+      "id": "CLM-400-351",
+      "wording": "For subscriptions bought through Apple, we delete our payment records when you delete your account. To prevent someone else claiming your subscription, we keep a coded version of Apple’s reference until 24 months after Apple last tells us about it.",
+      "sources": ["lib/payment-retention.ts"],
+      "surfaces": ["/account", "/account/delete"],
+      "kind": "privacy",
+      "evidence": "The columns of kwa_subscriptions, kwa_transactions and kwa_forgotten, and kwa_forget_trg and kwa_tidy (supabase/migrations/kwa_apple.sql). lib/billing/apple/store.ts reads nothing else. Apple's fields: https://developer.apple.com/documentation/appstoreserverapi/jwstransactiondecodedpayload. roll-85 Q05 J01-7: the general six-year line on these pages is about payments made on our website.",
+      "scope": "Straight after the general payment-records line, only once the server has Apple's keys. The privacy notice shows the same sentence under CLM-400-238. Approve both together, before Apple sales. Renumber to the real pull request.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "What we keep about Apple purchases changes."
     },
     {
       "id": "CLM-393-001",
@@ -155312,7 +155336,7 @@
     },
     {
       "id": "CLM-393-002",
-      "wording": "Apple takes the payment from your Apple Account when you confirm.",
+      "wording": "You agree to pay when you confirm your purchase. Apple charges a payment method linked to your Apple Account, either then or within the next few days. You can use the payment methods Apple offers you for this subscription.",
       "sources": ["lib/apple-iap/copy.ts"],
       "surfaces": ["/app/membership"],
       "kind": "boundary",
@@ -155492,7 +155516,7 @@
     },
     {
       "id": "CLM-393-017",
-      "wording": "We need to check this purchase before your membership starts. There’s no need to buy again.",
+      "wording": "We need to check this purchase before your membership starts. Please email us with the order number from your Apple receipt. There’s no need to buy again.",
       "sources": ["lib/apple-iap/copy.ts"],
       "surfaces": ["/app/membership"],
       "kind": "access",
@@ -155540,9 +155564,9 @@
     },
     {
       "id": "CLM-393-021",
-      "wording": "You have 14 days from the date on your receipt to change your mind and get all your money back. If you pay yearly, you also have 14 days after each renewal, and Apple can then keep part of the money for the days you’ve had. To do this, open Purchase History in your Apple Account, choose the subscription and choose Withdraw Transaction.",
+      "wording": "Your legal right to change your mind starts when you subscribe and normally ends at the end of the 14th day afterwards. Apple also gives you 14 days from the date on your receipt to withdraw. You can get a full refund when you withdraw from your initial subscription. If you pay yearly, you can also withdraw within 14 days after each yearly renewal. Apple may then deduct a proportionate amount for what you’ve already received. To withdraw, open Purchase History in your Apple Account, select the subscription and choose Withdraw Transaction. On Apple’s website, select the subscription again, tap Next, then Confirm. You can also send Apple a clear statement that you want to withdraw.",
       "sources": ["lib/apple-iap/copy.ts"],
-      "surfaces": ["/app/membership"],
+      "surfaces": ["/app/membership", "/terms"],
       "kind": "access",
       "evidence": "Facts read 28 December 2026. roll-46 J01-2. Digital Markets, Competition and Consumers Act 2024, section 256 and Schedule 23 Part 1 (from 1 January 2027 for new contracts), paragraph 11: a summary of the cooling-off rights. Apple's UK terms (apple.com/uk/legal/internet-services/itunes/uk/terms.html, last updated 9 December 2026): withdraw within 14 days of the receipt for all the money back; within 14 days of a renewal of 12 months or more for a refund less a proportionate amount; through Apple Account, Purchase History, Withdraw Transaction. Apple gives no second 14 days when a monthly plan renews, and nor does the Act. Gated off: lib/apple-iap/copy.ts applePaywallGatedCopy() returns it only once this exact wording is approved, on every site including preview, and lib/apple-iap/facts.ts shows the UK information all together or not at all; without it nobody can buy. Tests: tests/mobile/apple-paywall.test.tsx.",
       "scope": "The KeepWise iPhone app's purchase screen only. Never on Android or the website. Shown nowhere until approved.",
@@ -155554,7 +155578,7 @@
       "id": "CLM-393-022",
       "wording": "Your subscription renews automatically, and you keep paying, until you cancel. You can cancel at any time, with no notice period. To avoid the next payment, it’s best to cancel at least 24 hours before the renewal date, because Apple may take the payment up to 24 hours early. If you cancel later than that, it doesn’t take away your legal rights. Your membership stays open until the end of the time you’ve paid for.",
       "sources": ["lib/apple-iap/copy.ts"],
-      "surfaces": ["/app/membership"],
+      "surfaces": ["/app/membership", "/terms"],
       "kind": "access",
       "evidence": "Facts read 28 December 2026. roll-46 J01-3. Digital Markets, Competition and Consumers Act 2024, section 256 and Schedule 23 Part 1 (from 1 January 2027 for new contracts), paragraphs 2 and 9: it goes on until ended, and the notice needed. Apple's UK terms (apple.com/uk/legal/internet-services/itunes/uk/terms.html, last updated 9 December 2026): subscriptions renew until cancelled, and Apple charges no more than 24 hours before the next period. The 24 hours is advice, not a cut-off: Regulation 32 of SI 2026/1275 lets a consumer end the contract at any time. Access to the end of the paid period: lib/billing/apple/standing.ts. Gated off: lib/apple-iap/copy.ts applePaywallGatedCopy() returns it only once this exact wording is approved, on every site including preview, and lib/apple-iap/facts.ts shows the UK information all together or not at all; without it nobody can buy. Tests: tests/mobile/apple-paywall.test.tsx.",
       "scope": "The KeepWise iPhone app's purchase screen only. Never on Android or the website. Shown nowhere until approved.",
@@ -160966,7 +160990,7 @@
     },
     {
       "id": "CLM-1227-059",
-      "wording": "If you pay through Apple, Apple takes your payments, renews your membership, tells you about price rises and sends the renewal reminders. We don’t send renewal reminders for those payments. Cancel in your Apple subscriptions settings, and ask Apple for any refund. These parts of the terms are only for memberships bought on keepwise.uk: “Payment and commitment” and “Renewal” just below, sections 4, 5 and 6 (including our own 14-day refund promise), the purchase and renewal emails in section 7, and the billing dates at the end. The rest of these terms still apply to you, including our promises in sections 11 and 12. Nothing here takes away your legal rights, whether against us or Apple.",
+      "wording": "If you pay through Apple, Apple takes your payments, renews your membership, tells you about price rises and sends the renewal reminders. We don’t send renewal reminders for those payments. Cancel automatic renewal in your Apple subscription settings. Ask Apple for a refund of a payment it took. If your claim concerns our service or our promises in sections 11, 12 or 13, you can also contact us directly using the details in section 1. We remain responsible for honouring those promises and your legal rights against us, including if Apple declines your request. These parts of the terms are only for memberships bought on keepwise.uk: “Payment and commitment” and “Renewal” just below, sections 4, 5 and 6 (including our own 14-day refund promise), the purchase and renewal emails in section 7, and the billing dates at the end. The rest of these terms still apply to you. Nothing here takes away your legal rights, whether against us or Apple.",
       "sources": ["lib/privacy-app-words.ts"],
       "surfaces": ["/terms"],
       "kind": "privacy",
@@ -160974,7 +160998,8 @@
       "scope": "Terms, first on the page, only while memberships can be bought through Apple and once approved. From the outside check roll-46 Q06 and a fresh review. Renumber to the real pull request.",
       "owner": "Project review",
       "status": "pending-ben",
-      "withdrawWhen": "What the notice describes changes."
+      "withdrawWhen": "What the notice describes changes.",
+      "lines": ["Your membership opens when we have verified your Apple purchase and linked it to your KeepWise account. If confirmation is delayed, you do not need to buy again. Contact us using the details in section 1 if you need help.", "Your initial cancellation period begins when you subscribe and normally ends at the end of the 14th day afterwards. On the yearly plan, a new cancellation period begins on each yearly renewal day and normally ends at the end of the 14th day afterwards. These periods can be longer if the required information or notice is late. Withdrawing ends your subscription. Cancelling automatic renewal alone lets you use the remaining time you have paid for."]
     },
     {
       "id": "CLM-1227-060",
