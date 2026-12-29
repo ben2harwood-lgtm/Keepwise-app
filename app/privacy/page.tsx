@@ -295,6 +295,7 @@ function AccountPrivacy({ checked, running, membership, course, email }: { check
           <p>{claimSignedOff("CLM-400-175") ? "We use your email address for sign-in codes, membership and gift purchase confirmations, cancellation records, refund notices, renewal reminders, notices about failed payments and notices about your cancellation rights."
             : "We use your email address for sign-in codes, subscription confirmations, renewal reminders and notices about your cancellation rights."} We send no marketing emails.</p>
           {applePays() && <Added line="appleEmails" />}
+          {claimSignedOff("CLM-400-353") && <Added line="deletedEmail" />}
           <p>We record your current choices and when you opted in. We send optional emails only with your consent. You can choose quarterly check-in reminders when available. Weekly scam radar sign-up is closed. To stop either email, use its unsubscribe link or your email settings.</p>
           <p>For membership notices, we record the message reference and any reports of sending, delivery or failure. We use these to retry failed notices and calculate cancellation and refund deadlines. Deleting your account removes your email choices and linked delivery history. The date we gave you cancellation information can stay on the payment record.</p>
         </> : <>

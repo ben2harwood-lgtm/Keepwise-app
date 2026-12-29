@@ -168528,6 +168528,22 @@
       "owner": "Team 4 Sync",
       "status": "pending-ben",
       "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-1227-074",
+      "wording": "If you ask us to delete your account on a later date, or we delete it after your cover ends, we email you once to say it’s done.",
+      "sources": [
+        "lib/privacy-app-words.ts"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/billing/retention.ts (one email to each account the timer deletes, only once CLM-400-353 is approved) and supabase/migrations/kws_r106_fixes.sql part 4. The address is read from the sign-in account just before it goes, never kept for this.",
+      "scope": "The privacy notice, under Emails we send, while buying is open.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "That email is dropped or sent at other times."
     }
   ]
 }

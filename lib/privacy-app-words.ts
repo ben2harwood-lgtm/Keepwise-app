@@ -122,6 +122,11 @@ export const NOTICE_ADDITIONS = {
     id: "CLM-1227-070",
     lines: ["This doesn’t cover what Apple does for itself with payments made in our iPhone app."],
   },
+  /** Sent only once its own words, CLM-400-353, are approved (lib/billing/retention.ts). */
+  deletedEmail: {
+    id: "CLM-1227-074",
+    lines: ["If you ask us to delete your account on a later date, or we delete it after your cover ends, we email you once to say it’s done."],
+  },
 } as const;
 
 /** The lines of one addition once its claim is approved, and nothing before. */
