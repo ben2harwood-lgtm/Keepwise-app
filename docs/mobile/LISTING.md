@@ -56,7 +56,7 @@ then the App Store copy leaves the HOME SCREEN WIDGETS section out (it is marked
 - **Support URL:** https://keepwise.uk/trust · **Privacy policy:** https://keepwise.uk/privacy · **Terms of Use:**
   https://keepwise.uk/terms (open each signed out on a phone before submission; none may show the holding page)
 - **Age rating:** No rating is predicted here. Ben (or the person he names) answers Apple's and Google's
-  questionnaires from the full January build, with every page on (and household sharing, if it ships), and uses the
+  questionnaires from the full January build, with every launch page on (household sharing is off at launch), and uses the
   rating they give (STORE-PACK-V1.md section 2, "Age rating"). RELEASE.md no longer fixes 4+ once commit c7ef4389
   is merged.
 
@@ -122,8 +122,8 @@ purchase journey is tested (Q06 J01-2; STORE-PACK-V1.md section 5, steps 5 and 8
   1. In A FAMILY CODE WORD, the last sentence reads: "You can keep your code word card and saved plan behind your fingerprint, face or screen lock, where your phone supports it."
   2. The MEMBERSHIP section reads: "KeepWise is free to download. The code word card, check-in reminders and some guides work without a membership. If you already have a KeepWise membership, sign in to use it. Memberships can't be bought in this app."
 - **Data safety:** STORE-PACK-V1.md section 4, the full-launch inventory. There is no short answer: the website
-  inside the app is part of the app for both stores, so sign-in, payment records, household sharing and security records
-  all count (Q06 J01-10).
+  inside the app is part of the app for both stores, so sign-in, payment records and security records
+  all count. Household sharing is off at launch (Ben, 29 Dec): leave out the lines only sharing collects (Q06 J01-10).
 
 <!-- store-text v3 end -->
 
@@ -268,6 +268,8 @@ Rules for every image (Apple 2.3.3, 2.3.8, 2.3.9):
 - Mark paid content: any screen of member-only content carries the "Member lesson" line or equivalent.
 - No simulated states: a reminder shows only if it was really scheduled on that device; never edit screen text.
 - No share-to-check (checker) screens unless the checker ships in the release (STORE-PACK-V1.md section 1).
+- No household sharing: no screen, caption or description line shows or mentions sharing a plan with another adult,
+  inviting, asking to join or approving (sharing is off at launch, Ben 29 Dec).
 - Android: no prices, no buy buttons, nothing that leads to buying elsewhere.
 - Suitable for a general audience: crop out any guide or emergency text that describes abuse in detail.
 - App Store Connect also needs one **review screenshot of the purchase screen for each subscription** (this goes with

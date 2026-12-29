@@ -84,7 +84,7 @@ Each item below names who does it. Nothing here is claimed as done until its evi
    upload. Re-check before each submission if a crypto source is added (including the share extension if the
    checker ships). **Who:** engineering (evidence done), then Ben. Not done.
 9. **Household sharing disclosures and children's data.** Sharing is held in code (`lib/sync/held.ts`) until the
-   sharing work lands and Ben approves it. If it ships in January this is a blocker; otherwise it must pass before
+   sharing work lands and Ben approves it. Sharing is off at launch (Ben, 29 Dec), so this is not a launch blocker; it must pass before
    sharing opens. The screens shown before
    Start sharing, Ask to join and Approve must say what other adults see, that adults approved later by someone else
    also see it and can invite others, and that changes are sent automatically. The children's section of the notice
