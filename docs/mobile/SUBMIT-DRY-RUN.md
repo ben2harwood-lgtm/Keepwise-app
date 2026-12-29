@@ -28,6 +28,8 @@ None of these is done by this script. Each is a hold in SUBMISSION.md or STORE-P
 - [ ] The purchase-screen lines approved, so that screen 6 and the review screenshots can be taken. These are
       CLM-393-001 to 013, 019, 021 and 022; CLM-400-238; CLM-400-243 to 249; and CLM-1227-059. Until then, the
       screen shows no box and no buy button.
+- [ ] Help switches off together and `node scripts/build-offline-emergency.mjs` run, so the app's offline
+      emergency page is the rebuilt one (RELEASE.md blocker; the release jobs check it). Only then build.
 - [ ] Real-device test on the signed build, every step of STORE-PACK-V1.md section 6 (blocker 4).
 - [ ] Production site live on keepwise.uk, with sign-in working, for the reviewer accounts. **[BEN]**
 

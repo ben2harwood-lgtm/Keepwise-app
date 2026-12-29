@@ -145,6 +145,12 @@ subscription, so "no sales offers" is no longer true there. Use the Apple and Go
 
 ## Checks before each submission
 
+- [ ] **Offline emergency page rebuilt — submission blocker (roll-112 Q05 J01-10, J01-11).** Today's
+      `mobile/www/emergency.html` is the old page and still has both faults Astra found. The rebuilt page is
+      `mobile/held/emergency.html`. Before the store build: the five help switches in `lib/safety` (HOLDS in
+      `scripts/build-offline-emergency.mjs`) come off together, `node scripts/build-offline-emergency.mjs` rewrites
+      `mobile/www/emergency.html`, and the apps are rebuilt from that. Both release jobs fail until the page is the
+      rebuilt one. Store checks read `mobile/held/emergency.html` until then.
 - [ ] **HOLD CLM-8502 (release blocker):** the Shout line on the bundled emergency page (`mobile/www/emergency.html`,
       "Your child is distressed, or at risk of self-harm") changed its link in 16a7a8645 (a blank text to 85258, the
       visible words unchanged), so its approval lapsed and CLM-8502 is `pending-ben`. Ben must re-approve it himself

@@ -94,6 +94,12 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: "21" }
       - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Offline emergency page is the rebuilt one (roll-112 Q05)
+        run: |
+          # Submit only an app built after the help switches are off and scripts/build-offline-emergency.mjs has
+          # rewritten mobile/www/emergency.html from the rebuilt page (today in mobile/held/emergency.html).
+          grep -q 'possible overdose, even if the person seems well' www/emergency.html || {
+            echo "::error::mobile/www/emergency.html is still the old offline page. Turn the help switches off, run node scripts/build-offline-emergency.mjs, then rebuild."; exit 1; }
       - name: Launch settings (roll-112 Q02 J01-1)
         run: |
           node scripts/configure.mjs --launch
@@ -166,6 +172,12 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: "24" }
       - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Offline emergency page is the rebuilt one (roll-112 Q05)
+        run: |
+          # Submit only an app built after the help switches are off and scripts/build-offline-emergency.mjs has
+          # rewritten mobile/www/emergency.html from the rebuilt page (today in mobile/held/emergency.html).
+          grep -q 'possible overdose, even if the person seems well' www/emergency.html || {
+            echo "::error::mobile/www/emergency.html is still the old offline page. Turn the help switches off, run node scripts/build-offline-emergency.mjs, then rebuild."; exit 1; }
       - name: Launch settings (roll-112 Q02 J01-1)
         run: |
           node scripts/configure.mjs --launch
