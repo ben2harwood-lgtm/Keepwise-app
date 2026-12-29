@@ -82,7 +82,9 @@ describe("family code word: Astra B35 and B36", () => {
     const text = await page(true);
     const html = parsePage(await builder(false)).text.replace(/\s+/g, " ");
     // Held: the joined build's held lines (Astra's earlier findings), never the pending corrections.
-    expect(text).toContain("Hang up and ring his saved number, from a different phone line if you can.");
+    // The line check comes before the callback in the label (round-2 dashboard words CLM-8817).
+    expect(text).toContain("Hang up and check the line first. Then ring his saved number.");
+    expect(text).not.toContain("Hang up and ring his saved number");
     // The landline line is the one exception: the held version's old words failed Astra's check too (28 Dec,
     // SAME-FAULT-landline.md), so both versions show the shared words, pending Ben (CLM-422-511, CLM-8948).
     const { NOW_TITLE: _label, LINE_CHECK: _line, ...rest } = FIX;

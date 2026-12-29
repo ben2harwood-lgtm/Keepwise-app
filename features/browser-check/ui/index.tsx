@@ -62,6 +62,18 @@ export function clearStore(): boolean {
   return gone(HISTORY_KEY) && gone(ROUTER_KEY);
 }
 
+/** What this check had saved when a run began: both records as stored. */
+export const storeNow = (): readonly [string | null, string | null] => [readStore(HISTORY_KEY), readStore(ROUTER_KEY)];
+/**
+ * A record that held something when the run began and holds nothing now: Clear everything ran since, in this tab or
+ * another, so the run's result isn't saved. Read from storage itself inside the store lock, not from a storage event,
+ * which never comes when a clear removes nothing new (Astra roll-113 Q06 J01-1).
+ */
+export function clearedSince(start: readonly [string | null, string | null]): boolean {
+  const now = storeNow();
+  return start.some((value, i) => value !== null && now[i] === null);
+}
+
 const STORE_LOCK = "keepwise:set-up-check:store";
 /** Saves and clears take turns across tabs, so an earlier read can't write back what a clear removed. */
 export function withStoreLock<T>(work: () => T): Promise<T> {
@@ -69,7 +81,8 @@ export function withStoreLock<T>(work: () => T): Promise<T> {
   return locks ? locks.request(STORE_LOCK, async () => work()) as Promise<T> : Promise.resolve().then(work);
 }
 
-export const CLEAR_FAILED = "This browser couldn’t confirm that everything this check saved was cleared. Try again, or clear this site’s data in your browser settings.";
+/** Only this tool's records, never the whole site's data, which holds the household plan too (Astra roll-113 Q06 J01-2). */
+export const CLEAR_FAILED = "This browser couldn’t confirm that everything this check saved was cleared. Press Clear everything this check saved to try again.";
 
 export function saveRun(saved: SavedRun): SavedRun[] {
   const next = addRun(parseHistory(readStore(HISTORY_KEY)), saved);
@@ -130,6 +143,7 @@ export default function BrowserCheckScreen() {
 
   async function start() {
     const run = ++active.current;
+    const before = storeNow();
     moveTo({ step: "running" });
     const observations = await runBrowserCheck({
       load: browserImageLoader(),
@@ -141,7 +155,7 @@ export default function BrowserCheckScreen() {
     const decision = classifyRun(observations, expectation);
     const saved = savedRun(decision, network, browserName(navigator.userAgent), new Date());
     // Checked again inside the lock: a clear that got there first means this run is dropped, not saved.
-    const next = await withStoreLock(() => run === active.current ? saveRun(saved) : null);
+    const next = await withStoreLock(() => run === active.current && !clearedSince(before) ? saveRun(saved) : null);
     if (!next || run !== active.current) return;
     setHistory(next);
     moveTo({ step: "result", decision, run: saved });
@@ -170,8 +184,8 @@ export default function BrowserCheckScreen() {
           ? <p>{"This set-up check sees whether this browser can load Cloudflare’s published test sites on the network you’re using now. It can’t tell what stopped a load, and it changes no settings."}</p>
           : <p>{"This set-up check sees whether this browser can load Cloudflare’s published malware test site on the network you’re using now. It can’t tell what stopped a load, and it changes no settings."}</p>}
         {ADULT_FILTER_TEST_ENABLED
-          ? <p>{"When you press Start, this browser loads a small image from two Cloudflare test sites (one for malware, one for adult content), one from Wikimedia Commons and one from KeepWise. It also asks KeepWise’s server whether it could reach the test sites at its most recent check."}</p>
-          : <p>{"When you press Start, this browser loads a small image from Cloudflare’s malware test site, one from Wikimedia Commons and one from KeepWise. It also asks KeepWise’s server whether it could reach the test site at its most recent check."}</p>}
+          ? <p>{"When you press Start, this browser tries to load a small image from two Cloudflare test sites (one for malware, one for adult content), one from Wikimedia Commons and one from KeepWise. It also asks KeepWise’s server whether it could reach the test sites at its most recent check."}</p>
+          : <p>{"When you press Start, this browser tries to load a small image from Cloudflare’s malware test site, one from Wikimedia Commons and one from KeepWise. It also asks KeepWise’s server whether it could reach the test site at its most recent check."}</p>}
         <p>{"The images load in the background and are never shown. Like any website, each site this browser reaches sees your connection’s address. No household plan or saved answers are sent."}</p>
         <p>{"An adult runs this check. It never asks a child to visit or test anything."}</p>
         <form id={formId} className={styles.section} onSubmit={(event) => { event.preventDefault(); void start(); }}>

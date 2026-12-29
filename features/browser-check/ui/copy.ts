@@ -143,7 +143,7 @@ const patternText: Record<Pattern, { title: string; body: string }> = {
   },
   "home-only": {
     title: "possible block on home Wi-Fi only",
-    body: "If filtering caused this failure, your router or broadband may be doing it. On mobile data, this browser loaded it at least once. To filter on mobile data as well, set up a filter on this device (see “Set the filter up”).",
+    body: "If filtering caused this failure, your router or broadband, or a setting on this device for your home Wi-Fi, may be doing it. On mobile data, this browser loaded it at least once. To filter on mobile data as well, set up a filter on this device (see “Set the filter up”).",
   },
   "mobile-only": {
     title: "possible block on mobile data only",

@@ -43282,7 +43282,7 @@
     },
     {
       "id": "CLM-3670",
-      "wording": "In Settings, then Parental Controls, choose their account, then under Communication turn chat off or limit who they can chat with. Then go back to their Parental Controls page, scroll to Friends and choose Manage.",
+      "wording": "In Settings, then Parental Controls, choose their account. Under Communication, where available, turn chat off or limit who they can chat with. Then go back to their Parental Controls page, scroll to Friends and choose Manage or More.",
       "sources": [
         "features/privacy-review/guidance.ts"
       ],
@@ -43290,7 +43290,7 @@
         "/library/x/privacy-review"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/h8/privacy-review.test.tsx and tests/ult/fin-h8/privacy-boundaries.test.tsx Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F097). Checked 29 Dec 2026 against the banned-words list. Reworded 29 Dec 2026 after Astra roll-109 (dashboard words H004). Checked 29 Dec 2026 against the banned-words list.",
+      "evidence": "tests/ult/h8/privacy-review.test.tsx and tests/ult/fin-h8/privacy-boundaries.test.tsx Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F097). Checked 29 Dec 2026 against the banned-words list. Reworded 29 Dec 2026 after Astra roll-109 (dashboard words H004). Checked 29 Dec 2026 against the banned-words list. Reworded 29 Dec 2026 after Astra (CLM-3670 failed, roll-113 Q06 J01-3). Source: Roblox Parental Controls Overview (en.help.roblox.com/hc/en-us/articles/30428310121620-Parental-Controls-Overview), as quoted by Astra roll-113 Q06 J01-3 and roll-114 I-batch: content maturity is under Settings you manage, Content restrictions, Content maturity; the Friends button may say More for teens; Communication is not available to parents of teens aged 16 or over. Not re-read here: this session can't reach that host.",
       "scope": "Member tool privacy-review. Adult-held. Step in check \"roblox\"; source /library/platforms/roblox.",
       "owner": "KW-tools/privacy-review",
       "status": "pending-ben",
@@ -43298,7 +43298,7 @@
     },
     {
       "id": "CLM-3671",
-      "wording": "In the same place, set the content maturity level.",
+      "wording": "On their Parental Controls page, under Settings you manage, choose Content restrictions, then Content maturity, and set the level.",
       "sources": [
         "features/privacy-review/guidance.ts"
       ],
@@ -43306,7 +43306,7 @@
         "/library/x/privacy-review"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/h8/privacy-review.test.tsx and tests/ult/fin-h8/privacy-boundaries.test.tsx",
+      "evidence": "tests/ult/h8/privacy-review.test.tsx and tests/ult/fin-h8/privacy-boundaries.test.tsx Reworded 29 Dec 2026 after Astra roll-113 Q06 J01-3: the step before now ends in Friends, so the route to content maturity is given in full. Source: Roblox Parental Controls Overview (en.help.roblox.com/hc/en-us/articles/30428310121620-Parental-Controls-Overview), as quoted by Astra roll-113 Q06 J01-3 and roll-114 I-batch: content maturity is under Settings you manage, Content restrictions, Content maturity; the Friends button may say More for teens; Communication is not available to parents of teens aged 16 or over. Not re-read here: this session can't reach that host.",
       "scope": "Member tool privacy-review. Adult-held. Step in check \"roblox\"; source /library/platforms/roblox.",
       "owner": "KW-tools/privacy-review",
       "status": "pending-ben",
@@ -46234,9 +46234,9 @@
       ],
       "kind": "boundary",
       "evidence": "tests/ult/tools-g3/link-and-qr.test.tsx, tests/ult/t2/address.test.ts and tests/ult/t2/qr-image.test.ts",
-      "scope": "Member tool link-and-qr. Adult-held.",
+      "scope": "Member tool link-and-qr. Adult-held. Withdrawn 29 Dec 2026 (CUT): unused lines in the closed link and QR tool, failed by Astra roll-114; features/link-and-qr/logic/address.ts is sealed and left as it is.",
       "owner": "KW-tools/link-and-qr",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -46926,9 +46926,9 @@
       ],
       "kind": "boundary",
       "evidence": "tests/ult/tools-g3/link-and-qr.test.tsx, tests/ult/t2/address.test.ts and tests/ult/t2/qr-image.test.ts",
-      "scope": "Member tool link-and-qr. Adult-held.",
+      "scope": "Member tool link-and-qr. Adult-held. Withdrawn 29 Dec 2026 (CUT): unused lines in the closed link and QR tool, failed by Astra roll-114; features/link-and-qr/logic/address.ts is sealed and left as it is.",
       "owner": "KW-tools/link-and-qr",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -54273,7 +54273,7 @@
     },
     {
       "id": "CLM-3886",
-      "wording": "If you turn on plan reminders and have saved choices, a cookie called kw_plan_kept tells us that this browser previously held saved choices for your account. It holds a random value and a code linked to your account, but none of those choices. It lasts up to a year. This browser also keeps the date you turned reminders on, a marker beside your saved choices, and the date a backup was last prepared here. Both dates are kept with a coded reference to your account. Reminders stop after a year, and these records are removed the next time you open your library here. We use the cookie and records with your consent to show backup and recovery reminders. You can turn reminders off at any time. Turning reminders off removes the two dates. If we can’t remove the cookie, the marker may stay too. We’ll tell you if this happens when you turn reminders off or clear everything.",
+      "wording": "If you turn on plan reminders and have saved choices, a cookie called kw_plan_kept tells us that this browser previously held saved choices for your account. It holds a random value and a code linked to your account, but none of those choices. It lasts up to a year. This browser also keeps the date you turned reminders on, a marker beside your saved choices, and the date a backup was last prepared here. Both dates are kept with a coded reference to your account. Reminders stop after a year, and we try to remove these records the next time you open your library here. We use the cookie and records with your consent to show backup and recovery reminders. You can turn reminders off at any time. Turning reminders off removes the two dates. If we can’t remove the cookie, the marker may stay too. We’ll tell you if this happens when you turn reminders off or clear everything.",
       "sources": [
         "app/privacy/page.tsx"
       ],
@@ -54281,7 +54281,7 @@
         "/privacy"
       ],
       "kind": "privacy",
-      "evidence": "WebKit: webkit.org/?p=10218 (Safari 13.1) deletes script-writable storage \"after seven days of Safari use without user interaction on the site\"; Home Screen web apps \"have their own counter of days of use\". Check note: /mnt/project-files/dashboard/safari-storage-check-2026-12-22.md. Cookie: lib/household/plan-kept-cookie.ts (server-set, HttpOnly, up to 365 days; cleared by sign-out and Clear everything). Reworded 28 Dec 2026 with Astra's J06-10 words, now that reminders are the adult's own choice (lib/household/storage-keep.ts turnOnHeld). The cookie value is random plus a keyed code (plan-kept-cookie.ts).",
+      "evidence": "WebKit: webkit.org/?p=10218 (Safari 13.1) deletes script-writable storage \"after seven days of Safari use without user interaction on the site\"; Home Screen web apps \"have their own counter of days of use\". Check note: /mnt/project-files/dashboard/safari-storage-check-2026-12-22.md. Cookie: lib/household/plan-kept-cookie.ts (server-set, HttpOnly, up to 365 days; cleared by sign-out and Clear everything). Reworded 28 Dec 2026 with Astra's J06-10 words, now that reminders are the adult's own choice (lib/household/storage-keep.ts turnOnHeld). The cookie value is random plus a keyed code (plan-kept-cookie.ts). Reworded 29 Dec 2026 after Astra roll-114 (CLM-3886): StorageNotice skips the removal while saved choices can't be read, so we try to.",
       "scope": "Safari storage notes for signed-in members; shown only once the whole \"storage\" group is approved. Adult-held.",
       "owner": "KW-352/storage",
       "status": "pending-ben",
@@ -67880,11 +67880,11 @@
     },
     {
       "id": "CLM-8817",
-      "wording": "Hang up and ring his saved number, from a different phone line if you can.",
+      "wording": "Hang up and check the line first. Then ring his saved number.",
       "sources": ["app/code-word/page.tsx"],
       "surfaces": ["/code-word"],
       "kind": "boundary",
-      "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck. Reworded 28 Dec 2026: “from another phone” failed Astra's landline check site-wide (SAME-FAULT-landline.md: another handset can share the landline). Reworded 29 Dec 2026 after Astra round-2 dashboard words (CLM-8817): the line check comes before ringing back; its answer gives shared words block A, SETTLED round 2, short (PLAN_LANDLINE, CLM-422-964).",
+      "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck. Reworded 28 Dec 2026: “from another phone” failed Astra's landline check site-wide (SAME-FAULT-landline.md: another handset can share the landline). Reworded 29 Dec 2026 after Astra round-2 dashboard words (CLM-8817): the line check comes before ringing back; its answer gives shared words block A, SETTLED round 2, short (PLAN_LANDLINE, CLM-422-964). Reworded 29 Dec 2026 after Astra round-2 dashboard words (CLM-8817): the line check comes before ringing back. Its answer keeps the landline line (LANDLINE) before the callback.",
       "scope": "The public pages, before the 3 January opening.",
       "owner": "KW-PUBLIC-LINES",
       "status": "pending-ben",
@@ -68166,11 +68166,11 @@
     },
     {
       "id": "CLM-8843",
-      "wording": "Guided set-up for the people, devices, apps and AI tools you add, and reminders to check them again.",
+      "wording": "Guided set-up for supported devices, apps and AI tools in your household, and reminders to check them again.",
       "sources": ["components/marketing/product.ts"],
       "surfaces": ["/what-you-get"],
       "kind": "boundary",
-      "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
+      "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck. Reworded 29 Dec 2026 after Astra roll-114 (CLM-8843): lib/household/plan.ts makes app checks for children and for apps with guides only, so not everything added gets a set-up step.",
       "scope": "The public pages, before the 3 January opening.",
       "owner": "KW-PUBLIC-LINES",
       "status": "pending-ben",
@@ -75781,7 +75781,7 @@
     },
     {
       "id": "CLM-499-541",
-      "wording": "If someone is using those details to follow, threaten or pressure them, call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. If it isn’t an emergency, call the police on 101 now. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
+      "wording": "Is someone using those details to follow, threaten or pressure them? Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. If it isn’t an emergency, call the police on 101 now. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
       "sources": [
         "lib/member/data/conversations.json"
       ],
@@ -75789,7 +75789,7 @@
         "/library/practice"
       ],
       "kind": "boundary",
-      "evidence": "Words from the outside check B20, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F070). Checked 29 Dec 2026 against the banned-words list.",
+      "evidence": "Words from the outside check B20, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F070). Checked 29 Dec 2026 against the banned-words list. Reworded 29 Dec 2026 after Astra (CLM-499-541): shared item 0's CHANGED first sentence now stands as its own sentence, word for word, starting Call 999 now, after a question.",
       "scope": "Members' pages and the steps they share, before sign-in opens.",
       "owner": "KW-MEMBER-LINES",
       "status": "pending-ben",
@@ -158393,7 +158393,7 @@
     },
     {
       "id": "CLM-422-551",
-      "wording": "When you press Start, this browser loads a small image from two Cloudflare test sites (one for malware, one for adult content), one from Wikimedia Commons and one from KeepWise. It also asks KeepWise’s server whether it could reach the test sites at its most recent check.",
+      "wording": "When you press Start, this browser tries to load a small image from two Cloudflare test sites (one for malware, one for adult content), one from Wikimedia Commons and one from KeepWise. It also asks KeepWise’s server whether it could reach the test sites at its most recent check.",
       "sources": [
         "features/browser-check/ui/index.tsx"
       ],
@@ -158401,7 +158401,7 @@
         "/library/x/browser-check"
       ],
       "kind": "boundary",
-      "evidence": "features/browser-check/ui/index.tsx:117 (? <p>{\"When you press Start, this browser loads a small image from two Cloudflare test sites (one for malware, one for adult content), one from Wikimedia Commons and one from KeepWise. It also asks Ke). Shows only if ADULT_FILTER_TEST_ENABLED (features/browser-check/logic/sites.ts) is switched on, which waits for Ben's decision; with it off this line never shows. Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx. Reworded 29 Dec 2026 after Astra roll-109 (dashboard words H006, twin). Checked 29 Dec 2026 against the banned-words list.",
+      "evidence": "features/browser-check/ui/index.tsx:117 (? <p>{\"When you press Start, this browser loads a small image from two Cloudflare test sites (one for malware, one for adult content), one from Wikimedia Commons and one from KeepWise. It also asks Ke). Shows only if ADULT_FILTER_TEST_ENABLED (features/browser-check/logic/sites.ts) is switched on, which waits for Ben's decision; with it off this line never shows. Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx. Reworded 29 Dec 2026 after Astra roll-109 (dashboard words H006, twin). Checked 29 Dec 2026 against the banned-words list. Reworded 29 Dec 2026 after Astra roll-114 (CLM-422-551): a filter may stop the load, so tries to load.",
       "scope": "Member tool browser-check. Adult-held.",
       "owner": "KW-tools/browser-check",
       "status": "pending-ben",
@@ -158409,7 +158409,7 @@
     },
     {
       "id": "CLM-422-552",
-      "wording": "When you press Start, this browser loads a small image from Cloudflare’s malware test site, one from Wikimedia Commons and one from KeepWise. It also asks KeepWise’s server whether it could reach the test site at its most recent check.",
+      "wording": "When you press Start, this browser tries to load a small image from Cloudflare’s malware test site, one from Wikimedia Commons and one from KeepWise. It also asks KeepWise’s server whether it could reach the test site at its most recent check.",
       "sources": [
         "features/browser-check/ui/index.tsx"
       ],
@@ -158417,7 +158417,7 @@
         "/library/x/browser-check"
       ],
       "kind": "boundary",
-      "evidence": "features/browser-check/ui/index.tsx:118 (: <p>{\"When you press Start, this browser loads a small image from Cloudflare’s malware test site, one from Wikimedia Commons and one from KeepWise. It also asks KeepWise’s server whether it can reach). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx. Reworded 29 Dec 2026 after Astra roll-109 (dashboard words H006). Checked 29 Dec 2026 against the banned-words list.",
+      "evidence": "features/browser-check/ui/index.tsx:118 (: <p>{\"When you press Start, this browser loads a small image from Cloudflare’s malware test site, one from Wikimedia Commons and one from KeepWise. It also asks KeepWise’s server whether it can reach). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx. Reworded 29 Dec 2026 after Astra roll-109 (dashboard words H006). Checked 29 Dec 2026 against the banned-words list. Reworded 29 Dec 2026 with CLM-422-551 (Astra roll-114): a filter may stop the load, so tries to load.",
       "scope": "Member tool browser-check. Adult-held.",
       "owner": "KW-tools/browser-check",
       "status": "pending-ben",
@@ -159153,7 +159153,7 @@
     },
     {
       "id": "CLM-422-597",
-      "wording": "If filtering caused this failure, your router or broadband may be doing it. On mobile data, this browser loaded it at least once. To filter on mobile data as well, set up a filter on this device (see “Set the filter up”).",
+      "wording": "If filtering caused this failure, your router or broadband, or a setting on this device for your home Wi-Fi, may be doing it. On mobile data, this browser loaded it at least once. To filter on mobile data as well, set up a filter on this device (see “Set the filter up”).",
       "sources": [
         "features/browser-check/ui/copy.ts"
       ],
@@ -159161,7 +159161,7 @@
         "/library/x/browser-check"
       ],
       "kind": "boundary",
-      "evidence": "features/browser-check/ui/copy.ts:139 (body: \"Your router or broadband is probably doing the filtering. On mobile data, this browser reached it. To filter on mobile data as well, set up a filter on this device (see “Set the filter up”).\",). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F124 also touches). Checked 29 Dec 2026 against the banned-words list. Reworded 29 Dec 2026 after Astra roll-109 (Q03 J01-5). Checked 29 Dec 2026 against the banned-words list.",
+      "evidence": "features/browser-check/ui/copy.ts:139 (body: \"Your router or broadband is probably doing the filtering. On mobile data, this browser reached it. To filter on mobile data as well, set up a filter on this device (see “Set the filter up”).\",). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F124 also touches). Checked 29 Dec 2026 against the banned-words list. Reworded 29 Dec 2026 after Astra roll-109 (Q03 J01-5). Checked 29 Dec 2026 against the banned-words list. Reworded 29 Dec 2026 after Astra roll-114 S104 (Sonnet): a filter set on the device for one Wi-Fi network (Cloudflare's iPhone steps) gives the same result.",
       "scope": "Member tool browser-check. Adult-held.",
       "owner": "KW-tools/browser-check",
       "status": "pending-ben",
@@ -159370,7 +159370,7 @@
     },
     {
       "id": "CLM-422-610",
-      "wording": "To undo, choose the DNS option you wrote down before changing anything, put back any addresses you noted, and save the settings.",
+      "wording": "To undo, choose the DNS option you wrote down before changing anything. If that was Automatic or your provider’s DNS, choosing it again is enough: don’t type in the addresses it showed. Put back the addresses you noted only if the option was custom. Then save the settings.",
       "sources": [
         "features/browser-check/ui/setup-steps.ts"
       ],
@@ -159378,7 +159378,7 @@
         "/library/x/browser-check"
       ],
       "kind": "boundary",
-      "evidence": "features/browser-check/ui/setup-steps.ts:31 (export const ROUTER_UNDO = \"To undo, put back the addresses you wrote down in the first step and save the settings.\";). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F126 also touches). Checked 29 Dec 2026 against the banned-words list. Reworded 29 Dec 2026 after Astra roll-109 (dashboard words H007/H008). Checked 29 Dec 2026 against the banned-words list.",
+      "evidence": "features/browser-check/ui/setup-steps.ts:31 (export const ROUTER_UNDO = \"To undo, put back the addresses you wrote down in the first step and save the settings.\";). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx. Reworded 29 Dec 2026 after Astra final-29-dec dashboard (F126 also touches). Checked 29 Dec 2026 against the banned-words list. Reworded 29 Dec 2026 after Astra roll-109 (dashboard words H007/H008). Checked 29 Dec 2026 against the banned-words list. Reworded 29 Dec 2026 after Astra roll-114 (CLM-422-610) and final-29-dec F126: addresses shown under an automatic setting are not typed back in. Google Nest's DNS page distinguishes Automatic, ISP and Custom (support.google.com/googlehome/answer/6274141).",
       "scope": "Member tool browser-check. Adult-held.",
       "owner": "KW-tools/browser-check",
       "status": "pending-ben",
@@ -168548,7 +168548,7 @@
     },
     {
       "id": "CLM-424-557",
-      "wording": "This browser couldn’t confirm that everything this check saved was cleared. Try again, or clear this site’s data in your browser settings.",
+      "wording": "This browser couldn’t confirm that everything this check saved was cleared. Press Clear everything this check saved to try again.",
       "sources": [
         "features/browser-check/ui/index.tsx"
       ],
@@ -168556,7 +168556,7 @@
         "/library/x/browser-check"
       ],
       "kind": "boundary",
-      "evidence": "New 29 Dec 2026 after Astra roll-109 Q03 J01-4: clearStore reads both keys back after removing them. Checked 29 Dec 2026 against the banned-words list.",
+      "evidence": "New 29 Dec 2026 after Astra roll-109 Q03 J01-4: clearStore reads both keys back after removing them. Checked 29 Dec 2026 against the banned-words list. Reworded 29 Dec 2026 after Astra roll-113 Q06 J01-2: clearing the whole site's data would also erase the household plan and other saved choices.",
       "scope": "Member tool browser-check. Adult-held. Shown when Clear everything this check saved leaves a key behind.",
       "owner": "KW-tools/browser-check",
       "status": "pending-ben",
@@ -168609,6 +168609,22 @@
       "owner": "KW-tools/browser-check",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-424-410",
+      "wording": "Your first-phone answers and dated steps in this browser stay as they are. The steps in this download won’t replace them.",
+      "sources": [
+        "components/MemberHousehold.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/MemberHousehold.tsx keptStepsLine, from lib/member/browser.ts restorePlan, the same decision restoreBackup acts on: kept first-phone answers keep their dated steps unless those are damaged. Added 29 Dec 2026 after Astra H07 J01-2. tests/household/astra-h07.test.ts. Group restore-kept; closed, nothing is added.",
+      "scope": "Member household page, the restore preview. Adult-held; local record only.",
+      "owner": "KW-352/restore-kept",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     }
   ]
 }

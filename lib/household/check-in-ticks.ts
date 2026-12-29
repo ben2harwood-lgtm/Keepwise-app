@@ -175,6 +175,10 @@ export async function saveAside(map: Home, today: string): Promise<void> {
   } catch { /* The steps open again next time. No tick is lost. */ }
 }
 
+/** The stored record as it is, for Clear's snapshot (Astra H07 J01-3). False when the browser won't say. */
+export function ticksRevision(): string | null | false {
+  try { return window.localStorage.getItem(TICKS_KEY); } catch { return false; }
+}
 /** "changed": what's stored isn't what was to be deleted, so it was left. "failed" covers every other reason it may still be there. */
 export type Cleared = "cleared" | "changed" | "failed";
 async function remove(meant: (raw: string) => boolean): Promise<Cleared> {

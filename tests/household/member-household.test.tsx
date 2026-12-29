@@ -21,6 +21,7 @@ import { readBackup, restoreBackup } from "../../lib/member/browser";
 import { getCourses, getMemberSchema, getTools } from "../../lib/member/content";
 import { emptyBackup, MEMBER_KEY, MEMBER_SLICES_KEY, toolDefaults } from "../../lib/member/state";
 import { EMPTY, PROGRAMMES_SLICE, start } from "../../lib/programmes/state";
+import { TICKS_KEY } from "../../lib/household/check-in-ticks";
 
 // Exercise the real controls in the Node runner, retaining state and refs between renders (as in FIN-T2).
 const hooks = vi.hoisted(() => ({ slots: [] as unknown[], cursor: 0 }));
@@ -687,5 +688,23 @@ describe("Astra R40 J01-1 (b-join2 review): restores and clears hold the househo
     let ran = false;
     expect(withHouseholdLock(() => { ran = true; return 7; })).toBe(7);
     expect(ran).toBe(true);
+  });
+});
+
+describe("Astra H07 J01-3: check-in ticks and Clear", () => {
+  it("Clear everything deletes and checks the check-in record before it says it's done", async () => {
+    bytes.set(TICKS_KEY, JSON.stringify({ v: 3, plan: "", since: day, first: true, day, rev: "r1", open: true, done: ["changed"], kids: [] }));
+    screen().click(all);
+    await screen().click("Confirm clear everything");
+    expect(bytes.has(TICKS_KEY)).toBe(false);
+    expect(screen().status).toContain("All the listed choices and progress were cleared from this browser.");
+  });
+
+  it("a tick saved after the list was shown asks again, and nothing is cleared", async () => {
+    screen().click(all);
+    bytes.set(TICKS_KEY, JSON.stringify({ v: 3, plan: "", since: day, first: true, day, rev: "r2", open: true, done: ["changed"], kids: [] }));
+    await screen().click("Confirm clear everything");
+    expect(bytes.has(TICKS_KEY)).toBe(true);
+    expect(bytes.has(MEMBER_SLICES_KEY)).toBe(true);
   });
 });
