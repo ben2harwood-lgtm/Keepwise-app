@@ -12,6 +12,7 @@ import { CHECK_RULE, CHECK_RULE_CLAIMS, shownCheck } from "../../lib/trust/check
 import { checkRuleClaim } from "../../lib/trust/claims";
 import { checkedLabel } from "./GuideLabels";
 import { NextHouseholdTask } from "./NextHouseholdTask";
+import { WhileCurrent } from "../trust/WhileCurrent";
 
 const RECENT_LIMIT = 10;
 /** The two member routes that print this list. Each line is checked against the route it is really on (Astra B61, J01-12). */
@@ -48,7 +49,15 @@ function CheckStatus({ today, ok }: { today: string; ok: (wording: string) => bo
     return ok(OVERDUE) ? <p>Our check was due on <Day date={overdue.dueOn!} /> for <strong>{overdue.title}</strong>.</p> : null;
   }
   if (next) {
-    return ok(NEXT) ? <p>Next source review due on <Day date={next.dueOn!} /> for <strong>{next.title}</strong>.</p> : null;
+    // Once the next check runs out in the reader's browser, it reads as overdue instead (WhileCurrent).
+    const late = ok(OVERDUE) ? <p>Our check was due on <Day date={next.dueOn!} /> for <strong>{next.title}</strong>.</p> : null;
+    return ok(NEXT) ? (
+      next.checkedOn ? (
+        <WhileCurrent on={next.checkedOn} dueOn={next.dueOn!} fallback={late}>
+          <p>Next source review due on <Day date={next.dueOn!} /> for <strong>{next.title}</strong>.</p>
+        </WhileCurrent>
+      ) : <p>Next source review due on <Day date={next.dueOn!} /> for <strong>{next.title}</strong>.</p>
+    ) : null;
   }
   return ok(NONE) ? <p>{NONE}</p> : null;
 }
@@ -59,7 +68,10 @@ export function MemberGuideChanges({ route, showRecent = false }: { route: Chang
   const corrections = getCorrections().filter((c) => c.fixedOn <= today).slice(0, RECENT_LIMIT);
   // Only a current confirmed check counts (lib/trust/check-rule.ts): an overdue one is left out of recent checks, and
   // an edit date is never a check.
-  const checkedGuides = getGuides().filter((g) => shownCheck(g, today).state === "current");
+  const checkedGuides = getGuides().flatMap((g) => {
+    const check = shownCheck(g, today);
+    return check.state === "current" ? [{ guide: g, on: check.on, dueOn: check.dueOn }] : [];
+  });
   return (
     <div className="doc mt-8">
       <h2>Corrections and withdrawals</h2>
@@ -85,9 +97,11 @@ export function MemberGuideChanges({ route, showRecent = false }: { route: Chang
   );
 }
 
-function RecentChecks({ checkedGuides, ok, route }: { checkedGuides: Guide[]; ok: (wording: string) => boolean; route: ChangesRoute }) {
+type CheckedGuide = { guide: Guide; on: string; dueOn: string };
+
+function RecentChecks({ checkedGuides, ok, route }: { checkedGuides: CheckedGuide[]; ok: (wording: string) => boolean; route: ChangesRoute }) {
   const guides = checkedGuides
-    .sort((a, b) => b.sourcesCheckedOn!.localeCompare(a.sourcesCheckedOn!) || a.title.localeCompare(b.title))
+    .sort((a, b) => b.on.localeCompare(a.on) || a.guide.title.localeCompare(b.guide.title))
     .slice(0, RECENT_LIMIT);
   // Dates never show without the line that says what they mean. With none, the status above already says so.
   const rule = (key: keyof typeof CHECK_RULE) => checkRuleClaim(CHECK_RULE_CLAIMS[key], CHECK_RULE[key], route);
@@ -104,11 +118,14 @@ function RecentChecks({ checkedGuides, ok, route }: { checkedGuides: Guide[]; ok
         <>
           <p>{CHECK_RULE.meaning} {EDITS}</p>
           <ol>
-            {guides.map((g) => (
-              <li key={g.slug}>
-                <a href={`/guides/${g.slug}`}>{g.title}</a>
-                <div className="text-kw-muted">{before}<Day date={g.sourcesCheckedOn!} />{after}</div>
-              </li>
+            {/* A check that runs out while the page is open drops out of the list, as the rule says (WhileCurrent). */}
+            {guides.map(({ guide: g, on, dueOn }) => (
+              <WhileCurrent key={g.slug} on={on} dueOn={dueOn}>
+                <li>
+                  <a href={`/guides/${g.slug}`}>{g.title}</a>
+                  <div className="text-kw-muted">{before}<Day date={on} />{after}</div>
+                </li>
+              </WhileCurrent>
             ))}
           </ol>
         </>

@@ -28,8 +28,9 @@ here and in the code differ.
 **Meaning.** A check date means an AI model checked every part of that version of the guide against the sources it lists, on that day.
 
 In practice: lib/trust/source-review.ts confirms a guide's date only when its
-record in this folder passes every rule below. The record covers the intro,
-every section and every numbered step, each quoted in full; each row cites one
+record in this folder passes every rule below. The record covers the guide's
+title and summary, the intro, every section and every numbered step, each
+quoted in full; each row cites one
 of the guide's own source links that carries that day as its consultation
 date; and the reviewer is an AI model only.
 
@@ -46,12 +47,18 @@ any other kind counts as 90 days.
 | Guide page | An AI model checked every part of this version of the guide against the sources it lists on [date]. Sources headed "Checked against". | This guide's source check is overdue, so we no longer show its date. Until it is rechecked, compare each step with the sources it lists. | No full source check confirmed for this version. |
 | Member what's-changed: recent checks | Listed, with the same line and date | Left out | Left out |
 | Member pages: check status | Next source review due on [date] for [guide]. | Our check was due on [date] for [guide]. (shown first) | No full source checks are confirmed for the current guides. |
-| Footer | Sources checked [date] for the newest current check, drawn in the reader's browser and only while it is current there | Left out | Nothing |
+| Footer | Sources checked [date] for the newest current check (on a guide page, that guide's own current check), drawn in the reader's browser and only while it is current there | Left out | Nothing |
 | /trust/freshness | The check date | Check overdue (the due day stays in Recheck due) | No full source check confirmed for this version. |
 | /trust | The meaning and the overdue sentences, with the windows | | |
 
 Guide pages are rendered when asked for while dates are unlocked, so an overdue
-check never shows as current. The footer sits on pages built ahead of time, so
+check never shows as current. In the browser, every per-guide check date (the guide's own
+line, the footer date, the member pages' recent checks and next review, and the
+/trust/freshness list) is looked at again at least once a minute and whenever
+the reader comes back to the page (the tab shown again, the window focused, or
+the page brought back from history). Once overdue it is hidden: the recent
+check drops out, the next review reads as overdue, and the freshness list shows
+Check overdue (Astra roll-65 Q01 and Q02, J01-2, and their review). The footer sits on pages built ahead of time, so
 its date is drawn in the reader's browser; without JavaScript it doesn't show.
 /trust/freshness says the day it was worked out ("As at [date]").
 
@@ -99,10 +106,12 @@ A record that confirms a date holds only these lines, and nothing else:
   together, each once, with a blank line after them;
 - step tables with outer pipes and Step, Says (or What the guide says), Source
   (or Source read) and Result columns. The Step cell is a number such as `3` or
-  `3a`, or `—` for the intro or an unnumbered section. The Says cell quotes the guide word for word, with no brackets,
-  semicolons or colons. The Source cell is one bare https link, exactly as
-  it appears in the guide's own `sourceLinks` (an Advice row's Source cell is exactly `—`). The Says
-  quote comes from the guide's body, not its frontmatter. A Notes column is allowed, but each
+  `3a`, `—` for the intro or an unnumbered section, or `Title` or `Summary` (see
+  "The title and summary" below). The Says cell quotes the guide word for word, with no brackets,
+  semicolons or colons (a Title or Summary row may hold them, because it must be
+  the whole value exactly). The Source cell is one bare https link, exactly as
+  it appears in the guide's own `sourceLinks` (an Advice row's Source cell is exactly `—`). A step
+  row's Says quote comes from the guide's body; the Title and Summary rows quote the frontmatter. A Notes column is allowed, but each
   Notes cell is empty or `—`;
 - blank lines.
 
@@ -132,6 +141,20 @@ which are product facts, so an Advice row can't stand in for any step. Every
 row has a resolved result (Match, Corrected and so on) and one of the guide's
 own source links. A record with an Advice row still reads, but it confirms no
 date. (This replaces the earlier allowance for Advice rows above.)
+
+### The title and summary (added 29 December 2026, Astra roll-65 Q02, J01-1)
+
+The guide page shows the frontmatter `title` and `summary` above the body, so a
+family reads them as part of the guide. Each needs exactly one row of its own:
+Step `Title` with the whole title as its Says, and Step `Summary` with the whole
+summary, each with one of the guide's own source links consulted that day, like
+any step. The page shows them as typed, not as Markdown, so the comparison is
+exact apart from runs of spaces and one full stop at the end; a title or summary
+that holds `*`, a bracket, a backtick or anything else Markdown might read can't
+earn a date until it's reworded. A record with no Title row or no Summary row,
+or with a row that quotes only part of either, confirms nothing, however well it
+covers the body. The build passes the parsed frontmatter to the checker; without
+it there is no date.
 
 ### Which lines are steps
 
@@ -176,7 +199,9 @@ holds anything else Markdown might read as formatting gives no date at all: a
 bracket that isn't such a link (so `Tap [Allow](only on your own device)` can't
 be quoted as "Tap Allow"), a backslash escape (`@school\_help`), a backtick or
 code block, a tilde, an angle bracket, an HTML entity, any other `*` (such as
-the literal asterisks in `12*#*34`), or an
+the literal asterisks in `12*#*34`, or a `*` inside a link's words, such as
+`*[123*](https://address)`, which a family sees as `*123*` because a link binds
+before emphasis: Astra roll-65 Q01, J01-1), or an
 underscore that isn't between two letters or digits. A Says cell can't hold a
 colon, semicolon or bracket, so a step whose text has one can't earn a date
 until it's reworded.
@@ -196,6 +221,24 @@ link dated that day can't vouch for another row (Astra roll-25 Q01, J01-4).
 **No Removed rows.** Every row stands for a step that is still in the guide, so
 a row whose result is Removed means the record confirms nothing (Astra roll-20
 Q02, J01-3). Leave a removed step out of the table instead.
+
+## The approval record (changed 29 December 2026, Astra roll-65 Q01, J01-3)
+
+lib/trust/guide-check-dates-approval.mjs unlocks dates only with all six fields:
+the Astra run (`roll-31/Q01`), its verdict `PASS`, the full 40-character hash of
+the commit Astra passed, `checker` (the sha256 fingerprint of the checker files
+at that commit: lib/trust/source-review.ts, lib/trust/check-rule.ts,
+contracts/primitives.ts, lib/trust/freshness.ts and scripts/generate-mdx.mjs,
+listed as `CHECKER_FILES` and printed by `checkerFingerprint` in
+lib/trust/checker-fingerprint.mjs), the day Astra
+passed it and the day Ben agreed. Both days must be real calendar days, Ben's
+not before Astra's, and neither after today, so a record dated ahead unlocks
+nothing. The build
+gives no guide a date unless the checker files it runs have that fingerprint,
+and the release test (tests/trust/guide-check-dates-lock.test.ts, run by
+`npm run release:ready`) fails unless the commit is in this version's history
+and the checker files there are the ones here, byte for byte. Any change to the
+checker after the approval locks dates again until a new approval names it.
 
 ## History of the switch
 

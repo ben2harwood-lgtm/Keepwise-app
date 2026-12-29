@@ -28,9 +28,16 @@ vi.mock("../../components/trust/FooterCheckDate", async (load) => ({
   ...(await load<typeof import("../../components/trust/FooterCheckDate")>()),
   FooterCheckDate: ({ on, dueOn }: { on: string; dueOn: string }) => <span data-footer-check={on} data-footer-due={dueOn} />,
 }));
+// What the reader's browser finds when it looks again (components/trust/still-current.ts): checks dated in `expired`
+// have run out there, as on a tab left open past the due day. Rendering on the server shows what was sent.
+const { expired } = vi.hoisted(() => ({ expired: new Set<string>() }));
+vi.mock("../../components/trust/still-current", async (load) => ({
+  ...(await load<typeof import("../../components/trust/still-current")>()),
+  useStillCurrent: (on: string, _dueOn: string, initial: boolean) => (expired.has(on) ? false : initial),
+}));
 vi.mock("../../lib/trust/guide-check-dates-approval.mjs", async (load) => ({
   ...(await load<typeof import("../../lib/trust/guide-check-dates-approval.mjs")>()),
-  GUIDE_CHECK_DATES_APPROVAL: { astraRun: "roll-31/Q01", verdict: "PASS", commit: "0123abcd", passedOn: "2027-01-10", benAgreedOn: "2027-01-11" },
+  GUIDE_CHECK_DATES_APPROVAL: { astraRun: "roll-31/Q01", verdict: "PASS", commit: "0123abcd".repeat(5), checker: "ab".repeat(32), passedOn: "2026-12-10", benAgreedOn: "2026-12-11" },
 }));
 
 const TODAY = "2027-02-01";
@@ -52,6 +59,7 @@ beforeEach(() => {
   vi.mocked(connection).mockClear();
 });
 afterEach(() => {
+  expired.clear();
   vi.useRealTimers();
   vi.restoreAllMocks();
 });
@@ -128,4 +136,27 @@ it("footer: drawn in the browser only while the check is current", () => {
   expect(stillCurrent("2027-01-15", "2027-04-15", "2027-04-15")).toBe(true);
   expect(stillCurrent("2027-01-15", "2027-04-15", "2027-04-16")).toBe(false);
   expect(stillCurrent("2027-01-15", "2027-04-15", "2027-01-14")).toBe(false);
+});
+
+// The review of 3f33a295: per-guide dates on pages rendered when asked for were frozen at render. Each now gives way in
+// the browser once its check runs out there.
+it("a check that runs out on an open page: the guide line, recent checks, next review and the guide list give way", async () => {
+  const [before] = CHECK_RULE.guideChecked.split("[date]");
+  expired.add("2027-01-15");
+  expect(render(<GuidePage guide={current} today={TODAY} />)).not.toContain(before);
+  // Recent checks drop it; with only that guide, the next review reads as overdue on the same due day.
+  const member = render(<MemberGuideChanges route="/library/whats-changed" showRecent />);
+  expect(member).not.toContain('<time dateTime="2027-01-15">');
+  vi.mocked(guides.getGuides).mockReturnValue([current]);
+  const only = render(<MemberGuideChanges route="/library/whats-changed" showRecent />);
+  expect(only).toContain('Our check was due on <time dateTime="2027-04-15">');
+  expect(only).not.toContain("Next source review due on");
+  // The guide list shows the rule's overdue words in place of the date.
+  const list = render(await FreshnessPage());
+  expect(list).toContain(`<td data-label="Sources checked">${CHECK_RULE.listOverdue}</td>`);
+  expect(list).not.toContain('<td data-label="Sources checked"><time dateTime="2027-01-15">');
+  // Still current in the browser, all of them show as sent.
+  expired.clear();
+  expect(render(<MemberGuideChanges route="/library/whats-changed" showRecent />)).toContain("Next source review due on <time dateTime=\"2027-04-15\">");
+  expect(render(await FreshnessPage())).toContain('<td data-label="Sources checked"><time dateTime="2027-01-15">');
 });

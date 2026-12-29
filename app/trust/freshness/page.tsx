@@ -14,6 +14,7 @@ import { connection } from "next/server";
 import { GUIDE_CHECK_DATES_OPEN } from "../../../lib/launch";
 import { CHECK_RULE, CHECK_RULE_CLAIMS } from "../../../lib/trust/check-rule";
 import { checkRuleClaim } from "../../../lib/trust/claims";
+import { WhileCurrent } from "../../../components/trust/WhileCurrent";
 
 /** A sentence of the guide check rule, signed for this page (lib/trust/check-rule.ts). */
 const rule = (key: keyof typeof CHECK_RULE) => checkRuleClaim(CHECK_RULE_CLAIMS[key], CHECK_RULE[key], "/trust/freshness");
@@ -90,9 +91,14 @@ export default async function FreshnessPage() {
                   <td data-label="Guide"><Link href={`/guides/${g.slug}`}>{g.title}</Link></td>
                   <td data-label="Kind">{g.kind}</td>
                   <td data-label="Sources checked">
-                    {/* The rule: an overdue check's date is not shown as a check (lib/trust/check-rule.ts). */}
+                    {/* The rule: an overdue check's date is not shown as a check (lib/trust/check-rule.ts), also once it
+                        runs out on a page left open (WhileCurrent). */}
                     {g.state === "due" ? CHECK_RULE.listOverdue
-                      : g.state === "in-window" && g.checkedOn ? <time dateTime={g.checkedOn}>{checkedLabel(g.checkedOn)}</time> : NOT_CONFIRMED}
+                      : g.state === "in-window" && g.checkedOn && g.dueOn ? (
+                        <WhileCurrent on={g.checkedOn} dueOn={g.dueOn} fallback={CHECK_RULE.listOverdue}>
+                          <time dateTime={g.checkedOn}>{checkedLabel(g.checkedOn)}</time>
+                        </WhileCurrent>
+                      ) : NOT_CONFIRMED}
                   </td>
                   <td data-label="Recheck due" className={g.state === "in-window" ? undefined : styles.due}>
                     {g.dueOn ? <time dateTime={g.dueOn}>{checkedLabel(g.dueOn)}</time> : DUE_UNKNOWN}
