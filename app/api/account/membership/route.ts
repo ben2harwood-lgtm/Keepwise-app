@@ -84,6 +84,7 @@ export async function POST(request: Request): Promise<Response> {
   } catch (error) {
     // The same button pressed twice at once: the first press holds the claim. The account page checks Stripe either way.
     if (action === "cancel" && error instanceof Error && error.message === "renewal_claim_unavailable") return back("cancelled");
+    if (action === "resume" && error instanceof Error && error.message === "reminder_missed") return back("too-late");
     return back(action === "pay" ? "pay-held" : "held");
   }
 }

@@ -8,8 +8,8 @@ import { SiteMenu } from "./SiteMenu";
  * Global header. Nav links only to pages on the launch list (lib/launch.ts), so nothing 404s. The descriptor + wordmark read from the configurable brand
  * token, so the final brand name drops in via env without touching this file.
  */
-function NavigationLinks() {
-  const sales = salesShown();
+function NavigationLinks({ storeApp }: { storeApp: boolean }) {
+  const sales = salesShown() && !storeApp;
   const library = servedPath("/library");
   const account = servedPath("/account");
   const about = servedPath("/about");
@@ -41,7 +41,11 @@ export function BrandMark() {
   );
 }
 
-export function SiteHeader({ descriptor }: { descriptor?: string }) {
+/**
+ * storeApp: the page knows that the iPhone or Android app is asking (inStoreApp), so the Pricing link is never sent
+ * (Astra roll-112 Q01 J01-9). Pages built in advance can't know, and app/globals.css hides it there.
+ */
+export function SiteHeader({ descriptor, storeApp = false }: { descriptor?: string; storeApp?: boolean }) {
   return (
     <header className="site-header">
       <div className="container site-header__inner">
@@ -51,10 +55,10 @@ export function SiteHeader({ descriptor }: { descriptor?: string }) {
           <span>{descriptor ?? brand.descriptor}</span>
         </Link>
         <nav className="nav site-nav--desktop" aria-label="Main navigation">
-          <NavigationLinks />
+          <NavigationLinks storeApp={storeApp} />
         </nav>
         <SiteMenu>
-          <NavigationLinks />
+          <NavigationLinks storeApp={storeApp} />
         </SiteMenu>
       </div>
     </header>

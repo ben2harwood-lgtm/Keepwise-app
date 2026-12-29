@@ -34,12 +34,18 @@ export async function GET() {
 }
 
 /** POST {"mode":"dry-run"} counts; POST {"mode":"erase"} erases (only with RETENTION_ERASE=1). This also consumes due period-end deletion requests.
+ * POST {"mode":"told","untold":2} says that support has heard about that many people nobody could tell (kwe_r113_fixes.sql).
  * Only a run with the timer's own key proves that deletion runs by itself (lib/billing/retention-run.ts). */
 export async function POST(request: Request) {
   const who = caller(request);
   if (!who) return Response.json({ error: "not_allowed" }, { status: 404, headers: AUTH_HEADERS });
-  let mode: unknown;
-  try { ({ mode } = ((await request.json()) as { mode?: unknown }) ?? {}); } catch { mode = undefined; }
+  let mode: unknown; let untold: unknown;
+  try { ({ mode, untold } = ((await request.json()) as { mode?: unknown; untold?: unknown }) ?? {}); } catch { mode = undefined; }
+  if (mode === "told") {
+    if (!Number.isSafeInteger(untold) || (untold as number) < 1 || (untold as number) > 1_000_000) return Response.json({ error: "untold" }, { status: 400, headers: AUTH_HEADERS });
+    const { data, error } = await getDb()?.rpc("kwe_confirmations_told", { told: untold }) ?? { data: null, error: true };
+    return error ? Response.json({ error: "unavailable" }, { status: 503, headers: AUTH_HEADERS }) : Response.json({ cleared: data === true }, { headers: AUTH_HEADERS });
+  }
   if (mode !== "dry-run" && mode !== "erase") return Response.json({ error: "mode" }, { status: 400, headers: AUTH_HEADERS });
   // Erasing needs RETENTION_ERASE=1 as well, the same switch that makes the privacy notice say it runs (lib/legal.ts).
   if (mode === "erase" && !retentionRunning()) return Response.json({ error: "erase_off" }, { status: 409, headers: AUTH_HEADERS });
@@ -51,7 +57,9 @@ export async function POST(request: Request) {
   try {
     const result = await eraseLapsedMembers(db, new Date(), { dryRun: mode === "dry-run", scheduled, perRun: ACCOUNTS_PER_RUN, requests: REQUESTS_PER_RUN, sender: senderFromEnv() });
     // Anything that could not be removed is a fault, so the timer tells support (workers/timer/worker.mjs).
-    return Response.json(result, { status: result.faults ? 500 : 200, headers: { ...AUTH_HEADERS, "X-Overdue": String(result.overdue) } });
+    // The other two are for a person to look at. They don't mean that the run went wrong.
+    return Response.json(result, { status: result.faults ? 500 : 200, headers: { ...AUTH_HEADERS, "X-Overdue": String(result.overdue),
+      "X-Untold": String(result.untold), "X-Holds-Due": String(result.holdsDue) } });
   } catch {
     return Response.json({ error: "unavailable" }, { status: 503, headers: AUTH_HEADERS });
   }

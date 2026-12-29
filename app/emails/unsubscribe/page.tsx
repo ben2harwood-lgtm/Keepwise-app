@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { SiteHeader } from "../../../components/SiteHeader";
+import { inStoreApp } from "../../../lib/billing/offers";
 import { SiteFooter } from "../../../components/SiteFooter";
 import { readUnsubscribe } from "../../../lib/notices/tokens";
 import { optedOut } from "../../../lib/notices/choices";
@@ -33,7 +34,7 @@ export default async function UnsubscribePage(props: { searchParams?: Promise<Re
   const state = done && target ? DONE[target.kind] : claimed
     ? claimSignedOff("CLM-400-080") && "We couldn’t confirm whether these emails have stopped. Please check your email choices."
     : params.state && Object.prototype.hasOwnProperty.call(STATES, params.state) && STATES[params.state];
-  return <><SiteHeader /><main className="section"><div className="container narrow" style={{ overflowWrap: "anywhere" }}>
+  return <><SiteHeader storeApp={await inStoreApp()} /><main className="section"><div className="container narrow" style={{ overflowWrap: "anywhere" }}>
     <h1 className="page-title">Stop an email</h1>
     {state && <p role="status">{state}</p>}
     {(!state || (claimed && !done)) && target && <form action="/api/notices/unsubscribe" method="post">

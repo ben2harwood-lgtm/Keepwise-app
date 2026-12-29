@@ -12,7 +12,7 @@ vi.mock("react", async original => ({
   useState: vi.fn((initial: unknown) => [initial, vi.fn()]),
 }));
 vi.mock("../../../lib/auth/session", () => ({
-  getAdultSession: async () => ({ status: "authenticated", user: { id: "adult", email: "adult@example.test" } }),
+  getAdultSession: async () => ({ status: "authenticated", signedInAt: Math.floor(Date.now() / 1000), user: { id: "adult", email: "adult@example.test" } }),
 }));
 vi.mock("../../../lib/db", () => ({ getDb: () => null }));
 afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });

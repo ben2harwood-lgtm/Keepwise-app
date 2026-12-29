@@ -103,9 +103,10 @@ export async function catchUp(db: SupabaseClient, store: AppleStore, sender: Ema
   if (done > from) await call("kwa_note_read", { env: store.world, done: new Date(done).toISOString() });
 
   await call("kwa_tidy", { at: new Date(now.getTime() - 60_000).toISOString() });
+  // Every open case once a day, also when it was listed before: an accepted email can still bounce (roll-113 H08 J01-2).
   const alerts = await call("kwa_alerts_due") as { key: string; kind: string }[];
   if (alerts.length && sender) {
-    const text = ["See docs/launch/APPLE-SUBSCRIPTIONS.md, When support is told.", "",
+    const text = ["See docs/launch/APPLE-SUBSCRIPTIONS.md, When support is told.", "Each case is listed every day until somebody closes it, as that page explains.", "",
       ...Object.entries(ALERTS).flatMap(([kind, words]) => {
         const keys = alerts.filter(a => a.kind === kind).map(a => a.key);
         return keys.length ? [`${words}:`, ...keys, ""] : [];

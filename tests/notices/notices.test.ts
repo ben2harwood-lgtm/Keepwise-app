@@ -215,7 +215,7 @@ describe("email words", () => {
     const r = coolingOffNotice({ origin: "https://keepwise.uk", plan: "family-year", renewedAt: new Date("2028-01-05T10:00:00Z"),
       paidAt: new Date("2028-01-05T10:00:00Z"), deliveredAt: new Date("2028-01-25T09:00:00Z"), pence: 9900,
       periodEnd: new Date("2029-01-04T10:00:00Z"), contractMade: new Date("2027-01-05T10:00:00Z") });
-    expect(r.text).toContain("Your legal cooling-off period began on 5 January 2028. It normally ends at the end of 19 January 2028 (UK time). This notice may be late, so we are treating your legal cancellation period as ending later, at the end of 7 February 2028 (UK time).");
+    expect(r.text).toContain("Your legal cooling-off period began on 5 January 2028. It normally ends at the end of 19 January 2028 (UK time). This notice may be late. If it is, your legal cancellation period has been extended and now ends at the end of 7 February 2028 (UK time). We are going by that later date.");
     // Nobody has decided whether it broke the law, so it says neither that it did nor that the law extended the period.
     expect(r.text).not.toMatch(/We should have sent|period has been extended\. It/);
     expect(r.text).toContain("If you cancel in time, we refund the whole payment without deducting anything for the days you have used.");
@@ -226,7 +226,7 @@ describe("email words", () => {
       paidAt: new Date("2028-01-05T10:00:00Z"), dispatchedAt: new Date("2028-01-25T09:00:00Z"), deliveredAt: new Date("2028-01-25T09:00:00Z"), pence: 9900,
       periodEnd: new Date("2029-01-04T10:00:00Z"), contractMade: new Date("2027-01-05T10:00:00Z") };
     const late = coolingOffNotice({ ...facts, asOf: new Date("2028-03-01T10:00:00Z") }).text;
-    for (const line of ["so we treated your legal cancellation period as ending later, at the end of 7 February 2028 (UK time).", "You could cancel this renewal in that time without giving a reason.",
+    for (const line of ["If it was, your legal cancellation period was extended and ended at the end of 7 February 2028 (UK time).", "You could cancel this renewal in that time without giving a reason.",
       "If you cancelled in time, we refund the whole payment", "Our own promise gave you until the end of 8 February 2028."]) expect(late).toContain(line);
     expect(late).not.toContain("You can cancel this renewal in that time");
     // The law's time has gone and our promise hasn't.
@@ -238,7 +238,7 @@ describe("email words", () => {
       paidAt: new Date("2028-01-05T10:00:00Z"), deliveredAt: new Date("2029-01-10T09:00:00Z"), pence: 9900,
       periodEnd: new Date("2029-01-04T10:00:00Z"), contractMade: new Date("2027-01-05T10:00:00Z") });
     // Renewed 5 Jan 2028: the correction window ran 6 Jan 2028 to 5 Jan 2029, so a 10 Jan 2029 notice gets 18 Jan.
-    expect(r.text).toContain("It normally ends at the end of 19 January 2028 (UK time). This notice may be late, so we are treating your legal cancellation period as ending later, at the end of 18 January 2029 (UK time).");
+    expect(r.text).toContain("It normally ends at the end of 19 January 2028 (UK time). This notice may be late. If it is, your legal cancellation period has been extended and now ends at the end of 18 January 2029 (UK time).");
   });
   it("keeps the cancellation instructions fixed when later arrival can no longer extend the deadline", () => {
     const facts = { origin: "https://keepwise.uk", plan: "family-year" as const, paidAt: new Date("2027-01-05T10:00:00Z"),
@@ -717,6 +717,15 @@ describe("notices job", () => {
     vi.setSystemTime(new Date("2027-12-21T00:05:00Z"));
     const after = await runNotices(fakeDb({ cooling: [inWindow] }).db, sender, { origin: "https://keepwise.uk", now: NOW, dryRun: false, env: {} });
     expect(after.sent.cooling_off).toBe(1);
+    // No later run finds one that went late, so its own run says so to the timer (roll-113 H08 J01-4).
+    vi.spyOn(database, "getDb").mockReturnValue(fakeDb({ cooling: [{ ...inWindow, renewed_at: "2027-12-20T23:51:00Z", paid_at: "2027-12-20T23:51:00Z", key: "sub1:20271220T235100" }] }).db);
+    vi.spyOn(provider, "senderFromEnv").mockReturnValue(sender); vi.stubEnv("NOTICES_JOB_SECRET", SECRET); vi.stubEnv("APP_URL", "https://keepwise.uk");
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      const job = async (mode: string) => { const response = await runScheduledNotices(new Request("https://keepwise.uk/api/ops/notices", { method: "POST", headers: { Authorization: `Bearer ${SECRET}` }, body: JSON.stringify({ mode, only: "renewals" }) }));
+        return [response.status, response.headers.get("x-sent-late")]; };
+      expect(await job("dry-run")).toEqual([200, null]); expect(await job("send")).toEqual([200, "1"]);
+    } finally { vi.restoreAllMocks(); vi.unstubAllEnvs(); }
   });
   it("doesn't start a deadline notice in the last 10 minutes of a UK day, to keep dispatch on the date quoted", () => {
     expect(nearUkMidnight(new Date("2027-01-05T23:51:00Z"))).toBe(true); // winter: UK = UTC
@@ -943,6 +952,7 @@ describe("notices job", () => {
       expect(sent).toHaveLength(1);
       expect(sent[0].to).toBe("hello@keepwise.uk");
       expect(sent[0].text).toContain("renewal_late sub9:20271201T000000");
+      expect(sent[0].text).toContain("listed every day until you record the outcome with kwn_settle_missed");
       expect(sent[0].text).toContain("renewal_early: 2 not confirmed delivered");
       expect(sent[0].text.replace("hello@keepwise.uk", "")).not.toContain("@");
       expect(told()[0].args.keys).toEqual(["renewal_late sub9:20271201T000000"]);

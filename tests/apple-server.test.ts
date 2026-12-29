@@ -327,7 +327,7 @@ describe("the doors", () => {
       const db = signedIn(session, rpc); if (!waiting) words();
       vi.doMock("../lib/billing/apple/signed", async (real) => { const all = await real<typeof import("../lib/billing/apple/signed")>(); return { ...all, readSigned: (s: unknown, o: object = {}) => all.readSigned(s, { ...o, root: apple.root }) }; });
       const { POST } = await import("../app/api/billing/apple/start/route");
-      const response = await POST(new Request(`${LIVE}${START}`, { method: "POST", body: JSON.stringify({ productId: "uk.keepwise.family.monthly", attempt: ATTEMPT, ...body }), headers: { "user-agent": IOS, origin: LIVE, ...headers } }));
+      const response = await POST(new Request(`${LIVE}${START}`, { method: "POST", body: JSON.stringify({ productId: "uk.keepwise.family.monthly", attempt: ATTEMPT, account: accountMark((session as { user?: { id: string } }).user?.id ?? ""), ...body }), headers: { "user-agent": IOS, origin: LIVE, ...headers } }));
       vi.doUnmock("../lib/billing/apple/signed");
       return { status: response.status, body: await response.text(), type: response.headers.get("content-type"), cache: response.headers.get("cache-control"), db };
     };
@@ -432,7 +432,7 @@ describe("the doors", () => {
     const family = ["uk.keepwise.family.monthly", "uk.keepwise.family.yearly"]; const plus = "uk.keepwise.familyplus.yearly";
     const start = async (productId: string) => { signedIn({ status: "authenticated", user: adult, signedInAt: Math.floor(NOW / 1000) }, { kwa_start: null });
       const { POST } = await import("../app/api/billing/apple/start/route");
-      return (await POST(new Request("https://keepwise.example/api/billing/apple/start", { method: "POST", body: JSON.stringify({ productId, attempt: ATTEMPT }), headers: { "user-agent": IOS, origin: "https://keepwise.example" } }))).status; };
+      return (await POST(new Request("https://keepwise.example/api/billing/apple/start", { method: "POST", body: JSON.stringify({ productId, attempt: ATTEMPT, account: accountMark(adult.id) }), headers: { "user-agent": IOS, origin: "https://keepwise.example" } }))).status; };
     for (const [name, value] of Object.entries({ KEEPWISE_PREVIEW: "1", KEEPWISE_APPLE_IAP: "1", KEEPWISE_HOLDING: "off", APP_URL: "https://keepwise.example", APPLE_IAP_ENVIRONMENT: "Sandbox", PLUS_ON_SALE: "0" })) vi.stubEnv(name, value);
     expect(appleProductsOnSale()).toEqual(family);
     expect(await start(family[0])).toBe(200); expect(await start(plus)).toBe(400);
@@ -441,19 +441,30 @@ describe("the doors", () => {
   });
 
   it("answers whether this household can buy", async () => {
-    const go = async (session: object, answers: Record<string, unknown> = {}, body: unknown = { productId: "uk.keepwise.family.monthly", attempt: ATTEMPT }, headers = {}) => {
+    const go = async (session: object, answers: Record<string, unknown> = {}, body: unknown = { productId: "uk.keepwise.family.monthly", attempt: ATTEMPT, account: accountMark(adult.id) }, headers = {}) => {
       signedIn(session, answers); const { POST } = await import("../app/api/billing/apple/start/route");
       const response = await POST(post("/api/billing/apple/start", body, headers)); return [response.status, await response.json().catch(() => null)];
     };
     expect(await go(here())).toEqual([200, { accountToken: adult.id, account: accountMark(adult.id) }]);
     const session = here(); const db = signedIn(session);
-    await (await import("../app/api/billing/apple/start/route")).POST(post("/api/billing/apple/start", { productId: "uk.keepwise.family.monthly", attempt: ATTEMPT }));
+    await (await import("../app/api/billing/apple/start/route")).POST(post("/api/billing/apple/start", { productId: "uk.keepwise.family.monthly", attempt: ATTEMPT, account: accountMark(adult.id) }));
     expect(db.rpc.mock.calls[0]).toEqual(["kwa_start", expect.objectContaining({ adult: adult.id, attempt: ATTEMPT, reviewing: false })]);
     // Without an attempt nothing starts. Closing the sheet gives that attempt's place back, and nothing else.
     for (const attempt of [undefined, "", "me", 7]) expect(await go(here(), {}, { productId: "uk.keepwise.family.monthly", attempt })).toEqual([400, { reason: "attempt" }]);
     const closing = signedIn(here()); const closed = await (await import("../app/api/billing/apple/start/route")).POST(post("/api/billing/apple/start", { attempt: ATTEMPT, cancelled: true }));
     expect([closed.status, await closed.json(), closing.rpc.mock.calls]).toEqual([200, { released: true }, [["kwa_release", { adult: adult.id, attempt: ATTEMPT }]]]);
     expect((await go({ status: "absent" }, {}, { attempt: ATTEMPT, cancelled: true }))[0]).toBe(401);
+    // Waiting for approval: that attempt's place is held longer (roll-113 H04 J01-1).
+    const waits = { productId: "uk.keepwise.family.monthly", attempt: ATTEMPT, account: accountMark(adult.id), waiting: true };
+    const asked = signedIn(here()); const held = await (await import("../app/api/billing/apple/start/route")).POST(post("/api/billing/apple/start", waits));
+    expect([held.status, await held.json(), asked.rpc.mock.calls]).toEqual([200, { held: true }, [["kwa_wait", { adult: adult.id, product: waits.productId, attempt: ATTEMPT }]]]);
+    expect((await go({ status: "absent" }, {}, waits))[0]).toBe(401); expect((await go(here(), {}, { ...waits, productId: "x" }))[0]).toBe(400);
+    // The screen was drawn for somebody else, or doesn't say for whom: nothing is held on this account (G02 J01-10).
+    for (const account of [accountMark("another"), null, undefined]) {
+      const other = signedIn(here()); const { POST } = await import("../app/api/billing/apple/start/route");
+      expect((await POST(post("/api/billing/apple/start", { productId: waits.productId, attempt: ATTEMPT, account }))).status).toBe(401);
+      expect((await POST(post("/api/billing/apple/start", { ...waits, account }))).status).toBe(409); expect(other.rpc).not.toHaveBeenCalled();
+    }
     expect(await go(here(), { kwa_start: "household" })).toEqual([409, { reason: "household" }]);
     expect((await go(here(), { kwa_start: "surprise" }))[0]).toBe(503);
     expect((await go({ status: "absent" }))[0]).toBe(401); expect((await go({ status: "unavailable" }))[0]).toBe(503);
@@ -474,7 +485,7 @@ describe("the doors", () => {
     expect(await go(here())).toEqual([200, { recorded: true, access: "open", until: "2027-02-01T00:00:00Z", account: accountMark(adult.id) }]);
     expect(result.mock.calls[0][3]).toEqual({ adult, restore: true, fresh: true });
     await go(here(700_000)); expect(result.mock.calls[1][3].fresh).toBe(false);
-    for (const [outcome, status, reason] of [["other_account", 409, "other_account"], ["needs_support", 409, "needs_support"], ["not_allowed", 409, "needs_support"], ["sign_in_again", 401, "sign_in_again"]] as const) {
+    for (const [outcome, status, reason] of [["other_account", 409, "other_account"], ["needs_support", 409, "needs_support"], ["not_allowed", 409, "needs_support"], ["over", 409, "over"], ["sign_in_again", 401, "sign_in_again"]] as const) {
       result.mockResolvedValue({ outcome }); expect(await go(here())).toEqual([status, { recorded: false, reason }]);
     }
     result.mockRejectedValue(new Error("down")); expect((await go(here()))[0]).toBe(503);

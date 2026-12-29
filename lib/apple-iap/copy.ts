@@ -57,6 +57,8 @@ export const APPLE_PAYWALL_GATED_COPY = {
   // J01-2: the summary of the cooling-off rights, and the link to all of it in one place (/terms#apple).
   prePurchase: { id: "CLM-393-021", wording: "Your legal right to change your mind starts when you subscribe and normally ends at the end of the 14th day afterwards. Apple also gives you 14 days from the date on your receipt to withdraw. You can get a full refund when you withdraw from your initial subscription. If you pay yearly, you can also withdraw within 14 days after each yearly renewal. Apple may then deduct a proportionate amount for what you’ve already received. To withdraw, open Purchase History in your Apple Account, select the subscription and choose Withdraw Transaction. On Apple’s website, select the subscription again, tap Next, then Confirm. You can also send Apple a clear statement that you want to withdraw." },
   appleTermsLink: { id: "CLM-400-249", wording: "Full subscription information, including your cancellation and refund rights" },
+  // Roll-112 Q01 J01-2: Apple's standard licence agreement for the app (APPLE_EULA_URL), beside the privacy link.
+  eulaLink: { id: "CLM-400-357", wording: "Terms of Use (EULA)" },
   // J01-6: Apple took the payment but the phone could not verify it.
   awaiting: { id: "CLM-393-014", wording: "Your purchase is waiting to be confirmed. There’s no need to buy again." },
   // J01-7: Restore found nothing for this Apple Account.
@@ -103,9 +105,18 @@ export function appleRecoveryCopy(): AppleScreenCopy | null {
   return Object.fromEntries(entries.map(([key, { wording }]) => [key, buying(key) ? null : wording])) as AppleScreenCopy;
 }
 
-/** The Apple paragraph on /terms, the Apple section of the privacy notice (app/privacy/page.tsx), and what the screen says when
- * nobody knows how a purchase ended. Nobody can start one before all three are approved. */
-const NEEDED_TO_BUY = [NOTICE_ADDITIONS.termsApple.id, "CLM-400-238", APPLE_PAYWALL_GATED_COPY.uncertain.id];
+/**
+ * Nobody can start a purchase before all of these are approved:
+ *  - the Apple paragraph on /terms and the Apple section of the privacy notice (app/privacy/page.tsx);
+ *  - what the account page says about an Apple membership (236, 237), with its links to manage it and ask for a refund;
+ *  - Apple's licence link, and every way a purchase or Restore can end, so the screen is never silent (roll-112 Q01 J01-2, J01-8);
+ *  - on /account/delete: deleting at once (120, with its email 123), that Apple goes on charging (121), and what we keep of an
+ *    Apple purchase (351), and that one still waiting for approval can go through afterwards (358). Apple refuses an app without them (guideline 5.1.1(v), roll-112 Q01 J01-4, Q03 J01-10).
+ */
+const { uncertain, eulaLink, awaiting, nothingToRestore, otherAccount, needsSupport, notNow } = APPLE_PAYWALL_GATED_COPY;
+export const NEEDED_TO_BUY = [NOTICE_ADDITIONS.termsApple.id, "CLM-400-236", "CLM-400-237", "CLM-400-238",
+  ...[uncertain, eulaLink, awaiting, nothingToRestore, otherAccount, needsSupport, notNow].map(({ id }) => id),
+  "CLM-400-120", "CLM-400-121", "CLM-400-123", "CLM-400-351", "CLM-400-358"];
 
 /**
  * Each gated line only once Ben has approved its exact wording; otherwise null, so the screen shows nothing.

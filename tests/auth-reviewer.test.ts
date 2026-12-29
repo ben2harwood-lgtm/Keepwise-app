@@ -10,6 +10,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock("../lib/auth/session", () => mocks);
 vi.mock("../lib/db", () => ({ getDb: mocks.getDb }));
 import { POST as requestLink } from "../app/auth/request/route";
+import { GET as openLink } from "../app/auth/callback/route";
 import { POST as typeCode } from "../app/auth/code/route";
 import * as reviewer from "../lib/auth/reviewer";
 import { isReviewerAddress, isReviewerCode, isReviewerEmail, isReviewPurchaser, reviewerAccount, reviewerAddresses } from "../lib/auth/reviewer";
@@ -45,10 +46,10 @@ function on(signIn = "1") {
 
 beforeEach(() => {
   vi.clearAllMocks(); vi.useFakeTimers(); vi.setSystemTime(NOW);
-  vi.stubEnv("APP_URL", ORIGIN);
+  vi.stubEnv("APP_URL", ORIGIN); vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "service-key");
   mocks.getAuthClient.mockReturnValue({ auth: { signInWithOtp: mocks.signInWithOtp, verifyOtp: mocks.verifyOtp } });
   mocks.getDb.mockReturnValue({ rpc: mocks.rpc, auth: { admin: { generateLink: mocks.generateLink, createUser: mocks.createUser } } });
-  mocks.rpc.mockImplementation(async (name: string) => ({ data: name === "kws_reviewer_reserve" ? 5 : null, error: null }));
+  mocks.rpc.mockImplementation(async (name: string) => ({ data: name === "kws_reviewer_reserve" ? 5 : name === "kwl_signin_reserve" ? "go" : null, error: null }));
   mocks.identityStore.mockReturnValue({});
   mocks.signInWithOtp.mockResolvedValue({ error: null });
   mocks.verifyOtp.mockResolvedValue({ data: { session: { access_token: TOKEN } }, error: null });
@@ -230,10 +231,27 @@ describe("store-review sign-in routes", () => {
       ["kws_reviewer_reserve", { p_slot: "active" }], ["kws_reviewer_reset", { p_slot: "active", p_attempt: 5 }]]);
     expect(mocks.generateLink).toHaveBeenCalledWith({ type: "magiclink", email: ACTIVE });
   });
-  it("emails a reviewer address like any other once review sign-in is off", async () => {
+  it("sends a reviewer address nothing, and signs it in no other way, once review sign-in is off, and says nothing about it (roll-113 G02 J01-7)", async () => {
     on("");
-    await requestLink(form("/auth/request", `email=${encodeURIComponent(REVIEWER)}&adult=yes`));
-    expect(mocks.signInWithOtp).toHaveBeenCalledTimes(1);
+    const asked = await requestLink(form("/auth/request", `email=${encodeURIComponent(REVIEWER)}&adult=yes`));
+    expect(new URL(asked.headers.get("location")!).searchParams.get("sent")).toBe("1");
+    expect(mocks.signInWithOtp).not.toHaveBeenCalled();
+    expect(reasonOf(await typeCode(form("/auth/code", "code=12345678", withCookies(REVIEWER))))).toBe("code-invalid");
+    expect(mocks.verifyOtp).not.toHaveBeenCalled();
+    // An emailed link from before the switch went off.
+    const link = new NextRequest(`${ORIGIN}/auth/callback?state=${NONCE}&token_hash=${"b".repeat(64)}&type=email`, { headers: { cookie: withCookies(REVIEWER) } });
+    const opened = await openLink(link);
+    expect(reasonOf(opened)).toBe("invalid"); expect(setBy(opened, "session")?.value || "").toBe("");
+    expect(mocks.ensureAdultIdentity).not.toHaveBeenCalled();
+  });
+  it("says in the log when the lock couldn't be reset after a right code, and still signs in (roll-113 G01 J01-4)", async () => {
+    on();
+    const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    mocks.rpc.mockImplementation(async (name: string) => ({ data: name === "kws_reviewer_reserve" ? 5 : null, error: name === "kws_reviewer_reset" ? { message: "down" } : null }));
+    const response = await typeCode(form("/auth/code", `code=${CODE}`, withCookies(REVIEWER)));
+    expect(setBy(response, "session")?.value).toBe(TOKEN);
+    expect(log.mock.calls).toEqual([["reviewer_lock_not_reset"]]);
+    log.mockRestore();
   });
   it("is unavailable, not signed in, if the provider cannot make a session", async () => {
     on();

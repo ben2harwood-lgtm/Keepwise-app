@@ -3,7 +3,7 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 const session = vi.hoisted(() => vi.fn());
 const jar = vi.hoisted(() => new Map<string, { value: string }>());
-vi.mock("next/headers", () => ({ cookies: async () => ({ getAll: () => [...jar].map(([name, { value }]) => ({ name, value })) }) }));
+vi.mock("next/headers", () => ({ headers: async () => new Headers(), cookies: async () => ({ getAll: () => [...jar].map(([name, { value }]) => ({ name, value })) }) }));
 vi.mock("../lib/auth/session", () => ({ authConfigured: () => true, getAdultSession: session }));
 import SignInPage from "../app/sign-in/page";
 import { SignOutState } from "../components/household/ClearSavedChoices";

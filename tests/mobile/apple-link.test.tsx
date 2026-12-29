@@ -105,3 +105,17 @@ it("the account page links to the purchase screen where the website offers its m
   expect(links[1]).toMatch(/\{purchases\.length === 0 && appleOffer && <span data-apple-offer>/);
   for (const line of links) expect(line).not.toContain("data-kw-buy");
 });
+
+it("the account page in the iPhone app always links Restore, and neither app is sent a gift or Pricing link (roll-112 Q01 J01-7, J01-9)", async () => {
+  const page = readFileSync("app/account/page.tsx", "utf8");
+  expect(page).toMatch(/const restoreScreen = appleRecoveryOn\(\) && isIosStoreApp\(.*\) \? appleRecoveryCopy\(\)\?\.restore : null;/);
+  expect(page).toContain("{restoreScreen && <p data-apple-restore><Link prefetch={false} href={APPLE_PAYWALL_PATH}>{restoreScreen}</Link></p>}");
+  for (const line of page.split("\n").filter(line => line.includes('href="/gift"'))) expect(line).toContain("!storeApp");
+  const { SiteHeader } = await import("@/components/SiteHeader");
+  expect(readFileSync("app/terms/page.tsx", "utf8")).toContain("{!storeApp && <><span data-kw-buy>{planPrices()}</span>");
+  expect(renderToStaticMarkup(<SiteHeader storeApp />)).not.toContain('href="/pricing"');
+  // Every page made for each request says who is asking, except those the apps are refused.
+  for (const file of ["account/page", "account/receipt/page", "sign-in/page", "plan/page", "founding/page", "emails/unsubscribe/page", "library/layout", "terms/page", "privacy/page"]) {
+    for (const tag of readFileSync(`app/${file}.tsx`, "utf8").match(/<SiteHeader[^>]*>/g)!) expect(tag, file).toContain("storeApp=");
+  }
+});

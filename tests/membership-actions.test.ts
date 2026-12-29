@@ -477,6 +477,12 @@ describe("KW-S2 account membership actions", () => {
     expect((await post("action=refund&invoice=in_first")).headers.get("location")).toBe("/account?result=refunded&invoice=in_first");
     expect(f.calls.filter(c => c.path === "/v1/refunds").map(c => c.key)).toEqual(Array(2).fill("kws-refund-pi_first"));
   });
+  it("leaves the cancellation in place once a reminder the next payment needs was missed (H03 J01-2)", async () => {
+    const f = fixture(); f.provider.cancel_at_period_end = true;
+    f.rpc.mockResolvedValueOnce({ data: null, error: { message: "reminder_missed" } } as never);
+    expect((await post("action=resume")).headers.get("location")).toBe("/account?result=too-late");
+    expect(f.provider.cancel_at_period_end).toBe(true); expect(f.calls).toHaveLength(0);
+  });
   it("does not let a failed resume record leave an old cancellation able to run after undo", async () => {
     const f = fixture();
     f.provider.cancel_at_period_end = true;
@@ -888,7 +894,7 @@ describe("scheduled cancellation recovery", () => {
     vi.mocked(senderFromEnv).mockReturnValue({ name: "outbox", send });
     let resumed = false;
     f.rpc.mockImplementation(async (name, args) => {
-      if (name === "kwn_due_acks" || name === "kws_gift_refund_work") return { data: [] };
+      if (["kwn_due_acks", "kws_gift_refund_work", "kws_payment_work"].includes(name)) return { data: [] };
       if (name === "kwn_cancellation_work") {
         const snapshot = { ...work, action: "cancel", invoice_id: null, ack_state: "delivered" };
         // The initial cancellation finishes and the member undoes it before recovery gets the snapshot.
@@ -944,7 +950,7 @@ describe("scheduled cancellation recovery", () => {
     if (!mailDown) vi.mocked(senderFromEnv).mockReturnValue({ name: "outbox", send });
     const row = { ...work, key: "ack1", channel: "account", action, invoice_id: invoice,
       notified_at: notifiedAt, ack_state: mailDown ? "queued" : "delivered" };
-    f.rpc.mockImplementation(async name => ({ data: name === "kwn_cancellation_work" ? [row] : ["kwn_due_acks", "kws_gift_refund_work"].includes(name) ? [] : true }));
+    f.rpc.mockImplementation(async name => ({ data: name === "kwn_cancellation_work" ? [row] : ["kwn_due_acks", "kws_gift_refund_work", "kws_payment_work"].includes(name) ? [] : true }));
     return { ...f, send };
   }
   it("reconciles charges and completes a queued renewal stop after Stripe has ended the subscription", async () => {
@@ -1032,7 +1038,7 @@ describe("scheduled cancellation recovery", () => {
     f.payRow.period_end = new Date(now - 3600_000).toISOString();
     vi.mocked(senderFromEnv).mockReturnValue({ name: "outbox", send: vi.fn().mockResolvedValue({ id: "alert" }) });
     f.rpc.mockImplementation(async name => ({ data: name === "kwn_cancellation_work" ? [{ ...work, key: "ack1", channel: "account", action: "end-now",
-      invoice_id: null, notified_at: new Date(now).toISOString(), ack_state: "delivered" }] : ["kwn_due_acks", "kws_gift_refund_work"].includes(name) ? [] : true }));
+      invoice_id: null, notified_at: new Date(now).toISOString(), ack_state: "delivered" }] : ["kwn_due_acks", "kws_gift_refund_work", "kws_payment_work"].includes(name) ? [] : true }));
     expect(await (await scheduled()).json()).toMatchObject({ recovered: 1 });
     expect(f.calls.filter(c => c.path === "/v1/refunds").map(c => c.key)).toEqual(["kws-refund-pi_renew"]);
   });
@@ -1070,7 +1076,7 @@ describe("scheduled cancellation recovery", () => {
     const f = fixture({ paidAt: "2027-01-15T00:00:00Z", refundFailsOnce: true });
     const send = vi.fn().mockResolvedValue({ id: "alert" });
     vi.mocked(senderFromEnv).mockReturnValue({ name: "outbox", send });
-    f.rpc.mockImplementation(async name => ({ data: name === "kwn_cancellation_work" ? [work] : ["kwn_due_acks", "kws_gift_refund_work"].includes(name) ? [] : true }));
+    f.rpc.mockImplementation(async name => ({ data: name === "kwn_cancellation_work" ? [work] : ["kwn_due_acks", "kws_gift_refund_work", "kws_payment_work"].includes(name) ? [] : true }));
     expect((await scheduled("send", "wrong")).status).toBe(404);
     expect((await scheduled("dry-run")).status).toBe(200);
     expect(send).not.toHaveBeenCalled();
@@ -1157,7 +1163,7 @@ describe("scheduled cancellation recovery", () => {
     vi.mocked(senderFromEnv).mockReturnValue({ name: "outbox", send: vi.fn().mockResolvedValue({ id: "alert" }) });
     f.holds.push({ payment_id: "pi_first", closed_at: new Date(now).toISOString(), amount_pence: 9900 });
     f.rpc.mockImplementation(async name => ({ data: name === "kwn_cancellation_work" ?
-      [{ ...work, ack_state: "delivered" }] : ["kwn_due_acks", "kws_gift_refund_work"].includes(name) ? [] : true }));
+      [{ ...work, ack_state: "delivered" }] : ["kwn_due_acks", "kws_gift_refund_work", "kws_payment_work"].includes(name) ? [] : true }));
     expect(await (await scheduled()).json()).toMatchObject({ recovered: 1, needsSupport: 0 });
     expect(f.calls.filter(c => c.path === "/v1/refunds")).toHaveLength(0);
   });
@@ -1173,7 +1179,7 @@ describe("scheduled cancellation recovery", () => {
     const send = vi.fn().mockResolvedValue({ id: "alert" });
     vi.mocked(senderFromEnv).mockReturnValue({ name: "outbox", send });
     f.rpc.mockImplementation(async name => ({ data: name === "kwn_cancellation_work" ?
-      [{ ...work, ack_state: "delivered" }] : ["kwn_due_acks", "kws_gift_refund_work"].includes(name) ? [] : true }));
+      [{ ...work, ack_state: "delivered" }] : ["kwn_due_acks", "kws_gift_refund_work", "kws_payment_work"].includes(name) ? [] : true }));
     expect(await (await scheduled()).json()).toMatchObject({ recovered: 0, needsSupport: 1 });
     expect(send.mock.calls[0][0].text).toContain("due soon 2027-02-02T00:00:00.000Z");
     expect(send.mock.calls[0][0].text).not.toContain("acknowledgement delivered");
@@ -1196,7 +1202,7 @@ describe("scheduled cancellation recovery", () => {
     expect(await (await scheduled()).json()).toMatchObject({ recovered: 1 });
     const all = spend.mock.calls.length; spend.mockClear();
     // The same run with nothing queued: the difference is what this one cost.
-    f.rpc.mockImplementation(async name => ({ data: ["kwn_cancellation_work", "kwn_due_acks", "kws_gift_refund_work"].includes(name) ? [] : true }));
+    f.rpc.mockImplementation(async name => ({ data: ["kwn_cancellation_work", "kwn_due_acks", "kws_gift_refund_work", "kws_payment_work"].includes(name) ? [] : true }));
     await scheduled();
     expect(all - spend.mock.calls.length).toBeLessThanOrEqual(CANCELLATION_CALLS); spend.mockRestore();
   });

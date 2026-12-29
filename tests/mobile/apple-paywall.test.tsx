@@ -437,7 +437,7 @@ it("the real store guard keeps StoreKit's price visible only on the iPhone purch
   ] });
   stubDevice(IOS, store);
   const html = await render(<ApplePaywall copy={copy} gated={GATED_OFF} productIds={APPLE_PRODUCT_IDS} signedIn accountHash={HASH} />);
-  expect(html).toMatch(/<p id="[^"]+">£79\.99 a year<\/p>/);
+  expect(html).toMatch(/<p id="[^"]+" class="kw-apple-price">£79\.99 a year<\/p>/);
   expect(html).toContain("data-kw-apple-paywall");
   expect(guarded(html, "/app/membership", IOS).hidden("£79.99 a year")).toBe(false);
   // A build with KWAppleIAP off has no StoreKit plugin, so the price stays hidden even there.
@@ -510,7 +510,7 @@ it("J01-5: asks the server before Apple's sheet, buys with its token, finishes o
   const view = await screen(store);
   await buyFirst(view);
   expect(fetch.mock.calls[0][0]).toBe(APPLE_START_PATH);
-  expect(JSON.parse(String(fetch.mock.calls[0][1]?.body))).toEqual({ productId: "uk.keepwise.family.monthly", attempt: expect.stringMatching(/^[0-9a-f-]{36}$/) });
+  expect(JSON.parse(String(fetch.mock.calls[0][1]?.body))).toEqual({ productId: "uk.keepwise.family.monthly", attempt: expect.stringMatching(/^[0-9a-f-]{36}$/), account: null });
   expect(store.purchase).toHaveBeenCalledWith({ productId: "uk.keepwise.family.monthly", appAccountToken: TOKEN, account: HASH });
   expect(sent()).toEqual([{ signedTransaction: "jws.signed.tx", restore: false }]);
   expect(store.finish).toHaveBeenCalledWith({ signedTransaction: "jws.signed.tx" });
@@ -526,14 +526,14 @@ it("sends the app's signed record with the start request only for Apple's review
   stubDevice(IOS, store);
   let fake = server();
   await buyFirst(await screen(store, { reviewer: true }));
-  expect(body(fake.fetch)).toEqual({ productId: "uk.keepwise.family.monthly", attempt: expect.stringMatching(/^[0-9a-f-]{36}$/), appTransaction: "app.signed.record" });
+  expect(body(fake.fetch)).toEqual({ productId: "uk.keepwise.family.monthly", attempt: expect.stringMatching(/^[0-9a-f-]{36}$/), account: null, appTransaction: "app.signed.record" });
   expect(store.purchase).toHaveBeenCalledTimes(1);
   // A family's own purchase never sends it, as the privacy notice says (CLM-1227-047; roll-102 Q07 W1.1).
   page.states = [];
   store = plugin(); store.appTransaction = vi.fn(async () => ({ appTransaction: "app.signed.record" }));
   stubDevice(IOS, store); fake = server();
   await buyFirst(await screen(store));
-  expect(body(fake.fetch)).toEqual({ productId: "uk.keepwise.family.monthly", attempt: expect.stringMatching(/^[0-9a-f-]{36}$/) });
+  expect(body(fake.fetch)).toEqual({ productId: "uk.keepwise.family.monthly", attempt: expect.stringMatching(/^[0-9a-f-]{36}$/), account: null });
   expect(store.appTransaction).not.toHaveBeenCalled();
   // Not given (none, empty, refused, an older app without the method): left out, and the purchase goes ahead.
   const answers: (undefined | (() => Promise<{ appTransaction?: string }>))[] = [async () => ({}), async () => ({ appTransaction: "" }),
@@ -545,7 +545,7 @@ it("sends the app's signed record with the start request only for Apple's review
     stubDevice(IOS, store);
     fake = server();
     await buyFirst(await screen(store, { reviewer: true }));
-    expect(body(fake.fetch), String(answer)).toEqual({ productId: "uk.keepwise.family.monthly", attempt: expect.stringMatching(/^[0-9a-f-]{36}$/) });
+    expect(body(fake.fetch), String(answer)).toEqual({ productId: "uk.keepwise.family.monthly", attempt: expect.stringMatching(/^[0-9a-f-]{36}$/), account: null });
     expect(store.purchase, String(answer)).toHaveBeenCalledWith({ productId: "uk.keepwise.family.monthly", appAccountToken: TOKEN, account: HASH });
   }
   // StoreKit never answers: the request goes without it after a short wait.
@@ -554,16 +554,16 @@ it("sends the app's signed record with the start request only for Apple's review
   store = plugin();
   store.appTransaction = vi.fn(() => new Promise<never>(() => undefined));
   fake = server();
-  const started = startPurchase("uk.keepwise.family.monthly", TOKEN, store as never);
+  const started = startPurchase("uk.keepwise.family.monthly", TOKEN, null, store as never);
   await vi.advanceTimersByTimeAsync(APP_RECORD_WAIT_MS);
   expect(await started).toEqual({ kind: "go", accountToken: TOKEN, account: HASH });
-  expect(body(fake.fetch)).toEqual({ productId: "uk.keepwise.family.monthly", attempt: TOKEN });
+  expect(body(fake.fetch)).toEqual({ productId: "uk.keepwise.family.monthly", attempt: TOKEN, account: null });
   vi.useRealTimers();
   // Roll-85 Q03 J01-5: the reviewer's start answer asks the phone to check for Apple's test shop; anything but true is ignored.
   for (const [flag, kept] of [[true, true], ["true", false], [1, false]] as const) {
     store = plugin();
     server({ status: 200, body: { accountToken: TOKEN, account: HASH, testShopOnly: flag } });
-    expect(await startPurchase("uk.keepwise.family.monthly", TOKEN, store as never), String(flag))
+    expect(await startPurchase("uk.keepwise.family.monthly", TOKEN, null, store as never), String(flag))
       .toEqual(kept ? { kind: "go", accountToken: TOKEN, account: HASH, testShopOnly: true } : { kind: "go", accountToken: TOKEN, account: HASH });
   }
 });
@@ -777,7 +777,7 @@ it("J01-5: a start token that isn't a UUID opens no sheet and says subscriptions
   }
   const { startPurchase } = await import("@/components/apple/transactions");
   server({ status: 200, body: { accountToken: TOKEN.toUpperCase(), account: HASH } });
-  expect(await startPurchase("p", TOKEN)).toEqual({ kind: "go", accountToken: TOKEN.toUpperCase(), account: HASH });
+  expect(await startPurchase("p", TOKEN, HASH)).toEqual({ kind: "go", accountToken: TOKEN.toUpperCase(), account: HASH });
 });
 
 it("J01-6: unverified shows the awaiting line and pending the uncertain one (or confirming while that has no approval) and never a buy button; only failed shows the failure line", async () => {
@@ -853,7 +853,14 @@ it("J01-1, J01-2, J01-3 and the outcome lines: registered pending Ben, slots mar
   expect(html).toContain(`</section><p>${copy.terms}</p><ul>`);
   expect(block).toContain(`<a href="/terms#apple">${GATED_ON.appleTermsLink}</a>`);
   if (html.includes(`>${copy.subscribe}<`)) expect(html.indexOf(copy.terms)).toBeLessThan(html.indexOf(`>${copy.subscribe}<`));
-  const facts = [...block.matchAll(/<li>([^<]+)<\/li>/g)].map(([, text]) => text);
+  // Roll-112 Q01 J01-5: what Apple bills stands out, and the monthly figure is smaller, under it.
+  expect(block).toContain('<strong class="kw-apple-price">Family yearly costs £12.34 test, paid once a year.</strong> <span class="kw-apple-monthly">That works out at £1.03 test a month.</span>');
+  const sizes = readFileSync("app/globals.css", "utf8");
+  const size = (name: string) => Number(sizes.match(new RegExp(`\\.${name}[^{]*\\{[^}]*font-size: ([\\d.]+)rem`))![1]);
+  expect(size("kw-apple-price")).toBeGreaterThan(size("kw-apple-monthly"));
+  // J01-2: Apple's licence agreement, beside the privacy link.
+  expect(html).toContain(`<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">${GATED_ON.eulaLink}</a>`);
+  const facts = [...block.matchAll(/<li>(.*?)<\/li>/g)].map(([, text]) => text.replace(/<[^>]+>/g, ""));
   expect(facts).toEqual([
     "Family monthly costs £5.67 test, paid once a month. The least you’ll pay in total is £5.67 test.",
     "Family yearly costs £12.34 test, paid once a year. That works out at £1.03 test a month. The least you’ll pay in total is £12.34 test.",
@@ -876,7 +883,7 @@ it("labels: each Subscribe names its own plan and price, standing words aren't l
     const [nameId, priceId, ...rest] = describedBy.split(" ");
     expect(rest).toEqual([]);
     const name = html.match(new RegExp(`<h2 id="${nameId}">([^<]+)</h2>`))?.[1];
-    const price = html.match(new RegExp(`<p id="${priceId}">([^<]+)</p>`))?.[1];
+    const price = html.match(new RegExp(`<p id="${priceId}" class="kw-apple-price">([^<]+)</p>`))?.[1];
     expect(name, nameId).toBeTruthy();
     expect(price, priceId).toBeTruthy();
     // Its own plan: the name and price sit in the same list item as the button.
@@ -1074,7 +1081,9 @@ it("J01-2: a yearly plan without its monthly figure can't be bought, and the mon
 it("J01-2: the UK information waits for the Apple parts of /terms and /privacy, which the screen links to", async () => {
   vi.stubEnv("KEEPWISE_PREVIEW", "");
   const ids = Object.values(APPLE_PAYWALL_GATED_COPY).map(({ id }) => id as string);
-  for (const pages of [[], ["CLM-1227-059"], ["CLM-400-238"], ["CLM-1227-059", "CLM-400-238"]]) {
+  // Roll-112 Q01 J01-4: and for what Apple asks of the deletion page.
+  const needed = ["CLM-1227-059", "CLM-400-236", "CLM-400-237", "CLM-400-238", "CLM-400-120", "CLM-400-121", "CLM-400-123", "CLM-400-351", "CLM-400-358"];
+  for (const pages of [[], ...needed.map(one => needed.filter(id => id !== one)), needed]) {
     vi.resetModules();
     vi.doMock("@/lib/trust/claims-slim.generated.json", () => ({ claims: claims.map(c =>
       ids.includes(c.id) || pages.includes(c.id)
@@ -1082,7 +1091,7 @@ it("J01-2: the UK information waits for the Apple parts of /terms and /privacy, 
     const { applePaywallGatedCopy: gatedNow } = await import("@/lib/apple-iap/copy");
     const { keyFactsReady } = await import("@/lib/apple-iap/facts");
     expect(gatedNow().renewal).not.toBeNull();
-    expect(keyFactsReady(gatedNow()), pages.join()).toBe(pages.length === 2);
+    expect(keyFactsReady(gatedNow()), pages.join()).toBe(pages.length === needed.length);
   }
   vi.doUnmock("@/lib/trust/claims-slim.generated.json");
 });
@@ -1385,6 +1394,34 @@ it("roll-106 Q06 J01-1: one id for an attempt, given back only when Apple's shee
   const { fetch } = server(STARTED);
   const view = await screen(store); await buyFirst(view); await buyFirst(view);
   expect(new Set(attempts(fetch).map(a => a.attempt)).size).toBe(1);
+});
+
+it("roll-113 H04 J01-1: tells the server when Apple waits for approval, and tries again when it didn't hear", async () => {
+  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+  const store = plugin(); store.purchase.mockResolvedValue({ status: "pending" }); stubDevice(IOS, store);
+  const { fetch } = server(STARTED); const answer = fetch.getMockImplementation()!; let up = false;
+  const bodies = () => fetch.mock.calls.filter(([path]) => path === APPLE_START_PATH).map(([, init]) => JSON.parse(String(init?.body)) as { attempt: string; productId: string; waiting?: boolean });
+  fetch.mockImplementation(async (path, init) => JSON.parse(String(init?.body)).waiting ? reply(up ? { status: 200, body: { held: true } } : { status: 503 }) : answer(path, init));
+  const mounted = screen(store); await vi.advanceTimersByTimeAsync(1); const pressed = buyFirst(await mounted); await vi.advanceTimersByTimeAsync(1); await pressed;
+  const [started, first] = bodies(); expect(first).toEqual({ productId: started.productId, attempt: started.attempt, account: null, waiting: true }); expect(bodies()).toHaveLength(2);
+  up = true; await vi.advanceTimersByTimeAsync(2_000); expect(bodies()).toHaveLength(3);
+  await vi.advanceTimersByTimeAsync(600_000); expect(bodies()).toHaveLength(3);
+});
+
+it("roll-113 H04 J01-2: lets go of a purchase that is over and whose account has gone, and offers the plans again", async () => {
+  const over = { status: 409, body: { recorded: false, reason: "over" } };
+  for (const [held, answers] of [[["jws.old"], [over]], [["jws.old", "jws.other"], [over, { status: 409, body: { recorded: false, reason: "needs_support" } }]]] as const) {
+    for (const cleanup of page.cleanup.splice(0)) cleanup();
+    page.states = [];
+    const store = plugin(); store.unfinished.mockResolvedValue({ signedTransactions: [...held], unverified: 0 }); stubDevice(IOS, store);
+    const { fetch } = server(STARTED); const left: { status: number; body: object }[] = [...answers];
+    fetch.mockImplementation(async () => reply(left.shift() ?? over));
+    const view = await screen(store, { gated: GATED_ON }); await settle();
+    expect(store.finish.mock.calls.map(([one]) => one.signedTransaction)).toEqual(["jws.old"]);
+    // Anything else still held keeps the plans away.
+    expect(view().button(copy.subscribe) !== undefined).toBe(held.length === 1);
+    expect(window.location.assign).not.toHaveBeenCalled();
+  }
 });
 
 it("roll-106 Q07 J01-2: looks again when Subscribe is pressed, so an earlier purchase that has moved on opens no second sheet", async () => {

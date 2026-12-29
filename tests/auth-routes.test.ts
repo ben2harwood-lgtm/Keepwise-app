@@ -6,7 +6,7 @@ import { ERASURE_COOKIE } from "../lib/account-erasure";
 const mocks = vi.hoisted(() => ({
   getAuthClient: vi.fn(), verifyProviderIdentity: vi.fn(), ensureAdultIdentity: vi.fn(),
   identityStore: vi.fn(), revokeProviderSession: vi.fn(), tokenAdult: vi.fn(), getDb: vi.fn(),
-  signInWithOtp: vi.fn(), verifyOtp: vi.fn(),
+  signInWithOtp: vi.fn(), verifyOtp: vi.fn(), rpc: vi.fn(),
 }));
 vi.mock("../lib/auth/session", () => mocks);
 vi.mock("../lib/db", () => ({ getDb: mocks.getDb }));
@@ -43,7 +43,9 @@ beforeEach(() => {
   vi.clearAllMocks(); vi.useFakeTimers(); vi.setSystemTime(NOW);
   vi.stubEnv("APP_URL", ORIGIN);
   mocks.getAuthClient.mockReturnValue({ auth: { signInWithOtp: mocks.signInWithOtp, verifyOtp: mocks.verifyOtp } });
-  mocks.getDb.mockReturnValue({}); mocks.identityStore.mockReturnValue({});
+  mocks.getDb.mockReturnValue({ rpc: mocks.rpc });
+  vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "service-key");
+  mocks.rpc.mockImplementation(async (name: string) => ({ data: name === "kwl_signin_reserve" ? "go" : null, error: null })); mocks.identityStore.mockReturnValue({});
   mocks.signInWithOtp.mockResolvedValue({ error: null });
   mocks.verifyOtp.mockResolvedValue({ data: { session: { access_token: TOKEN } }, error: null });
   mocks.verifyProviderIdentity.mockResolvedValue({ id: "verified-adult", email: "adult@example.test" });

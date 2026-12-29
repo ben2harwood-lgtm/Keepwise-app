@@ -49,8 +49,8 @@ beforeEach(() => {
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); vi.unstubAllEnvs(); vi.clearAllMocks(); });
 
 describe("gift page and server actions", () => {
-  it("keeps all gift actions closed, including test mode, until the billing gate passes", async () => {
-    fixture.ready = false;
+  it("keeps the page and every action closed while the switch and the payment settings are both off", async () => {
+    fixture.ready = false; vi.stubEnv("BILLING_MODE", "off");
     const html = renderToStaticMarkup(await page());
     expect(html).toContain("Gift memberships are currently unavailable");
     expect(html).not.toContain("<form");
@@ -61,6 +61,28 @@ describe("gift page and server actions", () => {
     expect(getAdultSession).not.toHaveBeenCalled();
     expect(fetch).not.toHaveBeenCalled();
     expect(fixture.rpc).not.toHaveBeenCalled();
+  });
+
+  it("closes only buying when the main switch goes off after gifts were sold (H03 J01-4)", async () => {
+    fixture.ready = false; stubSender();
+    fixture.rpc.mockResolvedValue({ data: [{ intent, paid_at: "2026-12-11T09:00Z", amount_pence: offer.giftPence, refund_until: "2027-12-30T00:00Z", refundable: true }], error: null });
+    // Live settings: test keys are for rehearsing, which the switch doesn't close.
+    vi.stubEnv("BILLING_MODE", "live"); vi.stubEnv("STRIPE_SECRET_KEY", "sk_live_fixture");
+    const html = renderToStaticMarkup(await page());
+    expect(html).toContain("Refund this unused gift"); expect(html).toContain('value="redeem"'); expect(html).not.toContain('value="buy"');
+    const start = startNowWording().version;
+    expect((await post(`action=buy&start_now=${start}`)).headers.get("location")).toBe("/gift?result=held");
+    expect(fixture.rpc.mock.calls.every(([name]) => name === "kws_gifts_for")).toBe(true); expect(fetch).not.toHaveBeenCalled();
+    fixture.rpc.mockResolvedValue({ data: null, error: null });
+    expect((await post(`action=redeem&start_now=${start}&code=${"a".repeat(32)}`)).headers.get("location")).toBe("/library");
+    expect(fixture.rpc).toHaveBeenLastCalledWith("kws_redeem_gift", expect.objectContaining({ adult: "adult", mode: "live" }));
+    await post("action=refund&intent=" + intent); expect(fixture.rpc).toHaveBeenLastCalledWith("kws_refund_gift", expect.objectContaining({ intent }));
+    // Signed out: the same words as before, with the way in.
+    vi.mocked(getAdultSession).mockResolvedValueOnce({ status: "absent", user: null } as never);
+    const out = renderToStaticMarkup(await page()); expect(out).toContain("currently unavailable"); expect(out).toContain('href="/sign-in"'); expect(out).not.toContain("<form");
+  });
+  it("is marked for the adult it was drawn for (G02 J01-9)", async () => {
+    expect(renderToStaticMarkup(await page())).toContain(`data-kw-adult="${adultTag("adult")}"`);
   });
 
   it("keeps exact web routes out of the free release and store apps and drops sign-in query data", () => {
@@ -188,10 +210,12 @@ describe("gift page and server actions", () => {
 
   it("takes the buyer's word that the file arrived as its own step", async () => {
     const saved = () => post("action=saved&day=2027-01-23&intent=" + intent);
-    fixture.rpc.mockResolvedValueOnce({ data: true, error: null });
+    const held = { data: [{ intent, paid_at: "2027-01-05T11:00:00Z" }], error: null };
+    fixture.rpc.mockResolvedValueOnce(held).mockResolvedValueOnce({ data: true, error: null });
     expect((await saved()).headers.get("location")).toBe("/gift");
-    expect(fixture.rpc).toHaveBeenCalledWith("kws_gift_confirmation_saved", { buyer: "adult", mode: "test", intent, day: "2027-01-23" });
-    fixture.rpc.mockResolvedValueOnce({ data: false, error: null }); // Nothing was downloaded that day.
+    expect(fixture.rpc).toHaveBeenCalledWith("kws_gift_confirmation_saved", { buyer: "adult", mode: "test", intent, day: "2027-01-23",
+      late_release: "2027-02-09T00:00:00.000Z", late_note: null });
+    fixture.rpc.mockResolvedValueOnce(held).mockResolvedValueOnce({ data: false, error: null }); // Nothing was downloaded that day.
     expect((await saved()).headers.get("location")).toBe("/gift?result=nofile");
     for (const day of ["", "&day=23-01-2027", "&day=2027-13-41"]) expect((await post("action=saved&intent=" + intent + day)).status).toBe(400);
     for (const version of ["", "&version=-1", "&version=x"]) expect((await post("action=replace&intent=" + intent + version)).status).toBe(400);
@@ -262,6 +286,8 @@ describe("gift page and server actions", () => {
     expect(fixture.rpc).toHaveBeenCalledWith("kws_redeem_gift", { adult: "adult", mode: "test", digest, wording });
     fixture.rpc.mockResolvedValueOnce({ error: {} });
     expect((await redeem()).headers.get("location")).toBe("/gift?result=invalid");
+    fixture.rpc.mockResolvedValueOnce({ error: { message: "deletion_scheduled" } });
+    expect((await redeem()).headers.get("location")).toBe("/gift?result=deletion");
     expect(fetch).not.toHaveBeenCalled();
   });
 

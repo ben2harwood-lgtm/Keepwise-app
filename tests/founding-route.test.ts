@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { POST } from "../app/api/billing/founding/route";
 import { foundingDigest } from "../lib/billing/founding";
+import { adultTag } from "../lib/household/adult-tag";
 import { getAdultSession } from "../lib/auth/session";
 import { isStoreAppBlockedPath } from "../lib/store-app";
 
@@ -11,7 +12,7 @@ vi.mock("../lib/db", () => ({ getDb: () => ({ rpc: fixture.rpc }) }));
 const origin = "https://keepwise.test";
 const code = "0123456789abcdef0123456789abcdef";
 const post = (body: string, from = origin) => POST(new Request(origin + "/api/billing/founding", {
-  method: "POST", body, headers: { origin: from, "content-type": "application/x-www-form-urlencoded" },
+  method: "POST", body: body.includes("owner=") ? body : `${body}&${new URLSearchParams({ owner: adultTag("adult") })}`, headers: { origin: from, "content-type": "application/x-www-form-urlencoded" },
 }));
 beforeEach(() => { fixture.rpc.mockReset().mockResolvedValue({ data: "2027-12-18T00:00:00Z", error: null }); vi.stubEnv("APP_URL", origin); });
 afterEach(() => { vi.unstubAllEnvs(); vi.clearAllMocks(); });
@@ -35,8 +36,17 @@ describe("Founding Families redemption route", () => {
     vi.stubEnv("FOUNDING_FAMILIES", "1");
     fixture.rpc.mockResolvedValue({ data: null, error: { message: "founding_unavailable" } });
     expect((await post("code=" + code)).headers.get("location")).toBe("/founding?result=invalid");
+    fixture.rpc.mockResolvedValueOnce({ data: null, error: { message: "deletion_scheduled" } });
+    expect((await post("code=" + code)).headers.get("location")).toBe("/founding?result=deletion");
     expect((await post("code=nope")).headers.get("location")).toBe("/founding?result=invalid");
-    expect(fixture.rpc).toHaveBeenCalledTimes(1);
+    expect(fixture.rpc).toHaveBeenCalledTimes(2);
+  });
+
+  it("uses no code up for an adult the page wasn't drawn for (H-check G02 J01-8)", async () => {
+    vi.stubEnv("FOUNDING_FAMILIES", "1");
+    expect((await post(`code=${code}&${new URLSearchParams({ owner: adultTag("another") })}`)).headers.get("location")).toBe("/founding?result=held");
+    expect((await post(`code=${code}&owner=`)).headers.get("location")).toBe("/founding?result=held");
+    expect(fixture.rpc).not.toHaveBeenCalled();
   });
 
   it("does not blame the code when the database is the problem", async () => {

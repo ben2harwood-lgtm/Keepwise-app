@@ -213,6 +213,6 @@ describe("wording waiting for approval", () => {
     expect(w.sent[0].subject).toBe("KeepWise: your renewal payment has not gone through");
     expect(w.sent[0].text).toContain("Your KeepWise Family membership renewed on 19 December 2027. We have not been able to take the £99 payment.");
     expect(w.sent[0].text).toContain('choose "Pay with another card"');
-    expect(w.sent[0].text).toContain('choose "End now" on the same page');
+    expect(w.sent[0].text).toContain('choose "End now" there instead');
   });
 });

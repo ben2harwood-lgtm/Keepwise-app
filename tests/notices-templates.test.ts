@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { coolingOffNotice, purchaseConfirmation } from "../lib/notices/templates";
+import { coolingOffNotice, paymentFailed, purchaseConfirmation } from "../lib/notices/templates";
 
 const origin = "https://keepwise.uk";
 const at = (day: string) => new Date(`${day}T10:00:00Z`);
@@ -55,7 +55,7 @@ describe.each([
     for (const body of [email.text, email.html]) {
       expect(body).not.toContain(arrival);
       expect(body).not.toContain("14 days to cancel run from");
-      expect(body).toContain(`your legal cancellation period as ending later, at the end of ${c.purchaseLaw} (UK time).`);
+      expect(body).toContain(`If it is, your legal cancellation period has been extended and now ends at the end of ${c.purchaseLaw} (UK time).`);
       expect(body).toContain(`until the end of ${c.purchasePromise} (UK time)`);
     }
   });
@@ -63,7 +63,7 @@ describe.each([
   it("keeps the promised date when delivery falls after the legal deadline", () => {
     const email = confirmation(at(c.cohort === "December" ? "2027-12-26" : "2028-01-19"));
     expect(email.text).not.toContain(arrival);
-    expect(email.text).toContain(`your legal cancellation period as ending later, at the end of ${c.purchaseLaw} (UK time).`);
+    expect(email.text).toContain(`If it was, your legal cancellation period was extended and ended at the end of ${c.purchaseLaw} (UK time).`);
     expect(email.text).toContain(`until the end of ${c.purchasePromise} (UK time)`);
   });
 
@@ -73,7 +73,7 @@ describe.each([
       expect(body).not.toContain(arrival);
       expect(body).not.toMatch(/counting today|because it reaches you later/i);
       expect(body).toMatch(new RegExp(`until (at least )?the end of ${c.renewalPromise}`));
-      if (c.renewalLaw) expect(body).toContain(`your legal cancellation period as ending later, at the end of ${c.renewalLaw} (UK time).`);
+      if (c.renewalLaw) expect(body).toContain(`If it is, your legal cancellation period has been extended and now ends at the end of ${c.renewalLaw} (UK time).`);
       else expect(body).not.toMatch(/Under the law|law requires|cooling-off period/);
     }
   });
@@ -124,13 +124,20 @@ it("says the law extended the period only once a person has found the informatio
     .toContain("began on 5 January 2028 and ends at the end of 19 January 2028 (UK time).");
 });
 
+it("tells someone with a declined payment to end their membership only while it is still unpaid", () => {
+  const { text } = paymentFailed({ origin, plan: "family-year", renewedAt: at("2028-01-05"), pence: 9900 });
+  expect(text).toContain("If your account still shows this payment as failed and you do not want to keep your membership, choose \"End now\" there instead.");
+  expect(text.match(/End now/g)).toHaveLength(1);
+  expect(text.indexOf("End now")).toBeLessThan(text.indexOf("has now been paid, do not pay again"));
+});
+
 it("the last eligible dispatch remains true on next-day delivery", () => {
   const facts = { origin, plan: "family-year" as const, contractMade: at("2027-01-05"), renewedAt: at("2028-01-05"),
     paidAt: at("2028-01-05"), dispatchedAt: at("2029-01-05"), pence: 9900, periodEnd: at("2029-01-05") };
   for (const deliveredAt of [at("2029-01-05"), at("2029-01-06")]) {
     const email = coolingOffNotice({ ...facts, deliveredAt });
     for (const body of [email.text, email.html]) {
-      expect(body).toContain("It normally ends at the end of 19 January 2028 (UK time). This notice may be late, so we are treating your legal cancellation period as ending later, at the end of 18 January 2029 (UK time).");
+      expect(body).toContain("It normally ends at the end of 19 January 2028 (UK time). This notice may be late. If it is, your legal cancellation period has been extended and now ends at the end of 18 January 2029 (UK time).");
       expect(body).toContain("19 January 2029");
       expect(body).not.toMatch(/counting today|If this email reaches you/);
     }

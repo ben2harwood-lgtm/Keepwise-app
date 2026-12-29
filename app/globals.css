@@ -878,3 +878,7 @@ html[data-app="1"]:not([data-files-print="1"]):not([data-files-pdf="1"]) [data-k
 
 /* A member page whose tab is out of sight (components/household/BrowserBoundary.tsx). On paper it still prints. */
 @media screen { html[data-kw-away] { display: none !important; } }
+
+/* The iPhone purchase screen: the amount Apple bills is the largest price on it (components/apple/ApplePaywall.tsx). */
+.kw-apple-price { display: block; font-size: 1.375rem; font-weight: 700; line-height: 1.3; }
+.kw-apple-monthly, .kw-apple-least { display: block; font-size: .9375rem; font-weight: 400; }

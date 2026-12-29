@@ -102,7 +102,8 @@ refunds and gifts and starts further along the list each time. The job spaces Re
 least 125 ms apart within a run, below the default [team limit of 10 per second](https://resend.com/docs/api-reference/rate-limit).
 A 429 stops further attempts in that run.
 
-Every send is claimed in `notice_sends` before the provider is called. The ledger id and attempt basis
+Every send is claimed in `notice_sends` before the provider is called. The claim asks again whether a renewal email is still
+true (`kwn_renewal_wanted`): not after a cancellation, a new renewal date or a refund of that renewal. The ledger id and attempt basis
 form the provider's `Idempotency-Key`. Opt-in emails get up to 5 attempts:
 a send the provider refused (`failed`, any 4xx except 409) is retried by any later run. A send whose outcome is unknown (409, because
 the key is already in use, no answer, timeout, 5xx, or a run that crashed and left a claim older than 15 minutes) is retried only within 23
@@ -190,16 +191,23 @@ It uses one of the free plan's five schedules. Each run sends at most 12 emails,
 [50 outgoing requests per call](https://developers.cloudflare.com/workers/platform/limits/). The free plan also
 allows 10 ms of processor time per call. Check that in the hosted rehearsal and move to the paid plan if runs are cut off.
 
-Automatic deletion also emails each adult once, after their account and sign-in are gone. That email can't be repeated, because
-the address has gone too, so it is tried twice at once and a failure is reported as a fault of the run. It isn't counted in
-the day's 90 places. If the email provider is down, the cancellation run still does the refunds, answers 503 and says so in the
+Automatic deletion also emails each adult once, after their account and sign-in are gone, when its words (CLM-400-353) and the
+screen's (CLM-400-368) are approved. Until then no email goes and the screen says so (`lib/billing/deletion-email.ts`). That email can't
+be repeated, because the address has gone too, so it is tried twice at once. The deletion itself stores that it is owed, with no address
+(`kwe_r113_fixes.sql`). If it fails, has no sender, can't go because the address is on Resend's list, or the run stops first, the note
+stays and every run answers with the number in `X-Untold`. The timer emails support, then tells the site, which forgets the note.
+Nobody can be written to by then: write the day in the private record, and check the email provider if it happens again. It isn't counted
+in the day's 90 places. If the email provider is down, the cancellation run still does the refunds, answers 503 and says so in the
 `x-emails-refused` header, like the other runs.
 
 To deploy: `npx wrangler deploy --config wrangler.timer.jsonc`, then `npx wrangler secret put` for
 `NOTICES_JOB_SECRET`, `RETENTION_TIMER_SECRET`, `RESEND_API_KEY` and `NOTICES_FROM` with `--config wrangler.timer.jsonc`.
 Set all of them, with the same values as the site. A missing key is reported as a failed job. Check the first
 runs in the Worker's Cron Events list. A job that fails twice is emailed to hello@keepwise.uk and shows
-as a failed run. The same fault is emailed once a day, and a different one straight away. If email itself is down only the
+as a failed run. The same fault is emailed once a day, and a different one straight away. Three things are emailed though
+the job itself ran: deletions nobody could be told about, safety holds whose day has come (`X-Holds-Due`, step 1 of "Someone asks by
+email to delete an account" in the [support drill](../launch/SUPPORT_DRILL.md)), and notices sent after their last safe day (`X-Sent-Late`), such as one held over midnight.
+For a late notice, count the member's time to cancel from the day it arrived, which is the date the notice itself gives. If email itself is down only the
 failed run shows, so look at that list weekly.
 
 ### If the timer itself stops
@@ -219,7 +227,7 @@ something outside it has to look:
 ## When a reminder fails
 
 - A renewal that went ahead without its reminder delivered on one of its own days is kept in `notice_missed` and included in the
-  5pm support email until that email is accepted. The member may be able to cancel until the end of `cancel_until`, the day in that
+  5pm support email every day until its outcome is recorded with `kwn_settle_missed` (`kwn_r113_notices.sql`). The member may be able to cancel until the end of `cancel_until`, the day in that
   email: 12 months beginning the day after the renewal (SI 2026/1275 reg 24). It is empty for a contract made before 2027. `arrived_at` shows a late one.
   The account page can’t offer this right, so it is done by hand:
   1. Work through the [breach cancellation procedure](../launch/BREACH_CANCELLATION.md) for each one.

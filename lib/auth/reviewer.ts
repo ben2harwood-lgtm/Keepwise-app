@@ -67,6 +67,13 @@ export function reviewerAccount(email: string | undefined | null): ReviewerAccou
 
 export const isReviewerEmail = (email: string | undefined | null): boolean => reviewerAccount(email) !== null;
 
+/**
+ * A reviewer address that may not sign in now: the switch is off, or its slot has moved on. Checked at sign-in and on every
+ * page, so turning the switch off ends a review that is already signed in (roll-113 G02 J01-7). Only the reserved form counts,
+ * so no other address of ours is ever shut out by a mistyped setting.
+ */
+export const reviewerSignInOver = (email: string | undefined | null): boolean => ADDRESS.test(normal(email)) && !isReviewerEmail(email);
+
 /** A reviewer account that may start a test purchase in Apple's test shop: "never had" and "expired" only. */
 export const isReviewPurchaser = (email: string | undefined | null): boolean => {
   const account = reviewerAccount(email);
@@ -120,5 +127,9 @@ export async function reserveReviewerAttempt(db: SupabaseClient, slot: ReviewerS
 }
 
 export async function reviewerRightCode(db: SupabaseClient, slot: ReviewerSlot, attempt: number): Promise<void> {
-  try { await db.rpc("kws_reviewer_reset", { p_slot: slot, p_attempt: attempt }); } catch { /* keep the reservation on failure */ }
+  // The reservation stays on failure, so the account may lock after a right code: say so for whoever looks into it.
+  try {
+    const { error } = await db.rpc("kws_reviewer_reset", { p_slot: slot, p_attempt: attempt });
+    if (error) console.error("reviewer_lock_not_reset");
+  } catch { console.error("reviewer_lock_not_reset"); }
 }

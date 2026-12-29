@@ -19,6 +19,8 @@ export async function withRenewalClaim<T>(db: SupabaseClient, sub: string, chang
   const resume = "adult" in change;
   const { data, error } = await db.rpc(resume ? "kwn_resume" : "kwn_claim_renewal", { ...claim, ...change });
   if (!error && !resume && data === false) return null;
+  // Too late for a reminder the next payment needs, so the cancellation stays (kws_r113_buying.sql).
+  if (error?.message === "reminder_missed") throw new Error("reminder_missed");
   if (error || data !== true) throw new Error("renewal_claim_unavailable");
   try {
     return await run();

@@ -4,7 +4,7 @@ import { ensureAdultIdentity, identityStore, verifyProviderIdentity } from "./se
 import { AUTH_HEADERS, clearFlow, clearSession, cookieOptions, dropSignIns, SESSION_COOKIE, SESSION_MAX_AGE, tokenExpiry } from "./policy";
 import { CURRENT_COOKIE, currentMark, KEEP_SECONDS, keepSecondsLeft, KEPT_COOKIE, newKeptMark, newSignInId, RENEW_COOKIE, renewCookieValue } from "./renewal";
 import { adultTag } from "../household/adult-tag";
-import { isReviewerAddress } from "./reviewer";
+import { isReviewerAddress, reviewerSignInOver } from "./reviewer";
 import { ERASURE_COOKIE, erasureReceipt, receiptHash } from "../account-erasure";
 
 export type SignInFailure = "invalid" | "unavailable" | "link-required";
@@ -22,7 +22,7 @@ export async function completeSignIn(
   const remaining = expiresAt === null ? 0 : Math.floor(expiresAt - Date.now() / 1000);
   if (remaining <= 0) return "invalid";
   const verified = await verifyProviderIdentity(client, token);
-  if (!verified || verified.email.toLowerCase() !== requestedEmail.toLowerCase()) return "invalid";
+  if (!verified || verified.email.toLowerCase() !== requestedEmail.toLowerCase() || reviewerSignInOver(verified.email)) return "invalid";
   let adult: Awaited<ReturnType<typeof ensureAdultIdentity>>;
   try {
     adult = await ensureAdultIdentity(verified, identityStore(db));

@@ -6,3 +6,6 @@ export const APPLE_SUBSCRIPTIONS_URL = "https://apps.apple.com/account/subscript
 
 /** Apple's UK terms, sections "Right of withdrawal" and "Subscriptions": the 14 days, the refunds and the reminders. */
 export const APPLE_UK_TERMS_URL = "https://www.apple.com/uk/legal/internet-services/itunes/uk/terms.html";
+
+/** Apple’s standard licence agreement, which covers the app itself (roll-112 Q01 J01-2). */
+export const APPLE_EULA_URL = "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/";

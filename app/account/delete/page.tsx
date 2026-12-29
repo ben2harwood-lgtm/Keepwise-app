@@ -21,6 +21,7 @@ import { adultTag } from "../../../lib/household/adult-tag";
 import { ScheduledDeletion } from "../ScheduledDeletion";
 import { GIFT_CODE_CHECK, GIFT_DELETED, GIFT_UNCHECKED, unusedGift } from "../../../lib/billing/gift";
 import { stripeConfig } from "../../../lib/billing/fulfilment";
+import { appleWaiting } from "../../../lib/billing/apple/standing";
 import { appleStore } from "../../../lib/billing/apple/store";
 import { claimSignedOff } from "../../../lib/trust/claims";
 
@@ -29,7 +30,8 @@ export const metadata = { title: "Delete your KeepWise account" };
 
 const support = <a href={`mailto:${brand.supportEmail}`}>{brand.supportEmail}</a>;
 // Google Play needs this page to name the app the account belongs to.
-const covers = <p>This deletes your account for the KeepWise app on iPhone and Android and for keepwise.uk.</p>;
+// Apple doesn't want another phone system named in its app (roll-112 Q03 J01-11), so the first line goes once the second is approved.
+const covers = () => <p>{claimSignedOff("CLM-400-356") ? "This deletes your account for the KeepWise app and keepwise.uk." : "This deletes your account for the KeepWise app on iPhone and Android and for keepwise.uk."}</p>;
 const removed = <p>Deletion permanently removes your sign-in account, account email address and any households, questionnaires and plans we hold for you alone. Support emails you sent us and records held by our payment provider are handled separately under our privacy notice.</p>;
 /** Straight after the general line, which is only about payments made on our website. */
 const AppleKeeps = () => appleStore() !== null && claimSignedOff("CLM-400-351") && <p>{APPLE_RETENTION}</p>;
@@ -62,16 +64,20 @@ const noRefund = <p>{claimSignedOff("CLM-400-355") ? "Deleting your account does
 /** CLM-400-321 is still waiting: only what is certain, and never that a membership is being cancelled (roll-106 Q07 J01-3). */
 const giftClosing = <p role="status">Refund awaiting confirmation. Your gift is closed. <Link prefetch={false} href="/account/delete">Check again</Link></p>;
 /** CLM-400-121: only once memberships can be bought through Apple. Apple alone can stop those payments. */
-const appleBilling = () => (process.env.KEEPWISE_APPLE_IAP === "1" || appleStore() !== null) && claimSignedOff("CLM-400-121") && <p>If you pay for KeepWise through Apple, deleting your account does not stop Apple charging you. Cancel your subscription with Apple as well: <a href="https://apps.apple.com/account/subscriptions">open your Apple subscriptions</a>.</p>;
+const appleHere = () => process.env.KEEPWISE_APPLE_IAP === "1" || appleStore() !== null;
+const appleBilling = () => appleHere() && claimSignedOff("CLM-400-121") && <p>If you pay for KeepWise through Apple, deleting your account does not stop Apple charging you. Cancel your subscription with Apple as well: <a href="https://apps.apple.com/account/subscriptions">open your Apple subscriptions</a>.</p>;
+/** CLM-400-358: only while a purchase of theirs may still go through (roll-113 H05 J01-5). It never holds the deletion. */
+const APPLE_WAITING = "You started an Apple purchase that may still be waiting for approval. If it goes through after you delete your account, Apple can still charge you, but it won’t open a membership. You can wait until you know the result, or ask the person approving it to decline. If you’re charged after deleting your account, email us.";
 
 async function membershipOptions(session: Awaited<ReturnType<typeof getAdultSession>>, state?: string) {
   if (session.status !== "authenticated") return confirm(); // Previously accepted receipt only.
   const adult = session.user.id;
   const db = getDb();
   if (!db) throw new Error("unavailable");
-  const [sub, queue, gift] = await Promise.all([memberSubscription(db, session.user), deletionState(db, session.user.id),
+  const [sub, queue, gift, waiting] = await Promise.all([memberSubscription(db, session.user), deletionState(db, session.user.id),
     // Only a warning, so a list that can't be read never stops anyone deleting their account.
-    claimSignedOff("CLM-400-174") ? unusedGift(db, session.user.id, stripeConfig()?.mode ?? "live") : "no"]);
+    claimSignedOff("CLM-400-174") ? unusedGift(db, session.user.id, stripeConfig()?.mode ?? "live") : "no",
+    appleHere() && claimSignedOff("CLM-400-358") ? appleWaiting(db, adult).catch(() => null) : null]);
   const giftPage = gift !== "no" && SUBSCRIPTION_BILLING_READY && await offersAllowed();
   const membership = membershipState(session.user, subscriptionThatCounts(session.user, sub), { own: true });
   const immediate = sub && !sub.endedAt && canEndNow(sub.status);
@@ -91,6 +97,7 @@ async function membershipOptions(session: Awaited<ReturnType<typeof getAdultSess
   const finishingNow = (queue.pending && !queue.giftOnly) || (!!sub && !sub.endedAt && queue.ending);
   return <>
     {now && fresh && !finishingNow ? <p>{DELETE_NOW.refunds}</p> : noRefund}
+    {waiting && <p role="status">{APPLE_WAITING}</p>}
     <h2>Your membership</h2>
     {immediate ? <p>{sub.status === "past_due" ? "Your renewal payment failed (past due)." : `Your membership is ${sub.status}.`}</p>
       : running ? <p>{sub.cancelAtPeriodEnd ? "Your membership will not renew." : queue.due ? "We are checking that renewal has stopped." : "Your membership is set to renew."} Your current period ends on {ukDay(sub.currentPeriodEnd)}.</p>
@@ -126,7 +133,7 @@ const FREE_ANY_TIME = "You can delete a free account at any time. Deleting it en
 
 export default async function DeleteAccountPage({ searchParams }: { searchParams?: Promise<{ state?: string }> }) {
   if (deletionRollback()) return <main className="container narrow">
-    <h1>Delete your KeepWise account</h1>{covers}<p>Sign-in is paused. To request account deletion, email {support}.</p><p>{CHECKED_BY_EMAIL}</p>{explanation}
+    <h1>Delete your KeepWise account</h1>{covers()}<p>Sign-in is paused. To request account deletion, email {support}.</p><p>{CHECKED_BY_EMAIL}</p>{explanation}{appleBilling()}
   </main>;
   const state = (await searchParams)?.state;
   const session = await getAdultSession();
@@ -141,13 +148,14 @@ export default async function DeleteAccountPage({ searchParams }: { searchParams
   const content = <main className={`kw-backdrop ${styles.screen}`}>
   <div className="container narrow"><div className="kw-glass">
     <h1 className="page-title">{done ? "Your account has been deleted" : "Delete your KeepWise account"}</h1>
-    {!done && covers}
+    {!done && covers()}
     {done ? <><p>You are signed out. Your access has ended.</p><p>{DELETED_COPIES}</p><Link href="/">Return home</Link></> :
       session.status !== "authenticated" && !validReceipt ? <>
         <p><Link prefetch={false} href="/sign-in?next=/account/delete">Sign in</Link> to delete your own account.</p>
         <p>Enter the code from your email on the sign-in page, then review what will be removed and confirm deletion.</p>
         <p>{CHECKED_BY_EMAIL} {support}</p>
         {explanation}
+        {appleBilling()}
         <p>{FREE_ANY_TIME}</p>
       </> : <>
         {removed}

@@ -1,0 +1,230 @@
+-- Apple subscriptions, after Astra's last January check (H04, H05, H08 and roll-113 Q02). Apply after kwa_r106_fixes.sql, whose
+-- functions these replace.
+-- Rollback: put back kwa_start, kwa_apply, kwa_note_unresolved and kwa_tidy from kwa_r106_fixes.sql, and kwa_alerts_due and
+--   kwa_alerts_told from kwa_apple.sql, then drop kwa_wait, kwa_waiting, kwa_close_alert and kwa_alerts.closed_at.
+begin;
+
+-- Support has dealt with it (kwa_close_alert). Until then it is listed again every day.
+alter table kwa_alerts add column closed_at timestamptz;
+
+-- As in kwa_r106_fixes.sql, and an attempt that waits for approval (kwa_wait) can't start again, on its own phone either.
+create or replace function kwa_start(adult uuid, product text, sharing boolean, attempt uuid, reviewing boolean default false) returns text
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare why text;
+begin
+  if nullif(product, '') is null then raise exception 'apple_product'; end if;
+  if attempt is null then raise exception 'apple_attempt'; end if;
+  perform kwa_lock_people(array[adult]);
+  if not exists(select 1 from users where id = adult and auth_subject is not null) then raise exception 'apple_account'; end if;
+  if kwa_is_reviewer(adult) and not reviewing then return 'reviewer'; end if;
+  why := kwa_billing_source(adult, sharing);
+  if why is not null then return why; end if;
+  if not reviewing and exists(select 1 from kwa_reservations r where r.user_id = adult and r.until > clock_timestamp()
+      and (r.attempt is distinct from kwa_start.attempt or r.until > clock_timestamp() + interval '30 minutes')) then return 'pending'; end if;
+  insert into kwa_reservations as r (user_id, product, until, attempt) values (adult, product, clock_timestamp() + interval '30 minutes', attempt)
+    on conflict (user_id) do update set product = excluded.product, until = excluded.until, attempt = excluded.attempt,
+      started = case when r.attempt = excluded.attempt then r.started else excluded.started end;
+  return null;
+end $$;
+
+-- The phone says Apple is waiting for somebody's approval (Ask to Buy, or the bank). The place is then held for 26 hours: Apple drops
+-- an unanswered request after 24 (support.apple.com/en-us/105055) and never tells an app about a refusal. The purchase itself ends
+-- the wait sooner. Nothing is held when it has already arrived. The start is kept, so the payment is still recognised.
+create function kwa_wait(adult uuid, product text, attempt uuid) returns void
+language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  if nullif(product, '') is null then raise exception 'apple_product'; end if;
+  if attempt is null then raise exception 'apple_attempt'; end if;
+  perform kwa_lock_people(array[adult]);
+  if kwa_live(adult) or not exists(select 1 from users where id = adult) then return; end if;
+  insert into kwa_reservations as r (user_id, product, until, attempt) values (adult, product, clock_timestamp() + interval '26 hours', attempt)
+    on conflict (user_id) do update set product = excluded.product, until = excluded.until, attempt = excluded.attempt,
+      started = case when r.attempt = excluded.attempt then r.started else excluded.started end;
+end $$;
+-- Until when an adult's Apple purchase may still be under way, for the deletion page and support. Null once it has arrived.
+create function kwa_waiting(adult uuid) returns timestamptz
+language sql stable security definer set search_path = public, pg_temp as $$
+  select r.until from kwa_reservations r where r.user_id = adult and r.until > clock_timestamp() and not kwa_live(adult)
+$$;
+
+-- As in kwa_r106_fixes.sql, with these changes: a repeated message leaves a purchase nobody could record on the daily list; news that
+-- takes time away is recorded even when it names an account that has gone; a purchase for such an account that is over is said to be
+-- over, so the phone can let go of it; one that starts after the account has gone always goes to support; and only a new, running
+-- purchase ends the wait it was held for.
+create or replace function kwa_apply(e jsonb) returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  original text := e->>'original'; print text; t timestamptz; s kwa_subscriptions; target uuid; answer text; ends timestamptz;
+  token uuid := (e->>'token')::uuid; claimer uuid := (e->>'claimer')::uuid; note jsonb := nullif(e->'notification', 'null'::jsonb);
+  fresh boolean; bought boolean; signed timestamptz := (e->>'signed_at')::timestamptz; stale boolean;
+  tests boolean := coalesce((e->>'own_only')::boolean, false); charged boolean; barred boolean;
+begin
+  if original is null or signed is null or jsonb_typeof(e->'transactions') is distinct from 'array' then raise exception 'apple_report'; end if;
+  if signed > clock_timestamp() + interval '5 minutes' then raise exception 'apple_report'; end if;
+  perform pg_advisory_xact_lock(hashtextextended('kwa:' || original, 0));
+  if note is not null then
+    insert into kwa_notifications(id, kind, subtype) values ((note->>'id')::uuid, note->>'kind', note->>'subtype') on conflict (id) do nothing;
+    if not found then return jsonb_build_object('outcome', 'repeat'); end if;
+  end if;
+  -- Whatever comes of it, this purchase has now been looked at (kwa_note_unresolved). A repeated message looks at nothing.
+  delete from kwa_unresolved w where w.original_transaction_id = original;
+  -- Both owners' households when it is changing hands. A deletion can run while this waits, so everything is read afterwards.
+  perform kwa_lock_people(array(select x from unnest(array[token, claimer,
+    (select c.user_id from kwa_subscriptions c where c.original_transaction_id = original and c.superseded_at is null)]) x where x is not null));
+  t := clock_timestamp();
+  print := kwa_fingerprint(original);
+  -- Something in this report is paid for and not refunded.
+  charged := exists(select 1 from jsonb_to_recordset(e->'transactions') x(revoked_at timestamptz) where x.revoked_at is null);
+  select * into s from kwa_subscriptions c where c.original_transaction_id = original and c.superseded_at is null for update;
+  stale := s.id is not null and signed < s.signed_at;
+
+  if s.id is not null and (stale or (s.user_id is not null and token is null)) then
+    -- An older report never says whose it is, also when the newer one named nobody.
+    target := s.user_id;
+    if target is null and claimer is not null then answer := 'needs_support'; end if;
+  elsif exists(select 1 from users u where u.id = token) then target := token;
+  elsif s.user_id is not null and not (charged and e->>'status' in ('active','grace')) then
+    -- It names an account that has gone, but takes time away from somebody who is still here. That is always recorded, for them.
+    target := s.user_id;
+  elsif token is not null or exists(select 1 from kwa_forgotten f where f.fingerprint = print) then
+    -- Bought for an account that no longer exists here. Nothing is written back, and nobody else can claim it.
+    update kwa_forgotten f set last_seen = t where f.fingerprint = print;
+    fresh := not found; bought := coalesce(note->>'kind' = 'SUBSCRIBED', false);
+    -- It is over, so there is nothing to cancel or to look into. The phone may let go of it, or it could never buy again.
+    if claimer is not null and e->>'status' in ('expired','revoked') then return jsonb_build_object('outcome', 'over'); end if;
+    -- Also when a purchase starts after the account has gone, such as one a parent approves late: Apple keeps the number of an
+    -- earlier subscription, so the fingerprint alone doesn't tell. Then a closed case opens again.
+    if claimer is not null or fresh or bought then
+      insert into kwa_alerts(key, kind) values ('unknown:' || left(print, 16), 'unknown_account')
+        on conflict (key) do update set closed_at = null, told_at = null where bought and kwa_alerts.closed_at is not null;
+    end if;
+    return jsonb_build_object('outcome', case when claimer is null then 'forgotten' else 'needs_support' end);
+  elsif claimer is not null then
+    -- Apple holds no account for it. A purchase started in our app always has one, so support checks whose this is first.
+    answer := 'needs_support';
+  end if;
+
+  -- Judged here, with the owner settled and locked. A test purchase on the live site counts only for the accounts the server names
+  -- (test_buyers), and a real one never counts for a reviewer. News that takes time away is always recorded, for whoever has it now.
+  if not tests and e->>'environment' = 'Production' then
+    -- An address in a reviewer setting (barred) is remembered for good, so changing it later changes nothing.
+    insert into kwa_reviewers(user_id) select u.id from users u where u.id = target and coalesce(e->'barred', '[]'::jsonb) ? lower(u.email) on conflict do nothing;
+  end if;
+  barred := case when tests then not exists(select 1 from users u where u.id = target and coalesce(e->'test_buyers', '[]'::jsonb) ? lower(u.email))
+    else e->>'environment' = 'Production' and kwa_is_reviewer(target) end;
+  if barred then
+    if not tests and charged then
+      -- Real money was taken all the same. Support cancels it and asks Apple for it back.
+      insert into kwa_alerts(key, kind) values ('reviewer:' || left(print, 16), 'reviewer_charged') on conflict (key) do nothing;
+    end if;
+    if s.id is null or (charged and e->>'status' in ('active','grace')) then return jsonb_build_object('outcome', 'not_allowed'); end if;
+    target := s.user_id;
+  end if;
+
+  if s.id is not null and s.user_id is not null and target is distinct from s.user_id then
+    update kwa_subscriptions set superseded_at = t, status = 'expired', auto_renew = false, grace_until = null where id = s.id;
+    s := null;
+  end if;
+  if s.id is null then
+    insert into kwa_subscriptions(user_id, original_transaction_id, environment, own_only, plan, status, auto_renew, grace_until, signed_at)
+      values (target, original, e->>'environment', coalesce((e->>'own_only')::boolean, false), e->>'plan', e->>'status',
+        coalesce((e->>'auto_renew')::boolean, false), (e->>'grace_until')::timestamptz, signed) returning * into s;
+  elsif s.environment is distinct from e->>'environment' then raise exception 'apple_report';
+  elsif stale then update kwa_subscriptions set user_id = target, checked_at = t where id = s.id;
+  else
+    update kwa_subscriptions set user_id = target, plan = e->>'plan', status = e->>'status',
+      own_only = coalesce((e->>'own_only')::boolean, false), auto_renew = coalesce((e->>'auto_renew')::boolean, false),
+      grace_until = (e->>'grace_until')::timestamptz, signed_at = signed, checked_at = t where id = s.id returning * into s;
+  end if;
+  -- A payment made for another account stays out of this one's record. For each payment the newest report wins.
+  insert into kwa_transactions(transaction_id, subscription_id, purchased_at, expires_at, price_milli, currency, signed_at, revoked_at, replaced)
+    select x.id, s.id, x.purchased_at, x.expires_at, x.price_milli, x.currency, x.signed_at, x.revoked_at, coalesce(x.replaced, false)
+    from jsonb_to_recordset(e->'transactions') x(id text, token uuid, purchased_at timestamptz, expires_at timestamptz,
+      price_milli bigint, currency text, signed_at timestamptz, revoked_at timestamptz, replaced boolean)
+    where x.token is null or x.token = target or exists(select 1 from kwa_transactions k where k.transaction_id = x.id)
+    on conflict (transaction_id) do update set expires_at = excluded.expires_at, signed_at = excluded.signed_at,
+      revoked_at = excluded.revoked_at, replaced = excluded.replaced where excluded.signed_at >= kwa_transactions.signed_at;
+
+  -- Two payments never overlap unless the plan was changed part way: the later one then stands for that time.
+  update kwa_transactions k set replaced = true from kwa_subscriptions c, jsonb_to_recordset(e->'transactions') x(id text, purchased_at timestamptz)
+    where c.original_transaction_id = original and k.subscription_id = c.id and k.transaction_id <> x.id and not k.replaced
+      and k.purchased_at < x.purchased_at and k.expires_at > x.purchased_at + interval '1 minute';
+  -- And against everything already on record, because a late report can add the older payment after the newer one.
+  update kwa_transactions k set replaced = true from kwa_transactions later
+    where k.subscription_id = s.id and later.subscription_id = s.id and not k.replaced
+      and k.purchased_at < later.purchased_at and k.expires_at > later.purchased_at + interval '1 minute';
+
+  select w.ends into ends from kwa_windows(target) w where w.subscription = s.id;
+  if target is not null then
+    -- Apple's report names the account and not the attempt. So the wait ends only for a payment made for this account, of that product,
+    -- since the sheet was asked for, that leaves a running subscription: from then on kwa_live keeps every other way to buy
+    -- closed. Anything older, refunded or over leaves the place held until it is given up or runs out.
+    if not stale and s.status in ('active','grace') then
+      delete from kwa_reservations v where v.user_id = target and v.product = e->>'product'
+        and exists(select 1 from jsonb_to_recordset(e->'transactions') x(token uuid, purchased_at timestamptz, revoked_at timestamptz)
+          where x.token = target and x.revoked_at is null and x.purchased_at >= v.started);
+    end if;
+    delete from kwa_forgotten f where f.fingerprint = print;
+    if not s.own_only and s.status in ('active','grace','retry') and kwa_overlap(target) then
+      insert into kwa_alerts(key, kind) values ('twice:' || s.id, 'paying_twice') on conflict (key) do nothing;
+    end if;
+  end if;
+  if answer = 'needs_support' then
+    insert into kwa_alerts(key, kind) values ('claim:' || left(print, 16), 'no_account') on conflict (key) do nothing;
+  end if;
+  if claimer is not null and answer is null and target is distinct from claimer then answer := 'other_account'; end if;
+  if answer is not null then return jsonb_build_object('outcome', answer); end if;
+  return jsonb_build_object('outcome', case when target is null then 'unclaimed' else 'recorded' end,
+    'access', case when ends > t then 'open' else 'ended' end, 'until', ends);
+end $$;
+
+-- As in kwa_r106_fixes.sql, and new trouble with a purchase whose case was closed opens it again.
+create or replace function kwa_note_unresolved(original text, environment text) returns void
+language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  insert into kwa_unresolved(original_transaction_id, environment) values (original, environment) on conflict (original_transaction_id) do nothing;
+  if not found then return; end if;
+  insert into kwa_alerts(key, kind) values ('stuck:' || left(kwa_fingerprint(original), 16), 'not_recorded')
+    on conflict (key) do update set closed_at = null, told_at = null where kwa_alerts.closed_at is not null;
+end $$;
+
+-- An email that was accepted can still bounce, so being told never closes a case: every open one is listed once on each day (UTC, as in
+-- the email's idempotency key) until somebody closes it.
+create or replace function kwa_alerts_due() returns table(key text, kind text, created_at timestamptz)
+language sql stable security definer set search_path = public, pg_temp as $$
+  select a.key, a.kind, a.created_at from kwa_alerts a where a.closed_at is null
+    and (a.told_at is null or (a.told_at at time zone 'utc')::date < (clock_timestamp() at time zone 'utc')::date)
+    order by a.created_at, a.key limit 50
+$$;
+create or replace function kwa_alerts_told(keys text[]) returns void
+language sql security definer set search_path = public, pg_temp as $$
+  update kwa_alerts set told_at = clock_timestamp() where key = any(keys) and closed_at is null
+$$;
+-- For support, by hand in Supabase, once the family has been dealt with. False: no open case has that key.
+create function kwa_close_alert(alert text) returns boolean
+language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  update kwa_alerts set closed_at = clock_timestamp() where key = alert and closed_at is null;
+  return found;
+end $$;
+-- As in kwa_r106_fixes.sql, but a case goes 24 months after it was closed, and an open one never goes.
+create or replace function kwa_tidy(at timestamptz) returns void
+language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  if at is null or at > now() then raise exception 'cutoff_not_allowed'; end if;
+  delete from kwa_reservations where until < at;
+  delete from kwa_notifications where seen_at < at - interval '200 days';
+  delete from kwa_forgotten where last_seen < at - interval '24 months';
+  delete from kwa_alerts where closed_at < at - interval '24 months';
+  delete from kwa_unresolved where noted_at < at - interval '24 months';
+  delete from kwa_subscriptions s where s.user_id is null and s.status in ('expired','revoked')
+    and s.signed_at < at - interval '24 months';
+end $$;
+
+revoke all on function kwa_start(uuid, text, boolean, uuid, boolean), kwa_wait(uuid, text, uuid), kwa_waiting(uuid), kwa_apply(jsonb),
+  kwa_note_unresolved(text, text), kwa_alerts_due(), kwa_alerts_told(text[]), kwa_close_alert(text), kwa_tidy(timestamptz)
+  from public, anon, authenticated;
+grant execute on function kwa_start(uuid, text, boolean, uuid, boolean), kwa_wait(uuid, text, uuid), kwa_waiting(uuid), kwa_apply(jsonb),
+  kwa_note_unresolved(text, text), kwa_alerts_due(), kwa_alerts_told(text[]), kwa_close_alert(text), kwa_tidy(timestamptz) to service_role;
+
+commit;

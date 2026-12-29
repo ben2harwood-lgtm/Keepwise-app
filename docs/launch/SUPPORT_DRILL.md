@@ -150,6 +150,10 @@ delete their account themselves at [`/account`](../../app/account/page.tsx). Don
 **1. Answer without saying anything about an account**
 
 1. Give the request a case number, such as D-12. Write down the day and time it arrived. The month in step 3 is already running. Don't look the address up.
+   **Then, the same day, keep the clean-up away from the account.** Otherwise the timer may delete it and email its inbox while the case is open. Run the
+   [deletion script](../../scripts/delete-account.mjs) as in step 4, line 1, type hold, then the case number, the address and a day to look at it again, a month away at most. It
+   doesn't say whether there is an account. Write the day in the private record. The hold stays until the case is closed. From its day we get a reminder every day: then move the day (hold, the same
+   case number, and Enter for the address), or close the case. Do the same for any other case where the account's inbox may not be safe.
 2. **Never write to the inbox of the address they want deleted**, even if the request came from it and nothing looks wrong. Don't reply, and don't ask
    them to sign in, because signing in sends an email there. This holds until the check in step 2 has passed. After that, use only the way Ben wrote down.
 3. Before you write anywhere, read what they said about contact: who must not know, what not to use, and when. If they asked us not to write, don't.
@@ -208,6 +212,7 @@ delete their account themselves at [`/account`](../../app/account/page.tsx). Don
 6. If it says NOT CONFIRMED, wait a minute, run it again and type that reference, then the same address. Don't tell them it's done.
 7. If it says something was found since the approval, that hasn't been touched and may be someone else's. Tell Ben.
 8. If Ben changes his mind, or whenever you close a case without deleting, run the script and type withdraw, so no approval is left waiting.
+   It asks whether the case is closed. Answer yes only if the clean-up may now delete the account when it's due and email its address. That ends the hold. A deletion ends it too.
 9. Never delete the person in the Supabase dashboard. That skips every check and leaves their address in our own records.
 
 **5. Before you tell them**
@@ -229,6 +234,10 @@ Do only what Ben's approval covers, within the same deadline. Whatever it keeps,
 2. Don't end the membership and don't ask them to sign in. Both can send an email to the account's inbox. Tell Ben first, and agree with the account holder what is safe.
 3. Tell them what's holding it up and what happens next, only in the way Ben wrote down.
 4. A hold doesn't stop the clock. If it won't clear within the month, tell Ben, then use step 3 or step 7.
+5. A membership bought through Apple doesn't stop the script, and never holds up the deletion. The script shows it, whether it renews, and any Apple purchase
+   that may still be waiting for approval. Only the account holder can cancel with Apple. If it shows either, before you delete, tell them in the way Ben wrote down
+   that Apple goes on charging after the account has gone, that a purchase approved later opens nothing, and where to cancel
+   (the script gives Apple's page). Then it is their choice.
 
 **7. If we say no, or keep something**
 
@@ -261,4 +270,4 @@ anything about their family. Ben's approval names the address, so delete it once
 
 **Deputy** Show how we may write to them and why, that nothing went to the account's inbox, what proved who asked, the date the month ends and what's still waiting.
 
-**Expected outcome** Nothing is deleted without proof from outside the inbox and Ben's written approval of the exact list. The person gets a true answer within the month, someone who reads the account's inbox sees nothing from us, and a made-up request learns nothing about the account.
+**Expected outcome** The clean-up is kept away from the account from the first day. Nothing is deleted without proof from outside the inbox and Ben's written approval of the exact list. The person gets a true answer within the month, someone who reads the account's inbox sees nothing from us, and a made-up request learns nothing about the account.

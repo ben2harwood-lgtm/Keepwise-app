@@ -92,6 +92,14 @@ describe("B8 free and paid first-phone comparison", () => {
     }
   });
 
+  it.each([["2026-12-29T15:00:00Z", false], ["2027-03-15T12:00:00Z", true], ["2027-10-14T23:10:00Z", true], ["2027-10-15T12:00:00Z", false]])(
+    "says that paying later today can renew a day later only when it can (%s)", async (now, moves) => {
+      const signedOff = vi.spyOn(await import("../lib/trust/claims"), "claimSignedOff").mockReturnValue(true);
+      vi.useFakeTimers({ now: new Date(now), toFake: ["Date"] });
+      try { expect(renderToStaticMarkup(await PricingPage()).includes("If you pay later today, it can be the day after.")).toBe(moves); }
+      finally { vi.useRealTimers(); signedOff.mockRestore(); }
+    });
+
   it("shows totals and UK renewals with the household terms before choosing either interval", async () => {
     vi.stubEnv("PRICING_COMPARISON", "1");
     vi.stubEnv("PLUS_ON_SALE", "1");

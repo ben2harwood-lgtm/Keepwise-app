@@ -8,6 +8,7 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteHeader } from "../../components/SiteHeader";
+import { inStoreApp } from "../../lib/billing/offers";
 import { SiteFooter } from "../../components/SiteFooter";
 import { brand } from "../../lib/brand";
 import { KEEP_ANSWERS } from "../../lib/first-phone/keep-switch";
@@ -28,9 +29,10 @@ export const metadata: Metadata = { ...searchMetadata("/terms"), title: "Terms, 
 export default async function TermsPage() {
   const { accounts, membershipProposed, membership, identity, seller, email } = await noticeDetails();
   const running = accounts && await deletionRuns();
+  const storeApp = await inStoreApp();
   return (
     <>
-      <SiteHeader descriptor="Terms" />
+      <SiteHeader descriptor="Terms" storeApp={storeApp} />
       <main>
         <section className="section">
           <div className="container legal-content">
@@ -58,7 +60,7 @@ export default async function TermsPage() {
                 ? <p>{companyIntro(email)}</p>
                 : <p>{identity && `${brand.name} is provided by ${identity}.`}{email && ` Contact: ${email}.`}</p>}
             </section>}
-            {membership ? <MembershipTerms identity={identity} email={email} /> : <FreeTerms accounts={accounts} membershipProposed={membershipProposed} email={email} />}
+            {membership ? <MembershipTerms identity={identity} email={email} storeApp={storeApp} /> : <FreeTerms accounts={accounts} membershipProposed={membershipProposed} email={email} />}
           </div>
         </section>
       </main>
@@ -146,7 +148,7 @@ function DeviceTerms() {
   return <p>{KEEP_ANSWERS && "You can choose to keep your first-phone answers for later. "}Your answers, plan and progress are held in your browser on the device you used, not on our servers{syncLive() ? ", unless you choose to share your household plan with other adults in your household: then it is locked on your device and shared through our servers, as our privacy notice explains, and later changes to the household map are sent automatically while sharing is on" : ""}. {syncLive() ? "Otherwise they" : "They"} do not move to your other devices and we cannot recover them. Clearing this site’s data in your browser removes anything saved there. Close any open KeepWise tabs too, and delete any copies you downloaded. {!KEEP_ANSWERS && claimSignedOff("CLM-400-099") && "Reloading or closing this tab can clear your first-phone answers from the page. It won’t delete any file you downloaded or loaded. "}For your first-phone plan, choose “Download my answers” on its page. That file makes the plan again, but not your ticks. Print the plan if you want to keep a copy of it. Signing out here, or signing in with a different account, normally clears the plans and progress linked to your account in this browser. Answers saved before signing in may still be here.{KEEP_ANSWERS && " Answers you load from a file stay in this tab and do not replace the answers saved here. To save them instead, choose “Save these answers instead” on your plan. Check for any message before leaving."}</p>;
 }
 
-function MembershipTerms({ identity, email }: { identity: string; email: string | null }) {
+function MembershipTerms({ identity, email, storeApp }: { identity: string; email: string | null; storeApp: boolean }) {
   const contact = [email && `by email to ${email}`, identity && `by post to ${identity}`].filter(Boolean).join(" or ");
   return (
     <>
@@ -161,7 +163,7 @@ function MembershipTerms({ identity, email }: { identity: string; email: string 
       <section>
         <h2>4. Price and payment.</h2>
         <DirectOnly />
-        <p><span data-kw-buy>{planPrices()}</span> {legal.vatLine} If we ever change the renewal price, we will tell you before your next renewal, in time for you to cancel before you are charged.</p>
+        <p>{!storeApp && <><span data-kw-buy>{planPrices()}</span>{" "}</>}{legal.vatLine} If we ever change the renewal price, we will tell you before your next renewal, in time for you to cancel before you are charged.</p>
       </section>
       <section>
         <h2>5. How long it lasts and renewal.</h2>

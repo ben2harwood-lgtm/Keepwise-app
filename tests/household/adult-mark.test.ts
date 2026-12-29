@@ -8,7 +8,7 @@ const root = join(__dirname, "../..");
 /** These read the sign-in only to open or close something. Nothing on them says whose it is. */
 const NOTHING_PERSONAL = ["app/library/household/sharing/page.tsx"];
 /** No browser check on these yet: they save nothing here and are built fresh on each visit. */
-const NO_GATE = ["app/gift/page.tsx", "app/founding/page.tsx", "app/ask/page.tsx", "app/circle/page.tsx", "app/pricing/page.tsx"];
+const NO_GATE = ["app/ask/page.tsx", "app/circle/page.tsx", "app/pricing/page.tsx"];
 const pages = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
   e.isDirectory() ? pages(join(dir, e.name)) : e.name === "page.tsx" ? [join(dir, e.name)] : []);
 
