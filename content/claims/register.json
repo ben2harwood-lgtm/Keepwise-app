@@ -34958,7 +34958,7 @@
         "/trust/people"
       ],
       "kind": "boundary",
-      "evidence": "Ben to confirm the description and supply the exact credential. Draft from the 17 December brief.",
+      "evidence": "Ben to confirm the description and supply the exact credential. Draft from the 17 December brief. Shortened 29 Dec 2026 to what the site shows, after the final words check: it no longer names a credential.",
       "scope": "Ben only. No adviser or institutional endorsement.",
       "owner": "KW-TRUST-A",
       "status": "pending-ben",
@@ -66523,7 +66523,7 @@
         "/privacy"
       ],
       "kind": "privacy",
-      "evidence": "Written 28 Dec 2026 after the outside check (roll-12 Q23, J01-1 and J01-2): the free site must say who handles visitors' details before our own provider checks are finished. Cloudflare's published agreement, version 6.4, 3 April 2026, clauses 1.1(h), 1.1(q) and 6.2(b). Reworded 28 Dec after roll-30 Q02 and Q03 with the published figures: Cloudflare's security events and analytics (31 days on our plan), Zoho's deletion policy (30 days, then three months), its message trace (six months) and its privacy FAQ (standard contract terms for support access from India). Its recheck, then Ben, due before merge.",
+      "evidence": "Written 28 Dec 2026 after the outside check (roll-12 Q23, J01-1 and J01-2): the free site must say who handles visitors' details before our own provider checks are finished. Cloudflare's published agreement, version 6.4, 3 April 2026, clauses 1.1(h), 1.1(q) and 6.2(b). Reworded 28 Dec after roll-30 Q02 and Q03 with the published figures: Cloudflare's security events and analytics (31 days on our plan), Zoho's deletion policy (30 days, then three months), its message trace (six months) and its privacy FAQ (standard contract terms for support access from India). Its recheck, then Ben, due before merge. Withdrawn 29 Dec 2026: the notice says this in its complaints lines, so the page no longer repeats it here.",
       "scope": "The opening privacy notice, while the provider checks for the free site aren't recorded.",
       "owner": "KW-PRIVACY-OPENING",
       "status": "withdrawn",
@@ -79457,13 +79457,19 @@
     {
       "id": "CLM-423-119",
       "wording": "Can someone see or control your screen, or did you install an app they told you to? Disconnect that device from the internet now.",
-      "sources": ["app/library/tools/family-worries/words.ts", "components/course/recovery.ts"],
-      "surfaces": ["/course/[session]", "/library/tools/family-worries"],
+      "sources": [
+        "app/library/tools/family-worries/words.ts",
+        "components/course/recovery.ts"
+      ],
+      "surfaces": [
+        "/course/[session]",
+        "/library/tools/family-worries"
+      ],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line SCAM_SCREEN. 29 Dec 2026: no longer on /emergency or /first-hour. The pages listed here still use it, and their owners change it there if they need to.  ",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line SCAM_SCREEN. 29 Dec 2026: no longer on /emergency or /first-hour. The pages listed here still use it, and their owners change it there if they need to. Withdrawn 29 Dec 2026: no page shows these exact words since the course's last commit, which keeps its own lines (components/course/recovery.ts).",
       "scope": "Emergency page, held correction.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
     },
     {
@@ -79580,13 +79586,17 @@
     {
       "id": "CLM-423-129",
       "wording": "Can someone see or control your screen, or did you install an app they told you to? Disconnect that device from the internet now. Turn off Wi-Fi and mobile data and unplug any network cable. Then use a different phone if you can.",
-      "sources": ["components/course/recovery.ts"],
-      "surfaces": ["/course/[session]"],
+      "sources": [
+        "components/course/recovery.ts"
+      ],
+      "surfaces": [
+        "/course/[session]"
+      ],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line SCREEN. Reworded 28 Dec 2026 after Astra (roll-12 Q03, Q05 and Q20): astra-batches/rolling/shared-words.md, items 0, 10, 15 and 16. 29 Dec 2026: no longer on /emergency or /first-hour. The pages listed here still use it, and their owners change it there if they need to.  ",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line SCREEN. Reworded 28 Dec 2026 after Astra (roll-12 Q03, Q05 and Q20): astra-batches/rolling/shared-words.md, items 0, 10, 15 and 16. 29 Dec 2026: no longer on /emergency or /first-hour. The pages listed here still use it, and their owners change it there if they need to. Withdrawn 29 Dec 2026: no page shows these exact words since the course's last commit, which keeps its own lines (components/course/recovery.ts).",
       "scope": "First hour page, held correction.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
     },
     {

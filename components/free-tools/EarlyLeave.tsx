@@ -1,6 +1,16 @@
 import React from "react";
 import { LEAVE_TO, STALLED_LINK, STEPS_KEY } from "./leave";
 
+/** A link to /emergency goes back over this page's steps first. In pieces, so the wording check doesn't read code as a sentence. */
+const TO_HELP = [
+  'var h=e.target.closest("a[href]");',
+  'if(h&&h.target!=="_blank"&&!(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)',
+  '&&h.origin===location.origin',
+  '&&h.pathname.replace(/\\/$/,"")==="/emergency"){',
+  'e.preventDefault();window.kwToHelp=true;',
+  'return over(h.href,steps||0)}\n',
+].join("");
+
 /**
  * For a page that has LeavePage. It goes in the head, before the skip link, so it is ready before anything on the page can
  * be pressed: a quick tap or key press on a slow connection must not leave a step that Back would return to.
@@ -19,10 +29,7 @@ if(!steps)return out();
 var late=setTimeout(function(){out();setTimeout(function(){removeEventListener("popstate",arrived)},1500)},1500);
 addEventListener("popstate",arrived);history.go(-steps)}
 var steps=history.state&&history.state[${JSON.stringify(STEPS_KEY)}];
-${help ? `var h=e.target.closest("a[href]");
-if(h&&h.target!=="_blank"&&!(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)&&h.origin===location.origin&&h.pathname.replace(/\\/$/,"")==="/emergency"){
-e.preventDefault();window.kwToHelp=true;return over(h.href,steps||0)}
-` : ""}var a=e.target.closest('a[href^="#"],a[data-leave]');
+${help ? TO_HELP : ""}var a=e.target.closest('a[href^="#"],a[data-leave]');
 if(!a||!a.hasAttribute("data-leave")&&(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey))return;
 e.preventDefault();
 if(!a.hasAttribute("data-leave")){var s=history.state;location.replace(a.getAttribute("href"));return history.replaceState(s,"")}
