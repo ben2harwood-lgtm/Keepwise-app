@@ -21,7 +21,7 @@
     button.setAttribute("aria-label", status ? "Household lock settings" : "App lock unavailable");
     choice.disabled = changing || !status?.available;
     choice.checked = status?.enabled === true;
-    note.textContent = status?.available ? "" : "Set up a screen lock on your device to use this feature.";
+    note.textContent = status?.available ? "" : "Set up a passcode or screen lock on your device to use this feature.";
     card.hidden = !status?.available;
     document.getElementById("family-label").textContent = card.hidden ? "" : "Your family code word card";
   }

@@ -121,7 +121,7 @@ Each item below names who does it. Nothing here is claimed as done until its evi
 ## Reviewer sign-in (store review accounts, Q06 J01-16)
 
 Reviewers cannot read an inbox, and Apple and Google want demo accounts that work at all times, including (for Apple)
-one whose subscription has ended. So up to three synthetic adult accounts sign in with fixed codes
+one whose subscription has ended. So up to four synthetic adult accounts sign in with fixed codes
 (`lib/auth/reviewer.ts`), each holding one fixed state:
 
 | Account | State | Who uses it | Settings (Worker secrets) |
@@ -129,8 +129,9 @@ one whose subscription has ended. So up to three synthetic adult accounts sign i
 | never had | No membership, ever | Apple (can try a purchase in Apple's test shop) | `REVIEWER_NONE_EMAIL`, `REVIEWER_NONE_CODE` |
 | expired | An Apple membership that has ended | Apple (can try a purchase in Apple's test shop) | `REVIEWER_EXPIRED_EMAIL`, `REVIEWER_EXPIRED_CODE` |
 | active | A membership that is running | Google Play, and Apple if it asks for one | `REVIEWER_ACTIVE_EMAIL`, `REVIEWER_ACTIVE_CODE` |
+| deletion | Never had a membership; the account reviewers delete | Both stores, for the deletion test | `REVIEWER_DELETION_EMAIL`, `REVIEWER_DELETION_CODE` |
 
-A fourth account, a second adult in a shared household, is left out while household sharing is held.
+A fifth account, a second adult in a shared household, is left out while household sharing is held.
 
 - **Addresses and codes:** each address is `review-` and eight or more random letters and digits, on keepwise.uk, different for
   each account. Anything else is refused. Don't make them guessable: anyone who knows one can keep it locked with wrong codes.
@@ -145,7 +146,7 @@ A fourth account, a second adult in a shared household, is left out while househ
 - **Guesses:** five wrong codes lock that account (and only that one) for six hours
   (`supabase/migrations/kws_reviewer_lock_per_account.sql`). Locked, wrong and unknown look the same from outside.
 - **Setting the states:** run `node scripts/reviewer-accounts.mjs` in Ben's terminal with `SUPABASE_URL`,
-  `SUPABASE_SERVICE_ROLE_KEY` and the three `REVIEWER_*_EMAIL` settings in that shell. Without `--write` it only says
+  `SUPABASE_SERVICE_ROLE_KEY` and the four `REVIEWER_*_EMAIL` settings in that shell. Without `--write` it only says
   what it would do. With `--write` it makes each account, and for "expired" and "active" writes a made-up Apple
   record marked Sandbox, for that account alone, numbered `kwreview-…` (never a real purchase; the daily Apple check
   skips it). It refuses any other address. Run it again before each review, and after a reviewer deletes an account
@@ -156,7 +157,7 @@ A fourth account, a second adult in a shared household, is left out while househ
   "expired" accounts can open the purchase screen and start a purchase in Apple's test shop. "active" never can.
 - No email is sent to these addresses while the switch is on.
 
-A fourth account, "deletion" (`REVIEWER_DELETION_EMAIL`, `REVIEWER_DELETION_CODE`), never has a membership. It is the one
+The fourth account, "deletion", never has a membership. It is the one
 reviewers delete to try account deletion (roll-92 Q03 J01-2), so "never had", "expired" and "active" keep their states for
 every review. Signing in again recreates it as it should be, with nothing to restore. It can't start a test purchase.
 

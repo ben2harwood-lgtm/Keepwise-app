@@ -67,7 +67,7 @@ then the App Store copy leaves the HOME SCREEN WIDGETS section out (it is marked
 ### App Store (iPhone and iPad)
 
 - **Subtitle (30 max):** Family safety for the AI age
-- **Copyright:** 2026 Frm Systems Ltd
+- **Copyright:** 2026 FRM SYSTEMS LTD
 - **Promotional text (170 max):** A code word card, check-in reminders, step-by-step guides and a family course in one calm place. Member lessons need a paid membership.
 - **Keywords (100 max):** family,parents,scam,deepfake,code word,online,guides,course,phone,fraud,grandparent,check-in
 - **Description:**
@@ -84,7 +84,7 @@ then the App Store copy leaves the HOME SCREEN WIDGETS section out (it is marked
 > Step-by-step guides for phones, apps, games and AI, and a family course to work through together. Some guides are free. The full guide library and member course lessons need a paid membership.
 >
 > YOUR HOUSEHOLD PLAN
-> Sign in to see your family's plan and check-ins. With the lock on, a plan you've opened on this device can be read without a connection: for up to seven days if you stay signed in on it, or for an hour if you don't.
+> Sign in to see your family's plan and check-ins. With the lock on, a plan you've opened on this device can be read without a connection: for up to seven days if you chose to stay signed in on this device, or for an hour after signing in if you didn't.
 >
 > QUIET CHECK-IN REMINDERS
 > Choose a reminder for a ten-minute family check-in every month or every three months. It's set on this device.

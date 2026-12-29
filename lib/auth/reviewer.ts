@@ -8,7 +8,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
  *  - none:    never had a membership (REVIEWER_NONE_EMAIL, REVIEWER_NONE_CODE);
  *  - expired: an Apple membership that has ended (REVIEWER_EXPIRED_EMAIL, REVIEWER_EXPIRED_CODE);
  *  - active:  a membership that is running; the Google Play reviewer uses this one (REVIEWER_ACTIVE_EMAIL, REVIEWER_ACTIVE_CODE).
- * A fourth account, a second adult in a shared household, waits until household sharing is released.
+ *  - deletion: never had a membership; the one reviewers delete to try account deletion (REVIEWER_DELETION_EMAIL, REVIEWER_DELETION_CODE).
+ * A fifth account, a second adult in a shared household, waits until household sharing is released.
  *
  * It is deliberately narrow:
  *  - sign-in is off unless REVIEWER_SIGN_IN is exactly "1" (a separate switch, off by default; turning it on is Ben's call).

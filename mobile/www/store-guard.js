@@ -128,13 +128,15 @@
     ensureStyle();
     for (var i = 0; i < mutations.length; i++) {
       var m = mutations[i];
+      var cardChanged = m.attributeName === "class" && CARD.test(m.oldValue || "") !==
+        CARD.test((m.target.getAttribute && m.target.getAttribute("class")) || (typeof m.target.className === "string" ? m.target.className : ""));
+      // Class changes are watched only for the price-card class: any other is skipped at once.
+      if (m.attributeName === "class" && !cardChanged) continue;
       var element = m.type === "characterData" || m.attributeName === "data-kw-buy" ? m.target.parentElement : m.target;
       checkPrice(element);
       // Marking (or unmarking) something commercial changes what inside it may be hidden (roll-92 Q02 J01-4: every
       // marker in COMMERCIAL, and the price-card class only when it comes or goes).
-      if (MARKERS.indexOf(m.attributeName) >= 0 ||
-          (m.attributeName === "class" && CARD.test(m.oldValue || "") !==
-            CARD.test(typeof m.target.className === "string" ? m.target.className : ""))) scan(m.target);
+      if (MARKERS.indexOf(m.attributeName) >= 0 || cardChanged) scan(m.target);
       while (element && INLINE.test(element.tagName)) {
         element = element.parentElement;
         checkPrice(element);
