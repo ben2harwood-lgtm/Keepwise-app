@@ -523,8 +523,9 @@ dates below replace the older plan (Android and web late January, iPhone early F
 - **Google Play:** managed publishing can't be used for an app's first publication, so an approved first
   production release can go live as soon as Google approves it. So (roll-92 Q03 J01-7):
   keep Android in closed or internal testing until the public opening (roll-106 Q09 J01-2). Send the production
-  release for review only on or after the opening day, unless Google then offers a publishing control that has been
-  checked to hold an approved first release back. Android may therefore appear some days after the opening, while
+  release for review only after the App Store listing is visible and Ben has opened the public website, unless
+  Google then offers a publishing control that has been checked to hold an approved first release back (roll-113
+  Q04 J01-1). Android may therefore appear some days after the opening, while
   Google reviews it; it never appears before.
 - **Website:** the holding page (section 2b) stays until Ben opens it, after the App Store shows the app.
 - So no exact simultaneous minute can be promised. The services stay fully working for reviewers throughout.
