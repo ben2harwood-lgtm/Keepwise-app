@@ -1,12 +1,14 @@
 /**
  * The iPhone app's side of Apple purchases (A7 client, roll-46 J01-5, J01-7, J01-10), against membership's contract:
- *  - POST /api/billing/apple/start {productId, attempt, appTransaction?} before Apple's sheet: 200 {accountToken, account} gives the
+ *  - POST /api/billing/apple/start {productId, attempt, account, appTransaction?} before Apple's sheet: 200 {accountToken, account} gives the
  *    appAccountToken, 409 {reason} means no sheet, 401 means sign in. {attempt, cancelled: true} after
- *    the sheet was closed without buying gives the household's place back.
+ *    the sheet was closed without buying gives the household's place back. {productId, attempt, account, waiting: true} says Apple is waiting
+ *    for somebody's approval, so the place is held longer.
  *  - POST /api/billing/apple/transaction {signedTransaction, restore}: 200 {recorded: true, access, until, account}
- *    means finish it, 409 {recorded: false, reason} means keep it and say so, 401 means sign in, 5xx means keep it,
- *    say confirmation is outstanding and retry later.
- * The app finishes a StoreKit transaction only on 200 {recorded: true} with a well-formed account. The server records a
+ *    means finish it, 409 {recorded: false, reason: "over"} means finish it and carry on (it has ended, and its account has
+ *    gone), any other 409 means keep it and say so, 401 means sign in, 5xx means keep it, say confirmation is outstanding
+ *    and retry later.
+ * The app finishes a StoreKit transaction only on 200 {recorded: true} with a well-formed account, or on "over". The server records a
  * purchase only for the account the request is signed in as, and compares Apple's token itself. Only the purchase
  * screen, which knows who is signed in, also compares the account with its own. Nothing is kept in the browser's
  * storage, so a sign-out and sign-in never leave an old account behind. Nothing here ever offers another purchase.
@@ -125,11 +127,11 @@ export async function appRecord(store: AppleStore | null | undefined): Promise<s
 
 /**
  * Asked before Apple's sheet. Only a 200 with a UUID token and a well-formed hash opens it. For Apple's
- * reviewer the caller gives the plugin, and the app's signed record goes too. For everyone else the request is {productId, attempt}.
+ * reviewer the caller gives the plugin, and the app's signed record goes too. For everyone else the request is {productId, attempt, account}, where account is the mark of the adult the screen is for.
  */
-export async function startPurchase(productId: string, attempt: string, store: AppleStore | null = null): Promise<Start> {
+export async function startPurchase(productId: string, attempt: string, mark: string | null, store: AppleStore | null = null): Promise<Start> {
   const appTransaction = await appRecord(store);
-  const reply = await post(APPLE_START_PATH, { productId, attempt, ...(appTransaction === undefined ? {} : { appTransaction }) });
+  const reply = await post(APPLE_START_PATH, { productId, attempt, account: mark, ...(appTransaction === undefined ? {} : { appTransaction }) });
   if (!reply) return { kind: "failed" };
   if (reply.status === 401) return { kind: "sign-in" };
   if (reply.status === 409) return { kind: "refused", reason: typeof reply.answer.reason === "string" ? reply.answer.reason : "" };
@@ -156,17 +158,30 @@ export async function releasePurchase(attempt: string): Promise<boolean> {
   return reply?.status === 200 && reply.answer.released === true;
 }
 
+/** The first tries after the approval was asked for. The server's shorter hold lasts 30 minutes, so these are well inside it. */
+const WAITING_TRIES_MS = [0, 2_000, 10_000, 60_000, 300_000];
+/** Roll-113 H04 J01-1: Apple waits for somebody's approval, which can take a day. Until then nobody at home can buy another way. */
+export async function waitingPurchase(productId: string, attempt: string, mark: string | null): Promise<boolean> {
+  for (const wait of WAITING_TRIES_MS) {
+    if (wait) await new Promise(resolve => setTimeout(resolve, wait));
+    const reply = await post(APPLE_START_PATH, { productId, attempt, account: mark, waiting: true });
+    if (reply && reply.status < 500) return reply.status === 200 && reply.answer.held === true;
+  }
+  return false;
+}
+
 /**
  * What one send of a transaction came to:
  *  - recorded: 200 {recorded: true} with a well-formed account (and, where the caller knows who is signed in, that
  *    account), so the app may finish it;
+ *  - over: 409 {reason: "over"}: it has ended and its account has gone, so the app may finish it. It opens nothing;
  *  - kept: 409 {recorded: false, reason} (other_account, needs_support), or recorded for another account than the
  *    purchase screen's, or for an account it can't read: keep it;
  *  - unconfirmed: recorded, but the answer names no well-formed account: keep it, finish nothing;
  *  - sign-in: 401, or the server asks to sign in again: keep it and send the person to sign in;
  *  - retry: 5xx, a 404 while the server has no Apple keys, offline: keep it and try again later.
  */
-export type Sent = { kind: "recorded" } | { kind: "kept"; reason: string } | { kind: "unconfirmed" } | { kind: "sign-in" } |
+export type Sent = { kind: "recorded" } | { kind: "over" } | { kind: "kept"; reason: string } | { kind: "unconfirmed" } | { kind: "sign-in" } |
   { kind: "retry" };
 
 /** expected: the signed-in account's hash, when the caller knows it (the purchase screen). Null: the server's word. */
@@ -175,7 +190,7 @@ export async function sendTransaction(signedTransaction: string, restore = false
   if (!reply) return { kind: "retry" };
   const reason = typeof reply.answer.reason === "string" ? reply.answer.reason : "";
   if (reply.status === 401 || (reply.status === 409 && reason === "sign_in_again")) return { kind: "sign-in" };
-  if (reply.status === 409) return { kind: "kept", reason };
+  if (reply.status === 409) return reason === "over" ? { kind: "over" } : { kind: "kept", reason };
   if (reply.status === 200 && reply.answer.recorded === true) {
     const answered = reply.answer.account;
     // Malformed: the purchase screen can't tell it is about this account, so it keeps it as someone else's.
@@ -208,7 +223,7 @@ export function keepDeliveries(stopped: (() => boolean) | null): void {
 
 /**
  * Delivers a transaction: retries with backoff while the answer is "retry" and someone still wants it, and finishes it in
- * StoreKit only once recorded. One delivery per transaction (by transactionId) at a time, whoever asks: the purchase
+ * StoreKit only once recorded, or over. One delivery per transaction (by transactionId) at a time, whoever asks: the purchase
  * screen and AppleTransactionSync never both send it. A later caller's restore and account join the running delivery
  * and go with its next send; a restore pressed during a wait sends it at once. The purchase screen closing stops only
  * its own interest: the every-page sync's keeps the delivery going.
@@ -234,7 +249,7 @@ export function deliverTransaction(store: AppleStore, signedTransaction: string,
     for (let wait = RETRY_FIRST_MS; ; wait = Math.min(wait * 2, RETRY_MAX_MS)) {
       const restoring = delivery.restore;
       const sent = await sendTransaction(signedTransaction, restoring, delivery.expected);
-      if (sent.kind === "recorded") {
+      if (sent.kind === "recorded" || sent.kind === "over") {
         try { await store.finish({ signedTransaction }); } catch { /* Left unfinished: redelivered and recorded again. */ }
         return sent;
       }

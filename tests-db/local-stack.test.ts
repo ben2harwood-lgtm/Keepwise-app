@@ -29,8 +29,8 @@ import { startStack } from "../scripts/local-stack/stack.mjs";
 import { KEYS, SQL_FILES } from "../scripts/local-stack/config.mjs";
 import { eventDigest, madeUpEvent, madeUpSessionId, MADE_UP_PRICE_ID } from "../scripts/local-stack/made-up-event.mjs";
 import { plans } from "../lib/pricing";
-import { giftDeadlines, unusedGift } from "../lib/billing/gift";
-import { startOfUkDay, ukDate } from "../lib/billing/uk-days.mjs";
+import { giftConfirmationSaved, giftDeadlines, unusedGift } from "../lib/billing/gift";
+import { addDays, startOfUkDay, ukDate } from "../lib/billing/uk-days.mjs";
 import { runNotices } from "../lib/notices/job";
 import type { EmailMessage, EmailSender } from "../lib/notices/provider";
 import { cancelDeadlines } from "../lib/billing/subscription";
@@ -86,6 +86,8 @@ const newEmail = () => `adult-${++counter}@example.test`;
 
 /** Ask for a sign-in link through the app's own route, then read it from the outbox. */
 async function askForLink(email: string, next = "/library") {
+  // These tests ask again at once. The wait between two emails to one address has its own tests (signin-counts.test.ts).
+  await stack.sql("delete from kwl_signin_counts where key like 'email-wait:%'");
   const response = await requestLink(new NextRequest(`${APP}/auth/request`, {
     method: "POST", headers: { origin: APP, "content-type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({ email, adult: "yes", next }).toString(),
@@ -1303,7 +1305,11 @@ describe("prepaid gift memberships", () => {
     const arrived = (at = new Date(), owner = details.buyer) => db.rpc("kws_gift_confirmation_saved", { ...details, buyer: owner, day: ukDate(at) });
     const save = async (at: Date, receipt?: string, owner?: string) => {
       const copy = await download(at, receipt, owner);
-      if (!copy.error) expect((await arrived(at, owner)).error).toBeNull();
+      if (!copy.error) {
+        expect((await arrived(at, owner)).error).toBeNull();
+        // As if they had said so the same day, however long ago that was.
+        await stack.sql("update kws_gifts set refund_until=$2 where intent_id=$1 and confirmed_at=$3 and redeemed_at is null", [intent, giftDeadlines(paid, at).promised, at]);
+      }
       return copy;
     };
     return { buyerSession, details, digest, version, issue, redeem, terms, paid, download, arrived, save };
@@ -1407,9 +1413,10 @@ describe("prepaid gift memberships", () => {
     expect((await arrived(again)).data).toBe(true);
     const saved = await row();
     expect(saved).toMatchObject({ confirmed_at: again, confirmation: "Second file" });
-    expect(new Date(saved.refund_until)).toEqual(giftDeadlines(paid, again).promised);
+    // Said two days later, so the file counts as the next day's: it may have finished arriving after midnight (roll-113 Q01 J01-2).
+    expect(new Date(saved.refund_until).getTime()).toBeGreaterThanOrEqual(Math.max(giftDeadlines(paid, again).promised.getTime(), startOfUkDay(addDays(ukDate(again), 16)).getTime()));
     expect(await due()).toBe(0);
-    const may = await stack.sql("select has_function_privilege('anon','kws_gift_confirmation_saved(uuid,uuid,text,date)','execute') a, has_function_privilege('authenticated','kws_gift_confirmation_downloaded(uuid,uuid,text,timestamptz,timestamptz,text)','execute') b");
+    const may = await stack.sql("select has_function_privilege('anon','kws_gift_confirmation_saved(uuid,uuid,text,date,timestamptz,text)','execute') a, has_function_privilege('authenticated','kws_gift_confirmation_downloaded(uuid,uuid,text,timestamptz,timestamptz,text)','execute') b");
     expect(may.rows[0]).toEqual({ a: false, b: false });
   });
 
@@ -1501,7 +1508,7 @@ describe("prepaid gift memberships", () => {
     expect(row.copy_days).toEqual([ukDate(monday), ukDate(tuesday)]);
     expect((await arrived(monday)).data).toBe(true);
     const saved = (await stack.sql("select confirmation, refund_until from kws_gifts where intent_id=$1", [details.intent])).rows[0];
-    expect(saved).toEqual({ confirmation: "Monday file", refund_until: giftDeadlines(paid, monday).promised });
+    expect(saved).toEqual({ confirmation: "Monday file", refund_until: new Date(Math.max(giftDeadlines(paid, monday).promised.getTime(), startOfUkDay(addDays(ukDate(monday), 16)).getTime())) });
     expect((await stack.sql("select 1 from kws_gift_copies where intent_id=$1", [details.intent])).rowCount).toBe(0);
   });
 
@@ -1521,7 +1528,29 @@ describe("prepaid gift memberships", () => {
     expect(row.copy_days).toEqual([ukDate(at(12)), ukDate(at(36))]);
     expect((await arrived(at(12))).data).toBe(true);
     const saved = (await stack.sql("select confirmation, refund_until from kws_gifts where intent_id=$1", [details.intent])).rows[0];
-    expect(saved).toEqual({ confirmation: "Noon file", refund_until: first });
+    expect(saved).toEqual({ confirmation: "Noon file", refund_until: new Date(Math.max(first.getTime(), startOfUkDay(addDays(ukDate(at(12)), 16)).getTime())) });
+  });
+
+  it("moves a gift's dates later, never earlier, when the buyer says on a later day that the file arrived (roll-113 Q01 J01-2)", async () => {
+    const row = async (id: string) => (await stack.sql("select confirmation, refund_until from kws_gifts where intent_id=$1", [id])).rows[0];
+    const { details, download, paid } = await giftPayment(30);
+    const yesterday = new Date(startOfUkDay(ukDate(new Date())).getTime() - 12 * 3_600_000);
+    expect((await download(yesterday, "The file")).error).toBeNull();
+    // Through the app: the next day's dates, whatever weekend or bank holiday they fall on.
+    expect(await giftConfirmationSaved(db, details.buyer, details.intent, "test", ukDate(yesterday))).toBe(true);
+    const next = giftDeadlines(paid, new Date(yesterday.getTime() + 86_400_000)).promised;
+    expect(await row(details.intent)).toEqual({ confirmation: "The file", refund_until: next });
+    expect(next.getTime()).toBeGreaterThanOrEqual(giftDeadlines(paid, yesterday).promised.getTime());
+    // An earlier date asked for moves nothing back, and the kept copy says so only when the dates moved.
+    const say = (gift: Awaited<ReturnType<typeof giftPayment>>, day: Date, late_release: string) => db.rpc("kws_gift_confirmation_saved",
+      { ...gift.details, day: ukDate(day), late_release, late_note: "Your dates moved." });
+    const [moved, same] = [await giftPayment(30), await giftPayment(30)];
+    for (const gift of [moved, same]) expect((await gift.download(gift === moved ? yesterday : new Date(), "The file")).error).toBeNull();
+    expect((await say(moved, yesterday, new Date(Date.now() + 40 * 86_400_000).toISOString())).data).toBe(true);
+    expect((await row(moved.details.intent)).confirmation).toBe("The file\n\nYour dates moved.");
+    const today = giftDeadlines(same.paid, new Date()).promised;
+    expect((await say(same, new Date(), new Date(Date.now() + 40 * 86_400_000).toISOString())).data).toBe(true);
+    expect(await row(same.details.intent)).toEqual({ confirmation: "The file", refund_until: today });
   });
 
   it("never unlocks a gift sooner than 14 days after its file, however old the purchase", async () => {

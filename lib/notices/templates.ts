@@ -152,14 +152,15 @@ function noticeDeadlines(f: ConfirmationFacts | CoolingOffFacts) {
 /**
  * When the legal period began and when it ends. Only a person's finding (infoDutyMet) lets it say the law has extended the
  * period. A late notice alone may or may not have. The notice must still give the date the period ends (DMCC Act 2024
- * s266(2)(c)), so then it gives the normal day and the latest day the law could give, and says that we go by the later one.
+ * s266(2)(c)), so then it gives the normal day, says that a late notice extends the period and to which day, the latest the law
+ * could give, and says that we go by it.
  */
 function legalPeriod(began: string, f: NoticeTiming, d: ReturnType<typeof noticeDeadlines>): string {
   const end = `at the end of ${d.lawDay} (UK time).`;
   if (!d.extended) return `${began} and ${d.lawExpired ? "ended" : "ends"} ${end}`;
   if (f.infoDutyMet === false) return `${began}. Your legal cancellation period has been extended. It ${d.lawExpired ? "ended" : "now ends"} ${end}`;
-  return d.lawExpired ? `${began}. It normally ends at the end of ${d.normalDay} (UK time). This notice may have been late, so we treated your legal cancellation period as ending later, ${end}`
-    : `${began}. It normally ends at the end of ${d.normalDay} (UK time). This notice may be late, so we are treating your legal cancellation period as ending later, ${end}`;
+  return d.lawExpired ? `${began}. It normally ends at the end of ${d.normalDay} (UK time). This notice may have been late. If it was, your legal cancellation period was extended and ended at the end of ${d.lawDay} (UK time). We went by that later date.`
+    : `${began}. It normally ends at the end of ${d.normalDay} (UK time). This notice may be late. If it is, your legal cancellation period has been extended and now ends at the end of ${d.lawDay} (UK time). We are going by that later date.`;
 }
 
 /** What to do when the page doesn't offer the right button, for a renewal known by its date. */
@@ -419,9 +420,9 @@ export function paymentFailed(f: { origin: string; plan: Plan; renewedAt: Date; 
   return render("KeepWise: your renewal payment has not gone through", "Your renewal payment has not gone through", [
     { p: `Your ${plans[f.plan].name} membership renewed on ${ukDay(f.renewedAt)}. We have not been able to take the ${gbpPence(f.pence)} payment.` },
     { p: 'Check your account before paying again. If it still shows this payment as failed and you want to keep your membership, choose "Pay with another card" there. Your membership can stop if this payment isn’t made.', strong: true },
+    { p: 'If your account still shows this payment as failed and you do not want to keep your membership, choose "End now" there instead. Your membership ends straight away and you no longer owe this payment.' },
     { p: "If your account shows that this renewal has now been paid, do not pay again. You don’t need to do anything to keep your membership. To cancel it, choose “Refund this payment” beside this renewal before the deadline shown in your account." },
     { link: `${f.origin}/account`, label: "Open your account" },
-    { p: 'If you do not want to keep it, choose "End now" on the same page. Your membership ends straight away and you no longer owe this payment.' },
     { p: missingButton(ukDay(f.renewedAt)) },
   ], footer("We send this email because we could not take a payment for your membership."));
 }

@@ -1,5 +1,5 @@
 -- KW-RECHECK (dark): the yearly re-check reminder, an opt-in email like the quarterly check-in. Design: docs/YEARLY-RECHECK.md.
--- Apply after kwn_r80_emails.sql. Deliberately NOT in the hosted install list (docs/launch/HOSTED_SETUP_NOTES.md section 1):
+-- Apply after kwn_r113_notices.sql. Deliberately NOT in the hosted install list (docs/launch/HOSTED_SETUP_NOTES.md section 1):
 -- the local stack applies it only while KEEPWISE_YEARLY_RECHECK=1, as Circle phase 1 does with kw_circle.sql.
 -- No new personal data: one opt-in time per adult. No household content and no email address is stored; the job reads
 -- users.email at send time. Everything cascades when kwe_erase_account deletes the users row.
@@ -64,7 +64,7 @@ language sql stable set search_path = public, pg_temp as $$
   order by c.user_id;
 $$;
 
--- As in kwn_r80_emails.sql, with the yearly re-check. The only change is its branch. It is an optional email there already.
+-- As in kwn_r113_notices.sql, with the yearly re-check. The only change is its branch. It is an optional email there already.
 create or replace function kwn_still_wanted(adult uuid, what text, send_key text, at timestamptz) returns boolean
 language plpgsql set search_path = public, pg_temp as $$
 begin
@@ -76,6 +76,8 @@ begin
         and (what <> 'recheck' or send_key like adult::text || ':' || to_char(c.recheck_since at time zone 'Europe/London', 'YYYYMMDD') || ':%')
       for share of c;
     return found;
+  elsif what in ('renewal_early', 'renewal_late', 'renewal_monthly', 'cooling_off') then
+    return kwn_renewal_wanted(adult, what, send_key, at);
   elsif what = 'payment_failed' then
     return exists (select 1 from kwn_due_payment_failed(at) d where d.user_id = adult and d.key = send_key);
   elsif what = 'gift_confirmation' then

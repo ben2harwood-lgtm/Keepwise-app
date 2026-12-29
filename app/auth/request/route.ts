@@ -1,6 +1,8 @@
-import { NextResponse } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 import { getAuthClient } from "../../../lib/auth/session";
-import { isReviewerEmail } from "../../../lib/auth/reviewer";
+import { getDb } from "../../../lib/db";
+import { giveBack, maySendEmail } from "../../../lib/auth/attempts";
+import { isReviewerEmail, reviewerSignInOver } from "../../../lib/auth/reviewer";
 import {
   appOrigin, AUTH_HEADERS, cookieOptions, EMAIL_COOKIE, FLOW_COOKIE, FLOW_MAX_AGE,
   newFlowNonce, readAuthForm, safeReturnPath, sameOriginPost, validEmail,
@@ -10,7 +12,7 @@ import { KEEP_COOKIE } from "../../../lib/auth/renewal";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
   if (!sameOriginPost(request)) return NextResponse.json({ error: "request_not_allowed" }, { status: 403, headers: AUTH_HEADERS });
   const origin = appOrigin()!;
   let form: URLSearchParams;
@@ -25,21 +27,30 @@ export async function POST(request: Request) {
   resultUrl.searchParams.set("next", next);
   try {
     const client = getAuthClient();
-    if (!client) throw new Error("unavailable");
+    const db = getDb();
+    if (!client || !db) throw new Error("unavailable");
     const nonce = newFlowNonce();
     const callback = new URL("/auth/callback", origin);
     callback.searchParams.set("state", nonce);
     callback.searchParams.set("next", next);
     // A store-review address gets no email while review sign-in is on: its reviewers type the fixed code (lib/auth/reviewer.ts).
-    if (!isReviewerEmail(email)) {
+    // Once it is off these addresses get none either, and the answer looks the same.
+    const reviewer = isReviewerEmail(email) || reviewerSignInOver(email);
+    // Counted before anything is sent. If it can't be counted nothing is: signing in needs the same database anyway.
+    const may = reviewer ? "none" : await maySendEmail(db, request.headers, email);
+    if (may === "stop") throw new Error("unavailable");
+    if (may === "go") {
       const { error } = await client.auth.signInWithOtp({
         email, options: { shouldCreateUser: true, emailRedirectTo: callback.toString() },
       });
-      if (error) throw new Error("unavailable");
+      if (error) { await giveBack(db, request.headers, email, "email"); throw new Error("unavailable"); }
     }
     // A provider acknowledgement is a request, never evidence of inbox delivery.
     resultUrl.searchParams.set("sent", "1");
     const response = NextResponse.redirect(resultUrl, { status: 303, headers: AUTH_HEADERS });
+    // An email has just gone to this address. If this browser asked for it, its link needs the request it was made with.
+    if (may === "wait" && /^[a-f0-9]{64}$/.test(request.cookies.get(FLOW_COOKIE)?.value ?? "") &&
+        request.cookies.get(EMAIL_COOKIE)?.value.toLowerCase() === email.toLowerCase()) return response;
     response.cookies.set(FLOW_COOKIE, nonce, cookieOptions(FLOW_MAX_AGE, "/auth"));
     // Kept only in this browser, never in an address, so the emailed code can be typed here.
     response.cookies.set(EMAIL_COOKIE, email, cookieOptions(FLOW_MAX_AGE, "/auth"));

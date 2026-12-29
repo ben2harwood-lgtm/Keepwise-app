@@ -6,9 +6,14 @@ server records what Apple has signed and opens the pages. Nothing is on sale unt
 ## What has to be true before anyone can buy
 1. Ben has said yes to selling in the app, and `APPLE_SALES_READY` in `lib/account-release.mjs` is true.
 2. `KEEPWISE_APPLE_IAP=1` and the release is r1.
-3. The keys below are set, and every line in `lib/apple-iap/copy.ts` is approved (CLM-400-350 among them), with CLM-400-121 and CLM-400-236 to 238.
-4. The app has a link to `/app/membership`, on the account page and the locked members' pages. It shows only to an adult the start route would let buy, and only once the screen's own words are approved. `middleware.ts` opens the screen itself with 1 and 2. It is not on the launch list, which is for pages on the website.
-5. `kwa_apple.sql`, `kwa_r85_fixes.sql` and `kwa_r106_fixes.sql` are applied, and the real-phone sandbox tests at the end of this page have passed.
+3. The keys below are set, and every line in `lib/apple-iap/copy.ts` except the Family Plus placeholder (CLM-393-020) is approved (CLM-400-350 and 357 and CLM-393-014 to 018 among them), with CLM-1227-059 and CLM-400-236 to 238. The deletion page's CLM-400-120, 121, 123, 351 and 358 must be approved too: Apple refuses an app without the first four, and 358 warns that a purchase still waiting for approval can go through after the account is deleted. Nobody can buy, a reviewer included, until all of these are (`NEEDED_TO_BUY`). `/account/delete` must be served and its email-only rollback off. Before sending the app in, delete one free, one website and one Apple account all the way through.
+4. The app has a link to `/app/membership`, on the account page and the locked members' pages. It shows only to an adult the start route would let buy, and only once the screen's own words are approved. The account page's "Restore purchases" link to the same screen shows to every signed-in adult in the iPhone app once Restore's own words are approved, whether or not they may buy. `middleware.ts` opens the screen itself with 1 and 2. It is not on the launch list, which is for pages on the website.
+5. `kwa_apple.sql`, `kwa_r85_fixes.sql`, `kwa_r106_fixes.sql` and `kwa_r113_fixes.sql` are applied, and the real-phone sandbox tests at the end of this page have passed.
+6. Every reviewer account on the live project is in `kwa_reviewers`, before payments of any kind open and before any `REVIEWER_…_EMAIL` setting is
+   changed or removed. The migration marks only addresses of the form `review-…@keepwise.uk`. An older one in another form is marked when it next signs
+   in, or here. In Supabase, run this with every address that has ever been in one of those settings, `REVIEWER_EMAIL` too:
+   `select u.id, u.email from users u where lower(u.email) in ('first address', 'second address') and not exists (select 1 from kwa_reviewers r where r.user_id = u.id);`
+   It must return no rows. For each row it returns, run `select kwa_mark_reviewer('the id');` and then check again.
 
 ## Settings
 Ben sets the key straight into Cloudflare. It never goes through chat, a file or the code.
@@ -47,9 +52,14 @@ which our server can't stop. Its description must say what it really includes on
   pays, a web checkout is open, another adult is buying, or a free year or gift has more than 30 days left. Otherwise the
   household's place is held for 30 minutes for that one press of Subscribe (its `attempt` id), and the web checkout is closed to them for that
   time. The same attempt may ask again. Any other waits, on the same phone too, until the purchase it was held for is recorded, Apple's sheet
-  is closed without buying (the app says so with `cancelled: true`) or the time runs out. It also refuses until every line the buy button needs is approved.
+  is closed without buying (the app says so with `cancelled: true`) or the time runs out. When Apple waits for somebody's approval (Ask to Buy, or
+  the bank), the app says `waiting: true` and the place is held for 26 hours, in the app and on the website. Apple drops an unanswered request after
+  24 hours and never tells an app about a refusal, so a family whose request was declined waits until then to buy. If they write, ask them to check
+  that the request is gone, then give the place back: `delete from kwa_reservations where user_id = 'the id';`. It also refuses until every line the buy button needs is approved.
 - **Transaction** (`/api/billing/apple/transaction`): the app hands over what Apple signed. The server checks the signature, asks Apple how the
-  subscription stands now, and records it in one step. The app finishes the purchase only after `recorded: true`.
+  subscription stands now, and records it in one step. The app finishes the purchase only after `recorded: true`,
+  or after `reason: over`: Apple says the subscription has ended, and the KeepWise account it was bought for has gone. It opens nothing, and
+  finishing it lets the person buy again on that phone. One that is still running, or that we can't check, is kept.
 - **Notifications** (`/api/billing/apple/notifications`): Apple's own messages. Each is a reason to ask Apple how things stand, never a fact by
   itself, so an old or repeated message can't undo a newer one. Apple takes any answer from 200 to 206 as delivered; ours is 200. After any other answer
   it tries again five times, 1, 12, 24, 48 and 72 hours after the try before. That is for real purchases only: a test shop message is sent once
@@ -63,7 +73,7 @@ which our server can't stop. Its description must say what it really includes on
 - Test purchases on the live site count only for the app reviewer's account, only while `KEEPWISE_REVIEW_PURCHASE` or Apple sales are on, and cover nobody else.
 
 ## The iPhone app's side
-- The app finishes a purchase with Apple only after the transaction route answers `recorded: true` with a well-formed `account`. Only the
+- The app finishes a purchase with Apple only after the transaction route answers `recorded: true` with a well-formed `account`, or `reason: over`. Only the
   purchase screen, which knows who is signed in, also checks that `account` is its own. The phone keeps nothing about the account, except while
   an Ask to Buy request waits: then a note holds the product, the time and which account asked (no name or email). It counts for 24 hours, and
   is deleted when the purchase arrives or the next time the app looks after that.
@@ -81,7 +91,8 @@ which our server can't stop. Its description must say what it really includes on
   selling opens: if they change, these lines are wrong.
 - A purchase waiting for a parent (Ask to Buy) or the bank shows CLM-400-350, "We couldn’t confirm whether your purchase went through", because Apple
   never tells the app about a refusal. Nobody can buy until that line is approved. Pressing Subscribe looks at the phone's unfinished purchases
-  again and then asks the server, so the note running out after 24 hours is never the only check.
+  again and then asks the server, whose own hold lasts longer than the phone's note. If the app can't tell the server (it tries five times in about six
+  minutes), only the first 30 minutes are held.
 - While their wording waits for Ben, "waiting to be confirmed" (CLM-393-014) shows the approved "We're confirming your purchase" line instead.
   "Linked to a different account", "we need to check this purchase", "can't start a subscription right now" and "nothing to restore"
   (CLM-393-015 to 018) show no line at all until approved. The buy buttons stay hidden in each of those states.
@@ -89,6 +100,12 @@ which our server can't stop. Its description must say what it really includes on
 
 ## When support is told
 The email names our own record, never a person or an Apple number. Find it in Supabase, `kwa_alerts` and `kwa_subscriptions`.
+
+**Every open case is in the email once a day until somebody closes it**, because an email that was accepted can still bounce. Look at `kwa_alerts` as well if
+no email comes. Close a case only once the family has been dealt with: in Supabase's SQL editor run `select kwa_close_alert('the key from the email');`.
+It answers `true`. `false` means that no open case has that key. A closed case goes after 24 months. It stays closed for that purchase, except that
+`stuck:` opens again if the same purchase gets stuck again, and `unknown:` if that person buys again. So never close `twice:` before one of the two is
+cancelled.
 
 - **Paying twice** (`twice:` and the subscription's id). The family keeps access and their account page tells them. If they ask, refund the web
   payment in Stripe and cancel that subscription straight away. Only Apple can refund Apple's: send them to https://reportaproblem.apple.com, and to
@@ -99,7 +116,8 @@ The email names our own record, never a person or an Apple number. Find it in Su
   it is never given to whoever sends it. When they write, ask for the order number on Apple's receipt and check it with Apple's Look Up
   Order ID before changing anything. Then a developer names their account to Apple, as in the next line, and Restore records it. Never
   tell them about another account.
-- **Account no longer exists** (`unknown:`). Usually somebody deleted their account and is still paying Apple. If they write, tell them how to
+- **Account no longer exists** (`unknown:`). Usually somebody deleted their account and is still paying Apple, or a parent approved the purchase after the
+  account was deleted. To have that payment back, they ask Apple at https://reportaproblem.apple.com. If they write, tell them how to
   cancel with Apple. If they want KeepWise again, they make a new account. Once Apple's subscription has run out, they can buy again in the app with it.
   While it is still running Apple won't sell them another, so after checking the order number a developer names the new account to Apple
   (Apple's Set App Account Token, `nameAccount` in `lib/billing/apple/store.ts`). Opening the app again and pressing Restore then records it for the new account.
@@ -110,8 +128,10 @@ The email names our own record, never a person or an Apple number. Find it in Su
   Settings and ask for the money back at https://reportaproblem.apple.com, from the Apple Account that paid.
 
 ## Deleting an account
-It never waits for Apple. The page tells them to cancel with Apple as well (CLM-400-121). The purchases go with the account, and a fingerprint of Apple's
-number stays, so a later message can't rebuild the record and nobody else can claim it. It goes 24 months after Apple last mentions it.
+It never waits for Apple. The page tells them to cancel with Apple as well (CLM-400-121), and warns them while a purchase may still be waiting for approval
+(CLM-400-358). The support script (`scripts/delete-account.mjs`) shows both to whoever runs it. If the purchase goes through later, support gets an `unknown:` case. The purchases go with the account, and a fingerprint of Apple's
+number stays, so a later message can't rebuild the record and nobody else can claim it. It goes 24 months after Apple last mentions it, or as soon
+as the subscription is recorded for another account.
 
 ## Tests still to run on a real iPhone, once Ben's Apple account is open
 Buy, renew, change plan both ways, cancel, let it lapse, buy again, refund, a failed payment with and without grace time, Ask to Buy, buying in Settings with

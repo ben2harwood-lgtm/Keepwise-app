@@ -17,9 +17,9 @@ interface Missed { kind: string; key: string; renewed_at: string; cancel_until: 
 const listed = (lines: string[]) => lines.length > LISTED ? [...lines.slice(0, LISTED), `and ${lines.length - LISTED} more`] : lines;
 
 /**
- * Records reminders that never arrived before their renewal, then emails support about those, about reminders still
- * undelivered, and about notices past their last safe day. A missed reminder is marked as told only once the
- * provider accepts the email, so a failed alert is tried again on the next run. Returns the number of lines sent.
+ * Records reminders that never arrived before their renewal, then emails support about every one not settled yet, about reminders still
+ * undelivered, and about notices past their last safe day. An accepted email can still bounce, so a missed reminder is
+ * listed every day until kwn_settle_missed records what came of it. Returns the number of lines sent.
  */
 export async function alertOwner(db: SupabaseClient, sender: EmailSender | null, report: RunReport, now: Date, deletionStopped = false): Promise<number> {
   const at = now.toISOString();
@@ -31,7 +31,7 @@ export async function alertOwner(db: SupabaseClient, sender: EmailSender | null,
   const late = report.exceptions.filter((e) => e.reason !== "batched").map((e) => `${e.kind} ${e.key}: ${e.reason}, last safe day ${e.lastSafeDay}`);
   const lines = [
     ...(deletionStopped ? ["Automatic deletion is switched on but the timer has not finished a run without problems in the last 13 and a half hours. The privacy notice shows as a draft until it does. Check the timer, RETENTION_TIMER_SECRET and the last run’s report."] : []),
-    ...(missed.length ? ["Renewals whose reminder did not arrive on one of its own days. Check each one, and settle it by hand (docs/launch/BREACH_CANCELLATION.md):",
+    ...(missed.length ? ["Renewals whose reminder did not arrive on one of its own days. Check each one, and settle it by hand (docs/launch/BREACH_CANCELLATION.md). Each is listed every day until you record the outcome with kwn_settle_missed:",
       ...listed(missed.map((m) => `${m.kind} ${m.key}${m.cancel_until ? `: the member may have a legal right to cancel until ${m.cancel_until}` : ""}`))] : []),
     ...(unresolved.length ? ["Reminders to check in notice_sends:", ...unresolved] : []),
     ...(late.length ? ["Notices at or past their last safe day:", ...listed(late)] : []),
@@ -45,7 +45,7 @@ export async function alertOwner(db: SupabaseClient, sender: EmailSender | null,
   if (!await supportPlace(db, sender, idempotencyKey, now)) throw new Error("notices_support_limit");
   await sender.send({ to: SUPPORT, subject: "KeepWise jobs need attention", text, html: `<pre>${text}</pre>`, idempotencyKey });
   if (missed.length) {
-    // Only the ones named in the email. The rest go in the next one.
+    // Only the ones named in the email. The rest come first in the next one.
     const marked = await db.rpc("kwn_missed_alerted", { at, keys: missed.slice(0, LISTED).map((m) => `${m.kind} ${m.key}`) });
     if (marked.error) throw new Error("notices_kwn_missed_alerted");
   }

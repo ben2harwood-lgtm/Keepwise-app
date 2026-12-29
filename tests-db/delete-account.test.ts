@@ -8,6 +8,13 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { startStack } from "../scripts/local-stack/stack.mjs";
 import { arrivedAt, makeReference, requestProof, runDeletion } from "../scripts/delete-account/run";
 import { getDb } from "../lib/db";
+import { finishErasure } from "../lib/account-erasure";
+import { eraseLapsedMembers } from "../lib/billing/retention";
+
+/** The deletion email's words count as approved only where a test says so. */
+const words = vi.hoisted(() => ({ on: false }));
+vi.mock("../lib/trust/claims", async original => { const real = await original<typeof import("../lib/trust/claims")>();
+  return { ...real, claimSignedOff: (id: string) => words.on || real.claimSignedOff(id) }; });
 
 let stack: Awaited<ReturnType<typeof startStack>>; let db: SupabaseClient;
 const freePort = () => new Promise<number>((resolve, reject) => {
@@ -110,6 +117,23 @@ const everything = async () => {
 };
 
 describe("deleting an account asked for by email", () => {
+  it("shows what they pay Apple and a purchase still waiting, and never holds the deletion for it (Astra roll-113 H05 J01-4)", async () => {
+    const free = await person(); const none = await prepare(free.email); expect(none.text).toMatch(/Apple {11}none/); expect(none.text).not.toContain("apps.apple.com");
+    let n = 0;
+    const pays = (id: string, status: string, renews = true, days = 25) => stack.sql("select kwa_apply($1)", [{ original: `30000${Date.now()}${++n}`, token: id, product: "uk.keepwise.family.monthly",
+      environment: "Production", own_only: false, plan: "family-month", status, auto_renew: renews, grace_until: null, signed_at: new Date().toISOString(),
+      transactions: [{ id: `40000${Date.now()}${n}`, token: id, purchased_at: new Date(Date.now() - 40 * 86_400_000).toISOString(), expires_at: new Date(Date.now() + days * 86_400_000).toISOString(),
+        price_milli: 11000, currency: "GBP", signed_at: new Date().toISOString(), revoked_at: null, replaced: false }] }]);
+    for (const [status, renews, days, says, warns] of [["active", true, 25, /Apple {11}running, paid until .+ It renews automatically/, true], ["active", false, 25, /It won't renew/, true],
+      ["retry", true, -1, /couldn't take the last payment and may try again/, true], ["expired", false, -1, /Apple {11}ended/, false]] as const) {
+      const who = await person(); await pays(who.id, status, renews, days); const { text } = await prepare(who.email);
+      expect(text, status).toMatch(says); expect(text.includes("doesn't stop Apple charging them"), status).toBe(warns);
+    }
+    const who = await person(); await stack.sql("select kwa_wait($1, 'uk.keepwise.family.monthly', $2)", [who.id, randomUUID()]);
+    const made = await prepare(who.email); expect(made.text).toMatch(/Apple purchase {2}started and not finished, held until 20/); expect(made.text).toContain("Apple charges them and nothing opens");
+    const paying = await person(); await pays(paying.id, "active");
+    for (const one of [who, paying]) { const { result, text } = await run(one.email, [], ...sure, one.email); expect(result).toBe("deleted"); expect(text).toMatch(/Apple/); }
+  });
   it("shows who it is, then removes every trace of them and nobody else, keeping the payment", async () => {
     const other = await member(); const who = await member(); await enquiry(who.email);
     const made = await prepare(`  ${who.email.toUpperCase()} `, ["delete"]);
@@ -259,7 +283,7 @@ describe("deleting an account asked for by email", () => {
   // J01-1. A reply from the inbox shows only who reads it.
   it("has no way to approve a deletion through the inbox, and looks nothing up before the outside check", async () => {
     const who = await person(); const before = await everything(); const look = vi.spyOn(db, "rpc");
-    for (const old of ["code", "approval", "new"]) expect((await talk(old, "CASE-1", who.email, "yes", "no", "all")).text).toContain("Type prepare, delete, withdraw");
+    for (const old of ["code", "approval", "new"]) expect((await talk(old, "CASE-1", who.email, "yes", "no", "all")).text).toContain("Type hold, prepare, delete, withdraw");
     for (const answers of [["no"], ["not sure"], ["yes", "no"]]) { const { result, text } = await talk("prepare", ...answers); expect(result).toBe("stopped"); expect(text).not.toContain("Code"); }
     expect((await talk("delete", "no")).result).toBe("stopped");
     expect(look).not.toHaveBeenCalled(); look.mockRestore(); expect(await everything()).toEqual(before);
@@ -267,7 +291,7 @@ describe("deleting an account asked for by email", () => {
 
   it("says never to write to the inbox before anything else and at every ending", async () => {
     const live = await member("active"); const who = await person(); const done = await run(who.email, [], ...sure, who.email); expect(done.result).toBe("deleted");
-    for (const { text } of [await prepare(live.email), await prepare("nobody@example.test"), done, await talk(referenceIn(done.text), who.email), await talk("withdraw", "CASE-1"), await talk("delete", "yes", "CASE-1", who.email, "AAAAA-AAAAA")]) {
+    for (const { text } of [await prepare(live.email), await prepare("nobody@example.test"), done, await talk(referenceIn(done.text), who.email), await talk("withdraw", "CASE-1", "no"), await talk("delete", "yes", "CASE-1", who.email, "AAAAA-AAAAA")]) {
       expect(text.indexOf(CONTACT)).toBeLessThan(text.indexOf("Type one of these")); expect(text.trim().split("\n").at(-1)).toContain(CONTACT); expect(text.split(CONTACT)).toHaveLength(3);
     }
   });
@@ -308,9 +332,9 @@ describe("deleting an account asked for by email", () => {
 
   it("can withdraw an approval, even at the last question, and a new list retires the old one", async () => {
     const who = await person(); const first = await approved(who.email);
-    const during = await remove(who.email, first, ...sure, async () => { expect((await talk("withdraw", "case-1")).text).toContain("Withdrawn."); return who.email; });
+    const during = await remove(who.email, first, ...sure, async () => { expect((await talk("withdraw", "case-1", "no")).text).toContain("Withdrawn."); return who.email; });
     for (const { result, text } of [during, await remove(who.email, first)]) { expect(result).toBe("stopped"); expect(text).toContain("It may have been withdrawn"); }
-    expect((await talk("withdraw", "CASE-1")).text).toContain("No approval was waiting for this case. It may already have been used. Check the private record.");
+    expect((await talk("withdraw", "CASE-1", "no")).text).toContain("No approval was waiting for this case. It may already have been used. Check the private record.");
     const second = await approved(who.email); const again = await prepare(who.email); expect(again.text).toContain("It has been withdrawn.");
     expect((await remove(who.email, second)).text).toContain("No approval matches"); await prepare("nobody@example.test");
     expect((await remove(who.email, noteOf(again.text))).text).toContain("No approval matches"); expect(await one("select id from users where id = $1", [who.id])).toBeTruthy();
@@ -512,6 +536,7 @@ describe("deleting an account asked for by email", () => {
 
   it.each(["kwe_find_person('a@example.test')", "kwe_hold_sign_in(gen_random_uuid())", "kwe_delete_checked('a', 'b', 'c')",
     "kwe_form_records('a@example.test')", "kwe_withdraw_delete('case-1')",
+    "kwe_hold_account('a@example.test', 'case-1', current_date + 3)", "kwe_release_hold('case-1')", "1 from kwe_safety_holds", "kwe_confirmations_told(1)",
     "1 from kwe_delete_requests", "kws_clear_short_records(now())"])("keeps %s from everyone but the server", async (call) => {
     const visitor = await stack.connect();
     try {
@@ -532,6 +557,147 @@ describe("deleting an account asked for by email", () => {
     await stack.sql("select kws_clear_short_records(now())"); expect(await rows()).toEqual(["waiting-4"]);
     const back = await talk(reference, who.email);
     expect(back.result).toBe("stopped"); expect(back.text).toContain("At this address now: no account or sign-in, and 0 form records."); expect(back.text).not.toMatch(/Deleted\./);
+  });
+
+  describe("the clean-up while a support case is open (roll-113 H05 J01-1)", () => {
+    const soon = () => uk(Date.now() + 5 * 86_400_000).slice(0, 10);
+    /** Their membership is over and they asked for the account to go with it, two hours ago. */
+    const scheduled = async () => { const who = await member();
+      await stack.sql("insert into kwe_deletion_queue(user_id, subscription_id, due, asked_at) values ($1, $2, now() - interval '2 hours', now() - interval '10 days')", [who.id, who.sub]); return who; };
+    const work = async () => (await one("select kws_retention_work(now(), now() - interval '2 days', null) as w")).w;
+    const listed = async (id: string) => (await work()).accounts.some((a: { user_id: string }) => a.user_id === id);
+    const erase = (subject: string, hash = randomUUID().replace(/-/g, "").repeat(2)) => stack.sql("select kwe_erase_noted($1, $2, now(), '[]', $3)", [subject, hash, `entry-${subject}`]);
+    const holds = async () => (await one("select count(*)::int as n from kwe_safety_holds")).n;
+    beforeEach(async () => { await stack.sql("delete from kwe_safety_holds"); });
+
+    it("leaves a held account, its email and its place on Resend's list alone until support ends the hold", async () => {
+      const who = await scheduled(); const other = await scheduled(); expect(await listed(who.id)).toBe(true);
+      const held = await talk("hold", "D-12", who.email.toUpperCase(), soon()); expect(held.result).toBe("held");
+      const nobody = await talk("hold", "D-13", "nobody@example.test", soon());
+      expect(nobody.text.replace("D-13", "D-12")).toBe(held.text); // It never says whether there is an account.
+      expect(await listed(who.id)).toBe(false); expect(await listed(other.id)).toBe(true);
+      await expect(erase(who.subject)).rejects.toThrow("support_hold");
+      expect(await one("select id from users where id = $1", [who.id])).toBeTruthy(); expect(await one("select 1 from kwe_suppression_removals where entry = $1", [`entry-${who.subject}`])).toBeUndefined();
+      expect((await talk("withdraw", "D-12", "no")).text).toContain("Any hold for this case stays."); expect(await listed(who.id)).toBe(false);
+      expect((await talk("withdraw", "D-12", "yes")).text).toContain("Any hold for this case has ended."); expect(await listed(who.id)).toBe(true);
+      await erase(who.subject); expect(await one("select id from users where id = $1", [who.id])).toBeUndefined();
+    });
+
+    it("binds inside the deletion's own locks when it is placed while the clean-up waits", async () => {
+      const who = await scheduled(); const support = await stack.connect(); const timer = await stack.connect();
+      try {
+        for (const c of [support, timer]) await c.query("set role service_role");
+        await support.query("begin"); await support.query("select kwe_hold_account($1, 'd-14', current_date + 3)", [who.email]);
+        const deletion = timer.query("select kws_erase_lapsed($1, $2, now())", [who.subject, "9".repeat(64)]).then(() => "done", (error: Error) => error.message);
+        await new Promise((next) => setTimeout(next, 200)); await support.query("commit"); expect(await deletion).toBe("support_hold");
+      } finally { await support.end(); await timer.end(); }
+    });
+
+    it("holds a deletion that stopped halfway and an unused sign-in too", async () => {
+      const who = await scheduled(); await stack.sql("select kws_erase_lapsed($1, $2, now())", [who.subject, "8".repeat(64)]);
+      const job = async () => (await work()).jobs.find((j: { subject: string }) => j.subject === who.subject);
+      expect(await job()).toMatchObject({ confirm: true, email: who.email });
+      await talk("hold", "D-15", who.email, soon()); expect(await job()).toBeUndefined();
+      const unused = await person({ joined: false }); await stack.sql("update auth.users set last_sign_in_at = null, created_at = now() - interval '40 days' where id = $1", [unused.subject]);
+      const before = (await work()).signins; await talk("hold", "D-16", unused.email, soon()); expect((await work()).signins).toBe(before - 1);
+      await expect(stack.sql("select kws_erase_signin($1, now())", [unused.subject])).rejects.toThrow("not_lapsed");
+      await stack.sql("delete from kwe_erasure_jobs where subject = $1", [who.subject]);
+    });
+
+    it("needs a day to look again, reminds support from that day, and can be moved without the address", async () => {
+      const who = await scheduled();
+      for (const day of ["", "tomorrow", uk(Date.now()).slice(0, 10), uk(Date.now() + 40 * 86_400_000).slice(0, 10)])
+        expect((await talk("hold", "D-17", who.email, day)).text).toContain("The day has to be after today and no more than 31 days away.");
+      expect(await holds()).toBe(0); await talk("hold", "D-17", who.email, soon()); expect((await work()).holds_due).toBe(0);
+      await stack.sql("update kwe_safety_holds set review_on = current_date - 1"); expect((await work()).holds_due).toBe(1);
+      expect(await listed(who.id)).toBe(false); // Still held: a day that passed never lets the clean-up in.
+      await talk("hold", "D-17", "", soon()); expect((await work()).holds_due).toBe(0); expect(await holds()).toBe(1);
+      await stack.sql("select kwe_erase_account($1, $2)", [who.subject, "7".repeat(64)]); // Their own deletion still works.
+      await stack.sql("select kws_clear_short_records(now())"); expect(await holds()).toBe(1);
+      await stack.sql("delete from auth.users where id = $1", [who.subject]); await stack.sql("update kwe_erasure_jobs set subject = null where subject = $1", [who.subject]);
+      await stack.sql("select kws_clear_short_records(now())"); expect(await holds()).toBe(0);
+    });
+
+    it("is placed by the list Ben approves, and support's own deletion still works and ends it", async () => {
+      const who = await scheduled(); const made = await prepare(who.email); expect(made.text).toContain("Until then the clean-up leaves this account alone.");
+      expect(await listed(who.id)).toBe(false); expect(await holds()).toBe(1);
+      expect((await remove(who.email, noteOf(made.text), ...sure, who.email)).result).toBe("deleted");
+      expect(await holds()).toBe(0); expect(await traces(who.email, who.subject)).toEqual([]);
+    });
+  });
+
+  describe("an email that says the deletion is done and doesn't go (roll-113 Q01 J01-4, Q02 J01-6, H08 J01-1)", () => {
+    const due = async () => { const who = await member();
+      await stack.sql("insert into kwe_deletion_queue(user_id, subscription_id, due, asked_at) values ($1, $2, now() - interval '2 hours', now() - interval '10 days')", [who.id, who.sub]); return who; };
+    const gone = async (subject: string) => { await stack.sql("delete from auth.users where id = $1", [subject]); };
+    const send = vi.fn(async () => ({ id: "em" })); const sender = { name: "outbox" as const, send };
+    const clean = (more = {}) => eraseLapsedMembers(db, new Date(Date.now() + 60_000), { dryRun: false, sender,
+      finish: (d, receipt) => finishErasure(d, receipt, gone, true), removeProvider: async (_, subject) => gone(subject), ...more });
+    beforeEach(async () => { words.on = true; send.mockReset().mockResolvedValue({ id: "em" });
+      await stack.sql("delete from kwe_safety_holds"); await stack.sql("delete from kwe_deletion_queue"); await stack.sql("delete from kwe_erasure_jobs"); await stack.sql("update kws_settings set untold = 0"); await stack.sql("delete from kwe_suppression_removals"); });
+    afterEach(() => { words.on = false; });
+
+    it("leaves nothing behind when it went", async () => {
+      const who = await due(); expect(await clean()).toMatchObject({ erased: 1, untold: 0 }); expect(send).toHaveBeenCalledTimes(1);
+      expect((await one("select kwe_untold() as n")).n).toBe(0); expect(await traces(who.email)).toEqual([]);
+    });
+
+    it.each([["it fails", async () => { send.mockRejectedValue(new Error("down")); return {}; }], ["there is no sender", async () => ({ sender: null })],
+      ["the run stops before it", async () => ({ finish: async (d: SupabaseClient, receipt: string) => { await finishErasure(d, receipt, gone, true); throw new Error("crashed"); } })]])(
+      "keeps a note without the address when %s, through later runs and the receipt's own time limit, until support is told", async (_, set) => {
+        const who = await due(); await clean(await set());
+        expect(await clean()).toMatchObject({ untold: 1, faults: 0 }); // The retry sees it too, and it is no fault of that run.
+        expect(await traces(who.email, who.subject)).toEqual([]);
+        await stack.sql("update kwe_erasure_jobs set finished_at = now() - interval '2 days' where subject is null");
+        expect(await clean()).toMatchObject({ untold: 1 }); expect((await one("select count(*)::int as n from kwe_erasure_jobs")).n).toBe(0);
+        const told = (n: number) => db.rpc("kwe_confirmations_told", { told: n });
+        expect((await told(2)).data).toBe(false); expect((await clean()).untold).toBe(1);
+        expect((await told(1)).data).toBe(true); expect((await clean()).untold).toBe(0);
+      });
+
+    it("emails when a later run removes the sign-in, and counts one whose address went before that was written down", async () => {
+      const down = { finish: async () => { throw new Error("provider_deletion_pending"); } };
+      const late = await due(); expect(await clean(down)).toMatchObject({ erased: 0, untold: 0 }); expect(send).not.toHaveBeenCalled();
+      expect(await clean()).toMatchObject({ finished: 1, untold: 0 }); expect(send).toHaveBeenCalledWith(expect.objectContaining({ to: late.email }));
+      const lost = await due(); await clean(down); await gone(lost.subject);
+      expect(await clean()).toMatchObject({ finished: 1, untold: 1 }); expect(send).toHaveBeenCalledTimes(1);
+    });
+
+    it("owes nothing for a deletion a person did, or while the words aren't approved", async () => {
+      const own = await member(); await stack.sql("select kwe_erase_account($1, $2)", [own.subject, "6".repeat(64)]);
+      expect(await clean()).toMatchObject({ finished: 1, untold: 0 });
+      words.on = false; await due(); expect(await clean({ finish: (d: SupabaseClient, receipt: string) => finishErasure(d, receipt, gone) })).toMatchObject({ erased: 1, untold: 0 });
+      expect((await one("select kwe_untold() as n")).n).toBe(0); expect(send).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("cover that began after a deletion was scheduled (roll-113 H05 J01-2)", () => {
+    const digest = () => randomUUID().replace(/-/g, "").repeat(2);
+    const queue = (who: { id: string; sub: string }, asked = "10 days") => stack.sql("insert into kwe_deletion_queue(user_id, subscription_id, due, asked_at) values ($1, $2, now() - interval '2 hours', now() - $3::interval)", [who.id, who.sub, asked]);
+    const year = (id: string, from: string, to = "355 days") => stack.sql("insert into kw_founding_grants(recipient_id, redeemed_at, ends_at) values ($1, now() - $2::interval, now() + $3::interval)", [id, from, to]);
+    const erase = (subject: string) => stack.sql("select kws_erase_lapsed($1, $2, now())", [subject, digest()]);
+
+    it("refuses a gift or invitation code until the deletion is cancelled, and says so whether or not the code is good", async () => {
+      const who = await member(); await queue(who); const code = digest();
+      await stack.sql("insert into kw_founding_grants(code_hash) values ($1)", [code]);
+      for (const one of [code, digest()]) expect((await db.rpc("kw_redeem_founding", { adult: who.id, digest: one })).error?.message).toBe("deletion_scheduled");
+      expect((await db.rpc("kws_redeem_gift", { adult: who.id, mode: "test", digest: digest(), wording: "any" })).error?.message).toBe("deletion_scheduled");
+      await stack.sql("select kwe_cancel_deletion($1)", [who.id]);
+      expect((await db.rpc("kw_redeem_founding", { adult: who.id, digest: code })).error).toBeNull();
+    });
+
+    it("never deletes over a year that began since, and does once that year has ended", async () => {
+      const who = await member(); await queue(who); await year(who.id, "5 days"); await expect(erase(who.subject)).rejects.toThrow("not_lapsed");
+      await stack.sql("update kw_founding_grants set ends_at = now() - interval '1 hour' where recipient_id = $1", [who.id]);
+      const listed = (await one("select kws_retention_work(now(), now() - interval '2 days', null) as w")).w.accounts.find((a: { user_id: string }) => a.user_id === who.id);
+      expect(Date.now() - Date.parse(listed.due)).toBeLessThan(2 * 3_600_000); // Due from the end of the year, so it isn't late.
+      await erase(who.subject); expect(await one("select id from users where id = $1", [who.id])).toBeUndefined();
+    });
+
+    it("still deletes on the day when the year was already running at the request", async () => {
+      const who = await member(); await year(who.id, "20 days"); await queue(who); await erase(who.subject);
+      expect(await one("select id from users where id = $1", [who.id])).toBeUndefined();
+    });
   });
 
   it("refuses to add deletion by email to a database built from the older file 32", async () => {

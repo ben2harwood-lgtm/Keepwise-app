@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import FoundingPage from "../app/founding/page";
 import { foundingTerms } from "../lib/billing/founding";
+import { adultTag } from "../lib/household/adult-tag";
 import { getAdultSession } from "../lib/auth/session";
 import { sharingOn } from "../lib/legal";
 
@@ -40,6 +41,12 @@ describe("Founding Families page", () => {
     if (!sharingOn()) expect(html).not.toContain("adults you link");
     else expect(html).not.toContain("Household sharing isn’t open yet");
     expect(html).not.toMatch(/card number|£|checkout|subscribe/i);
+  });
+
+  it("is marked for the adult it was drawn for, and so is its form (G02 J01-8, 9)", async () => {
+    vi.stubEnv("FOUNDING_FAMILIES", "1");
+    const html = renderToStaticMarkup(await FoundingPage({ searchParams: Promise.resolve({}) }));
+    expect(html).toContain(`data-kw-adult="${adultTag("adult")}"`); expect(html).toContain(`name="owner" value="${adultTag("adult")}"`);
   });
 
   it("shows the end date, and no form, once the free year is running", async () => {

@@ -27,15 +27,15 @@ const FUNCTIONS = [
   ...(process.env.KEEPWISE_YEARLY_RECHECK?.trim() === "1" ? ["kwn_set_recheck", "kwn_due_recheck"] : []),
   ...(process.env.ASK_TEST_ADULTS?.trim() ? ["kw_ask_take", "kw_ask_outcome", "kw_ask_prune"] : []),
   "kws_prepare_upgrade", "kws_create_intent", "kws_can_rejoin", "kws_bind_subscription", "kws_apply_event", "kws_note_start_now", "kws_note_cancel_info", "kws_lapsed_members", "kws_erase_lapsed", "kws_set_access_days", "kws_lapsed_signins", "kws_erase_signin", "kws_clear_short_records", "kws_erase_lapsed_signins", "kws_note_retention_run", "kws_last_retention_run", "kws_retention_work", "kws_keep_retention_place", "kw005_create_intent", "kw005_bind_session", "kw005_apply_event", "kwa8b_create_intent", "kwa8b_retire_intent", "kwa8d_create_renewal", "kwe_erase_account", "kws_access_window", "kws_household_window", "kws_household_browsers", "kws_leave_households", "kwe_erase_noted", "kwe_suppressions_removed",
-  "kws_upgrade_request", "kwe_deletion_state", "kwe_queue_deletion", "kwe_cancel_deletion", "kws_hold_refund", "kws_owe_refund", "kws_apply_refunded_payment", "kws_release_refund", "kws_close_refund", "kwe_delete_now",
-  "kwe_find_person", "kwe_delete_checked", "kwe_withdraw_delete",
+  "kws_upgrade_request", "kwe_deletion_state", "kwe_queue_deletion", "kwe_cancel_deletion", "kws_hold_refund", "kws_owe_refund", "kws_note_dispute", "kws_close_dispute", "kws_payment_work", "kws_note_checkout", "kws_apply_refunded_payment", "kws_release_refund", "kws_close_refund", "kwe_delete_now",
+  "kwe_find_person", "kwe_delete_checked", "kwe_withdraw_delete", "kwe_hold_account", "kwe_release_hold", "kwe_confirmations_told",
   "kw_funnel_increment", "kw_funnel_prune", "kw_funnel_counts",
   "kw_plus_register", "kw_plus_withdraw", "kw_plus_claim",
   "kws_gifts_for", "kws_gift_confirmation_downloaded", "kws_gift_confirmation_saved", "kws_issue_gift", "kws_gift_code_saved", "kws_redeem_gift", "kws_refund_gift", "kws_gift_refund_work", "kws_retire_unstarted",
-  "kws_reviewer_reserve", "kws_reviewer_reset",
+  "kws_reviewer_reserve", "kws_reviewer_reset", "kwl_signin_reserve", "kwl_signin_give_back", "kwl_signin_clear",
   "kw_redeem_founding", "kw_revoke_founding", "kw_founding_report",
   // Apple in-app subscriptions (supabase/migrations/kwa_apple.sql).
-  "kwa_start", "kwa_billing_source", "kwa_apply", "kwa_seen", "kwa_unseen", "kwa_standing", "kwa_export", "kwa_to_check", "kwa_checked", "kwa_read_to", "kwa_note_read", "kwa_alerts_due", "kwa_alerts_told", "kwa_tidy", "kwa_release", "kwa_mark_reviewer", "kwa_note_unresolved",
+  "kwa_start", "kwa_billing_source", "kwa_apply", "kwa_seen", "kwa_unseen", "kwa_standing", "kwa_export", "kwa_to_check", "kwa_checked", "kwa_read_to", "kwa_note_read", "kwa_alerts_due", "kwa_alerts_told", "kwa_tidy", "kwa_release", "kwa_wait", "kwa_waiting", "kwa_mark_reviewer", "kwa_note_unresolved",
   // Team 12 notices (supabase/migrations/kwn_notices.sql).
   "kwn_record_ack", "kwn_due_acks", "kwn_note_outcome",
   "kwn_request_cancellation", "kwn_complete_cancellation", "kwn_resume", "kwn_cancellation_work",
@@ -321,9 +321,11 @@ export function createStandIn({ sql, asRole, appUrl, outboxDir, now, otpTtlSecon
       const { rows } = await asRole(apiRole(request), "update kwe_erasure_jobs set receipt_hash=$1 where subject=$2 returning subject, receipt_hash", [row.receipt_hash, subject.slice(3)]);
       return url.searchParams.has("select") ? { status: 200, body: rows } : { status: 204 };
     }
-    if (Object.keys(row).join(",") !== "subject" || row.subject !== null || !/^eq\.[a-f0-9]{64}$/.test(hash ?? ""))
+    // Finished, with or without an email still owed for it, or that email has gone.
+    const sets = { "subject": "subject=null", "subject,confirm": "subject=null, confirm=false", "confirm": "confirm=false" }[Object.keys(row).join(",")];
+    if (!sets || (row.subject ?? null) !== null || (row.confirm ?? false) !== false || !/^eq\.[a-f0-9]{64}$/.test(hash ?? ""))
       throw notHandled("this erasure acknowledgement");
-    await asRole(apiRole(request), "update kwe_erasure_jobs set subject=null where receipt_hash=$1", [hash.slice(3)]);
+    await asRole(apiRole(request), `update kwe_erasure_jobs set ${sets} where receipt_hash=$1`, [hash.slice(3)]);
     return { status: 204 };
   }
 
@@ -352,8 +354,8 @@ export function createStandIn({ sql, asRole, appUrl, outboxDir, now, otpTtlSecon
       : fn.types[i].endsWith("[]") && Array.isArray(args[arg]) ? args[arg].map(String) : String(args[arg]));
     const call = `public."${name}"(${fn.names.map((arg, i) => `"${arg}" := $${i + 1}::${fn.types[i]}`).join(", ")})`;
     if (fn.returns === "void") { await asRole(role, `select ${call}`, values); return { status: 204 }; }
-    // Like PostgREST: return JSON, text, boolean and whole-number scalars directly. row_to_json requires a record.
-    if (!fn.many && ["jsonb", "json", "text", "boolean", "integer", "bigint"].includes(fn.returns)) {
+    // Like PostgREST: return JSON, text, boolean, time and whole-number scalars directly. row_to_json requires a record.
+    if (!fn.many && ["jsonb", "json", "text", "boolean", "integer", "bigint", "timestamp with time zone"].includes(fn.returns)) {
       const scalar = await asRole(role, `select to_json(${call})::text as body`, values);
       return { status: 200, body: JSON.parse(scalar.rows[0].body) };
     }

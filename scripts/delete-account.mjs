@@ -37,4 +37,4 @@ const question = (text, secret) => new Promise((resolve, reject) => {
 const talk = { say: (line) => console.log(line), ask: (text) => question(text, false), secret: (text) => question(text, true) };
 const result = await readSettings(talk) ? await runDeletion(talk) : "stopped";
 console.log("\nClose this window when you've finished with it.");
-process.exit(["deleted", "prepared", "withdrawn"].includes(result) ? 0 : 1);
+process.exit(["deleted", "prepared", "withdrawn", "held"].includes(result) ? 0 : 1);

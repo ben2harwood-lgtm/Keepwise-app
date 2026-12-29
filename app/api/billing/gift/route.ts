@@ -18,7 +18,9 @@ const redirect = (Location: string) => new Response(null, { status: 303, headers
 const digest = (code: string) => createHash("sha256").update(code).digest("hex");
 
 export async function POST(request: Request): Promise<Response> {
-  if (!SUBSCRIPTION_BILLING_READY) return new Response("Not found", { status: 404, headers: AUTH_HEADERS });
+  // The main switch closes buying alone (giftSalesAvailable). Whoever has a gift keeps its refund, its code and its record, for as long
+  // as the payment settings are there. Without those no gift was ever sold here.
+  if (!SUBSCRIPTION_BILLING_READY && !stripeConfig()) return new Response("Not found", { status: 404, headers: AUTH_HEADERS });
   const receivedAt = new Date();
   if (!sameOriginPost(request)) return new Response("Forbidden", { status: 403, headers: AUTH_HEADERS });
   const invalid = () => new Response("Invalid gift request", { status: 400, headers: AUTH_HEADERS });
@@ -57,7 +59,7 @@ export async function POST(request: Request): Promise<Response> {
       const code = (form.get("code") ?? "").replace(/[ -]/g, "").toLowerCase();
       if (!/^[a-f0-9]{32}$/.test(code)) return redirect("/gift?result=invalid");
       const { error } = await db.rpc("kws_redeem_gift", { adult: buyer, mode, digest: digest(code), wording });
-      return redirect(error ? "/gift?result=invalid" : "/library");
+      return redirect(error ? `/gift?result=${error.message === "deletion_scheduled" ? "deletion" : "invalid"}` : "/library");
     }
     const intent = form.get("intent") ?? "";
     if (!/^[0-9a-f-]{36}$/.test(intent)) return invalid();

@@ -267,3 +267,6 @@ export function receiptMembership(adult: AccessUser, purchase: AccountPurchase, 
     message: mine && !first && state?.kind !== "waiting" && state?.kind !== "expired" ? null : renews ? `Your next payment is ${state.amount}.` : state?.message,
   };
 }
+
+/** CLM-400-388. Renewal was switched off when a reminder the next payment needs should have gone (H03 J01-2). */
+export const RENEWAL_TOO_LATE = "It’s too late to turn renewal back on before this membership ends, because we could no longer send every reminder we owe you before a payment. Your cancellation still stands, so we won’t take a renewal payment. Your membership stays open until its end date.";

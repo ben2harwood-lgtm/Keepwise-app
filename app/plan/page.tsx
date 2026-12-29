@@ -3,6 +3,7 @@ import { KeepAnswersNote, PurchaseNotes, TabOnlyNote } from "../../components/Tr
 import styles from "../member.module.css";
 import type { Metadata } from "next";
 import { SiteHeader } from "../../components/SiteHeader";
+import { inStoreApp } from "../../lib/billing/offers";
 import { SiteFooter } from "../../components/SiteFooter";
 import { AdultPage } from "../../components/household/AdultPage";
 import { adultTag } from "../../lib/household/adult-tag";
@@ -70,7 +71,7 @@ export default async function PlanPage() {
   );
   return (
     <>
-      <SiteHeader descriptor="First-phone plan" />
+      <SiteHeader descriptor="First-phone plan" storeApp={await inStoreApp()} />
       {/* The notices are about one adult's membership (R73 J01-1). */}
       {user ? <AdultPage owner={adultTag(user.id)}>{content}</AdultPage> : content}
       <SiteFooter />

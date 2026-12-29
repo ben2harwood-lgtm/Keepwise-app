@@ -45,8 +45,9 @@ async function reviewing(request: Request): Promise<boolean> {
 /**
  * The iPhone app asks this just before Apple's payment sheet. It says no when the household already has a membership, or
  * another way to buy is open, and otherwise holds the household's place for 30 minutes. It takes no payment and grants nothing.
- * `attempt` is the id the screen made for this press of Subscribe: the same one may ask again, another waits. With `cancelled: true`
- * the sheet was closed without buying, and that attempt's place is given back.
+ * `account` is the mark of the adult the screen was drawn for (account-mark.ts). `attempt` is the id the screen made for this press of Subscribe: the same one may ask again, another waits. With `cancelled: true`
+ * the sheet was closed without buying, and that attempt's place is given back. With `waiting: true` Apple is waiting for somebody's
+ * approval, and the place is held for 26 hours, on the website too.
  * `testShopOnly` tells the app to check for Apple's test shop once more, right before the sheet (AppleStore.swift).
  */
 export async function POST(request: Request): Promise<Response> {
@@ -65,6 +66,13 @@ export async function POST(request: Request): Promise<Response> {
       return error ? answer({ released: false }, 503) : answer({ released: true });
     }
     if (typeof body.productId !== "string" || !appleProductsOnSale().includes(body.productId)) return answer({ reason: "product" }, 400);
+    if (body.waiting === true) {
+      const session = await getAdultSession();
+      if (session.status !== "authenticated") return answer({ held: false }, session.status === "unavailable" ? 503 : 401);
+      if (body.account !== accountMark(session.user.id)) return answer({ held: false }, 409);
+      const { error } = await db.rpc("kwa_wait", { adult: session.user.id, product: body.productId, attempt: body.attempt });
+      return error ? answer({ held: false }, 503) : answer({ held: true });
+    }
     const session = await getAdultSession();
     if (session.status === "unavailable") return answer({ reason: "unavailable" }, 503);
     const token = session.status === "authenticated" ? accountToken(session.user.id) : null;
@@ -74,6 +82,8 @@ export async function POST(request: Request): Promise<Response> {
     const reviewer = isReviewerAddress(session.user.email);
     if (reviewer && !(isReviewPurchaser(session.user.email) && await fromTestShop(store!, body.appTransaction))) return closed();
     if (!wordsApproved(body.productId)) return answer({ reason: "unavailable" }, 503);
+    // Somebody else has signed in since the screen was drawn. No place is held on their account, and the screen asks to sign in again.
+    if (body.account !== accountMark(session.user.id)) return answer({ reason: "sign_in" }, 401);
     // The same adult on a second phone waits too: another Apple Account there could pay for a second membership. Reviewers share one
     // account between phones and never really pay, so they don't. The database also knows a reviewer whose address has changed.
     const { data, error } = await db.rpc("kwa_start", { adult: session.user.id, product: body.productId, sharing: syncLive(), attempt: body.attempt, reviewing: reviewer });

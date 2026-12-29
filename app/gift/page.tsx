@@ -3,6 +3,7 @@ import styles from "../member.module.css";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { AdultField } from "../../components/household/AdultField";
+import { AdultPage } from "../../components/household/AdultPage";
 import { SiteFooter } from "../../components/SiteFooter";
 import { SiteHeader } from "../../components/SiteHeader";
 import { getAdultSession } from "../../lib/auth/session";
@@ -11,7 +12,9 @@ import { stripeConfig } from "../../lib/billing/fulfilment";
 import { buyerGifts, GIFT_CODE_ARRIVED, GIFT_DELIVERY, GIFT_TERMS, giftCopyDay, giftCopyDays, giftOffer, giftRefunds, giftWording, type Gift } from "../../lib/billing/gift";
 import { checkoutConfig, checkoutOpenNow, START_NOW_FIELD, startNowWording, SUBSCRIPTION_BILLING_READY } from "../../lib/checkout";
 import { getDb } from "../../lib/db";
+import { CODE_NOT_USED } from "../../lib/billing/deletion-scheduled";
 import { giftContract, legal, paymentMethod, supplyLimits } from "../../lib/legal";
+import { adultTag } from "../../lib/household/adult-tag";
 import { gbpPence } from "../../lib/pricing";
 import { giftWordingReady } from "../../lib/notices/wording";
 import { claimSignedOff } from "../../lib/trust/claims";
@@ -69,20 +72,22 @@ function BoughtGift({ gift }: { gift: Gift }) {
 }
 
 export default async function GiftPage({ searchParams }: { searchParams: Promise<{ result?: string }> }) {
-  if (!SUBSCRIPTION_BILLING_READY) return <>
+  const config = stripeConfig();
+  const session = SUBSCRIPTION_BILLING_READY || config ? await getAdultSession() : null;
+  // With the main switch off, whoever signs in still finds the gifts they bought and can use a code. Only buying is closed.
+  if (!session || (!SUBSCRIPTION_BILLING_READY && session.status !== "authenticated")) return <>
     <SiteHeader descriptor="Gift membership" />
     <main className={`kw-backdrop ${styles.screen}`}>
       <div className="container narrow">
         <div className={`kw-glass kw-glass--tinted ${styles.intro}`}>
           <h1 className="page-title">Gift membership</h1>
           <p className="page-lede">Gift memberships are currently unavailable. Please check back later.</p>
+          {config && <p><Link prefetch={false} href="/sign-in">Sign in</Link></p>}
         </div>
       </div>
     </main>
     <SiteFooter />
   </>;
-  const config = stripeConfig();
-  const session = await getAdultSession();
   if (session.status !== "authenticated") redirect("/sign-in?next=%2Fgift");
   const db = getDb();
   const gifts = config && db ? await buyerGifts(db, session.user.id, config.mode).catch(() => null) : null;
@@ -93,17 +98,18 @@ export default async function GiftPage({ searchParams }: { searchParams: Promise
   const acknowledgeContent = version.startsWith("2026-");
   const result = (await searchParams).result ?? "";
   const message = result === "nofile" ? (giftWordingReady() ? "We have no confirmation file recorded for that date. Save your gift confirmation again, refresh this page, then choose the button with the date in your new file." : HELD)
-    : messages.get(result);
+    : messages.get(result === "deletion" ? "held" : result);
   return <>
     <SiteHeader descriptor="Gift membership" />
-    <main className={`kw-backdrop ${styles.screen}`}>
+    <AdultPage owner={adultTag(session.user.id)}><main className={`kw-backdrop ${styles.screen}`}>
       <div className="container narrow">
         <div className={`kw-glass kw-glass--tinted ${styles.intro}`}>
           <h1 className="page-title">A year of KeepWise</h1>
           <p className="page-lede">One household, 365 days from the moment the recipient uses the code. No automatic renewal or further charges.</p>
         </div>
         {config?.mode === "test" && <p>Test mode. No real money is taken.</p>}
-        {message && <p role="status">{message}</p>}
+        {result === "deletion" && claimSignedOff("CLM-400-369") ? <p role="status">{CODE_NOT_USED} <Link prefetch={false} href="/account">Open your account</Link></p>
+          : message && <p role="status">{message}</p>}
         {!gifts ? <p role="status">Gifts are unavailable just now. Please try again later or email {legal.supportEmail}.</p> : <>
           {gifts.length > 0 && <section><h2>Gifts you bought</h2>
             {gifts.map(gift => <BoughtGift key={gift.intent} gift={gift} />)}
@@ -132,7 +138,7 @@ export default async function GiftPage({ searchParams }: { searchParams: Promise
           </>}
         </>}
       </div>
-    </main>
+    </main></AdultPage>
     <SiteFooter />
   </>;
 }

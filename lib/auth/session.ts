@@ -9,6 +9,7 @@ import { supabaseUrl } from "../supabase-url";
 import type { AccessUser } from "../access";
 import type { AdultIdentity } from "../household/contracts";
 import { appOrigin, isTemporarySessionFailure, tokenExpiry } from "./policy";
+import { reviewerSignInOver } from "./reviewer";
 import { KEEP_SECONDS, provedAt, signInHere } from "./renewal";
 import { accessOpen, membershipAccessDays, membershipEndsAt } from "../membership";
 
@@ -150,7 +151,7 @@ export async function resolveAdultSession(token: string | null | undefined, io: 
   if (expiry * 1000 <= now) return { status: "expired", user: null };
   try {
     const verified = await io.verify(token);
-    if (!verified) return { status: "invalid", user: null };
+    if (!verified || reviewerSignInOver(verified.email)) return { status: "invalid", user: null };
     // Never the issue time: a renewed token has a new one, and it proves nothing about the email address (R69 J01-5).
     const timing = proved ? { signedInAt: proved } : {};
     const adult = await io.findAdult(verified.id);

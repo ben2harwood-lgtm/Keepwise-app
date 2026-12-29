@@ -433,7 +433,7 @@ async function endSubscription(id: string, refundedPayment: string, config: Stri
 }
 
 /** A failed renewal need not be the only open invoice. Never accept a partial list or another membership's invoice. */
-export async function openInvoices(config: StripeConfig, id: string, fetcher: typeof fetch, status: "open" | "uncollectible" = "open") {
+export async function openInvoices(config: StripeConfig, id: string, fetcher: typeof fetch, status: "open" | "uncollectible" | "draft" = "open") {
   const query = new URLSearchParams({ subscription: id, status, limit: "100" });
   return (await listAll(config, "/v1/invoices", query, fetcher)).map((entry) => {
     const invoice = modeObject(entry, "invoice", config);
@@ -726,6 +726,35 @@ export async function retryFailedRefund(event: Record<string, unknown>, config: 
   }
   // Asked again. The record stays until the money is back, whatever Stripe sends us next.
   await returnChargesSince([owed], owed.created, config, db, fetcher);
+  return true;
+}
+
+/**
+ * A bank asks about a payment, or takes it back (H03 J01-3). It is put on record for support first, then nothing more is taken for that
+ * membership: its renewal is switched off, and Stripe stops trying any unpaid bill by itself. Access, and what the bank decides, stay
+ * with support ("A payment dispute" in docs/launch/SUBSCRIPTIONS.md). Nothing is ever refunded here: the bank may return the same money.
+ */
+export async function recordDispute(event: Record<string, unknown>, config: StripeConfig, db: SupabaseClient, fetcher: typeof fetch = fetch): Promise<boolean> {
+  if (event.type !== "charge.dispute.created") return false;
+  const disputeId = providerId(modeObject(object(event.data).object, "dispute", config).id, "(?:dp|du)");
+  const dispute = modeObject(await stripeRequest(config, `/v1/disputes/${disputeId}`, undefined, undefined, fetcher), "dispute", config);
+  if (dispute.id !== disputeId || dispute.currency !== "gbp") throw new Error("stripe_dispute");
+  const { paymentId, invoiceId } = await chargeInvoice(providerId(dispute.charge, "ch"), config, fetcher);
+  const subscription = invoiceId ? invoiceSubscription(await fetchInvoice(invoiceId, config, fetcher)) : null;
+  if ((await db.rpc("kws_note_dispute", { dispute: disputeId, payment: paymentId, subscription, amount: dispute.amount })).error) throw new Error("billing_unavailable");
+  if (!subscription) return true;
+  const sub = modeObject(await stripeRequest(config, `/v1/subscriptions/${subscription}`, undefined, undefined, fetcher), "subscription", config);
+  if (sub.id !== subscription) throw new Error("stripe_subscription");
+  if (sub.status === "canceled" || sub.status === "incomplete_expired") return true;
+  if (sub.cancel_at_period_end !== true) {
+    const off = modeObject(await stripeRequest(config, `/v1/subscriptions/${subscription}`, new URLSearchParams({ cancel_at_period_end: "true" }), undefined, fetcher), "subscription", config);
+    if (off.id !== subscription || off.cancel_at_period_end !== true) throw new Error("stripe_subscription");
+  }
+  // A new renewal's bill is a draft for about an hour, and Stripe would still take it.
+  for (const invoice of [...await openInvoices(config, subscription, fetcher, "draft"), ...await openInvoices(config, subscription, fetcher)]) {
+    const held = modeObject(await stripeRequest(config, `/v1/invoices/${invoice}`, new URLSearchParams({ auto_advance: "false" }), undefined, fetcher), "invoice", config);
+    if (held.id !== invoice || held.auto_advance !== false) throw new Error("stripe_invoice");
+  }
   return true;
 }
 

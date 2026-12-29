@@ -95,8 +95,9 @@ export async function deleteProviderUser(db: SupabaseClient, subject: string): P
   // An already deleted user is the successful retry of the same operation. Only a real 404 says so, never a redirect's body.
   if (error && !(error.status === 404 && error.code === "user_not_found")) throw new Error("provider_deletion_pending");
 }
+/** `owed`: an email saying it is done still has to go (lib/billing/retention.ts). Anyone finishing on the page sees it there. */
 export async function finishErasure(db: SupabaseClient, receipt: string,
-  removeProvider: (subject: string) => Promise<void> = subject => deleteProviderUser(db, subject)): Promise<void> {
+  removeProvider: (subject: string) => Promise<void> = subject => deleteProviderUser(db, subject), owed = false): Promise<void> {
   const hash = receiptHash(receipt);
   const read = async () => {
     const job = await db.from("kwe_erasure_jobs").select("subject").eq("receipt_hash", hash).maybeSingle();
@@ -106,7 +107,7 @@ export async function finishErasure(db: SupabaseClient, receipt: string,
   const subject = await read();
   if (subject === null) return;
   await removeProvider(subject);
-  const done = await db.from("kwe_erasure_jobs").update({ subject: null }).eq("receipt_hash", hash);
+  const done = await db.from("kwe_erasure_jobs").update(owed ? { subject: null } : { subject: null, confirm: false }).eq("receipt_hash", hash);
   // An update that matched no job reports no error, so the finished job is read back.
   if (done.error || await read() !== null) throw new Error("erasure_unavailable");
 }

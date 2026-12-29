@@ -107,6 +107,9 @@ hero-grid 16px 24.8px
 hero-lede 21px 28.56px
 hero-title 44px 45.76px
 journey-steps 16px 24.8px
+kw-apple-least 15px 23.25px
+kw-apple-monthly 15px 23.25px
+kw-apple-price 22px 28.6px
 kw-arrow 19.2px 19.2px
 kw-b-choose 16px 24.8px
 kw-b-choose__guides 16px 24.8px
@@ -424,6 +427,9 @@ hero-grid 17px 26.35px
 hero-lede 21px 28.56px
 hero-title 67.33px 70.0232px
 journey-steps 17px 26.35px
+kw-apple-least 15.9375px 24.7031px
+kw-apple-monthly 15.9375px 24.7031px
+kw-apple-price 23.375px 30.3875px
 kw-arrow 20.4px 20.4px
 kw-b-choose 17px 26.35px
 kw-b-choose__guides 17px 26.35px

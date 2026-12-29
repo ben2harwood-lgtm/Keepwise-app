@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import Link from "next/link";
 import { SiteHeader } from "../../components/SiteHeader";
+import { inStoreApp } from "../../lib/billing/offers";
 import { SiteFooter } from "../../components/SiteFooter";
 import { ClearHiddenChoices, OtherAccountClears, SignedOutNotice } from "../../components/household/ClearSavedChoices";
 import { AdultField } from "../../components/household/AdultField";
@@ -32,7 +33,7 @@ export default async function SignInPage(props: {
   // A kept sign-in that could not be renewed just now is not a sign-out: it can open this browser again.
   const signedOut = !!searchParams?.signed_out && session.status !== "authenticated" && !keptSignIn(signInHere(await cookies()));
   // An adult who is already signed in may be here to confirm it's them, so each later step must keep the form and code box.
-  const reconfirm = deleting || paying || codeAsked || ["code-no-request", "invalid", "expired", "unavailable"].includes(reason);
+  const reconfirm = deleting || paying || codeAsked || ["code-no-request", "code-wait", "invalid", "expired", "unavailable"].includes(reason);
   const down = !available || reason === "unavailable" || session.status === "unavailable";
   const unavailable = "Sign-in is not available at the moment. Please try again later.";
   // First, because it matters most to someone who has lost a phone, and an outage is when signing out everywhere fails.
@@ -40,6 +41,8 @@ export default async function SignInPage(props: {
   const notice = stillSignedIn ? (down ? `${stillSignedIn} ${unavailable}` : stillSignedIn) : down ? unavailable
     : reason === "code-invalid"
       ? "That code did not work. Check it and type it again, or request a new email."
+      : reason === "code-wait"
+        ? claimSignedOff("CLM-400-380") ? "Too many codes have been tried. Open the link in your email in this browser instead, or try a code again in an hour." : unavailable
       : reason === "code-no-request"
         ? "Type the code in the same browser where you asked for the email, within ten minutes. If that time has passed, or to sign in here instead, request a new email below."
         : reason === "invalid" || reason === "expired"
@@ -102,7 +105,7 @@ export default async function SignInPage(props: {
   );
   return (
     <>
-      <SiteHeader descriptor="Your account" />
+      <SiteHeader descriptor="Your account" storeApp={await inStoreApp()} />
       {session.status === "authenticated" ? <AdultPage owner={adultTag(session.user.id)}>{content}</AdultPage> : content}
       <SiteFooter />
     </>

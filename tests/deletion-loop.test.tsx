@@ -125,6 +125,10 @@ it("shows durable scheduled deletion, holds recovery and allows withdrawal", asy
   rpc.mockResolvedValueOnce({ data: true });
   expect((await submit("unqueue")).headers.get("location")).toContain("state=cancelled");
   expect(rpc).toHaveBeenCalledWith("kwe_cancel_deletion", { adult: "adult" });
+  // Only with a recent sign-in, like every other change here (roll-113 G02 J01-5).
+  rpc.mockClear(); mocks.session.mockResolvedValue({ status: "authenticated", signedInAt: Math.floor(Date.now() / 1000) - 601, user });
+  expect((await submit("unqueue")).headers.get("location")).toContain("/sign-in?reason=pay&next=/account/delete");
+  expect(rpc).not.toHaveBeenCalled();
 });
 it("holds unfinished billing even without a scheduled deletion", async () => {
   subs = [];
@@ -206,11 +210,28 @@ describe("deleting now, beside deleting at the end (Astra roll-46 Q04 J01-1)", (
     rpc.mockResolvedValueOnce({ data: null, error: { message: "membership_changed" } });
     expect((await submit("delete-now", { period })).headers.get("location")).toContain("state=held"); expect(mocks.process).not.toHaveBeenCalled();
   });
+  it("warns about an Apple purchase that may still go through, and never holds the deletion for it (roll-113 H05 J01-5)", async () => {
+    const line = "You started an Apple purchase that may still be waiting for approval."; subs = [];
+    let waiting: { data: unknown; error?: unknown } = { data: period };
+    rpc.mockImplementation(async (name: string) => name === "kwa_waiting" ? waiting : name === "kws_gifts_for" ? gifts : { data: { due: null, pending: false } });
+    vi.stubEnv("KEEPWISE_APPLE_IAP", "1"); mocks.withheld.add("CLM-400-358"); expect(await page()).not.toContain(line); expect(rpc.mock.calls.some(([name]) => name === "kwa_waiting")).toBe(false);
+    mocks.withheld.clear(); mocks.approved.add("CLM-400-358"); const html = await page(); expect(html).toContain(line); expect(html).toContain("Permanently delete my account");
+    for (const answer of [{ data: null }, { data: null, error: { message: "down" } }]) { waiting = answer; const none = await page(); expect(none).not.toContain(line); expect(none).toContain("Permanently delete my account"); }
+    waiting = { data: period }; vi.stubEnv("KEEPWISE_APPLE_IAP", ""); expect(await page()).not.toContain(line);
+  });
   it("says Apple goes on charging only when we sell through Apple and the line is approved", async () => {
     const link = "https://apps.apple.com/account/subscriptions"; mocks.approved.add("CLM-400-121"); vi.stubEnv("KEEPWISE_APPLE_IAP", "0"); expect(await page()).not.toContain(link);
     vi.stubEnv("KEEPWISE_APPLE_IAP", "1"); expect(await page()).toContain(link);
+    // Before sign-in too, and while only support can delete (roll-112 Q01 J01-4).
+    mocks.session.mockResolvedValueOnce({ status: "absent", user: null }); expect(await page()).toContain(link);
+    vi.stubEnv("KEEPWISE_DELETION_ROLLBACK", "1"); expect(await page()).toContain(link); vi.stubEnv("KEEPWISE_DELETION_ROLLBACK", "");
     mocks.approved.clear(); mocks.withheld.add("CLM-400-121"); expect(await page()).not.toContain(link);
   });
+});
+it("names no phone system once its shorter first line is approved (roll-112 Q03 J01-11)", async () => {
+  mocks.withheld.add("CLM-400-356"); expect(await page()).toContain("on iPhone and Android");
+  mocks.withheld.clear(); mocks.approved.add("CLM-400-356"); const html = await page();
+  expect(html).toContain("This deletes your account for the KeepWise app and keepwise.uk."); expect(html).not.toContain("Android");
 });
 it("says a cancellation is being finished only from a stored record, never from the address (Astra roll-46 Q04 J01-2)", async () => {
   subs[0].status = "past_due";

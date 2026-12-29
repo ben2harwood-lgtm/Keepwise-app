@@ -8,7 +8,7 @@ import { GIFT_TERMS } from "./gift";
 import { isPreviewSite } from "../preview";
 import { expectedPence, gbpPence, isPlan, plans, type Plan } from "../pricing";
 import { STRIPE_API_VERSION } from "./stripe-api-version.mjs";
-import { fetchInvoice, invoiceSubscription, isSubscriptionEventType, subscriptionProjection, subscriptionRefundProjection, subscriptionEventDigest, endRefundedSubscription, settleRenewalAfterRefund, voidOpenInvoices, returnLateRenewal, lateRenewalRefunded, retryFailedRefund, keepOverduePayment, refundAlreadyMade, settleEnded,
+import { fetchInvoice, invoiceSubscription, isSubscriptionEventType, subscriptionProjection, subscriptionRefundProjection, subscriptionEventDigest, endRefundedSubscription, settleRenewalAfterRefund, voidOpenInvoices, returnLateRenewal, lateRenewalRefunded, retryFailedRefund, recordDispute, keepOverduePayment, refundAlreadyMade, settleEnded,
   persistSubscriptionEvent, completeSubscriptionCheckout } from "./subscription-events";
 export const BILLING_KINDS = ["paid", "refunded", "failed", "abandoned", "canceled", "reactivated"] as const;
 export interface BillingEvent {
@@ -469,41 +469,79 @@ export async function receiveStripeEvent(request: Request, config: StripeConfig,
     providerId(event.id, "evt"); timestamp(event.created);
     if (event.object !== "event" || event.livemode !== (config.mode === "live") || event.account || event.context) throw new Error("stripe_mode");
   } catch { return new Response("Invalid event", { status: 400, headers }); }
+  try { await applyStripeEvent(event, config, db, fetcher); return new Response(null, { status: 204, headers }); }
+  catch { return new Response("Billing reconciliation held; retry later", { status: 503, headers }); }
+}
+/** Everything one message leads to. It only names an object: every fact is read again from Stripe. Anything not fully explained throws. */
+export async function applyStripeEvent(event: Record<string, unknown>, config: StripeConfig, db: SupabaseClient, fetcher: typeof fetch): Promise<void> {
+  // KW-S2: auto-renewing memberships. Subscription events, and refunds of subscription invoices,
+  // go to the subscription projection; everything else stays on the one-off path below.
+  if (isSubscriptionEventType(event.type)) {
+    if (await returnLateRenewal(event, config, db, fetcher) || await keepOverduePayment(event, config, db, fetcher)) return;
+    const projection = await subscriptionProjection(event, config, db, fetcher);
+    // Once the ending is on record the adult can buy again, so any bill they could still pay is cleared first.
+    if (projection?.kind === "subscription_state" && projection.status === "canceled") await voidOpenInvoices(config, projection.subscription, fetcher);
+    const refunded = projection?.kind === "invoice_paid" ? await refundAlreadyMade(projection, config, db, fetcher) : null;
+    if (projection) await persistSubscriptionEvent(db, projection, subscriptionEventDigest(event), refunded);
+    if (refunded) await endRefundedSubscription(refunded, config, db, fetcher);
+    // "End now" ends the subscription first and refunds second. If it stopped in between, the refund is made here.
+    if (projection?.kind === "subscription_state" && projection.status === "canceled") await settleEnded(projection.subscription, config, db, fetcher);
+    // A renewal collected across a refund made outside the account: recorded first, then refunded (Astra round 6).
+    if (projection?.kind === "invoice_paid" && !refunded) await settleRenewalAfterRefund(projection, config, db, fetcher);
+    return;
+  }
+  if (await recordDispute(event, config, db, fetcher)) return;
+  if (await retryFailedRefund(event, config, db, fetcher)) return;
+  const subscriptionRefund = await subscriptionRefundProjection(event, config, db, fetcher);
+  if (subscriptionRefund) {
+    if (await lateRenewalRefunded(subscriptionRefund, config, db, fetcher)) return;
+    await persistSubscriptionEvent(db, subscriptionRefund, subscriptionEventDigest(event));
+    // Recorded first, then the subscription ends: a failure here answers 503, Stripe retries, and the record is
+    // the same event again (no-op).
+    await endRefundedSubscription(subscriptionRefund, config, db, fetcher);
+    return;
+  }
+  const projection = await nativeProjection(event, config, db, fetcher);
+  if (projection) {
+    // Stable native identity digest: mutable retrieved state must not create a
+    // conflicting digest when the same success event is retried after a refund.
+    const sourceDigest = createHash("sha256").update(JSON.stringify({ id: event.id, type: event.type,
+      objectId: object(object(event.data).object).id, created: event.created, livemode: event.livemode })).digest("hex");
+    await persistBillingEvent(db, projection, sourceDigest);
+  }
+}
+
+/** The most calls one paid checkout takes to record, with room for a payment that has been refunded since. */
+export const CHECKOUT_CALLS = 27;
+/**
+ * A payment page Stripe should have told us the end of (H03 J01-1). Stripe stops repeating a message after three days, and only the
+ * first payment opens a membership, so the timer asks about each of our own unfinished checkouts and records what it finds exactly as
+ * the message would have. waiting: not paid, or Stripe didn't answer. settled: recorded, or over without a payment. stuck: paid, and it
+ * could not be recorded, or nobody could say for two days.
+ */
+export async function recheckCheckout(row: { id: string; session: string; made: string }, config: StripeConfig, db: SupabaseClient, now: Date,
+  fetcher: typeof fetch): Promise<"waiting" | "settled" | "stuck"> {
+  let paid = false;
   try {
-    // KW-S2: auto-renewing memberships. Subscription events, and refunds of subscription invoices,
-    // go to the subscription projection; everything else stays on the one-off path below.
-    if (isSubscriptionEventType(event.type)) {
-      if (await returnLateRenewal(event, config, db, fetcher) || await keepOverduePayment(event, config, db, fetcher)) return new Response(null, { status: 204, headers });
-      const projection = await subscriptionProjection(event, config, db, fetcher);
-      // Once the ending is on record the adult can buy again, so any bill they could still pay is cleared first.
-      if (projection?.kind === "subscription_state" && projection.status === "canceled") await voidOpenInvoices(config, projection.subscription, fetcher);
-      const refunded = projection?.kind === "invoice_paid" ? await refundAlreadyMade(projection, config, db, fetcher) : null;
-      if (projection) await persistSubscriptionEvent(db, projection, subscriptionEventDigest(event), refunded);
-      if (refunded) await endRefundedSubscription(refunded, config, db, fetcher);
-      // "End now" ends the subscription first and refunds second. If it stopped in between, the refund is made here.
-      if (projection?.kind === "subscription_state" && projection.status === "canceled") await settleEnded(projection.subscription, config, db, fetcher);
-      // A renewal collected across a refund made outside the account: recorded first, then refunded (Astra round 6).
-      if (projection?.kind === "invoice_paid" && !refunded) await settleRenewalAfterRefund(projection, config, db, fetcher);
-      return new Response(null, { status: 204, headers });
+    const sessionId = providerId(row.session, sessionPrefix(config));
+    const session = modeObject(await stripeRequest(config, `/v1/checkout/sessions/${sessionId}`, undefined, undefined, fetcher), "checkout.session", config);
+    if (session.id !== sessionId || session.client_reference_id !== row.id) throw new Error("stripe_session");
+    if (session.payment_status !== "paid") return session.status === "expired" ? "settled" : "waiting";
+    paid = true;
+    // Names of our own, the same on every try, so a second one never records anything twice.
+    const message = (type: string, on: string, object: string, created: unknown) => ({ object: "event", type, created, livemode: config.mode === "live",
+      id: `evt_kwsrecheck_${createHash("sha256").update(`${type}:${on}`).digest("hex").slice(0, 40)}`,
+      data: { object: { id: on, object, livemode: config.mode === "live" } } });
+    const recurring = session.mode === "subscription";
+    await applyStripeEvent(message("checkout.session.completed", sessionId, "checkout.session",
+      recurring ? Math.floor(now.getTime() / 1000) : session.created), config, db, fetcher);
+    if (recurring) {
+      const invoiceId = providerId(session.invoice, "in");
+      // Dated by the payment itself, so the date never changes between tries and is never before it.
+      const paid = list((await fetchInvoice(invoiceId, config, fetcher)).payments).find((p) => p.status === "paid");
+      const { paid_at } = object(object(paid).status_transitions);
+      await applyStripeEvent(message("invoice.paid", invoiceId, "invoice", paid_at), config, db, fetcher);
     }
-    if (await retryFailedRefund(event, config, db, fetcher)) return new Response(null, { status: 204, headers });
-    const subscriptionRefund = await subscriptionRefundProjection(event, config, db, fetcher);
-    if (subscriptionRefund) {
-      if (await lateRenewalRefunded(subscriptionRefund, config, db, fetcher)) return new Response(null, { status: 204, headers });
-      await persistSubscriptionEvent(db, subscriptionRefund, subscriptionEventDigest(event));
-      // Recorded first, then the subscription ends: a failure here answers 503, Stripe retries, and the record is
-      // the same event again (no-op).
-      await endRefundedSubscription(subscriptionRefund, config, db, fetcher);
-      return new Response(null, { status: 204, headers });
-    }
-    const projection = await nativeProjection(event, config, db, fetcher);
-    if (projection) {
-      // Stable native identity digest: mutable retrieved state must not create a
-      // conflicting digest when the same success event is retried after a refund.
-      const sourceDigest = createHash("sha256").update(JSON.stringify({ id: event.id, type: event.type,
-        objectId: object(object(event.data).object).id, created: event.created, livemode: event.livemode })).digest("hex");
-      await persistBillingEvent(db, projection, sourceDigest);
-    }
-    return new Response(null, { status: 204, headers });
-  } catch { return new Response("Billing reconciliation held; retry later", { status: 503, headers }); }
+    return "settled";
+  } catch { return paid || now.getTime() - Date.parse(row.made) > 2 * 86_400_000 ? "stuck" : "waiting"; }
 }

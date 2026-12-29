@@ -53,7 +53,7 @@ function database(fail?: string, apple: object[] = []) {
 }
 
 beforeEach(() => {
-  vi.mocked(getAdultSession).mockResolvedValue({ status: "authenticated", user: adult, expiresAt: 2_000_000_000 });
+  vi.mocked(getAdultSession).mockResolvedValue({ status: "authenticated", user: adult, expiresAt: 2_000_000_000, signedInAt: Math.floor(Date.now() / 1000) });
 });
 afterEach(() => vi.resetAllMocks());
 
@@ -153,7 +153,7 @@ it("keeps an unconfirmed checkout visible without counting a charge or refund", 
 it("household cover never exports the payer's purchases, subscriptions, payments or refunds", async () => {
   const { rows, from } = database();
   const user = { ...adult, id: "covered", email: "covered@example.test", viaHousehold: true };
-  vi.mocked(getAdultSession).mockResolvedValue({ status: "authenticated", user, expiresAt: 2_000_000_000 });
+  vi.mocked(getAdultSession).mockResolvedValue({ status: "authenticated", user, expiresAt: 2_000_000_000, signedInAt: Math.floor(Date.now() / 1000) });
   rows.billing_intents.push({ ...intent, id: "own", user_id: user.id, auth_subject: "covered-subject", session_id: null, refunded: true });
   const data = await (await GET()).json();
   expect(data).toMatchObject({ email: user.email, purchases: [{ id: "own" }], subscriptions: [], payments: [],
@@ -172,4 +172,22 @@ it.each([["absent", 401], ["unavailable", 503]] as const)("handles an %s session
   vi.mocked(getAdultSession).mockResolvedValue({ status, user: null });
   expect((await GET()).status).toBe(code);
   expect(getDb).not.toHaveBeenCalled();
+});
+
+it("asks a browser signed in long ago for a new sign-in before it hands the file over (roll-113 G02 J01-6)", async () => {
+  vi.stubEnv("APP_URL", "https://keepwise.example");
+  for (const signedInAt of [undefined, Math.floor(Date.now() / 1000) - 3601]) {
+    database();
+    vi.mocked(getAdultSession).mockResolvedValue({ status: "authenticated", user: adult, expiresAt: 2_000_000_000, signedInAt });
+    const page = renderToStaticMarkup(await AccountPage({}));
+    vi.mocked(getDb).mockClear();
+    const response = await GET();
+    expect(response.status).toBe(303);
+    expect(response.headers.get("location")).toBe("https://keepwise.example/sign-in?reason=pay&next=%2Faccount");
+    expect(getDb).not.toHaveBeenCalled();
+    // The apps fetch the file themselves and refuse a redirect, so there the page sends the adult to sign in first.
+    expect(page).not.toContain("/api/account/export");
+    expect(page).toContain('href="/sign-in?reason=pay&amp;next=%2Faccount"');
+  }
+  vi.unstubAllEnvs();
 });

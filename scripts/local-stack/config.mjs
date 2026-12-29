@@ -82,4 +82,9 @@ export const SQL_FILES = [
   "supabase/migrations/kwa_r85_fixes.sql",
   "supabase/migrations/kwa_r106_fixes.sql",
   "supabase/migrations/kws_r106_fixes.sql",
+  "supabase/migrations/kwa_r113_fixes.sql",
+  "supabase/migrations/kwe_r113_fixes.sql",
+  "supabase/migrations/kwl_r113_signin.sql",
+  "supabase/migrations/kws_r113_buying.sql",
+  "supabase/migrations/kwn_r113_notices.sql",
 ];

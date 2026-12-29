@@ -135,6 +135,37 @@ describe("the membership timer", () => {
     expect((await run([500, "2"], [503, "0"])).key).toBe(two.key);
   });
 
+  it("tells support what a run found though nothing failed, keeps it over the second try, and then lets the site forget it (roll-113 Q01 J01-4)", async () => {
+    const run = async (accepted: number, ...answers: [number, Record<string, string>][]) => {
+      const bodies: unknown[] = []; const texts: string[] = [];
+      const fetcher = vi.fn(async (_url: unknown, init?: RequestInit) => { texts.push(JSON.parse(String(init!.body)).text); return new Response("{}", { status: accepted }); });
+      const e = { RETENTION_TIMER_SECRET: "r".repeat(32), NOTICES_JOB_SECRET: SECRET, APP_URL: "https://keepwise.uk", RESEND_API_KEY: "re_test", NOTICES_FROM: "hello@keepwise.uk",
+        APP: { fetch: async (request: Request) => {
+          if (!request.url.endsWith("/retention")) return new Response("{}");
+          bodies.push(await request.json()); const [status, headers] = answers.shift() ?? [200, {}]; return new Response("{}", { status, headers });
+        } } };
+      return { failures: await tick(e as never, new Date("2027-01-10T03:00:00Z"), { wait: async () => {}, fetcher }), bodies, texts };
+    };
+    const told = { mode: "told", untold: 2 }, erase = { mode: "erase" };
+    const fine = await run(200, [200, { "x-untold": "2", "x-holds-due": "1" }]);
+    expect(fine.failures).toEqual([{ name: "retention", problem: "2 deleted without an email to say so, reported at 03:00, 1 safety hold to look at again", ran: true }]);
+    expect(fine.bodies).toEqual([erase, told]); expect(fine.texts[0]).toContain("These jobs ran, and somebody needs to look at what they found:"); expect(fine.texts[0]).not.toContain("could not finish");
+    // The second try doesn't answer, or finds the same ones again.
+    expect((await run(200, [500, { "x-untold": "2" }], [503, {}])).bodies).toEqual([erase, erase, told]);
+    expect((await run(200, [500, { "x-untold": "2" }], [200, { "x-untold": "2" }])).bodies).toEqual([erase, erase, told]);
+    // Support wasn't told, so the site keeps them for the next run.
+    expect((await run(500, [200, { "x-untold": "2" }])).bodies).toEqual([erase]);
+    expect((await run(200, [200, { "x-untold": "0", "x-holds-due": "0" }])).failures).toEqual([]);
+  });
+
+  it("tells support about a notice held over midnight, which no later run finds (roll-113 H08 J01-4)", async () => {
+    const fetcher = vi.fn(async () => new Response("{}"));
+    const e = { NOTICES_JOB_SECRET: SECRET, APP_URL: "https://keepwise.uk", RESEND_API_KEY: "re_test", NOTICES_FROM: "hello@keepwise.uk",
+      APP: { fetch: async (request: Request) => new Response("{}", (await request.json() as { only?: string }).only === "renewals" ? { headers: { "x-sent-late": "1" } } : {}) } };
+    expect(await tick(e as never, new Date("2027-01-11T00:00:00Z"), { fetcher })).toEqual([{ name: "renewals", problem: "1 sent after the last safe day, at 00:00", ran: true }]);
+    expect(fetcher).toHaveBeenCalledTimes(1);
+  });
+
   it("has no public address, no logs, no secrets and one schedule", () => {
     const text = readFileSync("wrangler.timer.jsonc", "utf8");
     const config = JSON.parse(text.replace(/^\s*\/\/.*$/gm, ""));

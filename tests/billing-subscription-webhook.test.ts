@@ -4,7 +4,9 @@ import { recurringPrice, subscriptionLine } from "./helpers/subscription-line";
 import { createHmac } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { POST } from "../app/api/billing/webhook/route";
-import { stripeConfig } from "../lib/billing/fulfilment";
+import { CHECKOUT_CALLS, recheckCheckout, stripeConfig } from "../lib/billing/fulfilment";
+import { recoverCancellations } from "../lib/notices/cancellation-recovery";
+import { RUN_REQUESTS } from "../lib/notices/request-budget";
 import { completeSubscriptionCheckout, refundPaymentsAfterRefund, settleOwedRefunds, subscriptionProjection } from "../lib/billing/subscription-events";
 vi.mock("../lib/db", () => ({ getDb: vi.fn() }));
 import { getDb } from "../lib/db";
@@ -1035,5 +1037,101 @@ describe("verified Plus invoices", () => {
     expect(f.rpc.mock.calls[0][1].e).toMatchObject({ kind: "invoice_refunded", invoice: "in_fixture",
       family: { invoice: "in_family", restore, cancelInfoAt: info } });
     expect(f.subscription.status).toBe("canceled");
+  });
+});
+
+describe("a payment a bank asks about (H03 J01-3)", () => {
+  const dispute = () => notification("charge.dispute.created", { object: "dispute", id: "du_one", livemode: false }, "evt_dispute");
+  function disputed(more: Record<string, unknown> = {}) {
+    const f = fixture(); const posts: [string, string][] = []; const base = f.fetcher;
+    const fetcher = vi.fn(async (input: string | URL | Request, init?: RequestInit) => {
+      const { pathname } = new URL(String(input));
+      if (pathname === "/v1/disputes/du_one") return Response.json({ object: "dispute", id: "du_one", livemode: false, charge: "ch_sub", amount: 9900, currency: "gbp", ...more });
+      if (init?.method === "POST") posts.push([pathname, String(init.body)]);
+      if (init?.method === "POST" && pathname === "/v1/subscriptions/sub_fixture") f.subscription.cancel_at_period_end = true;
+      if (init?.method === "POST" && pathname === "/v1/invoices/in_fixture") return Response.json({ ...f.invoice, auto_advance: false });
+      return base(input, init);
+    });
+    vi.stubGlobal("fetch", fetcher); return { ...f, posts };
+  }
+  it("is put on record first, then nothing more is taken, and nothing is refunded", async () => {
+    const f = disputed(); f.rpc.mockResolvedValueOnce({ error: { message: "down" } } as never);
+    expect((await POST(signed(dispute()))).status).toBe(503); expect(f.posts).toEqual([]);
+    expect((await POST(signed(dispute()))).status).toBe(204);
+    expect(f.rpc).toHaveBeenLastCalledWith("kws_note_dispute", { dispute: "du_one", payment: "pi_sub", subscription: "sub_fixture", amount: 9900 });
+    expect(f.posts).toEqual([["/v1/subscriptions/sub_fixture", "cancel_at_period_end=true"]]);
+    // Told again: renewal is already off.
+    expect((await POST(signed(dispute()))).status).toBe(204); expect(f.posts).toHaveLength(1);
+  });
+  it("stops Stripe trying an unpaid bill, leaves an ended membership alone, and keeps a gift for support", async () => {
+    const owing = disputed(); owing.invoice.status = "open"; owing.subscription.status = "past_due";
+    expect((await POST(signed(dispute()))).status).toBe(204); expect(owing.posts).toContainEqual(["/v1/invoices/in_fixture", "auto_advance=false"]);
+    const draft = disputed(); draft.invoice.status = "draft";
+    expect((await POST(signed(dispute()))).status).toBe(204); expect(draft.posts).toContainEqual(["/v1/invoices/in_fixture", "auto_advance=false"]);
+    const ended = disputed(); ended.subscription.status = "canceled";
+    expect((await POST(signed(dispute()))).status).toBe(204); expect(ended.posts).toEqual([]); expect(ended.rpc).toHaveBeenCalledTimes(1);
+    const gift = disputed(); gift.invoicePayments.data = [];
+    expect((await POST(signed(dispute()))).status).toBe(204); expect(gift.posts).toEqual([]);
+    expect(gift.rpc).toHaveBeenCalledWith("kws_note_dispute", expect.objectContaining({ payment: "pi_sub", subscription: null }));
+    const wrong = disputed({ livemode: true });
+    expect((await POST(signed(dispute()))).status).toBe(503); expect(wrong.rpc).not.toHaveBeenCalled();
+  });
+});
+
+describe("a payment nobody told us about (H03 J01-1)", () => {
+  const intent = "12345678-1234-4234-8234-123456789abc"; const row = { id: intent, session: "cs_test_lost", made: iso(seconds - 4 * 86400) };
+  function lost(over: Record<string, unknown> = {}) {
+    const f = fixture(); const base = f.fetcher;
+    const session = { object: "checkout.session", id: "cs_test_lost", livemode: false, mode: "subscription", status: "complete", payment_status: "paid",
+      client_reference_id: intent, payment_link: null, metadata: {}, currency: "gbp", amount_total: 9900, amount_subtotal: 9900, automatic_tax: { enabled: false },
+      total_details: { amount_discount: 0, amount_tax: 0, amount_shipping: 0 }, payment_intent: null, invoice: "in_fixture", subscription: "sub_fixture", ...over };
+    const fetcher = vi.fn(async (input: string | URL | Request, init?: RequestInit) => {
+      const { pathname } = new URL(String(input));
+      if (pathname === "/v1/checkout/sessions/cs_test_lost") return Response.json(session);
+      if (pathname === "/v1/checkout/sessions/cs_test_lost/line_items") return Response.json({ object: "list", has_more: false, data: [{ price: f.invoice && recurringPrice("price_fixture", 9900, "year"),
+        quantity: 1, currency: "gbp", amount_subtotal: 9900, amount_total: 9900, amount_discount: 0, amount_tax: 0 }] });
+      if (pathname === "/v1/subscriptions/sub_fixture" && init?.method === "POST") {
+        const end = Number(new URLSearchParams(String(init.body)).get("trial_end")); f.subscription.status = "trialing";
+        Object.assign(f.subscription, { trial_end: end }); f.subscription.items.data[0].current_period_end = end; return Response.json(f.subscription);
+      }
+      return base(input, init);
+    });
+    vi.stubGlobal("fetch", fetcher); Object.assign(f.subscription, { latest_invoice: "in_fixture" });
+    const plain = f.db as unknown as { from: (t: string) => unknown }; const from = plain.from;
+    plain.from = (table: string) => table === "billing_intents" ? { select: () => ({ eq: () => ({ single: async () => ({ error: null, data: { id: intent, session_id: "cs_test_lost", tier: "system", plan: "family-year",
+      amount_pence: 9900, currency: "GBP", price_id: "price_fixture", user_id: "adult", auth_subject: "subject", created_at: iso(seconds - 4 * 86400), payment_id: null } }) }) }) }
+      : table === "users" ? { select: () => ({ eq: () => ({ single: async () => ({ error: null, data: { id: "adult", auth_subject: "subject" } }) }) }) } : from(table);
+    return { ...f, fetcher };
+  }
+  const names = (f: ReturnType<typeof lost>) => f.rpc.mock.calls.map(([name]) => name);
+  it("binds the membership and records its first payment as the messages would have, the same way on every try", async () => {
+    const f = lost(); const check = () => recheckCheckout(row, stripeConfig()!, f.db, new Date(now), f.fetcher);
+    expect(await check()).toBe("settled"); expect(names(f)).toEqual(["kws_bind_subscription", "kws_apply_event"]);
+    const [, first] = f.rpc.mock.calls[1];
+    expect(first.e).toMatchObject({ kind: "invoice_paid", renewal: false, paymentId: "pi_sub", paidAt: accessStarts, occurredAt: accessStarts });
+    expect(f.fetcher.mock.calls.length + f.rpc.mock.calls.length + 4).toBeLessThanOrEqual(CHECKOUT_CALLS);
+    f.rpc.mockClear(); await check(); expect(f.rpc.mock.calls[1][1]).toEqual(first);
+  });
+  it("says when a person is needed, and never for a page nobody paid on", async () => {
+    const check = (f: ReturnType<typeof lost>, made = row.made) => recheckCheckout({ ...row, made }, stripeConfig()!, f.db, new Date(now), f.fetcher);
+    const refused = lost(); refused.rpc.mockResolvedValue({ error: { message: "down" } } as never); expect(await check(refused, iso(seconds - 7200))).toBe("stuck");
+    expect(await check(lost({ status: "expired", payment_status: "unpaid", subscription: null, invoice: null }))).toBe("settled");
+    expect(await check(lost({ status: "open", payment_status: "unpaid", subscription: null, invoice: null }))).toBe("waiting");
+    const other = lost({ client_reference_id: "someone-else" }); expect(await check(other, iso(seconds - 7200))).toBe("waiting"); expect(await check(other)).toBe("stuck");
+    expect(other.rpc).not.toHaveBeenCalled();
+  });
+  it("runs on the timer, inside its calls, and tells support about what is left", async () => {
+    const f = lost(); const notes: unknown[] = []; let calls = 0; const sent: string[] = [];
+    const work = [{ kind: "dispute", id: "du_one", session: null, made: row.made, stuck: true, due: false }, { kind: "checkout", ...row, stuck: false, due: true },
+      { kind: "checkout", ...row, id: "stuck-one", stuck: true, due: false }];
+    const db = { from: (t: string) => { calls++; return t === "kws_refund_holds" ? { select: () => ({ is: async () => ({ data: [], error: null }), eq: () => ({ maybeSingle: async () => ({ data: null, error: null }) }) }) } : (f.db as unknown as { from: (t: string) => unknown }).from(t); },
+      rpc: async (name: string, args: never) => { calls++; if (name === "kws_note_checkout") notes.push(args);
+        return name === "kws_payment_work" ? { data: work, error: null } : name.startsWith("kws_bind") || name === "kws_apply_event" ? f.rpc(name, args) : { data: [], error: null }; } };
+    const sender = { name: "outbox", identity: "one", send: async (m: { text: string }) => { sent.push(m.text); return { id: "em_1" }; } };
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const result = await recoverCancellations(db as never, sender as never, "https://keepwise.test", new Date(now), false);
+    expect(names(f)).toEqual(["kws_bind_subscription", "kws_apply_event"]); expect(notes).toEqual([{ intent, outcome: "settled" }]);
+    expect(result.needsSupport).toBe(2); expect(sent[0]).toContain("dispute:du_one"); expect(sent[0]).toContain("checkout:stuck-one"); expect(sent[0]).not.toContain(intent);
+    expect(calls + f.fetcher.mock.calls.length + 1).toBeLessThanOrEqual(RUN_REQUESTS);
   });
 });

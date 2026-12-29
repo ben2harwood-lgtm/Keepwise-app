@@ -18,8 +18,9 @@ const FRESH_SECONDS = 600;
 
 /**
  * The iPhone app hands over a payment Apple has signed. It stays open whether or not anything is on sale, because somebody has
- * already paid. The app finishes the payment with Apple only after `recorded: true` for the account it asked for, and keeps
- * and resends it after any 5xx. A refusal never says anything about another account.
+ * already paid. The app finishes the payment with Apple only after `recorded: true` for the account it asked for, or `over`: its
+ * account has gone and Apple says it has ended, so it opens nothing for anybody. It keeps and resends it after any 5xx. A refusal
+ * never says anything about another account.
  */
 export async function POST(request: Request): Promise<Response> {
   const store = appleStore();
@@ -38,7 +39,7 @@ export async function POST(request: Request): Promise<Response> {
       { adult: user, restore: body.restore === true, fresh: recentlyProved(signedInAt, FRESH_SECONDS) });
     if (result.outcome === "recorded") return answer({ recorded: true, access: result.access, until: result.until, account: accountMark(user.id) });
     if (result.outcome === "sign_in_again") return answer({ recorded: false, reason: "sign_in_again" }, 401);
-    return answer({ recorded: false, reason: result.outcome === "other_account" ? "other_account" : "needs_support" }, 409);
+    return answer({ recorded: false, reason: result.outcome === "other_account" || result.outcome === "over" ? result.outcome : "needs_support" }, 409);
   } catch (error) {
     if (error instanceof NotSigned) return answer({ recorded: false, reason: "needs_support" }, 409);
     return answer({ recorded: false }, 503);

@@ -3,6 +3,7 @@ import { brand } from "../brand";
 import { syncLive } from "../sync/switch";
 import { gbpPence } from "../pricing";
 import { giftWordingReady } from "../notices/wording";
+import { claimSignedOff } from "../trust/claims";
 import { cancelDeadlines, commercialRefundEnds, endOfUkDay, ukDate } from "./subscription";
 
 export const GIFT_TERMS = "After payment, save your confirmation on the gift page. A late save can delay release. You can’t download or use the code until the 14-day refund window and any longer cancellation period have ended. While it’s locked, you can cancel on the gift page for a full refund. The 365 days start when the recipient redeems the code, even if they already have access. The gift doesn’t renew. Any existing subscription continues separately.";
@@ -24,11 +25,11 @@ const GIFT_OFFER = "One payment gives the recipient 365 days of access from rede
 export const giftOffer = () => syncLive() ? GIFT_OFFER.replace(" Other adults cannot currently access this membership through their own accounts.", "") : GIFT_OFFER;
 export const GIFT_DELIVERY = "Your gift code is delivered online through your gift page once it unlocks.";
 /** For the account deletion page: a gift without a code, or with one the buyer hasn't said they received (kws_r106_fixes.sql). */
-export const GIFT_DELETED = "If you haven’t told us on your gift page that a gift’s code file has arrived, deleting your account cancels that gift, and we refund it in full to your original card. Its code then stops working, even if you have already passed it on.";
+export const GIFT_DELETED = "If a gift is unused and you haven’t told us on your gift page that its code file has arrived, deleting your account cancels that gift, and we refund it in full to your original card. Its code then stops working, even if you have already passed it on.";
 /** The other kind: the buyer said the code file arrived. Nobody can ask for it again once the account has gone. */
 export const GIFT_CODE_CHECK = "You told us that the code file for a gift you bought has arrived, so deleting your account does not cancel or refund that gift. Check that you, or the person you gave it to, still have the file. We cannot send it again after your account is deleted. If nobody has it, replace the code on your gift page first.";
 /** On the gift page, once a code has been made. */
-export const GIFT_CODE_ARRIVED = "Once the code file has arrived, refresh this page and choose “I have the gift code”. If you delete your KeepWise account without telling us, we cancel the gift and refund it.";
+export const GIFT_CODE_ARRIVED = "Once the code file has arrived, refresh this page and choose “I have the gift code”. If you delete your KeepWise account without telling us and the gift is still unused, we cancel the gift and refund it.";
 export const GIFT_UNCHECKED = "We couldn’t check whether you have bought a gift that hasn’t been used. If you have, use your gift page before you delete your account.";
 const howToCancel = (where: string) => `To cancel without giving a reason, choose "Refund this unused gift" ${where} or send us a clear message by email or post using the details above before the deadline. You can use this optional form.`;
 const cancelForm = (seller: string, ordered?: string) => `To ${seller}\nI hereby give notice that I cancel my contract for the ${brand.name} gift membership above. ${!giftWordingReady() ? "" : ordered ? `Ordered on ${ordered}. ` : "Ordered on ______. "}Name ______ Address ______ Date ______ Signature (paper only) ______`;
@@ -154,9 +155,21 @@ export async function giftConfirmation(db: SupabaseClient, buyer: string, intent
 export const giftCopyDays = (gift: Pick<Gift, "copy_days">, now = new Date()): string[] => [...new Set([...gift.copy_days ?? [], ukDate(fileDate(now))])];
 export const giftCopyDay = (isoDay: string) => lastDay(endOfUkDay(isoDay));
 
-/** The buyer says which file arrived. Only now do its dates count. False when no file was downloaded that day. */
+/** Added to the kept copy when its dates moved. */
+export const giftLateNote = (release: Date) => `You told us on a later day that this file had arrived, so we have moved your dates. You can now cancel and get all your money back until the end of ${lastDay(release)} (UK time). The gift code becomes available no earlier than the start of ${day(release)}.`;
+
+/**
+ * The buyer says which file arrived. Only now do its dates count. If they say so on a later UK day, the file may have finished
+ * arriving after midnight, so the database takes the next day's dates (kwn_r113_notices.sql). They only ever move later.
+ * False when no file was downloaded that day.
+ */
 export async function giftConfirmationSaved(db: SupabaseClient, buyer: string, intent: string, mode: "test" | "live", copyDay: string): Promise<boolean> {
-  const { data, error } = await db.rpc("kws_gift_confirmation_saved", { buyer, intent, mode, day: copyDay });
+  const gift = (await buyerGifts(db, buyer, mode)).find(row => row.intent === intent);
+  if (!gift) throw new Error("gift_unavailable");
+  const next = new Date(Date.parse(`${copyDay}T12:00:00Z`) + 86_400_000);
+  const late = giftDeadlines(new Date(gift.paid_at), next, gift.emailed_at ? new Date(gift.emailed_at) : null).promised;
+  const { data, error } = await db.rpc("kws_gift_confirmation_saved", { buyer, intent, mode, day: copyDay,
+    late_release: late.toISOString(), late_note: claimSignedOff("CLM-400-396") ? giftLateNote(late) : null });
   if (error) throw new Error("gift_unavailable");
   return data === true;
 }

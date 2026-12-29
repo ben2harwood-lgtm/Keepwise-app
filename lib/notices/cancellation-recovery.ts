@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { stripeConfig } from "../billing/fulfilment";
+import { CHECKOUT_CALLS, recheckCheckout, stripeConfig } from "../billing/fulfilment";
 import { refundPayment, settleOwedRefunds } from "../billing/subscription-events";
 import { memberSubscription } from "../billing/membership-account";
 import { addDays, endOfUkDay, ukDate } from "../billing/uk-days.mjs";
@@ -49,8 +49,8 @@ interface GiftWork { intent: string; payment: string; amount: number; requested_
 /** The most calls one refund, and one cancellation with its refund, normally take. Neither starts without room for them. */
 const GIFT_CALLS = 5;
 export const CANCELLATION_CALLS = 18;
-/** Left for the gift list, the held refunds and support's email. */
-const LAST_CALLS = 4;
+/** Left for the gift list, the held refunds, the payment list and support's email. */
+const LAST_CALLS = 5;
 /** Of those, support's email: its place, then the email. */
 const SUPPORT_CALLS = 2;
 const TICK_MS = 5 * 60_000;
@@ -94,9 +94,27 @@ async function recoverGifts(db: SupabaseClient, budget: RequestBudget, now: Date
 /** Finishes the refunds we owe, then says how many need a person. Told on every run until each is closed (docs/launch/SUBSCRIPTIONS.md). */
 async function heldRefunds(db: SupabaseClient, budget: RequestBudget, now: Date, dryRun: boolean): Promise<string[]> {
   let left: number;
-  try { left = await settleOwedRefunds(db, stripeConfig(), now, budget.fetch(fetch, SUPPORT_CALLS), dryRun, () => budget.room(GIFT_CALLS + SUPPORT_CALLS)); }
+  try { left = await settleOwedRefunds(db, stripeConfig(), now, budget.fetch(fetch, SUPPORT_CALLS + 1), dryRun, () => budget.room(GIFT_CALLS + SUPPORT_CALLS + 1)); }
   catch { return ["failed refunds: the list could not be read, check kws_refund_holds"]; }
   return left ? [`failed refunds: ${left} to return by hand, check kws_refund_holds and "A refund that failed" in docs/launch/SUBSCRIPTIONS.md`] : [];
+}
+
+/** Paid checkouts we were never told about, and payments a bank is asking about (H03 J01-1, J01-3). Told on every run until each is closed. */
+async function checkPayments(db: SupabaseClient, budget: RequestBudget, now: Date, dryRun: boolean): Promise<string[]> {
+  const { data, error } = await db.rpc("kws_payment_work", { at: now.toISOString(), mode: giftMode() });
+  if (error || !Array.isArray(data)) return ["payments: the list could not be read, check kws_payment_work"];
+  const alerts: string[] = []; const config = stripeConfig();
+  for (const row of data as { kind: "dispute" | "checkout"; id: string; session: string; made: string; stuck: boolean; due: boolean }[]) {
+    if (row.kind === "dispute") { alerts.push(`dispute:${row.id} — a bank is asking about this payment, see "A payment dispute" in docs/launch/SUBSCRIPTIONS.md`); continue; }
+    let stuck = row.stuck;
+    if (row.due && config && !dryRun && budget.room(CHECKOUT_CALLS + SUPPORT_CALLS + 1)) {
+      const outcome = await recheckCheckout(row, config, db, now, budget.fetch(fetch, SUPPORT_CALLS + 1));
+      // Not noted: it stays on the list and is looked at again on the next run.
+      if (!(await db.rpc("kws_note_checkout", { intent: row.id, outcome })).error) stuck = outcome === "stuck";
+    }
+    if (stuck) alerts.push(`checkout:${row.id} — check this payment at Stripe now, see "Paid, but nothing opened" in docs/launch/SUBSCRIPTIONS.md`);
+  }
+  return alerts;
 }
 
 /** Only opaque request keys go to support. Each run starts at a different place in the work, so the lines are sorted. Repeated identical alerts share a key for six hours. */
@@ -144,7 +162,7 @@ export async function recoverCancellations(client: SupabaseClient, sender: Email
     if (issue) alerts.push(issue);
   }
   const gifts = await recoverGifts(db, budget, now, dryRun);
-  alerts.push(...gifts.alerts, ...await heldRefunds(db, budget, now, dryRun));
+  alerts.push(...gifts.alerts, ...await heldRefunds(db, budget, now, dryRun), ...await checkPayments(db, budget, now, dryRun));
   let alerted: boolean | undefined;
   if (!dryRun && alerts.length) {
     console.error("cancellation_needs_support", { count: alerts.length });

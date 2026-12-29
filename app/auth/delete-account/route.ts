@@ -78,11 +78,12 @@ export async function POST(request: NextRequest) {
       const adult = session.user.id;
       // Another adult may have signed in here since the page was made. Nothing of theirs changes (R73 J01-2).
       if (owner !== adultTag(adult)) return back("confirm");
+      // Every change here needs a recent sign-in, calling a deletion off too (roll-113 G02 J01-5).
+      if (!freshForDeletion(session.signedInAt)) return action === "unqueue" ? go("/sign-in?reason=pay&next=/account/delete") : reauthenticate();
       if (action === "unqueue") {
         const result = await db.rpc("kwe_cancel_deletion", { adult });
         return back(!result.error && result.data === true ? "cancelled" : "held");
       }
-      if (!freshForDeletion(session.signedInAt)) return reauthenticate();
       const identity = await db.from("users").select("auth_subject,email").eq("id", session.user.id).single();
       if (identity.error || !identity.data?.auth_subject) return back("retry");
       const expected = erasureReceipt(identity.data.auth_subject);

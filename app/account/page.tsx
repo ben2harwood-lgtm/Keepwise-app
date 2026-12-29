@@ -7,6 +7,7 @@ import { redirect } from "next/navigation";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { getAdultSession } from "../../lib/auth/session";
+import { DOWNLOAD_AGAIN, PAY_FRESH_SECONDS, recentlyProved } from "../../lib/auth/renewal";
 import { getDb } from "../../lib/db";
 import { foundingEnds, giftCoversAccess } from "../../lib/billing/founding";
 import { START_NOW_FIELD, GIFT_SALES_READY, SUBSCRIPTION_BILLING_READY, upgradeStartWording } from "../../lib/checkout";
@@ -18,7 +19,7 @@ import { paymentsHere } from "../../lib/billing/available";
 import { purchaseDetails } from "../../lib/billing/standing";
 import { servedPath } from "../../lib/release";
 import { brand } from "../../lib/brand";
-import { membershipState, refundDeadline, refundMessage, renewalMarker, unpaidMessage, type MembershipState } from "../../lib/billing/membership-state";
+import { membershipState, refundDeadline, refundMessage, renewalMarker, RENEWAL_TOO_LATE, unpaidMessage, type MembershipState } from "../../lib/billing/membership-state";
 import { MONTHLY_BILLING } from "../../lib/offer";
 import { monthlyReminders, yearlyReminders } from "../../lib/notices/schedule";
 import { gbp, gbpPence, plans } from "../../lib/pricing";
@@ -227,11 +228,12 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   const progressNotes: Record<string, string> = {
     ...(upgradeAsked && { upgrading: "We are checking your upgrade payment. Reload your account in a moment. You do not need to pay again." }),
     ...(refundAsked && claimSignedOff("CLM-400-006") && { "past-refund": "We have requested your refund. Refunds usually take 5 to 10 working days to arrive." }),
+    ...(renewable?.cancelAtPeriodEnd && claimSignedOff("CLM-400-388") && { "too-late": RENEWAL_TOO_LATE }),
     ...(claimSignedOff("CLM-400-067") && { "pay-held": "We could not open the payment page. If you have just paid, wait a moment and check your account again." }),
     ...(refundAsked && [membership, ...past].some(sub => sub?.upgradeInvoice === searchParams?.invoice) && { "plus-refund": "We have requested your Family Plus refund. Reload your account to check your Family access." }),
   };
   // An upgrade already on record needs no line: the membership below shows it.
-  const noteMissing = (refundResult || result === "pay-held" || (result === "upgrading" && !membership?.upgradeInvoice)) && !progressNotes[result];
+  const noteMissing = (refundResult || result === "pay-held" || result === "too-late" || (result === "upgrading" && !membership?.upgradeInvoice)) && !progressNotes[result];
   const unconfirmed = result && Object.prototype.hasOwnProperty.call(messages, result) && !confirmed;
   const earlier = past.map(sub => ({ sub, state: membershipState(session.user, sub, { purchase: purchases.find(p => p.id === sub.intentId), own: true }) }));
   if (membership) purchases = purchases.filter(p => p.id !== membership.intentId && !past.some(sub => sub.intentId === p.id));
@@ -242,12 +244,13 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   // In the iPhone app while Apple sales are open, the membership offer below goes to the purchase screen instead of the
   // website's checkout (which the app never shows), for an adult the start route would let buy. Not beside the reviewer's own link.
   const appleOffer = !reviewScreen && !unavailable && await appleOfferTo(session.user);
-  // Roll-106 Q07 J01-1: with no offer to make, the iPhone app still links the screen for its Restore and Manage buttons.
-  const recoverScreen = !reviewScreen && !appleOffer && appleRecoveryOn() && isIosStoreApp((await headers()).get("user-agent")) ? appleRecoveryCopy()?.heading : null;
+  // Roll-106 Q07 J01-1, roll-112 Q01 J01-7: the iPhone app always links the screen for its Restore and Manage buttons, in the words of
+  // the first of them, whether or not there is anything to buy.
+  const restoreScreen = appleRecoveryOn() && isIosStoreApp((await headers()).get("user-agent")) ? appleRecoveryCopy()?.restore : null;
   const accessNote = showApple && state.source === "apple" ? null : state.source === "covered" || (!membership && state.kind !== "refunded") ? state.message : null;
   // Beside both buttons, because either one clears this browser. Hidden until the register has it signed off.
   const clearsHere = claimSignedOff("CLM-400-010") && <p>Signing out here normally clears the plans and progress linked to your account in this browser. Answers saved before signing in may still be here. If clearing fails, use this browser’s site-data settings. To keep your plans, first download a copy under “Saved plans and progress on this browser”. For your first-phone plan, choose “Download my answers” on its page. That file makes the plan again, but not your ticks. On a shared device, a download may not be safe either.{CLEARING_WARNING}</p>;
-  return <><SiteHeader /><AdultPage owner={adultTag(session.user.id)}><main className={`kw-backdrop ${styles.screen}`} data-membership-state={unavailable ? undefined : state.kind}>
+  return <><SiteHeader storeApp={storeApp} /><AdultPage owner={adultTag(session.user.id)}><main className={`kw-backdrop ${styles.screen}`} data-membership-state={unavailable ? undefined : state.kind}>
   <div className="container narrow">
     <div className={`kw-glass kw-glass--tinted ${styles.intro}`}>
       <h1 className="page-title">Your account</h1><p>Signed in as {session.user.email}.</p>
@@ -267,13 +270,14 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     </p>}
     <div className={styles.actions}>
       <p><Link prefetch={false} href="/library">{state.kind === "waiting" && state.source !== "covered" ? "Check your confirmation" : "Open your membership"}</Link></p>
-      {SUBSCRIPTION_BILLING_READY && <p data-kw-buy><Link prefetch={false} href="/gift">{sales && GIFT_SALES_READY ? "Give a membership or use a gift code" : "Gift membership"}</Link></p>}
+      {(SUBSCRIPTION_BILLING_READY || stripeConfig()) && !storeApp && <p data-kw-buy><Link prefetch={false} href="/gift">{sales && GIFT_SALES_READY ? "Give a membership or use a gift code" : "Gift membership"}</Link></p>}
       <p><Link prefetch={false} href="/library/emails">Choose your emails</Link></p>
     </div>
     {membership && <Membership sub={membership} state={own} progress={progress} storeApp={storeApp} payments={payments}
       queued={!!queue?.due} canUpgrade={!queue?.due && !unavailable && !session.user.viaHousehold && session.user.isCurrent && session.user.hasPaidPurchase && searchParams?.result !== "upgrading"} />}
     {earlier.map(({ sub, state }) => <Membership key={sub.id} sub={sub} state={state} progress={null} storeApp={storeApp} payments={payments} queued={false} canUpgrade={false} />)}
-    {(reviewScreen || recoverScreen) && <p><Link prefetch={false} href={APPLE_PAYWALL_PATH}>{reviewScreen || recoverScreen}</Link></p>}
+    {reviewScreen && <p><Link prefetch={false} href={APPLE_PAYWALL_PATH}>{reviewScreen}</Link></p>}
+    {restoreScreen && <p data-apple-restore><Link prefetch={false} href={APPLE_PAYWALL_PATH}>{restoreScreen}</Link></p>}
     {rejoin && <p data-kw-buy><Link prefetch={false} href="/checkout/system">See the membership</Link></p>}
     {appleOffer && own.kind === "ended" && <p data-apple-offer><Link prefetch={false} href={APPLE_PAYWALL_PATH}>{APPLE_MEMBERSHIP_LINK}</Link></p>}
     {showApple && <article className="kw-glass" data-apple-membership={showApple.status}>
@@ -295,7 +299,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
         <p>{!storeApp && <>{gbp(purchase.amount_pence / 100)} · </>}{purchase.refunded ? "Refunded" : purchase.paid_at ? "Paid" : "Payment not confirmed"}</p>
         {purchase.paid_at && <p><Link prefetch={false} href={`/account/receipt?purchase=${purchase.id}`}>View and print receipt</Link></p>}
         {/* Shown when buying is closed too: the buyer still needs their code, their record or their refund. */}
-        {SUBSCRIPTION_BILLING_READY && !purchase.refunded && <Link prefetch={false} data-kw-buy href="/gift">Manage your gifts</Link>}
+        {SUBSCRIPTION_BILLING_READY && !storeApp && !purchase.refunded && <Link prefetch={false} data-kw-buy href="/gift">Manage your gifts</Link>}
       </article>;
       let status = purchase.refunded ? "confirmed" : "none";
       let refundUnavailable = false;
@@ -340,7 +344,8 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     <section className="kw-glass">
       <h2>Privacy controls</h2>
       <h3>Account download</h3>
-      <p><AppSaveLink href="/api/account/export" name="account-purchases.json" type="application/json">Download account and purchase details</AppSaveLink> (JSON). The file includes your email, purchases, subscriptions, invoice payments and refunds. Amounts are in pence. {claimSignedOff("CLM-400-094") ? "If you have used a Founding Families invitation, it also includes your free-year record while we still hold it." : "If you have used a Founding Families invitation, it also includes your free-year record."}</p>
+      <p>{recentlyProved(session.signedInAt, PAY_FRESH_SECONDS) ? <AppSaveLink href="/api/account/export" name="account-purchases.json" type="application/json">Download account and purchase details</AppSaveLink>
+        : <Link prefetch={false} href={DOWNLOAD_AGAIN}>Download account and purchase details</Link>} (JSON). The file includes your email, purchases, subscriptions, invoice payments and refunds. Amounts are in pence. {claimSignedOff("CLM-400-094") ? "If you have used a Founding Families invitation, it also includes your free-year record while we still hold it." : "If you have used a Founding Families invitation, it also includes your free-year record."}</p>
       <h3>Saved plans and progress on this browser</h3>
       {/* Never a promise that signing out clears everything (Astra R10 J01-4). The words beside the buttons say what it does. */}
       {claimSignedOff("CLM-400-090") && <p>While you’re signed in, anyone using this browser can see your saved plans and progress. Remove downloaded copies separately.</p>}

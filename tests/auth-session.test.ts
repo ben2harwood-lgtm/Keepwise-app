@@ -59,7 +59,9 @@ describe("Supabase auth network deadline", () => {
       setTimeout(() => controller.abort(), milliseconds);
       return controller.signal;
     });
-    const fetchProvider = vi.fn((_input: RequestInfo | URL, init?: RequestInit) => new Promise<Response>((_resolve, reject) => {
+    const fetchProvider = vi.fn((input: RequestInfo | URL, init?: RequestInit) => new Promise<Response>((resolve, reject) => {
+      // The count in our own database answers. The sign-in service is what stalls.
+      if (String(input).includes("/rest/v1/rpc/kwl_signin_")) return resolve(Response.json("go"));
       releaseProvider = () => reject(new DOMException("Synthetic network abort", "AbortError"));
       init?.signal?.addEventListener("abort", releaseProvider, { once: true });
     }));
@@ -73,8 +75,9 @@ describe("Supabase auth network deadline", () => {
     try {
       await vi.advanceTimersByTimeAsync(9000);
       expect(completed).toBe(true);
-      expect(fetchProvider).toHaveBeenCalledTimes(1);
-      const [input, init] = fetchProvider.mock.calls[0];
+      const asked = fetchProvider.mock.calls.filter(([to]) => !String(to).includes("/rest/v1/rpc/kwl_signin_"));
+      expect(asked).toHaveLength(1);
+      const [input, init] = asked[0];
       expect(new URL(String(input)).pathname).toBe(endpoint);
       expect(init?.signal?.aborted).toBe(true);
       const result = await resultPromise;
@@ -148,6 +151,23 @@ describe("verified adult session", () => {
     expect(await resolveAdultSession(jwt, deps, NOW)).toEqual({ status: "invalid", user: null });
     expect(deps.verify).toHaveBeenCalledWith(jwt);
     expect(deps.findAdult).not.toHaveBeenCalled();
+  });
+  it("ends a reviewer's sign-in on the next page once review sign-in is off, and nobody else's (roll-113 G02 J01-7)", async () => {
+    const reviewer = "review-apple4821@keepwise.uk";
+    vi.stubEnv("REVIEWER_NONE_EMAIL", reviewer); vi.stubEnv("REVIEWER_NONE_CODE", "4829105736");
+    const status = async (email: string) => {
+      const deps = io();
+      vi.mocked(deps.verify).mockResolvedValue({ id: adult.auth_subject, email });
+      return (await resolveAdultSession(token(), deps, NOW)).status;
+    };
+    vi.stubEnv("REVIEWER_SIGN_IN", "1");
+    expect(await status(reviewer)).toBe("authenticated");
+    // Its slot has moved to a new address.
+    expect(await status("review-older48210@keepwise.uk")).toBe("invalid");
+    vi.stubEnv("REVIEWER_SIGN_IN", "");
+    expect(await status(reviewer)).toBe("invalid");
+    expect(await status("hello@keepwise.uk")).toBe("authenticated");
+    expect(await status(adult.email)).toBe("authenticated");
   });
   it("binds app identity to the verified subject, never the supplied email", async () => {
     const deps = io();

@@ -27,6 +27,8 @@ export const KEEP_COOKIE = "kw_auth_keep";
 export const KEEP_SECONDS = 30 * 24 * 60 * 60;
 /** Paying, restarting renewal and getting a gift code ask for a new emailed code when the last one is older than this. */
 export const PAY_FRESH_SECONDS = 60 * 60;
+/** Where the account download goes first when the sign-in is older than that. It needs the same proof as a payment. */
+export const DOWNLOAD_AGAIN = "/sign-in?reason=pay&next=%2Faccount";
 /** Renew a little early, so the token can't run out between here and the page. */
 const EARLY_SECONDS = 60;
 const RENEW_TIMEOUT_MS = 5000;

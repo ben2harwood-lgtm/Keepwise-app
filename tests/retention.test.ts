@@ -1,9 +1,11 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { ACCOUNTS_PER_RUN, eraseLapsedMembers, REQUESTS_PER_RUN, retentionRunTime } from "../lib/billing/retention";
 import { receiptHash } from "../lib/account-erasure";
 
-const mocks = vi.hoisted(() => ({ db: null as unknown }));
+const mocks = vi.hoisted(() => ({ db: null as unknown, words: false }));
+/** Approved only where a test is about the email. */
+vi.mock("../lib/billing/deletion-email", () => ({ deletionEmailApproved: () => mocks.words }));
 vi.mock("../lib/trust/claims", async original => ({ ...await original<typeof import("../lib/trust/claims")>(), claimSignedOff: () => true }));
 vi.mock("../lib/db", () => ({ getDb: () => mocks.db }));
 import { GET, POST } from "../app/api/ops/retention/route";
@@ -13,7 +15,7 @@ const row = (i: number) => ({ user_id: `u${String(i).padStart(4, "0")}`, auth_su
 type Member = ReturnType<typeof row>;
 /** A fake database. `members` is the lapsed list, and kws_retention_work answers from it as the real one does (tests-db/retention-cover.test.ts). */
 function fakeDb(members: Member[], opts: { pending?: string[]; refuse?: Record<string, string>; listError?: boolean; unpaid?: Record<string, unknown[]>;
-  signIns?: { auth_subject: string; due: string }[]; signInRefuse?: string[]; checkouts?: Record<string, number>; removes?: boolean; stuck?: number; suppressed?: string[]; email?: string } = {}) {
+  signIns?: { auth_subject: string; due: string }[]; signInRefuse?: string[]; checkouts?: Record<string, number>; removes?: boolean; stuck?: number; suppressed?: string[]; email?: string; untold?: number; holdsDue?: number } = {}) {
   const signIns = [...(opts.signIns ?? [])];
   let list = [...members], jobs = [...(opts.pending ?? [])];
   const place = { job: "", account: "", urgent: false };
@@ -42,8 +44,9 @@ function fakeDb(members: Member[], opts: { pending?: string[]; refuse?: Record<s
         // Those within 12 hours of the two-day limit first, each group in its own turns.
         accounts: [true, false].flatMap(urgent => turn(list.filter(m => soon(m) === urgent), m => m.due + m.user_id, place.account, null).map(m => ({ ...m, urgent })))
           .slice(0, args.most === null ? undefined : args.most as number).map(m => ({ ...m, checkouts: checkouts[m.user_id] ?? 0, email: opts.email ?? "" })),
-        signins: signIns.length, suppressed: opts.suppressed ?? [] }, error: null };
+        signins: signIns.length, suppressed: opts.suppressed ?? [], untold: opts.untold ?? 0, holds_due: opts.holdsDue ?? 0 }, error: null };
     }
+    if (fn === "kwe_confirmations_told") return { data: args.told === opts.untold, error: null };
     if (fn === "kws_keep_retention_place") {
       place.job = args.job_receipt as string ?? "";
       place.account = args.account_id ? `${args.account_due}${args.account_id}` : ""; place.urgent = args.account_urgent === true;
@@ -149,6 +152,7 @@ describe("eraseLapsedMembers", () => {
   });
 
   it("tells each adult once that their deletion is complete, and support when that email can't go (roll-106 Q07 J01-4)", async () => {
+    mocks.words = true; onTestFinished(() => { mocks.words = false; });
     const sent: string[] = [];
     const sender = { name: "outbox" as const, send: vi.fn(async (m: { to: string; subject: string }) => { sent.push(`${m.to} ${m.subject}`); return { id: "em" }; }) };
     const run = (db: SupabaseClient, more = {}) => eraseLapsedMembers(db, new Date(), { dryRun: false, finish: async () => {}, receipt, sender, ...more });
@@ -157,11 +161,13 @@ describe("eraseLapsedMembers", () => {
     // Not finished, so nobody is told yet. The run that finishes it is asked to.
     const stuck = fakeDb([row(1)], { email: "a@example.test" });
     expect(await run(stuck.db, { finish: async () => { throw new Error("provider_deletion_pending"); } })).toMatchObject({ erased: 0 });
-    expect(sent).toHaveLength(1); expect(stuck.cleared).toEqual([receiptHash(receipt("s1"))]);
+    expect(sent).toHaveLength(1); expect(stuck.cleared).toEqual([]); // The deletion stored that it's owed (tests-db/delete-account.test.ts).
     sender.send.mockRejectedValueOnce(new Error("down")); // Once is tried again.
     expect(await run(fakeDb([row(1)], { email: "a@example.test" }).db)).toMatchObject({ untold: 0 }); expect(sent).toHaveLength(2);
     sender.send.mockRejectedValue(new Error("down"));
     const none = await run(fakeDb([row(1)], { email: "a@example.test" }).db); expect(none).toMatchObject({ erased: 1, untold: 1 }); expect(none.faults).toBeGreaterThan(0);
+    // Nothing to send it with counts as well (roll-113 Q01 J01-4).
+    expect(await run(fakeDb([row(1)], { email: "a@example.test" }).db, { sender: null })).toMatchObject({ erased: 1, untold: 1 });
   });
 
   it("lists every account that is due, past a thousand, and one that is held never blocks later ones", async () => {
@@ -269,6 +275,11 @@ describe("eraseLapsedMembers", () => {
       vi.stubEnv("NOTICES_SENDER", "outbox"); expect(await eraseLapsedMembers(fakeDb([today], { email }).db, now, small)).toMatchObject({ erased: 1, faults: 0 });
       expect(fetcher).not.toHaveBeenCalled();
     });
+    it("tells support when the address was on that list, because no email could reach it (roll-113 Q01 J01-4)", async () => {
+      mocks.words = true; onTestFinished(() => { mocks.words = false; });
+      const send = vi.fn(async () => ({ id: "em" })); resend([200, { object: "suppression", id: entry, email }]);
+      expect(await eraseLapsedMembers(fakeDb([today], { email }).db, now, { ...small, sender: { name: "outbox", send } })).toMatchObject({ erased: 1, untold: 1 }); expect(send).not.toHaveBeenCalled();
+    });
     it("finds out that the key can't use the list even when nobody is due", async () => {
       resend([401, { name: "restricted_api_key" }]); expect((await eraseLapsedMembers(fakeDb([]).db, now, small)).faults).toBe(1);
       resend([200, {}]); expect((await eraseLapsedMembers(fakeDb([]).db, now, small)).faults).toBe(0);
@@ -310,6 +321,11 @@ describe("eraseLapsedMembers", () => {
     const usual = fakeDb(members, { pending });
     await eraseLapsedMembers(usual.db, new Date(), { ...small, removeProvider });
     expect(tried(usual.calls)).toHaveLength(ACCOUNTS_PER_RUN);
+    // With an email for each: 8 + 5 × 2 + 3 × (6 + 3) = 45. A fourth would make 54.
+    mocks.words = true; onTestFinished(() => { mocks.words = false; });
+    const emailed = fakeDb(members, { pending, email: "a@example.test" });
+    await eraseLapsedMembers(emailed.db, new Date(), { ...small, removeProvider, sender: { name: "outbox", send: async () => ({ id: "em" }) } });
+    expect(tried(emailed.calls)).toHaveLength(3);
   });
 
   it("passes read-only proofs that abandoned checkouts have ended, and holds an account whose checkout may still be paid", async () => {
@@ -401,6 +417,20 @@ describe("POST /api/ops/retention", () => {
     const late = await call(`Bearer ${TIMER}`, { mode: "erase" });
     expect(late.status).toBe(500); expect(late.headers.get("x-overdue")).toBe("1");
     expect(old.calls.some(c => c.fn === "kws_note_retention_run")).toBe(false);
+  });
+});
+
+describe("what the run leaves for a person", () => {
+  const SECRET = "x".repeat(40);
+  const call = (body: unknown) => POST(new Request("https://app.example/api/ops/retention", { method: "POST", headers: { authorization: `Bearer ${SECRET}` }, body: JSON.stringify(body) }));
+  afterEach(() => { vi.unstubAllEnvs(); });
+  it("answers with both counts while the run itself is fine, and forgets the untold ones once support has heard", async () => {
+    vi.stubEnv("RETENTION_JOB_SECRET", SECRET); vi.stubEnv("RETENTION_TIMER_SECRET", "t".repeat(40)); vi.stubEnv("RETENTION_ERASE", "1");
+    const fake = fakeDb([], { untold: 2, holdsDue: 1 }); mocks.db = fake.db;
+    const run = await call({ mode: "erase" }); expect([run.status, run.headers.get("x-untold"), run.headers.get("x-holds-due")]).toEqual([200, "2", "1"]);
+    expect(await (await call({ mode: "told", untold: 2 })).json()).toEqual({ cleared: true });
+    for (const untold of [undefined, 0, "2", 1.5]) expect((await call({ mode: "told", untold })).status).toBe(400);
+    expect(fake.calls.filter(c => c.fn === "kwe_confirmations_told").map(c => c.args)).toEqual([{ told: 2 }]);
   });
 });
 

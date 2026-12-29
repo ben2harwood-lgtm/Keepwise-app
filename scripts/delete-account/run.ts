@@ -2,12 +2,13 @@
 import { createHash, createHmac, randomBytes, randomInt } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { deletionState, receiptHash, refusal, terminalProofs, type TerminalProof } from "../../lib/account-erasure";
+import { appleStanding, appleWaiting } from "../../lib/billing/apple/standing";
 import { getDb } from "../../lib/db";
 import { forgetSuppressions, suppressionEntry, usesResend } from "../../lib/suppressions";
 
 /** `ask` fails when the person closes the terminal. `secret` never shows what is typed. */
 export interface Talk { say(line: string): void; ask(question: string): Promise<string>; secret(question: string): Promise<string> }
-export type Outcome = "deleted" | "prepared" | "withdrawn" | "stopped" | "unfinished";
+export type Outcome = "deleted" | "prepared" | "withdrawn" | "held" | "stopped" | "unfinished";
 
 type SignIn = { id: string; created_at: string; last_sign_in_at: string | null; address_changed_at: string | null; same_address: boolean; joined: boolean; erasing: boolean };
 type FormRecord = { source: string; id: string; at: string };
@@ -120,6 +121,9 @@ const REFUSED: Record<string, string> = {
 const CONTACT = "Never write to the account's inbox, and tell nobody whether there is an account. Use only the safe way that Ben wrote down.";
 
 const ADDRESS = /^[^\s@]+@[^\s@]+$/;
+/** How long prepare holds the account: as long as Ben's approval can be used. */
+const APPROVAL_DAYS = 14;
+const ukDate = (at: number) => ukTime(at).slice(0, 10);
 const CASE = /^(?=.*\d)[a-z0-9-]{3,40}$/;
 /** No letters or numbers that look alike. */
 const LETTERS = "abcdefghjkmnpqrstuvwxyz23456789";
@@ -155,6 +159,22 @@ function identify({ accounts, sign_ins }: Found, arrived: { from: number }): Tar
   return { account: account?.id ?? null, subject, since: (account ?? sign_ins[0])?.created_at ?? null };
 }
 
+/** What they pay Apple, which only they can stop. It never holds the deletion: asking for that is their right (roll-113 H05 J01-4). */
+async function apple({ db, talk }: Pick<Run, "db" | "talk">, account: string): Promise<void> {
+  try {
+    const [bought, waiting] = await Promise.all([appleStanding(db, account), appleWaiting(db, account)]);
+    const charging = !!bought && ["active", "grace", "retry"].includes(bought.status);
+    const until = bought?.until ? `, paid until ${day(bought.until)}` : "";
+    talk.say(`  Apple           ${!bought ? "none" : !charging ? `ended${until}` : bought.status === "active" ? `running${until}. ${bought.autoRenew ? "It renews automatically" : "It won't renew"}`
+      : `Apple couldn't take the last payment and may try again${until}`}`);
+    if (waiting) talk.say(`  Apple purchase  started and not finished, held until ${ukTime(waiting)}. Someone may still have to approve it`);
+    if (charging) talk.say("  Deleting the account doesn't stop Apple charging them, and they lose access. Before you delete it, tell them in the safe way to cancel with Apple as well: https://apps.apple.com/account/subscriptions");
+    if (waiting) talk.say("  If that purchase goes through after the deletion, Apple charges them and nothing opens. Before you delete it, tell them in the safe way. They can have it declined, or wait until they know.");
+  } catch {
+    talk.say("  Apple           couldn't be checked. Ask them in the safe way whether they pay Apple. Deleting the account doesn't stop that");
+  }
+}
+
 /** Shows what the account has paid for and what they'd lose. Returns why it can't be deleted yet, if it can't. */
 async function membership({ db, talk }: Run, account: string): Promise<string | null> {
   const memberships = read(await db.from("billing_subscriptions").select("status,ended_at").eq("user_id", account)) as { status: string; ended_at: string | null }[];
@@ -166,9 +186,29 @@ async function membership({ db, talk }: Run, account: string): Promise<string | 
   const free = grants.find((g) => !g.revoked_at && g.ends_at && Date.parse(g.ends_at) > Date.now());
   talk.say(`  Membership      ${running.length ? `running (${running.map((m) => m.status).join(", ")})` : memberships.length ? "ended" : "none"}`);
   talk.say(`  Paid orders     ${paid.length}${paid.some((o) => o.tier === "gift") ? ", including a gift. A code they never used or passed on may be lost" : ""}`);
+  await apple({ db, talk }, account);
   if (free) talk.say(`  Free year       until ${day(free.ends_at)}. They lose the rest of it`);
   if (due) talk.say(`  Deletion        already set for ${day(due)}. That isn't the day they asked. Count the month from the day they asked`);
   return running.length ? REFUSED.subscription_live : pending ? REFUSED.cancellation_pending : uncheckable(orders) ? UNCHECKABLE : null;
+}
+
+/**
+ * Keeps the clean-up away from an account while its case is open (kwe_safety_holds, H05 J01-1). It never says whether there is one,
+ * because nobody may have been checked yet.
+ */
+async function hold({ db, talk }: Run): Promise<Outcome> {
+  const number = await caseNumber(talk);
+  if (!number) return "stopped";
+  const address = await answer(talk, "Address on the account, or press Enter if this case has a hold and only the day changes: ");
+  if (address && !ADDRESS.test(address)) return stop(talk, "That isn't an email address.");
+  const review_on = await answer(talk, "The day to look at it again, a month away at most, such as 2026-12-31: ");
+  const { error } = await db.rpc("kwe_hold_account", { address, case_number: number, review_on: /^\d{4}-\d\d-\d\d$/.test(review_on) ? review_on : null });
+  if (error && refusal(error) === "review_day") return stop(talk, "The day has to be after today and no more than 31 days away.");
+  if (error) return stop(talk, "The hold couldn't be saved. Try again now, because the clean-up isn't being kept away.");
+  talk.say(address ? "\nDone. If this project has an account or a sign-in with exactly this address, the clean-up leaves it alone and sends it no email about a deletion."
+    : "\nDone. If this case has a hold, its day has moved.");
+  talk.say(`It doesn't end by itself. From ${review_on} the timer reminds support every day, until you move the day or the case is closed. Write that day in the private record.`);
+  return "held";
 }
 
 /** Looks the address up, takes a decision on each form record, and stores exactly that for Ben to approve. */
@@ -217,6 +257,9 @@ async function prepare(run: Run): Promise<Outcome> {
   }
   if (!target.subject && records.every((r) => r.keep)) return stop(talk, "There is nothing here to delete. This looked only for an account, a sign-in and form records with this exact address. It doesn't show that an earlier deletion finished. Run this again with its reference to check that.");
 
+  // The clean-up must not get there first, or write to them. Nothing is stored for Ben to approve unless this is.
+  if (target.subject && (await db.rpc("kwe_hold_account", { address: run.email, case_number: number, review_on: ukDate(Date.now() + APPROVAL_DAYS * 86_400_000) })).error)
+    return stop(talk, "The clean-up couldn't be kept away from this account, so there is nothing for Ben to approve. Try again.");
   const code = newCode();
   if ((await db.from("kwe_delete_requests").insert({ proof: requestProof(number, run.email, code), case_number: number, arrived_at: new Date(Math.max(arrived.from, Math.min(arrived.to, Date.now() - 1000))).toISOString(), ...target, records })).error)
     return stop(talk, "The list couldn't be saved, so there is nothing for Ben to approve. Try again.");
@@ -226,7 +269,8 @@ async function prepare(run: Run): Promise<Outcome> {
   talk.say(`  ${target.account ? "Account" : "Sign-in"} began   ${began(target.since)}`);
   listed(talk, records);
   if (target.account) talk.say("  Payment records stay, without the address. Stripe's references in them can still lead back to the person.");
-  talk.say(`It works once, for this case and address, until ${day(new Date(Date.now() + 14 * 86_400_000).toISOString())}. To cancel it, run this again and type withdraw.`);
+  talk.say(`It works once, for this case and address, until ${day(new Date(Date.now() + APPROVAL_DAYS * 86_400_000).toISOString())}. To cancel it, run this again and type withdraw.`);
+  if (target.subject) talk.say("Until then the clean-up leaves this account alone. After that day the timer reminds support, and it still leaves it alone until you move the day or the case is closed.");
   return "prepared";
 }
 function listed(talk: Talk, records: Approval["records"]) {
@@ -242,6 +286,10 @@ async function withdraw({ db, talk }: Run): Promise<Outcome> {
   const number = await caseNumber(talk);
   if (!number) return "stopped";
   talk.say(read(await db.rpc("kwe_withdraw_delete", { case_number: number })) ? "\nWithdrawn. The approval for this case can't be used now." : "\nNo approval was waiting for this case. It may already have been used. Check the private record.");
+  if (await yes(talk, "Is the case closed? Then the clean-up may delete this account when it's due, and email its address. Type yes only if that's safe. Type yes or no: ")) {
+    if ((await db.rpc("kwe_release_hold", { case_number: number })).error) { talk.say("\nThe hold on the clean-up is still there. Run this again to end it."); return "unfinished"; }
+    talk.say("\nAny hold for this case has ended.");
+  } else talk.say("\nAny hold for this case stays. The timer reminds support on its day.");
   return "withdrawn";
 }
 
@@ -354,7 +402,7 @@ function unknown({ talk, reference }: Run): Outcome {
 
 async function resume(run: Run, typed: string): Promise<Outcome> {
   const { db, talk } = run;
-  if (!/^[a-f0-9]{5}(-[a-f0-9]{5}){4}$/.test(typed)) return stop(talk, "Type prepare, delete, withdraw, or a reference such as 1a2b3-4c5d6-7e8f9-0a1b2-c3d4e.");
+  if (!/^[a-f0-9]{5}(-[a-f0-9]{5}){4}$/.test(typed)) return stop(talk, "Type hold, prepare, delete, withdraw, or a reference such as 1a2b3-4c5d6-7e8f9-0a1b2-c3d4e.");
   run.email = await answer(talk, "Type the address it was for: ");
   if (makeReference(run.email, typed.replace(/-/g, "").slice(0, 20)) !== typed) {
     talk.say("\nStopped. This run changed nothing. The address and the reference don't belong together. Check both and try again.");
@@ -383,11 +431,12 @@ export async function runDeletion(talk: Talk, client?: SupabaseClient): Promise<
     talk.say(`\nProject: ${host}. Billing: ${process.env.BILLING_MODE}.`);
     talk.say("Follow \"Someone asks by email to delete an account\" in docs/launch/SUPPORT_DRILL.md first.");
     talk.say(CONTACT);
-    talk.say("\n  prepare   look the address up and make the list for Ben to approve");
+    talk.say("\n  hold      keep the clean-up away from an account while its case is open, or move the day to look again");
+    talk.say("  prepare   look the address up and make the list for Ben to approve");
     talk.say("  delete    delete exactly what Ben approved in writing");
     talk.say("  withdraw  cancel an approval, or close a case");
     const what = await answer(talk, "Type one of these, or the reference of a deletion that didn't finish: ");
-    return await (what === "prepare" ? prepare(run) : what === "delete" ? remove(run) : what === "withdraw" ? withdraw(run) : resume(run, what));
+    return await (what === "hold" ? hold(run) : what === "prepare" ? prepare(run) : what === "delete" ? remove(run) : what === "withdraw" ? withdraw(run) : resume(run, what));
   } catch {
     if (run.started) return unknown(run);
     talk.say("\nStopped. This run deleted nothing. You closed it, or we couldn't reach the database or read its answer.");

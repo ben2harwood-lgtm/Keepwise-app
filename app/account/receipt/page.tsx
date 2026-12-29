@@ -3,6 +3,7 @@ import styles from "../../member.module.css";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { SiteHeader } from "../../../components/SiteHeader";
+import { inStoreApp } from "../../../lib/billing/offers";
 import { AdultPage } from "../../../components/household/AdultPage";
 import { adultTag } from "../../../lib/household/adult-tag";
 import { SiteFooter } from "../../../components/SiteFooter";
@@ -35,7 +36,7 @@ export default async function ReceiptPage(props: { searchParams: Promise<{ purch
   const sub = await memberSubscription(db, session.user, { intent: purchase.id })
     .then(own => own ?? memberSubscription(db, session.user)).catch(() => undefined);
   const receipt = receiptMembership(session.user, purchase, sub);
-  return <><SiteHeader /><AdultPage owner={adultTag(session.user.id)}><main className={`kw-backdrop ${styles.screen}`} data-membership-state={receipt.state?.kind}>
+  return <><SiteHeader storeApp={await inStoreApp()} /><AdultPage owner={adultTag(session.user.id)}><main className={`kw-backdrop ${styles.screen}`} data-membership-state={receipt.state?.kind}>
   <div className="container narrow"><div className="kw-glass">
     <h1 className="page-title">Purchase receipt</h1><p>Seller: {sellerDisclosure}</p>
     <p>Account: {session.user.email}</p><p>Reference: {purchase.id}</p>

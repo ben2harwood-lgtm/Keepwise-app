@@ -169,7 +169,7 @@ async function eraseBuyer(tokens: Set<string>) {
     }
     if (pathname === "/rest/v1/kwe_erasure_jobs" && searchParams.get("receipt_hash") === "eq." + hash) {
       if (init?.method === "PATCH") {
-        expect(JSON.parse(String(init.body))).toEqual({ subject: null });
+        expect(JSON.parse(String(init.body))).toEqual({ subject: null, confirm: false });
         steps.push("clear subject"); left = null;
         return Response.json(null);
       }

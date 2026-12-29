@@ -9,6 +9,7 @@ import type { Metadata } from "next";
 import { KEEP_ANSWERS } from "../../lib/first-phone/keep-switch";
 import { icoRegistration, PrivacySummary } from "../../components/TrustNotes";
 import { SiteHeader } from "../../components/SiteHeader";
+import { inStoreApp } from "../../lib/billing/offers";
 import { SiteFooter } from "../../components/SiteFooter";
 import { Numbers } from "../../components/safety/Dial";
 import { foundingDisclosed } from "../../lib/billing/founding";
@@ -75,7 +76,7 @@ export default async function PrivacyPage() {
   const registration = icoRegistration(legal.icoNumber, legal.name);
   return (
     <>
-      <SiteHeader descriptor="Privacy" />
+      <SiteHeader descriptor="Privacy" storeApp={await inStoreApp()} />
       <main>
         <section className="section">
           <div className="container legal-content">

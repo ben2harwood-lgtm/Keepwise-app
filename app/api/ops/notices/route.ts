@@ -69,10 +69,14 @@ export async function POST(request: Request) {
     if (alert === true && mode === "send" && !only) {
       try { alerted = await alertOwner(db, sender, report, new Date(), retentionRunning() && !(await deletionRuns())); } catch { alerted = "failed"; console.error("owner_alert_failed"); }
     }
+    // One held over midnight goes out late and is then done, so no later run finds it. The timer tells support (H08 J01-4), unless
+    // the email above just has.
+    const late = report.dryRun || (alert === true && alerted !== "failed") ? 0 : report.exceptions.filter((e) => e.reason === "sentLate").length;
     return Response.json(alert === true ? { ...report, alerted } : report,
       // What could be read and recorded was sent. The error makes the timer try again and tell support.
       // The same when the provider refuses everything: no support email can go either, so the timer's own failed run is the record.
-      { status: alerted === "failed" ? 502 : report.receiptsNotCleared || (report.providerRefused && !report.dryRun) || report.exceptions.some((e) => e.key === UNREADABLE || e.reason === "ledger" || e.reason === "badRecord") ? 503 : 200, headers: { ...AUTH_HEADERS, ...(report.providerRefused && !report.dryRun ? { "x-emails-refused": "1" } : {}) } });
+      { status: alerted === "failed" ? 502 : report.receiptsNotCleared || (report.providerRefused && !report.dryRun) || report.exceptions.some((e) => e.key === UNREADABLE || e.reason === "ledger" || e.reason === "badRecord") ? 503 : 200, headers: { ...AUTH_HEADERS, ...(report.providerRefused && !report.dryRun ? { "x-emails-refused": "1" } : {}),
+        ...(late ? { "x-sent-late": String(late) } : {}) } });
   } catch (error) {
     // The same mark as above, so the timer's second try, with nothing left to send, doesn't hide it.
     const refused = error instanceof Error && error.message === "cancellation_sender_unavailable";

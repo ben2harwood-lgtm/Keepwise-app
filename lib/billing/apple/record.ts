@@ -6,13 +6,13 @@ import { barredAddresses, reviewPurchaserAddresses } from "../../auth/reviewer";
 import { currentSubscription, isTestSite, readNotice, readPayment, type AppleStore, type AppleWorld } from "./store";
 
 /**
- * Puts what Apple says about a subscription on record (kwa_apply in supabase/migrations/kwa_r106_fixes.sql). Whatever brought us here,
+ * Puts what Apple says about a subscription on record (kwa_apply in supabase/migrations/kwa_r113_fixes.sql). Whatever brought us here,
  * the app or a message from Apple, is only a reason to ask Apple how things stand now. So an old or repeated message can't undo a newer one.
  */
 export interface Claim { adult: Pick<AccessUser, "id" | "email">; restore: boolean; fresh: boolean }
 export type Recorded =
   | { outcome: "recorded" | "unclaimed"; access: "open" | "ended"; until: string | null }
-  | { outcome: "repeat" | "forgotten" | "other_account" | "needs_support" | "sign_in_again" | "not_allowed" };
+  | { outcome: "repeat" | "forgotten" | "other_account" | "needs_support" | "sign_in_again" | "not_allowed" | "over" };
 
 const fault = () => new Error("apple_record_unavailable");
 /** Apple signed something about a purchase that its own list doesn't have, or doesn't have yet. */

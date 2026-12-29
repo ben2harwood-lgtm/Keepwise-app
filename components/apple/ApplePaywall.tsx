@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { APPLE_PAYWALL_PATH } from "../../lib/apple-iap/config";
-import { APPLE_SUBSCRIPTIONS_URL } from "../../lib/apple-iap/paths";
+import { APPLE_EULA_URL, APPLE_SUBSCRIPTIONS_URL } from "../../lib/apple-iap/paths";
 import { brand } from "../../lib/brand";
 import { isPreviewSite } from "../../lib/preview";
 import type { ApplePaywallGatedCopy, AppleScreenCopy } from "../../lib/apple-iap/copy";
 import { KEY_FACTS, keyFactsReady, planFacts, planIncludes } from "../../lib/apple-iap/facts";
-import { appleStore, deliverTransaction, newAttempt, releasePurchase, removeListener, startPurchase, type Sent, type StoreProduct } from "./transactions";
+import { appleStore, deliverTransaction, newAttempt, releasePurchase, removeListener, startPurchase, waitingPurchase, type Sent, type StoreProduct } from "./transactions";
 
 export { appleStore, sendTransaction, type AppleStore, type StoreProduct } from "./transactions";
 
@@ -40,6 +40,16 @@ const afterRestore = (outcome: "nothing" | "failed") => (now: Status): Status =>
 
 /** J01-5: once the server has recorded the purchase, the account page shows the membership as it now stands. */
 export const COMPLETED_PATH = "/account";
+
+/**
+ * What a plan costs, in its own approved words. What Apple bills stands out, and for a yearly plan what that comes to a month is
+ * smaller, under it (Apple 3.1.2(c), roll-112 Q01 J01-5).
+ */
+function Costs({ text }: { text: string }) {
+  const [billed, ...rest] = text.split(/(?<=\.) (?=[A-Z])/);
+  return <><strong className="kw-apple-price">{billed}</strong>{rest.map(sentence => <React.Fragment key={sentence}>{" "}
+    <span className={sentence.startsWith("That works out at") ? "kw-apple-monthly" : "kw-apple-least"}>{sentence}</span></React.Fragment>)}</>;
+}
 
 /**
  * accountHash: the signed-in account's mark (lib/billing/apple/account-mark.ts), or null when nobody is signed in. Required,
@@ -82,6 +92,8 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash, b
     else if (results.some(r => r.kind === "sign-in")) setStatus("signIn");
     else if (results.some(r => r.kind === "kept" && r.reason === "other_account")) setStatus("otherAccount");
     else if (results.some(r => r.kind === "kept")) setStatus("needsSupport");
+    // Roll-113 H04 J01-2: all of them ended long ago for an account that has gone. Nothing is waiting, so they can buy again.
+    else if (results.length && results.every(r => r.kind === "over")) setStatus(now => now === "confirming" ? "idle" : now);
     // Retry: still confirming. The transaction stays unfinished for StoreKit to redeliver.
   }
 
@@ -171,7 +183,7 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash, b
       if (held.waiting?.some(({ account }) => !account || account === accountHash)) return setStatus("uncertain");
       attempt.id ??= newAttempt();
       // J01-5: the server first says whether this account may buy, and gives the token Apple links the purchase to.
-      const start = await startPurchase(productId, attempt.id, reviewer ? store : null);
+      const start = await startPurchase(productId, attempt.id, accountHash, reviewer ? store : null);
       if (showing.gone) return; // The screen closed, or another adult signed in, while the server answered: no sheet.
       if (start.kind === "sign-in") return setStatus("signIn");
       if (start.kind === "refused") return setStatus("notNow");
@@ -189,7 +201,10 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash, b
         deliver([result.signedTransaction], false, accountHash ?? start.account);
       } else if (result.status === "purchased-verified" || result.status === "purchased-unverified") {
         setStatus("awaiting"); // Payment may already have happened: never a failure, never another purchase.
-      } else if (result.status === "pending") setStatus("uncertain"); // Waiting for a parent or the bank, who may say no.
+      } else if (result.status === "pending") {
+        setStatus("uncertain"); // Waiting for a parent or the bank, who may say no.
+        void waitingPurchase(productId, attempt.id, accountHash);
+      }
       else if (result.status === "failed") setStatus("failed");
       // Cancelled: nothing changes on the screen, and the household's place is given back.
       else if (attempt.id && await releasePurchase(attempt.id)) attempt.id = null;
@@ -265,7 +280,7 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash, b
           <h2 id="kw-plan-facts">{gated.factsHeading}</h2>
           <ul>
             {products.map(product => ({ id: product.id, text: planFacts(gated, product) }))
-              .map(({ id, text }) => text ? <li key={id}>{text}</li> : null)}
+              .map(({ id, text }) => text ? <li key={id}><Costs text={text} /></li> : null)}
             {KEY_FACTS.map(key => <li key={key}>{gated[key]}</li>)}
           </ul>
           {/* Roll-85 Q05: all the subscription information in one place, which links Apple's own terms. */}
@@ -279,7 +294,7 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash, b
           {products.map(product => (
             <li key={product.id}>
               <h2 id={planId(product.id, "name")}>{product.displayName}</h2>
-              <p id={planId(product.id, "price")}>{product.displayPrice}</p>
+              <p id={planId(product.id, "price")} className="kw-apple-price">{product.displayPrice}</p>
               <p>{product.periodUnit === "month" ? copy.monthly : copy.yearly}</p>
               {plain(planIncludes(gated, product))}
               {canBuy && informed(product) ? (
@@ -290,7 +305,8 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash, b
           ))}
         </ul>
       ) : null}
-      <p><a href="/terms">{copy.termsLink}</a> <span aria-hidden="true">·</span> <a href="/privacy">{copy.privacyLink}</a></p>
+      <p><a href="/terms">{copy.termsLink}</a> <span aria-hidden="true">·</span> <a href="/privacy">{copy.privacyLink}</a>
+        {gated.eulaLink ? <> <span aria-hidden="true">·</span> <a href={APPLE_EULA_URL}>{gated.eulaLink}</a></> : null}</p>
       <p>
         <button type="button" disabled={busy || !hasStore || !signedIn} onClick={() => void restore()}>{copy.restore}</button>{" "}
         <button type="button" onClick={() => void manage()}>{copy.manage}</button>

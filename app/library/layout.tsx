@@ -1,6 +1,7 @@
 import Link from "next/link";
 import styles from "./dashboard.module.css";
 import { SiteHeader } from "@/components/SiteHeader";
+import { inStoreApp } from "@/lib/billing/offers";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ClearSharedFragment } from "@/components/check-anything/ClearSharedFragment";
 import { approved } from "@/lib/household/copy";
@@ -26,14 +27,14 @@ const LIBRARY_999 = {
   link: "Find official help",
 } as const;
 
-export default function LibraryLayout({
+export default async function LibraryLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
     <>
-      <SiteHeader descriptor="Library" />
+      <SiteHeader descriptor="Library" storeApp={await inStoreApp()} />
       {/* Not in the page, which waits for the sign-in check. It shows on that one page, and only once the feature is open. */}
       {getCapability("something-happened", process.env.LAUNCH_ALL === "1") && <LeaveNow path="/library/x/something-happened" />}
       <ClearSharedFragment />

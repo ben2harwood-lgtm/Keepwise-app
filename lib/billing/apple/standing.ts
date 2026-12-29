@@ -18,6 +18,13 @@ export async function appleStanding(db: SupabaseClient, adult: string): Promise<
   return { plan: data.plan, status: data.status, autoRenew: data.auto_renew === true, until: data.until ?? null, open: data.open === true, twice: data.twice === true };
 }
 
+/** Until when a purchase they started with Apple may still go through, such as one a parent has to approve. Null: none is on its way. */
+export async function appleWaiting(db: SupabaseClient, adult: string): Promise<string | null> {
+  const { data, error } = await db.rpc("kwa_waiting", { adult });
+  if (error || (data !== null && (typeof data !== "string" || !Number.isFinite(Date.parse(data))))) throw new Error("apple_waiting_unavailable");
+  return data;
+}
+
 /** Apple's own pages. Only Apple can cancel or refund what Apple took. */
 export const APPLE_MANAGE = "https://apps.apple.com/account/subscriptions";
 export const APPLE_REFUND = "https://reportaproblem.apple.com";
