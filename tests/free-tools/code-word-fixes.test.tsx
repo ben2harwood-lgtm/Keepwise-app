@@ -314,12 +314,15 @@ describe("family code word: Astra B35 and B36", () => {
     }
     // The fridge card's heading comes after the 999 lines.
     expect(fridge.indexOf("Our family callback rule")).toBeGreaterThan(fridge.indexOf(FIX.EMERGENCY.collect));
-    // The wallet card's first face: 999 and the line check; the second: the bank, the callback and the numbers.
+    // The wallet card's first face: 999 and hanging up; the second: the line check, the bank and the callback; the third: the numbers.
     const faces = html.split('aria-label="Wallet card preview"')[1].split(/class="[^"]*walletFace[^"]*"/).slice(1).map((face) => parsePage(`<div ${face}`).text.replace(/\s+/g, " "));
-    // Three folded faces at 8pt, not smaller type (fresh reader on e264201c8): 999 and the line check; the bank and the
+    // Three folded faces at 8pt, not smaller type (fresh reader on e264201c8): 999 and hanging up; the line check, the bank and the
     // callback; the numbers, "No answer?" and never a password.
     expect(faces).toHaveLength(3);
-    expect(faces[0]).toContain(LANDLINE);
+    // The line check is on the second face, whole, before the bank: the first has no room for it in print (code-word-print-fit.mjs).
+    expect(faces[0]).toContain(FIX.WALLET_ASKED);
+    expect(faces[1]).toContain(LANDLINE);
+    expect(faces[1].indexOf(LANDLINE)).toBeLessThan(faces[1].indexOf(FIX.PAID));
     expect(faces[1].indexOf(FIX.PAID)).toBeGreaterThan(-1);
     expect(faces[2].indexOf(FIX.NO_ANSWER)).toBeGreaterThan(-1);
     expect(faces[2].indexOf(FIX.NEVER_TELL)).toBeGreaterThan(-1);

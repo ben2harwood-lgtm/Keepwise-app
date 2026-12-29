@@ -321,9 +321,10 @@ export function CodeWordBuilder({ fixes: FIX }: { fixes?: typeof CODE_WORD_FIXES
                   <div className={styles.walletFace}>
                     <p><strong>{FIX.EMERGENCY.now}</strong> {FIX.EMERGENCY.collect}</p>
                     <p>{FIX.WALLET_ASKED}</p>
-                    <p>{FIX.LINE_CHECK}</p>
                   </div>
+                  {/* The line check opens the second face: on the first its last words, "Never wait to call 999", were cut off in print. */}
                   <div className={styles.walletFace}>
+                    <p>{FIX.LINE_CHECK}</p>
                     <p>{FIX.PAID}</p>
                     <p>{FIX.ORIGINAL}</p>
                   </div>
