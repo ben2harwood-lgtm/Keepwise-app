@@ -42,7 +42,7 @@ const EMERGENCY_SECTION_FOR: Record<string, (typeof EMERGENCY_SECTIONS)[number]>
 export function emergencySection(hash: string) {
   const id = hash.replace(/^#/, "");
   if ((EMERGENCY_SECTIONS as readonly string[]).includes(id)) return id as (typeof EMERGENCY_SECTIONS)[number];
-  return Object.hasOwn(EMERGENCY_SECTION_FOR, id) ? EMERGENCY_SECTION_FOR[id] : undefined;
+  return Object.prototype.hasOwnProperty.call(EMERGENCY_SECTION_FOR, id) ? EMERGENCY_SECTION_FOR[id] : undefined;
 }
 
 type EmergencyBridge = { openEmergency?: (options?: { section?: string }) => Promise<void> };
