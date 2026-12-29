@@ -240,10 +240,11 @@ test("a reminder tap or Home note supersedes a queued lock screen on both platfo
 test("Help (openEmergency) supersedes a queued lock screen on both platforms, as a reminder tap does", () => {
   // Help pressed while a lock screen is queued: the queued lock.html must not replace emergency help or keep it hidden.
   // J01-3: on Android, Help opens its own screen, so nothing queued in the main web view can touch it.
-  assert.match(body(plugin, "public void openEmergency("), /\(\(MainActivity\) getActivity\(\)\)\.openEmergencyScreen\(\);/);
+  assert.match(body(plugin, "public void openEmergency("), /\(\(MainActivity\) getActivity\(\)\)\.openEmergencyScreen\(section\);/);
   assert.doesNotMatch(body(plugin, "public void openEmergency("), /loadUrl/);
   assert.match(body(bridge, "@objc func openEmergency("),
-    /self\.supersedeQueuedLock\(\)\s*webView\.load\(URLRequest\(url: bridge\.config\.appStartServerURL\.appendingPathComponent\("emergency\.html"\)\)\)/);
+    /self\.supersedeQueuedLock\(\)\s*var target = URLComponents\(url: bridge\.config\.appStartServerURL\.appendingPathComponent\("emergency\.html"\), resolvingAgainstBaseURL: false\)\s*target\?\.fragment = section\s*guard let url = target\?\.url else \{ return \}\s*webView\.load\(URLRequest\(url: url\)\)/);
+  assert.match(body(bridge, "@objc func openEmergency("), /let section = asked\.flatMap \{ Self\.emergencySections\.contains\(\$0\) \? \$0 : nil \}/);
   // The lock itself stays: superseding only drops the queued load, never unlocks the session.
   assert.doesNotMatch(body(plugin, "private void supersedeQueuedLock()"), /session\.unlocked =|session\.unlock\(/);
   assert.doesNotMatch(body(bridge, "func supersedeQueuedLock()"), /session\.unlocked =|session\.unlock\(/);

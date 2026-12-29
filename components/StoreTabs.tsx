@@ -27,21 +27,38 @@ export async function openHome(event: Pick<React.MouseEvent, "preventDefault">) 
   }
 }
 
-/** Help opens the contacts bundled in the app, which work with no connection. Older builds use /emergency. */
-export async function openEmergency(event: Pick<React.MouseEvent, "preventDefault">) {
-  const bridge = (window as Window & {
-    Capacitor?: { Plugins?: { StoreRules?: { openEmergency?: () => Promise<void> } } };
-  }).Capacitor?.Plugins?.StoreRules;
-  if (!bridge?.openEmergency) return;
-  event.preventDefault();
-  try {
-    await bridge.openEmergency();
-  } catch {
-    window.location.assign("/emergency");
-  }
+/**
+ * H10 J01-3, H11 J01-2: the sections of the app's offline emergency page a link may open, by the ids the page already
+ * has (mobile/held/emergency.html). The same list is in EmergencyCalls.EMERGENCY_SECTIONS (Android) and
+ * KeepWiseBridge.emergencySections (iPhone). Only one of these ids ever crosses the bridge; anything else opens the top.
+ */
+export const EMERGENCY_SECTIONS = ["no-voice", "child-threatened", "missing", "hurt", "image-shared", "bullying", "grooming",
+  "scam", "another-adult", "platform", "distress", "school", "worried", "when-you-call", "support-options"] as const;
+
+/** The website's sections the offline page doesn't have, and the one that opens for each. */
+const EMERGENCY_SECTION_FOR: Record<string, (typeof EMERGENCY_SECTIONS)[number]> = { "more-help": "support-options" };
+
+/** The offline section for a link's #fragment, or undefined for the top of the page. */
+export function emergencySection(hash: string) {
+  const id = hash.replace(/^#/, "");
+  if ((EMERGENCY_SECTIONS as readonly string[]).includes(id)) return id as (typeof EMERGENCY_SECTIONS)[number];
+  return Object.hasOwn(EMERGENCY_SECTION_FOR, id) ? EMERGENCY_SECTION_FOR[id] : undefined;
 }
 
-type EmergencyBridge = { openEmergency?: () => Promise<void> };
+type EmergencyBridge = { openEmergency?: (options?: { section?: string }) => Promise<void> };
+
+/** Help opens the contacts bundled in the app, which work with no connection. Older builds use /emergency. */
+export async function openEmergency(event: Pick<React.MouseEvent, "preventDefault">, section?: string) {
+  const bridge = (window as Window & { Capacitor?: { Plugins?: { StoreRules?: EmergencyBridge } } }).Capacitor?.Plugins?.StoreRules;
+  if (!bridge?.openEmergency) return;
+  event.preventDefault();
+  const open = section ? emergencySection(section) : undefined;
+  try {
+    await (open ? bridge.openEmergency({ section: open }) : bridge.openEmergency());
+  } catch {
+    window.location.assign(open ? "/emergency#" + open : "/emergency");
+  }
+}
 
 /**
  * A4: in the app, every link to /emergency opens the bundled contacts, including the signposts on saved pages
@@ -58,7 +75,7 @@ export function emergencyClick(event: MouseEvent) {
   const bridge = (window as Window & { Capacitor?: { Plugins?: { StoreRules?: EmergencyBridge } } }).Capacitor?.Plugins?.StoreRules;
   if (typeof bridge?.openEmergency !== "function") return;
   event.stopPropagation();
-  void openEmergency(event);
+  void openEmergency(event, url.hash);
 }
 
 /** A4: with no connection, Plan opens the saved household plan instead of the family dashboard, which isn't kept. */

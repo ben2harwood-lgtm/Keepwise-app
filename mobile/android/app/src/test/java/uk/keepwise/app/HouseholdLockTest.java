@@ -7,12 +7,13 @@ public class HouseholdLockTest {
     @Test public void guardedPaths() {
         for (String path : new String[] {"/library", "/LiBrArY/?next=x", "//LIBRARY//household#x",
                 "/%6cibrary/%68ousehold/child", "/guides/../library/household-new", "/../library%5chousehold",
-                "/library%252fhousehold", "/library/other/%2e%2e/household", "/code-word"}) {
+                "/library%252fhousehold", "/library/other/%2e%2e/household", "/code-word",
+                "/library/x/something-happened", "/Library/X/Something-Happened/?open=1", "/library/x/something-happened/record"}) {
             assertTrue(path, HouseholdLock.requiresUnlock("https://keepwise.uk" + path));
         }
         for (String path : new String[] {"/", "/emergency", "/library/../emergency",
                 "/library/household/../../emergency", "/library/guides", "/library/check",
-                "/library-other", "/guides?next=/library"}) {
+                "/library-other", "/guides?next=/library", "/library/x/something-happened-other", "/library/x/other"}) {
             assertFalse(path, HouseholdLock.requiresUnlock("https://keepwise.uk" + path));
         }
         assertFalse(HouseholdLock.requiresUnlock("https://localhost/emergency.html"));

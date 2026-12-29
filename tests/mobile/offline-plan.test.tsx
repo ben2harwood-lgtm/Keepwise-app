@@ -1,5 +1,6 @@
 // A4: "Plans made here are saved on this phone" and the offline note on the household plan, and the app's worker registration.
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, expect, it, vi } from "vitest";
@@ -248,11 +249,58 @@ it("in the app, Help and every /emergency link open the bundled contacts; other 
   expect(openEmergency).toHaveBeenCalledTimes(3);
 });
 
+it("H10 J01-3, H11 J01-2: an emergency link's section reaches the app, only from the fixed list", async () => {
+  const origin = "https://keepwise.uk";
+  class FakeElement { constructor(public link: unknown) {} closest() { return this.link; } }
+  class FakeAnchor { constructor(public href: string) {} }
+  vi.stubGlobal("Element", FakeElement);
+  vi.stubGlobal("HTMLAnchorElement", FakeAnchor);
+  vi.stubGlobal("location", new URL(origin + "/start"));
+  const openEmergency = vi.fn(async (_options?: { section?: string }) => {});
+  const { emergencyClick } = await import("@/components/StoreTabs");
+  appWindow({ openEmergency });
+  const opened = (href: string) => {
+    openEmergency.mockClear();
+    emergencyClick({ button: 0, defaultPrevented: false, preventDefault: vi.fn(), stopPropagation: vi.fn(),
+      target: new FakeElement(new FakeAnchor(new URL(href, origin).href)) } as unknown as MouseEvent);
+    expect(openEmergency, href).toHaveBeenCalledTimes(1);
+    return openEmergency.mock.calls[0][0]?.section;
+  };
+  for (const id of ["support-options", "no-voice", "child-threatened", "scam", "grooming", "image-shared"]) expect(opened("/emergency#" + id)).toBe(id);
+  expect(opened("/emergency#more-help")).toBe("support-options");
+  for (const href of ["/emergency", "/emergency#", "/emergency#sextortion", "/emergency#constructor", "/emergency#__proto__",
+    "/emergency#no-voice%22", "/emergency#situations-title"]) expect(opened(href), href).toBeUndefined();
+});
+
+it("every /emergency# link in the safety words and parts opens a known offline section or, deliberately, the top", () => {
+  const { EMERGENCY_SECTIONS } = { EMERGENCY_SECTIONS: readFileSync("components/StoreTabs.tsx", "utf8")
+    .split("EMERGENCY_SECTIONS = [")[1].split("]")[0].match(/"[a-z-]+"/g)!.map(id => JSON.parse(id) as string) };
+  const held = readFileSync("mobile/held/emergency.html", "utf8");
+  for (const id of EMERGENCY_SECTIONS) expect(held, id).toContain(`id="${id}"`);
+  const files = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap(entry =>
+    entry.isDirectory() ? files(join(dir, entry.name)) : /\.(ts|tsx)$/.test(entry.name) ? [join(dir, entry.name)] : []);
+  const ids = new Set<string>();
+  for (const file of [...files("lib/safety"), ...files("components/safety")]) {
+    const text = readFileSync(file, "utf8");
+    for (const [, id] of text.matchAll(/\/emergency#([a-z0-9-]+)/g)) ids.add(id);
+    for (const [, id] of text.matchAll(/"#([a-z0-9-]+)"/g)) ids.add(id);
+  }
+  expect(ids.size).toBeGreaterThan(0);
+  const mapped = { "more-help": "support-options" };
+  for (const id of ids) expect([...EMERGENCY_SECTIONS, ...Object.keys(mapped)], `#${id} has no offline section: add it to EMERGENCY_SECTIONS (and both apps) or to the map`).toContain(id);
+  // The same list in both apps.
+  const list = JSON.stringify(EMERGENCY_SECTIONS);
+  const android = readFileSync("mobile/android/app/src/main/java/uk/keepwise/app/EmergencyCalls.java", "utf8").split("EMERGENCY_SECTIONS = ")[1].split(";")[0];
+  const ios = readFileSync("mobile/ios/App/App/KeepWiseBridge.swift", "utf8").split("emergencySections: Set<String> = ")[1].split("]")[0] + "]";
+  expect(JSON.stringify(android.match(/"[a-z-]+"/g)!.map(id => JSON.parse(id)))).toBe(list);
+  expect(JSON.stringify(ios.match(/"[a-z-]+"/g)!.map(id => JSON.parse(id)))).toBe(list);
+});
+
 it("registers emergency routing in the capture phase, ahead of the website's Link, and stops the click there", async () => {
   const source = readFileSync("components/StoreTabs.tsx", "utf8");
   expect(source).toMatch(/document\.addEventListener\("click", emergencyClick, true\)/);
   expect(source).toMatch(/document\.removeEventListener\("click", emergencyClick, true\)/);
-  expect(source).toMatch(/event\.stopPropagation\(\);\s*void openEmergency\(event\)/);
+  expect(source).toMatch(/event\.stopPropagation\(\);\s*void openEmergency\(event, url\.hash\)/);
 });
 
 it("offline, the Plan tab opens the saved household plan instead of the family dashboard", async () => {

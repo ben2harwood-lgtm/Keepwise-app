@@ -39,6 +39,33 @@ final class EmergencyCalls {
     }
 
     /** The page's top line: "If a child is in immediate danger, call 999 now." */
+    /**
+     * H10 J01-3, H11 J01-2: the offline emergency page's sections a website link may open (the ids in
+     * mobile/held/emergency.html). Same list as EMERGENCY_SECTIONS in components/StoreTabs.tsx and the iPhone's
+     * emergencySections. Anything else opens the top of the page.
+     */
+    static final java.util.List<String> EMERGENCY_SECTIONS = java.util.List.of("no-voice", "child-threatened", "missing",
+        "hurt", "image-shared", "bullying", "grooming", "scam", "another-adult", "platform", "distress", "school", "worried",
+        "when-you-call", "support-options");
+
+    /** The section to open, or null for the top. */
+    static String emergencySection(String asked) {
+        return asked != null && EMERGENCY_SECTIONS.contains(asked) ? asked : null;
+    }
+
+    private static final Pattern LEAVE = Pattern.compile("<[a-z]+\\b[^>]*\\bdata-kw-leave\\b[^>]*>([^<]{1,60})</");
+
+    /**
+     * H11 J01-1: a way out that closes this screen and takes it out of Recents. Its words come from the bundled page
+     * (an element marked data-kw-leave, "Leave this page now", CLM-8541), so it shows only once the page carrying
+     * those approved words is the one in the app; until then there is no button.
+     */
+    static String leave(String html) {
+        if (html == null) return null;
+        Matcher found = LEAVE.matcher(html);
+        return found.find() ? found.group(1).trim() : null;
+    }
+
     static String band(String html) {
         Matcher m = html == null ? null : BAND.matcher(html);
         return m != null && m.find() ? m.group(1).trim() : null;

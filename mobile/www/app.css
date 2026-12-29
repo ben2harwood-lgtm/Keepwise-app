@@ -267,6 +267,7 @@ svg {
   background: var(--brass); color: var(--ink); text-decoration: none; font-weight: 800;
   box-shadow: var(--button-shadow);
 }
+.button[hidden] { display: none; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: 12px; }
 .tile {
   display: flex; flex-direction: column; gap: 8px; padding: 14px;
