@@ -138,7 +138,7 @@ export default function FirstHourPage() {
             <p className={styles.doFirst}>{COPY.PASSWORD}</p>
             <ul>
               <li>{COPY.CODE}</li>
-              <li>Your email can reset everything else, so do it first. Then banking, then anything that uses the same password.</li>
+              <li>Your email can reset many other accounts, so do it first. Then banking, then anything that uses the same password.</li>
               <li>Turn on 2-step verification wherever you can.</li>
               <li>{REMOVE_APP}</li>
               <li>{COPY.CARD}</li>
