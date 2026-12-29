@@ -237,7 +237,7 @@ describe("b-join2 review: programmes, the bank-call rule and the closed recovery
     vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,plan-safety");
     const { buildPlan } = await import("../../lib/household/plan");
     const { PLAN_SAFETY: P } = await import("../../lib/household/plan-safety-copy");
-    const { BANK, LANDLINE } = await import("../../lib/free-tools/code-word-fixes");
+    const { BANK, PLAN_LANDLINE: LANDLINE } = await import("../../lib/free-tools/code-word-fixes");
     const map = updatePerson(child(), "p3", { apps: ["banking"] });
     const steps = buildPlan(map, "2027-01-04").actions.find((a) => a.key === "bank:p3")!.steps;
     expect(steps.indexOf(P.bankHangUp)).toBeLessThan(steps.indexOf(P.watched));

@@ -19,7 +19,7 @@ import { AbuseFirst } from "../../components/sync/AbuseFirst";
 import { AdultRemoval, Code, RemoveConfirm, SharingApp, StopHere } from "../../components/sync/SharingApp";
 import { QUICK_EXIT_LINE } from "../../lib/safety/line-fixes";
 import { bandReviewKey } from "../../components/household/AgeUp";
-import { LAST_BROWSER_ACCESS, stillFinished } from "../../components/household/MapHome";
+import { LAST_BROWSER_ACCESS, keptFirst, stillFinished } from "../../components/household/MapHome";
 import { Glance } from "../../components/household/HouseholdGlance";
 import { ChildCard } from "../../components/household/ChildCard";
 import { PageCovered } from "../../components/household/covered";
@@ -175,6 +175,23 @@ describe("roll-96 Q06: what the adult sees and does", () => {
     // Tonight's phone time: finished only while one is agreed.
     expect(stillFinished(map, plan(map), day, "times")).toBe(false);
   });
+
+  it("roll-109 Q02 J01-4: a step undone and then gone from the plan doesn't bring the celebration back", () => {
+    let map = updatePerson(startMap({ adults: [], children: ["11-12"], older: [] }, day), "p2", { devices: ["iphone"] });
+    const plan = (m: typeof map) => buildPlan(m, day, allActions(m, null));
+    const key = "phone:p2";
+    map = markDone(map, key, plan(map).actions.find((a) => a.key === key)!.v, day);
+    expect(keptFirst(plan(map), key)).toBe(key);
+    map = undoDone(map, key);
+    // Undone: forgotten at once.
+    expect(keptFirst(plan(map), key)).toBeNull();
+    // Then the phone goes, and with it the step: nothing is remembered, so nothing is finished.
+    map = updatePerson(map, "p2", { devices: [] });
+    expect(plan(map).actions.some((a) => a.key === key)).toBe(false);
+    expect(stillFinished(map, plan(map), day, keptFirst(plan(map), null))).toBe(false);
+    // Without the forgetting, the missing step would count as finished.
+    expect(stillFinished(map, plan(map), day, key)).toBe(true);
+  });
 });
 
 describe("roll-96 Q07: member tools", () => {
@@ -188,8 +205,9 @@ describe("roll-96 Q07: member tools", () => {
   it("J01-4: a hosting company's ending never hides the whole host name", () => {
     const result = readLink("https://example-offer.s3.eu-west-2.amazonaws.com/");
     const report = reportAddress(result);
-    expect(report.lines).toContain("Full host name: example-offer.s3.eu-west-2.amazonaws.com");
-    expect(report.lines.indexOf("Full host name: example-offer.s3.eu-west-2.amazonaws.com")).toBeLessThan(3);
+    // Since roll-109 Q03 J01-3 the first line itself names the whole host.
+    expect(report.lines[0]).toBe("This link starts at example-offer.s3.eu-west-2.amazonaws.com.");
+    expect(report.details).toContain("Full host name: example-offer.s3.eu-west-2.amazonaws.com");
     // A plain www address keeps its short result.
     expect(reportAddress(readLink("https://www.example.com/")).lines.some((l) => l.startsWith("Full address"))).toBe(false);
   });

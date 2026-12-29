@@ -1,9 +1,5 @@
-/** Router walkthrough (KW163). Each step can be ticked; a tick always reads "Marked complete by you". */
+/** Router walkthrough (KW163). Each step can be ticked; a tick always reads "Marked complete by you". The settings are found before they are written down (Astra roll-109 dashboard words). */
 export const ROUTER_STEPS = [
-  {
-    id: "note-current",
-    text: "Before you change anything, note whether your router’s DNS is set to automatic or to typed-in addresses, and write down any addresses. Keep this somewhere private, so you can put it back the same way.",
-  },
   {
     id: "open-settings",
     text: "Open your router’s settings page. The address and password are often on a sticker on the router.",
@@ -11,6 +7,10 @@ export const ROUTER_STEPS = [
   {
     id: "find-dns",
     text: "Find the DNS settings, often under Internet, WAN or LAN. Some broadband hubs don’t let you change them. If yours doesn’t, stop here: use your broadband provider’s own filter, or set the filter on each device instead.",
+  },
+  {
+    id: "note-current",
+    text: "Before you change anything, write down which DNS option is chosen now (such as automatic, your provider’s DNS or custom) and any addresses it shows. Keep this somewhere private, so you can choose the same option and addresses again.",
   },
   {
     id: "enter-addresses",
@@ -26,9 +26,12 @@ export const ROUTER_STEPS = [
   },
 ] as const;
 
+/** Shown before the router and phone steps (Astra roll-109 Q03 J01-2): BT says its controls work only through its own DNS. */
+export const DNS_WARNING = "Check whether your broadband’s or device’s existing parental controls rely on their own DNS settings. Changing DNS could switch those controls off. Keep your current settings until you know what the new filter covers.";
+
 export const ROUTER_STEP_IDS = ROUTER_STEPS.map((step) => step.id);
 
-export const ROUTER_UNDO = "To undo, set DNS back to automatic, or put back the addresses you wrote down in the first step, and save the settings.";
+export const ROUTER_UNDO = "To undo, choose the DNS option you wrote down before changing anything, put back any addresses you noted, and save the settings.";
 
 export const PHONE_STEPS = [
   {

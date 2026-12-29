@@ -677,9 +677,11 @@ function travel(): ProgrammeStep[] {
     title: "Decide about location sharing for the trip",
     why: "Sharing where you are can help in a busy place. Agreeing it together, and when it ends, keeps it fair.",
     steps: [
+      // The warning comes before anything that starts or stops sharing, as in the step for getting home (Astra roll-109
+      // Q02 J01-5, CLM-424-651).
+      "Could a call or change alert someone you fear? Stop here. Get help privately before non-emergency calls, blocking or changes. They may notice the change. England, for women: 0808 2000 247. England, for anyone, including men: Victim Support, 0808 168 9111. Scotland, for anyone: 0800 027 1234. Wales, for anyone: 0808 80 10 800. Northern Ireland, for anyone aged 18 or over: 0808 802 1414. If you’re under 19: Childline, 0800 1111.",
       "It’s optional. Check who can already see each location, including family groups.",
       "Share only if everyone freely agrees. Set it to stop when the trip ends, or turn it off that day.",
-      "Could a call or change alert someone you fear? Stop here. Get help privately before non-emergency calls, blocking or changes. They may notice the change. England, for women: 0808 2000 247. England, for anyone, including men: Victim Support, 0808 168 9111. Scotland, for anyone: 0800 027 1234. Wales, for anyone: 0808 80 10 800. Northern Ireland, for anyone aged 18 or over: 0808 802 1414. If you’re under 19: Childline, 0800 1111.",
       "Use a mobile data connection you trust for banking or payments.",
     ],
   }, {

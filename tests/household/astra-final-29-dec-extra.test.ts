@@ -19,7 +19,7 @@ describe("shared words A: the landline line covers every call except 999", () =>
   });
   it("puts the corrected code word page's 101 after the call back (roll-53 Q02 J01-2)", () => {
     const page = read("app/code-word/page.tsx");
-    expect(page.indexOf("{FIX.ON_A_CALL.callBack}")).toBeLessThan(page.indexOf("{FIX.STILL_101}"));
+    expect(page.indexOf("{FIX.ON_A_CALL.callBack}")).toBeLessThan(page.indexOf("{FIX.REPORT}"));
   });
 });
 

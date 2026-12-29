@@ -13,7 +13,7 @@ export const REMINDER_WORDS = {
   howLong: "Reminders turn off by themselves a year after you turn them on. The cookie expires by then, and their records in this browser are removed the next time you open your library here.",
   stop: "Turn off plan reminders",
   start: "Turn on plan reminders",
-  offWays: "You can turn reminders off at any time. Turning them off, signing out here or clearing everything tries to remove these records and the cookie. If the cookie can’t be removed, it and the marker stay until the cookie is removed or expires.",
+  offWays: "You can turn reminders off at any time. Turning them off, signing out here or clearing everything tries to remove these records and the cookie. If the cookie can’t be removed, it and the marker may remain in this browser.",
   offDone: "Plan reminders are off. Their records and cookie were removed from this browser.",
   // The marker stays until the cookie is known to be gone, so this never says every record went (Astra roll-96 Q06 J01-6).
   cookieLeft: "Plan reminders are off. We couldn’t remove the cookie, so it and a marker beside your saved choices may still be in this browser. Try again when you’re online, or remove the cookie in your browser’s site-data settings.",

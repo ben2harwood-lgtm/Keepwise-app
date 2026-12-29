@@ -12,9 +12,10 @@ import {
   ADULT_FILTER_TEST_ENABLED, CATEGORIES, EXPECTATIONS, NETWORKS, SOURCES, SOURCES_LAST_CHECKED, type Expectation, type NetworkLabel,
 } from "../logic/sites";
 import {
-  CHECK_NAME, comparisonText, dated, day, examinedText, headlines, nextSteps, runSummary, siteObservation, unknownText,
+  ADULT_NOT_CHECKED, CHECK_NAME, adultUnchecked, comparisonText, dated, day, examinedText, headlines, nextSteps, runSummary, siteObservation,
+  unknownText,
 } from "./copy";
-import { PHONE_STEPS, ROUTER_STEPS, ROUTER_STEP_IDS, ROUTER_UNDO } from "./setup-steps";
+import { DNS_WARNING, PHONE_STEPS, ROUTER_STEPS, ROUTER_STEP_IDS, ROUTER_UNDO } from "./setup-steps";
 import styles from "./check.module.css";
 
 type Screen =
@@ -45,6 +46,31 @@ function writeStore(key: StoreKey, value: string | null): void {
  * Saved from what storage holds now, never from this tab's own copy, so another tab's Clear everything isn't undone by a
  * run or tick here (Astra roll-96 Q07 J01-6). Returns what is now saved.
  */
+/** True only when this browser shows neither key is left; a storage error counts as not cleared. */
+function gone(key: StoreKey): boolean {
+  try {
+    return window.localStorage.getItem(key) === null;
+  } catch {
+    return false;
+  }
+}
+
+/** Removes both keys and says whether both are really gone, so a failed clear is never reported as done (Astra roll-109 Q03 J01-4). */
+export function clearStore(): boolean {
+  writeStore(HISTORY_KEY, null);
+  writeStore(ROUTER_KEY, null);
+  return gone(HISTORY_KEY) && gone(ROUTER_KEY);
+}
+
+const STORE_LOCK = "keepwise:set-up-check:store";
+/** Saves and clears take turns across tabs, so an earlier read can't write back what a clear removed. */
+export function withStoreLock<T>(work: () => T): Promise<T> {
+  const locks = typeof navigator === "undefined" ? undefined : navigator.locks;
+  return locks ? locks.request(STORE_LOCK, async () => work()) as Promise<T> : Promise.resolve().then(work);
+}
+
+export const CLEAR_FAILED = "This browser couldn’t confirm that everything this check saved was cleared. Try again, or clear this site’s data in your browser settings.";
+
 export function saveRun(saved: SavedRun): SavedRun[] {
   const next = addRun(parseHistory(readStore(HISTORY_KEY)), saved);
   writeStore(HISTORY_KEY, JSON.stringify(next));
@@ -66,6 +92,7 @@ export default function BrowserCheckScreen() {
   const [network, setNetwork] = useState<NetworkLabel>("home-wifi");
   const [history, setHistory] = useState<SavedRun[]>([]);
   const [marks, setMarks] = useState<Record<string, string>>({});
+  const [clearFailed, setClearFailed] = useState(false);
   const moveFocus = useRef(false);
   const active = useRef(0);
 
@@ -76,7 +103,15 @@ export default function BrowserCheckScreen() {
     };
     read();
     // Another tab saved or cleared: show what storage holds now.
-    const changed = (event: StorageEvent) => { if (event.key === null || event.key === HISTORY_KEY || event.key === ROUTER_KEY) read(); };
+    const changed = (event: StorageEvent) => {
+      if (event.key !== null && event.key !== HISTORY_KEY && event.key !== ROUTER_KEY) return;
+      read();
+      // Cleared in another tab: drop any check still running here and the result on show.
+      if ((event.key === null || event.key === HISTORY_KEY) && event.newValue === null) {
+        active.current += 1;
+        setScreen((current) => current.step === "choose" ? current : { step: "choose" });
+      }
+    };
     window.addEventListener("storage", changed);
     return () => window.removeEventListener("storage", changed);
   }, []);
@@ -105,21 +140,24 @@ export default function BrowserCheckScreen() {
     if (run !== active.current) return;
     const decision = classifyRun(observations, expectation);
     const saved = savedRun(decision, network, browserName(navigator.userAgent), new Date());
-    setHistory(saveRun(saved));
+    // Checked again inside the lock: a clear that got there first means this run is dropped, not saved.
+    const next = await withStoreLock(() => run === active.current ? saveRun(saved) : null);
+    if (!next || run !== active.current) return;
+    setHistory(next);
     moveTo({ step: "result", decision, run: saved });
   }
 
-  function clearHistory() {
+  async function clearHistory() {
     active.current += 1;
-    setHistory([]);
-    setMarks({});
-    writeStore(HISTORY_KEY, null);
-    writeStore(ROUTER_KEY, null);
+    const cleared = await withStoreLock(clearStore);
+    setHistory(parseHistory(readStore(HISTORY_KEY)));
+    setMarks(parseRouterMarks(readStore(ROUTER_KEY), ROUTER_STEP_IDS));
+    setClearFailed(!cleared);
     moveTo({ step: "choose" });
   }
 
   function toggleMark(id: string, ticked: boolean) {
-    setMarks(saveMark(id, ticked));
+    void withStoreLock(() => saveMark(id, ticked)).then(setMarks);
   }
 
   const comparison = comparisonText(compareNetworks(history));
@@ -132,8 +170,8 @@ export default function BrowserCheckScreen() {
           ? <p>{"This set-up check sees whether this browser can load Cloudflare’s published test sites on the network you’re using now. It can’t tell what stopped a load, and it changes no settings."}</p>
           : <p>{"This set-up check sees whether this browser can load Cloudflare’s published malware test site on the network you’re using now. It can’t tell what stopped a load, and it changes no settings."}</p>}
         {ADULT_FILTER_TEST_ENABLED
-          ? <p>{"When you press Start, this browser loads a small image from two Cloudflare test sites (one for malware, one for adult content), one from Wikimedia Commons and one from KeepWise. It also asks KeepWise’s server whether it can reach the test sites right now."}</p>
-          : <p>{"When you press Start, this browser loads a small image from Cloudflare’s malware test site, one from Wikimedia Commons and one from KeepWise. It also asks KeepWise’s server whether it can reach the test site right now."}</p>}
+          ? <p>{"When you press Start, this browser loads a small image from two Cloudflare test sites (one for malware, one for adult content), one from Wikimedia Commons and one from KeepWise. It also asks KeepWise’s server whether it could reach the test sites at its most recent check."}</p>
+          : <p>{"When you press Start, this browser loads a small image from Cloudflare’s malware test site, one from Wikimedia Commons and one from KeepWise. It also asks KeepWise’s server whether it could reach the test site at its most recent check."}</p>}
         <p>{"The images load in the background and are never shown. Like any website, each site this browser reaches sees your connection’s address. No household plan or saved answers are sent."}</p>
         <p>{"An adult runs this check. It never asks a child to visit or test anything."}</p>
         <form id={formId} className={styles.section} onSubmit={(event) => { event.preventDefault(); void start(); }}>
@@ -182,13 +220,15 @@ export default function BrowserCheckScreen() {
             </li>)}
             {Object.keys(marks).length > 0 && <li>Router steps marked complete by you: {Object.keys(marks).length}</li>}
           </ul>
-          <button className={styles.control} type="button" onClick={clearHistory}>Clear everything this check saved</button>
+          <button className={styles.control} type="button" onClick={() => void clearHistory()}>Clear everything this check saved</button>
         </>}
+        {clearFailed && <p role="alert">{CLEAR_FAILED}</p>}
       </section>
 
       <details>
         <summary>Set the filter up</summary>
         <div className={styles.section}>
+          <p><strong>{DNS_WARNING}</strong></p>
           <h3>On your router (home Wi-Fi, unless a device or browser uses its own DNS or a VPN)</h3>
           <ol className={styles.list}>
             {ROUTER_STEPS.map((step) => <li key={step.id}>
@@ -234,7 +274,7 @@ function CheckResult({ decision, run, headingId, onAgain }: {
       title={headlines[decision.headline]}
       examined={examinedText(run.browser, run.network, run.at, EXPECTATIONS[decision.expectation].label)}
       observations={observations}
-      unknown={unknownText}
+      unknown={adultUnchecked(decision.expectation) ? `${ADULT_NOT_CHECKED} ${unknownText}` : unknownText}
       next={<ul className={styles.list}>{steps.map((step) => <li key={step}>{step}</li>)}</ul>}
       repeat="Run the check again on another network or in another browser to compare."
       actions={<button className={styles.control} type="button" onClick={onAgain}>Run the check again</button>}

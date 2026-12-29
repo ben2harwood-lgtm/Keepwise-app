@@ -25,8 +25,12 @@ describe("Clear everything when Something's happened records can't be checked", 
     vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "clear-unknown");
     const { clearRest } = await import("../../components/MemberHousehold");
     expect(clearRest(() => true, () => true, () => false, true)).toEqual([LEFT]);
+  });
+
+  // Round-2 dashboard words CLM-9868: CLM-424-452 is pending, so with clear-unknown closed the signed line stays.
+  it("keeps the signed line while clear-unknown is closed", async () => {
     vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "");
+    const { clearRest } = await import("../../components/MemberHousehold");
     expect(clearRest(() => true, () => null, () => false, false)).toEqual([LEFT]);
-    expect(clearRest(() => true, () => null, () => false, true)).toEqual([LEFT]);
   });
 });

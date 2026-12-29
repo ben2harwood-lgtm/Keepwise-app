@@ -49,6 +49,17 @@ export function stillFinished(map: HouseholdMap, plan: Plan, today: string, firs
   return !action || action.status === "done";
 }
 
+/**
+ * The remembered first step, or null once it has been undone: a step undone and then gone from the plan (its app or
+ * device removed) must not count as finished again (Astra roll-109 Q02 J01-4). A step that goes while still done, such
+ * as an answered question, stays finished.
+ */
+export function keptFirst(plan: Plan, first: string | null): string | null {
+  if (first === null || first === TIMES_DONE) return first;
+  const action = plan.actions.find((a) => a.key === first);
+  return action && action.status !== "done" ? null : first;
+}
+
 export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] }: { onOpen?: (child: Person) => void; map: HouseholdMap; today: string; justMade: boolean; save: Save; clear: () => void | Promise<void>;
   /** Saved answers from the caregiver and two-home sheet, as question and answer (lib/household/carer.ts sheetLines). */
   sheet?: [string, string][] }) {
@@ -114,7 +125,8 @@ export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] 
   const [startedWithTimes] = useState(() => timesFirst(map, today, approved("times") && approved("times-step")));
   // Done only once tonight's time is actually agreed: the step also stops applying when the last child is removed (J05-26).
   if (justMade && startedWithTimes && !timesNow && !firstDone && tonightAgreed(map, today)) setFirstDone(TIMES_DONE);
-  const firstFinished = stillFinished(map, plan, today, firstDone);
+  if (keptFirst(plan, firstDone) !== firstDone) setFirstDone(null);
+  const firstFinished = stillFinished(map, plan, today, keptFirst(plan, firstDone));
   const showFirst = justMade && !!step && !firstFinished;
   // The approved order (the plan's own) until "Agree tonight's phone time" opens with its reordering (Astra B05 J05-11).
   const week = approved("times") && approved("times-step") ? orderedWeek(plan, setupConcern(map)) : plan.thisWeek;
@@ -534,7 +546,9 @@ export function PersonCard({ map, person, open, editing, onEdit, save, today, on
   useEffect(() => {
     if (editing) fields.current?.querySelector<HTMLElement>("select,button")?.focus();
   }, [editing]);
-  // Remove asks first (CLM-3989) once its group (remove-confirm) is open. Closed: one press removes, as before.
+  // Remove asks first (CLM-422-302) once its group (remove-confirm) is open. Closed: one press removes, as before, except
+  // in a browser that shares or may share the plan, which always asks, so the access warning is never skipped (Astra
+  // roll-109 Q01 J01-14).
   const [removing, setRemoving] = useState(false);
   const question = useRef<HTMLParagraphElement>(null);
   const askButton = useRef<HTMLButtonElement>(null);
@@ -608,7 +622,7 @@ export function PersonCard({ map, person, open, editing, onEdit, save, today, on
         Start a programme{viewing.me(person) ? "" : <span className="visually-hidden"> for {label}</span>}
       </NextLink>}
       {editing && person.role !== "you" && !viewing.me(person) && !removing && <button type="button" ref={askButton} className={`button button-secondary ${styles.button}`}
-        onClick={() => { if (approved("remove-confirm")) setRemoving(true); else remove(); }}>Remove from the map</button>}
+        onClick={() => { if (approved("remove-confirm") || sharingHere) setRemoving(true); else remove(); }}>Remove from the map</button>}
     </div>
     {editing && removing && <div className={`${styles.row} ${styles.noPrint}`} role="group" aria-labelledby={`remove-${person.id}`}
       onKeyDown={(event) => { if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); keepPerson(); } }}>

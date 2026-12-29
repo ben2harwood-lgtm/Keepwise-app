@@ -55,6 +55,9 @@ const restrictedMain = (name: string, ending: string) =>
 // Warnings a parent should see at once. The other notes sit with the address details.
 const warnings = ["user-info", "international-host", "mixed-scripts", "similar-characters", "non-standard-port", "http"] as const;
 
+/** When the suffix list can't settle where the main address starts. */
+export const UNSURE_MAIN = "We can't tell which part of this is the site’s main web address, and words at the start can say anything.";
+
 export type Report = { lines: string[]; details: string[] };
 
 export function reportAddress(result: LinkResult): Report {
@@ -66,12 +69,12 @@ export function reportAddress(result: LinkResult): Report {
   const main = result.domain?.domain ?? host;
   const front = result.domain?.sure ? host.slice(0, -main.length).replace(/\.$/, "") : "";
   const unsure = Boolean(result.domain && !result.domain.sure);
-  // Every link may pass you on, so the first line says where it starts, never where it ends up.
+  // Every link may pass you on, so the first line says where it starts, never where it ends up. It names the whole host,
+  // never only the part we take to be the main address: a hosting company's ending (amazonaws.com) would otherwise stand
+  // in for a stranger's site (Astra roll-109 Q03 J01-3).
   const lead = !result.domain
     ? `This link starts at a numbered internet address, not a named site: ${host}`
-    : unsure
-      ? "We can't tell which site this link goes to. Its full host name is under Address details."
-      : `This link starts at ${main}.`;
+    : `This link starts at ${host}.`;
   const isWarning = (note: string) => (warnings as readonly string[]).includes(note);
   const name = result.name;
   // The whole host name, on show and not only under the details, whenever words come before the main address: a hosting
@@ -81,9 +84,10 @@ export function reportAddress(result: LinkResult): Report {
     lines: [
       // An IP address ends the line without a full stop, so the stop isn't read as part of the number.
       lead,
+      ...(unsure ? [UNSURE_MAIN] : []),
       ...(result.redirect ? ["It may send you on to another site, and we can't see where."] : []),
       linkNextStep,
-      ...(front && front !== "www" ? [fullHost, `The words in front of ${main} can say anything.`] : []),
+      ...(front && front !== "www" ? [`The words in front of ${main} can say anything.`] : []),
       ...(name ? [
         name.place === "main" && result.domain?.restricted
           ? restrictedMain(name.text, result.domain.restricted)

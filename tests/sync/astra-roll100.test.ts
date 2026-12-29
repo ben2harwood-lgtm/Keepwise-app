@@ -3,14 +3,14 @@
  * a replaced code left on screen (Q01 J01-8), and a sync that called two plans the same with a change still unsent
  * (Q02 J01-7, Q03 J01-7). Each test fails on 2605cfa61.
  */
-import { IDBFactory } from "fake-indexeddb";
+import { IDBFactory, IDBObjectStore } from "fake-indexeddb";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { sliceReaders } from "../../features/_shell/generated-state";
 import { MARKS_SLICE, SLICE, addPerson, splitHousehold, startMap, type HouseholdMap } from "../../lib/household/state";
 import { readMember, updateMember, updateMemberHeld } from "../../lib/member/browser";
 import { getMemberSchema } from "../../lib/member/content";
 import {
-  contents, loadDevice, makeRecoveryCode, makeRecoveryCodeAt, peekNow, readContents, startHousehold, syncNow, type Member, type SyncStatus,
+  STOP_MARK, contents, loadDevice, makeRecoveryCode, makeRecoveryCodeAt, peekNow, readContents, startHousehold, syncNow, type Member, type SyncStatus,
 } from "../../lib/sync/client";
 import { codeStillShown, type ShownCode } from "../../components/sync/SharingApp";
 import { openRecord, sealRecord } from "../../lib/sync/crypto";
@@ -184,5 +184,27 @@ describe("Q02 J01-4: two looks at once", () => {
     if (seen.kind !== "synced") throw new Error("Expected synced");
     expect(seen.map.people.filter((p) => p.role === "child")).toHaveLength(3);
     expect(actions()).toEqual(["state", "state", "state"]);
+  });
+});
+
+describe("roll-109 Q01 J01-19: sharing stopped during the last read of this browser's record", () => {
+  it("the plan is never returned once another tab stopped sharing while the record was read", async () => {
+    const { state } = await started();
+    const real = IDBObjectStore.prototype.get;
+    let reads = 0; let stopAt = Infinity;
+    const spy = vi.spyOn(IDBObjectStore.prototype, "get").mockImplementation(function (this: IDBObjectStore, key: IDBValidKey | IDBKeyRange) {
+      reads += 1;
+      // Another tab stops sharing while this read is under way.
+      if (reads === stopAt) data.set(STOP_MARK, "stopped in another tab");
+      return real.call(this, key);
+    });
+    try {
+      api.mockReturnValueOnce(Response.json(state));
+      await expect(peekNow()).resolves.toMatchObject({ kind: "synced" });
+      // The same look again, with the stop landing during its last read.
+      stopAt = reads * 2;
+      api.mockReturnValueOnce(Response.json(state));
+      await expect(peekNow()).rejects.toThrow("cleared_here");
+    } finally { spy.mockRestore(); }
   });
 });

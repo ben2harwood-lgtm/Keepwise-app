@@ -876,11 +876,12 @@ export async function peekNow(tries = 3): Promise<SyncStatus> {
   // Q02 J01-4, J01-5).
   onRoster(me, remote.roster);
   await sawVersion(me, state);
-  await check();
-  // Another tab read a newer record while this one was opening: this older one is never shown, so look again
-  // (Astra roll-100 Q02 J01-4).
+  // One last read of this browser's record, checked for both things with nothing awaited after it before the plan is
+  // returned: sharing still on here (not stopped or cleared in another tab meanwhile, Astra roll-109 Q01 J01-19), and
+  // no newer record read by another tab while this one was opening (Astra roll-100 Q02 J01-4).
   const latest = await loadDevice();
-  if (latest && (latest.epoch > state.epoch || (latest.epoch === state.epoch && latest.version > state.version))) {
+  if (latest?.device !== stored.device || latest.cleared || interrupted(gen)) throw new SyncProblem("cleared_here");
+  if (latest.epoch > state.epoch || (latest.epoch === state.epoch && latest.version > state.version)) {
     if (tries > 1) return peekNow(tries - 1);
     throw new SyncProblem("busy");
   }

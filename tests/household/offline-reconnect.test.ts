@@ -163,3 +163,23 @@ it("asks again as soon as the phone reconnects after an unanswered check, so a s
   await reconnect();
   expect(reload).toHaveBeenCalled();
 });
+
+it("asks again once a check that was under way when the phone reconnected ends without an answer (Astra roll-109 Q02 J01-1)", async () => {
+  answer = async () => adult();
+  phone.onLine = true;
+  const account = await openBrowser(check, choose);
+  if (!account || account === "expired") throw new Error("not opened");
+  stop = watchSession(account, check, reload);
+  // The adult comes back to the page on a weak connection: the check hangs.
+  let fail: (error: unknown) => void = () => {};
+  answer = () => new Promise((_, reject) => { fail = reject; });
+  document.dispatchEvent(new Event("visibilitychange"));
+  await vi.advanceTimersByTimeAsync(0);
+  // The connection comes back while that check is still on its way, then the check fails.
+  window.dispatchEvent(new Event("online"));
+  await vi.advanceTimersByTimeAsync(0);
+  answer = async () => null; // signed out everywhere meanwhile
+  fail(new TypeError("Load failed"));
+  await vi.advanceTimersByTimeAsync(0);
+  expect(reload).toHaveBeenCalled();
+});

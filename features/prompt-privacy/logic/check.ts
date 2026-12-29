@@ -240,6 +240,13 @@ export function checkPrompt(text: string): PromptCheck {
   return { status: "complete", findings };
 }
 
+/**
+ * A password or code can run past what was highlighted ("Password is correct horse battery staple"), so it is never
+ * replaced automatically: the adult removes the whole thing by hand (Astra roll-109 Q03 J01-6).
+ */
+export const byHandOnly = (finding: { labels: readonly Label[] }): boolean => finding.labels.includes("Possible credential or code");
+export const BY_HAND = "Remove the whole password or code by hand. It may be longer than the highlight.";
+
 export function replaceFinding(text: string, finding: TextSpan, replacement = "[removed]"): string {
   if (sliceTextSpan(text, finding) === null) return text;
   return text.slice(0, finding.start) + replacement + text.slice(finding.end);

@@ -7,7 +7,7 @@
 import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CALLBACK_RULE } from "../../components/free-tools/CallbackCard";
-import { BANK, LANDLINE, SIGNED_999 } from "../../lib/free-tools/code-word-fixes";
+import { BANK, LANDLINE, PLAN_LANDLINE, SIGNED_999 } from "../../lib/free-tools/code-word-fixes";
 import { PLAN_SAFETY as P } from "../../lib/household/plan-safety-copy";
 import { allActions, buildPlan, type PlannedAction } from "../../lib/household/plan";
 import { markDone, startMap, updatePerson, type HouseholdMap } from "../../lib/household/state";
@@ -34,6 +34,7 @@ describe("closed", () => {
       expect(text).not.toMatch(/hang up and call (them )?back|Call back on a number/);
       for (const line of Object.values(P)) expect(text).not.toContain(line);
       expect(text).not.toContain(LANDLINE);
+      expect(text).not.toContain(PLAN_LANDLINE);
       expect(text).not.toContain(CALLBACK_RULE);
     }
     // What stays: the parts that were never unsafe, as before.
@@ -61,12 +62,14 @@ describe("open", () => {
 
   it("puts Ben's landline line before the bank's number and 159, as plain text (J04-B4)", () => {
     const bank = find(household(), "bank:p2").steps;
-    expect(bank.indexOf(P.bankHangUp)).toBeLessThan(bank.indexOf(LANDLINE));
-    expect(bank.indexOf(LANDLINE)).toBeLessThan(bank.indexOf(BANK));
-    expect(LANDLINE).toContain("at least 10 to 15 minutes");
+    expect(bank.indexOf(P.bankHangUp)).toBeLessThan(bank.indexOf(PLAN_LANDLINE));
+    expect(bank.indexOf(PLAN_LANDLINE)).toBeLessThan(bank.indexOf(BANK));
+    // Shared words block A, SETTLED round 2: the short line only, never the full one on the plan.
+    expect(PLAN_LANDLINE).toBe("If they rang your landline, use a different phone line. If you can't, wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Never wait to call 999.");
+    expect(all(household())).not.toContain(LANDLINE);
     expect(bank.join(" ")).not.toMatch(/back of your card, or 159|tel:|<a /);
-    expect(find(household(), "calls:p2").steps).toContain(LANDLINE);
-    expect(find(household(), "practised:p2").steps).toContain(LANDLINE);
+    expect(find(household(), "calls:p2").steps).toContain(PLAN_LANDLINE);
+    expect(find(household(), "practised:p2").steps).toContain(PLAN_LANDLINE);
   });
 
   it("gives no single order for every emergency and doesn't ask for evidence first (J04-B5)", () => {
@@ -74,7 +77,7 @@ describe("open", () => {
     expect(text).not.toMatch(/first hour matters most|bank, accounts, evidence, report/);
     // Astra R39 J01-1 (W2.11): the 999 line, then the shared abuse question, then the bank line's continuation.
     expect(find(household(), "firsthour").why).toBe(`${SIGNED_999} ${P.watched} ${P.firstHour}`);
-    expect(P.firstHour).toBe("Otherwise, if money or bank details may be at risk, act now. If they rang your landline, use a different phone line. If you can’t, first ring someone else whose voice you know, not the person the caller said they were, or wait at least 10 to 15 minutes. Never wait to call 999. Then call your bank on the number on your card or statement. Secure affected accounts. Report what happened. You don’t need to collect evidence first.");
+    expect(P.firstHour).toBe("Otherwise, if money or bank details may be at risk, act now. If they rang your landline, use a different phone line. If you can't, wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Never wait to call 999. Then call your bank on the number on your card or statement. Secure affected accounts. Report what happened. You don’t need to collect evidence first.");
   });
 
   it("never removes a recovery method before a new one works (J04-B6)", () => {
@@ -114,12 +117,12 @@ describe("open: Astra R39 J01-1 and R40 J01-11 to J01-14 (28 Dec)", () => {
       const steps = find(map, key).steps;
       const back = steps.findIndex((step) => /call (them )?back|Call back|We call back/i.test(step));
       expect(back).toBeGreaterThan(0);
-      expect(steps[back - 1]).toBe(LANDLINE);
+      expect(steps[back - 1]).toBe(PLAN_LANDLINE);
     }
     // The same when the older relative reads their own steps.
     const own = allActions(map, "p2").find((a) => a.key === "calls:p2")!;
     expect(own.title).toBe("Get ready for calls that claim to be family");
-    expect(own.steps.indexOf(LANDLINE)).toBe(own.steps.findIndex((step) => /call them back/.test(step)) - 1);
+    expect(own.steps.indexOf(PLAN_LANDLINE)).toBe(own.steps.findIndex((step) => /call them back/.test(step)) - 1);
   });
 
   it("names where Apple and Google keep the recovery details, and never says a phone and email recover every account (J01-12)", () => {
