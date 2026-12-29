@@ -79315,10 +79315,10 @@
       "sources": ["lib/safety/help-page-lines.ts"],
       "surfaces": ["/emergency"],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line FIND.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line FIND. Withdrawn 29 Dec 2026 before approval: it was only for the old page, and the rebuilt page has its own words.",
       "scope": "Emergency page, held correction.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
     },
     {
@@ -79339,10 +79339,10 @@
       "sources": ["lib/safety/help-page-lines.ts"],
       "surfaces": ["/emergency"],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line WHO.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line WHO. Withdrawn 29 Dec 2026 before approval: it was only for the old page, and the rebuilt page has its own words.",
       "scope": "Emergency page, held correction.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
     },
     {
@@ -79351,19 +79351,19 @@
       "sources": ["lib/safety/help-page-lines.ts"],
       "surfaces": ["/emergency"],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line SUPPORT.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line SUPPORT. Withdrawn 29 Dec 2026 before approval: it was only for the old page, and the rebuilt page has its own words.",
       "scope": "Emergency page, held correction.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
     },
     {
       "id": "CLM-423-112",
       "wording": "Don't pay, don't send any more images or videos, and don't agree to meet.",
-      "sources": ["lib/safety/help-page-lines.ts"],
-      "surfaces": ["/emergency"],
+      "sources": ["content/guides/ai-companions.mdx", "content/guides/ai-photo-apps.mdx", "content/guides/cyberbullying.mdx"],
+      "surfaces": ["/guides/ai-companions", "/guides/ai-photo-apps", "/guides/cyberbullying", "/guides/discord-family-center", "/guides/instagram-teen-accounts", "/guides/minecraft-settings", "/guides/picture-help", "/guides/pinterest-and-bereal", "/guides/reddit-for-teens", "/guides/roblox-chat-and-spending", "/guides/snapchat-family-center", "/guides/tiktok-family-pairing", "/guides/twitch-settings", "/guides/whatsapp-settings", "/library/platforms/ai-chatbots", "/library/platforms/apple-screen-time", "/library/platforms/broadband-router", "/library/platforms/discord", "/library/platforms/fortnite", "/library/platforms/game-consoles", "/library/platforms/google-family-link", "/library/platforms/instagram", "/library/platforms/minecraft", "/library/platforms/pinterest-bereal", "/library/platforms/reddit", "/library/platforms/roblox", "/library/platforms/school-devices", "/library/platforms/snapchat", "/library/platforms/steam", "/library/platforms/tiktok", "/library/platforms/twitch", "/library/platforms/whatsapp", "/library/platforms/youtube"],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line STOP.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line STOP. 29 Dec 2026: no longer on /emergency or /first-hour. The pages listed here still use it, and their owners change it there if they need to.  ",
       "scope": "Emergency page, held correction.",
       "owner": "Team 6 Free tools",
       "status": "pending-ben",
@@ -79375,20 +79375,20 @@
       "sources": ["lib/safety/help-page-lines.ts"],
       "surfaces": ["/emergency"],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line PAID.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line PAID. Withdrawn 29 Dec 2026 before approval: it was only for the old page, and the rebuilt page has its own words.",
       "scope": "Emergency page, held correction.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
     },
     {
       "id": "CLM-423-114",
       "wording": "You can report it without evidence.",
       "lines": ["You can report it without evidence.", "If you can do it without opening any pictures or videos, write down their usernames, what they said and any payment details.", "Then report the account in the app and block them.", "Don't put off blocking to collect evidence."],
-      "sources": ["lib/safety/help-page-lines.ts"],
-      "surfaces": ["/emergency"],
+      "sources": ["content/platforms/ai-chatbots.mdx", "content/platforms/apple-screen-time.mdx", "content/platforms/broadband-router.mdx"],
+      "surfaces": ["/library/platforms/ai-chatbots", "/library/platforms/apple-screen-time", "/library/platforms/broadband-router", "/library/platforms/discord", "/library/platforms/fortnite", "/library/platforms/game-consoles", "/library/platforms/google-family-link", "/library/platforms/instagram", "/library/platforms/minecraft", "/library/platforms/pinterest-bereal", "/library/platforms/reddit", "/library/platforms/roblox", "/library/platforms/school-devices", "/library/platforms/snapchat", "/library/platforms/steam", "/library/platforms/tiktok", "/library/platforms/twitch", "/library/platforms/whatsapp", "/library/platforms/youtube"],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line PROOF.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line PROOF. 29 Dec 2026: no longer on /emergency or /first-hour. The pages listed here still use it, and their owners change it there if they need to.  ",
       "scope": "Emergency page, held correction.",
       "owner": "Team 6 Free tools",
       "status": "pending-ben",
@@ -79397,10 +79397,10 @@
     {
       "id": "CLM-423-115",
       "wording": "Don't open, save, screenshot, copy, download or forward a nude or sexual image or video of an under-18, and don't ask a child to show or resend it.",
-      "sources": ["lib/safety/help-page-lines.ts"],
-      "surfaces": ["/emergency"],
+      "sources": ["content/guides/ai-and-schoolwork.mdx", "content/guides/cyberbullying.mdx", "content/platforms/ai-chatbots.mdx"],
+      "surfaces": ["/guides/ai-and-schoolwork", "/guides/cyberbullying", "/library/platforms/ai-chatbots", "/library/platforms/apple-screen-time", "/library/platforms/broadband-router", "/library/platforms/discord", "/library/platforms/fortnite", "/library/platforms/game-consoles", "/library/platforms/google-family-link", "/library/platforms/instagram", "/library/platforms/minecraft", "/library/platforms/pinterest-bereal", "/library/platforms/reddit", "/library/platforms/roblox", "/library/platforms/school-devices", "/library/platforms/snapchat", "/library/platforms/steam", "/library/platforms/tiktok", "/library/platforms/twitch", "/library/platforms/whatsapp", "/library/platforms/youtube", "/library/x/something-happened"],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line IMG_WARNING.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line IMG_WARNING. 29 Dec 2026: no longer on /emergency or /first-hour. The pages listed here still use it, and their owners change it there if they need to.  ",
       "scope": "Emergency page, held correction.",
       "owner": "Team 6 Free tools",
       "status": "pending-ben",
@@ -79410,7 +79410,7 @@
       "id": "CLM-423-116",
       "wording": "If you're under 18, tell an adult you trust, such as a teacher.",
       "lines": ["If you're under 18, tell an adult you trust, such as a teacher.", "If they don't help, or you're afraid of someone at home or school, tell a different adult you trust.", "Don't tell the person you're afraid of."],
-      "sources": ["lib/safety/help-page-lines.ts"],
+      "sources": ["lib/safety/picture-help.ts"],
       "surfaces": ["/emergency"],
       "kind": "boundary",
       "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line TELL_ADULT.",
@@ -79423,10 +79423,10 @@
       "id": "CLM-423-117",
       "wording": "They need to have it on their own device already.",
       "lines": ["They need to have it on their own device already.", "Never get another copy to use it."],
-      "sources": ["lib/safety/help-page-lines.ts"],
-      "surfaces": ["/emergency"],
+      "sources": ["content/platforms/ai-chatbots.mdx", "content/platforms/apple-screen-time.mdx", "content/platforms/broadband-router.mdx"],
+      "surfaces": ["/library/platforms/ai-chatbots", "/library/platforms/apple-screen-time", "/library/platforms/broadband-router", "/library/platforms/discord", "/library/platforms/fortnite", "/library/platforms/game-consoles", "/library/platforms/google-family-link", "/library/platforms/instagram", "/library/platforms/minecraft", "/library/platforms/pinterest-bereal", "/library/platforms/reddit", "/library/platforms/roblox", "/library/platforms/school-devices", "/library/platforms/snapchat", "/library/platforms/steam", "/library/platforms/tiktok", "/library/platforms/twitch", "/library/platforms/whatsapp", "/library/platforms/youtube", "/library/x/something-happened"],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line OWN_COPY.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line OWN_COPY. 29 Dec 2026: no longer on /emergency or /first-hour. The pages listed here still use it, and their owners change it there if they need to.  ",
       "scope": "Emergency page, held correction.",
       "owner": "Team 6 Free tools",
       "status": "pending-ben",
@@ -79447,10 +79447,10 @@
     {
       "id": "CLM-423-119",
       "wording": "Can someone see or control your screen, or did you install an app they told you to? Disconnect that device from the internet now.",
-      "sources": ["lib/safety/help-page-lines.ts"],
-      "surfaces": ["/emergency"],
+      "sources": ["app/library/tools/family-worries/words.ts", "components/course/recovery.ts"],
+      "surfaces": ["/course/[session]", "/library/tools/family-worries"],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line SCAM_SCREEN.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line SCAM_SCREEN. 29 Dec 2026: no longer on /emergency or /first-hour. The pages listed here still use it, and their owners change it there if they need to.  ",
       "scope": "Emergency page, held correction.",
       "owner": "Team 6 Free tools",
       "status": "pending-ben",
@@ -79462,10 +79462,10 @@
       "sources": ["lib/safety/help-page-lines.ts"],
       "surfaces": ["/emergency", "/first-hour"],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line STILL_HAPPENING.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line STILL_HAPPENING. Withdrawn 29 Dec 2026 before approval: no longer on /emergency or /first-hour. Other pages that use the sentence have their own claims. ",
       "scope": "Both help pages, held.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
     },
     {
@@ -79474,10 +79474,10 @@
       "sources": ["lib/safety/help-page-lines.ts"],
       "surfaces": ["/emergency", "/first-hour"],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line NI_POLICE.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line NI_POLICE. Withdrawn 29 Dec 2026 before approval: no longer on /emergency or /first-hour. Other pages that use the sentence have their own claims. ",
       "scope": "Both help pages, held.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
     },
     {
@@ -79486,10 +79486,10 @@
       "sources": ["lib/safety/help-page-lines.ts"],
       "surfaces": ["/emergency"],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line HARM_FIRST. Reworded 28 Dec 2026 after Astra (roll-12 Q03, Q05 and Q20): astra-batches/rolling/shared-words.md, items 0, 10, 15 and 16. Reworded 28 Dec 2026 after Astra (roll-13 Q01 and roll-31 Q01): \"the suspect is still at the scene\".",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line HARM_FIRST. Reworded 28 Dec 2026 after Astra (roll-12 Q03, Q05 and Q20): astra-batches/rolling/shared-words.md, items 0, 10, 15 and 16. Reworded 28 Dec 2026 after Astra (roll-13 Q01 and roll-31 Q01): \"the suspect is still at the scene\". Withdrawn 29 Dec 2026 before approval: it was only for the old page, and the rebuilt page has its own words.",
       "scope": "Emergency page, held correction.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
     },
     {
@@ -79498,10 +79498,10 @@
       "sources": ["lib/safety/help-page-lines.ts"],
       "surfaces": ["/emergency"],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line HARM_OTHER.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line HARM_OTHER. Withdrawn 29 Dec 2026 before approval: it was only for the old page, and the rebuilt page has its own words.",
       "scope": "Emergency page, held correction.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
     },
     {
@@ -79531,11 +79531,11 @@
     },
     {
       "id": "CLM-423-126",
-      "wording": "Call 999 now if they're seriously hurt, anyone is in danger, the person who did it is still there, or a sexual assault is happening now or has just happened.",
+      "wording": "Call 999 now if they're seriously hurt, anyone is in danger, the person who did it is still there, or a sexual assault or another serious crime is happening now or has just happened.",
       "sources": ["lib/safety/help-page-lines.ts"],
       "surfaces": ["/emergency"],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line EMERGENCY. Reworded 27 Dec 2026 after the pre-launch checks: https://www.gov.uk/report-rape-sexual-assault says to call 999 to report a rape or attempted sexual assault, as soon as possible after the crime. Reworded 28 Dec 2026 after Astra (roll-13 Q01 and Q05): astra-batches/rolling/roll-13/emergency-changes.md.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line EMERGENCY. Reworded 27 Dec 2026 after the pre-launch checks: https://www.gov.uk/report-rape-sexual-assault says to call 999 to report a rape or attempted sexual assault, as soon as possible after the crime. Reworded 28 Dec 2026 after Astra (roll-13 Q01 and Q05): astra-batches/rolling/roll-13/emergency-changes.md. Reworded 29 Dec 2026 after Astra (F144): other serious crimes that have just happened are 999 too. Source: police.uk, how to report.",
       "scope": "Help for a child who has been hurt, held card.",
       "owner": "Team 6 Free tools",
       "status": "pending-ben",
@@ -79548,10 +79548,10 @@
       "sources": ["lib/safety/help-page-lines.ts"],
       "surfaces": ["/emergency"],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line OTHERWISE.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line OTHERWISE. Withdrawn 29 Dec 2026 before approval: it was only for the old page, and the rebuilt page has its own words.",
       "scope": "Help for a child who has been hurt, held card.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
     },
     {
@@ -79561,19 +79561,19 @@
       "sources": ["lib/safety/help-page-lines.ts"],
       "surfaces": ["/emergency"],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line CHILD.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line CHILD. Withdrawn 29 Dec 2026 before approval: it was only for the old page, and the rebuilt page has its own words.",
       "scope": "Help for a child who has been hurt, held card.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
     },
     {
       "id": "CLM-423-129",
       "wording": "Can someone see or control your screen, or did you install an app they told you to? Disconnect that device from the internet now. Turn off Wi-Fi and mobile data and unplug any network cable. Then use a different phone if you can.",
-      "sources": ["lib/safety/help-page-lines.ts"],
-      "surfaces": ["/first-hour"],
+      "sources": ["components/course/recovery.ts"],
+      "surfaces": ["/course/[session]"],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line SCREEN. Reworded 28 Dec 2026 after Astra (roll-12 Q03, Q05 and Q20): astra-batches/rolling/shared-words.md, items 0, 10, 15 and 16.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line SCREEN. Reworded 28 Dec 2026 after Astra (roll-12 Q03, Q05 and Q20): astra-batches/rolling/shared-words.md, items 0, 10, 15 and 16. 29 Dec 2026: no longer on /emergency or /first-hour. The pages listed here still use it, and their owners change it there if they need to.  ",
       "scope": "First hour page, held correction.",
       "owner": "Team 6 Free tools",
       "status": "pending-ben",
@@ -79610,10 +79610,10 @@
       "sources": ["lib/safety/help-page-lines.ts"],
       "surfaces": ["/first-hour"],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line EMAIL_FIRST.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line EMAIL_FIRST. Withdrawn 29 Dec 2026 before approval: it was only for the old page, and the rebuilt page has its own words.",
       "scope": "First hour page, held correction.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
     },
     {
@@ -79622,10 +79622,10 @@
       "sources": ["lib/safety/help-page-lines.ts"],
       "surfaces": ["/first-hour"],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line DONT_REOPEN.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line DONT_REOPEN. Withdrawn 29 Dec 2026 before approval: it was only for the old page, and the rebuilt page has its own words.",
       "scope": "First hour page, held correction.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
     },
     {
@@ -79755,10 +79755,10 @@
     {
       "id": "CLM-423-144",
       "wording": "If the missing phone has banking apps or payment cards on it, or a bank card was with it, contact each bank, card and payment provider linked to it straight away, whether the phone was lost or stolen. Use another phone and the number on your card or statement. Ask them to secure banking access on the missing phone and suspend its wallet payments. If a physical card is missing too, report it lost or stolen and ask them to block it. Report any payment you don't recognise. Don't wait for the lock to work.",
-      "sources": ["lib/safety/help-page-lines.ts"],
-      "surfaces": ["/first-hour"],
+      "sources": ["content/guides/hacked-account-or-lost-phone.mdx", "features/something-happened/words-shared.ts"],
+      "surfaces": ["/guides/hacked-account-or-lost-phone", "/library/x/something-happened"],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line PHONE_BANK.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line PHONE_BANK. 29 Dec 2026: no longer on /emergency or /first-hour. The pages listed here still use it, and their owners change it there if they need to.  ",
       "scope": "First hour page, held correction.",
       "owner": "Team 6 Free tools",
       "status": "pending-ben",
@@ -79784,10 +79784,10 @@
       "sources": ["lib/safety/help-page-lines.ts"],
       "surfaces": ["/first-hour"],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line EASY_DISCONNECT. Reworded 28 Dec 2026 after Astra (roll-12 Q03, Q05 and Q20): astra-batches/rolling/shared-words.md, items 0, 10, 15 and 16.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line EASY_DISCONNECT. Reworded 28 Dec 2026 after Astra (roll-12 Q03, Q05 and Q20): astra-batches/rolling/shared-words.md, items 0, 10, 15 and 16. Withdrawn 29 Dec 2026 before approval: it was only for the old page, and the rebuilt page has its own words.",
       "scope": "First hour page, held correction.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
     },
     {
@@ -79796,10 +79796,10 @@
       "sources": ["lib/safety/help-page-lines.ts"],
       "surfaces": ["/first-hour"],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line EASY_NI.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line EASY_NI. Withdrawn 29 Dec 2026 before approval: it was only for the old page, and the rebuilt page has its own words.",
       "scope": "First hour page, held correction.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
     },
     {
@@ -79808,10 +79808,10 @@
       "sources": ["lib/safety/help-page-lines.ts"],
       "surfaces": ["/first-hour"],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line EASY_7726.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line EASY_7726. Withdrawn 29 Dec 2026 before approval: no longer on /emergency or /first-hour. Other pages that use the sentence have their own claims. ",
       "scope": "First hour page, held correction.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
     },
     {
@@ -79821,10 +79821,10 @@
       "sources": ["lib/safety/help-page-lines.ts"],
       "surfaces": ["/first-hour"],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line EASY_REFUND.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line EASY_REFUND. Withdrawn 29 Dec 2026 before approval: it was only for the old page, and the rebuilt page has its own words.",
       "scope": "First hour page, held correction.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
     },
     {
@@ -79846,10 +79846,10 @@
       "sources": ["lib/safety/help-page-lines.ts"],
       "surfaces": ["/emergency"],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held, so it shows on no page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line ARE_YOU_THE_CHILD.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held, so it shows on no page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line ARE_YOU_THE_CHILD. Withdrawn 29 Dec 2026 before approval: it was only for the old page, and the rebuilt page has its own words.",
       "scope": "Held safety correction.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
     },
     {
@@ -79858,10 +79858,10 @@
       "sources": ["lib/safety/help-page-lines.ts"],
       "surfaces": ["/first-hour"],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held, so it shows on no page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line HACKED_WATCHED.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held, so it shows on no page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line HACKED_WATCHED. Withdrawn 29 Dec 2026 before approval: no longer on /emergency or /first-hour. Other pages that use the sentence have their own claims. ",
       "scope": "Held safety correction.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
     },
     {
@@ -79870,10 +79870,10 @@
       "sources": ["lib/safety/help-page-lines.ts"],
       "surfaces": ["/first-hour"],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held, so it shows on no page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line EASY_COLLECT.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held, so it shows on no page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line EASY_COLLECT. Withdrawn 29 Dec 2026 before approval: it was only for the old page, and the rebuilt page has its own words.",
       "scope": "Held safety correction.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
     },
     {
@@ -79882,10 +79882,10 @@
       "sources": ["lib/safety/help-page-lines.ts"],
       "surfaces": ["/first-hour"],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held, so it shows on no page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line EASY_WATCHED.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held, so it shows on no page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line EASY_WATCHED. Withdrawn 29 Dec 2026 before approval: it was only for the old page, and the rebuilt page has its own words.",
       "scope": "Held safety correction.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
     },
     {
@@ -79940,10 +79940,10 @@
     {
       "id": "CLM-423-159",
       "wording": "If you live in Scotland or it happened there, call Police Scotland on 101 from Scotland or 0300 426 0101 from elsewhere in the UK.",
-      "sources": ["lib/safety/help-page-lines.ts"],
-      "surfaces": ["/emergency"],
+      "sources": ["components/course/help.tsx", "components/course/recovery.ts", "components/course/session-01.ts"],
+      "surfaces": ["/code-word", "/course/[session]"],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held, so it shows on no page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line SCOTLAND.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held, so it shows on no page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line SCOTLAND. 29 Dec 2026: no longer on /emergency or /first-hour. The pages listed here still use it, and their owners change it there if they need to.  ",
       "scope": "Held safety correction.",
       "owner": "Team 6 Free tools",
       "status": "pending-ben",
@@ -79955,10 +79955,10 @@
       "sources": ["lib/safety/help-page-lines.ts"],
       "surfaces": ["/first-hour"],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held, so it shows on no page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line LANDLINE.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held, so it shows on no page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line LANDLINE. Withdrawn 29 Dec 2026 before approval: it was only for the old page, and the rebuilt page has its own words.",
       "scope": "Held safety correction.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
     },
     {
@@ -79967,10 +79967,10 @@
       "sources": ["lib/safety/help-page-lines.ts"],
       "surfaces": ["/first-hour"],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held, so it shows on no page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line EMAIL_FIRST.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held, so it shows on no page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line EMAIL_FIRST. Withdrawn 29 Dec 2026 before approval: it was only for the old page, and the rebuilt page has its own words.",
       "scope": "Held safety correction.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
     },
     {
@@ -80015,10 +80015,10 @@
       "sources": ["lib/safety/help-page-lines.ts"],
       "surfaces": ["/first-hour"],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held, so it shows on no page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line EASY_IMAGE.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held, so it shows on no page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line EASY_IMAGE. Withdrawn 29 Dec 2026 before approval: it was only for the old page, and the rebuilt page has its own words.",
       "scope": "Held safety correction.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
     },
     {
@@ -80027,10 +80027,10 @@
       "sources": ["lib/safety/help-page-lines.ts"],
       "surfaces": ["/first-hour"],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held, so it shows on no page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line EASY_SCOTLAND.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held, so it shows on no page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line EASY_SCOTLAND. Withdrawn 29 Dec 2026 before approval: it was only for the old page, and the rebuilt page has its own words.",
       "scope": "Held safety correction.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
     },
     {
@@ -80187,10 +80187,10 @@
       "sources": ["lib/safety/help-page-lines.ts"],
       "surfaces": ["/emergency"],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held, so it shows on no page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line SCAM_STOP.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held, so it shows on no page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line SCAM_STOP. Withdrawn 29 Dec 2026 before approval: it was only for the old page, and the rebuilt page has its own words.",
       "scope": "Held safety correction.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
     },
     {
@@ -80219,7 +80219,7 @@
     {
       "id": "CLM-423-163",
       "wording": "Contact every bank or other financial provider linked to the phone or its number straight away, even if it only sends you codes.",
-      "sources": ["lib/safety/help-page-lines.ts"],
+      "sources": ["lib/safety/help-pages.ts"],
       "surfaces": ["/first-hour"],
       "kind": "boundary",
       "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line PHONE_CODES. Astra roll-9/Q04 J01-9: a phone can be linked to an account by its number alone. Reworded 28 Dec 2026 after Astra (roll-12 Q03, Q05 and Q20): astra-batches/rolling/shared-words.md, items 0, 10, 15 and 16.",
@@ -80246,10 +80246,10 @@
       "sources": ["lib/safety/help-page-lines.ts"],
       "surfaces": ["/emergency"],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld(). Read 27 Dec 2026: https://revengepornhelpline.org.uk/ says it \"will currently be operating on an email only basis on Fridays\"; https://revengepornhelpline.org.uk/how-can-we-help/how-to-get-in-touch/ still says 10 am to 4 pm, Monday to Friday, excluding bank holidays.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld(). Read 27 Dec 2026: https://revengepornhelpline.org.uk/ says it \"will currently be operating on an email only basis on Fridays\"; https://revengepornhelpline.org.uk/how-can-we-help/how-to-get-in-touch/ still says 10 am to 4 pm, Monday to Friday, excluding bank holidays. Withdrawn 29 Dec 2026 before approval: it was only for the old page, and the rebuilt page has its own words.",
       "scope": "Emergency signpost, blackmail card, adults. Held correction of CLM-324-007.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
     },
     {
@@ -80270,10 +80270,10 @@
       "sources": ["lib/safety/help-page-lines.ts"],
       "surfaces": ["/emergency"],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Line SCHOOL_POLICE, 28 Dec 2026, in place of a line that gave 101 whenever nobody was in immediate danger. https://www.police.uk/pu/contact-us/ and https://www.scotland.police.uk/contact-us/non-emergencies/frequently-asked-questions/ : 999 for violence used or threatened and a crime happening now. https://www.gov.uk/report-rape-sexual-assault : 999 as soon as possible after the crime. Reworded 28 Dec 2026 after Astra (roll-13 Q01 and roll-31 Q01): \"the suspect is still at the scene\".",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Line SCHOOL_POLICE, 28 Dec 2026, in place of a line that gave 101 whenever nobody was in immediate danger. https://www.police.uk/pu/contact-us/ and https://www.scotland.police.uk/contact-us/non-emergencies/frequently-asked-questions/ : 999 for violence used or threatened and a crime happening now. https://www.gov.uk/report-rape-sexual-assault : 999 as soon as possible after the crime. Reworded 28 Dec 2026 after Astra (roll-13 Q01 and roll-31 Q01): \"the suspect is still at the scene\". Withdrawn 29 Dec 2026 before approval: no longer on /emergency or /first-hour. Other pages that use the sentence have their own claims. ",
       "scope": "Emergency page, held correction.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
     },
     {
@@ -80282,10 +80282,10 @@
       "sources": ["lib/safety/help-page-lines.ts"],
       "surfaces": ["/emergency"],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Line SCHOOL_SERVICES, added 28 Dec 2026 after Astra (roll-13 Q05 J01-1). The Trust and social services are the ones where the child lives (https://www.nidirect.gov.uk/articles/reporting-child-abuse-and-neglect). Out of hours: https://setrust.hscni.net/service/regional-emergency-social-work-service-resws/.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Line SCHOOL_SERVICES, added 28 Dec 2026 after Astra (roll-13 Q05 J01-1). The Trust and social services are the ones where the child lives (https://www.nidirect.gov.uk/articles/reporting-child-abuse-and-neglect). Out of hours: https://setrust.hscni.net/service/regional-emergency-social-work-service-resws/. Withdrawn 29 Dec 2026 before approval: it was only for the old page, and the rebuilt page has its own words.",
       "scope": "Emergency page, held correction.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
     },
     {
@@ -80294,10 +80294,10 @@
       "sources": ["lib/safety/help-page-lines.ts"],
       "surfaces": ["/first-hour"],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Line CODE. Replaces CLM-8313 when the hold comes off: some accounts have no password (Astra, roll-24 Q02 J01-1), https://support.microsoft.com/en-gb/accounts-billing/security/how-to-go-passwordless-with-your-microsoft-account.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Line CODE. Replaces CLM-8313 when the hold comes off: some accounts have no password (Astra, roll-24 Q02 J01-1), https://support.microsoft.com/en-gb/accounts-billing/security/how-to-go-passwordless-with-your-microsoft-account. Withdrawn 29 Dec 2026 before approval: it was only for the old page, and the rebuilt page has its own words.",
       "scope": "First hour page, held correction.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
     },
     {
@@ -102322,7 +102322,7 @@
     },
     {
       "id": "CLM-423-200",
-      "wording": "Hang up. Try another line. Calling your bank on the landline the scammer rang? They may still be connected. Call someone else whose voice you know first to check, or wait at least 10 to 15 minutes after hanging up. Never wait to call 999.",
+      "wording": "Hang up. Use a different phone line if you can. If you call your bank, a relative or any non-emergency number on the landline they rang, first ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Or wait at least 10 to 15 minutes after hanging up, because the scammer may still be connected. Never wait to call 999.",
       "sources": [
         "lib/safety/help-pages.ts"
       ],
@@ -102331,7 +102331,7 @@
         "/first-hour"
       ],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line HELP.LANDLINE. Astra's joined safeguarding check, roll-26 Q01 J01-4.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line HELP.LANDLINE. Astra's joined safeguarding check, roll-26 Q01 J01-4. Reworded 29 Dec 2026 after Astra (final-29-dec, shared answer A): the scammer can still be on the line for a call to 101 or a relative, not only the bank, and the voice must not be the one the caller claimed. Sources: Age UK phone scams page, nidirect, Report Fraud, Gloucestershire Police.",
       "scope": "Rebuilt help pages, held.",
       "owner": "Team 6 Free tools",
       "status": "pending-ben",
@@ -103870,7 +103870,7 @@
     },
     {
       "id": "CLM-423-295",
-      "wording": "Watch for a second scam. Don't trust unexpected offers to refund you or get your money back, even if there's no fee. If someone says they're from your bank, check by calling the number on your card or statement.",
+      "wording": "Watch for a second scam. Don't trust unexpected offers to refund you or get your money back, even if there's no fee. If someone says they're from your bank, follow the safe calling advice in step 2 before calling the number on your card or statement.",
       "sources": [
         "lib/safety/help-pages.ts"
       ],
@@ -103878,7 +103878,7 @@
         "/first-hour"
       ],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line FIRST_HOUR_PAGE.SECOND. Astra's joined safeguarding check, roll-26 Q01 J01-14. Reworded 29 Dec 2026 after Astra (roll-81/Q02 J01-1: a real bank can answer a claim the family has made).",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line FIRST_HOUR_PAGE.SECOND. Astra's joined safeguarding check, roll-26 Q01 J01-14. Reworded 29 Dec 2026 after Astra (roll-81/Q02 J01-1: a real bank can answer a claim the family has made). Reworded again 29 Dec 2026 with Astra's words (roll-99/Q02 J01-1): the bank could be rung back on a landline the scammer still holds.",
       "scope": "Rebuilt help pages, held.",
       "owner": "Team 6 Free tools",
       "status": "pending-ben",
@@ -157196,7 +157196,7 @@
     },
     {
       "id": "CLM-423-324",
-      "wording": "Could a call or report alert someone you fear? Use a device they can't check or ask someone safe in person before making non-emergency calls or reports.",
+      "wording": "Could a call or report alert someone you fear? Get help privately first, using a device and account they can't check or asking someone safe in person. Make non-emergency calls or reports only when safe.",
       "sources": [
         "lib/safety/help-pages.ts"
       ],
@@ -157204,7 +157204,7 @@
         "/emergency"
       ],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.PLATFORM_FEAR. Astra's words, roll-55 Q01 J01-3.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.PLATFORM_FEAR. Astra's words, roll-55 Q01 J01-3. Reworded 29 Dec 2026 with Astra's words (F146): another device alone doesn't stop a report alerting someone who watches the account.",
       "scope": "Rebuilt help pages, held.",
       "owner": "Team 6 Free tools",
       "status": "pending-ben",
@@ -166700,6 +166700,38 @@
       ],
       "kind": "boundary",
       "evidence": "The old /first-hour page's own line, already there before any claim held it. Nobody needs to approve it: the rebuilt page replaces it with CLM-423-353, and the old page is deleted at the same time. Added 29 Dec 2026 so the register names every line on the page.",
+      "scope": "Old first hour page only, until the rebuilt one takes its place.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The old /first-hour page is deleted."
+    },
+    {
+      "id": "CLM-423-357",
+      "wording": "Hang up, stop replying, and don't send any more money.",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "The old /first-hour page's own line, already there before any claim held it. Nobody needs to approve it: the old page is deleted when the rebuilt one, which has its own words, goes on. Added 29 Dec 2026 so the register names every line on the page.",
+      "scope": "Old first hour page only, until the rebuilt one takes its place.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The old /first-hour page is deleted."
+    },
+    {
+      "id": "CLM-423-358",
+      "wording": "Your email can reset everything else, so do it first. Then banking, then anything that uses the same password.",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "The old /first-hour page's own line, already there before any claim held it. Nobody needs to approve it: the old page is deleted when the rebuilt one, which has its own words, goes on. Added 29 Dec 2026 so the register names every line on the page.",
       "scope": "Old first hour page only, until the rebuilt one takes its place.",
       "owner": "Team 6 Free tools",
       "status": "pending-ben",

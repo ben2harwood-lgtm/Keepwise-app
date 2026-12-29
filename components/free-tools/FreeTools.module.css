@@ -639,7 +639,7 @@ textarea.input {
   .firstHour .hero p {
     max-width: none;
     margin: 3pt 0 0;
-    font: 10.5pt/1.17 Arial, sans-serif;
+    font: 10.5pt/1.14 Arial, sans-serif;
     letter-spacing: normal;
   }
 
@@ -687,7 +687,7 @@ textarea.input {
 
   .firstHour .panelBody {
     margin: 0;
-    font: 10.5pt/1.17 Arial, sans-serif;
+    font: 10.5pt/1.14 Arial, sans-serif;
   }
 
   .firstHour .panelBody p,

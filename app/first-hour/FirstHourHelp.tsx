@@ -133,6 +133,8 @@ export function FirstHourHelp() {
           <Step n={5} id="report" title={STEPS[4].title}>
             <Direct />
             <P first b={F.REPORT_FEAR} />
+            {/* A 101 call on the line the scammer rang can reach them too. On paper step 2 has it. */}
+            <HelpBlock block={HELP.LANDLINE} page={PAGE} tel={TEL} className={styles.screenOnly} />
             <List of={REPORT_LIST} />
             <List of={[HELP.TEXT_7726, F.EMAIL, F.UNSURE]} />
           </Step>

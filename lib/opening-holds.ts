@@ -38,7 +38,7 @@ export const codeWordWaits = (path: string): boolean => (path === "/code-word" |
 
 /**
  * /emergency and /first-hour stay open while the site is closed, so until every one of these is off, and while only some are,
- * both show one short page of signed lines instead (helpHtml in lib/holding.ts), never old or half-corrected advice.
+ * both show the "opening soon" page with the 999 line instead (lib/holding.ts), never old or half-corrected advice.
  */
 export const helpWaits = (path: string): boolean => /^\/(?:emergency|first-hour)(?:\/|$)/.test(path)
   && [helpPagesHeld, helpPageLinesHeld, missingChildHelpHeld, pictureHelpHeld, watchedDeviceHeld].some((held) => held());

@@ -299,12 +299,13 @@ describe("someone who follows a link straight to one part of a page", () => {
     const first = [FIRST_HOUR_PAGE.DIRECT, HELP.NO_VOICE];
     inOrder(text(firstHour.querySelector("#stop")), [...first, HELP.PRIVATE, HELP.HANG_UP]);
     inOrder(text(firstHour.querySelector("#bank")), [...first, FIRST_HOUR_PAGE.BANK_LINK, HELP.PRIVATE, HELP.LANDLINE, FIRST_HOUR_PAGE.CALL]);
-    inOrder(text(firstHour.querySelector("#report")), [...first, FIRST_HOUR_PAGE.REPORT_FEAR, plain(REPORT.EMERGENCY), plain(REPORT.SCOTLAND), REPORT.OTHERWISE]);
+    inOrder(text(firstHour.querySelector("#report")), [...first, FIRST_HOUR_PAGE.REPORT_FEAR, HELP.LANDLINE, plain(REPORT.EMERGENCY), plain(REPORT.SCOTLAND), REPORT.OTHERWISE]);
     for (const step of ["#stop", "#bank", "#report"]) expect(hrefs(firstHour.querySelector(step)), step).toContainEqual([HELP.NO_VOICE, "/emergency#no-voice"]);
     expect(hrefs(firstHour.querySelector("#bank"))).toContainEqual(["Follow step 1 first", "#stop"]);
     expect(hrefs(firstHour.querySelector("#report"))).toContainEqual(["Get help privately", "/emergency#support-options"]);
   });
-  it("is asked about danger at home before being told to tell an adult, on the picture card", async () => {
+  it("is asked about danger at home before being told to tell an adult, on the picture and blackmail cards", async () => {
+    inOrder(text((await load(false)).emergency.querySelector("#child-threatened")), [HELP.NO_VOICE, EMERGENCY_PAGE.DONT_PAY, EMERGENCY_PAGE.HOME, EMERGENCY_PAGE.TELL]);
     inOrder(text((await load(false)).emergency.querySelector("#image-shared")), [HELP.NO_VOICE, EMERGENCY_PAGE.HOME, HELP.TRUSTED]);
   });
   it("can follow every link in the help while the site is closed", async () => {
