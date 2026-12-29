@@ -173,7 +173,7 @@ export const EXEMPLAR_STEPS: Readonly<Record<number, Partial<Record<Route["id"],
       followUp: "Which two details helped? What if Tuesday’s notice was for Class 5?",
     }],
     "hard-cases": [{
-      kind: "choice", ...help.latest, title: "A station update",
+      kind: "choice", ...help.today, title: "A station update",
       lead: "A news account posts a clip of station repairs. Which result could confirm today’s work? These are fictional results. Which would you check first?",
       options: [
         hmm("Local channel • Account history", "We have little history here. Check the clip against a dated report from someone at the scene.", ["The channel changed names five weeks ago.", "That alone cannot settle this story."]),

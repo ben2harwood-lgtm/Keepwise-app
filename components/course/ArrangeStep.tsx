@@ -4,14 +4,15 @@ import styles from "./SessionPlayer.module.css";
 
 type Arrange = Extract<Step, { kind: "order" | "sort" }>;
 
-export function arrangementSpeech(step: Arrange, draft: string[]) {
+/** Once the order or sort is right, the button becomes the next action (`done`), so speech names that instead (Astra round 2, G006). */
+export function arrangementSpeech(step: Arrange, draft: string[], done?: string) {
   if (step.kind === "order") {
     const items = draft.length ? draft : step.items;
-    return ["Use Up and Down to put the steps in order.", ...items.map((item, i) => `${i + 1}. ${item}`), "Check my order."];
+    return [...(done ? [] : ["Use Up and Down to put the steps in order."]), ...items.map((item, i) => `${i + 1}. ${item}`), done ? `${done}.` : "Check my order."];
   }
   return [
     ...step.messages.map(({ text }, i) => `${text} ${draft[i] ? "Chosen. " + draft[i] : SORT_ACTIONS.join(", ")}.`),
-    "Check my choices.",
+    done ? `${done}.` : "Check my choices.",
   ];
 }
 
@@ -50,7 +51,7 @@ export function ArrangeStep({ step, draft, change, feedback, check, onNext, next
       <p className={styles.text}>{step.lead}</p>
       {step.kind === "order" ? (
         <>
-          <p className={styles.text}>Use Up and Down to put the steps in order.</p>
+          {!resolved && <p className={styles.text}>Use Up and Down to put the steps in order.</p>}
           <ol className={styles.cards} aria-label="Your checking steps">
             {items.map((item, i) => (
               <li key={item} className={styles.card}>

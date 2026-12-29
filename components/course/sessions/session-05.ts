@@ -480,7 +480,7 @@ export const ROUTES: readonly Route[] = [
         title: "Before using AI on coursework",
         body: [
           "My rule: for coursework I ask my teacher which awarding body and rules cover the task. Where JCQ rules apply, I submit only my own work. For allowed use, I hand in the tool name, date, prompts and replies in a fixed form such as screenshots, explain how I used them, and include my original if AI changed my work. I identify any AI text I used directly, and check and cite the original sources myself.",
-          "For Qualifications Scotland assessments, check your subject rules first. Tell your teacher about any permitted AI use and explain how you used it. Check the answer for mistakes and bias. Use reliable published sources. Don’t list the chatbot as a source.",
+          "For Qualifications Scotland assessments, check your subject rules first. Tell your teacher about any permitted AI use and explain in your submission which tool you used and how. Check the answer for mistakes and bias. Use reliable published sources. Don’t list the chatbot as a source.",
           COURSEWORK_REPAIR,
           MAKER,
           "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Role-play asking what help a made-up task allows. If the instructions are unclear, work without AI until you can ask. Try a different made-up case before looking at the answer.",

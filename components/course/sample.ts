@@ -40,7 +40,7 @@ export const SAMPLE: Pick<Route, "name" | "how" | "steps"> = {
           outcome: "retry",
           feedback: "You can’t tell who would answer that number. Which number did you have before today?",
         },
-        hmm("A teammate who also got a message", "Asking can help. A teammate may know who else got the message, but not whether Pat sent it. Which number did you have before today?"),
+        hmm("A teammate who also got a message", "A teammate might help, but you can check directly with Pat. Which number did you have before today?"),
       ],
     },
     {

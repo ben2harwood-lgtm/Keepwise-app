@@ -52,7 +52,7 @@ const WEEK_LATER: Step[] = [
       hmm("“Ask them to send a picture of the light.”", "A picture won’t tell you who is behind the message, and it keeps the chat going.",
         ["A light photo arrives with no name.", "Leave it and ask someone you know."]),
       no("“Sign in to get one.”", "Signing in on a page from a message could give away a login.",
-        ["A login could go to the sender.", "Close it. Typed in your parent’s login? Tell a grown-up you trust now. If telling your parent won’t put you at risk, tell them straight away too so they can secure their account."], LOGIN_YOUNG),
+        ["A login could go to the sender.", "Close it if you can do that without risk. Typed in your parent’s login? Tell a grown-up you trust now. If telling your parent won’t put you at risk, tell them straight away too so they can secure their account."], LOGIN_YOUNG),
       ok("“Hold on, let’s ask someone together.”", "You can’t tell, and you don’t need to work it out alone. Your grown-up leaves the message unanswered.",
         ["Your grown-up pauses too.", "You can decide together who to ask."]),
     ],
@@ -364,7 +364,7 @@ export const ROUTES: readonly Route[] = [
         kind: "say",
         title: "Before we start",
         prompt: "Last time you read a message for what it asks. If money had already moved, what would you do first? Say it in your own words.",
-        example: ["Example: \"Call my bank now on the number on my card. Explain what happened, what I shared and any pressure. Never read out a PIN, password or one-time banking code.\""],
+        example: ["Example: \"Call my bank now on the number on my card, or as soon as I can do that without risk if someone who watches my accounts frightens me. Explain what happened, what I shared and any pressure. Never read out a PIN, password or one-time banking code.\""],
       },
       {
         kind: "choice",
@@ -424,7 +424,7 @@ export const ROUTES: readonly Route[] = [
         title: "A grandparent asks you",
         message: { from: "Grandparent", text: "My bank texted, I need to confirm my details with this link." },
         options: [
-          ok("\"Let's not tap it. Let's call the number on your card together.\"", "Yes. A number you already have. Is someone controlling their device from somewhere else? Disconnect it from the internet now. If they typed in details, approved anything or someone could see their bank screen, hang up any suspicious call. Use a different phone line if you can. If you call your bank on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then call the bank straight away. Only opened the link, entered nothing, downloaded nothing and installed nothing? Close it and watch for anything unusual. Anyone can be caught out, so keep it kind.",
+          ok("\"Let's not tap it. Let's call the number on your card together.\"", "Yes. A number you already have. Is someone controlling their device from somewhere else? Disconnect it from the internet now. If they typed in details, approved anything or someone could see their bank screen, hang up any suspicious call. If they rang their landline, use a different phone line. If you can’t, wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Never wait to call 999. Then call the bank straight away. Only opened the link, entered nothing, downloaded nothing and installed nothing? Close it and watch for anything unusual. Anyone can be caught out, so keep it kind.",
             ["Your grandparent finds the card.", "They can lead the call with you beside them."]),
           no("\"Tap it and fill in the form, then tell the bank afterwards if it was wrong\"", "The link came from the message.",
             ["The details could go straight to the sender.", "Leave it closed and help find the card."], BANK_FORM_REPAIR),

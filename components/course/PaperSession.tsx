@@ -6,7 +6,7 @@ import { TELLS } from "./session-01";
 import { PRACTICE, SAMPLE } from "./sample";
 import { courseHints } from "./hints";
 import type { MixedReview } from "./mixed-review";
-import { CONSEQUENCE_HEADING, madeUpLabel, RETRY, SORT_ACTIONS, type Option, type Route, type Step } from "./types";
+import { CONSEQUENCE_HEADING, REAL_HEADING, madeUpLabel, RETRY, SORT_ACTIONS, type Option, type Route, type Step } from "./types";
 import { consequencesEnabled } from "./SessionData";
 import styles from "./PaperSession.module.css";
 import { dialHtml } from "../safety/Dial";
@@ -86,7 +86,7 @@ function answerHtml(step: Step, showScenes: boolean): string {
       const next = option.outcome === "next" ? reason + after + p("Continue")
         : option.outcome === "fine" ? p(FINE_NOTE) + reason + after + p("Continue")
         : p("Rewind and try again");
-      const repair = option.repair ? p(option.repair) : "";
+      const repair = option.repair ? p(`${REAL_HEADING}: ${option.repair}`) : "";
       return `<li class="${styles.scene}"><strong>${esc(option.label)}</strong>${repair}${scene}${p(option.feedback)}${next}</li>`;
     });
     return `<li><strong>${esc(step.title)}</strong>${clue}<ul>${entries.join("")}</ul>${followUp}</li>`;
@@ -111,7 +111,7 @@ function PaperChoices({ title, steps }: { title: string; steps: Step[] }) {
             <h3 className={styles.h3}>{step.title}</h3>
             {"hints" in step && step.hints?.[0] && <p>{step.hints[0]}</p>}
             {choices(step).map((option) => (
-              <p key={option.label}><strong>{option.label}</strong> · {option.repair && <>{option.repair} </>}{option.feedback}
+              <p key={option.label}><strong>{option.label}</strong> · {option.repair && <>{REAL_HEADING}: {option.repair} </>}{option.feedback}
                 {option.outcome === "fine" && <> {FINE_NOTE}</>}
                 {(option.outcome === "next" || option.outcome === "fine") && "answerReason" in step && step.answerReason && <> {step.answerReason}</>}
                 {" "}{option.outcome === "retry" || option.outcome === "stay" ? "Try again." : "Continue."}

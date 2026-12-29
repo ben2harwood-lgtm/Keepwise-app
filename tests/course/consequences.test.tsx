@@ -8,6 +8,7 @@ import { stepSpeech } from "../../components/course/SessionPlayer";
 import { ROUTES } from "../../components/course/session-01";
 import { SESSION_ROUTES } from "../../components/course/sessions";
 import { COURSE_SESSIONS } from "../../lib/course/sessions";
+import { REAL_HEADING } from "../../components/course/types";
 import { claims } from "../../content/claims/register.json";
 import { checkRenderedClaims } from "../../scripts/gate/rendered-claims.mjs";
 import { claimEntries, courseClaims, heldTexts, holder } from "./live-copy";
@@ -72,7 +73,7 @@ it("covers every choice and contact in sessions 1–9 in the adult key and speec
           const result = [heading, scene, option.feedback].join(" ");
           expect(stepSpeech(step, false, option.feedback, lines)).toContain(result);
           // Round 7, finding 4: an urgent repair comes first in the key, before the story.
-          expect(key).toContain([option.label, ...(option.repair ? [option.repair] : []), result].join(" "));
+          expect(key).toContain([option.label, ...(option.repair ? [`${REAL_HEADING}: ${option.repair}`] : []), result].join(" "));
         }
       }
     }

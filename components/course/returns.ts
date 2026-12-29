@@ -60,7 +60,7 @@ export const MAKER_LATE: Record<number, string> = {
 };
 
 export const COMPARE_LEAD = "Read the post first. Then point to the result that repeats the claim.";
-export const COMPARE_SOURCE = "Which source runs it? Choose its update and point to the words that change your decision.";
+export const COMPARE_SOURCE = "Which result is from the people who run it? Choose it and point to the words that are different from the post.";
 
 const POOL_POST = { from: "Shared post", text: "The town pool closes for good on Friday! Share!" };
 const POOL: Message[] = [
@@ -93,7 +93,7 @@ const COMPARE: Partial<Record<Route["id"], Step[]>> = {
       kind: "choice", ...help.source, title: "Who runs the pool?", lead: COMPARE_SOURCE, message: POOL_POST, cards: POOL,
       options: [
         ok("The operator’s update", "Yes. The operator says the pool reopens on the 20th. The post says it closes for good. Pass on the operator’s version, or nothing.",
-          ["You can tell friends the real dates.", "The post’s “for good” doesn’t spread further."]),
+          ["You can tell friends the real dates.", "You don’t pass on the post’s “for good”."]),
         hmm("The local chat page", "That one repeats the post. Who runs the pool?",
           ["The same claim appears again.", "Look for the pool operator’s own update."]),
         hmm("The swim club newsletter", "The club uses the pool but doesn’t run it. Which result is from the operator?",
@@ -101,7 +101,7 @@ const COMPARE: Partial<Record<Route["id"], Step[]>> = {
       ],
     },
     {
-      kind: "choice", ...help.source, title: "The update changes", lead: "Same operator, a new update. What changes?",
+      kind: "choice", ...help.source, title: "The update changes", lead: "Same operator, a new update. What do you tell friends now?",
       cards: [{ from: "Town pool operator · council leisure service · updated today", text: "Repairs are taking longer. The pool now reopens on the 27th." }],
       options: [
         hmm("Keep saying the 20th because you checked already", "You did check, but the operator has updated it. Which date does its latest update give?",

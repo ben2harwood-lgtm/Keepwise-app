@@ -3,6 +3,8 @@
 /** "fine": a cautious choice that also completes the step (Astra round 2, item 12). It is never the model answer. */
 export type Outcome = "next" | "retry" | "stay" | "fine";
 export const CONSEQUENCE_HEADING = "What happens next in this story?";
+/** Labels the real-life steps after a risky choice, so they read as separate from the practice (Astra round 2, G002). */
+export const REAL_HEADING = "If this happened for real";
 
 export interface Option {
   label: string;

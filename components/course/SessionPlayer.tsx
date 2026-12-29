@@ -11,7 +11,7 @@ import { COURSE_SESSIONS } from "../../lib/course/sessions";
 import { TELLS } from "./tells";
 import { PRACTICE, SAMPLE } from "./sample";
 import type { MixedReview } from "./mixed-review";
-import { CONSEQUENCE_HEADING, TOGETHER, type Message, type Option, type Route, type Step } from "./types";
+import { CONSEQUENCE_HEADING, REAL_HEADING, TOGETHER, type Message, type Option, type Route, type Step } from "./types";
 import { PhoneSurface } from "./PhoneSurface";
 import { ArrangeStep, arrangementSpeech } from "./ArrangeStep";
 import { TrackSession } from "./TrackSession";
@@ -72,7 +72,7 @@ export function roles(route: Route | typeof SAMPLE, step: Step) {
 }
 
 /** Everything on a step, in reading order, for read aloud. */
-export function stepSpeech(step: Step, revealed: boolean, feedback?: string, consequenceOrDraft?: string[], recovery?: string, clued = false): string {
+export function stepSpeech(step: Step, revealed: boolean, feedback?: string, consequenceOrDraft?: string[], recovery?: string, clued = false, arrangedNext?: string): string {
   const parts: string[] = [step.title];
   if (step.kind === "read" || step.kind === "end") parts.push(...step.body);
   if (step.kind === "read" && step.cards) parts.push(...step.cards.map((c) => `${c.from}: ${c.text}`));
@@ -93,9 +93,9 @@ export function stepSpeech(step: Step, revealed: boolean, feedback?: string, con
     if (revealed) parts.push(...step.routines.map((r, i) => `${i + 1}. ${r.example}`));
   }
   if (step.kind === "order" || step.kind === "sort") {
-    parts.push(step.lead, ...arrangementSpeech(step, consequenceOrDraft ?? []));
+    parts.push(step.lead, ...arrangementSpeech(step, consequenceOrDraft ?? [], arrangedNext));
   } else if (feedback && recovery) {
-    parts.push(recovery);
+    parts.push(`${REAL_HEADING}.`, recovery);
   }
   if (step.kind !== "order" && step.kind !== "sort" && feedback && consequenceOrDraft) {
     parts.push(CONSEQUENCE_HEADING, ...consequenceOrDraft);
@@ -554,7 +554,8 @@ export function SessionPlayer({
     reading.play([
       course && PRACTICE, cue,
       ...reminders.map((message) => `${message.from}: ${message.text}`),
-      stepSpeech(step, revealed, feedback, consequenceOrDraft, recoveryFor(step, picked), clued),
+      stepSpeech(step, revealed, feedback, consequenceOrDraft, recoveryFor(step, picked), clued,
+        (step.kind === "order" || step.kind === "sort") && picked?.option.outcome === "next" ? (session ? "Next" : "Continue") : undefined),
       endReview?.title,
       step.kind === "contacts" && done(picked) && step.after?.join(" "),
       (step.kind === "choice" || step.kind === "contacts") && step.followUp && done(picked) && step.followUp,
@@ -804,7 +805,10 @@ export function StepBody({
       <div aria-live="polite" aria-atomic="true">
         {feedback !== undefined && (
           <div className={`${styles.feedback} ${styles[picked?.option.outcome === "fine" ? "next" : picked?.option.outcome ?? "stay"]}`}>
-            {recoveryFor(step, picked) && <p><strong><Numbers>{recoveryFor(step, picked)}</Numbers></strong></p>}
+            {recoveryFor(step, picked) && <>
+              <strong>{REAL_HEADING}</strong>
+              <p><strong><Numbers>{recoveryFor(step, picked)}</Numbers></strong></p>
+            </>}
             {picked?.option.consequence && (
               <>
                 <strong>{CONSEQUENCE_HEADING}</strong>
