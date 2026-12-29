@@ -135063,7 +135063,7 @@
         "If they’re frightened of you, or of someone at home or school, help them reach another adult they trust, or Childline. Don’t tell the person they fear.",
         "If a child may be unsafe, don’t wait for a helpline to open. Call the police on 101, or contact children’s social services where the child lives. In Scotland, that’s the council’s social work service. In Northern Ireland, that’s the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
         "Children and young people under 19 can call Childline free, any time, on 0800 1111.",
-        "If they’re 18, they can still call Childline until their 19th birthday. If the person telling you is 18 or over and it isn’t an emergency, help them call the police on 101 or contact the council’s adult social care team. In Scotland, that’s the council’s social work service. In Northern Ireland, that’s the Adult Protection Gateway Service at the local Health and Social Care Trust. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101. Don’t involve anyone who may be harming them.",
+        "If they’re 18, they can still call Childline until their 19th birthday. If the person telling you is 18 or over, you suspect abuse, exploitation or neglect, and it isn’t an emergency, help them call the police on 101 or contact the council’s adult social care team. In Scotland, that’s the council’s social work service. In Northern Ireland, that’s the Adult Protection Gateway Service at the local Health and Social Care Trust. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101. Don’t involve anyone who may be harming them.",
         "Afterwards, write down what they said, in their words, and when. Keep the note private and somewhere anyone who may be harming them can’t find it. Don’t use a shared device or account, or the family sheet.",
         "If anyone is in immediate danger or someone is threatening violence, call 999 now. For police help that isn’t an emergency, call 101. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
         "If you’re worried, tell an adult you trust. If they can’t help, or the worry is about the adult with you, tell another adult you trust. If you’re under 19, you can call Childline free, any time, on 0800 1111 or contact Childline online at childline.org.uk. If someone checks your phone or browser, you can ask a trusted person to use another device, or speak to them in person.",
@@ -135983,6 +135983,19 @@
             "adults"
           ],
           "review": "docs/reviews/course-fix-y-2026-12-29-v.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-29"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "8-11",
+            "12-14",
+            "15-18",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-29-w.md",
           "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
           "author": "Claude writer (course thread)",
           "on": "2026-12-29"
