@@ -354,7 +354,13 @@
     const tok = await reminderToken();
     for (const value of ["monthly", "quarterly"]) {
       const list = wanted(value, shown);
-      if (exactly(list, found, tok)) return [value, describe(value, list.length), true];
+      if (!exactly(list, found, tok)) continue;
+      // Roll-86 Q03 J01-8: a complete schedule found without a saved choice is reported as set only with the same
+      // checks as any other: notifications allowed, and the Android channel on. The schedule itself is left alone.
+      const permission = await notes.checkPermissions().catch(() => null);
+      if (permission?.display !== "granted") return [value, denied, false];
+      if (await channelBlocked()) return [value, "", false];
+      return [value, describe(value, list.length), true];
     }
     return [null, unknown];
   }
