@@ -140,7 +140,7 @@ export const NOTICE_ADDITIONS = {
   /** Sent only once both its own words and the screen's are approved (lib/billing/deletion-email.ts). */
   deletedEmail: {
     id: "CLM-1227-074",
-    lines: ["If you ask us to delete your account on a later date, or our clean-up deletes it under the time limits below, we normally send you one confirmation email. We don’t send it if our email provider has blocked messages to your address, or if our support team deletes the account by hand."],
+    lines: ["If our clean-up finishes a deletion you asked for, or deletes your account under the time limits below, we normally send you one confirmation email. We don’t send it if our email provider has blocked messages to your address, or if our support team deletes the account by hand."],
   },
   /** Kept in the database, so it isn't the count in working memory (lib/auth/attempts.ts, kwl_r113_signin.sql). */
   signInCounts: {
@@ -160,7 +160,7 @@ export const NOTICE_ADDITIONS = {
   /** The place held at our end while Apple waits for approval (kwa_wait in kwa_r113_fixes.sql). The phone's own note is appleWaiting. */
   appleHold: {
     id: "CLM-1227-082",
-    lines: ["If a purchase in our iPhone app is waiting for approval, we also keep the membership you chose and a time limit of 26 hours with your account, so we don’t offer you the same purchase twice. Our regular clean-up removes this once the time has passed."],
+    lines: ["If a purchase in our iPhone app is waiting for approval, we also keep the membership you chose, when you started, a random code for that purchase and a time limit of 26 hours with your account, so you don’t pay twice. Our regular clean-up removes this once the time has passed."],
   },
 } as const;
 
