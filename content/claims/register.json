@@ -60776,12 +60776,12 @@
     },
     {
       "id": "CLM-422-474",
-      "wording": "Gave away a password or a sign-in code? If someone who hurts or controls you could be watching, get domestic abuse advice first from a device they can’t check. Otherwise, if safe, change the password if there is one, then sign out all other devices. If you can't get in, start the service's own account recovery now. Type its address yourself. If you used that password anywhere else, change it there too.",
+      "wording": "Gave away a password or a sign-in code? If someone who hurts or controls you could be watching, get domestic abuse advice first from a device they can't check, and don't change anything yet. Otherwise, if you can get in, change the password if there is one, then sign out all other devices. If you can't get in, start the service's own account recovery: type its address yourself. If you used that password anywhere else, change it there too.",
       "sources": ["lib/free-tools/code-word-fixes.ts"],
       "surfaces": ["/code-word"],
       "kind": "boundary",
-      "evidence": "Astra Q18 J01-3 (blocker): recovery must cover a disclosed password as well as a sign-in code, with the monitored-device precaution first. Ben's approved line (CLM-8313) with \"a password or\" added, and one new sentence for a reused password (NCSC hacked accounts guidance; Stop Think Fraud, what to do if you've shared personal information). After shared words item 1 (CLM-422-401, FIX.WATCHING) on the page. Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line; the corrected version is the one that opens. Read 28 Dec 2026. Reworded 29 Dec 2026 after Astra RB10 J01-1 (blocker): the watched-person condition comes before the password advice, in RB10's words (Refuge tech safety: security changes can alert an abuser). If you can't became If you can't get in, so the account-access distinction stays.",
-      "scope": "Box above step 1, after the watching question and the bank. Held.",
+      "evidence": "Astra Q18 J01-3 (blocker): recovery must cover a disclosed password as well as a sign-in code, with the monitored-device precaution first. Ben's approved line (CLM-8313) with \"a password or\" added, and one new sentence for a reused password (NCSC hacked accounts guidance; Stop Think Fraud, what to do if you've shared personal information). After shared words item 1 (CLM-422-401, FIX.WATCHING) on the page. Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line; the corrected version is the one that opens. Read 28 Dec 2026. Reworded 29 Dec 2026 after Astra RB10 J01-1 (blocker): the watched-person condition comes before the password advice, in RB10's words (Refuge tech safety: security changes can alert an abuser). If you can't became If you can't get in, so the account-access distinction stays. Round 5 (29 Dec 2026, Astra roll-124 J01-3): the whole recovery is under the condition, in ROUND-5.md's words exactly. Now on the corrected page and on both printed cards.",
+      "scope": "Box above step 1, after the watching question and the bank, and on the wallet and fridge cards before the last line. Held.",
       "owner": "KW-tools/code-word",
       "status": "pending-ben",
       "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
@@ -169603,6 +169603,22 @@
       "owner": "KW-PRIVACY-OPENING",
       "status": "pending-ben",
       "withdrawWhen": "How a waiting Apple purchase is held changes."
+    },
+    {
+      "id": "CLM-424-411",
+      "wording": "While a check runs, this browser also notes when it started. The note goes when the check ends, or on your next visit if the page was closed. If this browser can’t keep its tabs in step, results and ticks show for this visit only.",
+      "sources": [
+        "features/browser-check/ui/index.tsx"
+      ],
+      "surfaces": [
+        "/library/x/browser-check"
+      ],
+      "kind": "boundary",
+      "evidence": "New 29 Dec 2026, round 5, Astra roll-124 J01-1 and J01-4: running notes older than five minutes are removed inside the store lock on each visit (pruneRuns); without Web Locks, nothing is saved (canKeep). Tests: tests/ult/astra-roll109-q03.test.tsx. Checked 29 Dec 2026 against the banned-words list.",
+      "scope": "Member tool browser-check. Adult-held. After the storage note, CLM-422-560.",
+      "owner": "KW-tools/browser-check",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     }
   ]
 }
