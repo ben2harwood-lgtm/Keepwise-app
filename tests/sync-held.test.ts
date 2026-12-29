@@ -130,10 +130,11 @@ describe("the open build", () => {
       for (const body of await everyAction()) expect((await call(body)).status, String(body.action)).toBe(404);
     }
     expect(handleSync).not.toHaveBeenCalled();
-    // SYNC_PAUSED is the leave-only mode for a build where sharing is not live (lib/sync/switch.ts); while live it changes nothing.
+    // SYNC_PAUSED alone suspends sharing, whatever the launch list says (Astra roll-93 Q01 J01-7): leave-only.
     set({ SYNC_PAUSED: "1" });
-    expect(syncLive()).toBe(true);
-    expect(syncPaused()).toBe(false);
+    expect(syncLive()).toBe(false);
+    expect(syncPaused()).toBe(true);
+    expect(syncDisclosed()).toBe(true);
   });
 
   it("once the hold is off, the Sharing page offers to start or join sharing instead of the switched-off screen", async () => {

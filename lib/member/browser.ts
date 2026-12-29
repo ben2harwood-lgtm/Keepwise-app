@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { MARKS_SLICE, SLICE, portableMap, readHouseholdMap } from "../household/state";
+import { PROGRAMMES_SLICE } from "../programmes/slice";
 import { checkMember, currentAccount } from "../household/browser-privacy";
 import { HOUSEHOLD_LOCK, withHouseholdLock } from "../household/lock";
 import { belongsToAccount, sealBackup } from "../household/backup";
@@ -171,6 +172,19 @@ function clearedSince(seen: MemberState, now: MemberState): boolean {
 const mapOf = (member: MemberState): string | undefined => member.version === 2 ? JSON.stringify(member.slices[SLICE]) : undefined;
 /** The map and its done marks: a mark made on one map means nothing on another. */
 const householdOf = (member: MemberState): string => member.version === 2 ? JSON.stringify([member.slices[SLICE], member.slices[MARKS_SLICE]]) : "";
+/** Programme progress, which is kept by person id on the map (lib/programmes). */
+const programmesOf = (member: MemberState): string | undefined => member.version === 2 ? JSON.stringify(member.slices[PROGRAMMES_SLICE]) : undefined;
+/**
+ * Whether `candidate` changes programme progress in a way the page couldn't have meant (Astra roll-80 Q10): made while
+ * another tab had replaced or restored the household map, a start, tick, finish or removal for "p2" would land on
+ * whoever is "p2" now (J01-4); and a change that deletes the progress, such as clearing the map, made while another tab
+ * had saved progress since, would delete steps the page never showed (J01-2).
+ */
+function staleProgrammes(seen: MemberState, current: MemberState, candidate: MemberState): boolean {
+  if (programmesOf(candidate) === programmesOf(current)) return false;
+  if (mapOf(seen) !== mapOf(current)) return true;
+  return candidate.version === 2 && candidate.slices[PROGRAMMES_SLICE] === undefined && programmesOf(seen) !== programmesOf(current);
+}
 /**
  * Reads, changes and writes in one step, in the household lock, so a save never overlaps a clear or restore in another
  * tab (Astra Q18 J01-13). `seen` is what the page was showing when the adult chose: if part of it has been cleared since,
@@ -186,6 +200,7 @@ export function updateMemberHeld(schema: MemberSchema, change: (current: MemberS
   if (seen && clearedSince(seen, current)) throw new MemberCleared();
   const candidate = change(current);
   if (seen && householdOf(candidate) !== householdOf(current) && mapOf(seen) !== mapOf(current)) throw new MemberCleared();
+  if (seen && staleProgrammes(seen, current, candidate)) throw new MemberCleared();
   const next = candidate.version === current.version ? parseMember(candidate, schema) : null;
   if (!next) throw new Error("Invalid choice");
   // An opted-in update must also leave a backup that fits the file import limit.

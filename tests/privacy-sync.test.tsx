@@ -22,7 +22,9 @@ describe("privacy notice: household sharing", () => {
     expect(syncLive("1", "r0", undefined)).toBe(false);
     expect(syncLive("1", undefined, "1")).toBe(false);
     expect(syncPaused("1", undefined, undefined, undefined)).toBe(!SYNC_OPEN);
-    expect(syncPaused("1", "1", undefined, undefined)).toBe(false);
+    // The pause wins over the launch list (Astra roll-93 Q01 J01-7): sharing is never live while it is set.
+    expect(syncPaused("1", "1", undefined, undefined)).toBe(true);
+    expect(syncLive("1", undefined, undefined, "1")).toBe(false);
     expect(syncPaused("1", undefined, "r0", undefined)).toBe(false);
     expect(syncPaused("1", undefined, undefined, "1")).toBe(false);
     expect(syncPaused(undefined, undefined, undefined, undefined)).toBe(false);

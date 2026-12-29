@@ -24,13 +24,16 @@ function ownerNow(): Owner {
 }
 const mine = (owner: Owner) => owner !== null && ownerNow() === owner;
 
-/** The parts of a map that say which household it is: when it was made and who is on it. */
-type MapLike = { madeOn: string; people: readonly { id: PersonId; role: string; ageBand?: string }[] };
+/** The parts of a map that say which household it is: when it was made and who is on it, with each person's own tag. */
+type MapLike = { madeOn: string; people: readonly { id: PersonId; role: string; ageBand?: string; k?: string }[] };
 /**
  * What a map's content says about which household it is. Not enough on its own: two maps made on the same day with the
  * same people, roles and age bands give the same value, though they may be different children (Astra roll-44 Q06 J01-5).
+ * Each person's random tag is part of it: a child removed and another added in this tab can be given the same id, age
+ * band and role, but never the same tag, so a selection made for the first never matches the second (Astra roll-80 Q10
+ * J01-3). Same-tab edits don't start a new generation, so the tag is what tells them apart.
  */
-export const mapIdentity = (map: MapLike) => `${map.madeOn}|${map.people.map((p) => `${p.id}:${p.role}:${p.ageBand ?? ""}`).join(",")}`;
+export const mapIdentity = (map: MapLike) => `${map.madeOn}|${map.people.map((p) => `${p.id}:${p.role}:${p.ageBand ?? ""}:${p.k ?? ""}`).join(",")}`;
 
 /**
  * Which saved household map this tab has seen since it loaded (Astra roll-44 Q06 J01-5). Selections live in this tab's

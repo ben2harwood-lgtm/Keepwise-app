@@ -128,7 +128,13 @@ function moveReplaced(base: SyncedHousehold, mine: SyncedHousehold, remote: Sync
   return { base, mine, remote };
 }
 
-export function mergeHousehold(base: SyncedHousehold | null, mine: SyncedHousehold, remote: SyncedHousehold, sent?: SyncedHousehold | null): Merged {
+/**
+ * `gone` holds the tags of people removed from the shared plan (lib/sync/client.ts Contents). A person only this browser
+ * holds, absent from the base, whose tag is on it, was added here, landed with a send whose answer was lost, and was
+ * then removed by another adult: they stay removed (Astra roll-93 Q02 J01-1).
+ */
+export function mergeHousehold(base: SyncedHousehold | null, mine: SyncedHousehold, remote: SyncedHousehold, sent?: SyncedHousehold | null,
+  gone?: ReadonlySet<string>): Merged {
   const notices = new Set<Notice>();
   let b = base ?? { map: { ...remote.map, people: [], shared: [], checkIns: [] }, marks: { version: 1, marks: {} } };
   // A different tag at the same id (even if the old person had no tag) means the old person was removed and a new
@@ -150,6 +156,7 @@ export function mergeHousehold(base: SyncedHousehold | null, mine: SyncedHouseho
     // The remote tag confirms that a send whose reply was lost landed. Its copy is the ancestor even
     // when this browser has since removed the person. A local-only addition may never have landed.
     const l = lp.get(id); const r = rp.get(id);
+    if (!inBase && !r && l?.k !== undefined && gone?.has(l.k)) continue;
     const ancestor = !inBase && r?.k !== undefined
       ? sent?.map.people.find((person) => person.k === r.k) : undefined;
     if (ancestor && !l) continue;
