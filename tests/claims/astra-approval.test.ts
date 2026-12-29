@@ -838,7 +838,10 @@ describe("Astra's roll-64 cases", () => {
   });
 
   it("finds a failed link that names its address elsewhere, or has brackets in it (roll-98 J01-1)", () => {
-    const kept = (one: Partial<Claim>) => { later(other("Tap Done."), "PASSED"); expect(passes({ approvedBy: "Ben", ...one }), JSON.stringify(one)).toBe(""); };
+    const kept = (one: Partial<Claim>) => { later(other("Tap Done."), "PASSED"); 
+      // A link into a messaging app is refused on its own account (roll-104 J01-2). Nothing else may stop it here.
+      const app = /callto|wa\.me|whatsapp|t\.me|telegram|tg:/.test(JSON.stringify(one)); const problems = passes({ approvedBy: "Ben", ...one });
+      expect(problems.split("\n").filter((problem) => !(app && problem.includes("a link this check doesn't take"))).join("\n"), JSON.stringify(one)).toBe(""); };
     const stops = (failed: string | Partial<Claim>, one: Partial<Claim>, said = "FAILED 1") => {
       later(typeof failed === "string" ? other(failed) : other(failed.wording!, failed), said);
       expect(see(claim({ approvedBy: "Ben", ...one })), JSON.stringify([failed, one])).toMatch(/words that Astra failed|shares a link/);
@@ -870,7 +873,7 @@ describe("Astra's roll-64 cases", () => {
     const named = { wording: "For help, [phone them](tel:1111) now." };
     kept(named); stops({ wording: "[Call Childline][help]", lines: ["[help]: tel:1111"] }, named, "FAILED 2");
     // Numbers that only start the same, and a label with an age, aren't the same address.
-    for (const [failed, wording] of [["Tel: 0800 1112", "Tel: 0800 1111"], ["Ring tel:0300 123 2041 first.", "Ring tel:0300 123 2040 today."], ["Tel: 116 000", "Tel: 116 123"], ["WhatsApp: 13 or over in the UK.", "Minimum ages. WhatsApp: 13. Roblox: any."], ["[Message us](https://signal.me/#p/+447700900001)", "Or [chat](https://signal.me/#p/+447700900002)."]]) {
+    for (const [failed, wording] of [["Tel: 0800 1112", "Tel: 0800 1111"], ["Ring tel:0300 123 2041 first.", "Ring tel:0300 123 2040 today."], ["Tel: 116 000", "Tel: 116 123"], ["WhatsApp: 13 or over in the UK.", "Minimum ages. WhatsApp: 13. Roblox: any."]]) {
       later(other(failed), "FAILED 1");
       expect(passes({ wording, approvedBy: "Ben" }), wording).toBe("");
     }
@@ -980,6 +983,14 @@ describe("Astra's roll-64 cases", () => {
   });
 });
 
+it("takes no link into a messaging app, however it is written, and no address but a number, a text, an email or an https page (roll-104 J01-2)", () => {
+  for (const wording of ["[Message us](https://t.me/+447700900001)", "[Chat](tg://resolve?text=Case%20%2312&phone=447700900001)", "[Chat](https://telegram.dog/+447700900001)", "[Chat](https://help.t.me)", "[Chat](https://telegram.me/helpers)", "[Chat](HTTPS://WA.ME/447700900001)", "[Chat][c]\n\n[c]: https://api.whatsapp.com/send?phone=1",
+    "[Chat](https://t%2Eme/helpers)", "[Chat](tg&colon;//resolve?domain=a)", "[Chat](//t.me/helpers)", "[Chat](https://signal.me/#p/+447700900001)", "[Chat](https://discord.gg/abc)", "[Go](javascript:alert)", "<a href='weird-app:open'>Go</a>", "[Go](http://example.com/a)", "Chat at wa.me/447700900001."]) {
+    for (const approvedBy of ["Ben", "Astra"]) expect(passes({ wording, approvedBy }), `${approvedBy} ${wording}`).toContain("a link this check doesn't take");
+  }
+  for (const wording of ["Minimum ages. WhatsApp: 13. Signal: 13.", "Open Settings in Telegram.", "Read [their page](https://faq.whatsapp.com/123).", "Read [their page](https://telegram.org/faq)."]) expect(passes({ wording, approvedBy: "Ben" }), wording).not.toContain("a link this check doesn't take");
+});
+
 describe("ordinary lines that Claude Sonnet 5.6 checks (Ben, 29 Dec)", () => {
   const SONNET = "Claude Sonnet 5.6";
   const plain = "Open Settings, then choose Family.";
@@ -1033,6 +1044,8 @@ describe("ordinary lines that Claude Sonnet 5.6 checks (Ben, 29 Dec)", () => {
     for (const change of [{ surfaces: ["/guides/tablets"] }, { surfaces: ["/research", "/guides/tablets"] }, { surfaces: ["/library/tools"] }, { surfaces: ["/course/our-family-plan"] }, { surfaces: ["/researchers"] }, { surfaces: ["research video"] },
       { sources: [] }, { sources: ["components/Plan.tsx"] }, { sources: ["content/research/study.mdx", "lib/emails/leave.ts"] }, { sources: ["old/content/research/study.mdx"] }, { kind: "access" }, { kind: "comparison" }]) expect(critical(line(change)), JSON.stringify(change)).not.toBeNull();
     expect(critical(line({ scope: "Who can see a child's details." }))).not.toBeNull();
+    // A subject that only Ben's list names counts in the scope too (roll-104 J01-1).
+    expect(critical(line({ scope: "What to do about cyberbullying.", wording: "Just ignore it and wait for it to stop." }))).not.toBeNull();
     expect(critical(line({ copy: [{ body: "One.\nRefund it." }] }))).not.toBeNull();
     expect(critical(line())).toBeNull();
     // Its scope and its file count too.

@@ -345,7 +345,8 @@ function notListed(claim) {
 }
 /** Why only Astra can check this claim, or null when Sonnet can. */
 export function critical(claim) {
-  const ben = benReads(claim);
+  // Its scope can name a subject that its words don't (roll-104 J01-1).
+  const ben = benReads(claim) ?? benReads(claim, [...says(claim), String(claim.scope ?? "")]);
   if (ben) return ben;
   if (claim.courseCopyFile) return "its words are in another file";
   const listed = notListed(claim);
@@ -477,6 +478,24 @@ const PHONE = /^(?:tel|sms|facetime|whatsapp):/i;
 const MARKS = { colon: ":", lpar: "(", rpar: ")", plus: "+", sol: "/", period: ".", num: "#", quest: "?", equals: "=", hyphen: "-", dash: "-", Tab: " ", NewLine: "\n" };
 /** An address as a browser reads it: codes such as &colon; and \( written out, and nothing invisible left. */
 const unmarked = (text) => decoded(String(text).replace(/&(\w+);/g, (all, name) => MARKS[name] ?? all)).normalize("NFKC").replace(/\p{Cf}/gu, "").replace(/\\(?=[^\p{L}\p{N}\s])/gu, "");
+/**
+ * No claim may hold a link into a messaging app, or any address but a phone number, a text, an email or an https page. The same person can be
+ * reached by too many spellings of such a link to compare them (roll-98, 103 and 104), and no page needs one. If one ever does, a person
+ * decides that here first.
+ */
+const APPS = /(?<![\w-])(?:(?:tg|telegram|whatsapp|signal|sgnl|viber|skype|line|discord|facetime|facetime-audio|imessage|fb-messenger|callto|intent|javascript|data|vbscript|file):(?=[^\s:])|(?:t|telegram|wa|m|ig|signal|line|kik|viber)\.me(?![\w.-])|telegram\.dog(?![\w.-])|(?:signal\.group|discord\.gg|(?:api|web|chat|call)\.whatsapp\.com|whatsapp\.com\/(?:send|channel)|messenger\.com\/t|discord\.com\/invite|join\.skype\.com|snapchat\.com\/add)(?![\w-]))/i;
+const LINKS = /(?:\]\(\s*<?|\]:\s*<?|\bhref\s*=\s*\{?\s*["'`]?\s*|<)([a-z][a-z\d+.-]*):(?=\S)/gi;
+function foreign(claim) {
+  for (const one of says(claim)) {
+    const text = unmarked(one);
+    let open = text;
+    // An address can be written in codes, more than once over.
+    for (let i = 0; i < 3; i += 1) open = open.replace(/%[\da-f]{2}/gi, (code) => { const n = parseInt(code.slice(1), 16); return n > 31 && n < 127 ? String.fromCharCode(n) : code; });
+    const bad = APPS.exec(text)?.[0] ?? APPS.exec(open)?.[0] ?? [...open.matchAll(LINKS)].find(([, scheme]) => !/^(?:tel|sms|mailto|https)$/i.test(scheme))?.[1];
+    if (bad) return bad;
+  }
+  return null;
+}
 const CHATS = /^(?:https?:)?(?:\/\/)?(?:www\.)?(wa|t|m|signal)\.me\/+/i;
 const DEST = (dest) => { let one = unmarked(dest); try { one = decodeURIComponent(one); } catch { /* It stays as it is written. */ }
   one = one.trim().replace(/^callto:/i, "tel:").replace(/^(?:smsto|mmsto|mms):/i, "sms:").replace(/^facetime-audio:/i, "facetime:");
@@ -736,6 +755,8 @@ function saved(root, files, now) {
 export function astraProblems(claim, { root, today, now = Date.now(), files = new Map(), before = approvedBefore() }) {
   const { problems: broken, marks, clear, items, faults, writers } = saved(root, files, now);
   const problems = [...broken];
+  const app = foreign(claim);
+  if (app) problems.push(`it holds a link this check doesn't take ("${app}"). Only phone numbers, texts, emails and https pages can be linked, and no messaging app`);
   const byAstra = claim.approvedBy === "Astra";
   const bySonnet = claim.approvedBy === SONNET;
   /** Approved without Ben, by either of them. */
