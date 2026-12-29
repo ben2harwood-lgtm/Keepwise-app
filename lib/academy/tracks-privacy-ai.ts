@@ -95,7 +95,7 @@ export const L3_15_16: Activity[] = [{
       hmm("Delete it for everyone and hope no one saw it", "Deleting is the right first move. People may have seen it, so tell your friend yourself, with a short sorry."),
       no("Leave it. Nobody reads that chat, and a message like that gets buried in a day", "Someone may already have read it. Delete it if your app lets you, then tell your friend before she hears from someone else."),
     ] },
-    { kind: "say", title: "Say it as an if-then", prompt: "Finish this in your own words: “If I share something and then wish I hadn’t, then I ...” Say it, point to it or think it.", example: ["Example: “If I share something and then wish I hadn’t, then I take it down or change who can see it, tell the person, and say what I can’t undo.”", "Example: “If someone threatens me about it, then I stop replying, don’t pay, and tell an adult I trust.”"] },
+    { kind: "say", title: "Say it as an if-then", prompt: "Finish this in your own words: “If I share something and then wish I hadn’t, then I ...” Say it, point to it or think it.", example: ["Example: “If I share something and then wish I hadn’t, then I take it down or change who can see it, tell the person, and say what I can’t undo.”", "Example: “If someone threatens me about it, then I stop replying, don’t pay, and tell an adult I trust. If anyone is in immediate danger or someone threatens violence, I call 999 first.”"] },
     end("plan how you’d put a made-up mistake right.", ["Recall: without scrolling up, think of the three parts of a repair.", "Come back in a month and see if you still remember them. Your practice answers aren’t saved."]),
   ],
   mission: { title: "Your repair route", steps: [

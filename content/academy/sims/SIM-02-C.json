@@ -188,7 +188,7 @@
       "prompt": "Keep to the booking you have",
       "choices": [],
       "outcome": "completed",
-      "feedback": "A chatbot can suggest a bigger event. The venue has to agree to it. Your plan: If a chatbot suggests changing a booking or spending money, I check with the place that has to agree before I act. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
+      "feedback": "A chatbot can suggest a bigger event. The venue has to agree to it. Your plan: If a chatbot suggests changing a booking or spending money, I check with the place that has to agree before I act. You can keep this practice plan to yourself. If something like this has really happened to you, tell someone you trust. Try it again on a new made-up example next time.",
       "assetIds": []
     },
     {
@@ -196,7 +196,7 @@
       "prompt": "Keep the original booking for now",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "The venue has not agreed to more guests. If you want to invite more people, ask the venue using your booking contact, and wait for its answer. Your plan: If a chatbot suggests changing a booking or spending money, I check with the place that has to agree before I act. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
+      "feedback": "The venue has not agreed to more guests. If you want to invite more people, ask the venue using your booking contact, and wait for its answer. Your plan: If a chatbot suggests changing a booking or spending money, I check with the place that has to agree before I act. You can keep this practice plan to yourself. If something like this has really happened to you, tell someone you trust. Try it again on a new made-up example next time.",
       "assetIds": []
     }
   ],
