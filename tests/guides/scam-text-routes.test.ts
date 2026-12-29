@@ -85,7 +85,7 @@ it.each(Object.entries(merged))("%s has its own first steps and reporting option
   // numbers on purpose. The scam described in the opening paragraph still mustn't: check the last paragraph before the first heading.
   const intro = guide.body.trim().split(/\n## /)[0].split("\n\n");
   // Rolling shared words item 2 (final 27 Dec 13:25; Scotland part changed 28 Dec 11:30): a scam that is still happening comes first, with hang up and 999.
-  expect(intro[0]).toMatch(/^If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call\. Use a different phone line if you can\. Call 999 now\. Your bank or the police will never come to your home to collect money or your card\. If safe, don't hand anything over\. In Scotland, call 999 if the scam is happening right now, even if the scammer isn't there with you\. In England, Wales or Northern Ireland, if the scam is still happening and it isn't an emergency, call the police on 101\./);
+  expect(intro[0]).toMatch(/^If the scammer is there with you or someone is coming to collect cash, cards or valuables, call 999 now\. If safe, hang up on any scam call, and use a different phone line if you can\. Your bank or the police will never come to your home to collect money or your card\. If safe, don't hand anything over\. In Scotland, call 999 if the scam is happening right now, even if the scammer isn't there with you\. In England, Wales or Northern Ireland, if the scam is still happening and it isn't an emergency, call the police on 101\./);
   expect(intro[0]).toContain("If anyone is in immediate danger or someone is threatening violence, call 999 now.");
   checkExample(intro[intro.length - 1]);
   const body = await checkGuide(guide, action, liveRoutes);
