@@ -413,8 +413,8 @@
         if (old.length) await notes.cancel({ notifications: old.map(id => ({ id })) });
         if (!exactly(list, await scheduled(), tok)) throw new Error("Schedule incomplete");
       }
-      // J01-8: the channel is switched off: the reminders stay scheduled but aren't reported as set (no count). The
-      // line saying how to turn them back on waits for approved wording; until then the status line is left empty.
+      // J01-8: the channel is switched off: the reminders stay scheduled but aren't reported as set (no count), and the
+      // approved "Notifications are off" line says how to turn them back on (roll-112 Q02 J01-13).
       if (await channelBlocked()) return [value, denied, false];
       return [value, message || describe(value, list.length), true];
     } catch {

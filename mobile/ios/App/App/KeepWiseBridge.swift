@@ -570,9 +570,15 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         let wait = siteWait
         DispatchQueue.main.asyncAfter(deadline: .now() + SiteUnreachable.loadTimeout) { [weak self, weak view] in
             guard let self, let view, self.siteWait == wait else { return }
-            self.siteWait += 1
-            view.stopLoading()
-            self.loadHomeNote(view, SiteUnreachable.note)
+            // Only a page whose own HTML is still arriving counts as stalled. A drawn page waiting on one slow picture
+            // or font ("interactive") is left alone, so nobody loses a half-filled form.
+            view.evaluateJavaScript("document.readyState") { [weak self, weak view] state, _ in
+                guard let self, let view, self.siteWait == wait else { return }
+                if let state = state as? String, state != "loading" { return }
+                self.siteWait += 1
+                view.stopLoading()
+                self.loadHomeNote(view, SiteUnreachable.note)
+            }
         }
     }
 
