@@ -741,9 +741,11 @@ export async function recordDispute(event: Record<string, unknown>, config: Stri
   if (dispute.id !== disputeId || dispute.currency !== "gbp") throw new Error("stripe_dispute");
   const { paymentId, invoiceId } = await chargeInvoice(providerId(dispute.charge, "ch"), config, fetcher);
   const subscription = invoiceId ? invoiceSubscription(await fetchInvoice(invoiceId, config, fetcher)) : null;
-  const noted = await db.rpc("kws_note_dispute", { dispute: disputeId, payment: paymentId, subscription, amount: dispute.amount });
+  const noted = await db.rpc("kws_note_dispute", { dispute: disputeId, payment: paymentId, subscription, amount: dispute.amount,
+    // Stripe may have closed it by the time its message gets here. One that was lost stays with support.
+    ended: ["won", "warning_closed", "prevented"].includes(String(dispute.status)) ? dispute.status : null });
   if (noted.error) throw new Error("billing_unavailable");
-  // A late copy of the message, after support closed it without a loss: the member may have turned renewal back on.
+  // Closed without a loss, by Stripe already or by support before a late copy of the message: the member may have turned renewal back on.
   if (!subscription || noted.data === false) return true;
   const sub = modeObject(await stripeRequest(config, `/v1/subscriptions/${subscription}`, undefined, undefined, fetcher), "subscription", config);
   if (sub.id !== subscription) throw new Error("stripe_subscription");

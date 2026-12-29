@@ -864,6 +864,11 @@ describe("buying, after the last January check (kws_r113_buying.sql)", () => {
     // Closed without a loss: renewal can go back on, and a late copy of the message stops nothing.
     const says = async () => (await rows<{ x: boolean }>("select kws_note_dispute($1, 'pi_x', $2, 9900) as x", [dispute, m.provider]))[0].x; expect(await says()).toBe(true);
     await rows("update kws_disputes set closed_at = null, result = null, case_ref = null where dispute_id = $1", [dispute]); expect(await says()).toBe(true);
+    // Stripe already says it closed without a loss: closed here too, and an unknown word is refused.
+    const heard = async (which: string, ended: string) => (await rows<{ x: boolean }>("select kws_note_dispute($1, 'pi_x', $2, 9900, $3) as x", [which, m.provider, ended]))[0].x;
+    await expect(heard(id("du"), "maybe")).rejects.toThrow(); const late = id("du"); expect(await heard(late, "prevented")).toBe(false);
+    expect((await rows("select id from kws_payment_work(now(), 'test') where id = $1", [late]))).toEqual([]); // One already open stays with support: renewal may be off for it.
+    expect(await heard(dispute, "won")).toBe(false); expect(await open()).toBe(true);
     expect(await close("warning_closed")).toBe(true); expect(await says()).toBe(false); expect(await m.resume()).toBe(true);
   });
   it("lists the payment pages nobody told us the end of, each in its turn (H03 J01-1)", async () => {
@@ -896,7 +901,7 @@ describe("buying, after the last January check (kws_r113_buying.sql)", () => {
     await rows("delete from kws_checkout_checks where intent_id = any($1)", [others]); await rows("insert into kws_checkout_checks(intent_id, result) select x, 'settled' from unnest($1::uuid[]) x", [others]);
   });
   it("is closed to everyone but the server", async () => {
-    for (const role of ["anon", "authenticated"]) for (const name of ["kwn_resume(uuid,uuid,uuid)", "kw005_bind_session(uuid,text)", "kws_disputed(text)", "kws_note_dispute(text,text,text,integer)", "kws_close_dispute(text,text,text)", "kws_payment_work(timestamptz,text)", "kws_note_checkout(uuid,text)"])
+    for (const role of ["anon", "authenticated"]) for (const name of ["kwn_resume(uuid,uuid,uuid)", "kw005_bind_session(uuid,text)", "kws_disputed(text)", "kws_note_dispute(text,text,text,integer,text)", "kws_close_dispute(text,text,text)", "kws_payment_work(timestamptz,text)", "kws_note_checkout(uuid,text)"])
       expect((await rows<{ x: boolean }>("select has_function_privilege($1, $2, 'execute') as x", [role, name]))[0].x, name).toBe(false);
     for (const table of ["kws_disputes", "kws_checkout_checks"]) expect((await rows<{ x: boolean }>("select has_table_privilege('anon', $1, 'select') or has_table_privilege('authenticated', $1, 'select') as x", [table]))[0].x).toBe(false);
   });

@@ -1058,10 +1058,20 @@ describe("a payment a bank asks about (H03 J01-3)", () => {
     const f = disputed(); f.rpc.mockResolvedValueOnce({ error: { message: "down" } } as never);
     expect((await POST(signed(dispute()))).status).toBe(503); expect(f.posts).toEqual([]);
     expect((await POST(signed(dispute()))).status).toBe(204);
-    expect(f.rpc).toHaveBeenLastCalledWith("kws_note_dispute", { dispute: "du_one", payment: "pi_sub", subscription: "sub_fixture", amount: 9900 });
+    expect(f.rpc).toHaveBeenLastCalledWith("kws_note_dispute", { dispute: "du_one", payment: "pi_sub", subscription: "sub_fixture", amount: 9900, ended: null });
     expect(f.posts).toEqual([["/v1/subscriptions/sub_fixture", "cancel_at_period_end=true"]]);
     // Told again: renewal is already off.
     expect((await POST(signed(dispute()))).status).toBe(204); expect(f.posts).toHaveLength(1);
+  });
+  it.each(["won", "warning_closed", "prevented"])("leaves renewal on when Stripe already says it closed without a loss (%s, roll-122 J01-4)", async (status) => {
+    const f = disputed({ status }); f.invoice.status = "draft"; f.rpc.mockResolvedValue({ data: false, error: null } as never);
+    expect((await POST(signed(dispute()))).status).toBe(204); expect(f.posts).toEqual([]);
+    expect(f.rpc).toHaveBeenLastCalledWith("kws_note_dispute", expect.objectContaining({ dispute: "du_one", ended: status }));
+  });
+  it.each(["lost", "needs_response", "warning_needs_response"])("still switches renewal off while it is open or was lost (%s)", async (status) => {
+    const f = disputed({ status }); expect((await POST(signed(dispute()))).status).toBe(204);
+    expect(f.posts).toEqual([["/v1/subscriptions/sub_fixture", "cancel_at_period_end=true"]]);
+    expect(f.rpc).toHaveBeenLastCalledWith("kws_note_dispute", expect.objectContaining({ ended: null }));
   });
   it("stops Stripe trying an unpaid bill, leaves an ended membership alone, and keeps a gift for support", async () => {
     const owing = disputed(); owing.invoice.status = "open"; owing.subscription.status = "past_due";

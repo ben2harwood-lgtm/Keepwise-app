@@ -112,11 +112,13 @@ final class AppleStorePlugin: CAPPlugin, CAPBridgedPlugin {
         // or Xcode. Anything else, or no record, opens no sheet ("failed": nothing was bought).
         let testShopOnly = call.getBool("testShopOnly") ?? false
         Task {
+            // Whether Apple may have shown its sheet. While it hasn't, nothing can have been bought, and the website gives the place back.
+            var opened = false
             do {
                 if testShopOnly {
                     guard case .verified(let app)? = try? await AppTransaction.shared,
                           app.environment == .sandbox || app.environment == .xcode else {
-                        call.resolve(["status": "failed"])
+                        call.resolve(["status": "failed", "sheetOpened": opened])
                         return
                     }
                 }
@@ -124,6 +126,7 @@ final class AppleStorePlugin: CAPPlugin, CAPBridgedPlugin {
                     call.reject("Unknown product")
                     return
                 }
+                opened = true
                 switch try await product.purchase(options: [.appAccountToken(token)]) {
                 case .success(let result):
                     Self.waiting.clear(productId, token: token)
@@ -144,7 +147,7 @@ final class AppleStorePlugin: CAPPlugin, CAPBridgedPlugin {
                     call.resolve(["status": "pending"])
                 }
             } catch {
-                call.resolve(["status": "failed"])
+                call.resolve(["status": "failed", "sheetOpened": opened])
             }
         }
     }

@@ -52,7 +52,7 @@ which our server can't stop. Its description must say what it really includes on
   pays, a web checkout is open, another adult is buying, or a free year or gift has more than 30 days left. Otherwise the
   household's place is held for 26 hours for that one press of Subscribe (its `attempt` id), and the web checkout is closed to them for that
   time. The same attempt may ask again. Any other waits, on the same phone too, until the purchase it was held for is recorded, Apple's sheet
-  is closed or fails without buying (the app says so with `cancelled: true`) or the time runs out. When Apple waits for somebody's approval (Ask to Buy, or
+  is closed without buying or never opened (the app says so with `cancelled: true`) or the time runs out. When Apple waits for somebody's approval (Ask to Buy, or
   the bank), the app says `waiting: true` and the 26 hours start again, in the app and on the website. Apple drops an unanswered request after
   24 hours and never tells an app about a refusal, so a family whose request was declined waits until then to buy. If they write, ask them to check
   that the request is gone, then give the place back: `delete from kwa_reservations where user_id = 'the id';`. It also refuses until every line the buy button needs is approved.
@@ -150,7 +150,8 @@ screen's lines approved.
 - Tell Apple in the review notes: sign in, open Your account, then “Membership in the KeepWise app”. If a purchase won't start, go back to
   Your account and open that screen again.
 - A buyer who opens Apple's payment sheet and then loses the app, or tries on another phone, is asked to wait up to 26 hours, because we can't tell
-  whether a purchase is still on its way. Closing the sheet with Cancel ends the wait at once. If they are sure they bought nothing and Apple shows no purchase, support can
+  whether a purchase is still on its way. The same goes for a purchase that Apple says failed after its sheet opened, though pressing Subscribe
+  again on the same screen works. Closing the sheet with Cancel ends the wait at once. If they are sure they bought nothing and Apple shows no purchase, support can
   end it: `select kwa_release(user_id, attempt) from kwa_reservations where user_id = '<account id>';`. Reviewers never wait.
 - Take the setting off when the review ends. `npm run release:ready` refuses the full launch while it is on. It can only see the settings it is
   run with, so check the Worker's settings too.

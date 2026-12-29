@@ -685,6 +685,9 @@ describe("deleting an account asked for by email", () => {
       const who = await due(); await stack.sql("select kwe_erase_noted($1, $2, now(), '[]', 'entry-held-1')", [who.subject, "5".repeat(64)]);
       const listed = async () => (await one("select kws_retention_work(now(), now(), 5)->'suppressed' as x")).x; expect(await listed()).toEqual(["entry-held-1"]);
       await stack.sql("select kwe_hold_account($1, 'd-21', current_date + 7)", [who.email]); expect(await listed()).toEqual([]);
+      // Held after the run had read its list: asked again straight before (roll-122 J01-2).
+      const free = async (entry: string) => (await db.rpc("kwe_unheld_entries", { entries: [entry, "entry-nobody"] })).data;
+      expect(await free("entry-held-1")).toEqual(["entry-nobody"]);
       await gone(who.subject); await stack.sql("update kwe_erasure_jobs set subject = null, confirm = false"); await stack.sql("select kws_clear_short_records(now())"); expect(await listed()).toEqual([]);
       await stack.sql("select kwe_release_hold('d-21')"); expect(await listed()).toEqual(["entry-held-1"]);
     });

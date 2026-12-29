@@ -74,12 +74,14 @@ language sql stable security definer set search_path = public, pg_temp as $$
 $$;
 
 -- Once for each dispute. A repeated message changes nothing, also after support has closed it. False: it has ended without a loss, so
--- nothing has to be stopped at Stripe.
-create function kws_note_dispute(dispute text, payment text, subscription text, amount integer) returns boolean
+-- nothing has to be stopped at Stripe. `ended` is what Stripe itself already says about one that closed without a loss: a new one is closed
+-- here too. One already open stays with support, because renewal may have been switched off for it (roll-122 J01-4).
+create function kws_note_dispute(dispute text, payment text, subscription text, amount integer, ended text default null) returns boolean
 language sql security definer set search_path = public, pg_temp as $$
-  insert into kws_disputes(dispute_id, payment_id, provider_subscription, amount_pence) values (dispute, payment, subscription, amount)
+  insert into kws_disputes(dispute_id, payment_id, provider_subscription, amount_pence, closed_at, result, case_ref)
+    values (dispute, payment, subscription, amount, case when ended is not null then clock_timestamp() end, ended, case when ended is not null then 'stripe' end)
     on conflict (dispute_id) do nothing;
-  select coalesce((select d.result = 'lost' from kws_disputes d where d.dispute_id = dispute), true)
+  select coalesce((select d.result = 'lost' from kws_disputes d where d.dispute_id = dispute), ended is null)
 $$;
 -- For support, by hand in Supabase, once Stripe shows how it ended. False: no open dispute has that number.
 create function kws_close_dispute(dispute text, ended text, reference text) returns boolean
@@ -119,8 +121,8 @@ language sql security definer set search_path = public, pg_temp as $$
     on conflict (intent_id) do update set result = excluded.result, checked_at = excluded.checked_at
 $$;
 
-revoke all on function kw005_bind_session(uuid,text), kwn_resume(uuid,uuid,uuid), kws_disputed(text), kws_note_dispute(text,text,text,integer),
+revoke all on function kw005_bind_session(uuid,text), kwn_resume(uuid,uuid,uuid), kws_disputed(text), kws_note_dispute(text,text,text,integer,text),
   kws_close_dispute(text,text,text), kws_payment_work(timestamptz,text), kws_note_checkout(uuid,text) from public, anon, authenticated;
-grant execute on function kw005_bind_session(uuid,text), kwn_resume(uuid,uuid,uuid), kws_disputed(text), kws_note_dispute(text,text,text,integer),
+grant execute on function kw005_bind_session(uuid,text), kwn_resume(uuid,uuid,uuid), kws_disputed(text), kws_note_dispute(text,text,text,integer,text),
   kws_close_dispute(text,text,text), kws_payment_work(timestamptz,text), kws_note_checkout(uuid,text) to service_role;
 commit;
