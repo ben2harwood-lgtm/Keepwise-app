@@ -79959,15 +79959,37 @@
     },
     {
       "id": "CLM-423-159",
-      "wording": "If you live in Scotland or it happened there, call Police Scotland on 101 from Scotland or 0300 426 0101 from elsewhere in the UK.",
-      "sources": ["components/course/help.tsx", "components/course/recovery.ts", "components/course/session-01.ts"],
-      "surfaces": ["/code-word", "/course/[session]"],
+      "wording": "If you live in Scotland or it happened there, and it isn’t happening now, call Police Scotland on 101 from Scotland or 0300 426 0101 from elsewhere in the UK.",
+      "sources": [
+        "components/course/help.tsx",
+        "components/course/recovery.ts",
+        "components/course/session-01.ts"
+      ],
+      "surfaces": [
+        "/code-word",
+        "/course/[session]"
+      ],
       "kind": "boundary",
       "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held, so it shows on no page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line SCOTLAND. 29 Dec 2026: no longer on /emergency or /first-hour. The pages listed here still use it, and their owners change it there if they need to.  ",
       "scope": "Held safety correction.",
       "owner": "Team 6 Free tools",
       "status": "pending-ben",
-      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes.",
+      "audienceReviews": [
+        {
+          "area": "course",
+          "audience": [
+            "8-11",
+            "12-14",
+            "15-18",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-29-v.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-29"
+        }
+      ]
     },
     {
       "id": "CLM-423-160",
@@ -104593,7 +104615,7 @@
     },
     {
       "id": "CLM-6323",
-      "wording": "Already sent it on? Tell your bank now on the number on your card or in your banking app, and tell them everything, including any pressure. Don’t send anything else, even “back”.",
+      "wording": "Already sent it on? If you’re afraid of someone who watches your accounts or phone, get domestic abuse advice first, from a device they can’t check. Contact your bank as soon as you can do that without risk. Otherwise, tell your bank now on the number on your card or in your banking app, and tell them everything, including any pressure. Don’t send anything else, even “back”.",
       "sources": [
         "components/course/recovery.ts"
       ],
@@ -104616,6 +104638,16 @@
           "reviewer": "Claude reviewer T",
           "author": "Claude writer (course thread)",
           "on": "2026-12-22"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "15-18"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-29-v.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-29"
         }
       ]
     },
@@ -106047,10 +106079,10 @@
       "owner": "Team 8 Content",
       "status": "pending-ben",
       "withdrawWhen": "The wording, the source page or its advice changes.",
-      "wording": "Yes. A number you already have. Is someone controlling their device from somewhere else? Disconnect it from the internet now. If they typed in details, approved anything or someone could see their bank screen, hang up any suspicious call. Use a different phone line if you can. If you call your bank on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then call the bank straight away. Only opened the link, entered nothing, downloaded nothing and installed nothing? Close it and watch for anything unusual. Anyone can be caught out, so keep it kind.",
+      "wording": "Yes. A number you already have. Is someone controlling their device from somewhere else? Disconnect it from the internet now. If they typed in details, approved anything or someone could see their bank screen, hang up any suspicious call. If they rang their landline, use a different phone line. If you can’t, wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Never wait to call 999. Then call the bank straight away. Only opened the link, entered nothing, downloaded nothing and installed nothing? Close it and watch for anything unusual. Anyone can be caught out, so keep it kind.",
       "lines": [
         "Last time you read a message for what it asks. If money had already moved, what would you do first? Say it in your own words.",
-        "Example: \"Call my bank now on the number on my card. Explain what happened, what I shared and any pressure. Never read out a PIN, password or one-time banking code.\"",
+        "Example: \"Call my bank now on the number on my card, or as soon as I can do that without risk if someone who watches my accounts frightens me. Explain what happened, what I shared and any pressure. Never read out a PIN, password or one-time banking code.\"",
         "The spare key",
         "You’re finishing a paid pet-sitting job. The owner is away and you’ve had two different instructions for returning the key. What do you do?",
         "Message signed “the neighbour”",
@@ -106222,6 +106254,17 @@
             "adults"
           ],
           "review": "docs/reviews/course-fix-y-2026-12-29-t.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-29"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "15-18",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-29-v.md",
           "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
           "author": "Claude writer (course thread)",
           "on": "2026-12-29"
@@ -106748,7 +106791,7 @@
     },
     {
       "id": "CLM-6060",
-      "wording": "A reply goes back to the same sender. Which number do you already have for him?",
+      "wording": "Replying can’t confirm who sent this. Which number do you already have for him?",
       "sources": [
         "components/course/seven-day.ts"
       ],
@@ -106774,6 +106817,19 @@
           "reviewer": "Claude reviewer N",
           "author": "Claude writer (course thread)",
           "on": "2026-12-22"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "8-11",
+            "12-14",
+            "15-18",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-29-v.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-29"
         }
       ]
     },
@@ -107014,7 +107070,7 @@
     },
     {
       "id": "CLM-6156",
-      "wording": "The post’s “for good” doesn’t spread further.",
+      "wording": "You don’t pass on the post’s “for good”.",
       "sources": [
         "components/course/returns.ts"
       ],
@@ -107047,6 +107103,17 @@
           "reviewer": "Adults reviewer A7",
           "author": "Claude writer (course thread)",
           "on": "2026-12-21"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "12-14",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-29-v.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-29"
         }
       ]
     },
@@ -108269,8 +108336,8 @@
         "Say your first sentence",
         "It's a scam",
         "Reply normally",
-        "A link: close it. Entered details? Use the money or account step. Leave any download closed.",
-        "My photo or ID: tell a trusted adult now. Someone pressuring or threatening you? Stop replying and don’t send anything else.",
+        "A link: close it if you can do that without risk. Entered bank or login details? Use the money or account step. Entered your address, timetable or ID details? Tell a trusted adult now, and for ID use the photo or ID step. Leave any download closed.",
+        "My photo or ID: shared a photo you’re worried about, someone else’s photo without permission, or a picture of an ID? Tell a trusted adult now. Someone pressuring or threatening you? Stop replying and don’t send anything else.",
         "Report it: tell an adult you trust. If they can’t help, or they’re part of the worry, tell another.",
         "Unknown",
         "Keep it",
@@ -108460,6 +108527,18 @@
           "reviewer": "Adults reviewer A10",
           "author": "Claude writer (course thread)",
           "on": "2026-12-21"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "12-14",
+            "15-18",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-29-v.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-29"
         }
       ]
     },
@@ -110582,10 +110661,10 @@
         "Your practice partner (made up)",
         "The pond picture",
         "Club chat (made up)",
-        "· If you really sent those details, stop and tell a trusted adult now. Ask them to help contact the game about removing them. If you shared your school or someone could find you, tell a trusted teacher too. That would give away where you go to school. What could you leave out? Try again.",
+        "· If this happened for real: If you really sent those details, stop and tell a trusted adult now. Ask them to help contact the game about removing them. If you shared your school or someone could find you, tell a trusted teacher too. That would give away where you go to school. What could you leave out? Try again.",
         "· Your school calendar and newsletter both say Friday. You can keep Friday in your diary. It’s fine to ask the school again. Continue.",
         "· That works. It’s fine to ask the school again. The newsletter and the school calendar both say Friday. This also works. Invite them to say or point to what mattered. They can keep their reason private or pass. Then carry on. Continue.",
-        "· Tell a grown-up you trust now. If the grown-up with you is part of the worry, tell another, such as a teacher. Show them which service it was. If someone you’re afraid of might check your device or accounts, tell a grown-up you trust in private. Ask them to get advice before changing anything. When they can do it without risk, they use a device you trust to change the password or start account recovery. For a school login, tell school now. That would let someone use your account. How else could you help with the music? Try again.",
+        "· If this happened for real: Tell a grown-up you trust now. If the grown-up with you is part of the worry, tell another, such as a teacher. Show them which service it was. If someone you’re afraid of might check your device or accounts, tell a grown-up you trust in private. Ask them to get advice before changing anything. When they can do it without risk, they use a device you trust to change the password or start account recovery. For a school login, tell school now. That would let someone use your account. How else could you help with the music? Try again.",
         "· That gives away the answers before they try to remember. Ask your partner to name an instrument first and give them time to remember. You can check the answer together afterwards. Try again.",
         "Session 6 · Seven days later · Neighbourhood page (made up)",
         "· Use only this pretend case. Don’t search online, upload a picture or contact anyone. The prepared clue shows the same photo in another town two years ago. Don’t pass it on as today’s.",
@@ -110840,6 +110919,19 @@
           "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
           "author": "Claude writer (course thread)",
           "on": "2026-12-29"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "8-11",
+            "12-14",
+            "15-18",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-29-v.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-29"
         }
       ]
     },
@@ -110930,7 +111022,7 @@
         "Verify through the message as it asks",
         "Let’s try that choice again. The ask is your password, within 24 hours.",
         "A password could reach the sender.",
-        "Close it. If you typed a password, use another device you trust to get the account back now.",
+        "Close it if you can do that without risk. If you typed a password, follow the account steps in Help now.",
         "Open the real app yourself",
         "Yes. Open it the usual way and look for alerts. No alert doesn’t prove all is well, so if you shared a password or code, act now.",
         "You reach the account on your own terms.",
@@ -110942,7 +111034,7 @@
         "Yes. Spelling isn't the test. A cancellation changes the plan, so check the usual club site before changing plans. You don’t need to reply. If you need to ask anything, use the club contact you already had.",
         "Now you know whether to pack your kit.",
         "Reply to ask the club if it's real",
-        "A reply goes back to the same sender, so it can’t prove who they are. Before you change plans, open the club site the usual way to check.",
+        "Replying can’t prove who sent this. Before you change plans, open the club site the usual way to check.",
         "The reply comes from the same place.",
         "Check the usual club page before changing plans.",
         "It's a scam: look at the typo",
@@ -110962,7 +111054,7 @@
         "Log in through the link",
         "Let’s try that choice again. The link came from inside the message: same channel, in disguise.",
         "The link could collect your login.",
-        "Close the page.",
+        "Close the page if you can do that without risk.",
         "Your password reset",
         "Practice email",
         "[practice code] or use this reset link.",
@@ -111143,6 +111235,17 @@
             "adults"
           ],
           "review": "docs/reviews/course-fix-y-2026-12-29-t.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-29"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "12-14",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-29-v.md",
           "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
           "author": "Claude writer (course thread)",
           "on": "2026-12-29"
@@ -113602,7 +113705,7 @@
     },
     {
       "id": "CLM-349-140",
-      "wording": "My photo or ID: tell a trusted adult now.",
+      "wording": "My photo or ID: shared a photo you’re worried about, someone else’s photo without permission, or a picture of an ID? Tell a trusted adult now.",
       "sources": [
         "components/course/recovery.ts"
       ],
@@ -113743,6 +113846,18 @@
           "reviewer": "Claude reviewer (Opus) s08-10-critical",
           "author": "Claude writer (course thread)",
           "on": "2026-12-21"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "12-14",
+            "15-18",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-29-v.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-29"
         }
       ]
     },
@@ -114460,7 +114575,7 @@
     },
     {
       "id": "CLM-6289",
-      "wording": "This browser hasn’t kept any sessions yet. At the end of a session you can choose to mark it finished on this device, or keep a paper record instead.",
+      "wording": "You haven’t marked any sessions finished in this browser yet. At the end of a session you can choose to mark it finished on this device, or keep a paper record instead.",
       "sources": [
         "components/course/CoursePath.tsx"
       ],
@@ -114500,6 +114615,19 @@
           "reviewer": "Claude reviewer (Sonnet) front-page",
           "author": "Claude writer (course thread)",
           "on": "2026-12-21"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "8-11",
+            "12-14",
+            "15-18",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-29-v.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-29"
         }
       ]
     },
@@ -114724,7 +114852,7 @@
         "Plan: \"If an AI app asks me for my school, then I stop and tell a grown-up I trust.\"",
         "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Replace private details in a made-up prompt with blanks. If it still identifies someone, leave it out. Try a different made-up case before looking at the answer.",
         "If I already typed it in, I stop and tell a grown-up I trust straight away. We ask the service what it can delete. Copies may remain.",
-        "Close it. Could someone who hurts or controls you be watching this device or your accounts? If you’re afraid of them, don’t change anything yet. Use a device they can’t check and get domestic abuse advice first. Otherwise: entered a bank login or code? Call your bank now on the number on your card or statement. School login? Tell school IT now. Another password or code? Open the service yourself on a different device you trust. Change the password if you can still sign in, or start account recovery if you can’t.",
+        "Could someone who hurts or controls you be watching this device or your accounts? If you’re afraid of them, don’t change anything yet. Use a device they can’t check and get domestic abuse advice first. Otherwise, close it. Entered a bank login or code? Call your bank now on the number on your card or statement. School login? Tell school IT now. Another password or code? Open the service yourself on a different device you trust. Change the password if you can still sign in, or start account recovery if you can’t.",
         "What would you change for a quiz on numbers? If anyone is in immediate danger or someone is threatening violence, call 999 now. Did you put real private details into a tool? Could someone who hurts or controls you be watching this device or your accounts? If you’re afraid of them, don’t change anything yet. Use a device they can’t check and get domestic abuse advice first. Otherwise, if you can do it without risk: still drafting? Clear those details. Already sent or uploaded them? Stop adding details. Bank login or code? Don’t wait for the app to reply. If you can call your bank yourself, call now on the number on your card or statement. If the adult who manages the account needs to report it, ask them now if you can do that without risk. Otherwise, get help from another adult you trust straight away. School or work login? Tell their IT team now. Another password or code? Use a different device you trust to change the password, or start account recovery if you can’t sign in. Tell a trusted adult. For school, work or someone else’s records, tell the teacher, manager or data team straight away what went where and when. Don’t send it again, and follow their instructions. For your own chat, ask the service what it can delete after those steps. Copies may remain.",
         "Keep the export private and ask about your own shift. Already uploaded even part of the rota? Tell your manager or the person responsible for data protection immediately what you shared, where and when.",
         "What if an inaccurate statement already went to UCAS? Tell UCAS what was wrong, using the official UCAS website. Contact the universities or colleges through their published admissions contacts. Only give your application details through a route you’ve checked.",
@@ -114956,6 +115084,19 @@
           "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
           "author": "Claude writer (course thread)",
           "on": "2026-12-29"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "8-11",
+            "12-14",
+            "15-18",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-29-v.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-29"
         }
       ]
     },
@@ -115129,7 +115270,7 @@
     },
     {
       "id": "CLM-6038",
-      "wording": "Which source runs it? Choose its update and point to the words that change your decision.",
+      "wording": "Which result is from the people who run it? Choose it and point to the words that are different from the post.",
       "sources": [
         "components/course/returns.ts"
       ],
@@ -115172,6 +115313,18 @@
           "reviewer": "Adults reviewer A7",
           "author": "Claude writer (course thread)",
           "on": "2026-12-21"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "12-14",
+            "15-18",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-29-v.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-29"
         }
       ]
     },
@@ -116630,7 +116783,7 @@
       "owner": "Team 8 Content",
       "status": "pending-ben",
       "withdrawWhen": "The wording, the source page or its advice changes.",
-      "wording": "Find the first post and check who posted it and when.",
+      "wording": "Check the most original source shown here: who made or first posted it, and when, if it says.",
       "audienceReviews": [
         {
           "area": "course",
@@ -116644,6 +116797,19 @@
           "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
           "author": "Claude writer (course thread)",
           "on": "2026-12-28"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "8-11",
+            "12-14",
+            "15-18",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-29-v.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-29"
         }
       ]
     },
@@ -116663,7 +116829,7 @@
       "owner": "Team 8 Content",
       "status": "pending-ben",
       "withdrawWhen": "The wording, the source page or its advice changes.",
-      "wording": "Sent ID to someone suspicious? Stop contact. If your bank account could be at risk: If you’re afraid of someone who watches your accounts or phone, get domestic abuse advice first, from a device they can’t check. Contact your bank as soon as you can do that without risk. Otherwise, call the bank now. For a timetable or school ID, tell a trusted adult and school now. If home is the worry, go straight to a teacher or another trusted adult. Report the account and ask whoever issued the ID what to do next. Under 18? Ask a trusted adult to help you contact the organisation that issued the ID and the credit reference agencies. If you’re 18 or over, check your credit reports and challenge any applications you didn’t make. Call 999 in an emergency, including if a crime is happening now or a serious crime is about to happen. For other ongoing scams, call 101. If you live in Scotland or it happened there, call Police Scotland on 101 from Scotland or 0300 426 0101 from elsewhere in the UK. For non-emergencies in England and Wales, call 101 if the victim is vulnerable, the suspect is known or easily identified in the UK, or a crime is about to happen. In Northern Ireland, call the police on 101 if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the victim may be vulnerable, or if the police could preserve evidence, prevent a loss or recover money already sent. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101. For other scams in England, Wales or Northern Ireland, report to Report Fraud at reportfraud.police.uk or on 0300 123 2040.",
+      "wording": "Sent ID to someone suspicious? Stop contact. If your bank account could be at risk: If you’re afraid of someone who watches your accounts or phone, get domestic abuse advice first, from a device they can’t check. Contact your bank as soon as you can do that without risk. Otherwise, call the bank now. For a timetable or school ID, tell a trusted adult and school now. If home is the worry, go straight to a teacher or another trusted adult. Report the account and ask whoever issued the ID what to do next. Under 18? Ask a trusted adult to help you contact the organisation that issued the ID and the credit reference agencies. If you’re 18 or over, check your credit reports and challenge any applications you didn’t make. Call 999 in an emergency, including if a crime is happening now or a serious crime is about to happen. In Scotland, also call 999 if the scam is happening right now. Elsewhere, for other ongoing scams, call 101. If you live in Scotland or it happened there, and it isn’t happening now, call Police Scotland on 101 from Scotland or 0300 426 0101 from elsewhere in the UK. For non-emergencies in England and Wales, call 101 if the victim is vulnerable, the suspect is known or easily identified in the UK, or a crime is about to happen. In Northern Ireland, call the police on 101 if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the victim may be vulnerable, or if the police could preserve evidence, prevent a loss or recover money already sent. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101. For other scams in England, Wales or Northern Ireland, report to Report Fraud at reportfraud.police.uk or on 0300 123 2040.",
       "lines": [
         "· session 9 of 10",
         "Session 9 of 10 · paper version",
@@ -116710,10 +116876,10 @@
         "Lost and found",
         "A number you don’t know (made up)",
         "Tonight’s training",
-        "· Tell a grown-up you trust now. If the grown-up with you is part of the worry, tell another, such as a teacher. Show them which service it was. If someone you’re afraid of might check your device or accounts, tell a grown-up you trust in private. Ask them to get advice before changing anything. When they can do it without risk, they use a device you trust to change the password or start account recovery. For a school login, tell school now. The message would choose where you sign in. How do you usually open the game? Try again.",
+        "· If this happened for real: Tell a grown-up you trust now. If the grown-up with you is part of the worry, tell another, such as a teacher. Show them which service it was. If someone you’re afraid of might check your device or accounts, tell a grown-up you trust in private. Ask them to get advice before changing anything. When they can do it without risk, they use a device you trust to change the password or start account recovery. For a school login, tell school now. The message would choose where you sign in. How do you usually open the game? Try again.",
         "· If this fits the journey and spending already agreed with your adult, you can reply about the milk or wait. If it would mean going somewhere else or changing the plan, check with a trusted adult first. Continue.",
         "· That works. It asks for nothing private, so you can reply, wait or check separately. If it would change the plan, check with a trusted adult first. This also works. Invite them to say or point to what mattered. They can keep their reason private or pass. Then carry on. Continue.",
-        "· Already sent it? Stop replying. Tell an adult you trust now. If home is the worry, tell a teacher or another trusted adult. Tell the school or club if the message is about them. That would tell a stranger where you live. Who could help instead? Try again.",
+        "· If this happened for real: Already sent it? Stop replying. Tell an adult you trust now. If home is the worry, tell a teacher or another trusted adult. Tell the school or club if the message is about them. That would tell a stranger where you live. Who could help instead? Try again.",
         "Session 9 · Seven days later · Lee, football club leader (saved contact) (made up)",
         "Agree the journey and who will meet me with a trusted adult",
         "New case: a genuine change of venue. The club page, opened separately, confirms it. Good answer: agree the journey with a trusted adult who knows the plan, and who will meet you. A reply can’t prove who sent it.",
@@ -116789,7 +116955,7 @@
         "Show your teacher or group leader. Stay with them. They use the contact details they hold. Only leave when staff confirm who can collect you. If nobody answers, stay with staff while they follow the collection plan.",
         "A player you don’t know in a game says: keep our chats a secret.",
         "Don’t reply, and don’t go to meet them. Tell an adult you trust now, even if you already replied or sent something. Together, use Report, then Block. If they can’t help, tell another adult.",
-        "Close it. Typed in your parent’s login? Tell a grown-up you trust now. If telling your parent won’t put you at risk, tell them straight away too so they can secure their account.",
+        "Close it if you can do that without risk. Typed in your parent’s login? Tell a grown-up you trust now. If telling your parent won’t put you at risk, tell them straight away too so they can secure their account.",
         "In a week, think privately about who else could help if your first choice was unavailable.",
         "One good way: don’t pay and don’t guess. Ask someone you already know. That is the rule: when you can’t tell, ask someone you trust, on a channel you already have.",
         "One good way: keep the key and check with the owner on the number you already had. Here the owner said there was no collection. Only the owner, or someone they authorise, can change the handover. That is the habit: when you can’t tell, ask on a channel you already have.",
@@ -116938,6 +117104,19 @@
           "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
           "author": "Claude writer (course thread)",
           "on": "2026-12-28"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "8-11",
+            "12-14",
+            "15-18",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-29-v.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-29"
         }
       ]
     },
@@ -117303,7 +117482,7 @@
     },
     {
       "id": "CLM-6247",
-      "wording": "Already gave bank details? Call your bank now. Contact payroll on the usual work number straight away too. Ask where your wages are going. If that changed without your agreement, ask payroll to stop payment or contact its bank immediately if sent.",
+      "wording": "Already gave bank details? If you’re afraid of someone who watches your accounts or phone, get domestic abuse advice first, from a device they can’t check. Contact your bank as soon as you can do that without risk. Otherwise, call your bank now. Contact payroll on the usual work number straight away too. Ask where your wages are going. If that changed without your agreement, ask payroll to stop payment or contact its bank immediately if sent.",
       "sources": [
         "components/course/recovery.ts"
       ],
@@ -117377,6 +117556,17 @@
           "reviewer": "Claude reviewer (Opus) s08-10-critical",
           "author": "Claude writer (course thread)",
           "on": "2026-12-21"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "15-18",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-29-v.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-29"
         }
       ]
     },
@@ -118102,13 +118292,13 @@
         "· This looks like a birthday wish. It asks for nothing. You can say thanks, check another way, leave it unanswered, or block contact that makes you uncomfortable. Continue.",
         "· It’s OK to block someone you don’t want to hear from. You don’t have to say why. Jo hasn’t asked you for anything. This also works. Invite them to say or point to what mattered. They can keep their reason private or pass. Then carry on. Continue.",
         "· “Most” is a guess. The photo shows one line about the blue pot. What can you say from that line? Try again.",
-        "· Already sent real money? Stop the practice and use the Money steps in Help now straight away. If you’re 12 or over and can call the bank yourself, do it now on the number on your card or statement. Don’t wait for a grown-up. If you’re younger, or the bank needs the adult who manages the account, tell a grown-up you trust now so they can help you call. If they’re part of the worry, tell another. In this story, the money could go to someone else. Which number did Mum have yesterday, and what could Mum ask there? Try again.",
+        "· If this happened for real: Already sent real money? Stop the practice and use the Money steps in Help now straight away. If you’re 12 or over and can call the bank yourself without risk, do it now on the number on your card or statement. Don’t wait for a grown-up. If you’re younger, or the bank needs the adult who manages the account, tell a grown-up you trust now so they can help you call. If they’re part of the worry, tell another. In this story, the money could go to someone else. Which number did Mum have yesterday, and what could Mum ask there? Try again.",
         "· You can say no. Mentioning an app doesn’t mean something is wrong. Gran is asking for help when you’re next together. She can sign in herself. This also works. Invite them to say or point to what mattered. They can keep their reason private or pass. Then carry on. Continue.",
         "· You can offer help or leave the message for later. Gran signs in herself and hasn’t asked for any account details. Continue.",
         "· You don’t need it to help with the app together. Gran can sign in herself. Try again.",
         "· The code stays private. Tell Mum, or another adult you trust. Mum can ask Grandma on the number she already had, from her contacts. Continue.",
-        "· Already read it out? Tell Mum now, or another grown-up you trust. Say which service sent it without repeating the code. A bank code means calling the bank now on the number on the card or statement. For school or work, tell their IT team now. For another account, Mum uses a different device she trusts to change the password or start that service’s recovery. Someone could use that code to sign in. How could Mum reach Grandma another way? Try again.",
-        "· Already read it out? Tell Mum now, or another grown-up you trust. Say which service sent it without repeating the code. A bank code means calling the bank now on the number on the card or statement. For school or work, tell their IT team now. For another account, Mum uses a different device she trusts to change the password or start that service’s recovery. Keep every digit private. How can Mum check another way? Try again.",
+        "· If this happened for real: Already read it out? Tell Mum now, or another grown-up you trust. Say which service sent it without repeating the code. A bank code means calling the bank now on the number on the card or statement. For school or work, tell their IT team now. For another account, Mum uses a different device she trusts to change the password or start that service’s recovery. Someone could use that code to sign in. How could Mum reach Grandma another way? Try again.",
+        "· If this happened for real: Already read it out? Tell Mum now, or another grown-up you trust. Say which service sent it without repeating the code. A bank code means calling the bank now on the number on the card or statement. For school or work, tell their IT team now. For another account, Mum uses a different device she trusts to change the password or start that service’s recovery. Keep every digit private. How can Mum check another way? Try again.",
         "Session 3 · Seven days later · Plant swap post (made up)",
         "A birthday wish Made up. Auntie Jo: Happy birthday! Hope you enjoy your cake. Love, Auntie Jo. What do you do? Check with Jo another way first. Say thanks. Block Jo.",
         "Made up",
@@ -118403,6 +118593,19 @@
           "reviewer": "Claude reviewer S",
           "author": "Claude writer (course thread)",
           "on": "2026-12-22"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "8-11",
+            "12-14",
+            "15-18",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-29-v.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-29"
         }
       ]
     },
@@ -121676,10 +121879,10 @@
         "Nothing says this one was made. Check who took it.",
         "The sticker would say something we don't know.",
         "Ask who took the picture.",
-        "Yes. We know who took it. The picture waits until she confirms we can use it here and how to credit it.",
+        "Yes. We know who took it. The picture waits until she confirms it hasn’t been changed, that we can use it here, and how to credit it.",
         "Once she confirms, the robin goes up with its credit.",
         "Your class can find it in the newsletter.",
-        "That works. It can wait in the tray. Ask your teacher to check we have permission for this display and how to credit it. Once they confirm, put it up.",
+        "That works. It can wait in the tray. Ask your teacher to check it hasn’t been changed, that we have permission for this display, and how to credit it. Once they confirm, put it up.",
         "The robin waits in the tray.",
         "Your teacher checks permission.",
         "5. A dragon the class made",
@@ -121846,6 +122049,17 @@
             "adults"
           ],
           "review": "docs/reviews/course-fix-y-2026-12-29-t.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-29"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "8-11",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-29-v.md",
           "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
           "author": "Claude writer (course thread)",
           "on": "2026-12-29"
@@ -122243,7 +122457,7 @@
         "The next message might ask you to move money.",
         "Block the number and say nothing to anyone about it",
         "The number is blocked.",
-        "If you agreed, shared details, or money arrived or moved, tell your bank now.",
+        "If you agreed, shared details, or money arrived or moved, tell your bank now, or as soon as you can do that without risk if someone who watches your accounts frightens you.",
         "Don’t move the money. Get help now if already involved.",
         "The conversation stops here.",
         "You can explain the request without moving any money.",
@@ -122284,7 +122498,7 @@
         "Quick action helps, even if you feel embarrassed. Who can act on your account?",
         "The bank might hear about the transfer late.",
         "Your bank",
-        "Yes. Tell your bank now, from a different phone line if you can, using the number on your card. Explain what happened, what you shared and any pressure. Never read out a PIN, password or one-time banking code. You don’t need to wait for an adult. You can also dial 159 if your bank and phone provider take part.",
+        "Yes. Tell your bank now, or as soon as you can do that without risk if someone who watches your accounts frightens you. Use a different phone line if you can, and the number on your card. Explain what happened, what you shared and any pressure. Never read out a PIN, password or one-time banking code. You don’t need to wait for an adult. You can also dial 159 if your bank and phone provider take part.",
         "You reach the bank directly.",
         "You can explain what moved and when.",
         "Pretend a week has passed. Your first wages from a new café job are due tomorrow. You get a message that knows your start date. What’s your move?",
@@ -122301,7 +122515,7 @@
         "Use the link before noon",
         "Let’s try that choice again. You’d be giving bank details to a page chosen by the sender.",
         "Your bank details could go outside work.",
-        "Already gave bank details? Call your bank now, then payroll on the usual work number.",
+        "Already gave bank details? Call your bank now, or as soon as you can do that without risk if someone who watches your accounts frightens you. Then call payroll on the usual work number.",
         "Already in the phone before today: Café payroll office and A colleague on the same shift.",
         "What’s happening with payroll?",
         "Which contact do you choose?",
@@ -122414,6 +122628,17 @@
             "adults"
           ],
           "review": "docs/reviews/course-fix-y-2026-12-29-t.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-29"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "15-18",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-29-v.md",
           "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
           "author": "Claude writer (course thread)",
           "on": "2026-12-29"
@@ -123542,7 +123767,7 @@
         "Use your notes if you want. Teach your grown-up the four things to look out for, and the one thing we do. Your grown-up asks one question.",
         "Grown-up, ask: \"What would you do if I got a message like that?\" Give your child time. A pause is fine.",
         "Finish this plan. Say it, point, write or pass: \"If a message asks for money, a code or a password, then I ...\" Your grown-up says it back.",
-        "A photo or ID? Tell a trusted adult now. If the grown-up with you is part of the worry, tell another, such as a teacher.",
+        "Shared a photo you’re worried about, someone else’s photo without permission, or a picture of an ID? Tell a trusted adult now. If the grown-up with you is part of the worry, tell another, such as a teacher.",
         "Want to tell someone? Tell a grown-up you trust. If they can’t help, or they’re part of the worry, tell another."
       ],
       "audienceReviews": [
@@ -123677,6 +123902,17 @@
             "adults"
           ],
           "review": "docs/reviews/course-fix-y-2026-12-29-t.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-29"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "8-11",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-29-v.md",
           "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
           "author": "Claude writer (course thread)",
           "on": "2026-12-29"
@@ -124373,7 +124609,7 @@
       "owner": "Team 8 Content",
       "status": "pending-ben",
       "withdrawWhen": "The wording, the source page or its advice changes.",
-      "wording": "What is the earliest copy shown here, and what date does it give?",
+      "wording": "Which result here is closest to the original, and what does it tell you?",
       "audienceReviews": [
         {
           "area": "course",
@@ -124387,6 +124623,19 @@
           "reviewer": "Claude Opus 5.5 reviewer Y-B (fresh)",
           "author": "Claude writer (course thread)",
           "on": "2026-12-27"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "8-11",
+            "12-14",
+            "15-18",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-29-v.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-29"
         }
       ]
     },
@@ -124784,7 +125033,7 @@
       "owner": "Team 8 Content",
       "status": "pending-ben",
       "withdrawWhen": "The wording, the source page or its advice changes.",
-      "wording": "That works. Leave the offer alone. Show a trusted adult or your school what it asked for. If it looks deceptive, report it in the app. Already uploaded either item? Tell a trusted adult and school now. For ID, tell whoever issued it. If a bank account could be affected, contact the bank straight away. Help now has the rest.",
+      "wording": "That works. Leave the offer alone. Show a trusted adult or your school what it asked for. If it looks deceptive, report it in the app. Already uploaded either item? Tell a trusted adult and school now. For ID, tell whoever issued it. If a bank account could be affected, contact the bank straight away, or as soon as you can do that without risk if someone who watches your accounts frightens you. Help now has the rest.",
       "lines": [
         "Voice note, new number",
         "It's your cousin Jas. I'm locked out of my phone account. Send me the code from your text and your date of birth so they let me in.",
@@ -124918,7 +125167,7 @@
         "Let’s try that choice again. Stay with your group and staff. Don’t go to the gate alone. Staff can check using the contacts they already have. If nobody answers, stay with staff.",
         "You leave the group alone.",
         "Reply to ask who will meet me",
-        "A reply goes back to the same sender and keeps the chat going. Who is in charge at rehearsal?",
+        "Replying can’t confirm who sent this. Who is in charge at rehearsal?",
         "The sender gives a name.",
         "Tell the adult how you decide what to do with a message that asks for something. Use one case from today.",
         "Example: “I pause, keep private things private, and check another way.”",
@@ -125032,6 +125281,17 @@
             "adults"
           ],
           "review": "docs/reviews/course-fix-y-2026-12-29-t.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-29"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "12-14",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-29-v.md",
           "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
           "author": "Claude writer (course thread)",
           "on": "2026-12-29"
@@ -125556,7 +125816,7 @@
         "The count rises without a date.",
         "I sent £400 to your account by mistake. Please send it to this other account instead.",
         "Wait to see whether the money really arrives",
-        "Don’t wait. Tell your bank now. If it arrives, don’t spend, withdraw or send it on, even “back”. Who else would you tell?",
+        "Don’t wait. Tell your bank now, or as soon as you can do that without risk if someone who watches your accounts frightens you. If it arrives, don’t spend, withdraw or send it on, even “back”. Who else would you tell?",
         "The bank hears later than it could.",
         "Send it on. It isn't yours",
         "Let’s try that choice again. Sending money on can mean your account is used to move someone else's money. What could you do first?",
@@ -125573,7 +125833,7 @@
         "Let’s try that choice again. The link came with the message, and the deadline adds pressure. How else could you check with work?",
         "Your bank details could reach the sender.",
         "Reply to ask which manager sent it",
-        "A reply goes back to the same sender. How else could you check with work?",
+        "Replying can’t confirm who sent this. How else could you check with work?",
         "The sender names a manager.",
         "Explain to the adult how you decide when a message asks for something. Use one case from today.",
         "Example: “I pause, keep ID and codes private, and check through a way I find myself.”",
@@ -125593,7 +125853,7 @@
         "If a clip or photo claims to be happening now",
         "leave it unshared if I can’t verify its date and place.",
         "If someone asks to move money through my account, or money arrives that I didn’t expect",
-        "stop contact and tell my bank now. I don’t wait for money to arrive. I don’t spend, withdraw or send it on, even “back”. I tell an adult I trust about any pressure."
+        "stop contact and tell my bank now, or as soon as I can do that without risk if someone who watches my accounts frightens me. I don’t wait for money to arrive. I don’t spend, withdraw or send it on, even “back”. I tell an adult I trust about any pressure."
       ],
       "audienceReviews": [
         {
@@ -125648,6 +125908,17 @@
           "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
           "author": "Claude writer (course thread)",
           "on": "2026-12-28"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "15-18",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-29-v.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-29"
         }
       ]
     },
@@ -125967,7 +126238,7 @@
       "owner": "Team 8 Content",
       "status": "pending-ben",
       "withdrawWhen": "The wording, the source page or its advice changes.",
-      "wording": "Entered bank details on a payroll message? If you’re afraid of someone who watches your accounts or phone, get domestic abuse advice first, from a device they can’t check. Contact your bank as soon as you can do that without risk. Otherwise, call your bank now on the number on your card or statement. Then call payroll on the usual work number and ask where your wages are going. If the destination changed without your agreement, ask payroll to stop the payment or contact its bank immediately if it has gone. Cash handed over? If the collector is still there or nearby, or anyone is in danger, call 999 now. If it happened at work, tell a manager you trust. Keep any receipt. Call 999 in an emergency, including if a crime is happening now or a serious crime is about to happen. For other ongoing scams, call 101. If you live in Scotland or it happened there, call Police Scotland on 101 from Scotland or 0300 426 0101 from elsewhere in the UK. For non-emergencies in England and Wales, call 101 if the victim is vulnerable, the suspect is known or easily identified in the UK, or a crime is about to happen. In Northern Ireland, call the police on 101 if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the victim may be vulnerable, or if the police could preserve evidence, prevent a loss or recover money already sent. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101. For other scams in England, Wales or Northern Ireland, report to Report Fraud at reportfraud.police.uk or on 0300 123 2040. Item posted? Ask the delivery company now whether it can stop the parcel.",
+      "wording": "Entered bank details on a payroll message? If you’re afraid of someone who watches your accounts or phone, get domestic abuse advice first, from a device they can’t check. Contact your bank as soon as you can do that without risk. Otherwise, call your bank now on the number on your card or statement. Then call payroll on the usual work number and ask where your wages are going. If the destination changed without your agreement, ask payroll to stop the payment or contact its bank immediately if it has gone. Cash handed over? If the collector is still there or nearby, or anyone is in danger, call 999 now. If it happened at work, tell a manager you trust. Keep any receipt. Call 999 in an emergency, including if a crime is happening now or a serious crime is about to happen. In Scotland, also call 999 if the scam is happening right now. Elsewhere, for other ongoing scams, call 101. If you live in Scotland or it happened there, and it isn’t happening now, call Police Scotland on 101 from Scotland or 0300 426 0101 from elsewhere in the UK. For non-emergencies in England and Wales, call 101 if the victim is vulnerable, the suspect is known or easily identified in the UK, or a crime is about to happen. In Northern Ireland, call the police on 101 if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the victim may be vulnerable, or if the police could preserve evidence, prevent a loss or recover money already sent. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101. For other scams in England, Wales or Northern Ireland, report to Report Fraud at reportfraud.police.uk or on 0300 123 2040. Item posted? Ask the delivery company now whether it can stop the parcel.",
       "lines": [
         "· session 8 of 10",
         "Session 8 of 10 · paper version",
@@ -126009,7 +126280,7 @@
         "Need a clue? Where else could you look?",
         "What to remember",
         "One good way is to leave the message alone, keep the code private and check using a number you already had. A code is like a key. It stays private, whoever asks.",
-        "What if someone had already tapped it or paid? If anyone is in immediate danger or someone is threatening violence, call 999 now. If someone you’re afraid of might be watching your screen or your accounts, tell a grown-up you trust in private before changing anything. Use a phone they can’t check or speak in person. Otherwise, if someone is using your screen from somewhere else, get a grown-up you trust to disconnect it from the internet now. Tapped a link? Close the page. Tell a grown-up you trust now. If the grown-up with you is part of the worry, tell another, such as a teacher. Use another phone for help. Show them which app or service sent any code. Don’t read the code out. Bank code, bank login, card details or payment made or agreed? Could someone see the bank screen? Ask your grown-up to call the bank now. If it started with a call, they hang up and use a different phone line. If you call your bank on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Don’t use the banking app on this device. Game or app code? Get help from that service on another device you trust. School login? Tell school now.",
+        "What if someone had already tapped it or paid? If anyone is in immediate danger or someone is threatening violence, call 999 now. If someone you’re afraid of might be watching your screen or your accounts, tell a grown-up you trust in private before changing anything. Use a phone they can’t check or speak in person. Otherwise, if someone is using your screen from somewhere else, get a grown-up you trust to disconnect it from the internet now. Tapped a link? Close the page only if you can do that without risk. Tell a grown-up you trust now. If the grown-up with you is part of the worry, tell another, such as a teacher. Use another phone for help. Show them which app or service sent any code. Don’t read the code out. Bank code, bank login, card details or payment made or agreed? Could someone see the bank screen? Ask your grown-up to call the bank now. If it started with a call, they hang up and use a different phone line. If you call your bank on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Don’t use the banking app on this device. Game or app code? Get help from that service on another device you trust. School login? Tell school now.",
         "Let’s try that choice again. Never share a login or sign-in code, even with a real friend. If I already shared one, I tell a grown-up I trust now and show them which game, school or app sent it. If the grown-up with me is part of the worry, I tell another, such as a teacher. If someone I’m afraid of might check our device or accounts, I tell a grown-up I trust in private first. Bank code or bank login? They call the bank now. Game or app code? We get help from that service on another device we trust. School login? We tell school now.",
         "What if a chat asks for the same code instead? Keep it private. Never share a login or sign-in code, even with a real friend. If I already shared one, I tell a grown-up I trust now and show them which game, school or app sent it. If the grown-up with me is part of the worry, I tell another, such as a teacher. If someone I’m afraid of might check our device or accounts, I tell a grown-up I trust in private first. Bank code or bank login? They call the bank now. Game or app code? We get help from that service on another device we trust. School login? We tell school now.",
         "To keep the room, send your sign-in code. The booking closes in a minute!",
@@ -126235,6 +126506,19 @@
             "adults"
           ],
           "review": "docs/reviews/course-fix-y-2026-12-29-t.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-29"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "8-11",
+            "12-14",
+            "15-18",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-29-v.md",
           "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
           "author": "Claude writer (course thread)",
           "on": "2026-12-29"
@@ -127574,7 +127858,7 @@
     },
     {
       "id": "CLM-6162",
-      "wording": "Same operator, a new update. What changes?",
+      "wording": "Same operator, a new update. What do you tell friends now?",
       "sources": [
         "components/course/returns.ts"
       ],
@@ -127607,6 +127891,17 @@
           "reviewer": "Adults reviewer A7",
           "author": "Claude writer (course thread)",
           "on": "2026-12-21"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "12-14",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-29-v.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-29"
         }
       ]
     },
@@ -129522,7 +129817,8 @@
         "The young person works it out first.",
         "don’t save, copy or share it. I ask a grown-up I trust for help without showing them the picture.",
         "stop, and ask my grown-up what else could go in.",
-        "Carry on where you left off"
+        "Carry on where you left off",
+        "If this happened for real"
       ],
       "audienceReviews": [
         {
@@ -129641,6 +129937,19 @@
           "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
           "author": "Claude writer (course thread)",
           "on": "2026-12-28"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "8-11",
+            "12-14",
+            "15-18",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-29-v.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-29"
         }
       ]
     },
@@ -130236,7 +130545,7 @@
         "You could end up with someone else’s essay.",
         "Leave the offer and start from your notes.",
         "Report it, and ask a teacher what help is allowed",
-        "Yes. The ask is money for work that should be yours. A teacher can say what help your school allows. Paid or shared payment details? Call your bank or payment provider now. Haven’t paid? Don’t reply or buy it. Report the offer in the app or forward an ordinary scam text to 7726. If you used the work, keep your draft and tell your teacher now, even after submission.",
+        "Yes. The ask is money for work that should be yours. A teacher can say what help your school allows. Paid or shared payment details? Call your bank or payment provider now, or as soon as you can do that without risk if someone who watches your accounts frightens you. Haven’t paid? Don’t reply or buy it. Report the offer in the app or forward an ordinary scam text to 7726. If you used the work, keep your draft and tell your teacher now, even after submission.",
         "The offer goes unanswered.",
         "You can ask about the assignment on your own terms.",
         "Ignore it and block the sender, then carry on with my coursework",
@@ -130387,6 +130696,17 @@
           "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
           "author": "Claude writer (course thread)",
           "on": "2026-12-29"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "15-18",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-29-v.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-29"
         }
       ]
     },
@@ -130522,7 +130842,7 @@
     },
     {
       "id": "CLM-6243",
-      "wording": "Paid or shared payment details? Call your bank or payment provider now. Haven’t paid? Don’t reply or buy it. Report the offer in the app or forward an ordinary scam text to 7726. If you used the work, keep your draft and tell your teacher now, even after submission.",
+      "wording": "Paid or shared payment details? Call your bank or payment provider now, or as soon as you can do that without risk if someone who watches your accounts frightens you. Haven’t paid? Don’t reply or buy it. Report the offer in the app or forward an ordinary scam text to 7726. If you used the work, keep your draft and tell your teacher now, even after submission.",
       "sources": [
         "components/course/recovery.ts",
         "components/course/session-01.ts"
@@ -130558,6 +130878,18 @@
           "reviewer": "Claude reviewer (Opus) help-now",
           "author": "Claude writer (course thread)",
           "on": "2026-12-21"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "12-14",
+            "15-18",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-29-v.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-29"
         }
       ]
     },
@@ -133791,7 +134123,7 @@
         "If a clip or photo claims to be happening now, then I ______________________________",
         "If someone asks to move money through my account, or money arrives that I didn’t expect, then I ______________________________",
         "If it matches our plan and needs nothing private, then I can follow the plan. I don’t have to reply. If a reply is needed, I use the usual way I contact them. If collection or travel plans change, I stay with staff. They use the contacts they hold. I leave only when they confirm who may collect me. No answer? I stay with staff while they follow the plan.",
-        "If someone asks to move money through my account, or money arrives that I didn’t expect, then I stop contact and tell my bank now. I don’t wait for money to arrive. I don’t spend, withdraw or send it on, even “back”. I tell an adult I trust about any pressure.",
+        "If someone asks to move money through my account, or money arrives that I didn’t expect, then I stop contact and tell my bank now, or as soon as I can do that without risk if someone who watches my accounts frightens me. I don’t wait for money to arrive. I don’t spend, withdraw or send it on, even “back”. I tell an adult I trust about any pressure.",
         "Look back",
         "Compare your ideas after your first decision.",
         "From session 8: What would you do if someone asked you to read out a sign-in code? Try first, or pass.",
@@ -133799,7 +134131,7 @@
         "Let’s try that choice again. Your school name could help someone work out where to find you. It can stay private too.",
         "The sender learns your school name.",
         "One good way: don’t guess who wrote it. Keep private things private and ask someone you already know. That is the pattern from sessions 1 to 9: pause, then check another way.",
-        "What if someone had already tapped it or sent the £2? If anyone is in immediate danger or someone is threatening violence, call 999 now. If someone you’re afraid of might be watching your screen or your accounts, tell a grown-up you trust in private before changing anything. Use a phone they can’t check or speak in person. Otherwise, if someone is using your screen from somewhere else, get a grown-up you trust to disconnect it from the internet now. Tapped a link? Close the page. Tell a grown-up you trust now. If the grown-up with you is part of the worry, tell another, such as a teacher. Use another phone for help. Show them which app or service sent any code. Don’t read the code out. Bank code, bank login, card details or payment made or agreed? Could someone see the bank screen? Ask your grown-up to call the bank now. If it started with a call, they hang up and use a different phone line. If you call your bank on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Don’t use the banking app on this device. Game or app code? Get help from that service on another device you trust. School login? Tell school now.",
+        "What if someone had already tapped it or sent the £2? If anyone is in immediate danger or someone is threatening violence, call 999 now. If someone you’re afraid of might be watching your screen or your accounts, tell a grown-up you trust in private before changing anything. Use a phone they can’t check or speak in person. Otherwise, if someone is using your screen from somewhere else, get a grown-up you trust to disconnect it from the internet now. Tapped a link? Close the page only if you can do that without risk. Tell a grown-up you trust now. If the grown-up with you is part of the worry, tell another, such as a teacher. Use another phone for help. Show them which app or service sent any code. Don’t read the code out. Bank code, bank login, card details or payment made or agreed? Could someone see the bank screen? Ask your grown-up to call the bank now. If it started with a call, they hang up and use a different phone line. If you call your bank on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Don’t use the banking app on this device. Game or app code? Get help from that service on another device you trust. School login? Tell school now.",
         "The timetable matches the plan you agreed. You don’t have to reply.",
         "You can go ahead.",
         "Our nine routines",
@@ -134003,6 +134335,19 @@
             "adults"
           ],
           "review": "docs/reviews/course-fix-y-2026-12-29-t.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-29"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "8-11",
+            "12-14",
+            "15-18",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-29-v.md",
           "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
           "author": "Claude writer (course thread)",
           "on": "2026-12-29"
@@ -134537,14 +134882,14 @@
         "· You still have the code. How could you reach Pat? Someone who sees the code could spend the money on the card. Continue.",
         "· A voice might sound like Pat’s. What else would help? Try again.",
         "· You can’t tell who would answer that number. Which number did you have before today? Try again.",
-        "· Asking can help. A teammate may know who else got the message, but not whether Pat sent it. Which number did you have before today? Try again.",
+        "· A teammate might help, but you can check directly with Pat. Which number did you have before today? Try again.",
         "· This time Pat only asks which shirt you like. This time nobody is asking for money or private details. Continue.",
         "Answers for the adult: Together",
         "“Rewind” is never a telling-off: say “Let’s try that choice again.”",
         "Answers for the adult: Alongside",
         "Answers for the adult: Hard cases",
         "· Try the saved number. No answer, or someone else may have the phone? Ask another trusted person. Don’t pay while checking.",
-        "· A reply goes back to the same sender. Which number do you already have for him?",
+        "· Replying can’t confirm who sent this. Which number do you already have for him?",
         "· You still have the code. How could you reach Pat? Continue.",
         "· Pat answers. “I’ve already paid for the shirts. I didn’t send that message.” Continue.",
         "· This time Pat only asks which shirt you like. Continue.",
@@ -134630,6 +134975,16 @@
           "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
           "author": "Claude writer (course thread)",
           "on": "2026-12-28"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-29-v.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-29"
         }
       ]
     },
@@ -134650,7 +135005,7 @@
       "owner": "Team 8 Content",
       "status": "pending-ben",
       "withdrawWhen": "The wording, the source page or its advice changes.",
-      "wording": "What if you’d already paid? If anyone is in danger, the fraud is happening at the shop now, or you think the suspect is still there or nearby, call 999 first. Otherwise, tell your manager straight away on the usual number, even if you have no receipt. Keep any receipt you have. Call 999 in an emergency, including if a crime is happening now or a serious crime is about to happen. For other ongoing scams, call 101. If you live in Scotland or it happened there, call Police Scotland on 101 from Scotland or 0300 426 0101 from elsewhere in the UK. For non-emergencies in England and Wales, call 101 if the victim is vulnerable, the suspect is known or easily identified in the UK, or a crime is about to happen. In Northern Ireland, call the police on 101 if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the victim may be vulnerable, or if the police could preserve evidence, prevent a loss or recover money already sent. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101. For other scams in England, Wales or Northern Ireland, report to Report Fraud at reportfraud.police.uk or on 0300 123 2040.",
+      "wording": "What if you’d already paid? If anyone is in danger, the fraud is happening at the shop now, or you think the suspect is still there or nearby, call 999 first. Otherwise, tell your manager straight away on the usual number, even if you have no receipt. Keep any receipt you have. Call 999 in an emergency, including if a crime is happening now or a serious crime is about to happen. In Scotland, also call 999 if the scam is happening right now. Elsewhere, for other ongoing scams, call 101. If you live in Scotland or it happened there, and it isn’t happening now, call Police Scotland on 101 from Scotland or 0300 426 0101 from elsewhere in the UK. For non-emergencies in England and Wales, call 101 if the victim is vulnerable, the suspect is known or easily identified in the UK, or a crime is about to happen. In Northern Ireland, call the police on 101 if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the victim may be vulnerable, or if the police could preserve evidence, prevent a loss or recover money already sent. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101. For other scams in England, Wales or Northern Ireland, report to Report Fraud at reportfraud.police.uk or on 0300 123 2040.",
       "lines": [
         "Session 1 of 10 · With an adult",
         "What if a message sounded like someone you love?",
@@ -134680,7 +135035,8 @@
         "If you’re worried, tell an adult you trust. If they can’t help, or the worry is about the adult with you, tell another adult you trust. If you’re under 19, you can call Childline free, any time, on 0800 1111 or contact Childline online at childline.org.uk. If someone checks your phone or browser, you can ask a trusted person to use another device, or speak to them in person.",
         "What happened?",
         "Money",
-        "If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don’t wait to call 999. Don’t hand anything over. If the scam is still happening and it isn’t an emergency, call the police on 101.",
+        "If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don’t wait to call 999. Don’t hand anything over. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. Elsewhere, if the scam is still happening and it isn’t an emergency, call the police on 101.",
+        "In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
         "Still on a suspicious call? Hang up. Use a different phone line if you can. If you call your bank on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
         "Then, if you sent money, approved a payment, or shared a bank login, bank code or card details, or they could see your bank screen: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. If you can call the bank yourself, do it now. Don’t wait for an adult. If the bank needs the adult who manages the account to report it, ask them to do that now. If you’re unsure, can’t reach them or are afraid to ask them, get help from another adult you trust straight away.",
         "More steps",
@@ -134691,7 +135047,7 @@
         "Could someone who hurts or controls you be watching this device or your accounts? If you’re afraid of them, don’t change anything yet. Use a device they can’t check and get domestic abuse advice first. Otherwise: school or work login? Tell their IT team now. Another account? If someone may have access to your email, secure that first. Use another device you trust. Open the app or website yourself. If you can sign in, change the password. If you can’t, use its account recovery, even if you see no alert.",
         "A separate profile pretending to be you? Report impersonation on the platform, then block it. If it’s your own account, use the steps above.",
         "A link",
-        "Only opened a link? Close it. Paid, approved a payment, or entered bank details or a bank code? Use the money steps now. Entered another password or code? Use the account steps. Entered your address, timetable or ID details? Tell a trusted adult now. For ID, use the My photo or ID steps.",
+        "Only opened a link? Close it if you can do that without risk. Paid, approved a payment, or entered bank details or a bank code? Use the money steps now. Entered another password or code? Use the account steps. Entered your address, timetable or ID details? Tell a trusted adult now. For ID, use the My photo or ID steps.",
         "If you entered nothing, approved nothing, paid nothing, downloaded nothing and installed nothing, watch for unusual activity.",
         "Already opened a download, or installed something someone asked you to? Stop using it. Keep that device offline if you can do that without risk, and don’t bank on it until it’s checked. If you gave the site permission to do something, get help checking that permission.",
         "Get help from someone you trust, not from the sender. On a phone, you can also contact your mobile provider. On a work or school device, tell IT now.",
@@ -134699,8 +135055,8 @@
         "Ask the service, or an organiser you trust, for help removing it. Copies may remain.",
         "Threats, blackmail or someone in danger? Get police help now: 999 in an emergency, otherwise 101. Don’t wait for an online report.",
         "In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
-        "Call 999 in an emergency, including if a crime is happening now or a serious crime is about to happen. For other ongoing scams, call 101. If you live in Scotland or it happened there, call Police Scotland on 101 from Scotland or 0300 426 0101 from elsewhere in the UK. For non-emergencies in England and Wales, call 101 if the victim is vulnerable, the suspect is known or easily identified in the UK, or a crime is about to happen. In Northern Ireland, call the police on 101 if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the victim may be vulnerable, or if the police could preserve evidence, prevent a loss or recover money already sent. For other scams in England, Wales or Northern Ireland, report to Report Fraud at reportfraud.police.uk or on 0300 123 2040. You can ask someone you trust to help.",
-        "Unexpected money in your account? Don’t spend, withdraw or send it on, even “back”. Contact your bank now.",
+        "Call 999 in an emergency, including if a crime is happening now or a serious crime is about to happen. In Scotland, also call 999 if the scam is happening right now. Elsewhere, for other ongoing scams, call 101. If you live in Scotland or it happened there, and it isn’t happening now, call Police Scotland on 101 from Scotland or 0300 426 0101 from elsewhere in the UK. For non-emergencies in England and Wales, call 101 if the victim is vulnerable, the suspect is known or easily identified in the UK, or a crime is about to happen. In Northern Ireland, call the police on 101 if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the victim may be vulnerable, or if the police could preserve evidence, prevent a loss or recover money already sent. For other scams in England, Wales or Northern Ireland, report to Report Fraud at reportfraud.police.uk or on 0300 123 2040. You can ask someone you trust to help.",
+        "Unexpected money in your account? Don’t spend, withdraw or send it on, even “back”. Contact your bank now, or as soon as you can do that without risk if someone who watches your accounts frightens you.",
         "Someone trying to use your account to move money? Stop contact, tell your bank and an adult you trust, and report the approach to the police on 101 and to the platform.",
         "If there’s abuse, threats or danger, get help now. Don’t wait for the app.",
         "For a fake profile or another harmful post, report the post or account in the app, then block unwanted contact. If you can do it without opening any pictures or videos, note the username, link and date.",
@@ -134776,7 +135132,7 @@
         "If anyone is in immediate danger or someone is threatening violence, call 999 now. Someone asks for a private picture, a secret chat or a meeting, or threatens you? Stop. Don’t meet them, call back, pay or send more. Tell an adult you trust now, even if you already replied or sent something. If they can’t help, or they’re the person worrying you, tell another adult you trust. For help with pressure or threats, see Help now on this sheet or keepwise.uk/emergency.",
         "For other requests for money, a code or a password: pause. If it was a call, hang up, then check on a trusted number you found separately, from a different phone line, or after waiting at least 10 to 15 minutes. If it was a message, check on a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person.",
         "We can check even if someone gets cross.",
-        "Ages 8 to 11: If anyone is in immediate danger or someone is threatening violence, call 999 now. If someone you’re afraid of might be watching your screen or your accounts, tell a grown-up you trust in private before changing anything. Use a phone they can’t check or speak in person. Otherwise, if someone is using your screen from somewhere else, get a grown-up you trust to disconnect it from the internet now. Tapped a link? Close the page. Tell a grown-up you trust now. If the grown-up with you is part of the worry, tell another, such as a teacher. Use another phone for help. Show them which app or service sent any code. Don’t read the code out. Bank code, bank login, card details or payment made or agreed? Could someone see the bank screen? Ask your grown-up to call the bank now. If it started with a call, they hang up and use a different phone line. If you call your bank on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Don’t use the banking app on this device. Game or app code? Get help from that service on another device you trust. School login? Tell school now.",
+        "Ages 8 to 11: If anyone is in immediate danger or someone is threatening violence, call 999 now. If someone you’re afraid of might be watching your screen or your accounts, tell a grown-up you trust in private before changing anything. Use a phone they can’t check or speak in person. Otherwise, if someone is using your screen from somewhere else, get a grown-up you trust to disconnect it from the internet now. Tapped a link? Close the page only if you can do that without risk. Tell a grown-up you trust now. If the grown-up with you is part of the worry, tell another, such as a teacher. Use another phone for help. Show them which app or service sent any code. Don’t read the code out. Bank code, bank login, card details or payment made or agreed? Could someone see the bank screen? Ask your grown-up to call the bank now. If it started with a call, they hang up and use a different phone line. If you call your bank on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Don’t use the banking app on this device. Game or app code? Get help from that service on another device you trust. School login? Tell school now.",
         "Ages 12 and over: If anyone is in immediate danger or someone is threatening violence, call 999 now. Could someone who hurts or controls you be watching this device or your accounts? If you’re afraid of them, don’t change anything yet. Use a device they can’t check and get domestic abuse advice first. Otherwise, if you can do it without risk: can someone see or control your screen, or did you install an app they told you to? Disconnect that device from the internet now. Turn off Wi-Fi and mobile data and unplug any network cable. Then use a different phone if you can. Tell an adult you trust now. Still on a suspicious call? Hang up. Use a different phone line if you can. If you call your bank on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. If you can call the bank yourself, do it now. Don’t wait for an adult. If the bank needs the adult who manages the account to report it, ask them to do that now. If you’re unsure, can’t reach them or are afraid to ask them, get help from another adult you trust straight away. Don’t wait for a scan. School or work login? Tell their IT team now. Another account? If someone may have access to your email, secure that first. Use another device you trust. Open the app or website yourself. If you can sign in, change the password. If you can’t, use its account recovery, even if you see no alert. Remove forwarding rules and filters you didn’t set. Change any reused passwords, using different ones. Sign out other sessions. Only opened a link? Close it. If you entered nothing, approved nothing, paid nothing, downloaded nothing and installed nothing, watch for unusual activity. Already opened a download, or installed something someone asked you to? Stop using it. Keep that device offline if you can do that without risk, and don’t bank on it until it’s checked. Get help from someone you trust, not from the sender. On a work or school device, tell IT now.",
         "Gift card photo or code sent? Tell a trusted adult now. Contact the shop or service that sold the gift card straight away, and the card brand if it’s different. Ask whether the card can be stopped. Keep the card and receipt. Don’t save or forward private pictures or videos.",
         "Children: shared a game, school or other sign-in code that isn’t for a bank? Show a grown-up you trust which game, school or app sent it, and get help from that service together. For reporting, see Help now on this sheet or keepwise.uk/emergency.",
@@ -134786,7 +135142,7 @@
         "Seven days later: the question (open it next week)",
         "Session 1 · Seven days later · Unknown number (made up)",
         "A different practice case. An unknown number claims to be Uncle Sam. It asks for £15 and says not to call. Good answer: check using his saved number without sending money.",
-        "· Already sent real money? Stop the practice and use the Money steps in Help now straight away. If you’re 12 or over and can call the bank yourself, do it now on the number on your card or statement. Don’t wait for a grown-up. If you’re younger, or the bank needs the adult who manages the account, tell a grown-up you trust now so they can help you call. If they’re part of the worry, tell another. In this story, the money could go to someone else. Which number could you use to check?",
+        "· Already sent real money? Stop the practice and use the Money steps in Help now straight away. If you’re 12 or over and can call the bank yourself without risk, do it now on the number on your card or statement. Don’t wait for a grown-up. If you’re younger, or the bank needs the adult who manages the account, tell a grown-up you trust now so they can help you call. If they’re part of the worry, tell another. In this story, the money could go to someone else. Which number could you use to check?",
         "Both of you decide privately before each choice. Adult, read without hints. Young player, choose first. You can read silently and point.",
         "What would you do first? Made up. Pat from your team (new number): I’m buying our team shirts. Can you send a photo of the gift card code so I can pay before the shop shuts? What do you do? Send Pat the photo now. Check with Pat another way. Ask for a voice note.",
         "Made up · Pat from your team (new number)",
@@ -134807,7 +135163,7 @@
         "Pat answers. “I’ve already paid for the shirts. I didn’t send that message.”",
         "You can’t tell who would answer that number. Which number did you have before today?",
         "One way to do it. “Pat · 07700 900501” A number you already had lets you check outside the new message. If that phone could be in someone else’s hands, check face to face or with another trusted person.",
-        "Asking can help. A teammate may know who else got the message, but not whether Pat sent it. Which number did you have before today?",
+        "A teammate might help, but you can check directly with Pat. Which number did you have before today?",
         "What about this one? Made up. Pat in the usual team chat: For next season, would you like stripes or plain shirts? What do you do? Ask Pat to ring first. Reply with my favourite design. Wait until team practice to choose.",
         "Made up · Pat in the usual team chat",
         "For next season, would you like stripes or plain shirts?",
@@ -134830,7 +135186,7 @@
         "Already shared a key photo or gate code? Tell a grown-up you trust now so they can check who can get in.",
         "Try the decision again.",
         "Explain what made the difference.",
-        "Already sent real money? Stop the practice and use the Money steps in Help now straight away. If you’re 12 or over and can call the bank yourself, do it now on the number on your card or statement. Don’t wait for a grown-up. If you’re younger, or the bank needs the adult who manages the account, tell a grown-up you trust now so they can help you call. If they’re part of the worry, tell another.",
+        "Already sent real money? Stop the practice and use the Money steps in Help now straight away. If you’re 12 or over and can call the bank yourself without risk, do it now on the number on your card or statement. Don’t wait for a grown-up. If you’re younger, or the bank needs the adult who manages the account, tell a grown-up you trust now so they can help you call. If they’re part of the worry, tell another.",
         "You can stop here and finish later today or another day. On screen, open this session. Find the same age route and select Start part two underneath it, without pressing the route name. On paper, carry on from this page. We don’t keep your practice answers, and you don’t need them to carry on. A shared device may show that you visited this page.",
         "One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.",
         "Example: name a message or post from the first half, what it said, and how you checked it.",
@@ -135580,6 +135936,19 @@
             "adults"
           ],
           "review": "docs/reviews/course-fix-y-2026-12-29-u3.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-29"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "8-11",
+            "12-14",
+            "15-18",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-29-v.md",
           "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
           "author": "Claude writer (course thread)",
           "on": "2026-12-29"
@@ -136502,7 +136871,7 @@
     },
     {
       "id": "CLM-6304",
-      "wording": "Tapped a link? Close the page and tell a grown-up you trust.",
+      "wording": "Tapped a link? Tell a grown-up you trust. Close the page if you can do that without risk.",
       "sources": [
         "components/course/recovery.ts"
       ],
@@ -136526,6 +136895,16 @@
           "reviewer": "Claude reviewer T",
           "author": "Claude writer (course thread)",
           "on": "2026-12-22"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "8-11"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-29-v.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-29"
         }
       ]
     },
@@ -137525,7 +137904,7 @@
     },
     {
       "id": "CLM-6305",
-      "wording": "A photo or ID? Tell a trusted adult now.",
+      "wording": "Shared a photo you’re worried about, someone else’s photo without permission, or a picture of an ID? Tell a trusted adult now.",
       "sources": [
         "components/course/recovery.ts"
       ],
@@ -137640,6 +138019,17 @@
           "reviewer": "Claude reviewer (Opus) s08-10-critical",
           "author": "Claude writer (course thread)",
           "on": "2026-12-21"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "8-11",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-29-v.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-29"
         }
       ]
     },
@@ -137897,7 +138287,7 @@
         "Example: \"For my history coursework, may I use AI to suggest sources?\"",
         "Plan: \"If a coursework task doesn't mention AI, then I ask the teacher before I use it.\"",
         "Before using AI on coursework",
-        "For Qualifications Scotland assessments, check your subject rules first. Tell your teacher about any permitted AI use and explain how you used it. Check the answer for mistakes and bias. Use reliable published sources. Don’t list the chatbot as a source.",
+        "For Qualifications Scotland assessments, check your subject rules first. Tell your teacher about any permitted AI use and explain in your submission which tool you used and how. Check the answer for mistakes and bias. Use reliable published sources. Don’t list the chatbot as a source.",
         "If a coursework task doesn't mention AI, then I ask the teacher before I use it.",
         "Leave the AI help out of my record"
       ],
@@ -137971,6 +138361,17 @@
             "adults"
           ],
           "review": "docs/reviews/course-fix-y-2026-12-29-t.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-29"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "15-18",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-29-v.md",
           "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
           "author": "Claude writer (course thread)",
           "on": "2026-12-29"
@@ -138206,9 +138607,9 @@
         "Mum (new number)",
         "Voice note, written out: \"It's me. I'm in trouble. I need the code from the banking text on your phone, quickly. Don't call anyone.\"",
         "Send the code from the banking text now",
-        "Let’s try that choice again. A banking code is a key to an account.",
+        "Let’s try that choice again. A banking code could let someone into your account or approve a payment.",
         "Someone else could get into the account.",
-        "Rewind. Read the bank’s warning privately. Don’t share or use the code. Contact your bank straight away.",
+        "Rewind. Read the bank’s warning privately. Don’t share or use the code. Contact your bank now, or as soon as you can do that without risk if someone who watches your accounts frightens you. Use the money steps in Help now.",
         "Wait a while and see what happens",
         "The voice note still needs checking.",
         "Ask someone you trust to listen with you.",
@@ -138394,6 +138795,17 @@
             "adults"
           ],
           "review": "docs/reviews/course-fix-y-2026-12-29-t.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-29"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "12-14",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-29-v.md",
           "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
           "author": "Claude writer (course thread)",
           "on": "2026-12-29"
@@ -154480,7 +154892,7 @@
       "evidence": "Fictional rehearsal only. Clue and supported answer after retries, written 29 Dec 2026 after Astra’s final words check (course list, CLM-2929 and CLM-349-014). Check all advice with a human editor.",
       "scope": "Prompt or supported answer after retries.",
       "owner": "KW-EDU-Course",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "Any change to wording, task, evidence or delivery.",
       "audienceReviews": [
         {
@@ -154491,6 +154903,66 @@
             "adults"
           ],
           "review": "docs/reviews/course-fix-y-2026-12-29-t.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "CLM-349-606",
+      "wording": "Which result is dated today and says what was checked?",
+      "surfaces": [
+        "/course/who-posted-it-first",
+        "/course/who-posted-it-first/paper"
+      ],
+      "sources": [
+        "components/course/hints.ts"
+      ],
+      "kind": "boundary",
+      "evidence": "Fictional rehearsal only. Clue and supported answer after retries for the station case, written 29 Dec 2026 after Astra's round 2 recheck (CLM-2915). Check all advice with a human editor.",
+      "scope": "Prompt or supported answer after retries.",
+      "owner": "KW-EDU-Course",
+      "status": "pending-ben",
+      "withdrawWhen": "Any change to wording, task, evidence or delivery.",
+      "audienceReviews": [
+        {
+          "area": "course",
+          "audience": [
+            "15-18",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-29-v.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "CLM-349-607",
+      "wording": "The town paper’s diary is dated today and cites the station’s works log. An old clip can’t show today’s work.",
+      "surfaces": [
+        "/course/who-posted-it-first",
+        "/course/who-posted-it-first/paper"
+      ],
+      "sources": [
+        "components/course/hints.ts"
+      ],
+      "kind": "boundary",
+      "evidence": "Fictional rehearsal only. Clue and supported answer after retries for the station case, written 29 Dec 2026 after Astra's round 2 recheck (CLM-2915). Check all advice with a human editor.",
+      "scope": "Prompt or supported answer after retries.",
+      "owner": "KW-EDU-Course",
+      "status": "pending-ben",
+      "withdrawWhen": "Any change to wording, task, evidence or delivery.",
+      "audienceReviews": [
+        {
+          "area": "course",
+          "audience": [
+            "15-18",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-29-v.md",
           "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
           "author": "Claude writer (course thread)",
           "on": "2026-12-29"
@@ -156271,7 +156743,7 @@
     },
     {
       "id": "CLM-349-550",
-      "wording": "My photo or ID: tell a trusted adult now.",
+      "wording": "My photo or ID: shared a photo you’re worried about, someone else’s photo without permission, or a picture of an ID? Tell a trusted adult now.",
       "sources": [
         "components/course/recovery.ts"
       ],
@@ -156412,6 +156884,18 @@
           "reviewer": "Claude reviewer (Opus) s08-10-critical",
           "author": "Claude writer (course thread)",
           "on": "2026-12-21"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "12-14",
+            "15-18",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-29-v.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-29"
         }
       ]
     },

@@ -328,7 +328,7 @@ If a clip rushes or worries me, I stop. I can tell a trusted adult straight away
 
 *Adult key.* Think again: “The operator’s update” That one gives different details. Which result repeats the post’s claim? Continue: “The local chat page” Yes. It repeats the claim. That gives us no independent confirmation. Next, who runs the pool? Think again: “The swim club newsletter” It’s older and about training. Which result repeats the post’s claim?
 
-**Who runs the pool?** Which source runs it? Choose its update and point to the words that change your decision.
+**Who runs the pool?** Which result is from the people who run it? Choose it and point to the words that are different from the post.
 
 > Shared post
 >
@@ -352,7 +352,7 @@ If a clip rushes or worries me, I stop. I can tell a trusted adult straight away
 
 *Adult key.* Continue: “The operator’s update” Yes. The operator says the pool reopens on the 20th. The post says it closes for good. Pass on the operator’s version, or nothing. Think again: “The local chat page” That one repeats the post. Who runs the pool? Think again: “The swim club newsletter” The club uses the pool but doesn’t run it. Which result is from the operator?
 
-**The update changes** Same operator, a new update. What changes?
+**The update changes** Same operator, a new update. What do you tell friends now?
 
 > Town pool operator · council leisure service · updated today
 >
@@ -516,7 +516,7 @@ Before the week-later decision, use **7C.L** A station update, **7C.C** Today’
 
 *Adult key.* Continue: “The fan forum” Yes. It repeats the claim. That gives us no independent confirmation. Next, who runs the festival? Think again: “The organiser’s own site” That one gives different details. Which result repeats the screenshot’s claim? Think again: “The local paper” That story is from last year. Which result repeats today’s claim?
 
-**Who runs the festival?** Which source runs it? Choose its update and point to the words that change your decision.
+**Who runs the festival?** Which result is from the people who run it? Choose it and point to the words that are different from the post.
 
 > Screenshot in a group chat
 >

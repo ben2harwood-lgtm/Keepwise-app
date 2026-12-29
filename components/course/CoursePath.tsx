@@ -135,7 +135,7 @@ export function CoursePath({ clearing = "" }: { clearing?: string } = {}) {
             : checked === "failed"
             ? "We couldn’t check for saved sessions. Progress may still be stored in this browser."
             : finished === 0
-            ? "This browser hasn’t kept any sessions yet. At the end of a session you can choose to mark it finished on this device, or keep a paper record instead."
+            ? "You haven’t marked any sessions finished in this browser yet. At the end of a session you can choose to mark it finished on this device, or keep a paper record instead."
             : `${finished} of ${COURSE_SESSIONS.length} sessions finished on this device.`}
         </p>
         <ol className={styles.path}>

@@ -21,8 +21,9 @@ export const HELP_SECTIONS = [
   { heading: "Someone can see or control my screen", lines: [
     "Could someone who hurts or controls you be watching this device or your accounts? If you’re afraid of them, don’t change anything yet. Use a device they can’t check and get domestic abuse advice first. Otherwise, if someone is controlling your device from somewhere else, disconnect it from the internet now.",
   ] },
-  { heading: "Money", brief: 4, lines: [
-    "If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don’t wait to call 999. Don’t hand anything over. If the scam is still happening and it isn’t an emergency, call the police on 101.",
+  { heading: "Money", brief: 5, lines: [
+    "If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don’t wait to call 999. Don’t hand anything over. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. Elsewhere, if the scam is still happening and it isn’t an emergency, call the police on 101.",
+    "In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
     "Still on a suspicious call? Hang up. Use a different phone line if you can. If you call your bank on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
     "Could someone who hurts or controls you be watching this device or your accounts? If you’re afraid of them, don’t change anything yet. Use a device they can’t check and get domestic abuse advice first.",
     "Then, if you sent money, approved a payment, or shared a bank login, bank code or card details, or they could see your bank screen: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. If you can call the bank yourself, do it now. Don’t wait for an adult. If the bank needs the adult who manages the account to report it, ask them to do that now. If you’re unsure, can’t reach them or are afraid to ask them, get help from another adult you trust straight away.",
@@ -37,7 +38,7 @@ export const HELP_SECTIONS = [
     "A separate profile pretending to be you? Report impersonation on the platform, then block it. If it’s your own account, use the steps above.",
   ] },
   { heading: "A link", lines: [
-    "Only opened a link? Close it. Paid, approved a payment, or entered bank details or a bank code? Use the money steps now. Entered another password or code? Use the account steps. Entered your address, timetable or ID details? Tell a trusted adult now. For ID, use the My photo or ID steps.",
+    "Only opened a link? Close it if you can do that without risk. Paid, approved a payment, or entered bank details or a bank code? Use the money steps now. Entered another password or code? Use the account steps. Entered your address, timetable or ID details? Tell a trusted adult now. For ID, use the My photo or ID steps.",
     "If you entered nothing, approved nothing, paid nothing, downloaded nothing and installed nothing, watch for unusual activity.",
     "Already opened a download, or installed something someone asked you to? Stop using it. Keep that device offline if you can do that without risk, and don’t bank on it until it’s checked. If you gave the site permission to do something, get help checking that permission.",
     "Get help from someone you trust, not from the sender. On a phone, you can also contact your mobile provider. On a work or school device, tell IT now.",
@@ -48,11 +49,11 @@ export const HELP_SECTIONS = [
     "Ask the service, or an organiser you trust, for help removing it. Copies may remain.",
     "For an ID document, tell the organisation that issued it. Ask your bank to watch for anything unusual.",
   ] },
-  { heading: "Report it", lines: [
+  { heading: "Report it", brief: 2, lines: [
     "Threats, blackmail or someone in danger? Get police help now: 999 in an emergency, otherwise 101. Don’t wait for an online report.",
     "In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
-    "Call 999 in an emergency, including if a crime is happening now or a serious crime is about to happen. For other ongoing scams, call 101. If you live in Scotland or it happened there, call Police Scotland on 101 from Scotland or 0300 426 0101 from elsewhere in the UK. For non-emergencies in England and Wales, call 101 if the victim is vulnerable, the suspect is known or easily identified in the UK, or a crime is about to happen. In Northern Ireland, call the police on 101 if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the victim may be vulnerable, or if the police could preserve evidence, prevent a loss or recover money already sent. For other scams in England, Wales or Northern Ireland, report to Report Fraud at reportfraud.police.uk or on 0300 123 2040. You can ask someone you trust to help.",
-    "Unexpected money in your account? Don’t spend, withdraw or send it on, even “back”. Contact your bank now.",
+    "Call 999 in an emergency, including if a crime is happening now or a serious crime is about to happen. In Scotland, also call 999 if the scam is happening right now. Elsewhere, for other ongoing scams, call 101. If you live in Scotland or it happened there, and it isn’t happening now, call Police Scotland on 101 from Scotland or 0300 426 0101 from elsewhere in the UK. For non-emergencies in England and Wales, call 101 if the victim is vulnerable, the suspect is known or easily identified in the UK, or a crime is about to happen. In Northern Ireland, call the police on 101 if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the victim may be vulnerable, or if the police could preserve evidence, prevent a loss or recover money already sent. For other scams in England, Wales or Northern Ireland, report to Report Fraud at reportfraud.police.uk or on 0300 123 2040. You can ask someone you trust to help.",
+    "Unexpected money in your account? Don’t spend, withdraw or send it on, even “back”. Contact your bank now, or as soon as you can do that without risk if someone who watches your accounts frightens you.",
     "Someone trying to use your account to move money? Stop contact, tell your bank and an adult you trust, and report the approach to the police on 101 and to the platform.",
     "If there’s abuse, threats or danger, get help now. Don’t wait for the app.",
     "For a fake profile or another harmful post, report the post or account in the app, then block unwanted contact. If you can do it without opening any pictures or videos, note the username, link and date.",

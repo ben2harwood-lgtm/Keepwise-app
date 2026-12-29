@@ -148,9 +148,9 @@ export const ROUTES: readonly Route[] = [
         options: [
           hmm(STICKER, "Nothing says this one was made. Check who took it.",
             ["The sticker would say something we don't know.", "Ask who took the picture."]),
-          ok(WALL, "Yes. We know who took it. The picture waits until she confirms we can use it here and how to credit it.",
+          ok(WALL, "Yes. We know who took it. The picture waits until she confirms it hasn’t been changed, that we can use it here, and how to credit it.",
             ["Once she confirms, the robin goes up with its credit.", "Your class can find it in the newsletter."]),
-          fine(TRAY, "That works. It can wait in the tray. Ask your teacher to check we have permission for this display and how to credit it. Once they confirm, put it up.",
+          fine(TRAY, "That works. It can wait in the tray. Ask your teacher to check it hasn’t been changed, that we have permission for this display, and how to credit it. Once they confirm, put it up.",
             ["The robin waits in the tray.", "Your teacher checks permission."]),
         ],
       },

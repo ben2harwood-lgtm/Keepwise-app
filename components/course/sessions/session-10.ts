@@ -89,7 +89,7 @@ const HARD_PLAN: Step = {
     { when: "If a site wants ID I can't see a need for", example: "pause, look up the company, and ask an adult." },
     { when: "If a shared answer key would stand in for my own work", example: "leave it unread and ask my teacher what's allowed." },
     { when: "If a clip or photo claims to be happening now", example: "leave it unshared if I can’t verify its date and place." },
-    { when: "If someone asks to move money through my account, or money arrives that I didn’t expect", example: "stop contact and tell my bank now. I don’t wait for money to arrive. I don’t spend, withdraw or send it on, even “back”. I tell an adult I trust about any pressure." },
+    { when: "If someone asks to move money through my account, or money arrives that I didn’t expect", example: "stop contact and tell my bank now, or as soon as I can do that without risk if someone who watches my accounts frightens me. I don’t wait for money to arrive. I don’t spend, withdraw or send it on, even “back”. I tell an adult I trust about any pressure." },
   ],
 };
 
@@ -412,7 +412,7 @@ export const ROUTES: readonly Route[] = [
           ok("Don't upload. Ask an adult first", "Your timetable and ID show who and where you are. Check with school through a contact you find yourself, and ask if there’s another way to prove it.", ["The ID stays private.", "Explain what made the difference."]),
           no("Upload the timetable but hide the ID", "A timetable shows where you are each day. Why would the app need it?", ["Someone learns your schedule.", "Pause and try another way."]),
           no("Upload both. It's only a discount", "An ID and a timetable together tell a stranger a lot about you. What could you ask first?", ["The app receives both records.", "Pause and try another way."]),
-          fine("Skip the discount", "That works. Leave the offer alone. Show a trusted adult or your school what it asked for. If it looks deceptive, report it in the app. Already uploaded either item? Tell a trusted adult and school now. For ID, tell whoever issued it. If a bank account could be affected, contact the bank straight away. Help now has the rest.", ["The ID and timetable stay private.", "You can tell a trusted adult what it asked for."]),
+          fine("Skip the discount", "That works. Leave the offer alone. Show a trusted adult or your school what it asked for. If it looks deceptive, report it in the app. Already uploaded either item? Tell a trusted adult and school now. For ID, tell whoever issued it. If a bank account could be affected, contact the bank straight away, or as soon as you can do that without risk if someone who watches your accounts frightens you. Help now has the rest.", ["The ID and timetable stay private.", "You can tell a trusted adult what it asked for."]),
         ],
         followUp: "What if you’d already uploaded the photo, timetable or ID? Tell a trusted adult and school now. Ask for help removing it and checking who could see it.",
       },
@@ -460,7 +460,7 @@ export const ROUTES: readonly Route[] = [
         options: [
           ok("Stay with the group and tell staff", "Stay with staff and your group. Only leave when staff confirm the change. If nobody answers, stay with staff. If you feel uncomfortable, tell another adult.", ["Staff can check the plan.", "Explain what made the difference."]),
           no("Go to the back gate, since rehearsal’s over", "Stay with your group and staff. Don’t go to the gate alone. Staff can check using the contacts they already have. If nobody answers, stay with staff.", ["You leave the group alone.", "Pause and try another way."]),
-          hmm("Reply to ask who will meet me", "A reply goes back to the same sender and keeps the chat going. Who is in charge at rehearsal?", ["The sender gives a name.", "Try the decision again."]),
+          hmm("Reply to ask who will meet me", "Replying can’t confirm who sent this. Who is in charge at rehearsal?", ["The sender gives a name.", "Try the decision again."]),
         ],
       },
       { kind: "say", title: "Teach it back", prompt: "Tell the adult how you decide what to do with a message that asks for something. Use one case from today.", example: ["Example: “I pause, keep private things private, and check another way.”", "Adult: ask once, “What would change if it was a message from someone you know?”"] },
@@ -600,7 +600,7 @@ export const ROUTES: readonly Route[] = [
         title: "Case 9",
         message: { from: "Unknown number", text: "I sent £400 to your account by mistake. Please send it to this other account instead." },
         options: [
-          hmm("Wait to see whether the money really arrives", "Don’t wait. Tell your bank now. If it arrives, don’t spend, withdraw or send it on, even “back”. Who else would you tell?", ["The bank hears later than it could.", "Try the decision again."]),
+          hmm("Wait to see whether the money really arrives", "Don’t wait. Tell your bank now, or as soon as you can do that without risk if someone who watches your accounts frightens you. If it arrives, don’t spend, withdraw or send it on, even “back”. Who else would you tell?", ["The bank hears later than it could.", "Try the decision again."]),
           no("Send it on. It isn't yours", "Sending money on can mean your account is used to move someone else's money. What could you do first?", ["The funds could reach a stranger.", "Pause and try another way."], MULE_SENT),
           ok("Don't send it. Tell my bank and an adult", "You kept the money still and told people who can check. Let the bank investigate, and don’t agree to move money for anyone. Good to know: if your bank and phone provider take part, you can dial 159 to reach your own bank. Otherwise, use the number on your card or statement.", ["Your bank can investigate.", "Explain what made the difference."]),
         ],
@@ -614,7 +614,7 @@ export const ROUTES: readonly Route[] = [
         options: [
           ok("Leave it; ask payroll the usual way", "Leave the link alone. Call payroll on the usual work number and report the message. Ask them to check where your wages are going. If the destination changed without your agreement, ask payroll to stop the payment or contact its bank immediately if it has gone. If you gave bank details or money is missing, tell your bank now too, or as soon as you can do that without risk if someone who watches your accounts frightens you.", ["Your bank details stay private.", "Explain what made the difference."]),
           no("Enter the details so my wages aren’t late", "The link came with the message, and the deadline adds pressure. How else could you check with work?", ["Your bank details could reach the sender.", "If this happened for real, call your bank now, or as soon as you can do that without risk if someone who watches your accounts frightens you. Then contact payroll on the usual work number."], PAYROLL_REPAIR),
-          hmm("Reply to ask which manager sent it", "A reply goes back to the same sender. How else could you check with work?", ["The sender names a manager.", "Try the decision again."]),
+          hmm("Reply to ask which manager sent it", "Replying can’t confirm who sent this. How else could you check with work?", ["The sender names a manager.", "Try the decision again."]),
         ],
       },
       { kind: "say", title: "Teach it back", prompt: "Explain to the adult how you decide when a message asks for something. Use one case from today.", example: ["Example: “I pause, keep ID and codes private, and check through a way I find myself.”", "Adult: ask once, “When would you not check at all?”"] },

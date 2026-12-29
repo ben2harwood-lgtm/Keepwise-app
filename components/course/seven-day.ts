@@ -18,7 +18,7 @@ export const SEVEN_DAY_CASES: Record<number, { card: Card; key: string }> = {
       options: [
         retry("Send £15 because it’s only a ticket", "In this story, the money could go to someone else. Which number could you use to check?", MONEY_YOUNG),
         ok("Check on Uncle Sam’s saved number", "Try the saved number. No answer, or someone else may have the phone? Ask another trusted person. Don’t pay while checking."),
-        hmm("Reply to ask which station he’s at", "A reply goes back to the same sender. Which number do you already have for him?"),
+        hmm("Reply to ask which station he’s at", "Replying can’t confirm who sent this. Which number do you already have for him?"),
       ] },
     key: "A different practice case. An unknown number claims to be Uncle Sam. It asks for £15 and says not to call. Good answer: check using his saved number without sending money.",
   },
