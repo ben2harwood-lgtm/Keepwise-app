@@ -166777,7 +166777,7 @@
         "For 16 and 17, message requests are set to \"Don't receive\" by default; confirm it."
       ],
       "kind": "boundary",
-      "evidence": "Added 28 Dec 2026: corrected from \"off by default for under-16s\". TikTok Support says direct messaging is for account holders aged 16 and older, and under-18s default to \"Don't receive\" for message requests (https://support.tiktok.com/en/using-tiktok/messaging-and-notifications/direct-message-settings, stored copy). Matches the free guide's \"Direct messages are available from 16.\"",
+      "evidence": "Added 28 Dec 2026: corrected from \"off by default for under-16s\". TikTok Support says direct messaging is for account holders aged 16 and older, and under-18s default to \"Don't receive\" for message requests (https://support.tiktok.com/en/using-tiktok/messaging-and-notifications/direct-message-settings, stored copy). Matches the free guide's \"Direct messages are available from 16.\" Quoted 29 Dec 2026 from TikTok Support, \"Direct message settings\", https://support.tiktok.com/en/using-tiktok/messaging-and-notifications/direct-message-settings (read 29 December 2026 through a stored copy; the page carries no date): \"Registered account holders aged 16 and older.\" (who can use direct messages); \"You must be at least 16 years old to receive message requests.\"; \"If you're under 18 years old, your message request is set to Don't receive by default.\"",
       "scope": "TikTok UK settings as at 28 December 2026.",
       "owner": "Content: members' app guides (PR 429 split)",
       "status": "pending-ben",
