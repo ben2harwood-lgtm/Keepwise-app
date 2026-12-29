@@ -13,14 +13,22 @@ export const WORDS = {
   distress: "Worried about your child? Call 999 now if there may have been an overdose or serious self-injury, or if you can’t keep them from harm. If none of those applies, stay with them and get urgent advice today. Open “Someone needs human help” above.",
   // Before anything that disconnects a device, locks a phone or calls the bank: the shared line.
   abuse: "Could someone who hurts or controls you be watching this device or your accounts? If you’re afraid of them, don’t change anything yet. Use a device they can’t check and get domestic abuse advice first.",
-  // A scam: the same steps as the scam card on /emergency.
-  hangUp: "Hang up now. Stop replying and don’t send more money. Can someone see or control your screen, or did you install an app they told you to? Disconnect that device from the internet now. Turn off Wi-Fi and mobile data and unplug any network cable.",
+  // Shared words C (29 Dec), word for word: the watched person first, with the helplines under it, then the screen.
+  alert: "Could a call or change alert someone you fear? Stop here. Get help privately before non-emergency calls, blocking or changes.",
+  // The rebuilt /emergency page's line above the same numbers (CLM-423-229).
+  afraid: "Afraid of someone who hurts or controls you? Use a device they can’t check. For free domestic abuse help at any time of day:",
+  hangUp: "Hang up now. Stop replying and don’t send more money. Can the scammer see or control your screen, or did you install an app they suggested? Keep a way to get help. If safe, disconnect that device now. Turn off its Wi-Fi and mobile data. Unplug any network cable from that device. Don’t bank on it.",
   screen: "Can someone see or control your screen? Disconnect that device from the internet now.",
-  // Shared words items 5 and 19, word for word (SAME-FAULT-landline.md, 28 Dec; CLM-422-962), in place of the scam card's
+  // Shared words A, word for word (settled 29 Dec; CLM-422-962). It covers the bank, relatives and 101, never 999.
+  // It stands in place of the scam card’s
   // signed line (CLM-8321), which Astra failed site-wide. Shown open and closed: the old words must not show either way.
-  landline: "On a call with them? Hang up. Use a different phone line if you can. If you call your bank on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
-  scamBank: "Sent money, approved a payment, or shared a bank login, bank code or card details? Call your bank or card provider now on the number on your card or statement, or dial 159 yourself, even if nothing has left your account.",
-  scamReport: "If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don’t hand anything over. If the scam is still happening and it isn’t an emergency, call the police on 101.",
+  landline: "Hang up. Use a different phone line if you can. If you call your bank, a relative or any non-emergency number on the landline they rang, first ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Or wait at least 10 to 15 minutes after hanging up, because the scammer may still be connected. Never wait to call 999.",
+  scamBank: "Sent money, approved a payment, or shared a bank login, bank code or card details? Call your bank or card provider now on the number on your card or statement, or dial 159 yourself if your bank takes part, even if nothing has left your account. Your phone provider may charge for 159.",
+  // Shared words D (29 Dec), word for word: the collector and Scotland, then what never to hand over. 101 is its own line,
+  // because the landline wait has to come before it (Astra's words batch, F074).
+  collector: "Danger, threats of violence or can’t stay safe? Scammer there or someone coming for cash, cards or valuables? Get away if you can and call 999 now. Don’t risk injury to protect valuables. Live in Scotland or did it happen there? Call 999 now if the scam is happening right now. Use another line if possible. Hang up on the scammer if safe. Can’t get through or still connected? If safe, ask someone nearby to call 999.",
+  handOver: "Your bank or the police will never come to your home to collect money or your card. If safe, don’t hand anything over.",
+  scam101: "In England, Wales or Northern Ireland, if the scam is still happening and it isn’t an emergency, call the police on 101.",
   scamNi: "Then report it, using the links below. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the victim may be vulnerable, or if the police could preserve evidence or prevent a loss.",
   scamNext: "Open the fraud reporting steps for your UK nation",
   // A lost or stolen phone.

@@ -45,7 +45,7 @@ export const FIXES: readonly Fix[] = [
   { course: "ai-and-homework", lesson: 0, part: "understand", old: "If it is unclear, ask before using an AI tool.",
     now: "For assessed work, check the school’s instructions and the awarding body’s rules. Ask before using AI if anything is unclear." },
   { course: "ai-and-homework", lesson: 1, part: "understand", old: "After getting help, close the tool and ask the learner to explain the idea or try a fresh example.",
-    now: "For assessed work where AI is allowed, first keep the prompts, the replies, the original work and a note of how the tool was used. Then close the tool and ask the learner to explain the idea or try a fresh example." },
+    now: "For assessed work where AI is allowed, first keep copies of the prompts and replies that can’t be edited, such as screenshots. Keep the original work and a note of how the tool was used. Acknowledge the AI and hand in this evidence as the awarding body requires. Then close the tool and ask the learner to explain the idea or try a fresh example." },
   { course: "ai-companions", lesson: 1, part: "do", old: "Agree which private details and decisions stay out of chat tools.",
     now: "Keep personal details, intimate pictures and private worries out of companion apps." },
   { course: "ai-companions", lesson: 2, part: "understand", old: "Pick one small change the family can discuss again, such as using it only for an agreed practical job or switching off invitations to return where available.",

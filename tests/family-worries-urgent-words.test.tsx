@@ -87,18 +87,18 @@ describe("open", () => {
     inOrder(choice(journeys, 17, "Locked account or unfamiliar activity").action, [WORDS.watched, HELPLINES, WORDS.accountBank, WORDS.recover]);
   });
   it("warns about the landline before the bank number and 159, and links to the scam card", async () => {
-    const { journeys, WORDS } = await load("worries-help");
+    const { journeys, WORDS, HELPLINES } = await load("worries-help");
     const scam = choice(journeys, 8, "I already acted");
-    inOrder(scam.action, [WORDS.violence, WORDS.scamReport, WORDS.abuse, WORDS.hangUp, WORDS.landline, WORDS.scamBank]);
+    inOrder(scam.action, [WORDS.violence, WORDS.collector, WORDS.handOver, WORDS.alert, WORDS.afraid, HELPLINES, WORDS.hangUp, WORDS.landline, WORDS.scamBank, WORDS.scam101, WORDS.ni101, WORDS.scamNi]);
     expect(scam.href).toBe("/emergency#scam");
     expect(readFileSync("app/emergency/page.tsx", "utf8")).toContain('id="scam"');
   });
   it("tells a teenager not to pay for a job or move money, and to call the bank now if they have (B14 E14.138 to 142)", async () => {
-    const { journeys, WORDS } = await load("worries-help");
+    const { journeys, WORDS, HELPLINES } = await load("worries-help");
     expect(choice(journeys, 16, "First job").action).toBe(WORDS.job);
     expect(choice(journeys, 16, "Marketplace or sponsorship").action.startsWith(WORDS.mule)).toBe(true);
     const sent = choice(journeys, 16, "Details or money already sent");
-    inOrder(sent.action, [WORDS.violence, WORDS.scamReport, WORDS.abuse, WORDS.hangUp, WORDS.landline, WORDS.scamBank, WORDS.password]);
+    inOrder(sent.action, [WORDS.violence, WORDS.collector, WORDS.handOver, WORDS.alert, WORDS.afraid, HELPLINES, WORDS.hangUp, WORDS.landline, WORDS.scamBank, WORDS.password, WORDS.scam101, WORDS.ni101, WORDS.scamNi]);
     expect(sent.href).toBe("/emergency#scam");
     const closed = await load("");
     expect(choice(closed.journeys, 16, "Details or money already sent").action).toContain("Call your bank or card provider now");
