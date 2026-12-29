@@ -218,7 +218,9 @@ Before store submission (with or without the checker):
       services, police before school, NSPCC email hours).
 - [ ] The live support, privacy and account-deletion contacts work (no "to be confirmed" placeholder).
 
-- [ ] Every buy element on the site carries `data-kw-buy` (walk the app signed out and signed in: no £, no buy button)
+- [ ] Every buy element on the site carries `data-kw-buy` (walk the app signed out and signed in: no £, no buy button).
+      iPhone only: Apple's own purchase screen, "Membership in the KeepWise app", shows prices and Subscribe on purpose
+      (roll-106 Q09 J01-5); it must be the only place. Android: none anywhere.
 - [ ] Reminder fires (set the phone clock forward) and opens the household plan
 - [ ] Airplane mode: home and emergency pages work, links say "You're offline"
 - [ ] `npm test` green; offline page matches `app/emergency/page.tsx`

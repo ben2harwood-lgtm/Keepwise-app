@@ -35,9 +35,9 @@ final class StoreRules {
         return !(path.equals("/api") || path.startsWith("/api/") || path.equals("/auth") || path.startsWith("/auth/"));
     }
 
-    /** Roll-86 Q03 J01-17: an answer that means the site is down for now (bad gateway, unavailable, gateway timeout). */
+    /** Roll-86 Q03 J01-17, roll-106 Q08 J01-6: any server failure (5xx, Cloudflare's 52x included) for a page. */
     static boolean isUnavailableStatus(int status) {
-        return status == 502 || status == 503 || status == 504;
+        return status >= 500 && status <= 599;
     }
 
     /**

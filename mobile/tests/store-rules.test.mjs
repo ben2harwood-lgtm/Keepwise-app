@@ -684,9 +684,9 @@ test("PR 414 review: a late render fails, old-account pages stay unreachable, co
   // SHOULD-FIX 3: a site response waits for the cookie read; resume reads them too.
   assert.match(lock, /decidePolicyFor navigationResponse: WKNavigationResponse[\s\S]{0,900}check\(webView, url\) \{ allowed in\s*if allowed \{ pass\(\) \} else \{ decisionHandler\(\.cancel\) \}/);
   assert.match(bridge, /self\.rules\.readSignIn\(cookies\) \{ answer\(self\.rules\.mayShow\(url\)\) \}/);
-  assert.match(bridge, /func resume\(\) \{[\s\S]{0,900}readSignIn\(store\) \{ \[weak self\] in\s*guard let self, turn == self\.returnTurn, self\.covered else \{ return \}\s*self\.uncover\(\)/);
+  assert.match(bridge, /func resume\(\) \{[\s\S]{0,900}readSignIn\(store\) \{ \[weak self\] in\s*(\/\/[^\n]*\n\s*)*guard let self, turn == self\.returnTurn, self\.covered else \{ return \}\s*self\.uncover\(\)/);
   // A cookie store that never answers can't leave the app blank: three seconds, then re-locked and uncovered.
-  assert.match(bridge, /asyncAfter\(deadline: \.now\(\) \+ 3\) \{ \[weak self\] in\s*guard let self, turn == self\.returnTurn, self\.covered else \{ return \}\s*self\.session\.unlocked = false[\s\S]{0,200}self\.uncover\(\)/);
+  assert.match(bridge, /asyncAfter\(deadline: \.now\(\) \+ 3\) \{ \[weak self\] in\s*guard let self, turn == self\.returnTurn, self\.covered else \{ return \}\s*self\.session\.unlocked = false[\s\S]{0,500}self\.uncover\(\)/);
   // Minor: only HttpOnly, path "/" cookies on the configured site host.
   assert.match(lock, /cookie\.isHTTPOnly && cookie\.path == "\/" && domain == host/);
   // SHOULD-FIX 4: same-document moves and navigation decisions check the account first (Android).
@@ -782,6 +782,21 @@ test("the signed archive check and the build-number rule are written down", () =
 test("roll-86 Q03 J01-1, J01-17: no WebView or a dead renderer opens emergency help; a site that is down shows Home's note", () => {
   const main = read("android/app/src/main/java/uk/keepwise/app/MainActivity.java");
   assert.match(main, /super\.onCreate\(savedInstanceState\);\s*(\/\/[^\n]*\n\s*)*if \(bridge == null \|\| bridge\.getWebView\(\) == null\) \{\s*startActivity\(EmergencyActivity\.intent\(this\)\);\s*finish\(\);\s*return;/);
-  assert.match(main, /public boolean onRenderProcessGone\(WebView view, android\.webkit\.RenderProcessGoneDetail detail\) \{[\s\S]{0,600}if \(!detail\.didCrash\(\) && now - lastRendererRestart > 30_000\) \{ lastRendererRestart = now; recreate\(\); return true; \}\s*startActivity\(EmergencyActivity\.intent\(MainActivity\.this\)\);\s*finish\(\);\s*return true;/);
+  assert.match(main, /public boolean onRenderProcessGone\(WebView view, android\.webkit\.RenderProcessGoneDetail detail\) \{[\s\S]{0,900}if \(!detail\.didCrash\(\) && now - lastRendererRestart > 30_000\) \{ lastRendererRestart = now; recreate\(\); return true; \}\s*startActivity\(EmergencyActivity\.intent\(MainActivity\.this\)\);\s*finish\(\);\s*return true;/);
+  // Roll-106 Q08 J01-3: Capacitor destroys the view once when the activity goes; the handler only takes it off the screen.
+  assert.doesNotMatch(main.slice(main.indexOf("onRenderProcessGone"), main.indexOf("onReceivedHttpError")), /view\.destroy\(\)/);
   assert.match(main, /onReceivedHttpError[\s\S]{0,500}request\.isForMainFrame\(\) && "GET"\.equalsIgnoreCase\(request\.getMethod\(\)\) && StoreRules\.isPagePath\(request\.getUrl\(\)\.getPath\(\)\)\s*&& rules != null && StoreRules\.isUnavailableStatus\(response\.getStatusCode\(\)\)[\s\S]{0,80}rules\.siteFailed/);
+});
+
+test("roll-106 Q08 J01-2: after a cookie timeout no protected page shows until a read of this return answers, lock on or off", () => {
+  const bridge = read("ios/App/App/KeepWiseBridge.swift");
+  const lock = read("ios/App/App/HouseholdLock.swift");
+  assert.match(lock, /let started = returnTurn[\s\S]{0,600}if let self, started == self\.returnTurn \{ self\.accountUnchecked = false; self\.accountKnownTurn = started \}\s*then\?\(\)/);
+  assert.match(bridge, /if self\.accountKnownTurn != turn \{ self\.accountUnchecked = true \}\s*self\.uncover\(\)/);
+  assert.match(bridge, /if accountUnchecked, HouseholdLock\.requiresUnlock\(view\.url\) \{ return leaveLastAccountPage\(view\) \}/);
+});
+
+test("roll-106 Q08 J01-1: a backup cancelled while its bytes go out isn't kept", () => {
+  const plugin = read("android/app/src/main/java/uk/keepwise/app/StoreRulesPlugin.java");
+  assert.match(plugin, /out\.flush\(\);\s*(\/\/[^\n]*\n\s*)*written = stillWanted\.getAsBoolean\(\);/);
 });

@@ -438,6 +438,7 @@ extension StoreRulesPlugin: WKHTTPCookieStoreObserver {
     /// Q02 J01-1: reads the sign-in cookies for the KeepWise hosts and acts if the account has changed.
     func readSignIn(_ store: WKHTTPCookieStore, then: (() -> Void)? = nil) {
         let site = (Bundle.main.object(forInfoDictionaryKey: "KWSite") as? String).flatMap { URL(string: $0)?.host }
+        let started = returnTurn
         store.getAllCookies { [weak self] cookies in
             let (session, renew) = SignInWatch.pick(cookies, host: site)
             DispatchQueue.main.async {
@@ -445,6 +446,8 @@ extension StoreRulesPlugin: WKHTTPCookieStoreObserver {
                     self.accountChanged()
                     self.signIn.commit()
                 }
+                // Roll-106 Q08 J01-2: any read started since the last return settles who is signed in.
+                if let self, started == self.returnTurn { self.accountUnchecked = false; self.accountKnownTurn = started }
                 then?()
             }
         }

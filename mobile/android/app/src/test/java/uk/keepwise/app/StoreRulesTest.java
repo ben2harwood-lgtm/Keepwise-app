@@ -226,8 +226,8 @@ public class StoreRulesTest {
     @Test
     public void onlyAServerThatIsDownCountsAsUnavailable() {
         // Roll-86 Q03 J01-17: 502, 503 and 504 for the page itself go to the bundled Home's note.
-        for (int status : new int[] {502, 503, 504}) assertTrue(String.valueOf(status), StoreRules.isUnavailableStatus(status));
-        for (int status : new int[] {200, 301, 401, 403, 404, 409, 429, 500}) assertFalse(String.valueOf(status), StoreRules.isUnavailableStatus(status));
+        for (int status : new int[] {500, 502, 503, 504, 520, 522, 524, 599}) assertTrue(String.valueOf(status), StoreRules.isUnavailableStatus(status));
+        for (int status : new int[] {200, 301, 401, 403, 404, 409, 429, 499, 600}) assertFalse(String.valueOf(status), StoreRules.isUnavailableStatus(status));
     }
 
     @Test
