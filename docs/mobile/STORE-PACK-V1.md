@@ -66,7 +66,7 @@ before LISTING.md version 3 is approved, and the reviewer note names it.
 | Apple 2.1 reviewer access | Reviewers can't read an inbox for sign-in codes. | Up to three synthetic reviewer accounts (never had, expired, active), each with its own fixed code, switched on with `REVIEWER_SIGN_IN` (SUBMISSION.md). Run `scripts/reviewer-accounts.mjs` a day before submission and paste the accounts in App Review Information and Play App access. |
 | Apple 2.3 accurate metadata | Listing must match the build. | LISTING.md version 3: a section stays out until its section 6 step passes on the signed release build. |
 | Apple Kids category, Play Families policy | Content is about children but accounts and purchases are for adults. Choosing Kids or a child audience brings strict ads, data and parental-gate rules. The course and guides are written so a child can use them with an adult, and the privacy notice speaks to children, so "adults only" is about accounts, not every reader. | Apple: never the Kids category, no "Made for Kids". Play target audience: 18 and over only (Ben's decision); "not designed for children". Ben answers Google's audience questions truthfully about the child-facing course: if Google's form treats it as appealing to children, the Families policy question goes to Ben before submission, not after. |
-| Age rating | Emergency and guide pages name sextortion, grooming and self-harm services. Naming a service is not medical or treatment advice. An adult tick is not age assurance. | **No predicted rating.** Ben answers both questionnaires from the full build with sharing on: mature or suggestive themes as the content really is; medical or treatment information only if the app gives treatment guidance; unrestricted web access No only if the app can't browse arbitrary sites; messaging No (adults can't message each other in the app); user-generated content as assessed in SUBMISSION.md (private household sharing is not broadly distributed content, but the assessment is written down). If the terms require every user to be 18 or over, Apple's age-rating override applies; Ben decides with the terms. |
+| Age rating | Emergency and guide pages name sextortion, grooming and self-harm services. Naming a service is not medical or treatment advice. An adult tick is not age assurance. | **No predicted rating.** Ben answers both questionnaires from the full build with sharing on: mature or suggestive themes as the content really is; medical or treatment information by Apple's whole definition (diagnosis, treatment, or guidance on managing medical conditions, health or wellness), judged against the guides and emergency pages as they are, and naming a crisis service alone is not that (roll-92 Q03 J01-6); unrestricted web access No only if the app can't browse arbitrary sites; messaging No (adults can't message each other in the app); user-generated content as assessed in SUBMISSION.md (private household sharing is not broadly distributed content, but the assessment is written down). If the terms require every user to be 18 or over, Apple's age-rating override applies; Ben decides with the terms. |
 | Play policy: billing | Low. Google's Payments policy (answer 10281818): "Google Play allows any app to be consumption-only, even if it is part of a paid service." Google allows some explanatory wording without links in consumption-only apps. | We choose a stricter line than Google requires: nothing can be bought in the Android app, no links to buy, and the only membership wording is "Memberships can't be bought in this app." Android keeps the no-purchase guards (middleware, native URL blocks, store-guard.js, data-kw-buy tags). |
 | Play: testing before production | Google's 12-tester, 14-day closed-test rule applies to new **personal** developer accounts, not to every organisation account. | Ben checks which account type the console shows. If it is an organisation account, the rule doesn't apply; run internal testing either way. If the console asks for testing, follow what it asks. |
 
@@ -168,8 +168,8 @@ not the base for Apple's note any more; Apple's is below.
 
 > KeepWise is a free companion to the KeepWise household plan. Families set up and pay for their plan on keepwise.uk; the app has no purchase offers or purchase links.
 > Native features: fingerprint, face or screen lock on the household plan and family code word card; Home Screen widgets; offline "Who to contact" page with tap-to-call; local check-in reminders; offline reading of the plan and course lessons.
-> "Who to contact" never needs unlocking and works without a connection. Calls, texts and websites need service.
-> Demo sign-in: [reviewer email] and code [ten digits], entered in Play Console App access. It stays valid at all times while the app is published. The account holds only made-up details. It can be deleted in the app under Account, Delete my account; it is recreated on the next sign-in.
+> "Who to contact" can be read offline without KeepWise sign-in or the KeepWise household lock. Calls, texts and websites need service.
+> Demo sign-in: [reviewer email] and code [ten digits], entered in Play Console App access. It stays valid at all times while the app is published. The account holds only made-up details. To try account deletion, please use the separate deletion account [deletion reviewer email] with the same kind of code, so the demo account stays ready for every review.
 
 Not part of the note (never paste this): this Play wording is for Google Play only, never Apple's note; include
 each native feature only if it is in the submitted build. The lock is named with the Android lock words of the
@@ -186,16 +186,16 @@ contact details in the repo.
 > The app has native screens (home, Who to contact, check-in reminders, the lock[, and only if section 6 step 9 passed on the signed iPhone and iPad build: widgets]) and shows keepwise.uk inside the app for the rest. Services: Cloudflare (hosting), Supabase (accounts and sign-in), [email sender] (sign-in emails), Stripe (memberships bought on our website), Apple StoreKit (memberships bought in this app).
 >
 > REVIEW ACCESS
-> Sign in with the account in the sign-in fields: enter its email, tick the adult box, and type the ten-digit code supplied instead of an emailed code. No inbox is needed. [If more accounts are supplied: their states, for example a lapsed Apple subscription, an active membership and a second adult in the same household.] All details in them are made up. You can delete the account under Account, Delete my account; it is recreated at the next sign-in [and, if a review account carries a subscription state, how that state is restored].
+> Sign in with the account in the sign-in fields: enter its email, tick the adult box, and type the ten-digit code supplied instead of an emailed code. No inbox is needed. [If more accounts are supplied: their states, for example a lapsed Apple subscription, an active membership and a second adult in the same household.] All details in them are made up. To try account deletion, please use the separate deletion account [deletion reviewer email], so the other accounts keep their states for every review.
 >
 > SUBSCRIPTIONS
-> Sign in, open Your account, then "Membership in the KeepWise app". It lists [product names and periods] ([final product ids]). Choose one to buy in the sandbox. If a purchase won't start, go back to Your account and open that screen again. After buying, open [member library route] to see the member content. Restore purchases is on the same screen. Manage subscription and refund links are on Your account. Members who joined on keepwise.uk sign in to use what they have; the app does not send anyone to buy outside the app.
+> Sign in, open Your account, then "Membership in the KeepWise app". It lists [product names and periods] ([final product ids]). Choose one to buy in the sandbox. If a purchase won't start, go back to Your account and open that screen again. After buying, open [member library route] to see the member content. To restore, return to Membership in the KeepWise app and choose Restore purchases. Manage subscription and refund links are on Your account. Members who joined on keepwise.uk sign in to use what they have; the app does not send anyone to buy outside the app.
 >
 > FEATURES
 > Who to contact opens from the home screen without signing in and is bundled in the app. Please don't place real calls or texts.
-> Plan tab: open the household plan, then turn on airplane mode and reopen the app; the saved plan still reads.
-> The plan and the code word card ask for Face ID, Touch ID or the device passcode.
-> [Only if section 6 step 9 passed on the signed iPhone and iPad build:] Widgets: add KeepWise from the widget gallery. The code word widget opens the app's locked code word card.
+> Plan tab: with the household lock turned on, open the household plan, then turn on airplane mode, check in Control Center that Wi-Fi is off too, and reopen the app; the saved plan still reads.
+> With the household lock turned on, the plan and the code word card ask for Face ID, Touch ID or the device passcode. The lock can be turned off in the app's settings; then they open without it.
+> [Only if section 6 step 9 passed on the signed iPhone and iPad build:] Widgets: add KeepWise from the widget gallery. The code word widget opens the app's code word card, behind the lock when the lock is on.
 > Reminders: [exact route], choose Every month or Every three months.
 > Course: Learn, Courses, open a session, leave, and reopen to resume.
 > [Only if household sharing ships in this build. Household sharing: the steps between the two adult accounts.]
@@ -234,8 +234,11 @@ on the Apple subscriptions branch (commit 0ccfd42ee), not in 2351a56b8. Open ite
 
 **Not yet attested.** Ben has not approved or attested these answers. They are the working inventory for the
 January release, covering Apple purchases, every other launch feature and household sharing (Q06 J01-8). At
-2351a56b8 household sharing is held in code (`lib/sync/held.ts`: `sharingHeld` returns true) until the sharing work lands and Ben approves it; the answers still cover it, so they hold whether or not it ships in
-January. There is no "sharing-off" version any more, and no change after launch is exempt: if a later release, website-only
+2351a56b8 household sharing is held in code (`lib/sync/held.ts`: `sharingHeld` returns true) until the sharing work lands and Ben approves it; this is the full inventory. The answers submitted
+for a build are taken from it by what that build really collects and sends (roll-92 Q03 J01-3): the lines that only
+sharing collects (household relationships, contacts, the encrypted shared plan and anything else marked sharing
+below) are declared only if sharing is switched on in that release and section 6's sharing test passed on it.
+Whatever is submitted, and no change after launch is exempt: if a later release, website-only
 or not, changes what is collected or who can see it, these answers, both iOS privacy manifests and the privacy
 notice are checked again and Ben re-attests before that change goes live. Both stores require the declarations to
 be accurate; declaring something the app does not collect is not a safe default either.
@@ -392,7 +395,7 @@ reserves agreements, membership renewal and API key requests to the Account Hold
 | 4 | Register the App IDs first: `uk.keepwise.app`, `uk.keepwise.app.Widgets` and, only if the checker ships, `uk.keepwise.app.CheckThis`; App Group `group.uk.keepwise.app` on each; the capabilities the build uses. Then create the app record: name KeepWise (once step 1 confirms it is free to use), bundle `uk.keepwise.app`, SKU `keepwise-ios-1`, English (UK), developer name checked. Create the Play app (KeepWise, English (UK), App, Free). | Ben or an Admin he names |
 | 5 | Create the subscription group and every launch subscription: product IDs (they replace the placeholders in `lib/apple-iap/config.ts`), levels, periods, prices, availability, localisations, tax category, and any offers. Family Sharing off; billing grace period on (docs/launch/APPLE-SUBSCRIPTIONS.md). | Engineering sets up; Ben approves the commercial terms |
 | 6 | StoreKit purchase and restore flow, signed-transaction checks, account matching, no paying twice, server notifications, hourly catch-up, refunds and expiry. | Engineering, then outside check (Tier 2 payments) |
-| 7 | Founding Family route: an invitation code must not unlock paid features inside the iPhone app in a way Apple counts as an unlock outside in-app purchase. Ben decides the route; if Apple offer codes are used, they are set not to renew, as promised. | Engineering and Ben |
+| 7 | Founding Family route: an invitation code must not unlock paid features inside the iPhone app in a way Apple counts as an unlock outside in-app purchase. Ben decides the route. No Apple offer codes at launch (SUBMISSION.md: no offer codes, promoted purchases or win-back offers), so the route can't be an offer code. | Engineering and Ben |
 | 8 | Provider checks, privacy inventory (section 4), children's privacy impact assessment for household sharing, UK subscription-rules check (SUBMISSION.md blocker 7), deletion route, content rights. Publish the finished privacy notice, terms (with the subscription terms) and deletion page; open every support and legal URL signed out. | Team prepares; legal view; Ben attests |
 | 9 | Export compliance assessment and any documents (SUBMISSION.md blocker 8). Privacy manifests, SDK check, permission strings, archive privacy report (section 4). | Engineering prepares; Ben declares |
 | 10 | Build and validate the signed release with the current Apple Xcode and SDK minimum and Google's current target API level for new apps (check both pages on the day). | Engineering |
@@ -509,10 +512,10 @@ dates below replace the older plan (Android and web late January, iPhone early F
 - **Apple:** choose **manual release**. After approval the version waits in "Pending Developer Release" until Ben
   releases it. Apple says it can then take up to 24 hours to appear in every storefront.
 - **Google Play:** managed publishing can't be used for an app's first publication, so an approved first
-  production release can go live as soon as Google approves it. Ben picks one of two ways and records it: (a)
-  keep Android in closed or internal testing and send the production release for review only once Apple shows
-  "Pending Developer Release", accepting that Google's review may take some days; or (b) accept that Android may
-  appear a little before the public opening.
+  production release can go live as soon as Google approves it. So (roll-92 Q03 J01-7):
+  keep Android in closed or internal testing, and send the production release for review only once Apple shows
+  "Pending Developer Release" and Ben is ready to open, accepting that Google's review may take some days and that
+  the store can take a while to show it everywhere. Android never goes to production before the public opening.
 - **Website:** the holding page (section 2b) stays until Ben opens it, after the App Store shows the app.
 - So no exact simultaneous minute can be promised. The services stay fully working for reviewers throughout.
 

@@ -7,10 +7,14 @@
 import type { CourseProgress } from "./progress";
 import { COURSE_SESSIONS, type CourseSession } from "./sessions";
 
-/** The first unfinished session with a page. Null when nothing is saved or every session is finished. */
+/**
+ * The unfinished session with a saved place (the one played last), or else the first unfinished session with a page
+ * (CLM-9611, roll-29-dec words batch). Null when nothing is saved or every session is finished.
+ */
 export function resumeSession(progress: CourseProgress | null): CourseSession | null {
   if (!progress) return null;
-  return COURSE_SESSIONS.find((s) => s.href && !progress.done[s.id]) ?? null;
+  const placed = progress.place && COURSE_SESSIONS.find((s) => s.id === progress.place!.session && s.href && !progress.done[s.id]);
+  return placed || (COURSE_SESSIONS.find((s) => s.href && !progress.done[s.id]) ?? null);
 }
 
 /** The session to resume (or, with nothing saved, the session open at `path`) and the one after, with their paper versions. */

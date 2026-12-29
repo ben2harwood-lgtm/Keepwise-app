@@ -47,6 +47,13 @@ it("resumes at the first unfinished session, and only once the family keeps trac
   expect(resumeSession(done(...all.slice(0, 9)))?.number).toBe(10);
 });
 
+it("CLM-9611: resumes the session with a saved place before the first unfinished one", () => {
+  const place = (session: string) => ({ ...done(), place: { session, route: "/x", step: 2 } });
+  expect(resumeSession(place("a-source-can-exist"))?.number).toBe(3);
+  // A place in a finished session is ignored.
+  expect(resumeSession({ ...done("a-source-can-exist"), place: { session: "a-source-can-exist", route: "/x", step: 2 } })?.number).toBe(1);
+});
+
 it("keeps the current and next sessions with their paper versions, falling back to the open session", () => {
   expect(offlineCoursePaths(done("the-voice-and-the-ask", "ai-writes-it-doesnt-know"))).toEqual([
     "/course/a-source-can-exist", "/course/a-source-can-exist/paper", "/course/what-never-goes-in", "/course/what-never-goes-in/paper",

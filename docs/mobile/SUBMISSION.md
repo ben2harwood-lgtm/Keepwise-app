@@ -100,7 +100,10 @@ Each item below names who does it. Nothing here is claimed as done until its evi
     the subscription terms before purchase testing. **Who:** Ben, with the legal view for the terms.
 12. **Questionnaires.** Age ratings (both stores), Play target audience (18 and over), the user-generated-content
     assessment (private household sharing: written down, including how a person reports, removes or leaves a
-    household), ads (none), Google's health and financial-features declarations. **Who:** Ben, or staff he
+    household; and, before sharing is ever switched on, Google's user-generated-content rules: an in-app way to report
+    objectionable content and users, to block a person so they can't invite or reach you again, terms that forbid such
+    content, and who answers reports and how fast. Sharing stays off until these pass and section 6 tests them;
+    roll-92 Q03 J01-5), ads (none), Google's health and financial-features declarations. **Who:** Ben, or staff he
     authorises; Ben attests.
 13. **SDKs and manifests.** Archive privacy report, app and widget extension manifests (and the share extension's if
     the checker ships), Capacitor's manifest and signature, required-reason APIs, and a record of every network
@@ -153,8 +156,12 @@ A fourth account, a second adult in a shared household, is left out while househ
   "expired" accounts can open the purchase screen and start a purchase in Apple's test shop. "active" never can.
 - No email is sent to these addresses while the switch is on.
 
-Put each address and code in App Review Information (Apple: "never had" and "expired", plus "active" if asked) and App
-access (Play: "active"). Proposed reviewer lines, **pending Ben** (new wording, not yet in the register):
+A fourth account, "deletion" (`REVIEWER_DELETION_EMAIL`, `REVIEWER_DELETION_CODE`), never has a membership. It is the one
+reviewers delete to try account deletion (roll-92 Q03 J01-2), so "never had", "expired" and "active" keep their states for
+every review. Signing in again recreates it as it should be, with nothing to restore. It can't start a test purchase.
+
+Put each address and code in App Review Information (Apple: "never had" and "expired", plus "active" if asked, and
+"deletion" for the deletion test) and App access (Play: "active", and "deletion" for the deletion test). Proposed reviewer lines, **pending Ben** (new wording, not yet in the register):
 "Sign in with this address; type the 10-digit code shown here instead of an emailed code." and, for Apple, "Account 1
 has never had a membership. Account 2's membership has ended. Purchases use Apple's test environment; nothing is
 charged."

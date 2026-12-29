@@ -22,7 +22,9 @@ import type { SupabaseClient } from "@supabase/supabase-js";
  * No email is sent for these accounts, and signing in grants nothing: what each account holds was written beforehand.
  */
 export const REVIEWER_DOMAIN = "@keepwise.uk";
-export const REVIEWER_SLOTS = ["none", "expired", "active"] as const;
+// Roll-92 Q03 J01-2: "deletion" never had a membership either; reviewers delete it to try account deletion, so the others stay
+// ready for every review. It can't start a test purchase.
+export const REVIEWER_SLOTS = ["none", "expired", "active", "deletion"] as const;
 export type ReviewerSlot = (typeof REVIEWER_SLOTS)[number];
 /** Only these two may start a test purchase while KEEPWISE_REVIEW_PURCHASE is on (lib/apple-iap/review.ts). */
 const PURCHASE_SLOTS: readonly ReviewerSlot[] = ["none", "expired"];
