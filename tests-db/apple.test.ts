@@ -305,8 +305,10 @@ describe("one membership for a household", () => {
     const waiting = (id: string) => value<Date | null>("select kwa_waiting($1)", [id]);
     /** As if this much time had passed. */
     const later = (time: string) => rows("update kwa_reservations set until = until - $2::interval, started = started - $2::interval where user_id = $1", [a.id, time]);
-    expect(await start(a.id)).toBeNull(); await wait(a.id);
-    await later("31 minutes");
+    expect(await start(a.id)).toBeNull();
+    // The phone's word never came: still closed after half an hour, and the same attempt may ask again (roll-120 Q02 J01-1).
+    await later("31 minutes"); for (const person of [a, b]) await expect(buyOnWeb(person.subject)).rejects.toThrow("apple_membership");
+    expect(await start(a.id, true, 1)).toBeNull(); await wait(a.id); await later("31 minutes");
     for (const person of [a, b]) await expect(buyOnWeb(person.subject)).rejects.toThrow("apple_membership");
     // Nor in the app: a co-member, another phone, or the same attempt pressed again.
     expect(await start(b.id)).toBe("pending"); expect(await start(a.id, true, 2)).toBe("pending"); expect(await start(a.id, true, 1)).toBe("pending");
@@ -318,7 +320,7 @@ describe("one membership for a household", () => {
     // Declined: Apple never says so, and it ends by itself.
     const c = await adult(); await start(c.id); await wait(c.id); await rows("update kwa_reservations set until = until - interval '26 hours' where user_id = $1", [c.id]);
     expect(await waiting(c.id)).toBeNull(); expect(await buyOnWeb(c.subject)).toHaveLength(1);
-    // The short hold had already gone when the phone's word came.
+    // The hold had already gone when the phone's word came.
     const d = await adult(); await wait(d.id); await expect(buyOnWeb(d.subject)).rejects.toThrow("apple_membership");
   });
   it("lets one of the App Store and a web payment page through when both are asked for at the same moment (G01 J01-1)", async () => {

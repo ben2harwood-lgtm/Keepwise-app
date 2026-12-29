@@ -610,13 +610,13 @@ describe("before claiming full retention coverage (Astra, PR 76 round 7)", () =>
     } finally { await rows("select kws_keep_retention_place(null, null, null, null, null)"); await rows("delete from users where id = any($1)", [made]); await rows("delete from auth.users a where a.email like 'c-%' and not exists (select 1 from users u where u.auth_subject = a.id) and a.created_at < now() - interval '700 days'"); }
   });
 
-  it("stores the address's entry on Resend's list in the same step as the deletion, and nothing about whose it was", async () => {
+  it("stores the address's entry on Resend's list in the same step as the deletion, with the sign-in's id only when the timer did it", async () => {
     const who = await adult(900, 800), stays = await adult(900, 5);
     const erase = (subject: string, at: string | null, entry: string) => rows("select kwe_erase_noted($1, $2, $3, '[]', $4)", [subject, digest(), at, entry]);
     const waiting = async () => (await rows<{ entry: string }>("select * from kwe_suppression_removals order by 1")).map(r => ({ ...r, noted_on: undefined }));
     await expect(erase(stays.subject, AT(), "entry-stays")).rejects.toThrow(/not_lapsed/); expect(await waiting()).toEqual([]);
     await erase(who.subject, AT(), "entry-lapsed"); await erase(stays.subject, null, "entry-own");
-    expect(await waiting()).toEqual([{ entry: "entry-lapsed" }, { entry: "entry-own" }]);
+    expect(await waiting()).toEqual([{ entry: "entry-lapsed", subject: who.subject }, { entry: "entry-own", subject: null }]);
     const [{ work }] = await rows<{ work: { suppressed: string[] } }>("select kws_retention_work($1::timestamptz, $2::timestamptz, 0) as work", [AT(), ago(2)]);
     expect(work.suppressed.sort()).toEqual(["entry-lapsed", "entry-own"]);
     await rows(`select kwe_suppressions_removed('["entry-lapsed", "entry-own"]')`); expect(await waiting()).toEqual([]);

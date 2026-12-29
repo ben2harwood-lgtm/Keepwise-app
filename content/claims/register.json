@@ -154729,12 +154729,12 @@
       "sources": ["lib/notices/templates.ts"],
       "surfaces": ["Renewal notice email", "Purchase confirmation"],
       "kind": "access",
-      "evidence": "cancelDeadlines. The words about an extension show only when a person has found that the notice was wrong or missing (info_duty_met). The words about a late notice show while nobody has checked (DMCC Act 2024 ss265-266, SI 2026/1275 regs 5, 6, 19 and 20).",
+      "evidence": "cancelDeadlines. The words about an extension show only when a person has found that the notice was wrong or missing (info_duty_met). The words that begin “If we didn’t give you” show while nobody has checked (DMCC Act 2024 ss265-266, SI 2026/1275 regs 5, 6, 19 and 20).",
       "scope": "Shows only in emails to people who have paid. No real money is taken until this is approved (REQUIRED_EMAIL_CLAIMS in lib/notices/wording.ts). Renumber to the real pull request.",
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
       "withdrawWhen": "The renewal, refund, cancellation or email behaviour it describes changes.",
-      "lines": ["Your legal cooling-off period began on ${date}.", "Your legal cancellation period has been extended. It now ends at the end of ${date} (UK time).", "Your legal cancellation period has been extended. It ended at the end of ${date} (UK time).", "It normally ends at the end of ${date} (UK time). This notice may be late. If it is, your legal cancellation period has been extended and now ends at the end of ${date} (UK time). We are going by that later date.", "It normally ends at the end of ${date} (UK time). This notice may have been late. If it was, your legal cancellation period was extended and ended at the end of ${date} (UK time). We went by that later date.", "You can cancel this renewal in that time without giving a reason.", "You could cancel this renewal in that time without giving a reason.", "If you cancelled in time, we refund the whole payment without deducting anything for the days you have used."]
+      "lines": ["Your legal cooling-off period began on ${date}.", "Your legal cancellation period has been extended. It now ends at the end of ${date} (UK time).", "Your legal cancellation period has been extended. It ended at the end of ${date} (UK time).", "It normally ends at the end of ${date} (UK time). If we didn’t give you the cancellation information the law requires in time, your legal cancellation period is longer than this. Either way, you can cancel and get all your money back until the end of ${date} (UK time).", "It normally ended at the end of ${date} (UK time). If we didn’t give you the cancellation information the law requires in time, your legal cancellation period was longer than this. Either way, you could cancel and get all your money back until the end of ${date} (UK time).", "You can cancel this renewal in that time without giving a reason.", "You could cancel this renewal in that time without giving a reason.", "If you cancelled in time, we refund the whole payment without deducting anything for the days you have used."]
     },
     {
       "id": "CLM-400-222",
@@ -168686,11 +168686,11 @@
     },
     {
       "id": "CLM-400-354",
-      "wording": "If you pay later today, it can be the day after.",
+      "wording": "If you pay at another time today, it can be a day earlier or later.",
       "sources": ["app/pricing/page.tsx"],
       "surfaces": ["/pricing"],
       "kind": "access",
-      "evidence": "Stripe keeps the UTC time of day, so near a clock change a payment late that day can renew on the next UK day. The page compares both dates. tests/family-pricing.test.ts.",
+      "evidence": "Stripe keeps the UTC time of day, so near a clock change or a month's end a payment later that day can renew a UK day earlier or later. The page compares both dates. tests/family-pricing.test.ts.",
       "scope": "The monthly renewal date on the pricing page, only on a day when paying later really moves it. Hidden until approved.",
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
@@ -168807,6 +168807,18 @@
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
       "withdrawWhen": "How a gift confirmation is dated or confirmed changes."
+    },
+    {
+      "id": "CLM-400-359",
+      "wording": "If you started an Apple purchase that is still waiting for approval, it could still go through after you delete your account. Apple can then charge you, but it won’t open a membership. You can wait until you know the result, or ask the person approving it to decline. If you’re charged after deleting your account, email us.",
+      "sources": ["app/account/delete/page.tsx"],
+      "surfaces": ["/account/delete"],
+      "kind": "access",
+      "evidence": "As CLM-400-358 (kwa_waiting, kwa_apply). tests/deletion-loop.test.tsx. Astra roll-120 Q03 J01-5.",
+      "scope": "The deletion page, only when we couldn't check whether an Apple purchase of theirs is still waiting. Shown nowhere until approved.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "A purchase approved after an account is deleted opens something, or can no longer happen."
     },
     {
       "id": "CLM-398-046",

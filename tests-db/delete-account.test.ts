@@ -663,6 +663,32 @@ describe("deleting an account asked for by email", () => {
       expect(await clean()).toMatchObject({ finished: 1, untold: 1 }); expect(send).toHaveBeenCalledTimes(1);
     });
 
+    it("waits, and writes to nobody, when support holds the account after the run has read its list (roll-120 Q03 J01-1)", async () => {
+      const down = { finish: async () => { throw new Error("provider_deletion_pending"); } }; const who = await due(); await clean(down);
+      /** The hold arrives straight after `fn` was answered. */
+      const after = (fn: string) => new Proxy(db, { get: (d, key) => key !== "rpc" ? Reflect.get(d, key) : async (name: string, args: never) => { const answer = await d.rpc(name, args);
+        if (name === fn) await stack.sql("select kwe_hold_account($1, 'd-20', current_date + 7)", [who.email]); return answer; } }) as typeof db;
+      const run = (on: typeof db, more = {}) => eraseLapsedMembers(on, new Date(Date.now() + 60_000), { dryRun: false, sender, finish: (d, receipt) => finishErasure(d, receipt, gone, true),
+        removeProvider: async (_, subject) => gone(subject), ...more });
+      expect(await run(after("kws_retention_work"))).toMatchObject({ pending: 0, finished: 0, faults: 0 }); expect(send).not.toHaveBeenCalled();
+      expect(await one("select 1 from auth.users where id = $1", [who.subject])).toBeTruthy();
+      // Not knowing whether there is a hold is a fault, and nothing is done.
+      const blind = new Proxy(db, { get: (d, key) => key !== "rpc" ? Reflect.get(d, key) : async (name: string, args: never) => name === "kwe_held" ? { data: null, error: { message: "down" } } : d.rpc(name, args) }) as typeof db;
+      await stack.sql("select kwe_release_hold('d-20')"); expect(await run(blind)).toMatchObject({ pending: 1, finished: 0, faults: 1 }); expect(send).not.toHaveBeenCalled();
+      // The case ends: it is finished and told as usual. Held between the finishing and the email instead: no email, and support hears.
+      await stack.sql("select kwe_release_hold('d-20')"); let asked = 0;
+      const last = new Proxy(db, { get: (d, key) => key !== "rpc" ? Reflect.get(d, key) : async (name: string, args: never) => name === "kwe_held" && ++asked === 2 ? { data: true, error: null } : d.rpc(name, args) }) as typeof db;
+      expect(await run(last)).toMatchObject({ finished: 1, untold: 1 }); expect(send).not.toHaveBeenCalled();
+    });
+
+    it("leaves a held person's address on Resend's list until the case ends (roll-120 Q03 J01-1)", async () => {
+      const who = await due(); await stack.sql("select kwe_erase_noted($1, $2, now(), '[]', 'entry-held-1')", [who.subject, "5".repeat(64)]);
+      const listed = async () => (await one("select kws_retention_work(now(), now(), 5)->'suppressed' as x")).x; expect(await listed()).toEqual(["entry-held-1"]);
+      await stack.sql("select kwe_hold_account($1, 'd-21', current_date + 7)", [who.email]); expect(await listed()).toEqual([]);
+      await gone(who.subject); await stack.sql("update kwe_erasure_jobs set subject = null, confirm = false"); await stack.sql("select kws_clear_short_records(now())"); expect(await listed()).toEqual([]);
+      await stack.sql("select kwe_release_hold('d-21')"); expect(await listed()).toEqual(["entry-held-1"]);
+    });
+
     it("owes nothing for a deletion a person did, or while the words aren't approved", async () => {
       const own = await member(); await stack.sql("select kwe_erase_account($1, $2)", [own.subject, "6".repeat(64)]);
       expect(await clean()).toMatchObject({ finished: 1, untold: 0 });

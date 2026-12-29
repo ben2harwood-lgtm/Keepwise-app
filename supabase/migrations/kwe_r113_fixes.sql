@@ -29,6 +29,18 @@ language sql stable security definer set search_path = public, pg_temp as $$
   select exists(select from kwe_safety_holds h where h.subject = kwe_held.subject)
 $$;
 
+-- An entry the timer leaves waiting to go from Resend's list keeps the sign-in's id until it has gone, so a hold keeps it there too: once it is off the
+-- list, that inbox could get our emails again.
+alter table kwe_suppression_removals add column subject uuid;
+create or replace function kwe_erase_noted(subject uuid, receipt_hash text, at timestamptz, terminal_proofs jsonb, entry text) returns void
+language plpgsql security definer set search_path = public, pg_temp as $$
+#variable_conflict use_variable
+begin
+  if at is null then perform kwe_erase_account(subject, receipt_hash, terminal_proofs);
+  else perform kws_erase_lapsed(subject, receipt_hash, at, terminal_proofs); end if;
+  insert into kwe_suppression_removals(entry, subject) values (entry, case when at is not null then subject end) on conflict do nothing;
+end $$;
+
 -- With an address: holds every account and sign-in that has it, and nothing else, for this case. Without one: only moves the day.
 -- It never says whether there was anybody, because the case may not have been checked yet.
 create function kwe_hold_account(address text, case_number text, review_on date) returns void
@@ -134,6 +146,9 @@ $$;
 create function kwe_confirmations_told(told integer) returns boolean
 language plpgsql security definer set search_path = public, pg_temp as $$
 begin
+  -- No deletion can finish between the count and the clearing, so only the ones in the alert are cleared. This lock comes first,
+  -- because removing a receipt takes the settings row second.
+  lock table kwe_erasure_jobs in share row exclusive mode;
   perform 1 from kws_settings where id for update;
   if told is distinct from kwe_untold() then return false; end if;
   update kwe_erasure_jobs set confirm = false where confirm and subject is null;
@@ -290,7 +305,8 @@ begin
   begin perform kwl_signin_clear(); exception when others then stuck := stuck + 1; end;
   -- A hold with nobody left to protect.
   delete from kwe_safety_holds h where not exists(select from auth.users a where a.id = h.subject)
-    and not exists(select from users u where u.auth_subject = h.subject) and not exists(select from kwe_erasure_jobs j where j.subject = h.subject);
+    and not exists(select from users u where u.auth_subject = h.subject) and not exists(select from kwe_erasure_jobs j where j.subject = h.subject)
+    and not exists(select from kwe_suppression_removals x where x.subject = h.subject);
   done := kws_clear_short_records_core(at);
   return done || jsonb_build_object('faults', (done->>'faults')::integer + stuck);
 end $$;
@@ -326,12 +342,13 @@ begin
     'untold', kwe_untold(),
     -- One reminder for each case, however many records it holds.
     'holds_due', (select count(distinct h.case_number) from kwe_safety_holds h where h.review_on <= (now() at time zone 'Europe/London')::date),
-    'suppressed', (select coalesce(jsonb_agg(r.entry), '[]') from (select x.entry from kwe_suppression_removals x order by random() limit 3) r))
+    'suppressed', (select coalesce(jsonb_agg(r.entry), '[]') from (select x.entry from kwe_suppression_removals x
+      where x.subject is null or not kwe_held(x.subject) order by random() limit 3) r))
   into work;
   return work;
 end $$;
 
 revoke all on function kwe_held(uuid), kwe_hold_account(text, text, date), kwe_release_hold(text), kwe_keep_untold(), kwe_untold(),
   kwe_confirmations_told(integer) from public, anon, authenticated, service_role;
-grant execute on function kwe_hold_account(text, text, date), kwe_release_hold(text), kwe_confirmations_told(integer) to service_role;
+grant execute on function kwe_held(uuid), kwe_hold_account(text, text, date), kwe_release_hold(text), kwe_confirmations_told(integer) to service_role;
 commit;

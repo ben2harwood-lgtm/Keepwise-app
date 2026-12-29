@@ -215,7 +215,7 @@ describe("email words", () => {
     const r = coolingOffNotice({ origin: "https://keepwise.uk", plan: "family-year", renewedAt: new Date("2028-01-05T10:00:00Z"),
       paidAt: new Date("2028-01-05T10:00:00Z"), deliveredAt: new Date("2028-01-25T09:00:00Z"), pence: 9900,
       periodEnd: new Date("2029-01-04T10:00:00Z"), contractMade: new Date("2027-01-05T10:00:00Z") });
-    expect(r.text).toContain("Your legal cooling-off period began on 5 January 2028. It normally ends at the end of 19 January 2028 (UK time). This notice may be late. If it is, your legal cancellation period has been extended and now ends at the end of 7 February 2028 (UK time). We are going by that later date.");
+    expect(r.text).toContain("Your legal cooling-off period began on 5 January 2028. It normally ends at the end of 19 January 2028 (UK time). If we didn’t give you the cancellation information the law requires in time, your legal cancellation period is longer than this. Either way, you can cancel and get all your money back until the end of 7 February 2028 (UK time).");
     // Nobody has decided whether it broke the law, so it says neither that it did nor that the law extended the period.
     expect(r.text).not.toMatch(/We should have sent|period has been extended\. It/);
     expect(r.text).toContain("If you cancel in time, we refund the whole payment without deducting anything for the days you have used.");
@@ -226,7 +226,7 @@ describe("email words", () => {
       paidAt: new Date("2028-01-05T10:00:00Z"), dispatchedAt: new Date("2028-01-25T09:00:00Z"), deliveredAt: new Date("2028-01-25T09:00:00Z"), pence: 9900,
       periodEnd: new Date("2029-01-04T10:00:00Z"), contractMade: new Date("2027-01-05T10:00:00Z") };
     const late = coolingOffNotice({ ...facts, asOf: new Date("2028-03-01T10:00:00Z") }).text;
-    for (const line of ["If it was, your legal cancellation period was extended and ended at the end of 7 February 2028 (UK time).", "You could cancel this renewal in that time without giving a reason.",
+    for (const line of ["your legal cancellation period was longer than this. Either way, you could cancel and get all your money back until the end of 7 February 2028 (UK time).", "You could cancel this renewal in that time without giving a reason.",
       "If you cancelled in time, we refund the whole payment", "Our own promise gave you until the end of 8 February 2028."]) expect(late).toContain(line);
     expect(late).not.toContain("You can cancel this renewal in that time");
     // The law's time has gone and our promise hasn't.
@@ -238,7 +238,7 @@ describe("email words", () => {
       paidAt: new Date("2028-01-05T10:00:00Z"), deliveredAt: new Date("2029-01-10T09:00:00Z"), pence: 9900,
       periodEnd: new Date("2029-01-04T10:00:00Z"), contractMade: new Date("2027-01-05T10:00:00Z") });
     // Renewed 5 Jan 2028: the correction window ran 6 Jan 2028 to 5 Jan 2029, so a 10 Jan 2029 notice gets 18 Jan.
-    expect(r.text).toContain("It normally ends at the end of 19 January 2028 (UK time). This notice may be late. If it is, your legal cancellation period has been extended and now ends at the end of 18 January 2029 (UK time).");
+    expect(r.text).toContain("It normally ends at the end of 19 January 2028 (UK time). If we didn’t give you the cancellation information the law requires in time, your legal cancellation period is longer than this. Either way, you can cancel and get all your money back until the end of 18 January 2029 (UK time).");
   });
   it("keeps the cancellation instructions fixed when later arrival can no longer extend the deadline", () => {
     const facts = { origin: "https://keepwise.uk", plan: "family-year" as const, paidAt: new Date("2027-01-05T10:00:00Z"),

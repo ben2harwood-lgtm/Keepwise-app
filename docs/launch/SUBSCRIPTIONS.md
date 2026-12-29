@@ -238,6 +238,7 @@ A member's bank asks about a payment, or takes it back. Stripe tells us with `ch
 4. When Stripe shows how it ended:
    - **Lost:** the member has their money back. Cancel the subscription in Stripe now, with no refund, if it is still running. If the payment is listed as a failed refund, close that hold too, with the dispute as its case. Then `select kws_close_dispute('<dispute id>', 'lost', '<case reference>');`.
    - **Won:** `select kws_close_dispute('<dispute id>', 'won', '<case reference>');`. The member can turn renewal back on. A refund they had asked for is owed again. A renewal bill left as a draft in Stripe is still held: finalise it only if the member wants to carry on.
+   - **Closed without becoming a dispute** (Stripe says `warning_closed` or `prevented`): the same as won, with that word as the result: `select kws_close_dispute('<dispute id>', 'warning_closed', '<case reference>');`.
 
    It answers `true` once. `false` means no open dispute has that number.
 

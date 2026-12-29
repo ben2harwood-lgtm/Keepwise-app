@@ -44,10 +44,10 @@ async function reviewing(request: Request): Promise<boolean> {
 
 /**
  * The iPhone app asks this just before Apple's payment sheet. It says no when the household already has a membership, or
- * another way to buy is open, and otherwise holds the household's place for 30 minutes. It takes no payment and grants nothing.
+ * another way to buy is open, and otherwise holds the household's place for 26 hours: longer than a parent or bank has to approve it. It takes no payment and grants nothing.
  * `account` is the mark of the adult the screen was drawn for (account-mark.ts). `attempt` is the id the screen made for this press of Subscribe: the same one may ask again, another waits. With `cancelled: true`
- * the sheet was closed without buying, and that attempt's place is given back. With `waiting: true` Apple is waiting for somebody's
- * approval, and the place is held for 26 hours, on the website too.
+ * nothing was bought, and that attempt's place is given back. With `waiting: true` Apple is waiting for somebody's
+ * approval: the 26 hours start again, and that attempt can't be started twice.
  * `testShopOnly` tells the app to check for Apple's test shop once more, right before the sheet (AppleStore.swift).
  */
 export async function POST(request: Request): Promise<Response> {

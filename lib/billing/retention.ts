@@ -20,15 +20,15 @@ const SIGN_IN_PAGES = 3;
 export const ACCOUNTS_PER_RUN = 5;
 /**
  * The site's host allows 50 outgoing requests a run on its free plan. The most a run can make: 8 of its own (the access
- * period, the short records, three pages of sign-ins, the list, its place in the list, the note that it ran), 2 for each
+ * period, the short records, three pages of sign-ins, the list, its place in the list, the note that it ran), 3 for each
  * deletion left to finish, and for each account 6, plus 3 for every checkout still open. Where Resend sends our email there
- * are 3 more for each account and deletion left to finish, to tell them it is done and note that (tell), 1 for each account and each entry left on its list, and 1 to note those that went (lib/suppressions.ts). A run takes
+ * are 4 more for each account and deletion left to finish, to look for a hold, tell them it is done and note that (tell), 1 for each account and each entry left on its list, and 1 to note those that went (lib/suppressions.ts). A run takes
  * as many accounts as fit, up to 5. One with too many open checkouts to fit has some of them settled each time it comes round,
  * at 4 each, until it does (Astra roll-44 Q05 J01-16). The timer runs four times a day, and any account more than two days late
  * counts as a fault. In an outage the database library may repeat a read, which can go over.
  */
 export const REQUESTS_PER_RUN = 50;
-const OWN_REQUESTS = 8, JOB_REQUESTS = 2, ACCOUNT_REQUESTS = 6, CHECKOUT_REQUESTS = 3, SETTLE_REQUESTS = 4, TELL_REQUESTS = 3;
+const OWN_REQUESTS = 8, JOB_REQUESTS = 3, ACCOUNT_REQUESTS = 6, CHECKOUT_REQUESTS = 3, SETTLE_REQUESTS = 4, TELL_REQUESTS = 4;
 const OVERDUE_MS = 2 * 86_400_000;
 const EXPECTED_HOLD = /^(?:not_lapsed|cancellation_pending|payment_in_progress|subscription_live|checkouts_left|support_hold)$/;
 
@@ -185,22 +185,29 @@ export async function eraseLapsedMembers(db: SupabaseClient, now: Date,
     // One still held days later needs a person, and is already counted below.
     if (!EXPECTED_HOLD.test(reason) && Date.parse(at) - Date.parse(row.due) <= OVERDUE_MS) result.faults += 1;
   };
+  /** Whether support is keeping the clean-up away from this account (kwe_safety_holds). Null: it couldn't be read, so nothing is done either. */
+  const onHold = async (subject: string) => { const held = await db.rpc("kwe_held", { subject }); return held.error || typeof held.data !== "boolean" ? null : held.data; };
   /**
    * The deletion itself stored that this email is owed. That note goes only once the email has, so one that failed, had no
    * sender or no address, or was cut off by a crash, is still there for support, and holds nothing about the adult.
    */
-  const tell = async (to: string | null | undefined, key: string) => {
+  const tell = async (to: string | null | undefined, key: string, subject: string) => {
     if (!owed) return;
-    if (!sender || !to || !await tellDeleted(sender, to, key)) { result.untold += 1; result.faults += 1; return; }
+    // A support case that began since the list was read means this inbox may not be theirs alone (roll-120 Q03 J01-1).
+    if (!sender || !to || await onHold(subject) !== false || !await tellDeleted(sender, to, key)) { result.untold += 1; result.faults += 1; return; }
     // If this isn't written, support hears about one that did arrive, which is the safe way round.
     await db.from("kwe_erasure_jobs").update({ confirm: false }).eq("receipt_hash", key);
   };
   for (const one of work.jobs) {
+    // Placed since the list was read: it waits, as one that was listed as held would, and that is no fault. Not knowing is one.
+    const held = await onHold(one.subject);
+    if (held) result.pending -= 1;
+    if (held !== false) continue;
     try { await finishStoredJob(db, one, owed && one.confirm === true, removeProvider); result.finished += 1; } catch { continue; /* stays pending for the next run */ }
-    if (one.confirm) await tell(one.email, one.receipt_hash);
+    if (one.confirm) await tell(one.email, one.receipt_hash, one.subject);
   }
   // Late ones count before any is deleted, so a missed time limit is never hidden by the run that ends it.
-  result.faults += work.pending - result.finished + work.overdue;
+  result.faults += result.pending - result.finished + work.overdue;
 
   // Addresses still on Resend's list after their account went. With nothing to look up this time, check that the key still can.
   result.suppressed = entries.length && await forgetSuppressions(db, entries);
@@ -230,7 +237,7 @@ export async function eraseLapsedMembers(db: SupabaseClient, now: Date,
       await finish(db, key);
       result.erased += 1;
       // Resend would not send to an address on its list, so support hears about that one instead.
-      await tell(entry ? null : row.email, one.receipt_hash);
+      await tell(entry ? null : row.email, one.receipt_hash, row.auth_subject);
     } catch (error) {
       hold(row, error instanceof Error ? error.message : "erasure_unavailable");
     }

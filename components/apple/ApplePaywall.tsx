@@ -162,6 +162,11 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash, b
     };
   }, [productIds, signedIn, accountHash, buying]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  /** The server holds a place for 26 hours from the start, so every way out that bought nothing gives it back. */
+  async function giveBack() {
+    if (attempt.id && await releasePurchase(attempt.id)) attempt.id = null;
+  }
+
   async function buy(product: StoreProduct) {
     const productId = product.id;
     const store = appleStore();
@@ -184,15 +189,22 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash, b
       attempt.id ??= newAttempt();
       // J01-5: the server first says whether this account may buy, and gives the token Apple links the purchase to.
       const start = await startPurchase(productId, attempt.id, accountHash, reviewer ? store : null);
+      const other = start.kind === "go" && accountHash !== null && start.account !== accountHash;
+      if (showing.gone && start.kind === "go") await giveBack();
       if (showing.gone) return; // The screen closed, or another adult signed in, while the server answered: no sheet.
       if (start.kind === "sign-in") return setStatus("signIn");
       if (start.kind === "refused") return setStatus("notNow");
-      if (start.kind === "unavailable") return setStatus("unavailable"); // The server's token is unusable: no sheet.
-      if (start.kind === "failed") return setStatus("failed"); // No sheet opened: nothing was bought.
+      if (start.kind === "unavailable" || start.kind === "failed") { // No sheet opened, so nothing was bought. Unavailable: the server's token is unusable.
+        setStatus(start.kind);
+        return await giveBack();
+      }
       // Roll-85 Q02 J01-3: the server's answer must be about the adult this screen belongs to (the page always passes
       // that adult's mark when someone is signed in). Another account has signed in since the screen was drawn: no
       // sheet, and the screen asks to sign in again.
-      if (accountHash !== null && start.account !== accountHash) return setStatus("signIn");
+      if (other) {
+        setStatus("signIn");
+        return await giveBack();
+      }
       sheet = true;
       const result = await store.purchase({ productId, appAccountToken: start.accountToken, account: start.account,
         ...(start.testShopOnly ? { testShopOnly: true } : {}) });
@@ -205,9 +217,11 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash, b
         setStatus("uncertain"); // Waiting for a parent or the bank, who may say no.
         void waitingPurchase(productId, attempt.id, accountHash);
       }
-      else if (result.status === "failed") setStatus("failed");
-      // Cancelled: nothing changes on the screen, and the household's place is given back.
-      else if (attempt.id && await releasePurchase(attempt.id)) attempt.id = null;
+      else {
+        // Nothing was bought, so the household's place is given back. Cancelled: nothing changes on the screen.
+        if (result.status === "failed") setStatus("failed");
+        await giveBack();
+      }
     } catch {
       // Roll-85 Q05 W2.11: once Apple's sheet may have opened, a broken answer says nothing about the payment.
       if (!showing.gone) setStatus(sheet ? "uncertain" : "failed");

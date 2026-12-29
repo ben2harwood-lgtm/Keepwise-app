@@ -171,7 +171,7 @@ async function apple({ db, talk }: Pick<Run, "db" | "talk">, account: string): P
     if (charging) talk.say("  Deleting the account doesn't stop Apple charging them, and they lose access. Before you delete it, tell them in the safe way to cancel with Apple as well: https://apps.apple.com/account/subscriptions");
     if (waiting) talk.say("  If that purchase goes through after the deletion, Apple charges them and nothing opens. Before you delete it, tell them in the safe way. They can have it declined, or wait until they know.");
   } catch {
-    talk.say("  Apple           couldn't be checked. Ask them in the safe way whether they pay Apple. Deleting the account doesn't stop that");
+    talk.say("  Apple           couldn't be checked. Ask them in the safe way whether they pay Apple, and whether a purchase in the app is still waiting for somebody's approval. Deleting the account doesn't stop either: Apple can still charge them, and nothing opens. They can have it declined, or wait until they know");
   }
 }
 

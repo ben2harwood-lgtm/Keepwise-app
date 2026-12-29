@@ -52,6 +52,7 @@ function fakeDb(members: Member[], opts: { pending?: string[]; refuse?: Record<s
       place.account = args.account_id ? `${args.account_due}${args.account_id}` : ""; place.urgent = args.account_urgent === true;
       return { data: null, error: null };
     }
+    if (fn === "kwe_held") return { data: false, error: null };
     if (fn === "kwe_suppressions_removed") return { data: null, error: null };
     if (fn === "kwa8b_retire_intent") { checkouts[String(args.intent).split("-")[0]] -= 1; return { data: null, error: null }; }
     if (fn === "kws_erase_lapsed" || fn === "kwe_erase_noted") {
@@ -313,19 +314,19 @@ describe("eraseLapsedMembers", () => {
     const { db, calls } = fakeDb(members, { pending, checkouts: Object.fromEntries(members.map(m => [m.user_id, 3])) });
     const removeProvider = async () => {};
     await eraseLapsedMembers(db, new Date(), { ...small, removeProvider });
-    // 8 + 5 × 2 + 2 × (6 + 3 × 3) = 48. A third would make 63.
-    expect(tried(calls)).toEqual(["s1", "s2"]);
+    // 8 + 5 × 3 + 1 × (6 + 3 × 3) = 38. A second would make 53.
+    expect(tried(calls)).toEqual(["s1"]);
     await eraseLapsedMembers(db, new Date(), { ...small, removeProvider });
-    expect(tried(calls)).toEqual(["s1", "s2", "s3", "s4"]);
-    // With none open, five of each: 8 + 5 × 2 + 5 × 6 = 48.
+    expect(tried(calls)).toEqual(["s1", "s2"]);
+    // With none open: 8 + 5 × 3 + 4 × 6 = 47.
     const usual = fakeDb(members, { pending });
     await eraseLapsedMembers(usual.db, new Date(), { ...small, removeProvider });
-    expect(tried(usual.calls)).toHaveLength(ACCOUNTS_PER_RUN);
-    // With an email for each: 8 + 5 × 2 + 3 × (6 + 3) = 45. A fourth would make 54.
+    expect(tried(usual.calls)).toHaveLength(4);
+    // With an email for each: 8 + 5 × 3 + 2 × (6 + 4) = 43. A third would make 53.
     mocks.words = true; onTestFinished(() => { mocks.words = false; });
     const emailed = fakeDb(members, { pending, email: "a@example.test" });
     await eraseLapsedMembers(emailed.db, new Date(), { ...small, removeProvider, sender: { name: "outbox", send: async () => ({ id: "em" }) } });
-    expect(tried(emailed.calls)).toHaveLength(3);
+    expect(tried(emailed.calls)).toHaveLength(2);
   });
 
   it("passes read-only proofs that abandoned checkouts have ended, and holds an account whose checkout may still be paid", async () => {

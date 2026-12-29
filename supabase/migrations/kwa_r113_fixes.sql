@@ -1,13 +1,18 @@
 -- Apple subscriptions, after Astra's last January check (H04, H05, H08 and roll-113 Q02). Apply after kwa_r106_fixes.sql, whose
 -- functions these replace.
 -- Rollback: put back kwa_start, kwa_apply, kwa_note_unresolved and kwa_tidy from kwa_r106_fixes.sql, and kwa_alerts_due and
---   kwa_alerts_told from kwa_apple.sql, then drop kwa_wait, kwa_waiting, kwa_close_alert and kwa_alerts.closed_at.
+--   kwa_alerts_told from kwa_apple.sql, then drop kwa_wait, kwa_waiting, kwa_close_alert, kwa_alerts.closed_at and kwa_reservations.waiting.
 begin;
 
 -- Support has dealt with it (kwa_close_alert). Until then it is listed again every day.
 alter table kwa_alerts add column closed_at timestamptz;
 
--- As in kwa_r106_fixes.sql, and an attempt that waits for approval (kwa_wait) can't start again, on its own phone either.
+-- Apple is known to be waiting for somebody's approval (kwa_wait).
+alter table kwa_reservations add column waiting boolean not null default false;
+
+-- As in kwa_r106_fixes.sql, with two changes: an attempt that waits for approval can't start again, on its own phone either; and the
+-- place is held for 26 hours from the start, not 30 minutes, so a phone that never manages to say it is waiting still can't lead to a
+-- second payment on the website (roll-120 Q02 J01-1). Closing Apple's sheet, or a purchase that failed, gives the place back.
 create or replace function kwa_start(adult uuid, product text, sharing boolean, attempt uuid, reviewing boolean default false) returns text
 language plpgsql security definer set search_path = public, pg_temp as $$
 declare why text;
@@ -20,14 +25,14 @@ begin
   why := kwa_billing_source(adult, sharing);
   if why is not null then return why; end if;
   if not reviewing and exists(select 1 from kwa_reservations r where r.user_id = adult and r.until > clock_timestamp()
-      and (r.attempt is distinct from kwa_start.attempt or r.until > clock_timestamp() + interval '30 minutes')) then return 'pending'; end if;
-  insert into kwa_reservations as r (user_id, product, until, attempt) values (adult, product, clock_timestamp() + interval '30 minutes', attempt)
-    on conflict (user_id) do update set product = excluded.product, until = excluded.until, attempt = excluded.attempt,
+      and (r.attempt is distinct from kwa_start.attempt or r.waiting)) then return 'pending'; end if;
+  insert into kwa_reservations as r (user_id, product, until, attempt) values (adult, product, clock_timestamp() + interval '26 hours', attempt)
+    on conflict (user_id) do update set product = excluded.product, until = excluded.until, attempt = excluded.attempt, waiting = false,
       started = case when r.attempt = excluded.attempt then r.started else excluded.started end;
   return null;
 end $$;
 
--- The phone says Apple is waiting for somebody's approval (Ask to Buy, or the bank). The place is then held for 26 hours: Apple drops
+-- The phone says Apple is waiting for somebody's approval (Ask to Buy, or the bank). The 26 hours start again: Apple drops
 -- an unanswered request after 24 (support.apple.com/en-us/105055) and never tells an app about a refusal. The purchase itself ends
 -- the wait sooner. Nothing is held when it has already arrived. The start is kept, so the payment is still recognised.
 create function kwa_wait(adult uuid, product text, attempt uuid) returns void
@@ -37,8 +42,8 @@ begin
   if attempt is null then raise exception 'apple_attempt'; end if;
   perform kwa_lock_people(array[adult]);
   if kwa_live(adult) or not exists(select 1 from users where id = adult) then return; end if;
-  insert into kwa_reservations as r (user_id, product, until, attempt) values (adult, product, clock_timestamp() + interval '26 hours', attempt)
-    on conflict (user_id) do update set product = excluded.product, until = excluded.until, attempt = excluded.attempt,
+  insert into kwa_reservations as r (user_id, product, until, attempt, waiting) values (adult, product, clock_timestamp() + interval '26 hours', attempt, true)
+    on conflict (user_id) do update set product = excluded.product, until = excluded.until, attempt = excluded.attempt, waiting = true,
       started = case when r.attempt = excluded.attempt then r.started else excluded.started end;
 end $$;
 -- Until when an adult's Apple purchase may still be under way, for the deletion page and support. Null once it has arrived.
