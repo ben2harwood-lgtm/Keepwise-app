@@ -173,5 +173,5 @@ a:focus-visible{outline:3px solid #f4d49e;outline-offset:3px;border-radius:2px}
 </body>
 </html>
 `;
-  return holdingPrivacyHeld() ? page : page.replace("<footer>", `<footer><p style="max-width:46rem;margin:0 0 1rem;font-size:.9375rem;color:#c6e2d3">${escape(`${HOLDING_PRIVACY.wording} ${PRIVACY_VERIFICATION.supportInboxWords}`)}</p>`);
+  return holdingPrivacyHeld() ? page : page.replace("<footer>", `<footer><p style="max-width:46rem;margin:0 0 1rem;font-size:.9375rem;color:#c6e2d3">${escape(`${HOLDING_PRIVACY.wording} ${PRIVACY_VERIFICATION.supportInboxWords}`)}</p><p style="max-width:46rem;margin:0 0 1rem;font-size:.9375rem;color:#c6e2d3">${escape(HOLDING_PRIVACY.objection)}</p>`);
 }

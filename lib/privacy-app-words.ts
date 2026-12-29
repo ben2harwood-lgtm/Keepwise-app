@@ -160,7 +160,7 @@ export const NOTICE_ADDITIONS = {
   /** The place held at our end while Apple waits for approval (kwa_wait in kwa_r113_fixes.sql). The phone's own note is appleWaiting. */
   appleHold: {
     id: "CLM-1227-082",
-    lines: ["When you start a purchase in our iPhone app, we also keep the membership you chose, when you started, a random code for that purchase and a time limit, which is 26 hours from when we last heard that it was waiting, so you don’t pay twice. We remove this when the purchase finishes or you cancel it. If neither happens, our regular clean-up removes it once the time has passed."],
+    lines: ["When you start a purchase in our iPhone app, we also keep the membership you chose, when you started, a random code for that purchase and a time limit, so you don’t pay twice. The limit is 26 hours, and starts again each time we hear that the purchase is still waiting. We remove all this when Apple confirms that purchase to us or you cancel it. Otherwise our regular clean-up removes it once the time has passed."],
   },
   /** /terms while sharing is off, without naming a feature nobody can use yet (Astra roll-117 Q05 J01-7). Until it's approved, CLM-028 stays. */
   termsHolder: {
