@@ -175,6 +175,8 @@ it("refuses a card number run together with other digits", () => {
     // JCB and Diners Club, alone and with a digit more (roll-61 Q01 J01-4).
     "3566002020360505", "35660020203605051", "30569309025904", "305693090259041", "938520000023237",
     // Nineteen digits, alone and joined to an expiry date (roll-106 Q12 J01-3).
-    "4000000000000000006", "4000 0000 0000 0000 00612/30", "12/30 4000 0000 0000 0000 006"]) expect(refProblem(card), card).toBe("card");
+    "4000000000000000006", "4000 0000 0000 0000 00612/30", "12/30 4000 0000 0000 0000 006",
+    // Maestro and JCB, of any length, with the expiry date after or before (roll-113 Q05 J01-1).
+    "5018 0000 0000 0000 00712/30", "3528 0000 0000 0000 712/30", "12/305018 0000 0000 0000 007", "12/2030 3528 0000 0000 0000 7", "35280000000000007 1230 123", "12/305018 0000 0000 0000 007 123"]) expect(refProblem(card), card).toBe("card");
   for (const ref of ["CAD 1234 11/01/2027", "NFRC240112345678", "PB-2027-0111-9981", "123456789012"]) expect(refProblem(ref), ref).toBeNull();
 });

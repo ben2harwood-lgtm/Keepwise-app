@@ -57,10 +57,13 @@ describe("a plan for each person (roll-31 Q03 J01-2)", () => {
     expect(page).toContain("Plan 2: A child, started Saturday 9 January 2027");
     expect(page).toContain("Plan 1: A child, started Monday 11 January 2027Secure your accounts");
     expect(page).toContain(NEW.startOther);
-    // On paper, each plan's facts are its own.
-    const paper = page.slice(page.indexOf("Dates and references"));
-    expect(paper.indexOf("CHILD 1")).toBeGreaterThan(paper.indexOf("Plan 1"));
-    expect(paper.indexOf("CHILD 1")).toBeLessThan(paper.indexOf("Plan 2"));
+    // On paper, only the plan on the screen, by its own name (G06 J01-3).
+    const paper = (current: string) => { const html = shown(money, { ...book, current }); return html.slice(html.indexOf("Dates and references")); };
+    expect(paper("a")).toContain("CHILD 1");
+    expect(paper("a")).toContain("Plan 1: A child");
+    expect(paper("a")).not.toContain("Plan 2");
+    expect(paper("b")).toContain("Plan 2: A child");
+    expect(paper("b")).not.toMatch(/CHILD 1|Plan 1/);
   });
 });
 

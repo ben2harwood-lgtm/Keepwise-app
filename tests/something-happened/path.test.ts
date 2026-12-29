@@ -289,6 +289,23 @@ describe("closed, and sending nothing", () => {
     expect(read("features/something-happened/browser.ts"))
       .not.toMatch(/sessionStorage|indexedDB|document\.cookie|\bfetch\(|sendBeacon|XMLHttpRequest|useMember|updateMember|recordEvent|postMessage/);
   });
+  it("never loads a linked page before it is pressed, because that would tell the site which problem was chosen (H06 J01-1)", () => {
+    const linked = files.filter((file) => /\bnext\/(link|router)\b/.test(read(`features/something-happened/${file}`)));
+    expect(linked.length).toBeGreaterThan(3);
+    for (const file of linked) {
+      const code = read(`features/something-happened/${file}`);
+      // One name for it, so every use can be found.
+      expect(code.match(/^.*\bnext\/(link|router)\b.*$/gm), file).toEqual(['import Link from "next/link";']);
+      expect(code.match(/\bLink\b(?! from)/g)!.length, file).toBe(code.match(/<Link prefetch=\{false\} |<\/Link>/g)!.length);
+    }
+    // Shared parts can hold links of their own. Check a new one for links that load early before adding it here.
+    const shared = files.flatMap((file) => [...read(`features/something-happened/${file}`).matchAll(/from "(\.\.?\/[^"]*|next\/[^"]*)"/g)]
+      .map(([, path]) => path.startsWith("next/") ? path : new URL(path, `file:///features/something-happened/${file}`).pathname.slice(1)))
+      .filter((path) => path.startsWith("next/") || (!path.startsWith("features/something-happened/") && [`${path}.tsx`, `${path}/index.tsx`].some((name) => existsSync(new URL(`../../${name}`, import.meta.url)))));
+    expect([...new Set(shared)].sort()).toEqual(["components/free-tools/EarlyLeave", "components/free-tools/LeavePage", "components/safety/WatchedDevice",
+      "features/calendar-reminders/ui/button", "next/link", "next/navigation"]);
+    for (const file of files) expect(read(`features/something-happened/${file}`), file).not.toMatch(/from "@\/|useRouter|rel="(prefetch|preload|prerender)"|speculationrules/);
+  });
 });
 
 describe("wording", () => {
@@ -416,7 +433,8 @@ describe("wording", () => {
     const both = text(renderToStaticMarkup(createElement(Path as never, { plan: money, day: "2027-01-11", initial: opened([{ id: "a", done: true, record: over }, { id: "b", done: false, record: { ...emptyRecord, ...refused } }], "a") } as never)));
     expect(both).not.toContain("Nothing left to do");
     inOrder(both, "This plan is finished", "Me", "Decide whether to go to the ombudsman");
-    expect(both).toContain("Send your complaint to the ombudsman by");
+    // The other plan's own dates aren't on this one's paper.
+    expect(both).not.toContain("Send your complaint to the ombudsman by");
   });
   it("keeps help for a child who may hurt themselves in sight before the first question", () => {
     for (const html of [shown(bullying, {}), shown(picture, {})]) inOrder(text(html), SHARED.urgent, bullyingWords.BULLYING.hurting, APPROVED.lifeAtRisk, APPROVED.crisis, "Do this next");

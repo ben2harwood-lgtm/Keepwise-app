@@ -67,6 +67,7 @@ export const NEW = {
   notYet: "Not added yet. Press the button to add it.",
   notKept: "Your latest changes aren't kept on this device. Write your dates and reference numbers down before you leave this page.",
   printed: "A printout or saved file is a separate copy. Check who could see it before you make one. It stays until you get rid of it.",
+  printsOne: "This prints only the plan on the screen. Open each other plan to print it too.",
   printKeep: "Keep this somewhere private.",
   giftCard: "Paid with a gift card? Contact the gift card company now too, and ask it to block the card. Find its number on the card or its own website.",
   dontWrite: "Leave out names, phone numbers, account numbers, card numbers and passwords.",

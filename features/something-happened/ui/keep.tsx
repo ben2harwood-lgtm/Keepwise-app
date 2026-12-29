@@ -241,8 +241,10 @@ export function useKept<R>(slot: Slot<R>, { plans, blank, dirty, halfTyped, show
   };
 }
 
-export function KeepPanel<Step extends string>({ problem, keepNote, kept, started, alone, clearable, finished, prints, title, waiting, onOpen, onClear }: {
+export function KeepPanel<Step extends string>({ problem, keepNote, kept, started, alone, clearable, finished, prints, several, title, waiting, onOpen, onClear }: {
   problem: Problem; keepNote?: string; kept: ReturnType<typeof useKept>; started: boolean; alone: boolean; clearable: boolean; finished: boolean; prints: boolean; title: string;
+  /** There are other plans here, which a printout of this one leaves out. */
+  several: boolean;
   /** Steps with something typed that hasn’t been added yet, with their numbers. */
   waiting: readonly { step: Step; number: number }[]; onOpen: (step: Step) => void; onClear: () => void;
 }) {
@@ -296,7 +298,7 @@ export function KeepPanel<Step extends string>({ problem, keepNote, kept, starte
     </details>}
 
     {started && prints && !kept.stale && !unsure && <>
-      <p>{NEW.printed}</p>
+      <p>{NEW.printed}{several && ` ${NEW.printsOne}`}</p>
       <button type="button" className="button button-secondary" data-kw-print onClick={() => void printPage()}>Print a copy</button>
     </>}
     {stored && !asking && <button ref={askButton} type="button" className="button button-secondary" onClick={() => setAsking({ version: kept.version() })}>Delete this record</button>}

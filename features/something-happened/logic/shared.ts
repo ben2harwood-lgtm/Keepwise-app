@@ -33,12 +33,22 @@ function looksLikeCard(value: string): boolean {
     // A card may sit anywhere among more digits than it has.
     const digits = run.replace(/\D/g, "");
     if ([...digits].some((_, from) => [14, 15, 16, 19].some((length) => digits.length > length && startsLikeCard(digits.slice(from, from + length))))) return true;
+    if (cardAndExpiry(digits)) return true;
     const parts = run.split(/\D+/);
     return parts.some((_, from) => parts.some((__, to) => to >= from && isCard(parts.slice(from, to + 1).join(""))));
   });
 }
 /** Fourteen digits for Diners Club, fifteen for American Express, sixteen for most others, and nineteen for the longest. Stricter than a number on its own, so few real references are refused. */
 const startsLikeCard = (digits: string) => /^(3(0[0-5]|[689]\d)\d{11}|3[47]\d{13}|(4\d|5[1-5]|2[2-7]|35|6\d)\d{14}|(4\d|35|6\d)\d{17})$/.test(digits) && isCard(digits);
+/** A card of any length run together with its expiry date, before it or after it, and then perhaps its security code. */
+function cardAndExpiry(digits: string): boolean {
+  const expiry = "(0[1-9]|1[0-2])(20)?[2-4]\\d", code = "(\\d{3,4})?";
+  return [13, 14, 15, 16, 17, 18, 19].some((length) => [0, 4, 6].some((from) => {
+    const before = digits.slice(0, from), after = digits.slice(from + length);
+    return isCard(digits.slice(from, from + length))
+      && (from ? new RegExp(`^${expiry}$`).test(before) && new RegExp(`^${code}$`).test(after) : new RegExp(`^${expiry}${code}$`).test(after));
+  }));
+}
 function isCard(digits: string): boolean {
   if (!/^[2-6]\d{12,18}$/.test(digits)) return false;
   const sum = [...digits].reverse().reduce((total, digit, index) => {

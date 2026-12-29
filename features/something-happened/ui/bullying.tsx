@@ -195,5 +195,5 @@ export const bullying: Plan<BullyingRecord, BullyingStep, BullyingNextId> = {
   bodies: { listen: Listen, crime: Crime, keep: Keep, app: App, school: School, after: After },
   contactSteps: { police: "crime", school: "school", complaint: "school", further: "school" },
   rows, sources: BULLYING_SOURCES,
-  sourceNote: <>Last checked 22 December 2026. The first steps come from our <Link href="/guides/cyberbullying">online bullying guide</Link> and <a href="/emergency">emergency signpost</a>. The rest comes from:</>,
+  sourceNote: <>Last checked 22 December 2026. The first steps come from our <Link prefetch={false} href="/guides/cyberbullying">online bullying guide</Link> and <a href="/emergency">emergency signpost</a>. The rest comes from:</>,
 };
