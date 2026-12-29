@@ -19,7 +19,13 @@ const accounts = reviewerAddresses(process.env);
 if (!accounts.length) { console.error("No reviewer address is set (REVIEWER_NONE_EMAIL, REVIEWER_EXPIRED_EMAIL, REVIEWER_ACTIVE_EMAIL, REVIEWER_DELETION_EMAIL), or none looks like review-<eight or more random letters and digits>@keepwise.uk."); process.exit(2); }
 for (const slot of SLOTS) {
   const account = accounts.find((a) => a.slot === slot);
-  console.log(`${slot}: ${account ? account.email : "not set, skipped"}`);
+  console.log(`${slot}: ${account ? account.email : "NOT SET"}`);
+}
+// Roll-122 store Q02 J01-3: the stores get all four accounts, so all four must be set, each its own address.
+const distinct = new Set(accounts.map((a) => a.email.toLowerCase())).size;
+if (SLOTS.some((slot) => !accounts.some((a) => a.slot === slot)) || distinct !== SLOTS.length) {
+  console.error(`\nAll ${SLOTS.length} reviewer addresses must be set, each different. Nothing changed.`);
+  process.exit(2);
 }
 if (!write) { console.log("\nNothing changed. Run again with --write to set these accounts."); process.exit(0); }
 
@@ -31,4 +37,5 @@ const db = createClient(url, key, { auth: { persistSession: false } });
 
 const { results } = await setReviewerAccounts(db, process.env);
 for (const result of results) console.log(`${result.slot}: ${result.ok ? "set" : `NOT SET (${result.problem})`}`);
-process.exit(results.every((r) => r.ok) ? 0 : 1);
+// All four must be set: one that wasn't, or a missing answer, fails the run.
+process.exit(results.length === SLOTS.length && SLOTS.every((slot) => results.some((r) => r.slot === slot && r.ok)) ? 0 : 1);

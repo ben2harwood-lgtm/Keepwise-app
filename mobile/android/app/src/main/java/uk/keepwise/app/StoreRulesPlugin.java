@@ -193,7 +193,8 @@ public class StoreRulesPlugin extends Plugin {
     @PluginMethod
     public void openHome(PluginCall call) {
         Integer course = call.getInt("course");
-        if (course != null && course >= 0 && course <= 10) saveCourse(course);
+        // Roll-122 store Q02 J01-4: what is kept changes only through the main-frame-only bridge (mainFrameOnlyBridge).
+        if (course != null && course >= 0 && course <= 10 && mainFrameOnlyBridge()) saveCourse(course);
         getActivity().runOnUiThread(() -> {
             call.resolve();
             // Home replaces the page: a queued lock screen must not overwrite Home or keep it hidden.
@@ -264,6 +265,7 @@ public class StoreRulesPlugin extends Plugin {
 
     @PluginMethod
     public void setPlanSaved(PluginCall call) {
+        if (!mainFrameOnlyBridge()) { call.reject("unavailable"); return; }
         boolean saved = Boolean.TRUE.equals(call.getBoolean("saved"));
         getContext().getSharedPreferences("keepwise_app", Context.MODE_PRIVATE).edit().putBoolean(PLAN_SAVED, saved).apply();
         call.resolve();
@@ -286,6 +288,7 @@ public class StoreRulesPlugin extends Plugin {
 
     @PluginMethod
     public void forgetCourse(PluginCall call) {
+        if (!mainFrameOnlyBridge()) { call.reject("unavailable"); return; }
         saveCourse(0);
         call.resolve();
     }

@@ -52,7 +52,8 @@ then the App Store copy leaves the HOME SCREEN WIDGETS section out (it is marked
 - **Developer name:** The company's full registered name from `NEXT_PUBLIC_LEGAL_NAME` (Ben checks it matches the
   verified developer account; a trading name only through Apple's developer-name process).
 - **Category:** Lifestyle (primary), Education (secondary). Play: Lifestyle. Never the Kids category, never "Made for
-  Kids". Play target audience: 18 and over only.
+  Kids". Play target audience: Ben decides from the assessment in STORE-PACK-V1.md section 2 (adults only, or adults
+  and children together with Google's Families rules).
 - **Support URL:** https://keepwise.uk/trust · **Privacy policy:** https://keepwise.uk/privacy · **Terms of Use:**
   https://keepwise.uk/terms (open each signed out on a phone before submission; none may show the holding page)
 - **Age rating:** No rating is predicted here. Ben (or the person he names) answers Apple's and Google's
@@ -113,19 +114,22 @@ the section is removed from the version 3 description; nothing above adds a new 
 
 No "What's New" text: App Store Connect doesn't offer that field for a first version (Q06 J01-6).
 
-App Store Connect **License Agreement**: Ben and the legal check decide between Apple's standard EULA plus the
-KeepWise terms at /terms, or a custom EULA. Whatever is chosen, /terms must contain the subscription terms before the
+App Store Connect **License Agreement**: Apple's standard EULA only, for January (roll-117 Q01 J01-2), linked in the
+description and on the purchase screen. No custom EULA. /terms must contain the subscription terms before the
 purchase journey is tested (Q06 J01-2; STORE-PACK-V1.md section 5, steps 5 and 8).
 
 ### Google Play (Android)
 
 - **Short description (80 max):** A code word card, check-in reminders, step-by-step guides and a family course.
-- **Full description:** the App Store description above, with these two changes:
+- **Full description:** the App Store description above, with these changes:
   1. In A FAMILY CODE WORD, the last sentence reads: "You can keep your code word card and saved plan behind your fingerprint, face or screen lock, where your phone supports it."
   2. The MEMBERSHIP section reads: "KeepWise is free to download. Who to contact, the code word card, check-in reminders and some guides work without signing in. The full guide library, member course lessons and your household plan need an active paid membership. If you already have a KeepWise membership, sign in to use it. Memberships can't be bought in this app."
   3. Apple's licence agreement line is left out (Android has none), and after the 999 line comes this line (roll-112
      Q03 J01-4, Google's government-information rule; CLM-9323, pending Ben + Astra):
      > KeepWise is independent and doesn't represent the government, the police or the NHS. Official sources for the public service contacts in the app: 999 and 101, police.uk; 111, nhs.uk; CEOP, ceop.police.uk; Report Fraud, reportfraud.police.uk; government help pages, gov.uk, gov.wales, mygov.scot and nidirect.gov.uk.
+  4. With the Health apps declaration ticked (STORE-PACK-V1.md section 2), the description ends with this line
+     (roll-117 Q05 J01-1; CLM-9325, pending Ben + Astra):
+     > KeepWise is not a medical device and does not diagnose, treat, cure or prevent any medical condition. Consult a healthcare professional for medical advice, diagnosis or treatment.
 - **Data safety:** STORE-PACK-V1.md section 4, the full-launch inventory. There is no short answer: the website
   inside the app is part of the app for both stores, so sign-in, payment records and security records
   all count. Household sharing is off at launch (Ben, 29 Dec): leave out the lines only sharing collects (Q06 J01-10).
@@ -149,6 +153,7 @@ purchase journey is tested (Q06 J01-2; STORE-PACK-V1.md section 5, steps 5 and 8
 | CLM-9310 | Terms of Use and privacy links line (new; Apple subscription metadata) |
 | CLM-9324 | Apple's standard licence agreement (EULA) link, App Store only (roll-112 Q01 J01-2; only with Apple's standard EULA) |
 | CLM-9323 | Google Play only: KeepWise is independent of the government, police and NHS, and where its contact details come from (roll-112 Q03 J01-4) |
+| CLM-9325 | Google Play only: medical disclaimer at the end of the description (roll-117 Q05 J01-1; needed with the Health apps declaration) |
 | CLM-9311 | Google Play short description (replaces CLM-5403) |
 | CLM-9312 to CLM-9315 | Screenshot captions (see Screenshots). CLM-9316 is withdrawn (29 Dec) |
 | CLM-9317, CLM-9318 | Apple and Google reviewer notes (STORE-PACK-V1.md section 3; replace CLM-5413) |
@@ -263,10 +268,10 @@ planning only. Final store images come from the signed release builds on real de
 
 | # | Screen | Caption (pending Ben + Astra unless marked) |
 | --- | --- | --- |
-| 1 | Home | CLM-9312: "Your family's plan, in one place" |
-| 2 | Who to contact, top of the page, with no call or text started, cropped from the 999 band to the line under the heading, above the first card, so no card title shows (Apple 2.3.8; roll-112 Q05 J01-12) | CLM-168 (approved, unchanged): "Read UK contact numbers offline. Calls, texts and websites need service." Held for Ben with the emergency wording above |
+| 1 | Home | CLM-9312: "Your family's plan, in one place", with the line "Household plan requires a paid membership." on the image (Apple 2.3.2; roll-117 Q05 J01-8) |
+| 2 | Who to contact, top of the page, with no call or text started, cropped from the 999 band to the sentence "KeepWise can't take reports or send help." and ending straight after it, so no later paragraph or card shows (Apple 2.3.8; roll-117 Q05 J01-6) | CLM-168 (approved, unchanged): "Read UK contact numbers offline. Calls, texts and websites need service." Held for Ben with the emergency wording above |
 | 3 | Family code word, locked or with the word hidden | CLM-9313: "A code word card on when to call back" |
-| 4 | Guides | CLM-9314: "Step-by-step guides for phones, apps, games and AI" |
+| 4 | Guides | CLM-9314: "Step-by-step guides for phones, apps, games and AI". If the screen shows member-only guides, add "Full guide library needs a paid membership." (roll-117 Q05 J01-8) |
 | 5 | A course session | CLM-9315: "A family course to work through together". If the session shown needs a membership, add the line "Member lesson: needs a paid membership." |
 | 6 | Every device: the reminder screen with a reminder really scheduled on that phone. No public screenshot shows a price (Apple 2.3.7, "screenshots... should not include prices"; roll-112 Q05 J01-1). The Apple purchase screen goes only in each subscription's private review screenshot | CLM-167 (approved, unchanged): "Family check-in reminders". CLM-9316 ("Membership through Apple") is withdrawn and no longer a public caption |
 
@@ -276,11 +281,12 @@ Rules for every image (Apple 2.3.3, 2.3.8, 2.3.9):
   children's details or code words. Never show a code word.
 - Mark paid content: any screen of member-only content carries the "Member lesson" line or equivalent.
 - No simulated states: a reminder shows only if it was really scheduled on that device; never edit screen text.
-- No share-to-check (checker) screens unless the checker ships in the release (STORE-PACK-V1.md section 1).
+- No share-to-check (checker) screens: the checker is off in January (STORE-PACK-V1.md section 1).
 - No household sharing: no screen, caption or description line shows or mentions sharing a plan with another adult,
   inviting, asking to join or approving (sharing is off at launch, Ben 29 Dec).
 - No prices on any device (Apple 2.3.7); Android also no buy buttons and nothing that leads to buying elsewhere.
-- Suitable for a general audience: crop out any guide or emergency text that describes abuse in detail.
+- Suitable for a general audience: crop out any guide or emergency text that describes abuse in detail. The final
+  general-audience check covers the app icons, any in-app purchase icons, the Play feature graphic and every image.
 - App Store Connect also needs one **review screenshot of the purchase screen for each subscription** (this goes with
   the subscription, not in the public listing).
 

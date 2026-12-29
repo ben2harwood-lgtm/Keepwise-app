@@ -97,7 +97,8 @@ public class EmergencyActivity extends Activity {
 
             @Override
             public void onPageCommitVisible(WebView v, String url) {
-                if (waitingForTop) topDrawn();
+                // Roll-122 Q02 J01-1: only the neutral top of the page itself uncovers the page.
+                if (waitingForTop && PAGE.equals(url)) topDrawn();
             }
 
             @Override
@@ -144,12 +145,11 @@ public class EmergencyActivity extends Activity {
         super.onRestart();
         setIntent(intent(this));
         if (page != null) {
-            // Roll-115 Q01 J01-3: the last section stays covered until the top of the page is drawn.
+            // Roll-115 Q01 J01-3, roll-122 Q02 J01-1: the last section stays hidden until the top of the page itself has
+            // drawn. The native 999 and call buttons above it show at once, so help is never hidden while it loads.
             waitingForTop = true;
-            if (screen != null) screen.setVisibility(View.INVISIBLE);
+            page.setVisibility(View.INVISIBLE);
             page.loadUrl(PAGE);
-            // The page is the app's own file, so it is drawn at once; never leave help hidden if it isn't.
-            page.postDelayed(() -> { if (waitingForTop) topDrawn(); }, 1_500);
         }
     }
 
@@ -157,7 +157,7 @@ public class EmergencyActivity extends Activity {
 
     private void topDrawn() {
         waitingForTop = false;
-        if (screen != null) screen.setVisibility(View.VISIBLE);
+        if (page != null) page.setVisibility(View.VISIBLE);
     }
 
     @Override
@@ -172,7 +172,7 @@ public class EmergencyActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
-        if (screen != null && !waitingForTop) screen.setVisibility(View.VISIBLE);
+        if (screen != null) screen.setVisibility(View.VISIBLE);
     }
 
 

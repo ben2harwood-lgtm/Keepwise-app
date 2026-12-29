@@ -684,7 +684,7 @@ test("PR 414 review: a late render fails, old-account pages stay unreachable, co
   assert.match(bridge, /if lastAccountPages\.holds\(view\.backForwardList\.currentItem\) \{ return leaveLastAccountPage\(view\) \}/);
   assert.match(bridge, /allowsBackForwardNavigationGestures = (!onFreshHome && )?!lastAccountPages\.anyIn\(around\) &&/);
   // SHOULD-FIX 3: a site response waits for the cookie read; resume reads them too.
-  assert.match(lock, /decidePolicyFor navigationResponse: WKNavigationResponse[\s\S]{0,900}check\(webView, url\) \{ allowed in\s*if allowed \{ pass\(\) \} else \{ decisionHandler\(\.cancel\) \}/);
+  assert.match(lock, /decidePolicyFor navigationResponse: WKNavigationResponse[\s\S]{0,1400}check\(webView, url\) \{ allowed in\s*if allowed \{ pass\(\) \} else \{ decisionHandler\(\.cancel\) \}/);
   assert.match(bridge, /self\.rules\.readSignIn\(cookies\) \{ answer\(self\.rules\.mayShow\(url\)\) \}/);
   assert.match(bridge, /func resume\(\) \{[\s\S]{0,900}readSignIn\(store\) \{ \[weak self\] in\s*(\/\/[^\n]*\n\s*)*guard let self, turn == self\.returnTurn, self\.covered else \{ return \}\s*self\.uncover\(\)/);
   // A cookie store that never answers can't leave the app blank: three seconds, then re-locked and uncovered.

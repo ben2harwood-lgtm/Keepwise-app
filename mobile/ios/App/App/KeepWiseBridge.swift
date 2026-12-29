@@ -142,6 +142,13 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
             // A site page is shown only once the cookies its response set have been read (a sign-in that redirects).
             signInResponses.inner = webView?.navigationDelegate
             webView?.navigationDelegate = signInResponses
+            // Roll-122 store Q02 J01-2: a page the site answers with a server error (500 to 599) shows Home's
+            // "can't reach KeepWise" note instead, as a failed load does.
+            signInResponses.unavailable = { [weak self] view in
+                guard let self else { return }
+                self.siteWait += 1
+                self.loadHomeNote(view, SiteUnreachable.note)
+            }
             signInResponses.check = { [weak self] view, url, answer in
                 guard let self else { return answer(true) }
                 // The site has answered: the saved cookies are loaded, so an empty read now is a real sign-out.
@@ -570,13 +577,14 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         let wait = siteWait
         DispatchQueue.main.asyncAfter(deadline: .now() + SiteUnreachable.loadTimeout) { [weak self, weak view] in
             guard let self, let view, self.siteWait == wait else { return }
-            // Only a page that still shows nothing counts as stalled: its HTML still arriving and no text drawn yet.
-            // A page that shows anything (a half-arrived form included) is left alone, so nobody loses what they typed
-            // (roll-115 Q01 J01-4). A drawn page waiting on one slow picture or font is left alone too.
-            let blank = "document.readyState === 'loading' && !(document.body && document.body.innerText.trim())"
+            // Only a page that is certainly blank is replaced: its HTML still arriving, no text drawn and no field,
+            // button or editable part on it. The answer must be exactly "blank"; anything else, an error included,
+            // leaves the page alone, so nobody loses what they typed (roll-115 Q01 J01-4, roll-122 Q02 J01-2).
+            let blank = "(document.readyState === 'loading' && !(document.body && document.body.innerText.trim())"
+                + " && !document.querySelector('input, textarea, select, button, [contenteditable]')) ? 'blank' : 'shown'"
             view.evaluateJavaScript(blank) { [weak self, weak view] result, _ in
                 guard let self, let view, self.siteWait == wait else { return }
-                if let stalled = result as? Bool, !stalled { return }
+                guard (result as? String) == "blank" else { return }
                 self.siteWait += 1
                 view.stopLoading()
                 self.loadHomeNote(view, SiteUnreachable.note)
@@ -632,6 +640,11 @@ enum SiteUnreachable {
         guard let url, url.scheme == "https", var host = url.host?.lowercased() else { return false }
         if host.hasSuffix(".") { host.removeLast() }
         return StoreRules.keepwiseHosts.contains(host)
+    }
+
+    /// A page, not an answer from the site's own /api/ or /auth/ routes (as Android's StoreRules.isPagePath).
+    static func isPagePath(_ path: String) -> Bool {
+        !(path == "/api" || path.hasPrefix("/api/") || path == "/auth" || path.hasPrefix("/auth/"))
     }
 
     static func failingURL(_ error: Error) -> URL? {

@@ -160,6 +160,13 @@ subscription, so "no sales offers" is no longer true there. Use the Apple and Go
       visible words unchanged), so its approval lapsed and CLM-8502 is `pending-ben`. Ben must re-approve it himself
       (`node scripts/approved-wording.mjs CLM-8502`) before this reaches the website branch or any store build. Only
       Ben runs that command. `mobile/tests/emergency.test.mjs` keeps this line here while the claim is pending.
+- [ ] **Camera and Photos journeys (roll-117 Q04 J01-8).** On the signed iPhone build, find and record the January
+      journeys that use each string, then keep a string only if its journey is reachable: camera = a page with a
+      picture upload (`<input type="file">` accepting images) in a launch feature: tap it, choose Take Photo, check
+      the camera prompt shows the approved sentence; Photos = long-press a picture in a page and choose Save to
+      Photos (WebKit's own menu; the app has no Photos code and Save to Photos is excluded from its share sheets).
+      If no launch page has a picture upload, remove `NSCameraUsageDescription`; if the long-press menu is turned
+      off, remove `NSPhotoLibraryAddUsageDescription` (then withdraw CLM-418-008 or CLM-418-009). Record the result here.
 - [ ] **HOLD iOS permission strings CLM-414-003, CLM-418-008, CLM-418-009 (release blocker):** the Face ID,
       camera and Photos usage strings in `mobile/ios/App/App/Info.plist` (`NSFaceIDUsageDescription`,
       `NSCameraUsageDescription`, `NSPhotoLibraryAddUsageDescription`) are shown to users by iOS and are still
@@ -173,8 +180,15 @@ subscription, so "no sales offers" is no longer true there. Use the Apple and Go
       submission until STORE-PACK-V1.md section 6 step 10 passes for a free account, a web member and an Apple
       sandbox member.
 - [ ] For the OFF release, confirm there is no share entry on either platform, no Android SEND alias, no
-      `CheckThis.appex` or wake-up scheme in the iOS archive, and no checker prompt on the home screen.
-      Check the app privacy manifest. Keep share-to-check out of the listing.
+      `CheckThis.appex` in the iOS archive, and no checker prompt on the home screen. The `keepwise://` scheme
+      **must stay registered** (Home Screen widget taps use it): on the signed build, tap each widget and check it
+      opens its own destination, and open `keepwise://check` from Safari and Notes and check the app ignores it
+      while the checker is off (roll-117 Q02 J01-5). Keep share-to-check out of the listing.
+- [ ] **Privacy manifests in the signed archive** (roll-117 Q02 J01-6): `find App.xcarchive -name
+      PrivacyInfo.xcprivacy` lists the app's, the widget extension's (`Widgets.appex/PrivacyInfo.xcprivacy`,
+      `NSPrivacyAccessedAPICategoryUserDefaults` with reason `1C8F.1`, no tracking, no collected types) and
+      Capacitor's (`Capacitor_Capacitor.bundle`). Compare each with the repository copy and with the App Privacy
+      answers, then save the Xcode Privacy Report PDF from the same signed archive.
 
 Additional checks for a future checker-enabled release only
 

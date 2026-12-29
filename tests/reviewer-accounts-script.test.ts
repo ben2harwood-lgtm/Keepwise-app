@@ -38,8 +38,10 @@ describe("the reviewer accounts command", () => {
     const remote = run(["--write"], { ...ENV, SUPABASE_URL: "http://db.example.test", SUPABASE_SERVICE_ROLE_KEY: "made-up" });
     expect([remote.status, remote.stderr.includes("https://")]).toEqual([2, true]);
   });
-  it("skips an account whose address isn't set", () => {
-    expect(run([], { REVIEWER_ACTIVE_EMAIL: ENV.REVIEWER_ACTIVE_EMAIL }).stdout).toContain("none: not set, skipped");
+  it("refuses unless all four addresses are set, each different (roll-122 store Q02 J01-3)", () => {
+    const one = run([], { REVIEWER_ACTIVE_EMAIL: ENV.REVIEWER_ACTIVE_EMAIL });
+    expect([one.status, one.stdout.includes("none: NOT SET"), one.stderr.includes("All 4 reviewer addresses")]).toEqual([2, true, true]);
+    expect(run(["--write"], { ...ENV, REVIEWER_DELETION_EMAIL: ENV.REVIEWER_ACTIVE_EMAIL }).status).toBe(2);
   });
 });
 

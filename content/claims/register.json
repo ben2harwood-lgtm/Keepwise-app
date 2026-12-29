@@ -16943,7 +16943,7 @@
         "Widgets: add KeepWise from the widget gallery. Who to contact opens the app at Who to contact; the code word widget opens the code word card, behind the lock when the lock is on.",
         "Reminders: on the home, under Next family check-in, choose Every month or Every 3 months and allow notifications.",
         "Course: Learn, Courses. Reopening a session starts it from the beginning. To test resuming at the exact step, first mark one session finished (progress is kept only after that), then open the next session, go a few steps in, leave, and reopen the app: Home shows Continue where you left off, which opens that session at the step reached.",
-        "Account deletion: sign in with account 4, then Delete my account on the home or in Your account. It offers deletion now, and for a running membership also at the end of the paid period, and says an Apple subscription must also be cancelled in Apple's settings.",
+        "Account deletion: sign in with account 4, then Delete my account on the home or in Your account. It offers deletion now. Deleting at the end of the paid period is offered only for a membership bought on keepwise.uk; with an Apple membership, deletion happens straight away, and the page says the Apple subscription must also be cancelled in Apple's settings.",
         "[While the holding page is up: keepwise.uk shows a short holding page to visitors until our public opening. The app, the reviewer sign-in, and the support, privacy, terms and account-deletion pages are the full, live service.]",
         "Tested on [iPhone and iPad models, iOS and iPadOS versions, build number]. Available in the United Kingdom only."
       ],
@@ -168626,6 +168626,22 @@
       "owner": "Team 13 Store apps",
       "status": "pending-ben",
       "withdrawWhen": "The store text changes, or the facts it states change."
+    },
+    {
+      "id": "CLM-9325",
+      "wording": "KeepWise is not a medical device and does not diagnose, treat, cure or prevent any medical condition. Consult a healthcare professional for medical advice, diagnosis or treatment.",
+      "sources": [
+        "docs/mobile/LISTING.md"
+      ],
+      "surfaces": [
+        "Google Play full description, last line"
+      ],
+      "kind": "boundary",
+      "evidence": "roll-117 Q05 J01-1 (29 Dec 2026): Google Play's Health apps declaration (Emergency and First Aid; Mental and Behavioral Health) asks for a disclaimer that the app is not a medical device. Wording taken from Astra's answer.",
+      "scope": "Google Play listing for app version 1.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The store text changes, or the Health apps declaration changes."
     },
     {
       "id": "CLM-1227-067",

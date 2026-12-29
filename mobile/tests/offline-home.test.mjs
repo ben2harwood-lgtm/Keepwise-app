@@ -105,8 +105,10 @@ test("web links disappear offline or when connectivity is unknown and recover on
 });
 
 test("the offline deletion page uses the website payment retention policy", async () => {
-  const { PAYMENT_RETENTION } = await import("../../lib/payment-retention.ts");
+  const { PAYMENT_RETENTION, APPLE_RETENTION } = await import("../../lib/payment-retention.ts");
   assert.ok(read("account-deletion.html").includes(PAYMENT_RETENTION));
+  // Roll-122 store Q03 J01-1: the whole current Apple paragraph, word for word.
+  assert.ok(read("account-deletion.html").includes(APPLE_RETENTION));
   // Read as text: that file also looks up approved wording, which plain Node can't load.
   const [, copies] = readFileSync(new URL("../../lib/deletion-copies.ts", import.meta.url), "utf8").match(/DELETION_COPIES = "([^"]+)"/);
   assert.ok(read("account-deletion.html").includes(copies));
@@ -308,6 +310,10 @@ test("N6: a failed or stalled main-frame load of the site opens Home with #site-
   const bridge = src("ios/App/App/KeepWiseBridge.swift");
   // iOS: in front of Capacitor's delegate, which still gets every call.
   assert.match(bridge, /siteLoads\.inner = webView\?\.navigationDelegate\s*webView\?\.navigationDelegate = siteLoads/);
+  // Roll-122 store Q02 J01-2: a site page answered 500 to 599 shows the note on the iPhone too (Android: isUnavailableStatus).
+  const watch = src("ios/App/App/HouseholdLock.swift");
+  assert.match(watch, /if let status = \(navigationResponse\.response as\? HTTPURLResponse\)\?\.statusCode, \(500\.\.\.599\)\.contains\(status\),\s*SiteUnreachable\.isPagePath\(url\.path\), let unavailable \{\s*decisionHandler\(\.cancel\)\s*unavailable\(webView\)/);
+  assert.match(bridge, /signInResponses\.unavailable = \{ \[weak self\] view in\s*guard let self else \{ return \}\s*self\.siteWait \+= 1\s*self\.loadHomeNote\(view, SiteUnreachable\.note\)/);
   assert.match(bridge, /func webView\(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error\) \{\s*inner\?\.webView\?\(webView, didFailProvisionalNavigation: navigation, withError: error\)\s*failed\?\(webView, error\)/);
   assert.match(bridge, /func webView\(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error\) \{\s*inner\?\.webView\?\(webView, didFail: navigation, withError: error\)\s*failed\?\(webView, error\)/);
   assert.match(bridge, /override func forwardingTarget\(for aSelector: Selector!\) -> Any\? \{\s*inner\?\.responds\(to: aSelector\) == true \? inner : nil/);
@@ -321,7 +327,7 @@ test("N6: a failed or stalled main-frame load of the site opens Home with #site-
   assert.match(bridge, /func webView\(_ webView: WKWebView, didFinish navigation: WKNavigation!\) \{\s*inner\?\.webView\?\(webView, didFinish: navigation\)\s*finished\?\(webView\)/);
   assert.match(bridge, /private func siteLoadCommitted\(_ view: WKWebView\) \{\s*siteWait \+= 1\s*guard SiteUnreachable\.isSite\(view\.url\) else \{ return \}\s*let wait = siteWait\s*DispatchQueue\.main\.asyncAfter\(deadline: \.now\(\) \+ SiteUnreachable\.loadTimeout\)/);
   // Roll-115 Q01 J01-4: only a page that still shows nothing is replaced; anything drawn (a form included) stays.
-  assert.match(bridge, /let blank = "document\.readyState === 'loading' && !\(document\.body && document\.body\.innerText\.trim\(\)\)"\s*view\.evaluateJavaScript\(blank\)[\s\S]*?if let stalled = result as\? Bool, !stalled \{ return \}/);
+  assert.match(bridge, /let blank = "\(document\.readyState === 'loading' && !\(document\.body && document\.body\.innerText\.trim\(\)\)"\s*\+ " && !document\.querySelector\('input, textarea, select, button, \[contenteditable\]'\)\) \? 'blank' : 'shown'"\s*view\.evaluateJavaScript\(blank\)[\s\S]*?guard \(result as\? String\) == "blank" else \{ return \}/);
   assert.match(bridge, /static let note = "site-unreachable"/);
   // Android: onReceivedError for the main frame (unreachable errors only), and no answer within 8 seconds.
   const main = src("android/app/src/main/java/uk/keepwise/app/MainActivity.java");

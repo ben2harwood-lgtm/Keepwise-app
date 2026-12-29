@@ -400,10 +400,13 @@ test("H11 J01-1, H10 J01-2: in Recents the emergency screen is only \"KeepWise\"
   assert.match(screen, /setTaskDescription\(new ActivityManager\.TaskDescription\("KeepWise"\)\);/);
   assert.match(screen, /if \(Build\.VERSION\.SDK_INT >= Build\.VERSION_CODES\.TIRAMISU\) setRecentsScreenshotEnabled\(false\);\s*else getWindow\(\)\.addFlags\(WindowManager\.LayoutParams\.FLAG_SECURE\);/);
   assert.match(screen, /protected void onPause\(\) \{\s*\/\/[^\n]*\n\s*if \(Build\.VERSION\.SDK_INT < Build\.VERSION_CODES\.TIRAMISU && screen != null && !isInMultiWindowMode\(\)\) \{\s*screen\.setVisibility\(View\.INVISIBLE\);/);
-  assert.match(screen, /protected void onResume\(\) \{\s*super\.onResume\(\);\s*if \(screen != null && !waitingForTop\) screen\.setVisibility\(View\.VISIBLE\);/);
-  // Roll-115 Q01 J01-3: back at the top, with the last section covered until the top is drawn (or 1.5 s at most).
-  assert.match(screen, /protected void onRestart\(\) \{\s*super\.onRestart\(\);\s*setIntent\(intent\(this\)\);\s*if \(page != null\) \{[\s\S]*?waitingForTop = true;\s*if \(screen != null\) screen\.setVisibility\(View\.INVISIBLE\);\s*page\.loadUrl\(PAGE\);[\s\S]*?page\.postDelayed\(\(\) -> \{ if \(waitingForTop\) topDrawn\(\); \}, 1_500\);/);
-  assert.match(screen, /public void onPageCommitVisible\(WebView v, String url\) \{\s*if \(waitingForTop\) topDrawn\(\);/);
+  assert.match(screen, /protected void onResume\(\) \{\s*super\.onResume\(\);\s*if \(screen != null\) screen\.setVisibility\(View\.VISIBLE\);/);
+  // Roll-115 Q01 J01-3, roll-122 Q02 J01-1: back at the top; the native call buttons show at once and the old page stays
+  // hidden until the neutral top itself has drawn. No timer uncovers it.
+  assert.match(screen, /protected void onRestart\(\) \{\s*super\.onRestart\(\);\s*setIntent\(intent\(this\)\);\s*if \(page != null\) \{[\s\S]*?waitingForTop = true;\s*page\.setVisibility\(View\.INVISIBLE\);\s*page\.loadUrl\(PAGE\);\s*\}/);
+  assert.match(screen, /public void onPageCommitVisible\(WebView v, String url\) \{\s*(\/\/[^\n]*\n\s*)?if \(waitingForTop && PAGE\.equals\(url\)\) topDrawn\(\);/);
+  assert.match(screen, /private void topDrawn\(\) \{\s*waitingForTop = false;\s*if \(page != null\) page\.setVisibility\(View\.VISIBLE\);/);
+  assert.doesNotMatch(screen, /postDelayed/);
   // Roll-115 Q01 J01-2: rebuilt after the process ended, or opened from Recents: the top, never the old section.
   assert.match(screen, /boolean fromHistory = savedInstanceState != null\s*\|\| \(getIntent\(\)\.getFlags\(\) & Intent\.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY\) != 0;\s*view\.loadUrl\(fromHistory \? PAGE : pageFor\(getIntent\(\)\)\);/);
   // The way out: only with the page's own approved words, and it takes the screen out of Recents.

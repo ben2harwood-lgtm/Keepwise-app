@@ -409,6 +409,8 @@ final class SignInResponseWatch: NSObject, WKNavigationDelegate {
     weak var inner: WKNavigationDelegate?
     /// Reads the cookies, acts on a change, then answers whether this response may be shown.
     var check: ((WKWebView, URL, @escaping (Bool) -> Void) -> Void)?
+    /// Roll-122 store Q02 J01-2: a KeepWise page answered with a server error (500 to 599).
+    var unavailable: ((WKWebView) -> Void)?
 
     override func responds(to aSelector: Selector!) -> Bool {
         super.responds(to: aSelector) || (inner?.responds(to: aSelector) ?? false)
@@ -429,6 +431,12 @@ final class SignInResponseWatch: NSObject, WKNavigationDelegate {
         guard navigationResponse.isForMainFrame, let url = navigationResponse.response.url,
               let host = url.host?.lowercased(), url.scheme == "https", StoreRules.keepwiseHosts.contains(host),
               let check else { return pass() }
+        if let status = (navigationResponse.response as? HTTPURLResponse)?.statusCode, (500...599).contains(status),
+           SiteUnreachable.isPagePath(url.path), let unavailable {
+            decisionHandler(.cancel)
+            unavailable(webView)
+            return
+        }
         check(webView, url) { allowed in
             if allowed { pass() } else { decisionHandler(.cancel) }
         }
