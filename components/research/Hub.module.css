@@ -1058,3 +1058,8 @@
     padding: var(--kw-space-3);
   }
 }
+
+/* In the store apps the site header is hidden: stick just below the status bar, not below a header that isn't there. */
+:global(html[data-app="1"]) .toc {
+  top: calc(8px + env(safe-area-inset-top, 0px));
+}

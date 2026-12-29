@@ -244,8 +244,15 @@ test("check-in activity needs no network, storage or sign-in, with an optional m
   ctx.window = ctx;
   for (const [, file] of page.matchAll(/<script src="([^"]+)"/g)) vm.runInContext(read("www/" + file), ctx);
   assert.equal(link.href, undefined);
+  // H10 J01-4: the committed build has no accounts, so the member link stays hidden, online or not.
+  assert.equal(ctx.KW_ACCOUNTS, false);
   ctx.navigator.onLine = true;
   events.online();
+  assert.equal(link.href, undefined);
+  assert.equal(link.hidden, true);
+  ctx.KW_ACCOUNTS = true;
+  events.online();
+  assert.equal(link.hidden, false);
   assert.equal(link.href, "https://keepwise.uk/library/household");
   ctx.navigator.onLine = false;
   events.offline();

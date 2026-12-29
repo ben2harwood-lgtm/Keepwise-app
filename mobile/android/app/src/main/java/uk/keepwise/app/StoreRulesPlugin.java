@@ -250,10 +250,12 @@ public class StoreRulesPlugin extends Plugin {
     // Help from any website page opens the bundled contacts, which work with no connection.
     @PluginMethod
     public void openEmergency(PluginCall call) {
+        // H10 J01-3: a fixed section id from EmergencyCalls.EMERGENCY_SECTIONS, or the top of the page.
+        String section = EmergencyCalls.emergencySection(call.getString("section"));
         getActivity().runOnUiThread(() -> {
             call.resolve();
             // J01-3: its own screen, never the main web view, so nothing queued here can cover or replace it.
-            ((MainActivity) getActivity()).openEmergencyScreen();
+            ((MainActivity) getActivity()).openEmergencyScreen(section);
         });
     }
 

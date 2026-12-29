@@ -62,7 +62,9 @@ struct HouseholdLock {
             else { segments.append(String(part)) }
         }
         let route = "/" + segments.joined(separator: "/")
+        // H11 J01-7: Something's happened keeps records of what happened; its page needs the unlock too.
         return route == "/library" || route.hasPrefix("/library/household") || route == "/code-word"
+            || route == "/library/x/something-happened" || route.hasPrefix("/library/x/something-happened/")
     }
 }
 

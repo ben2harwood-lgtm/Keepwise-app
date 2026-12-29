@@ -269,11 +269,13 @@ final class HouseholdLockTests: XCTestCase {
     func testPaths() {
         for path in ["/library", "/LiBrArY/?next=x", "//LIBRARY//household#x", "/%6cibrary/%68ousehold/child",
                      "/guides/../library/household-new", "/../library%5chousehold", "/library%252fhousehold",
-                     "/library/other/%2e%2e/household", "/code-word"] {
+                     "/library/other/%2e%2e/household", "/code-word", "/library/x/something-happened",
+                     "/Library/X/Something-Happened/?open=1", "/library/x/something-happened/record"] {
             XCTAssertTrue(HouseholdLock.requiresUnlock(URL(string: "https://keepwise.uk" + path)), path)
         }
         for path in ["/", "/emergency", "/library/../emergency", "/library/household/../../emergency",
-                     "/library/guides", "/library/check", "/library-other", "/guides?next=/library"] {
+                     "/library/guides", "/library/check", "/library-other", "/guides?next=/library",
+                     "/library/x/something-happened-other", "/library/x/other"] {
             XCTAssertFalse(HouseholdLock.requiresUnlock(URL(string: "https://keepwise.uk" + path)), path)
         }
         XCTAssertFalse(HouseholdLock.requiresUnlock(URL(string: "capacitor://localhost/emergency.html")))

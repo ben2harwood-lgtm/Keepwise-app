@@ -265,8 +265,8 @@ test("J01-1: Who to contact opens the bundled offline help page in its own scree
 test("J01-3: any link to the bundled emergency page opens its own screen and drops a waiting picture", () => {
   const main = java("MainActivity");
   const plugin = java("StoreRulesPlugin");
-  const screen = main.split("void openEmergencyScreen() {")[1].split("\n    }")[0];
-  assert.match(screen, /pending\.cancel\(\);\s*reads\.replace\([^;]*\);\s*startActivity\(EmergencyActivity\.intent\(this\)\);/);
+  const screen = main.split("void openEmergencyScreen(String section) {")[1].split("\n    }")[0];
+  assert.match(screen, /pending\.cancel\(\);\s*reads\.replace\([^;]*\);\s*startActivity\(EmergencyActivity\.intent\(this, section\)\);/);
   const override = plugin.split("public Boolean shouldOverrideLoad(Uri url) {")[1].split("\n    }")[0];
   assert.match(override, /if \(HouseholdLock\.sameDocument\(local\("emergency\.html"\), stripQuery\(target\)\)\) \{\s*\(\(MainActivity\) getActivity\(\)\)\.openEmergencyScreen\(\);\s*return Boolean\.TRUE;/);
   // Home's own Who to contact button is such a link.
@@ -336,7 +336,7 @@ test("J01-11: the check-in count shows only where the widget certainly isn't on 
 
 test("J01-1: if the emergency page's renderer dies, the view goes and the call buttons show", () => {
   const screen = java("EmergencyActivity");
-  assert.match(screen, /public boolean onRenderProcessGone\(WebView v, RenderProcessGoneDetail detail\) \{[\s\S]*?removeView\(v\);\s*v\.destroy\(\);\s*showCalls\(\);\s*return true;\s*\}/);
+  assert.match(screen, /public boolean onRenderProcessGone\(WebView v, RenderProcessGoneDetail detail\) \{[\s\S]*?removeView\(v\);\s*v\.destroy\(\);\s*page = null;\s*showCalls\(\);\s*return true;\s*\}/);
 });
 
 test("J01-1: with no working WebView, Who to contact shows the bundled page's own numbers as call buttons", () => {
@@ -385,13 +385,35 @@ test("S4: the emergency screen runs in its own task, so a launcher intent never 
   const activity = /<activity\s+android:name="\.EmergencyActivity"[^>]*\/>/.exec(manifest)[0];
   assert.match(activity, /android:taskAffinity="\$\{applicationId\}\.emergency"/);
   assert.match(activity, /android:excludeFromRecents="false"/);
-  assert.match(java("EmergencyActivity"), /static Intent intent\(android\.content\.Context from\) \{\s*return new Intent\(from, EmergencyActivity\.class\)\.addFlags\(Intent\.FLAG_ACTIVITY_NEW_TASK\);/);
+  assert.match(java("EmergencyActivity"), /static Intent intent\(android\.content\.Context from\) \{\s*return intent\(from, null\);/);
+  assert.match(java("EmergencyActivity"), /static Intent intent\(android\.content\.Context from, String section\) \{\s*Intent intent = new Intent\(from, EmergencyActivity\.class\)\.addFlags\(Intent\.FLAG_ACTIVITY_NEW_TASK\);\s*String open = EmergencyCalls\.emergencySection\(section\);/);
   // Every way in uses it (a new task is what applies the affinity).
   const sources = ["MainActivity", "StoreRulesPlugin", "WidgetTapActivity", "EmergencyActivity"].map(name => java(name)).join("\n");
   assert.equal((sources.match(/EmergencyActivity\.class/g) || []).length, 1);
   // Three as before, plus roll-86 Q03 J01-1's two: no WebView at start, and a renderer that died.
   assert.equal((sources.match(/EmergencyActivity\.intent\(/g) || []).length, 5);
   assert.match(manifest, /<activity\s+android:configChanges="[^"]*"\s+android:name="\.MainActivity"[^>]*android:launchMode="singleTask"/);
+});
+
+test("H11 J01-1, H10 J01-2: in Recents the emergency screen is only \"KeepWise\", with no picture, and comes back at the top", () => {
+  const screen = java("EmergencyActivity");
+  assert.match(screen, /setTaskDescription\(new ActivityManager\.TaskDescription\("KeepWise"\)\);/);
+  assert.match(screen, /if \(Build\.VERSION\.SDK_INT >= Build\.VERSION_CODES\.TIRAMISU\) setRecentsScreenshotEnabled\(false\);/);
+  assert.match(screen, /protected void onPause\(\) \{\s*\/\/[^\n]*\n\s*if \(Build\.VERSION\.SDK_INT < Build\.VERSION_CODES\.TIRAMISU && screen != null && !isInMultiWindowMode\(\)\) \{\s*screen\.setVisibility\(View\.INVISIBLE\);/);
+  assert.match(screen, /protected void onResume\(\) \{\s*super\.onResume\(\);\s*if \(screen != null\) screen\.setVisibility\(View\.VISIBLE\);/);
+  assert.match(screen, /protected void onRestart\(\) \{\s*super\.onRestart\(\);\s*setIntent\(intent\(this\)\);\s*if \(page != null\) page\.loadUrl\(PAGE\);/);
+  // The way out: only with the page's own approved words, and it takes the screen out of Recents.
+  assert.match(screen, /if \(leave != null && !leave\.isEmpty\(\)\) header\.button\(leave, this::finishAndRemoveTask\);/);
+  assert.doesNotMatch(screen, /"Leave this page now"/);
+});
+
+test("H10 J01-3: an emergency link's section opens on Android, only from the fixed list", () => {
+  assert.match(java("StoreRulesPlugin"), /String section = EmergencyCalls\.emergencySection\(call\.getString\("section"\)\);[\s\S]*openEmergencyScreen\(section\);/);
+  assert.match(java("MainActivity"), /startActivity\(EmergencyActivity\.intent\(this, section\)\);/);
+  const screen = java("EmergencyActivity");
+  assert.match(screen, /String open = intent == null \? null : EmergencyCalls\.emergencySection\(intent\.getStringExtra\(SECTION\)\);\s*return open == null \? PAGE : PAGE \+ "#" \+ open;/);
+  assert.match(screen, /view\.loadUrl\(pageFor\(getIntent\(\)\)\);/);
+  assert.match(java("EmergencyCalls"), /static String emergencySection\(String asked\) \{\s*return asked != null && EMERGENCY_SECTIONS\.contains\(asked\) \? asked : null;/);
 });
 
 test("J01-11: a foldable opening or closing redraws the check-in count", () => {

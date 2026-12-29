@@ -385,12 +385,17 @@ public class MainActivity extends BridgeActivity {
      * delivery or failure note can't land afterwards.
      */
     void openEmergencyScreen() {
+        openEmergencyScreen(null);
+    }
+
+    /** H10 J01-3: section is one of EmergencyCalls.EMERGENCY_SECTIONS, or null for the top of the page. */
+    void openEmergencyScreen(String section) {
         ReminderTaps.superseded();
         dropHeldShare();
         leftOvers.ended();
         pending.cancel();
         reads.replace(bridge == null ? null : bridge.getWebView());
-        startActivity(EmergencyActivity.intent(this));
+        startActivity(EmergencyActivity.intent(this, section));
     }
 
     /**

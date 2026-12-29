@@ -200,7 +200,7 @@ test("Android J01-8: text and pictures are held, asked about, then handed over i
 test("Android J01-8: the held share goes on leaving, a newer share, emergency help, a widget, a reminder or an account change", () => {
   const main = javaFile("MainActivity");
   assert.match(main, /public void onStop\(\) \{[\s\S]{0,200}dropHeldShare\(\);/);
-  for (const at of ["void dropWaitingPicture()", "void openEmergencyScreen()", "private void openWidget(Intent intent)", "private void openShared(Intent intent)", "void dropWaitingShare()"]) {
+  for (const at of ["void dropWaitingPicture()", "void openEmergencyScreen(String section)", "private void openWidget(Intent intent)", "private void openShared(Intent intent)", "void dropWaitingShare()"]) {
     const body = main.slice(main.indexOf(at), main.indexOf("\n    }\n", main.indexOf(at)));
     assert.match(body, /dropHeldShare\(\);/, at);
   }

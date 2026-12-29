@@ -98,6 +98,8 @@ final class HouseholdLock {
             else parts.addLast(part);
         }
         String route = "/" + String.join("/", parts);
-        return route.equals("/library") || route.startsWith("/library/household") || route.equals("/code-word");
+        // H11 J01-7: Something's happened keeps records of what happened; its page needs the unlock too.
+        return route.equals("/library") || route.startsWith("/library/household") || route.equals("/code-word")
+            || route.equals("/library/x/something-happened") || route.startsWith("/library/x/something-happened/");
     }
 }

@@ -1,6 +1,8 @@
 package uk.keepwise.app;
 
 import android.app.Activity;
+import android.app.ActivityManager;
+import android.os.Build;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.net.Uri;
@@ -32,15 +34,38 @@ public class EmergencyActivity extends Activity {
     /**
      * S4: the screen runs in its own task (its taskAffinity in the manifest), so the app icon, a reminder tap or any
      * other launcher intent brings MainActivity's singleTask task forward without closing it. It stays in Recents so
-     * the family can go back to it.
+     * someone who left to call 999 can get back to it, but Recents shows only "KeepWise" and no picture of the page
+     * (H11 J01-1, H10 J01-2; the emergency thread's choice), and it comes back at the top.
      */
     static Intent intent(android.content.Context from) {
-        return new Intent(from, EmergencyActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        return intent(from, null);
+    }
+
+    static final String SECTION = "uk.keepwise.app.emergency.SECTION";
+
+    /** H10 J01-3: section is one of EmergencyCalls.EMERGENCY_SECTIONS; anything else opens the top of the page. */
+    static Intent intent(android.content.Context from, String section) {
+        Intent intent = new Intent(from, EmergencyActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        String open = EmergencyCalls.emergencySection(section);
+        if (open != null) intent.putExtra(SECTION, open);
+        return intent;
+    }
+
+    private WebView page;
+    private View screen;
+
+    private String pageFor(Intent intent) {
+        String open = intent == null ? null : EmergencyCalls.emergencySection(intent.getStringExtra(SECTION));
+        return open == null ? PAGE : PAGE + "#" + open;
     }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // H11 J01-1: Recents names it only "KeepWise" and, from Android 13, keeps no picture of it. Earlier versions
+        // hide the page whenever it leaves the screen (onPause), so the picture Android takes is blank.
+        setTaskDescription(new ActivityManager.TaskDescription("KeepWise"));
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) setRecentsScreenshotEnabled(false);
         // J01-3: a reminder tap still waiting for a page must not open check-in after this.
         ReminderTaps.superseded();
         WebViewAssetLoader assets = new WebViewAssetLoader.Builder()
@@ -80,6 +105,7 @@ public class EmergencyActivity extends Activity {
                 // Returning true keeps the app running instead of letting the crash take it down.
                 if (v.getParent() instanceof android.view.ViewGroup) ((android.view.ViewGroup) v.getParent()).removeView(v);
                 v.destroy();
+                page = null;
                 showCalls();
                 return true;
             }
@@ -87,9 +113,42 @@ public class EmergencyActivity extends Activity {
         // J01-1: the call buttons are native and always on top, so they work whatever the web view does. The page's
         // top line and 999 sit in a fixed header that never scrolls away (S3); the other numbers and the page itself,
         // for the detail, share the rest.
+        page = view;
         setContentView(callScreen(readPage(), false, view));
-        view.loadUrl(PAGE);
+        view.loadUrl(pageFor(getIntent()));
     }
+
+    /** Another emergency link while this screen is open (singleTop): open its section. */
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        if (page != null) page.loadUrl(pageFor(intent));
+    }
+
+    /** H11 J01-1: coming back from Recents, the dialer or Home shows the top of the page, with nothing opened. */
+    @Override
+    protected void onRestart() {
+        super.onRestart();
+        setIntent(intent(this));
+        if (page != null) page.loadUrl(PAGE);
+    }
+
+    @Override
+    protected void onPause() {
+        // Before Android 13 Recents takes its picture after this: hide the page first. In split screen it stays.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU && screen != null && !isInMultiWindowMode()) {
+            screen.setVisibility(View.INVISIBLE);
+        }
+        super.onPause();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (screen != null) screen.setVisibility(View.VISIBLE);
+    }
+
 
     /** J01-1: no WebView. The bundled page's title, its 999 line and a button for each of its numbers (EmergencyCalls). */
     private void showCalls() {
@@ -112,6 +171,8 @@ public class EmergencyActivity extends Activity {
         EmergencyCalls.Call call999 = first;
         header.button(call999.label, () -> open(Uri.parse(call999.uri)));
         header.text(EmergencyCalls.band(html), 18);
+        String leave = EmergencyCalls.leave(html);
+        if (leave != null && !leave.isEmpty()) header.button(leave, this::finishAndRemoveTask);
         NativeScreen rest = new NativeScreen(this);
         if (alone) rest.text(EmergencyCalls.title(html), 24);
         for (EmergencyCalls.Call call : calls) {
@@ -126,6 +187,7 @@ public class EmergencyActivity extends Activity {
             LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
         root.addView(rest.view(), new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1));
         if (page != null) root.addView(page, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1));
+        screen = root;
         return root;
     }
 

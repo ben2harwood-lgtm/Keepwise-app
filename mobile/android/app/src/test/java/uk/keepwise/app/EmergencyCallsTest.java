@@ -47,4 +47,26 @@ public class EmergencyCallsTest {
         assertEquals(1, calls.size());
         assertEquals("tel:999", calls.get(0).uri);
     }
+
+    @Test
+    public void leaveButtonOnlyFromThePagesOwnMarkedWords() {
+        assertNull(EmergencyCalls.leave(null));
+        assertNull(EmergencyCalls.leave("<p>Leave this page now</p>"));
+        assertEquals("Leave this page now", EmergencyCalls.leave("<a href=\"#\" class=\"x\" data-kw-leave>Leave this page now</a>"));
+        assertEquals("Leave this page now", EmergencyCalls.leave("<p data-kw-leave=\"\"> Leave this page now </p>"));
+        assertNull(EmergencyCalls.leave("<p data-kw-leaver>Leave</p>"));
+        // What build-offline-emergency.mjs writes (hidden in the page: on the iPhone it would do nothing).
+        assertEquals("Leave this page now", EmergencyCalls.leave("<p data-kw-leave hidden>Leave this page now</p>"));
+    }
+
+    @Test
+    public void emergencySectionsOnlyFromTheList() {
+        assertEquals("support-options", EmergencyCalls.emergencySection("support-options"));
+        assertEquals("child-threatened", EmergencyCalls.emergencySection("child-threatened"));
+        assertNull(EmergencyCalls.emergencySection("more-help"));
+        assertNull(EmergencyCalls.emergencySection("sextortion"));
+        assertNull(EmergencyCalls.emergencySection("no-voice\"><script>"));
+        assertNull(EmergencyCalls.emergencySection(""));
+        assertNull(EmergencyCalls.emergencySection(null));
+    }
 }

@@ -1313,7 +1313,15 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     /// Help from any website page opens the bundled contacts, which work with no connection.
+    /// H10 J01-3, H11 J01-2: the offline emergency page's sections a website link may open (the ids in
+    /// mobile/held/emergency.html). Same list as EMERGENCY_SECTIONS in components/StoreTabs.tsx and Android's
+    /// EmergencyCalls.EMERGENCY_SECTIONS. Anything else opens the top of the page.
+    static let emergencySections: Set<String> = ["no-voice", "child-threatened", "missing", "hurt", "image-shared", "bullying",
+        "grooming", "scam", "another-adult", "platform", "distress", "school", "worried", "when-you-call", "support-options"]
+
     @objc func openEmergency(_ call: CAPPluginCall) {
+        let asked = call.getString("section")
+        let section = asked.flatMap { Self.emergencySections.contains($0) ? $0 : nil }
         DispatchQueue.main.async { [weak self] in
             guard let self, let bridge = self.bridge, let webView = bridge.webView else {
                 call.reject("Web view unavailable")
@@ -1322,7 +1330,10 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
             call.resolve()
             // Help replaces the page: a queued lock screen must not overwrite emergency help or keep it hidden.
             self.supersedeQueuedLock()
-            webView.load(URLRequest(url: bridge.config.appStartServerURL.appendingPathComponent("emergency.html")))
+            var target = URLComponents(url: bridge.config.appStartServerURL.appendingPathComponent("emergency.html"), resolvingAgainstBaseURL: false)
+            target?.fragment = section
+            guard let url = target?.url else { return }
+            webView.load(URLRequest(url: url))
         }
     }
 

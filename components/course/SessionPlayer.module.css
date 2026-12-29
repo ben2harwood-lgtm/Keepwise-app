@@ -764,3 +764,12 @@
   color: inherit;
   background: none;
 }
+
+/* In the store apps the site header is hidden: stick just below the status bar, not below a header that isn't there. */
+:global(html[data-app="1"]) .controls {
+  top: calc(8px + env(safe-area-inset-top, 0px));
+}
+:global(html[data-app="1"]) .phoneTop,
+:global(html[data-app="1"]) .phone .bubble {
+  top: calc(8px + env(safe-area-inset-top, 0px));
+}
