@@ -28,7 +28,7 @@ async function notice(approved: string[], { sharing = false, apple = false, acco
 const { NOTICE_ADDITIONS } = await import("../lib/privacy-app-words");
 const all = Object.values(NOTICE_ADDITIONS);
 const has = (html: string, id: string) => all.find(one => one.id === id)!.lines.every(line => html.includes(line));
-const APPLE = ["applePays", "appleReference", "appleItself", "appleWaiting", "appleHandles", "appleRecords", "appleEmails", "deleteApple"] as const;
+const APPLE = ["applePays", "appleReference", "appleItself", "appleWaiting", "appleHold", "appleHandles", "appleRecords", "appleEmails", "deleteApple"] as const;
 
 afterEach(() => { vi.doUnmock("../lib/trust/claims"); vi.doUnmock("../lib/billing/apple/store"); vi.doUnmock("../lib/legal"); vi.doUnmock("../lib/billing/retention-run"); });
 
@@ -46,9 +46,19 @@ describe("lines the outside check asked the privacy notice to add", () => {
 
   it("shows Apple's lines once memberships can be bought through Apple, and sharing's while sharing is on", async () => {
     const html = await notice([...all.map(({ id }) => id), "CLM-400-238", "CLM-400-120", "CLM-400-121", "CLM-400-123"], { sharing: true, apple: true, checked: true });
-    for (const name of ["applePays", "appleReference", "appleItself", "appleWaiting", "appleRecords", "appleEmails", "deleteApple", "deleteNow", "sharingLater", "sharingLinks", "sharingChild", "sharingRecovery", "sharingInvites", "sharingBasis", "sharingPage"] as const) expect(has(html, NOTICE_ADDITIONS[name].id), name).toBe(true);
+    for (const name of ["applePays", "appleReference", "appleItself", "appleWaiting", "appleHold", "appleRecords", "appleEmails", "deleteApple", "deleteNow", "sharingLater", "sharingLinks", "sharingChild", "sharingRecovery", "sharingInvites", "sharingBasis", "sharingPage"] as const) expect(has(html, NOTICE_ADDITIONS[name].id), name).toBe(true);
     // The child's line sits in the part written for children.
     expect(html.indexOf(NOTICE_ADDITIONS.sharingChild.lines[0])).toBeGreaterThan(html.indexOf('id="children"'));
+  });
+
+  it("tells people about the records kept in the database, and about the deletion email only once both its lines are approved", async () => {
+    const ids = [...all.map(({ id }) => id), "CLM-400-353", "CLM-400-368"];
+    const html = await notice(ids, { checked: true });
+    for (const name of ["signInCounts", "safetyHold", "disputes", "deletedEmail"] as const) expect(has(html, NOTICE_ADDITIONS[name].id), name).toBe(true);
+    for (const missing of ["CLM-400-353", "CLM-400-368"]) expect(has(await notice(ids.filter(id => id !== missing)), NOTICE_ADDITIONS.deletedEmail.id), missing).toBe(false);
+    // Without the clean-up there is nothing to pause, and without accounts there is no sign-in to count.
+    expect(has(await notice(ids, { deletes: false }), NOTICE_ADDITIONS.safetyHold.id)).toBe(false);
+    expect(has(await notice(ids, { accounts: false }), NOTICE_ADDITIONS.signInCounts.id)).toBe(false);
   });
 
   it("doesn't name Stripe in the deletion line until the companies are checked", async () => {

@@ -169174,7 +169174,7 @@
     },
     {
       "id": "CLM-1227-074",
-      "wording": "If you ask us to delete your account on a later date, or our clean-up deletes it under the time limits below, we try to send you one confirmation email. We don’t send it if our email provider has blocked messages to your address.",
+      "wording": "If you ask us to delete your account on a later date, or our clean-up deletes it under the time limits below, we normally send you one confirmation email. We don’t send it if our email provider has blocked messages to your address, or if our support team deletes the account by hand.",
       "sources": [
         "lib/privacy-app-words.ts"
       ],
@@ -169182,7 +169182,7 @@
         "/privacy"
       ],
       "kind": "privacy",
-      "evidence": "lib/billing/retention.ts: tellDeleted tries twice, only once CLM-400-353 is approved, and an address on our email provider's own list is never written to (Astra roll-114 I015). It covers every account the timer deletes, free ones too. The address is read from the sign-in account just before it goes, never kept for this.",
+      "evidence": "lib/billing/retention.ts: tellDeleted, only once CLM-400-353 and CLM-400-368 are both approved (lib/billing/deletion-email.ts). An address on our email provider's own list is never written to (Astra roll-114 I015), an account support has put on hold isn't deleted, and support's own deletion (scripts/delete-account.mjs) sends none. If the email can't go, support is told. It covers every account the timer deletes, free ones too. The address is never kept for this.",
       "scope": "The privacy notice, under Emails we send.",
       "owner": "KW-PRIVACY-OPENING",
       "status": "pending-ben",
@@ -169347,6 +169347,70 @@
       "owner": "KW-352/restore-kept",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1227-079",
+      "wording": "To stop misuse of sign-in, we also count how often a code is tried and a sign-in email is asked for, by email address and by internet address. Our database keeps the counts under coded versions of these, not the addresses themselves. Each count lasts up to an hour. One total for the whole site, which isn’t linked to anyone, lasts up to a day. We remove finished counts the next time someone signs in or our regular clean-up runs. Our legal basis is our legitimate interest in keeping accounts secure.",
+      "sources": [
+        "lib/privacy-app-words.ts"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/auth/attempts.ts and supabase/migrations/kwl_r113_signin.sql: keyed hashes, an hour at most, one site total for a day. Old rows go at the next call and at every run of the clean-up (kws_clear_short_records).",
+      "scope": "The privacy notice. Under what we hold about an adult, when accounts are open.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "How sign-in tries and emails are counted changes."
+    },
+    {
+      "id": "CLM-1227-080",
+      "wording": "We can pause the automatic deletion of an account while we check who is asking us for something, or when emails to it may be read by someone they could put at risk. While it is paused we keep a case number, the account’s own reference and a date to look at it again. We remove these when the pause ends or the account is deleted. You can still delete your own account. Our legal basis is our legitimate interest in preventing harm and mistaken deletions.",
+      "sources": [
+        "lib/privacy-app-words.ts"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "supabase/migrations/kwe_r113_fixes.sql: kwe_safety_holds holds a case number, the sign-in's own id, a review date and when it was placed. The timer skips a held account. A member's own deletion still works, and a hold with no sign-in left is removed.",
+      "scope": "The privacy notice. Under how long we keep it, while automatic deletion runs.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "Support's hold on the clean-up changes."
+    },
+    {
+      "id": "CLM-1227-081",
+      "wording": "If your bank asks about a payment or takes it back, Stripe tells us. We switch off that membership’s renewal. We keep the references of the dispute and the payment, the amount and how it ended with our payment records.",
+      "sources": [
+        "lib/privacy-app-words.ts"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/billing/subscription-events.ts, recordDispute, and kws_disputes in supabase/migrations/kws_r113_buying.sql. How long payment records are kept is PAYMENT_RETENTION.",
+      "scope": "The privacy notice. Under what we get from Stripe.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "What is kept about a disputed payment changes."
+    },
+    {
+      "id": "CLM-1227-082",
+      "wording": "If a purchase in our iPhone app is waiting for approval, we also keep the membership you chose and a time limit of 26 hours with your account, so we don’t offer you the same purchase twice. Our regular clean-up removes this once the time has passed.",
+      "sources": [
+        "lib/privacy-app-words.ts"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "supabase/migrations/kwa_r113_fixes.sql, kwa_wait: the adult, the product, 26 hours and the attempt's own number. Removed by the clean-up once past.",
+      "scope": "The privacy notice. Under what we get from Apple, while memberships can be bought through Apple.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "How a waiting Apple purchase is held changes."
     }
   ]
 }

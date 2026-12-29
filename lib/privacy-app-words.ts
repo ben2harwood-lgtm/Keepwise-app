@@ -137,10 +137,30 @@ export const NOTICE_ADDITIONS = {
     id: "CLM-1227-077",
     lines: ["Cloudflare can work out from your internet address which country you are probably in, and its security records can show us that country."],
   },
-  /** Sent only once its own words, CLM-400-353, are approved (lib/billing/retention.ts). */
+  /** Sent only once both its own words and the screen's are approved (lib/billing/deletion-email.ts). */
   deletedEmail: {
     id: "CLM-1227-074",
-    lines: ["If you ask us to delete your account on a later date, or our clean-up deletes it under the time limits below, we try to send you one confirmation email. We don’t send it if our email provider has blocked messages to your address."],
+    lines: ["If you ask us to delete your account on a later date, or our clean-up deletes it under the time limits below, we normally send you one confirmation email. We don’t send it if our email provider has blocked messages to your address, or if our support team deletes the account by hand."],
+  },
+  /** Kept in the database, so it isn't the count in working memory (lib/auth/attempts.ts, kwl_r113_signin.sql). */
+  signInCounts: {
+    id: "CLM-1227-079",
+    lines: ["To stop misuse of sign-in, we also count how often a code is tried and a sign-in email is asked for, by email address and by internet address. Our database keeps the counts under coded versions of these, not the addresses themselves. Each count lasts up to an hour. One total for the whole site, which isn’t linked to anyone, lasts up to a day. We remove finished counts the next time someone signs in or our regular clean-up runs. Our legal basis is our legitimate interest in keeping accounts secure."],
+  },
+  /** Support's pause on the clean-up (kwe_safety_holds in kwe_r113_fixes.sql). */
+  safetyHold: {
+    id: "CLM-1227-080",
+    lines: ["We can pause the automatic deletion of an account while we check who is asking us for something, or when emails to it may be read by someone they could put at risk. While it is paused we keep a case number, the account’s own reference and a date to look at it again. We remove these when the pause ends or the account is deleted. You can still delete your own account. Our legal basis is our legitimate interest in preventing harm and mistaken deletions."],
+  },
+  /** kws_disputes in kws_r113_buying.sql, and recordDispute in lib/billing/subscription-events.ts. */
+  disputes: {
+    id: "CLM-1227-081",
+    lines: ["If your bank asks about a payment or takes it back, Stripe tells us. We switch off that membership’s renewal. We keep the references of the dispute and the payment, the amount and how it ended with our payment records."],
+  },
+  /** The place held at our end while Apple waits for approval (kwa_wait in kwa_r113_fixes.sql). The phone's own note is appleWaiting. */
+  appleHold: {
+    id: "CLM-1227-082",
+    lines: ["If a purchase in our iPhone app is waiting for approval, we also keep the membership you chose and a time limit of 26 hours with your account, so we don’t offer you the same purchase twice. Our regular clean-up removes this once the time has passed."],
   },
 } as const;
 

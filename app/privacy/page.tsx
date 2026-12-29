@@ -1,3 +1,4 @@
+import { deletionEmailApproved } from "../../lib/billing/deletion-email";
 import { appleStore } from "../../lib/billing/apple/store";
 import { OFFLINE_NOTICE } from "../../lib/household/offline-copy";
 import { appOfflineEnabled } from "../../lib/pwa/app-offline";
@@ -221,16 +222,19 @@ function AccountPrivacy({ checked, running, membership, course, email }: { check
         <p>When you ask for a sign-in code, you tick a box to say you are an adult signing in to your own account. We don’t send a code without it, and we don’t keep a record of the tick.</p>
         <p>You do not have to give us an email address to read the free pages. We need one to set up your account and send sign-in codes. Without one, we cannot give you an account.</p>
         <p>{requestCount}</p>
+        <Added line="signInCounts" />
       </section>
       {membership && checked && <section>
         <h2>What we get from Stripe.</h2>
         <p>When a payment is made or refunded, Stripe tells us the amount, the date and its reference. When your membership changes, for example when renewal is switched off or the membership ends, Stripe tells us the new status and the dates.</p>
+        <Added line="disputes" />
       </section>}
       {membership && applePays() && <section>
         <h2>What we get from Apple.</h2>
         <p>If you subscribe in our iPhone app, Apple tells us your plan, the price and dates of each payment, its references, and whether it was refunded or will renew. Apple doesn’t give us your card details. We give Apple a random account number, so it can tell us whose payment it is.</p>
         <Added line="applePays" />
         <Added line="appleWaiting" />
+        <Added line="appleHold" />
         <p>{APPLE_RETENTION}</p>
         <Added line="appleReference" />
       </section>}
@@ -307,7 +311,7 @@ function AccountPrivacy({ checked, running, membership, course, email }: { check
           <p>{CHECKINS_FOR_FREE_ACCOUNTS ? "If you ask for quarterly reminders, we record your choice and when you opted in. We keep message references, sending attempts and delivery or failure reports so we can send reminders reliably. You can stop them in Email settings or through the link in each reminder." : "Quarterly email reminders are not available yet."}</p>
         </>}
         {/* The timer deletes free accounts too (roll-113 H05 J01-3). */}
-        {claimSignedOff("CLM-400-353") && <Added line="deletedEmail" />}
+        {deletionEmailApproved() && <Added line="deletedEmail" />}
         {foundingDisclosed() && <p>If you join as a Founding Family, we would also like to ask you for feedback, and we will send a service message before your free year ends.</p>}
       </section>
       <section>
@@ -367,6 +371,7 @@ function AccountPrivacy({ checked, running, membership, course, email }: { check
         </ul>
         <p>If you have never had a membership of your own, we use the date you created your account or last signed in, whichever came later.{!sharingHeld() && " We still wait at least 24 months after any household cover ends."}</p>
         {!sharingHeld() && <p>We keep the date household cover ends. This includes leaving a household, being removed, or the membership ending or being refunded.</p>}
+        {running && <Added line="safetyHold" />}
         <h3>If you asked for a code but never signed in</h3>
         <p>We still hold the email address you entered. {running ? "We remove these unused sign-in records automatically within 30 days of when you last asked for a code." : "We plan to remove these unused sign-in records within 30 days of when you last asked for a code. That automatic deletion is not running yet."}</p>
         <p>To ask us to remove your address sooner{email && `, email ${email} from an address that is safe for you`}. We will check who is asking before deleting anything.{syncLive() && " What we keep when you share your household plan, and when it is deleted, is set out above."}</p>
