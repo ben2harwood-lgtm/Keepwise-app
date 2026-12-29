@@ -135332,7 +135332,7 @@
         "If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don’t wait to call 999. Don’t hand anything over. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. Elsewhere, if the scam is still happening and it isn’t an emergency, call the police on 101.",
         "In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
         "Still on a suspicious call? Hang up. If they rang your landline, use a different phone line. If you can’t, wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. It only counts if they answer and you recognise them. Never wait to call 999.",
-        "Then, if you sent money, approved a payment, or shared a bank login, bank code or card details, got a bank code you didn’t ask for, or they could see your bank screen: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. If you can call the bank yourself, do it now. Don’t wait for an adult. If the bank needs the adult who manages the account to report it, ask them to do that now. If you’re unsure, can’t reach them or are afraid to ask them, get help from another adult you trust straight away.",
+        "If someone who hurts or controls you could be watching your phone or accounts, get help first, from a device they can’t check. Otherwise, if you sent money, approved a payment, shared a bank login, bank code or card details, got a bank code you didn’t ask for, someone asked you for a bank code, or they could see your bank screen: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. If you can call the bank yourself, do it now. Don’t wait for an adult. If the bank needs the adult who manages the account to report it, ask them to do that now. If you’re unsure, can’t reach them or are afraid to ask them, get help from another adult you trust straight away.",
         "More steps",
         "Ask them to stop the payment and block any card at risk. Don’t wait for a scan.",
         "Gift card photo or code sent? Contact the shop or service that sold the gift card straight away, and the card brand if it’s different. Ask whether the card can be stopped. Tell a trusted adult. Keep the card and receipt. Don’t save or forward private pictures or videos.",
@@ -136282,6 +136282,19 @@
             "adults"
           ],
           "review": "docs/reviews/course-fix-y-2026-12-29-y.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-29"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "8-11",
+            "12-14",
+            "15-18",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-29-z.md",
           "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
           "author": "Claude writer (course thread)",
           "on": "2026-12-29"
