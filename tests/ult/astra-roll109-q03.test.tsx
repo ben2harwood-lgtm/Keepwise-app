@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it } from "vitest";
 import type { CheckDecision } from "../../features/browser-check/logic/classify";
-import { HISTORY_KEY, ROUTER_KEY, type SavedRun } from "../../features/browser-check/logic/history";
+import { HISTORY_KEY, ROUTER_KEY, RUNNING_KEY, type SavedRun } from "../../features/browser-check/logic/history";
 import BrowserCheckScreen, { CLEAR_FAILED, clearStore, saveRun, withStoreLock } from "../../features/browser-check/ui";
 import { ADULT_NOT_CHECKED, adultUnchecked, comparisonText, nextSteps, runSummary } from "../../features/browser-check/ui/copy";
 import { DNS_WARNING, ROUTER_STEPS, ROUTER_UNDO } from "../../features/browser-check/ui/setup-steps";
@@ -88,7 +88,7 @@ describe("J01-4: clearing the browser check", () => {
   });
   it("drops a check that a clear in another tab overtook, and shows a failed clear", () => {
     const source = read("features/browser-check/ui/index.tsx");
-    expect(source).toContain("withStoreLock(() => run === active.current && !clearedSince(before) ? saveRun(saved) : null)");
+    expect(source).toContain("withStoreLock(() => run === active.current && !clearedSince(before) && endRun(token) ? saveRun(saved) : null)");
     expect(source).toMatch(/event\.newValue === null\) \{\n\s+active\.current \+= 1;/);
     expect(source).toContain("{clearFailed && <p role=\"alert\">{CLEAR_FAILED}</p>}");
   });
@@ -145,7 +145,7 @@ describe("Astra roll-113 Q06 J01-1 and J01-2 (browser check)", () => {
     expect(clearStore()).toBe(true);
     expect(clearedSince(before)).toBe(true);
     const source = read("features/browser-check/ui/index.tsx");
-    expect(source).toContain("run === active.current && !clearedSince(before) ? saveRun(saved) : null");
+    expect(source).toContain("run === active.current && !clearedSince(before) && endRun(token) ? saveRun(saved) : null");
   });
   it("a save or tick since the run began is not taken for a clear", async () => {
     const { clearedSince, storeNow } = await import("../../features/browser-check/ui");
@@ -158,5 +158,45 @@ describe("Astra roll-113 Q06 J01-1 and J01-2 (browser check)", () => {
   it("J01-2: a clear that fails never sends the parent to the whole site's data, which holds the household plan", () => {
     expect(CLEAR_FAILED).not.toMatch(/site’s data|site data/);
     expect(CLEAR_FAILED).toContain("Press Clear everything this check saved to try again.");
+  });
+});
+
+describe("Round 4 dashboard (browser check)", () => {
+  it("Q03 J01-1: a clear and then a new tick still stop an older check saving, and the clear leaves nothing in the store", async () => {
+    const { beginRun, endRun, clearedSince, storeNow } = await import("../../features/browser-check/ui");
+    const storage = new FakeStorage();
+    withWindow(storage);
+    storage.setItem(ROUTER_KEY, JSON.stringify({ a: "2026-12-29T10:00:00.000Z" }));
+    const before = storeNow();
+    beginRun("older");
+    expect(clearStore()).toBe(true);
+    // Nothing of this check is left in the store after a clear.
+    expect([...storage.data.keys()]).toEqual([]);
+    storage.setItem(ROUTER_KEY, JSON.stringify({ b: "2026-12-29T10:05:00.000Z" }));
+    // The records alone no longer show the clear; the running note does.
+    expect(clearedSince(before)).toBe(false);
+    expect(endRun("older")).toBe(false);
+    // Without a clear, a check saves, and its note goes with it.
+    beginRun("newer");
+    expect(endRun("newer")).toBe(true);
+    expect(storage.getItem(RUNNING_KEY)).toBeNull();
+  });
+  it("Q03 J01-2: a check dropped for a clear goes back to the choice screen", () => {
+    const source = read("features/browser-check/ui/index.tsx");
+    expect(source).toMatch(/if \(!next\) \{\n\s+moveTo\(\{ step: "choose" \}\);\n\s+return;/);
+  });
+  it("CLM-422-708: nothing shows as kept after a save that failed, and neither label says by you", () => {
+    const storage = new FakeStorage();
+    withWindow(storage);
+    storage.setItem = () => { throw new Error("full"); };
+    expect(saveRun(run("2026-12-29T10:00:00.000Z"))).toEqual([]);
+    const source = read("features/browser-check/ui/index.tsx");
+    expect(source).not.toMatch(/complete by you/i);
+    expect(source).toContain("Router steps marked complete: ");
+    expect(source).toContain("Marked complete, <time");
+  });
+  it("CLM-424-557: the button the failed message names shows whenever the message does", () => {
+    const source = read("features/browser-check/ui/index.tsx");
+    expect(source).toContain("(history.length > 0 || Object.keys(marks).length > 0 || clearFailed) &&");
   });
 });

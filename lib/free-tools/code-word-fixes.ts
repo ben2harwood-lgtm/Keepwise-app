@@ -16,18 +16,17 @@ export const codeWordFixesHeld = (): boolean => true;
 /** Signed by Ben for /emergency on 22 Dec 2026 (CLM-421-001): the one signed 999 line, from lib/safety/line-fixes. */
 export const SIGNED_999 = urgentLine();
 /**
- * The landline line: shared words A, SETTLED 29 Dec (rolling/shared-words.md), word for word after its first sentence,
- * "Hang up.", which every place that shows this line has just said. It covers every call except 999, not only the bank.
- * Before that, shared words items 5 and 19 (astra-batches/rolling/SAME-FAULT-landline.md, 28 Dec).
- * Astra failed Ben's signed line (CLM-3635) site-wide: "a different phone" can be a second handset on the same landline,
- * and "someone whose voice you know" can be the caller. Used by the household plan (CLM-422-964) and, as LINE_CHECK, by
- * /code-word (CLM-422-488). Needs Ben's signature again. Only this file's importers use it: lib/household/plan.ts and /code-word.
+ * Keep the existing practice answer unchanged while the corrected page is held.
  */
 export const LANDLINE = "Use a different phone line if you can. If you call your bank, a relative or any non-emergency number on the landline they rang, first ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Or wait at least 10 to 15 minutes after hanging up, because the scammer may still be connected. Never wait to call 999.";
 /**
- * The household plan's landline line (CLM-422-964): shared words block A, SETTLED round 2 (29 Dec), the short line, word
- * for word. The plan uses only this one, never LANDLINE, so the full and short versions never share a screen.
+ * Shared words A, settled round 2. The plan and corrected code word page use only this version.
  */
+/**
+ * /code-word's one landline line (CLM-8948): shared words item 5, newest form, word for word. Every landline line on the
+ * page, its practice answers and both cards, held and corrected. The household plan keeps PLAN_LANDLINE (CLM-422-964).
+ */
+export const CODE_WORD_LANDLINE = "If they rang your landline, use a different phone line. If you can't, wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. It only counts if they answer and you recognise them. Never wait to call 999.";
 export const PLAN_LANDLINE = "If they rang your landline, use a different phone line. If you can't, wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Never wait to call 999.";
 /**
  * The bank's number, after LANDLINE: Ben's /first-hour line (CLM-8309) without its "Use a different phone if you can",
@@ -55,30 +54,17 @@ export const CODE_WORD_FIXES = {
    */
   EMERGENCY: {
     /** Astra roll-39 Q01 J01-1 (W1.1), her words: a suspect still at the scene too. The emergency thread is settling it site-wide. */
-    now: "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened.",
-    /**
-     * The page and both cards: shared words item 2's first four sentences, word for word (Astra roll-39 Q01 J01-2). Its
-     * 101 sentence is left out: on the page, REPORT (shared words item 3, with its Scotland exception) gives 101 after the
-     * line check (Astra Q03 J01-1).
-     */
-    collect: "If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don't hand anything over.",
+    /** Shared words D (a collector at the door), its first passed line, word for word (round 4 fresh reader). */
+    now: "Danger, threats of violence or can't stay safe? Scammer there or someone coming for cash, cards or valuables? Get away if you can and call 999 now. Don't risk injury to protect valuables. Live in Scotland or did it happen there? Call 999 now if the scam is happening right now. Use another line if possible. Hang up on the scammer if safe. Can't get through or still connected? If safe, ask someone nearby to call 999.",
+    /** Shared words D, its second passed line, word for word, on the page and both printed cards. */
+    collect: "Your bank or the police will never come to your home to collect money or your card. If safe, don't hand anything over.",
   },
-  /**
-   * Astra R39 J01-4 (W6.1), her words, the part after the 999 lines: hang up, then Ben's landline line (LANDLINE), then
-   * the bank, and only then the callback (Astra R41 J01-8, Q03 J01-3).
-   */
+  /** Check the line once before the bank and the callback, after the watching question. */
   ON_A_CALL: {
-    now: "Otherwise, if a call worries you, hang up.",
-    /** Astra roll-39 Q01 J01-3 (W1.4), her words: the callback only once the line is clear. */
-    callBack: "Use a different phone line if you can. On the same landline, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes after hanging up. Call the person on their usual number.",
+    now: "Otherwise, if safe, hang up if a call worries you.",
+    callBack: "Call the person on their usual number.",
   },
-  /**
-   * Everywhere the corrected page and cards used Ben's signed landline line (CLM-3635): Astra roll-41 Q01 J01-1
-   * (W1.7), so the line is checked by ringing someone else, not the person whose voice may have been copied. Since 28 Dec,
-   * shared words items 5 and 19, word for word (SAME-FAULT-landline.md), in place of Astra's roll-41 words. The held
-   * version shows it too: its old landline lines failed the same check.
-   */
-  LINE_CHECK: LANDLINE,
+  LINE_CHECK: CODE_WORD_LANDLINE,
   /**
    * Both cards, after the line check and before the callback (Astra Q03 J01-3). Astra roll-39 Q01 J01-4 (W1.5), her words,
    * except "as soon as you can do so safely", which is shared words item 9's "as soon as you can do that without risk".
@@ -135,7 +121,7 @@ export const CODE_WORD_FIXES = {
   NI_NETWORK: "In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
   /** The practice call (B35 J01-B3, B36 J02-B1 and J02-B2: no "two-minute delay", no "call straight back"). */
   /** The right answer in the hang-up, check-the-line, call-back order, with no callback first (Astra Q18 J01-1). */
-  RIGHT_LABEL: "Hang up, check the line, then ring his saved number.",
+  RIGHT_LABEL: "Hang up, then ring his saved number from a different phone line.",
   RIGHT_WHY: "You ended the call and checked separately.",
   /** The "he knew our word" answer, without "he said it before you asked" and "someone who's with him" (B36 J02-B3, B35 J01-B4). */
   /** Split so Ben's landline line goes between hanging up and calling back (Astra R41 J01-8). */
@@ -156,10 +142,11 @@ export const CODE_WORD_FIXES = {
   /** It works both ways (B35 J01-B5), split the same way (Astra R41 J01-8). */
   MESSAGE: {
     lead: "On a call, hang up. For a message, don't reply. Never share a sign-in code or password.",
-    callBack: "Call the person using a number you already know.",
+    /** Astra RB10 J01-2: the child goes to a trusted adult before any checking or ringing back. */
+    callBack: "Ask the adult to check who contacted you.",
   },
   /** It works both ways (B35 J01-B6, B36 J02-B6). The second line is the shared "said to the child" line, chosen words part 4. */
-  TELL: "You can tell a trusted adult, even if you already replied.",
+  TELL: "Tell an adult you trust, even if you already replied.",
   AFRAID: "If they don't help, or you're afraid of someone at home or school, tell a different adult you trust. Don't tell the person you're afraid of.",
   /** Shared helpline line, chosen words part 9. */
   CHILDLINE: "If you're under 19, you can call Childline free, any time, on 0800 1111, or chat at childline.org.uk.",
@@ -168,13 +155,12 @@ export const CODE_WORD_FIXES = {
   /** The recovery section: the shared partner line and its "then" line, chosen words part 2, beside the bank line. */
   /** Shared words item 1, word for word (27 Dec), as the household plan uses it (CLM-422-401). */
   WATCHING: "Could someone who hurts or controls you be watching this device or your accounts? If you’re afraid of them, don’t change anything yet. Use a device they can’t check and get domestic abuse advice first.",
-  OTHERWISE: "Otherwise, if money or bank details may be at risk, call your bank now.",
+  /** Shared words C: after item 1's words, the next step starts Otherwise, if safe, (round 4). */
+  OTHERWISE: "Otherwise, if safe, and money or bank details may be at risk, call your bank now.",
   /**
    * After the watching question: a password or a sign-in code given away (Astra Q18 J01-3). Ben's approved sign-in code
    * line (CLM-8313, SIGN_IN_CODE), widened to a password, and the NCSC's step for a password used anywhere else.
    */
-  PASSWORD_OR_CODE: "Gave away a password or a sign-in code? If you can still get in, change the password if there is one, then sign out all other devices. If you can't, start the service's own account recovery now. Type its address yourself. If you used that password anywhere else, change it there too.",
+  PASSWORD_OR_CODE: "Gave away a password or a sign-in code? If someone who hurts or controls you could be watching, get domestic abuse advice first from a device they can’t check. Otherwise, if safe, change the password if there is one, then sign out all other devices. If you can't get in, start the service's own account recovery now. Type its address yourself. If you used that password anywhere else, change it there too.",
 } as const;
 
-/** The corrected /code-word's landline line (CLM-422-488): the shared words, the same as LANDLINE since 28 Dec. */
-export const CODE_WORD_LANDLINE = CODE_WORD_FIXES.LINE_CHECK;

@@ -10,7 +10,7 @@ import { SiteFooter } from "../../components/SiteFooter";
 import { CodeWordBuilder } from "../../components/free-tools/CodeWordBuilder";
 import { TryIt } from "../../components/free-tools/TryIt";
 import { WhatNext } from "../../components/free-tools/WhatNext";
-import { BANK, CODE_WORD_FIXES as FIX, CODE_WORD_LANDLINE as LANDLINE, SIGNED_999, codeWordFixesHeld } from "../../lib/free-tools/code-word-fixes";
+import { BANK, CODE_WORD_FIXES as FIX, CODE_WORD_LANDLINE as LANDLINE, LANDLINE as HELD_LANDLINE, SIGNED_999, codeWordFixesHeld } from "../../lib/free-tools/code-word-fixes";
 import styles from "../../components/free-tools/FreeTools.module.css";
 
 export const metadata: Metadata = {
@@ -74,7 +74,7 @@ export default function CodeWordPage() {
               </div>
             )}
           </section>
-          <CodeWordBuilder fixed={fixed} />
+          <CodeWordBuilder fixes={fixed ? FIX : undefined} />
 
           <section className={`kw-glass ${styles.panel} ${styles.screenOnly}`} aria-labelledby="try-it">
             <div className={styles.panelHead}>
@@ -106,7 +106,7 @@ export default function CodeWordPage() {
                   // words items 5 and 19 (SAME-FAULT-landline.md, 28 Dec): a different phone line, someone else's voice.
                   // Signed lines only. The line check before ringing back (Astra round-2 CLM-8817) is in the corrected version above.
                   // The line check before ringing back, in the label too (round-2 dashboard words CLM-8817).
-                  { label: "Hang up and check the line first. Then ring his saved number.", right: true, why: `${SIGNED_999} ${LANDLINE} If you can't reach him, try another person you trust on a number you already have. If you still can't check, don't send money or share details.` },
+                  { label: "Hang up and check the line first. Then ring his saved number.", right: true, why: `${SIGNED_999} ${HELD_LANDLINE} If you can't reach him, try another person you trust on a number you already have. If you still can't check, don't send money or share details.` },
                 ]}
               />
             </div>
@@ -117,9 +117,10 @@ export default function CodeWordPage() {
             {fixed ? (
               <div className={styles.panelBody}>
                 <p>
-                  Children and teenagers get these too: a text from &ldquo;Mum&rdquo; on a new number, or a voice note from a friend asking for a code that just arrived. {FIX.MESSAGE.lead} {LANDLINE} {FIX.MESSAGE.callBack}
+                  Children and teenagers get these too: a text from &ldquo;Mum&rdquo; on a new number, or a voice note from a friend asking for a code that just arrived. {FIX.MESSAGE.lead}
                 </p>
-                <p>{FIX.TELL} {FIX.AFRAID}</p>
+                {/* A trusted adult before any checking or ringing back (Astra RB10 J01-2). */}
+                <p>{FIX.TELL} {FIX.AFRAID} {FIX.MESSAGE.callBack}</p>
                 <p><Numbers>{FIX.CHILDLINE}</Numbers></p>
                 <p>{FIX.PRACTISE}</p>
               </div>
@@ -138,7 +139,7 @@ export default function CodeWordPage() {
             <p className={styles.lede} style={{ fontSize: "var(--kw-text-body)" }}>
               {fixed
                 ? <>Money sent, or details given? Go to <Link href="/first-hour">the first hour after a scam</Link>.</>
-                : <>Sent money or shared bank details? Use a different phone line if you can. If you call your bank on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Call your bank now on the number on your card or statement. Then go to <Link href="/first-hour">the first hour after a scam</Link>.</>}
+                : <>Sent money or shared bank details? Hang up. {LANDLINE} Call your bank now on the number on your card or statement. Then go to <Link href="/first-hour">the first hour after a scam</Link>.</>}
               {servedPath("/family-pact") && <> Next, try the <Link href="/family-pact">Family AI &amp; Trust Pact</Link>.</>}
             </p>
             <p className={styles.source}>

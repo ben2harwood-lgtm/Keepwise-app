@@ -1,3 +1,5 @@
+import { buildSync } from "esbuild";
+import { createHash } from "node:crypto";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -13,18 +15,18 @@ const page = async (held: boolean) => {
   const { default: CodeWord } = await import("../../app/code-word/page");
   return parsePage(renderToStaticMarkup(<CodeWord />)).text.replace(/\s+/g, " ");
 };
+function findComponent<Props>(node: unknown, component: React.ComponentType<Props>): React.ReactElement<Props> | undefined {
+  if (!node || typeof node !== "object") return undefined;
+  if (Array.isArray(node)) return node.map(child => findComponent(child, component)).find(Boolean);
+  const element = node as React.ReactElement<{ children?: unknown }>;
+  return element.type === component ? node as React.ReactElement<Props> : findComponent(element.props?.children, component);
+}
 /** The practice call's answers, with the words shown after each choice. */
 const answers = async (held: boolean) => {
   await page(held);
   const { default: CodeWord } = await import("../../app/code-word/page");
   const { TryIt } = await import("../../components/free-tools/TryIt");
-  const find = (node: unknown): React.ReactElement<{ options: { label: string; why: string }[] }> | undefined => {
-    if (!node || typeof node !== "object") return undefined;
-    if (Array.isArray(node)) return node.map(find).find(Boolean);
-    const element = node as React.ReactElement<{ children?: unknown }>;
-    return element.type === TryIt ? element as never : find(element.props?.children);
-  };
-  return find(CodeWord())!.props.options.map(({ label, why }) => `${label} ${why}`).join(" ");
+  return findComponent(CodeWord(), TryIt)!.props.options.map(({ label, why }) => `${label} ${why}`).join(" ");
 };
 afterEach(() => { vi.doUnmock("../../lib/free-tools/code-word-fixes"); vi.resetModules(); });
 
@@ -55,11 +57,48 @@ const NEVER = [
 const builder = async (fixed: boolean) => {
   vi.resetModules();
   const { CodeWordBuilder } = await import("../../components/free-tools/CodeWordBuilder");
-  return renderToStaticMarkup(<CodeWordBuilder fixed={fixed} />);
+  const { CODE_WORD_FIXES } = await import("../../lib/free-tools/code-word-fixes");
+  return renderToStaticMarkup(<CodeWordBuilder fixes={fixed ? CODE_WORD_FIXES : undefined} />);
 };
 const cardText = (html: string, label: string) => parsePage(html.split(`aria-label="${label}"`)[1].split("</div><p")[0]).text.replace(/^>/, "").replace(/\s+/g, " ").trim();
 
 describe("family code word: Astra B35 and B36", () => {
+  it("keeps the existing page, printable cards and practice answers word for word by default", async () => {
+    // The held version, by the mock, so this still holds once the real switch opens (Astra RB10 J01-3).
+    const text = await page(true);
+    const { default: CodeWord } = await import("../../app/code-word/page");
+    const { CodeWordBuilder } = await import("../../components/free-tools/CodeWordBuilder");
+    expect(findComponent(CodeWord(), CodeWordBuilder)!.props).toStrictEqual({ fixes: undefined });
+    // Visible text and answers as on 5dfe892d8, with CLM-8948 in shared words item 5's newest form after Hang up. (round 4).
+    expect(createHash("sha256").update(text + "\n" + await answers(true)).digest("hex")).toBe("ae9add922a5ed663060b3afd400a4f0df97a7fe526d40b3ec675ef8f8700d191");
+  });
+
+  it("keeps the corrections out of the browser bundle for the builder", async () => {
+    const { CODE_WORD_FIXES: FIX, HELD_BANK } = await import("../../lib/free-tools/code-word-fixes");
+    const { outputFiles } = buildSync({
+      entryPoints: ["components/free-tools/CodeWordBuilder.tsx"],
+      bundle: true, packages: "external", write: false, outdir: "out",
+    });
+    const script = outputFiles.find(file => file.path.endsWith(".js"))!.text;
+    expect(script).toContain(HELD_BANK);
+    // The landline line (CLM-8948) shows in the held version too, so only the corrected-only lines are checked here.
+    for (const line of [FIX.EMERGENCY.collect, FIX.ON_A_CALL.now]) expect(script).not.toContain(line);
+  });
+
+  it("uses the registered doorstep condition and lead-in on the corrected page", async () => {
+    const { CODE_WORD_FIXES: FIX } = await import("../../lib/free-tools/code-word-fixes");
+    const doorstep = claims.find(c => c.id === "CLM-423-326")!.wording.split(". ")[1];
+    const lead = claims.find(c => c.id === "CLM-424-652")!.wording.split(", ").slice(0, 2).join(", ") + ",";
+    expect(FIX.EMERGENCY.collect.endsWith(doorstep)).toBe(true);
+    expect(FIX.ON_A_CALL.now.startsWith(lead)).toBe(true);
+    for (const [id, wording] of [["CLM-522-001", FIX.EMERGENCY.collect], ["CLM-522-002", FIX.ON_A_CALL.now], ["CLM-8948", FIX.LINE_CHECK]]) {
+      const row = claims.find(c => c.id === id);
+      expect(row).toMatchObject({ wording, surfaces: expect.arrayContaining(["/code-word"]) });
+      expect(waitingOrApproved(row)).toBe(true);
+    }
+    expect(claims.find(c => c.id === "CLM-522-002")!.lines).toContain(FIX.ON_A_CALL.callBack);
+  });
+
   it("shows the new lines only once Ben has approved every one", async () => {
     const { codeWordFixesHeld, CODE_WORD_FIXES, SIGNED_999, LANDLINE, BANK, HELD_BANK, SIGN_IN_CODE } = await import("../../lib/free-tools/code-word-fixes");
     const { NOW_TITLE: _label, ...rest } = CODE_WORD_FIXES;
@@ -158,7 +197,7 @@ describe("family code word: Astra B35 and B36", () => {
     const text = `${await page(false)} ${await answers(false)}`;
     // Each sentence that tells someone to call back, outside the cards' own ordered steps, has the landline line just before it.
     // The box above step 1 puts the bank between the line check and the callback (Astra Q03 J01-3): checked above.
-    const callbacks = [FIX.HANG_UP_FIRST.rest, FIX.WORD_WHY.callBack, FIX.KEEP_TALKING.callBack, FIX.RULE_WHY.callBack, FIX.MESSAGE.callBack];
+    const callbacks = [FIX.HANG_UP_FIRST.rest, FIX.WORD_WHY.callBack, FIX.KEEP_TALKING.callBack, FIX.RULE_WHY.callBack];
     for (const callBack of callbacks) {
       const at = text.indexOf(callBack);
       expect(at, callBack).toBeGreaterThan(-1);
@@ -182,19 +221,29 @@ describe("family code word: Astra B35 and B36", () => {
     const { CODE_WORD_FIXES: FIX } = await import("../../lib/free-tools/code-word-fixes");
     // Astra roll-41 Q01 J01-1 (W1.7), her words, in place of Ben's signed landline line on the corrected page and cards only.
     const { CODE_WORD_LANDLINE, LANDLINE: SIGNED_LANDLINE } = await import("../../lib/free-tools/code-word-fixes");
-    // 28 Dec: shared words items 5 and 19, word for word (SAME-FAULT-landline.md), on both versions and the household plan.
-    // 29 Dec: shared words A (SETTLED), after its first sentence "Hang up.", which each place has just said.
-    expect(CODE_WORD_LANDLINE).toBe("Use a different phone line if you can. If you call your bank, a relative or any non-emergency number on the landline they rang, first ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Or wait at least 10 to 15 minutes after hanging up, because the scammer may still be connected. Never wait to call 999.");
-    expect(SIGNED_LANDLINE).toBe(CODE_WORD_LANDLINE);
+    // Preserve the original practice answer. Only the corrected version uses round 2 throughout.
+    expect(SIGNED_LANDLINE).toBe("Use a different phone line if you can. If you call your bank, a relative or any non-emergency number on the landline they rang, first ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Or wait at least 10 to 15 minutes after hanging up, because the scammer may still be connected. Never wait to call 999.");
+    // One landline line on /code-word, CLM-8948 (shared words item 5, newest form); the household plan keeps CLM-422-964.
+    expect(CODE_WORD_LANDLINE).toBe(claims.find(c => c.id === "CLM-8948")!.wording);
     const open = `${await page(false)} ${await answers(false)} ${parsePage(await builder(true)).text}`;
     const held = `${await page(true)} ${await answers(true)} ${parsePage(await builder(false)).text}`;
     for (const text of [open, held]) expect(text).not.toMatch(/someone whose voice|different phone if you can|another phone|is your only phone/);
+    expect(held).toContain(SIGNED_LANDLINE);
+    // CLM-8948 shows in the held page as on the base (step 2 and If it has already happened); the held practice answer keeps its own.
+    expect(await answers(true)).not.toContain(CODE_WORD_LANDLINE);
+    expect(open).not.toMatch(/On the same landline|10 to 15 minutes/);
     expect(open.split(CODE_WORD_LANDLINE).length).toBeGreaterThan(5);
     // Astra roll-39 Q01 J01-1 and J01-2, her words; the cards keep shared words item 2 without its 101 sentence.
-    expect(FIX.EMERGENCY.now).toBe("Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened.");
-    expect(FIX.EMERGENCY.collect).toBe("If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don't hand anything over.");
-    // Astra R39 J01-4's words, without the 999 part, which the lines above now carry.
-    expect(`${FIX.ON_A_CALL.now} ${FIX.ON_A_CALL.callBack}`).toBe("Otherwise, if a call worries you, hang up. Use a different phone line if you can. On the same landline, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes after hanging up. Call the person on their usual number.");
+    expect(FIX.EMERGENCY.now).toBe("Danger, threats of violence or can't stay safe? Scammer there or someone coming for cash, cards or valuables? Get away if you can and call 999 now. Don't risk injury to protect valuables. Live in Scotland or did it happen there? Call 999 now if the scam is happening right now. Use another line if possible. Hang up on the scammer if safe. Can't get through or still connected? If safe, ask someone nearby to call 999.");
+    expect(FIX.EMERGENCY.collect).toBe("Your bank or the police will never come to your home to collect money or your card. If safe, don't hand anything over.");
+    expect(FIX.ON_A_CALL.now).toBe("Otherwise, if safe, hang up if a call worries you.");
+    expect(FIX.ON_A_CALL.callBack).toBe("Call the person on their usual number.");
+    const panel = open.slice(open.indexOf(FIX.NOW_TITLE), open.indexOf("Choose your word together, out loud"));
+    const next = panel.slice(panel.indexOf(FIX.WATCHING) + FIX.WATCHING.length).trimStart();
+    expect(next.startsWith(`${FIX.ON_A_CALL.now} ${CODE_WORD_LANDLINE}`)).toBe(true);
+    expect(panel.split(CODE_WORD_LANDLINE)).toHaveLength(2);
+    expect(panel).toContain(FIX.EMERGENCY.collect);
+    expect(open).not.toContain("Don't hand anything over.");
     // Astra roll-39 Q01 J01-4 and J01-5, her words; "so safely" is shared words item 9's "that without risk".
     expect(FIX.PAID).toBe("Sent money or shared bank details? If you're afraid of someone who watches your accounts or phone, get domestic abuse advice first from a device they can't check. Call your bank on the number on your card or statement as soon as you can do that without risk. Use another line or check the landline is clear first.");
     expect(FIX.ORIGINAL).toBe("Call their original number, even if they know our word. If they rang your landline, use another line or check it's clear first.");
@@ -233,16 +282,15 @@ describe("family code word: Astra B35 and B36", () => {
     expect(open).toContain(`${NOW} ${FIX.WORD_WHY.lead} ${LANDLINE} ${FIX.WORD_WHY.callBack}`);
     expect(open).toContain(`${NOW} ${FIX.KEEP_TALKING.lead} ${LANDLINE} ${FIX.KEEP_TALKING.callBack}`);
     expect(open).not.toContain(SIGNED_999);
-    // The answer you pick says hang up, check the line, then call: never "call back" first.
-    expect(FIX.RIGHT_LABEL.indexOf("Hang up")).toBe(0);
-    expect(FIX.RIGHT_LABEL.indexOf("check the line")).toBeLessThan(FIX.RIGHT_LABEL.indexOf("ring his saved number"));
+    // The answer you pick says hang up, then ring from a different line: never "call back" first (CLM-422-471, round 4).
+    expect(FIX.RIGHT_LABEL).toBe("Hang up, then ring his saved number from a different phone line.");
     expect(open).not.toContain("Say you'll call back");
   });
 
   it("says who to tell when someone at home is the danger, and never to share a code", async () => {
     const { CODE_WORD_FIXES: FIX } = await import("../../lib/free-tools/code-word-fixes");
     const text = await page(false);
-    for (const line of [`${FIX.MESSAGE.lead} ${(await import("../../lib/free-tools/code-word-fixes")).CODE_WORD_LANDLINE} ${FIX.MESSAGE.callBack}`, FIX.TELL, FIX.AFRAID, FIX.CHILDLINE, FIX.PRACTISE, FIX.PRIVATELY, FIX.REMEMBER, FIX.WATCHING]) expect(text).toContain(line);
+    for (const line of [FIX.MESSAGE.lead, `${FIX.TELL} ${FIX.AFRAID} ${FIX.MESSAGE.callBack}`, FIX.TELL, FIX.AFRAID, FIX.CHILDLINE, FIX.PRACTISE, FIX.PRIVATELY, FIX.REMEMBER, FIX.WATCHING]) expect(text).toContain(line);
   });
 
   it("warns before the first box, and gives both cards the same five short steps in order, with no 101 (Astra Q03)", async () => {
@@ -373,7 +421,7 @@ describe("family code word: Astra B35 and B36", () => {
     vi.resetModules();
     const { CodeWordBuilder } = await import("../../components/free-tools/CodeWordBuilder");
     const wallet = (html: string) => parsePage(html.split('aria-label="Wallet card preview"')[1].split("</div><p")[0]).text.replace(/\s+/g, " ");
-    const open = wallet(renderToStaticMarkup(<CodeWordBuilder fixed />));
+    const open = wallet(renderToStaticMarkup(<CodeWordBuilder fixes={FIX} />));
     expect(open.indexOf(LANDLINE)).toBeGreaterThan(-1);
     expect(open.indexOf(LANDLINE)).toBeLessThan(open.indexOf(FIX.PAID));
     const held = renderToStaticMarkup(<CodeWordBuilder />);
@@ -381,7 +429,7 @@ describe("family code word: Astra B35 and B36", () => {
     // Checked at full size with every box at its limit (tests/free-tools/code-word-print-fit.mjs): the held card is one
     // 85.6 x 54 mm face; the corrected card is three such faces, folded.
     expect(held).not.toMatch(/walletFold/);
-    expect(renderToStaticMarkup(<CodeWordBuilder fixed />)).toMatch(/walletFold/);
+    expect(renderToStaticMarkup(<CodeWordBuilder fixes={FIX} />)).toMatch(/walletFold/);
     const css = (await import("node:fs")).readFileSync("components/free-tools/FreeTools.module.css", "utf8");
     expect(css).toMatch(/@media print[\s\S]*\.walletCard\.walletFixed \{[^}]*font-size: 6\.5pt/);
     // Never taller than a wallet: a fixed height, not min-height (R41 J01-16).
@@ -428,7 +476,7 @@ describe("family code word: Astra B35 and B36", () => {
     expect(cardPeople([{ name: "", number: "" }], true)).toEqual([]);
   });
 
-  it("opens the corrected version by the one switch, with every new line and no 'safe', 'protected' or 'guarantee' (Astra Q18)", async () => {
+  it("opens the corrected version by the one switch, with only the two required conditional uses of 'safe' (Astra Q18)", async () => {
     const { CODE_WORD_FIXES: FIX } = await import("../../lib/free-tools/code-word-fixes");
     const src = (await import("node:fs")).readFileSync("lib/free-tools/code-word-fixes.ts", "utf8");
     expect(src.match(/export const codeWordFixesHeld = \(\): boolean => (true|false);/g)).toHaveLength(1);
@@ -436,7 +484,11 @@ describe("family code word: Astra B35 and B36", () => {
     for (const line of [FIX.EMERGENCY.now, FIX.EMERGENCY.collect, FIX.UK_ONLY, FIX.RIGHT_LABEL, FIX.REPORT, FIX.NI_NETWORK, FIX.PASSWORD_OR_CODE, FIX.PRIVACY]) expect(open, line).toContain(line);
     const { NOW_TITLE: _label, ...rest } = FIX;
     for (const line of Object.values(rest).flatMap((line) => (typeof line === "string" ? [line] : Object.values(line)))) {
-      expect(line, line).not.toMatch(/\b(?:safe|safely|protected|guarantee\w*)\b/i);
+      // Only the settled shared words: D's two lines, and C's Otherwise, if safe, (round 4).
+      const checked = line === FIX.EMERGENCY.collect ? line.replace("If safe, don't hand anything over.", "")
+        : line === FIX.EMERGENCY.now ? line.replace("can't stay safe?", "").replace("Hang up on the scammer if safe.", "").replace("If safe, ask someone nearby", "")
+        : line === FIX.ON_A_CALL.now || line === FIX.PASSWORD_OR_CODE || line === FIX.OTHERWISE ? line.replace("Otherwise, if safe,", "") : line;
+      expect(checked, line).not.toMatch(/\b(?:safe|safely|protected|guarantee\w*)\b/i);
     }
   });
 
@@ -456,9 +508,27 @@ describe("family code word: Astra B35 and B36", () => {
   });
 });
 
+describe("Astra RB10 (corrected /code-word, round 4)", () => {
+  it("J01-1: the watched-person condition comes before the password advice", async () => {
+    const { CODE_WORD_FIXES: FIX } = await import("../../lib/free-tools/code-word-fixes");
+    const watched = FIX.PASSWORD_OR_CODE.indexOf("could be watching");
+    expect(watched).toBeGreaterThan(-1);
+    expect(watched).toBeLessThan(FIX.PASSWORD_OR_CODE.indexOf("change the password"));
+  });
+  it("J01-2: the child's part sends them to a trusted adult before any checking or ringing back", async () => {
+    const { CODE_WORD_FIXES: FIX, CODE_WORD_LANDLINE } = await import("../../lib/free-tools/code-word-fixes");
+    const text = await page(false);
+    const part = text.slice(text.indexOf("It works both ways"), text.indexOf("If it has already happened"));
+    expect(part.indexOf(FIX.TELL)).toBeGreaterThan(-1);
+    expect(part).not.toContain(CODE_WORD_LANDLINE);
+    expect(part).not.toContain("Call the person using a number you already know.");
+    expect(part.indexOf(FIX.TELL)).toBeLessThan(part.indexOf("Ask the adult to check who contacted you."));
+  });
+});
+
 describe("Astra roll-24 Q02 W1.5 (CLM-422-474)", () => {
   it("doesn't assume the account has a password", async () => {
     const { CODE_WORD_FIXES: FIX } = await import("../../lib/free-tools/code-word-fixes");
-    expect(FIX.PASSWORD_OR_CODE).toBe("Gave away a password or a sign-in code? If you can still get in, change the password if there is one, then sign out all other devices. If you can't, start the service's own account recovery now. Type its address yourself. If you used that password anywhere else, change it there too.");
+    expect(FIX.PASSWORD_OR_CODE).toBe("Gave away a password or a sign-in code? If someone who hurts or controls you could be watching, get domestic abuse advice first from a device they can’t check. Otherwise, if safe, change the password if there is one, then sign out all other devices. If you can't get in, start the service's own account recovery now. Type its address yourself. If you used that password anywhere else, change it there too.");
   });
 });
