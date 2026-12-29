@@ -88,7 +88,7 @@ describe("J01-4: clearing the browser check", () => {
   });
   it("drops a check that a clear in another tab overtook, and shows a failed clear", () => {
     const source = read("features/browser-check/ui/index.tsx");
-    expect(source).toContain("withStoreLock(() => run === active.current && !clearedSince(before) && endRun(token) ? saveRun(saved) : null)");
+    expect(source).toContain("tryStoreLock(() => run === active.current && !clearedSince(before) && endRun(token) ? saveRun(saved) : null)");
     expect(source).toMatch(/event\.newValue === null\) \{\n\s+active\.current \+= 1;/);
     expect(source).toContain("{clearFailed && <p role=\"alert\">{CLEAR_FAILED}</p>}");
   });
@@ -197,7 +197,7 @@ describe("Round 4 dashboard (browser check)", () => {
   });
   it("CLM-424-557: the button the failed message names shows whenever the message does", () => {
     const source = read("features/browser-check/ui/index.tsx");
-    expect(source).toContain("(history.length > 0 || Object.keys(marks).length > 0 || clearFailed) &&");
+    expect(source).toContain("(history.length > 0 || Object.keys(marks).length > 0 || clearFailed || notesLeft) &&");
   });
 });
 
@@ -223,8 +223,9 @@ describe("Round 5 dashboard, Astra roll-124 (browser check)", () => {
     Object.defineProperty(globalThis, "navigator", { value: { locks: {} }, configurable: true });
     try { expect(canKeep()).toBe(true); } finally { if (had) Object.defineProperty(globalThis, "navigator", had); }
     const source = read("features/browser-check/ui/index.tsx");
-    expect(source).toContain("const keep = canKeep() && await withStoreLock(() => beginRun(token));");
-    expect(source).toMatch(/if \(!canKeep\(\)\) \{[\s\S]{0,200}setVisitMarks/);
+    expect(source).toContain("const keep = canKeep() && (await tryStoreLock(() => beginRun(token)))?.value === true;");
+    expect(source).toMatch(/if \(!canKeep\(\)\) \{\n\s+forVisit\(\);/);
+    expect(source).toMatch(/const forVisit = \(\) => setVisitMarks/);
   });
   it("J01-4: old running notes are removed on the next visit, and the storage note says so", async () => {
     const { pruneRuns, STORAGE_NOTE_MORE } = await import("../../features/browser-check/ui");
@@ -236,7 +237,33 @@ describe("Round 5 dashboard, Astra roll-124 (browser check)", () => {
     storage.setItem(RUNNING_KEY, JSON.stringify({ old: Date.now() - 6 * 60 * 1000, now: Date.now() }));
     pruneRuns();
     expect(Object.keys(JSON.parse(storage.getItem(RUNNING_KEY)!))).toEqual(["now"]);
-    expect(read("features/browser-check/ui/index.tsx")).toContain("if (canKeep()) void withStoreLock(pruneRuns);");
-    expect(STORAGE_NOTE_MORE).toContain("on your next visit if the page was closed");
+    expect(read("features/browser-check/ui/index.tsx")).toContain("if (canKeep()) void tryStoreLock(pruneRuns)");
+    expect(STORAGE_NOTE_MORE).toContain("if the page was closed, on your next visit once it is at least five minutes old");
+  });
+});
+
+describe("Second list, Astra roll-127 Q02 (browser check)", () => {
+  it("J01-1: when the browser refuses the lock itself, nothing is saved and the check still shows its result", async () => {
+    const { tryStoreLock } = await import("../../features/browser-check/ui");
+    const storage = new FakeStorage();
+    withWindow(storage);
+    const had = Object.getOwnPropertyDescriptor(globalThis, "navigator");
+    Object.defineProperty(globalThis, "navigator", { value: { locks: { request: () => { throw new DOMException("refused", "SecurityError"); } } }, configurable: true });
+    try {
+      expect(await tryStoreLock(() => saveRun(run("2026-12-29T10:00:00.000Z")))).toBeNull();
+      expect(storage.getItem(HISTORY_KEY)).toBeNull();
+      Object.defineProperty(globalThis, "navigator", { value: { locks: { request: () => Promise.reject(new Error("refused")) } }, configurable: true });
+      expect(await tryStoreLock(() => clearStore())).toBeNull();
+    } finally { if (had) Object.defineProperty(globalThis, "navigator", had); else delete (globalThis as { navigator?: unknown }).navigator; }
+    const source = read("features/browser-check/ui/index.tsx");
+    // Only tryStoreLock itself calls the plain lock: every save, clear, clean-up and tick goes through the catch.
+    expect(source.match(/withStoreLock\(/g)).toHaveLength(1);
+    expect(source).toMatch(/if \(!locked\) \{[\s\S]{0,160}moveTo\(\{ step: "result", decision, run: saved \}\);/);
+    expect(source).toContain("locked ? setMarks(locked.value) : forVisit()");
+  });
+  it("J01-2: the clear button shows when only running notes are left", () => {
+    const source = read("features/browser-check/ui/index.tsx");
+    expect(source).toContain("(history.length > 0 || Object.keys(marks).length > 0 || clearFailed || notesLeft) &&");
+    expect(source).toContain("setNotesLeft(readStore(RUNNING_KEY) !== null);");
   });
 });
