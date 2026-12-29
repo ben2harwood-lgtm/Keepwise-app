@@ -48,8 +48,8 @@ export function checkAddress(env, slot, email) {
   return address;
 }
 
-/** The made-up Apple record for a slot, in kwa_apply's shape (supabase/migrations/kwa_apple.sql). */
-export function madeUpRecord(slot, adult, now) {
+/** The made-up Apple record for a slot, in kwa_apply's shape (supabase/migrations/kwa_r106_fixes.sql). */
+export function madeUpRecord(slot, adult, now, email = "") {
   const state = STATES[slot];
   // The account's own number is in it, so a new address, or the same one after a deletion, never meets an older account's record.
   const original = `${RECORD_PREFIX}${slot}-${adult}`;
@@ -58,7 +58,7 @@ export function madeUpRecord(slot, adult, now) {
     grace_until: null, signed_at: now.toISOString(), token: adult,
     transactions: [{ id: `${original}-1`, token: adult, purchased_at: state.purchased_at, expires_at: state.expires_at,
       price_milli: null, currency: null, signed_at: now.toISOString(), revoked_at: null, replaced: false }],
-    notification: null, claimer: null, restore: false, fresh: false,
+    notification: null, claimer: null, restore: false, fresh: false, test_buyers: [email],
   };
 }
 
@@ -102,12 +102,14 @@ export async function setAccount(db, env, slot, email, now = new Date()) {
   const address = checkAddress(env, slot, email);
   const subject = await signInAccount(db, address);
   const adult = await adultRow(db, subject, address);
+  // Remembered by account, so it can never pay for real, whatever its address is later.
+  if ((await db.rpc("kwa_mark_reviewer", { adult })).error) return { slot, email: address, ok: false, problem: "not_marked" };
   const held = await db.rpc("kwa_standing", { adult });
   if (held.error) return { slot, email: address, ok: false, problem: "standing_unreadable" };
   // An account that already holds another state (two addresses swapped by mistake) is reported and left as it is.
   if (!EMPTY.has(slot) && held.data && !inState(slot, held.data)) return { slot, email: address, ok: false, problem: "not_in_state" };
   if (!EMPTY.has(slot)) {
-    const { data, error } = await db.rpc("kwa_apply", { e: madeUpRecord(slot, adult, now) });
+    const { data, error } = await db.rpc("kwa_apply", { e: madeUpRecord(slot, adult, now, address) });
     if (error || data?.outcome !== "recorded") return { slot, email: address, ok: false, problem: "record_not_written" };
   }
   const { data: standing, error } = await db.rpc("kwa_standing", { adult });

@@ -4,6 +4,7 @@ import { ensureAdultIdentity, identityStore, verifyProviderIdentity } from "./se
 import { AUTH_HEADERS, clearFlow, clearSession, cookieOptions, dropSignIns, SESSION_COOKIE, SESSION_MAX_AGE, tokenExpiry } from "./policy";
 import { CURRENT_COOKIE, currentMark, KEEP_SECONDS, keepSecondsLeft, KEPT_COOKIE, newKeptMark, newSignInId, RENEW_COOKIE, renewCookieValue } from "./renewal";
 import { adultTag } from "../household/adult-tag";
+import { isReviewerAddress } from "./reviewer";
 import { ERASURE_COOKIE, erasureReceipt, receiptHash } from "../account-erasure";
 
 export type SignInFailure = "invalid" | "unavailable" | "link-required";
@@ -43,6 +44,9 @@ export async function completeSignIn(
     clearFlow(retry);
     return retry;
   }
+  // A store-review account is remembered by its account number, so it can never pay for real even if its address changes. The database
+  // marks the usual addresses itself (kwa_r106_fixes.sql); this also covers an older one that is only in a setting.
+  if (isReviewerAddress(verified.email) && (await db.rpc("kwa_mark_reviewer", { adult: adult.id })).error) return "unavailable";
   const response = NextResponse.redirect(destination, { status: 303, headers: AUTH_HEADERS });
   // An earlier sign-in here, or another adult's, must not outlive this one.
   dropSignIns(response, request.cookies);

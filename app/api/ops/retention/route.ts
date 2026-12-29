@@ -3,6 +3,7 @@ import { AUTH_HEADERS } from "../../../../lib/auth/policy";
 import { deletionRuns } from "../../../../lib/billing/retention-run";
 import { getDb } from "../../../../lib/db";
 import { ACCOUNTS_PER_RUN, eraseLapsedMembers, REQUESTS_PER_RUN } from "../../../../lib/billing/retention";
+import { senderFromEnv } from "../../../../lib/notices/provider";
 import { retentionRunning } from "../../../../lib/legal";
 
 export const runtime = "nodejs";
@@ -48,7 +49,7 @@ export async function POST(request: Request) {
   const db = getDb();
   if (!db) return Response.json({ error: "unavailable" }, { status: 503, headers: AUTH_HEADERS });
   try {
-    const result = await eraseLapsedMembers(db, new Date(), { dryRun: mode === "dry-run", scheduled, perRun: ACCOUNTS_PER_RUN, requests: REQUESTS_PER_RUN });
+    const result = await eraseLapsedMembers(db, new Date(), { dryRun: mode === "dry-run", scheduled, perRun: ACCOUNTS_PER_RUN, requests: REQUESTS_PER_RUN, sender: senderFromEnv() });
     // Anything that could not be removed is a fault, so the timer tells support (workers/timer/worker.mjs).
     return Response.json(result, { status: result.faults ? 500 : 200, headers: { ...AUTH_HEADERS, "X-Overdue": String(result.overdue) } });
   } catch {

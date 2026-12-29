@@ -30,6 +30,6 @@ describe("gift confirmation record", () => {
     const { db } = fakeDb(false);
     const text = await giftConfirmation(db, "buyer", "in_1", "test", "https://example.test", "Seller Ltd, 1 High Street", { service: "What the recipient gets", complaints: "Complaints" });
     expect(text).toMatch(/Refund this unused gift/);
-    expect(text).toMatch(/the code is available/);
+    expect(text).toMatch(/the code becomes available/);
   });
 });

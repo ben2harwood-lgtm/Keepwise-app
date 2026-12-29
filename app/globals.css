@@ -875,3 +875,6 @@ html[data-app="1"]:not([data-files-print="1"]):not([data-files-pdf="1"]) [data-k
    (components/household/AdultPage.tsx). Without scripts nothing would ever show it, and the page has just been made. */
 [data-kw-checking] [data-kw-adult], [data-kw-adult]:not([data-kw-sure]) { visibility: hidden; }
 @media (scripting: none) { [data-kw-checking] [data-kw-adult], [data-kw-adult]:not([data-kw-sure]) { visibility: visible; } }
+
+/* A member page whose tab is out of sight (components/household/BrowserBoundary.tsx). On paper it still prints. */
+@media screen { html[data-kw-away] { display: none !important; } }

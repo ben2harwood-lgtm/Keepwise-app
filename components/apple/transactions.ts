@@ -1,7 +1,8 @@
 /**
  * The iPhone app's side of Apple purchases (A7 client, roll-46 J01-5, J01-7, J01-10), against membership's contract:
- *  - POST /api/billing/apple/start {productId, appTransaction?} before Apple's sheet: 200 {accountToken, account} gives the
- *    appAccountToken, 409 {reason} means no sheet, 401 means sign in.
+ *  - POST /api/billing/apple/start {productId, attempt, appTransaction?} before Apple's sheet: 200 {accountToken, account} gives the
+ *    appAccountToken, 409 {reason} means no sheet, 401 means sign in. {attempt, cancelled: true} after
+ *    the sheet was closed without buying gives the household's place back.
  *  - POST /api/billing/apple/transaction {signedTransaction, restore}: 200 {recorded: true, access, until, account}
  *    means finish it, 409 {recorded: false, reason} means keep it and say so, 401 means sign in, 5xx means keep it,
  *    say confirmation is outstanding and retry later.
@@ -124,11 +125,11 @@ export async function appRecord(store: AppleStore | null | undefined): Promise<s
 
 /**
  * Asked before Apple's sheet. Only a 200 with a UUID token and a well-formed hash opens it. For Apple's
- * reviewer the caller gives the plugin, and the app's signed record goes too. For everyone else the request is {productId} alone.
+ * reviewer the caller gives the plugin, and the app's signed record goes too. For everyone else the request is {productId, attempt}.
  */
-export async function startPurchase(productId: string, store: AppleStore | null = null): Promise<Start> {
+export async function startPurchase(productId: string, attempt: string, store: AppleStore | null = null): Promise<Start> {
   const appTransaction = await appRecord(store);
-  const reply = await post(APPLE_START_PATH, appTransaction === undefined ? { productId } : { productId, appTransaction });
+  const reply = await post(APPLE_START_PATH, { productId, attempt, ...(appTransaction === undefined ? {} : { appTransaction }) });
   if (!reply) return { kind: "failed" };
   if (reply.status === 401) return { kind: "sign-in" };
   if (reply.status === 409) return { kind: "refused", reason: typeof reply.answer.reason === "string" ? reply.answer.reason : "" };
@@ -138,6 +139,21 @@ export async function startPurchase(productId: string, store: AppleStore | null 
   // Roll-85 Q03 J01-5: the server says this is Apple's reviewer, so the phone must check it is in Apple's test shop
   // straight before the sheet opens (AppleStore.swift), and refuses the purchase otherwise.
   return reply.answer.testShopOnly === true ? { kind: "go", accountToken, account, testShopOnly: true } : { kind: "go", accountToken, account };
+}
+
+/** One press of Subscribe (a random UUID, about nobody). Older WebViews have no crypto.randomUUID. */
+export function newAttempt(): string {
+  if (typeof crypto.randomUUID === "function") return crypto.randomUUID();
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  bytes[6] = (bytes[6] & 0x0f) | 0x40; bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const hex = Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("");
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+}
+
+/** The sheet was closed without buying: gives the attempt's place back. False when the server didn't hear, so the attempt goes on. */
+export async function releasePurchase(attempt: string): Promise<boolean> {
+  const reply = await post(APPLE_START_PATH, { attempt, cancelled: true });
+  return reply?.status === 200 && reply.answer.released === true;
 }
 
 /**

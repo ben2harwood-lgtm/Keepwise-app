@@ -56,7 +56,11 @@ const DELETE_NOW = {
 };
 /** CLM-400-321: a gift refund still to come holds only the deletion itself (Astra roll-80 Q11 J01-1). */
 const GIFT_REFUND = "We are waiting for the refund of a gift you cancelled. We can delete your account once our payment provider confirms that refund.";
-const noRefund = <p>Deleting your account does not give you a refund. Request any refund first.</p>;
+/** About membership payments alone: a gift can be refunded when the account goes, as its own lines say (roll-107 CLM-400-211). */
+const noRefund = <p>{claimSignedOff("CLM-400-355") ? "Deleting your account does not refund membership payments. Request any membership refund first."
+  : "Deleting your account does not give you a refund. Request any refund first."}</p>;
+/** CLM-400-321 is still waiting: only what is certain, and never that a membership is being cancelled (roll-106 Q07 J01-3). */
+const giftClosing = <p role="status">Refund awaiting confirmation. Your gift is closed. <Link prefetch={false} href="/account/delete">Check again</Link></p>;
 /** CLM-400-121: only once memberships can be bought through Apple. Apple alone can stop those payments. */
 const appleBilling = () => (process.env.KEEPWISE_APPLE_IAP === "1" || appleStore() !== null) && claimSignedOff("CLM-400-121") && <p>If you pay for KeepWise through Apple, deleting your account does not stop Apple charging you. Cancel your subscription with Apple as well: <a href="https://apps.apple.com/account/subscriptions">open your Apple subscriptions</a>.</p>;
 
@@ -92,7 +96,7 @@ async function membershipOptions(session: Awaited<ReturnType<typeof getAdultSess
       : running ? <p>{sub.cancelAtPeriodEnd ? "Your membership will not renew." : queue.due ? "We are checking that renewal has stopped." : "Your membership is set to renew."} Your current period ends on {ukDay(sub.currentPeriodEnd)}.</p>
       : <p>{membership.message || "You have no membership of your own."}</p>}
     {eligible && <p>You have a payment within the 14-day refund window or an extension. You can <Link prefetch={false} href="/account">ask for a refund</Link> now. A refund can end your membership straight away. It does not delete your account: that is a separate step.</p>}
-    {(gift === "yes" || gift === "issued") && <p role="status">You bought a gift that has not been used. If you delete your account, you can no longer save its confirmation, download its code or ask for its refund from your gift page.{claimSignedOff("CLM-400-211") && ` ${GIFT_DELETED}`}{gift === "issued" && claimSignedOff("CLM-400-320") && ` ${GIFT_CODE_CHECK}`}{giftPage && <> <Link prefetch={false} data-kw-buy href="/gift">Open your gift page</Link></>}</p>}
+    {["refunded", "kept", "both"].includes(gift) && <p role="status">You bought a gift that has not been used. If you delete your account, you can no longer save its confirmation, download its code or ask for its refund from your gift page.{gift !== "kept" && claimSignedOff("CLM-400-211") && ` ${GIFT_DELETED}`}{gift !== "refunded" && claimSignedOff("CLM-400-320") && ` ${GIFT_CODE_CHECK}`}{giftPage && <> <Link prefetch={false} data-kw-buy href="/gift">Open your gift page</Link></>}</p>}
     {gift === "unknown" && claimSignedOff("CLM-400-212") && <p role="status">{GIFT_UNCHECKED}{giftPage && <> <Link prefetch={false} data-kw-buy href="/gift">Open your gift page</Link></>}</p>}
     {state === "cancelled" && !queue.due && <p role="status">There is no scheduled deletion for your account.</p>}
     {queue.due && <ScheduledDeletion due={queue.due} adult={adult} />}
@@ -110,7 +114,7 @@ async function membershipOptions(session: Awaited<ReturnType<typeof getAdultSess
         <label><input type="checkbox" required name="confirm" value="queue" /> I understand deletion is permanent.</label>
         <button className="button button-primary" type="submit">Delete my account when my membership ends on {ukDay(sub.currentPeriodEnd)}</button>
       </form>{now}</>
-      : queue.giftOnly ? !giftWaits && finishing
+      : queue.giftOnly ? !giftWaits && giftClosing
       : <><p>Access ends straight away. We don’t send a separate email about the deletion. If your membership is ending too, we email you a record of that.</p>{confirm(adult)}</>}
   </>;
 }

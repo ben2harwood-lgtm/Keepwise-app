@@ -6,16 +6,16 @@ server records what Apple has signed and opens the pages. Nothing is on sale unt
 ## What has to be true before anyone can buy
 1. Ben has said yes to selling in the app, and `APPLE_SALES_READY` in `lib/account-release.mjs` is true.
 2. `KEEPWISE_APPLE_IAP=1` and the release is r1.
-3. The keys below are set, and every line in `lib/apple-iap/copy.ts` is approved, with CLM-400-121 and CLM-400-236 to 238.
+3. The keys below are set, and every line in `lib/apple-iap/copy.ts` is approved (CLM-400-350 among them), with CLM-400-121 and CLM-400-236 to 238.
 4. The app has a link to `/app/membership`, on the account page and the locked members' pages. It shows only to an adult the start route would let buy, and only once the screen's own words are approved. `middleware.ts` opens the screen itself with 1 and 2. It is not on the launch list, which is for pages on the website.
-5. `kwa_apple.sql` and `kwa_r85_fixes.sql` are applied, and the real-phone sandbox tests at the end of this page have passed.
+5. `kwa_apple.sql`, `kwa_r85_fixes.sql` and `kwa_r106_fixes.sql` are applied, and the real-phone sandbox tests at the end of this page have passed.
 
 ## Settings
 Ben sets the key straight into Cloudflare. It never goes through chat, a file or the code.
 
 | Name | What it is |
 | --- | --- |
-| `APPLE_IAP_ENVIRONMENT` | `Production` on the live site, `Sandbox` anywhere else. A preview refuses `Production`, and the live site refuses `Sandbox`. |
+| `APPLE_IAP_ENVIRONMENT` | `Production` on the live site, `Sandbox` anywhere else. A preview refuses `Production`. `Sandbox` works only on the preview (`KEEPWISE_PREVIEW=1`) or a developer's machine; every other server refuses it. Set it when building the site too: pages made at build time only send unfinished payments on if it was set then. |
 | `APPLE_IAP_KEY_ID`, `APPLE_IAP_ISSUER_ID` | From App Store Connect, Users and Access, Integrations, In-App Purchase. |
 | `APPLE_IAP_KEY` (secret) | The contents of the key file Apple lets you download once. |
 | `APPLE_IAP_APP_ID` | The app's number in App Store Connect. Needed for `Production`. |
@@ -45,14 +45,18 @@ which our server can't stop. Its description must say what it really includes on
 ## How it works
 - **Start** (`/api/billing/apple/start`): the app asks before Apple's sheet opens. The answer is no if anyone in the household already
   pays, a web checkout is open, another adult is buying, or a free year or gift has more than 30 days left. Otherwise the
-  household's place is held for 30 minutes, and the web checkout is closed to them for that time. The same adult signed in on a second
-  phone waits as well. It also refuses until every line the buy button needs is approved.
+  household's place is held for 30 minutes for that one press of Subscribe (its `attempt` id), and the web checkout is closed to them for that
+  time. The same attempt may ask again. Any other waits, on the same phone too, until the purchase it was held for is recorded, Apple's sheet
+  is closed without buying (the app says so with `cancelled: true`) or the time runs out. It also refuses until every line the buy button needs is approved.
 - **Transaction** (`/api/billing/apple/transaction`): the app hands over what Apple signed. The server checks the signature, asks Apple how the
   subscription stands now, and records it in one step. The app finishes the purchase only after `recorded: true`.
 - **Notifications** (`/api/billing/apple/notifications`): Apple's own messages. Each is a reason to ask Apple how things stand, never a fact by
-  itself, so an old or repeated message can't undo a newer one. Any answer but 200 makes Apple send it again.
+  itself, so an old or repeated message can't undo a newer one. Apple takes any answer from 200 to 206 as delivered; ours is 200. After any other answer
+  it tries again five times, 1, 12, 24, 48 and 72 hours after the try before. That is for real purchases only: a test shop message is sent once
+  (https://developer.apple.com/documentation/appstoreservernotifications/responding-to-app-store-server-notifications).
 - **Catch-up** (`/api/ops/apple`): the timer calls it once an hour. It deals with messages Apple couldn't deliver, checks each running subscription
-  about once a day and tells support what needs a person.
+  about once a day and tells support what needs a person. The history it reads only lists what Apple couldn't deliver.
+- **Restore, Manage and sending on unfinished payments** need `APPLE_IAP_ENVIRONMENT` and their own approved lines only. No sales switch stops them.
 - The last three stay open when nothing is on sale, because people who have paid stay members.
 - Apple's request for what a customer has used (`CONSUMPTION_REQUEST`) is marked as seen and never answered.
 - We send no renewal reminders to people who pay Apple (Ben, 22 December 2026). Whether any duty is ours still needs a legal answer.
@@ -75,6 +79,9 @@ which our server can't stop. Its description must say what it really includes on
 - Don't switch on promoted purchases, offer codes or win-back offers in App Store Connect without a legal view: people could then buy without seeing our screen.
 - Apple's UK terms (9 December 2026) say Apple sends the renewal reminders and handles the 14-day right to withdraw. Check them again before
   selling opens: if they change, these lines are wrong.
+- A purchase waiting for a parent (Ask to Buy) or the bank shows CLM-400-350, "We couldn’t confirm whether your purchase went through", because Apple
+  never tells the app about a refusal. Nobody can buy until that line is approved. Pressing Subscribe looks at the phone's unfinished purchases
+  again and then asks the server, so the note running out after 24 hours is never the only check.
 - While their wording waits for Ben, "waiting to be confirmed" (CLM-393-014) shows the approved "We're confirming your purchase" line instead.
   "Linked to a different account", "we need to check this purchase", "can't start a subscription right now" and "nothing to restore"
   (CLM-393-015 to 018) show no line at all until approved. The buy buttons stay hidden in each of those states.
@@ -86,7 +93,8 @@ The email names our own record, never a person or an Apple number. Find it in Su
 - **Paying twice** (`twice:` and the subscription's id). The family keeps access and their account page tells them. If they ask, refund the web
   payment in Stripe and cancel that subscription straight away. Only Apple can refund Apple's: send them to https://reportaproblem.apple.com, and to
   https://apps.apple.com/account/subscriptions to cancel. This can happen when a purchase waits for a parent's approval (Ask to Buy) or is
-  made in the phone's Settings, or when one adult pays from two Apple Accounts.
+  made in the phone's Settings, or when one adult pays from two Apple Accounts. Support is told even when one of them won't renew, because both
+  are paid for now; the account page's line shows only while both would go on taking money.
 - **No account** (`claim:`). Someone sent us a purchase with no KeepWise account attached. Our app always attaches one, so this should be rare, and
   it is never given to whoever sends it. When they write, ask for the order number on Apple's receipt and check it with Apple's Look Up
   Order ID before changing anything. Then a developer names their account to Apple, as in the next line, and Restore records it. Never
@@ -95,6 +103,9 @@ The email names our own record, never a person or an Apple number. Find it in Su
   cancel with Apple. If they want KeepWise again, they make a new account. Once Apple's subscription has run out, they can buy again in the app with it.
   While it is still running Apple won't sell them another, so after checking the order number a developer names the new account to Apple
   (Apple's Set App Account Token, `nameAccount` in `lib/billing/apple/store.ts`). Opening the app again and pressing Restore then records it for the new account.
+- **Not recorded** (`stuck:`). Apple told us about a purchase and we could not put it on record in seven days, so somebody may have paid and have no
+  membership. Its Apple number is in `kwa_unresolved`. The daily check goes on trying it and clears the row once it works. Look in the logs for why it
+  fails. If the family writes, check the order number as for `claim:`.
 - **Reviewer charged** (`reviewer:`). Apple took a real payment on one of our app reviewer accounts. Nothing opened for it. Cancel it in the phone's
   Settings and ask for the money back at https://reportaproblem.apple.com, from the Apple Account that paid.
 
@@ -113,11 +124,12 @@ Ben's yes.** It needs the reviewer sign-in (docs/mobile/SUBMISSION.md, `REVIEWER
 screen's lines approved.
 - The server decides: the account from its sign-in, and the shop from the app record Apple signs. Everyone else gets the same closed answer as before.
 - The purchase opens the reviewer's own pages and covers nobody else. A real payment never counts for any address of the form
-  `review-…@keepwise.uk`, whatever the settings say, and support is told if Apple takes one. To end review sign-in, unset `REVIEWER_SIGN_IN`.
+  `review-…@keepwise.uk`, whatever the settings say, nor for an account that ever had one (`kwa_reviewers`), and support is told if Apple takes one. To end review sign-in, unset `REVIEWER_SIGN_IN`.
 - During the review, point both notification addresses in App Store Connect at the live site. The test shop renews every few minutes, and the live
   site has to hear about it. Test purchases by anyone else are ignored there. Afterwards, point Sandbox back at the test site.
 - Tell Apple in the review notes: sign in, open Your account, then “Membership in the KeepWise app”. If a purchase won't start, go back to
   Your account and open that screen again.
-- A buyer who signs in again, or on another phone, within 30 minutes of opening Apple's payment sheet is asked to wait, even if they cancelled it. Reviewers aren't.
+- A buyer who opens Apple's payment sheet and then loses the app, or tries on another phone, is asked to wait up to 30 minutes. Closing the sheet with
+  Cancel ends the wait at once. Reviewers never wait.
 - Take the setting off when the review ends. `npm run release:ready` refuses the full launch while it is on. It can only see the settings it is
   run with, so check the Worker's settings too.

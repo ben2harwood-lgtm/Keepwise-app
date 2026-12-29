@@ -61812,7 +61812,7 @@
     },
     {
       "id": "CLM-400-059",
-      "wording": "If your card was declined and you want to keep your membership, open your account page and choose",
+      "wording": "If it still shows this payment as failed and you want to keep your membership, choose",
       "sources": ["lib/notices/templates.ts"],
       "surfaces": ["Membership and gift emails"],
       "kind": "access",
@@ -154220,7 +154220,7 @@
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
       "withdrawWhen": "The renewal, refund, cancellation or email behaviour it describes changes.",
-      "lines": ["Your legal cooling-off period began on ${date}.", "Your legal cancellation period has been extended. It now ends at the end of ${date} (UK time).", "Your legal cancellation period has been extended. It ended at the end of ${date} (UK time).", "We are checking whether your legal cancellation period has been extended. Under our own promise, you can cancel until at least the end of ${date} (UK time).", "We are checking whether your legal cancellation period was extended. Under our own promise, you could cancel until at least the end of ${date} (UK time).", "You can cancel this renewal in that time without giving a reason."]
+      "lines": ["Your legal cooling-off period began on ${date}.", "Your legal cancellation period has been extended. It now ends at the end of ${date} (UK time).", "Your legal cancellation period has been extended. It ended at the end of ${date} (UK time).", "It normally ends at the end of ${date} (UK time). This notice may be late, so we are treating your legal cancellation period as ending later, at the end of ${date} (UK time).", "It normally ends at the end of ${date} (UK time). This notice may have been late, so we treated your legal cancellation period as ending later, at the end of ${date} (UK time).", "You can cancel this renewal in that time without giving a reason.", "You could cancel this renewal in that time without giving a reason.", "If you cancelled in time, we refund the whole payment without deducting anything for the days you have used."]
     },
     {
       "id": "CLM-400-222",
@@ -154327,7 +154327,7 @@
     },
     {
       "id": "CLM-400-230",
-      "wording": "Check your account before paying again. If this renewal has already been paid, do not pay again. To keep your membership, you don’t need to do anything. To cancel it, choose “Refund this payment” beside this renewal before the deadline shown in your account.",
+      "wording": "Check your account before paying again. If it still shows this payment as failed and you want to keep your membership, choose \"Pay with another card\" there. Your membership can stop if this payment isn’t made.",
       "sources": ["lib/notices/templates.ts"],
       "surfaces": ["Declined renewal payment email"],
       "kind": "access",
@@ -154335,7 +154335,8 @@
       "scope": "Not sent until every line of this email is approved (PAYMENT_FAILED_CLAIMS). Renumber to the real pull request.",
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
-      "withdrawWhen": "The renewal, refund, cancellation or email behaviour it describes changes."
+      "withdrawWhen": "The renewal, refund, cancellation or email behaviour it describes changes.",
+      "lines": ["If your account shows that this renewal has now been paid, do not pay again. You don’t need to do anything to keep your membership. To cancel it, choose “Refund this payment” beside this renewal before the deadline shown in your account."]
     },
     {
       "id": "CLM-400-231",
@@ -154484,11 +154485,11 @@
     },
     {
       "id": "CLM-400-211",
-      "wording": "If the gift’s code hasn’t been downloaded, deleting your account cancels the gift, and we refund it in full to your original card.",
+      "wording": "If you haven’t told us on your gift page that a gift’s code file has arrived, deleting your account cancels that gift, and we refund it in full to your original card. Its code then stops working, even if you have already passed it on.",
       "sources": ["lib/billing/gift.ts"],
       "surfaces": ["/account/delete"],
       "kind": "boundary",
-      "evidence": "kws_release_orphaned_gift in kws_gift_fixes.sql cancels the gift and the notices job refunds it.",
+      "evidence": "kws_release_orphaned_gift in kws_r106_fixes.sql cancels the gift and the notices job refunds it.",
       "scope": "Account deletion. Held until the deletion page uses it and it is approved. Gift sales wait for it.",
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
@@ -168008,7 +168009,7 @@
     },
     {
       "id": "CLM-400-320",
-      "wording": "We have already made the code for a gift you bought, so deleting your account does not cancel or refund that gift. Check that you, or the person you gave it to, still have the code file. We cannot send it again after your account is deleted. If nobody has it, replace the code on your gift page first.",
+      "wording": "You told us that the code file for a gift you bought has arrived, so deleting your account does not cancel or refund that gift. Check that you, or the person you gave it to, still have the file. We cannot send it again after your account is deleted. If nobody has it, replace the code on your gift page first.",
       "sources": ["lib/billing/gift.ts"],
       "surfaces": ["/account/delete"],
       "kind": "boundary",
@@ -168044,7 +168045,7 @@
     },
     {
       "id": "CLM-400-323",
-      "wording": "Unless cancelled or refunded, the code is available from the start of ${day(promised)} at ${origin}/gift.",
+      "wording": "Once you confirm receipt of this file, and unless cancelled or refunded, the code becomes available no earlier than the start of ${day(promised)} at ${origin}/gift.",
       "sources": ["lib/billing/gift.ts"],
       "surfaces": ["/gift"],
       "kind": "boundary",
@@ -168113,6 +168114,56 @@
       "surfaces": ["Stripe checkout"],
       "evidence": "Beside Stripe's pay button (renewalSummary). Same two buttons as CLM-400-261. Astra roll-96 Q15 J01-2.",
       "scope": "Household membership."
+    },
+    {
+      "id": "CLM-400-352",
+      "wording": "Once the code file has arrived, refresh this page and choose “I have the gift code”. If you delete your KeepWise account without telling us, we cancel the gift and refund it.",
+      "lines": ["I have the gift code"],
+      "sources": ["lib/billing/gift.ts"],
+      "surfaces": ["/gift"],
+      "kind": "boundary",
+      "evidence": "kws_gift_code_saved and kws_release_orphaned_gift in kws_r106_fixes.sql.",
+      "scope": "The gift page, once a code has been made. The button works without it.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "How a gift is confirmed, cancelled or refunded changes."
+    },
+    {
+      "id": "CLM-400-353",
+      "wording": "We have finished deleting your KeepWise account and your sign-in. Your access has ended.",
+      "lines": ["Your KeepWise account has been deleted", "Plans and answers saved on your own devices, and files you downloaded, stay there until you remove them.", "We send this email once, to confirm that the deletion is complete."],
+      "sources": ["lib/notices/templates.ts"],
+      "surfaces": ["Account deleted email"],
+      "kind": "privacy",
+      "evidence": "lib/billing/retention.ts sends it once the deletion has finished. Apple App Review Guideline 5.1.1 asks for it.",
+      "scope": "The email after a deletion our timer carries out. Not sent until approved.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "How or when an account is deleted changes."
+    },
+    {
+      "id": "CLM-400-354",
+      "wording": "If you pay later today, it can be the day after.",
+      "sources": ["app/pricing/page.tsx"],
+      "surfaces": ["/pricing"],
+      "kind": "access",
+      "evidence": "Stripe keeps the UTC time of day, so late on a winter evening the UK date can move when the clocks change.",
+      "scope": "The monthly renewal date on the pricing page. Hidden until approved.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "How the monthly renewal date is worked out changes."
+    },
+    {
+      "id": "CLM-400-355",
+      "wording": "Deleting your account does not refund membership payments. Request any membership refund first.",
+      "sources": ["app/account/delete/page.tsx"],
+      "surfaces": ["/account/delete"],
+      "kind": "boundary",
+      "evidence": "A gift can be refunded when the account goes, so the line names membership payments (Astra roll-107 CLM-400-211).",
+      "scope": "Account deletion. The earlier line shows until this one is approved.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "What deleting an account refunds changes."
     },
     {
       "id": "CLM-398-046",

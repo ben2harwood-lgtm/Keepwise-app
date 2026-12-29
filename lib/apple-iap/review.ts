@@ -1,4 +1,4 @@
-import { APPLE_SALES_READY, isFreeSiteOnly, isMembersNoCheckout } from "../account-release.mjs";
+import { isFreeSiteOnly, isMembersNoCheckout } from "../account-release.mjs";
 import { holdingOn } from "../holding";
 import { isStudyBuild } from "../launch";
 import { isPreviewSite } from "../preview";
@@ -23,16 +23,14 @@ export const appleProductsOnSale = (): string[] => APPLE_PRODUCTS.filter(({ plan
 export const reviewPurchaseOn = () => process.env.KEEPWISE_REVIEW_PURCHASE === "1" && !isStudyBuild() && process.env.LAUNCH_ALL !== "1" && !isFreeSiteOnly();
 
 /**
- * Roll-85 Q02 J01-1: whether the iPhone app hands unfinished Apple payments to the server and offers Restore. Separate from
- * selling: closing sales (APPLE_SALES_READY, the members-no-checkout switch, the holding page) never stops it, because
- * somebody may already have paid. It is on only where a payment could ever have been taken: while selling in the app is
- * switched on (appleIapEnabled, which needs Ben's code switch APPLE_SALES_READY outside the preview), while the reviewer's
- * test is on, or, once that code switch is on, while the server has Apple's keys (APPLE_IAP_ENVIRONMENT set), so turning
- * the in-app switch off to close sales leaves it on. Never in study, LAUNCH_ALL or free-site-only builds.
+ * Roll-85 Q02 J01-1, roll-106 Q07 J01-1: whether the iPhone app hands unfinished Apple payments to the server and offers
+ * Restore. It has nothing to do with selling, so no sales switch stops it (KEEPWISE_APPLE_IAP, APPLE_SALES_READY, the
+ * members-no-checkout switch, the holding page): somebody may already have paid. It is on wherever the server is set up to hear
+ * from Apple (APPLE_IAP_ENVIRONMENT). Never in study, LAUNCH_ALL or free-site-only builds. Pages made at build time ask then,
+ * so the build needs that setting too (docs/launch/APPLE-SUBSCRIPTIONS.md).
  */
 export const appleRecoveryOn = () => !isStudyBuild() && process.env.LAUNCH_ALL !== "1" && !isFreeSiteOnly() &&
-  (appleIapEnabled() || reviewPurchaseOn() ||
-    (APPLE_SALES_READY && /^(Production|Sandbox)$/.test(process.env.APPLE_IAP_ENVIRONMENT?.trim() ?? "")));
+  (appleIapEnabled() || reviewPurchaseOn() || /^(Production|Sandbox)$/.test(process.env.APPLE_IAP_ENVIRONMENT?.trim() ?? ""));
 
 /** While sales are closed, that one request, spelled exactly, from the iPhone app. */
 export const isReviewStart = (request: { nextUrl: { pathname: string }; method: string; headers: Headers }) => reviewPurchaseOn() &&

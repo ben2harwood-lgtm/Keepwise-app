@@ -109,6 +109,16 @@ describe("the day's places", () => {
     expect((await runNotices(none.db, { ...none.sender, send: async () => { throw new SendFailed(reason, true); } }, options)).providerRefused).toBe(reason);
     expect((await runNotices(some.db, { ...some.sender, send }, options)).providerRefused).toBeUndefined();
   });
+  it("says so when the sender breaks in a way we don't know, and only when nothing had gone (roll-106 Q04 J01-5)", async () => {
+    const due = { kwn_due_renewals: [reminder(1), reminder(2)] }; const none = world(due); const some = world(due);
+    expect((await runNotices(none.db, { ...none.sender, send: async () => { throw new TypeError("broken"); } }, options)).providerRefused).toBe("unexpected");
+    expect((await runNotices(some.db, { ...some.sender, send: vi.fn().mockResolvedValueOnce({ id: "em" }).mockRejectedValue(new TypeError("broken")) }, options)).providerRefused).toBeUndefined();
+  });
+  it("fails the cancellation run too, once the money has been dealt with (roll-106 Q04 J01-5)", async () => {
+    const w = world({ kwn_due_acks: [ack(1)] });
+    await expect(recoverCancellations(w.db, { ...w.sender, send: async () => { throw new SendFailed("status_503", true); } }, options.origin, NOW, false)).rejects.toThrow("cancellation_sender_unavailable");
+    expect(w.names("kws_gift_refund_work")).toHaveLength(1);
+  });
 });
 
 describe("a list that isn't a list", () => {

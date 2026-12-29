@@ -23,10 +23,12 @@ const GIFT_OFFER = "One payment gives the recipient 365 days of access from rede
 /** The limit on other adults is said only while household sharing is closed. */
 export const giftOffer = () => syncLive() ? GIFT_OFFER.replace(" Other adults cannot currently access this membership through their own accounts.", "") : GIFT_OFFER;
 export const GIFT_DELIVERY = "Your gift code is delivered online through your gift page once it unlocks.";
-/** For the account deletion page. A gift whose code nobody has is refunded there (kws_gift_fixes.sql). */
-export const GIFT_DELETED = "If the gift’s code hasn’t been downloaded, deleting your account cancels the gift, and we refund it in full to your original card.";
-/** Shown when a code was made for an unused gift. A broken download leaves nobody holding it, and nobody can ask again once the account has gone. */
-export const GIFT_CODE_CHECK = "We have already made the code for a gift you bought, so deleting your account does not cancel or refund that gift. Check that you, or the person you gave it to, still have the code file. We cannot send it again after your account is deleted. If nobody has it, replace the code on your gift page first.";
+/** For the account deletion page: a gift without a code, or with one the buyer hasn't said they received (kws_r106_fixes.sql). */
+export const GIFT_DELETED = "If you haven’t told us on your gift page that a gift’s code file has arrived, deleting your account cancels that gift, and we refund it in full to your original card. Its code then stops working, even if you have already passed it on.";
+/** The other kind: the buyer said the code file arrived. Nobody can ask for it again once the account has gone. */
+export const GIFT_CODE_CHECK = "You told us that the code file for a gift you bought has arrived, so deleting your account does not cancel or refund that gift. Check that you, or the person you gave it to, still have the file. We cannot send it again after your account is deleted. If nobody has it, replace the code on your gift page first.";
+/** On the gift page, once a code has been made. */
+export const GIFT_CODE_ARRIVED = "Once the code file has arrived, refresh this page and choose “I have the gift code”. If you delete your KeepWise account without telling us, we cancel the gift and refund it.";
 export const GIFT_UNCHECKED = "We couldn’t check whether you have bought a gift that hasn’t been used. If you have, use your gift page before you delete your account.";
 const howToCancel = (where: string) => `To cancel without giving a reason, choose "Refund this unused gift" ${where} or send us a clear message by email or post using the details above before the deadline. You can use this optional form.`;
 const cancelForm = (seller: string, ordered?: string) => `To ${seller}\nI hereby give notice that I cancel my contract for the ${brand.name} gift membership above. ${!giftWordingReady() ? "" : ordered ? `Ordered on ${ordered}. ` : "Ordered on ______. "}Name ______ Address ______ Date ______ Signature (paper only) ______`;
@@ -69,6 +71,8 @@ export interface Gift {
   copy_days?: string[];
   /** Names the current code. A replacement must name the one it replaces. */
   code_version?: number;
+  /** The buyer has said that the file with the current code arrived. */
+  code_kept?: boolean;
 }
 
 export async function buyerGifts(db: SupabaseClient, buyer: string, mode: "test" | "live"): Promise<Gift[]> {
@@ -77,12 +81,13 @@ export async function buyerGifts(db: SupabaseClient, buyer: string, mode: "test"
   return data;
 }
 
-/** Before an account goes: does this adult hold a gift nobody has used? "issued" means a code was made for one of them.
- * A list that can't be read is "unknown", never "no". */
-export async function unusedGift(db: SupabaseClient, buyer: string, mode: "test" | "live"): Promise<"yes" | "issued" | "no" | "unknown"> {
+/** Before an account goes: which gifts does this adult hold that nobody has used? Deleting the account refunds one whose code
+ * they haven't said they received, and keeps one whose code they have. A list that can't be read is "unknown", never "no". */
+export async function unusedGift(db: SupabaseClient, buyer: string, mode: "test" | "live"): Promise<"refunded" | "kept" | "both" | "no" | "unknown"> {
   try {
     const unused = (await buyerGifts(db, buyer, mode)).filter(gift => !gift.redeemed && !gift.refunded && !gift.pending);
-    return !unused.length ? "no" : unused.some(gift => gift.issued) ? "issued" : "yes";
+    const kept = unused.filter(gift => gift.code_kept).length;
+    return !unused.length ? "no" : !kept ? "refunded" : kept === unused.length ? "kept" : "both";
   } catch { return "unknown"; }
 }
 
@@ -97,8 +102,10 @@ export function giftDeadlines(paidAt: Date, savedAt: Date, emailedAt: Date | nul
   return { ...saved, statutory, extended };
 }
 
-/** A file asked for late in the evening can finish arriving after midnight. Its dates then count from the next day. */
+/** A file asked for in the last hour of a day can finish arriving after midnight, so it is the next day's file and carries
+ * that day's date throughout. It never replaces one downloaded earlier (roll-106 Q04 J01-1). The database counts the same hour. */
 const ARRIVES_WITHIN_MS = 60 * 60_000;
+const fileDate = (at: Date) => new Date(at.getTime() + ARRIVES_WITHIN_MS);
 const day = (date: Date) => date.toLocaleDateString("en-GB", { dateStyle: "long", timeZone: "Europe/London" });
 const lastDay = (end: Date) => day(new Date(end.getTime() - 1));
 
@@ -108,7 +115,7 @@ export async function giftConfirmation(db: SupabaseClient, buyer: string, intent
   if (!gift) throw new Error("gift_unavailable");
   const paid = new Date(gift.paid_at);
   const saved = new Date();
-  const { statutory, promised, extended } = giftDeadlines(paid, new Date(saved.getTime() + ARRIVES_WITHIN_MS), gift.emailed_at ? new Date(gift.emailed_at) : null);
+  const { statutory, promised, extended } = giftDeadlines(paid, fileDate(saved), gift.emailed_at ? new Date(gift.emailed_at) : null);
   if (!statutory) throw new Error("gift_unavailable");
   const ordered = gift.ordered_at ? day(new Date(gift.ordered_at)) : undefined;
   const purchase = `${brand.name} gift membership\n${seller ? seller + "\n" : ""}Reference ${intent}\nPaid ${gbpPence(gift.amount_pence)} once on ${day(paid)}.`;
@@ -120,12 +127,12 @@ export async function giftConfirmation(db: SupabaseClient, buyer: string, intent
     : null;
   const receipt = redeemedRecord ? redeemedRecord : seller ? [
     purchase, details.service, GIFT_TERMS, giftRefunds(),
-    `Confirmation saved on ${day(saved)}. All dates are UK dates.`,
+    `Confirmation saved on ${day(fileDate(saved))}. All dates are UK dates.`,
     // We can't show when the law's own period began, so the file gives our deadline and says when the law can give longer (Q07 J01-2).
     giftWordingReady() ? `You can cancel and get all your money back until the end of ${lastDay(promised)} (UK time). Our refund promise gives you at least 14 days after the date shown on this confirmation.`
       : `Your legal cancellation period${extended ? " has been extended and" : ""} ${statutory <= saved ? "ended" : "ends"} at the end of ${lastDay(statutory)}. Our full refund promise runs through ${lastDay(promised)}.`,
     ...(giftWordingReady() ? [GIFT_CANCEL_LAW, GIFT_CANCEL_SENT, GIFT_ARRIVED] : []),
-    `Unless cancelled or refunded, the code is available from the start of ${day(promised)} at ${origin}/gift. Give it privately to an adult parent or carer. They sign in there to start access. Neither of you is charged again for this gift.`,
+    `Once you confirm receipt of this file, and unless cancelled or refunded, the code becomes available no earlier than the start of ${day(promised)} at ${origin}/gift. Give it privately to an adult parent or carer. They sign in there to start access. Neither of you is charged again for this gift.`,
     howToCancel(`at ${origin}/gift`), cancelForm(seller, ordered),
     `${details.complaints} Our full terms are at ${origin}/terms.`,
   ].join("\n\n") : null;
@@ -144,12 +151,19 @@ export async function giftConfirmation(db: SupabaseClient, buyer: string, intent
 }
 
 /** The files the buyer can say they have: the ones downloaded, and today's, in case it was downloaded from this very page. */
-export const giftCopyDays = (gift: Pick<Gift, "copy_days">, now = new Date()): string[] => [...new Set([...gift.copy_days ?? [], ukDate(now)])];
+export const giftCopyDays = (gift: Pick<Gift, "copy_days">, now = new Date()): string[] => [...new Set([...gift.copy_days ?? [], ukDate(fileDate(now))])];
 export const giftCopyDay = (isoDay: string) => lastDay(endOfUkDay(isoDay));
 
 /** The buyer says which file arrived. Only now do its dates count. False when no file was downloaded that day. */
 export async function giftConfirmationSaved(db: SupabaseClient, buyer: string, intent: string, mode: "test" | "live", copyDay: string): Promise<boolean> {
   const { data, error } = await db.rpc("kws_gift_confirmation_saved", { buyer, intent, mode, day: copyDay });
+  if (error) throw new Error("gift_unavailable");
+  return data === true;
+}
+
+/** The buyer says the file with this code arrived. False when the code has been replaced since the page was opened. */
+export async function giftCodeSaved(db: SupabaseClient, buyer: string, intent: string, mode: "test" | "live", version: number): Promise<boolean> {
+  const { data, error } = await db.rpc("kws_gift_code_saved", { buyer, intent, mode, version });
   if (error) throw new Error("gift_unavailable");
   return data === true;
 }

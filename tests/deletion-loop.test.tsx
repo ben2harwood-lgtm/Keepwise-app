@@ -7,7 +7,7 @@ import { serve as middleware } from "../middleware";
 import { adultTag } from "../lib/household/adult-tag";
 import { freshForDeletion } from "../lib/account-erasure";
 import { claimSignedOff } from "../lib/trust/claims";
-import { GIFT_CODE_CHECK, GIFT_UNCHECKED } from "../lib/billing/gift";
+import { GIFT_CODE_CHECK, GIFT_DELETED, GIFT_UNCHECKED } from "../lib/billing/gift";
 import { SUBSCRIPTION_BILLING_READY } from "../lib/checkout";
 import { offersAllowed } from "../lib/billing/offers";
 
@@ -233,14 +233,23 @@ describe("gifts on the deletion page (Astra roll-80 Q05 J01-3, Q11 J01-1)", () =
       mocks.approved.clear(); mocks.withheld.clear(); (approved ? mocks.approved : mocks.withheld).add("CLM-400-321");
       rpc.mockResolvedValueOnce(waiting); const html = await page();
       expect(html).not.toContain("Permanently delete my account");
-      expect(html).toContain(approved ? "waiting for the refund of a gift you cancelled" : "finishing your cancellation");
+      expect(html).toContain(approved ? "waiting for the refund of a gift you cancelled" : "Refund awaiting confirmation. Your gift is closed.");
+      expect(html).not.toContain("finishing your cancellation");
     }
   });
   it("tells a buyer to check they still have a code that was already made", async () => {
     const gift = { intent: "x", redeemed: false, refunded: false, pending: false };
     for (const id of ["CLM-400-174", "CLM-400-320"]) mocks.approved.add(id);
-    gifts = { data: [{ ...gift, issued: true }], error: null }; expect(await page()).toContain(GIFT_CODE_CHECK);
-    gifts = { data: [{ ...gift, issued: false }], error: null }; const none = await page();
-    expect(none).toContain("a gift that has not been used"); expect(none).not.toContain(GIFT_CODE_CHECK);
+    mocks.approved.add("CLM-400-211");
+    const kept = { ...gift, issued: true, code_kept: true }, broken = { ...gift, issued: true, code_kept: false };
+    gifts = { data: [kept], error: null }; const only = await page();
+    expect(only).toContain(GIFT_CODE_CHECK); expect(only).not.toContain(GIFT_DELETED);
+    // A code whose download failed is refunded, and nothing beside it says that it isn't (roll-106 Q04 J01-2).
+    for (const one of [{ ...gift, issued: false }, broken]) {
+      gifts = { data: [one], error: null }; const none = await page();
+      expect(none).toContain(GIFT_DELETED); expect(none).not.toContain(GIFT_CODE_CHECK);
+    }
+    gifts = { data: [kept, broken], error: null }; const both = await page();
+    expect(both).toContain(GIFT_DELETED); expect(both).toContain(GIFT_CODE_CHECK);
   });
 });

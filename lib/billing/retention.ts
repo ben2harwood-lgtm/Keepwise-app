@@ -3,13 +3,16 @@
  * KW-S2 retention: erase accounts 24 months after an auto-renewing membership ended, as the privacy notice says,
  * and accounts with no membership of their own 24 months after they were last used (kws_inactive_retention.sql).
  * The rule and its re-check live in SQL (kws_retention.sql). Payment records are kept, as for self-service
- * deletion. Sends no email.
+ * deletion. An adult whose account goes here is told once by email, because nobody was on the page to see it.
  */
 import { randomBytes } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { deleteProviderUser, finishErasure, receiptHash, terminalProofs, type TerminalProof } from "../account-erasure";
 import { forgetSuppressions, suppressionEntry, suppressionsReachable, usesResend } from "../suppressions";
 import { membershipAccessDays } from "../membership";
+import { accountDeleted } from "../notices/templates";
+import type { EmailSender } from "../notices/provider";
+import { claimSignedOff } from "../trust/claims";
 
 const PAGE = 500;
 /** A real run deletes at most this many pages of unused sign-ins. Far more than we expect in a day. */
@@ -19,13 +22,13 @@ export const ACCOUNTS_PER_RUN = 5;
  * The site's host allows 50 outgoing requests a run on its free plan. The most a run can make: 8 of its own (the access
  * period, the short records, three pages of sign-ins, the list, its place in the list, the note that it ran), 2 for each
  * deletion left to finish, and for each account 6, plus 3 for every checkout still open. Where Resend sends our email there
- * is 1 more for each account and each entry left on its list, and 1 to note those that went (lib/suppressions.ts). A run takes
+ * are 2 more for each account and deletion left to finish, to tell them it is done (tellDeleted), 1 for each account and each entry left on its list, and 1 to note those that went (lib/suppressions.ts). A run takes
  * as many accounts as fit, up to 5. One with too many open checkouts to fit has some of them settled each time it comes round,
  * at 4 each, until it does (Astra roll-44 Q05 J01-16). The timer runs four times a day, and any account more than two days late
  * counts as a fault. In an outage the database library may repeat a read, which can go over.
  */
 export const REQUESTS_PER_RUN = 50;
-const OWN_REQUESTS = 8, JOB_REQUESTS = 2, ACCOUNT_REQUESTS = 6, CHECKOUT_REQUESTS = 3, SETTLE_REQUESTS = 4;
+const OWN_REQUESTS = 8, JOB_REQUESTS = 2, ACCOUNT_REQUESTS = 6, CHECKOUT_REQUESTS = 3, SETTLE_REQUESTS = 4, TELL_REQUESTS = 2;
 const OVERDUE_MS = 2 * 86_400_000;
 const EXPECTED_HOLD = /^(?:not_lapsed|cancellation_pending|payment_in_progress|subscription_live|checkouts_left)$/;
 
@@ -48,13 +51,16 @@ export type RetentionResult = { at: string; pending: number; finished: number; f
   overdue: number;
   /** Something that should have gone could not be removed, for no reason we expect. The run answers with a fault. */
   faults: number;
+  /** Adults whose deletion finished in this run without the email that says so. */
+  untold: number;
   /** Entries on Resend's list whose accounts have gone and that are still there (lib/suppressions.ts). */
   suppressed: number;
   /** Finished deletion receipts, unused invitation codes and old unlinked grants removed (kws_short_retention.sql). */
   cleared: { receipts: number; codes: number; grants: number; faults: number } | null };
 
 type Row = { user_id: string; auth_subject: string; due: string; checkouts: number; urgent: boolean; email: string };
-type Job = { receipt_hash: string; subject: string; created_at: string };
+/** email: only for a deletion an earlier run began (kws_r106_fixes.sql). */
+type Job = { receipt_hash: string; subject: string; created_at: string; email?: string | null };
 /** What kws_retention_work answers: every count is of the whole list. The rows start with any about to pass its limit, then after the last one tried. */
 type Work = { pending: number; jobs: Job[]; found: number; overdue: number; accounts: Row[]; signins: number; suppressed?: string[] };
 type Steps = {
@@ -66,7 +72,20 @@ type Steps = {
   proofs?: (db: SupabaseClient, userId: string, most?: number) => Promise<TerminalProof[]>;
   /** MEMBERSHIP_ACCESS_DAYS as the app reads it, mirrored to the database so legacy one-off cover ends there too. */
   accessDays?: number | null;
+  /** Tells an adult that their deletion is complete. Without one, or until its words are approved, nobody is told. */
+  sender?: EmailSender | null;
 };
+
+/**
+ * Apple asks that a deletion which takes time is confirmed once it is complete (Guideline 5.1.1, roll-106 Q07 J01-4). The
+ * address is only in this run's memory by now, so the email is tried twice here and never again. False when it did not go.
+ */
+async function tellDeleted(sender: EmailSender, to: string, key: string): Promise<boolean> {
+  for (let tries = 0; tries < 2; tries += 1) {
+    try { await sender.send({ to, ...accountDeleted(), idempotencyKey: `deleted:${key}` }); return true; } catch { /* Once more, under the same key. */ }
+  }
+  return false;
+}
 
 /** Finish one stored erasure job by its own id (the receipt hash), so a rotated signing key cannot strand it. */
 async function finishStoredJob(db: SupabaseClient, job: Job,
@@ -87,6 +106,7 @@ export async function eraseLapsedMembers(db: SupabaseClient, now: Date,
   // Scheduled jobs never issue a browser receipt. Retries use the stored hash, so each job can use a fresh key.
   const { dryRun, scheduled = false, perRun = Infinity, requests = Infinity, finish = (d, r) => finishErasure(d, r), receipt = () => randomBytes(32).toString("hex"),
     removeProvider = deleteProviderUser, proofs = (d, u, most) => terminalProofs(d, u, undefined, most), accessDays = membershipAccessDays() } = options;
+  const sender = claimSignedOff("CLM-400-353") ? options.sender ?? null : null;
   // The database applies the app's own access period to legacy one-off cover (kws_retention_followup.sql), so it is
   // written before anything is listed: a household member is never deleted on a different rule. A dry run changes
   // nothing, so it counts with the setting the last real run wrote.
@@ -96,7 +116,7 @@ export async function eraseLapsedMembers(db: SupabaseClient, now: Date,
   }
   const at = retentionRunTime(now).toISOString();
   const result: RetentionResult = { at, pending: 0, finished: 0, found: 0, erased: 0, held: [], dryRun,
-    signIns: { found: 0, erased: 0, held: 0, left: 0 }, overdue: 0, faults: 0, suppressed: 0, cleared: null };
+    signIns: { found: 0, erased: 0, held: 0, left: 0 }, overdue: 0, faults: 0, untold: 0, suppressed: 0, cleared: null };
 
   // The short time limits first, in one request each, so a long list of accounts can never crowd them out.
   // Abandoned sign-ups: a sign-in account with no account row holds only an email. Each is deleted in the database
@@ -132,11 +152,11 @@ export async function eraseLapsedMembers(db: SupabaseClient, now: Date,
   result.signIns.left = work.signins;
 
   const mine: Row[] = [], resend = usesResend(), entries = work.suppressed ?? [];
-  let left = requests - OWN_REQUESTS - work.jobs.length * JOB_REQUESTS - (entries.length && entries.length + 1);
+  let left = requests - OWN_REQUESTS - work.jobs.length * JOB_REQUESTS - (sender ? work.jobs.filter(job => job.email).length * TELL_REQUESTS : 0) - (entries.length && entries.length + 1);
   let tooMany: Row | undefined, settle = 0;
   for (const row of work.accounts) {
     // With billing off no checkout is asked about (terminalProofs).
-    const cost = ACCOUNT_REQUESTS + (resend ? 1 : 0) + (process.env.BILLING_MODE === "off" ? 0 : row.checkouts * CHECKOUT_REQUESTS);
+    const cost = ACCOUNT_REQUESTS + (resend ? 1 : 0) + (sender ? TELL_REQUESTS : 0) + (process.env.BILLING_MODE === "off" ? 0 : row.checkouts * CHECKOUT_REQUESTS);
     if (cost > left) {
       if (mine.length || tooMany) break;
       // The first is too much for one run. It gets half of this one, and those behind it still go in the rest.
@@ -159,8 +179,12 @@ export async function eraseLapsedMembers(db: SupabaseClient, now: Date,
     // One still held days later needs a person, and is already counted below.
     if (!EXPECTED_HOLD.test(reason) && Date.parse(at) - Date.parse(row.due) <= OVERDUE_MS) result.faults += 1;
   };
+  const tell = async (to: string | null | undefined, key: string) => {
+    if (sender && to && !await tellDeleted(sender, to, key)) { result.untold += 1; result.faults += 1; }
+  };
   for (const one of work.jobs) {
-    try { await finishStoredJob(db, one, removeProvider); result.finished += 1; } catch { /* stays pending for the next run */ }
+    try { await finishStoredJob(db, one, removeProvider); result.finished += 1; } catch { continue; /* stays pending for the next run */ }
+    await tell(one.email, one.receipt_hash);
   }
   // Late ones count before any is deleted, so a missed time limit is never hidden by the run that ends it.
   result.faults += work.pending - result.finished + work.overdue;
@@ -189,8 +213,14 @@ export async function eraseLapsedMembers(db: SupabaseClient, now: Date,
       const one = { subject: row.auth_subject, receipt_hash: receiptHash(key), at, terminal_proofs };
       const erased = entry ? await db.rpc("kwe_erase_noted", { ...one, entry }) : await db.rpc("kws_erase_lapsed", one);
       if (erased.error) throw new Error(/not_lapsed|cancellation_pending|payment_in_progress|subscription_live|cutoff_not_allowed/.exec(erased.error.message)?.[0] ?? "erasure_unavailable");
-      await finish(db, key);
+      // The account has gone. If its sign-in can't go with it now, the run that removes it tells them.
+      try { await finish(db, key); } catch (error) {
+        await db.from("kwe_erasure_jobs").update({ confirm: true }).eq("receipt_hash", one.receipt_hash);
+        throw error;
+      }
       result.erased += 1;
+      // Resend would not send to an address on its list.
+      if (!entry) await tell(row.email, one.receipt_hash);
     } catch (error) {
       hold(row, error instanceof Error ? error.message : "erasure_unavailable");
     }

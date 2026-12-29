@@ -16,6 +16,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const REASONS = new Set(["stripe", "apple", "gift", "founding", "household", "checkout_open", "pending"]);
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const answer = (body: object, status = 200) => Response.json(body, { status, headers: AUTH_HEADERS });
 
 /** Word for word what middleware.ts answers while sales are closed. */
@@ -44,6 +45,8 @@ async function reviewing(request: Request): Promise<boolean> {
 /**
  * The iPhone app asks this just before Apple's payment sheet. It says no when the household already has a membership, or
  * another way to buy is open, and otherwise holds the household's place for 30 minutes. It takes no payment and grants nothing.
+ * `attempt` is the id the screen made for this press of Subscribe: the same one may ask again, another waits. With `cancelled: true`
+ * the sheet was closed without buying, and that attempt's place is given back.
  * `testShopOnly` tells the app to check for Apple's test shop once more, right before the sheet (AppleStore.swift).
  */
 export async function POST(request: Request): Promise<Response> {
@@ -54,7 +57,14 @@ export async function POST(request: Request): Promise<Response> {
   if (!db) return answer({ reason: "unavailable" }, 503);
   try {
     const body = await readAppPost(request);
-    if (typeof body?.productId !== "string" || !appleProductsOnSale().includes(body.productId)) return answer({ reason: "product" }, 400);
+    if (typeof body?.attempt !== "string" || !UUID.test(body.attempt)) return answer({ reason: "attempt" }, 400);
+    if (body.cancelled === true) {
+      const session = await getAdultSession();
+      if (session.status !== "authenticated") return answer({ released: false }, session.status === "unavailable" ? 503 : 401);
+      const { error } = await db.rpc("kwa_release", { adult: session.user.id, attempt: body.attempt });
+      return error ? answer({ released: false }, 503) : answer({ released: true });
+    }
+    if (typeof body.productId !== "string" || !appleProductsOnSale().includes(body.productId)) return answer({ reason: "product" }, 400);
     const session = await getAdultSession();
     if (session.status === "unavailable") return answer({ reason: "unavailable" }, 503);
     const token = session.status === "authenticated" ? accountToken(session.user.id) : null;
@@ -64,9 +74,10 @@ export async function POST(request: Request): Promise<Response> {
     const reviewer = isReviewerAddress(session.user.email);
     if (reviewer && !(isReviewPurchaser(session.user.email) && await fromTestShop(store!, body.appTransaction))) return closed();
     if (!wordsApproved(body.productId)) return answer({ reason: "unavailable" }, 503);
-    // The same adult signed in on a second phone waits too: another Apple Account there could pay for a second membership.
-    // Reviewers share one account between phones and never really pay, so they don't.
-    const { data, error } = await db.rpc("kwa_start", { adult: session.user.id, product: body.productId, sharing: syncLive(), sign_in: reviewer ? 0 : session.signedInAt ?? null });
+    // The same adult on a second phone waits too: another Apple Account there could pay for a second membership. Reviewers share one
+    // account between phones and never really pay, so they don't. The database also knows a reviewer whose address has changed.
+    const { data, error } = await db.rpc("kwa_start", { adult: session.user.id, product: body.productId, sharing: syncLive(), attempt: body.attempt, reviewing: reviewer });
+    if (!error && data === "reviewer") return closed();
     if (error || (data !== null && !REASONS.has(data))) return answer({ reason: "unavailable" }, 503);
     return data === null ? answer({ accountToken: token, account: accountMark(session.user.id), ...(reviewer ? { testShopOnly: true } : {}) }) : answer({ reason: data }, 409);
   } catch { return answer({ reason: "unavailable" }, 503); }

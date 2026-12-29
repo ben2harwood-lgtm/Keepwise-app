@@ -13,6 +13,11 @@ export const APPLE_BUNDLE = "uk.keepwise.app";
 const HOSTS: Record<AppleWorld, string> = { Production: "https://api.storekit.apple.com", Sandbox: "https://api.storekit-sandbox.apple.com" };
 const TIMEOUT_MS = 10_000;
 
+/** A site that may treat test purchases as its own: the preview, or a developer's machine and the tests, each of which says so. A server
+ * that says nothing counts as the live site. */
+export const isTestSite = (env: Record<string, string | undefined> = process.env): boolean =>
+  isPreviewSite(env.KEEPWISE_PREVIEW) || env.NODE_ENV === "development" || env.NODE_ENV === "test";
+
 /** The preview never touches a real purchase, whatever else is set. And the live site always uses the real shop: set to the test
  * one, free test purchases would count as paid for everyone. */
 export function appleStore(env: Record<string, string | undefined> = process.env): AppleStore | null {
@@ -20,7 +25,7 @@ export function appleStore(env: Record<string, string | undefined> = process.env
   const keyId = env.APPLE_IAP_KEY_ID?.trim() ?? ""; const issuer = env.APPLE_IAP_ISSUER_ID?.trim() ?? ""; const key = env.APPLE_IAP_KEY?.trim() ?? "";
   if ((world !== "Production" && world !== "Sandbox") || !/^[A-Z0-9]{10}$/.test(keyId) || !/^[0-9a-f-]{36}$/i.test(issuer) || !key.includes("PRIVATE KEY")) return null;
   if (world === "Production" && (isPreviewSite(env.KEEPWISE_PREVIEW) || !(Number.isSafeInteger(appId) && appId > 0))) return null;
-  if (world === "Sandbox" && env.NODE_ENV === "production" && !isPreviewSite(env.KEEPWISE_PREVIEW)) return null;
+  if (world === "Sandbox" && !isTestSite(env)) return null;
   return { world, keyId, issuer, key, appId: world === "Production" ? appId : null };
 }
 

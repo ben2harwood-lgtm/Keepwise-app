@@ -205,7 +205,7 @@ describe("gift page and server actions", () => {
       .mockImplementationOnce(async (_, args) => ({ data: { copy: args.receipt }, error: null }));
     const copy = await (await post("action=confirm&intent=" + intent)).text();
     // Our 14 days after the file hold however old the purchase is (roll-80 Q05 J01-2).
-    expect(copy).toContain("available from the start of 16 March 2028");
+    expect(copy).toContain("becomes available no earlier than the start of 16 March 2028");
     expect(fixture.rpc).toHaveBeenLastCalledWith("kws_gift_confirmation_downloaded", expect.objectContaining({ release_at: "2028-03-16T00:00:00.000Z" }));
   });
 

@@ -9,7 +9,7 @@ import { giftSalesAvailable, requestHost } from "../../../../lib/billing/availab
 import { brand } from "../../../../lib/brand";
 import { adultTag } from "../../../../lib/household/adult-tag";
 import { getDb } from "../../../../lib/db";
-import { giftConfirmation, giftConfirmationSaved } from "../../../../lib/billing/gift";
+import { giftConfirmation, giftConfirmationSaved, giftCodeSaved } from "../../../../lib/billing/gift";
 import { requestGiftRefund } from "../../../../lib/billing/gift-refund";
 import { canSell, giftContract, sellerDisclosure } from "../../../../lib/legal";
 
@@ -26,8 +26,8 @@ export async function POST(request: Request): Promise<Response> {
     const form = await readAuthForm(request);
     const action = form.get("action");
     const fields = action === "buy" ? [START_NOW_FIELD, "owner"] : action === "redeem" ? [START_NOW_FIELD, "owner", "code"]
-      : action === "saved" ? ["intent", "day"] : action === "issue" || action === "replace" ? ["intent", "version"] : ["intent"];
-    if (!action || !["buy", "redeem", "issue", "replace", "refund", "confirm", "saved"].includes(action) ||
+      : action === "saved" ? ["intent", "day"] : action === "issue" || action === "replace" || action === "arrived" ? ["intent", "version"] : ["intent"];
+    if (!action || !["buy", "redeem", "issue", "replace", "refund", "confirm", "saved", "arrived"].includes(action) ||
         form.size !== fields.length + 1 || fields.some(key => form.getAll(key).length !== 1)) return invalid();
 
     const config = stripeConfig(); const origin = appOrigin();
@@ -78,10 +78,11 @@ export async function POST(request: Request): Promise<Response> {
       await requestGiftRefund(db, buyer, intent, config, receivedAt);
       return redirect("/gift?result=refund");
     }
-    // The code is worth a year's membership to whoever holds it.
-    if (!recentlyProved(session.signedInAt, PAY_FRESH_SECONDS)) return redirect("/sign-in?reason=pay&next=%2Fgift");
     const version = form.get("version") ?? "";
     if (!/^\d{1,6}$/.test(version)) return invalid();
+    if (action === "arrived") return redirect(await giftCodeSaved(db, buyer, intent, mode, Number(version)) ? "/gift" : "/gift?result=held");
+    // The code is worth a year's membership to whoever holds it.
+    if (!recentlyProved(session.signedInAt, PAY_FRESH_SECONDS)) return redirect("/sign-in?reason=pay&next=%2Fgift");
     const code = randomBytes(16).toString("hex");
     const { error } = await db.rpc("kws_issue_gift", { buyer, intent, mode, digest: digest(code), replacing: action === "replace", version: Number(version) });
     if (error) return redirect("/gift?result=held");

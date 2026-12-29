@@ -625,7 +625,7 @@ describe("requested erasure (migration 32)", () => {
   it("lets support close a membership refund request returned another way, with a case reference", async () => {
     const m = await member("active");
     const [{ payment }] = await rows<{ payment: string }>("select payment_id as payment from billing_payments where subscription_id=$1", [m.sub]);
-    const close = async () => rows("select kws_close_refund($1,'case-1',(select amount_pence from billing_payments where payment_id=$1))", [payment]);
+    const close = async () => rows("select kws_close_refund($1,'case-1',(select amount_pence from billing_payments where payment_id=$1),'{}')", [payment]);
     await expect(close()).rejects.toThrow(/refund_not_open/);
     await rows(`select a.key from billing_payments p cross join lateral
       kwn_request_cancellation($1,$2,'refund','account',now(),p.invoice_id,null,true) a where p.subscription_id=$2`, [m.user, m.sub]);
@@ -645,12 +645,12 @@ describe("requested erasure (migration 32)", () => {
     const held = async () => (await rows<{ held: string }>(
       "select concat_ws(' ', refund_id, amount_pence, case_ref) as held from kws_refund_holds where payment_id=$1", [payment]))[0].held;
     await hold(small, 1000);
-    await rows("select kws_close_refund($1,'case-1',1000)", [payment]);
+    await rows("select kws_close_refund($1,'case-1',1000,$2)", [payment, [small]]);
     await hold(small, 1000);
     expect(await held()).toBe(`${small} 1000 case-1`); // The same message again.
     await hold(other, 1000);
     expect(await held()).toBe(`${other} 1000`);
-    await rows("select kws_close_refund($1,'case-2',1000)", [payment]);
+    await rows("select kws_close_refund($1,'case-2',1000,$2)", [payment, [other]]);
     await hold(full, 9900);
     expect(await held()).toBe(`${full} 9900`);
     await hold(small, 1000);
@@ -682,9 +682,13 @@ describe("requested erasure (migration 32)", () => {
     await hold(re[2], 9900); await hold(re[3], 9900);
     expect(await owed()).toBe("9900 f"); // Two tries at the same money are never more than the payment.
     // Support looked while 2500 was owed. The later failures aren't settled unseen (Astra roll-96 Q02 J01-3).
-    await expect(rows("select kws_close_refund($1,'case-1',2500)", [payment])).rejects.toThrow(/refund_changed/);
+    await expect(rows("select kws_close_refund($1,'case-1',2500,$2)", [payment, re])).rejects.toThrow(/refund_changed/);
     expect(await failed()).toEqual(["1000 false", "1500 false", "9900 false", "9900 false"]);
-    await rows("select kws_close_refund($1,'case-1',9900)", [payment]);
+    // The amount is the same after the last failure, so support also names each refund it looked at (roll-106 Q03 J01-2).
+    for (const looked of [re.slice(0, 3), [...re, id("re")], [], null])
+      await expect(rows("select kws_close_refund($1,'case-1',9900,$2)", [payment, looked])).rejects.toThrow(/refund_changed/);
+    expect(await failed()).toEqual(["1000 false", "1500 false", "9900 false", "9900 false"]);
+    await rows("select kws_close_refund($1,'case-1',9900,$2)", [payment, [...re].reverse()]);
     expect(await owed()).toBeUndefined();
     expect(await failed()).toEqual(["1000 true", "1500 true", "9900 true", "9900 true"]);
     await hold(re[0], 1000);
@@ -734,7 +738,7 @@ describe("requested erasure (migration 32)", () => {
   });
 
   it("keeps failed refunds to the service role alone", async () => {
-    for (const fn of ["kws_hold_refund(text,text,integer,boolean,integer)", "kws_owe_refund(text,integer)", "kws_apply_refunded_payment(jsonb,jsonb,text)", "kws_release_refund(text)", "kws_close_refund(text,text,integer)"]) {
+    for (const fn of ["kws_hold_refund(text,text,integer,boolean,integer)", "kws_owe_refund(text,integer)", "kws_apply_refunded_payment(jsonb,jsonb,text)", "kws_release_refund(text)", "kws_close_refund(text,text,integer,text[])"]) {
       expect(await rows(`select has_function_privilege('anon',$1,'execute') as anon,
         has_function_privilege('authenticated',$1,'execute') as signed_in, has_function_privilege('service_role',$1,'execute') as service`, [fn]))
         .toEqual([{ anon: false, signed_in: false, service: true }]);

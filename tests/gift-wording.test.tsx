@@ -81,7 +81,7 @@ describe("the gift email and file", () => {
   it("allow for a file that finishes arriving after midnight", async () => {
     vi.setSystemTime(new Date("2027-01-26T23:58:00Z")); // A Tuesday. Counted from Wednesday 27 January.
     const text = await file(gift);
-    expect(text).toContain("Confirmation saved on 26 January 2027.");
+    expect(text).toContain("Confirmation saved on 27 January 2027.");
     expect(text).toContain("until the end of 10 February 2027 (UK time)");
   });
 
@@ -127,8 +127,10 @@ describe("the pages a gift buyer uses", () => {
 
   it("say unknown, never no, when the list of gifts can't be read", async () => {
     const db = (data: unknown, error: unknown = null) => ({ rpc: async () => ({ data, error }) }) as never;
-    expect(await unusedGift(db([gift]), "adult", "test")).toBe("yes");
-    expect(await unusedGift(db([gift, { ...gift, issued: true }]), "adult", "test")).toBe("issued");
+    expect(await unusedGift(db([gift]), "adult", "test")).toBe("refunded");
+    expect(await unusedGift(db([{ ...gift, issued: true }]), "adult", "test")).toBe("refunded");
+    expect(await unusedGift(db([{ ...gift, issued: true, code_kept: true }]), "adult", "test")).toBe("kept");
+    expect(await unusedGift(db([gift, { ...gift, issued: true, code_kept: true }]), "adult", "test")).toBe("both");
     expect(await unusedGift(db([{ ...gift, issued: true, redeemed: true }]), "adult", "test")).toBe("no");
     expect(await unusedGift(db(null, {}), "adult", "test")).toBe("unknown");
   });

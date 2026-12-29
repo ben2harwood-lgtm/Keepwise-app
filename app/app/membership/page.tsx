@@ -2,7 +2,7 @@ import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { ApplePaywall } from "@/components/apple/ApplePaywall";
 import { accountToken, isIosStoreApp } from "@/lib/apple-iap/config";
-import { applePaywallCopy, applePaywallGatedCopy } from "@/lib/apple-iap/copy";
+import { applePaywallCopy, applePaywallGatedCopy, appleRecoveryCopy } from "@/lib/apple-iap/copy";
 import { AdultPage } from "@/components/household/AdultPage";
 import { adultTag } from "@/lib/household/adult-tag";
 import { accountMark } from "@/lib/billing/apple/account-mark";
@@ -21,7 +21,9 @@ export default async function AppleMembershipPage() {
   // Roll-85 Q02 J01-1: with sales closed the screen still serves Restore and Manage while payments can be recovered.
   const recovering = appleRecoveryOn();
   if (!open && !reviewPurchaseOn() && !recovering) notFound();
-  const copy = applePaywallCopy();
+  const full = applePaywallCopy();
+  // Roll-106 Q07 J01-1: Restore and Manage don't wait for the lines about buying.
+  const copy = full ?? (recovering ? appleRecoveryCopy() : null);
   if (!copy) notFound();
   const session = await getAdultSession();
   // While sales are closed only Apple's reviewer may buy, on the "never had" or "expired" account (lib/apple-iap/review.ts).
@@ -32,7 +34,7 @@ export default async function AppleMembershipPage() {
   const user = session.status === "authenticated" && accountToken(session.user.id) !== null ? session.user : null;
   // Roll-85 Q02 J01-4: Subscribe only while this adult may buy here (sales open, or the reviewer) and nothing already pays
   // for them. Otherwise Restore and Manage only.
-  const buying = (open || reviewing) && (user === null || await appleBuyerFree(user));
+  const buying = full !== null && (open || reviewing) && (user === null || await appleBuyerFree(user));
   const paywall = <ApplePaywall copy={copy} gated={applePaywallGatedCopy()} productIds={buying ? appleProductsOnSale() : []}
     signedIn={user !== null} accountHash={user ? accountMark(user.id) : null} buying={buying}
     reviewer={session.status === "authenticated" && isReviewPurchaser(session.user.email)} />;
