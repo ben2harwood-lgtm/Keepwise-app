@@ -371,7 +371,7 @@ export const ROUTES: readonly Route[] = [
         kind: "say",
         title: "Before we start",
         prompt: "From last time: a caller knows your name and the last four digits of your card. Why doesn't that prove who they are, and what do you do? Say it, point or write it. The adult listens.",
-        example: ["Example: \"Anyone can know a few details. I hang up and call the bank on the number on my card or statement, from a different phone line, or after waiting at least 10 to 15 minutes.\""],
+        example: ["Example: \"Anyone can know a few details. I hang up. If they rang my landline, I use a different phone line. If I can’t, I wait at least 15 minutes, then ring someone else whose voice I know, not the person the caller said they were, to check the line is clear. It only counts if they answer and I recognise them. I never wait to call 999. Then I call the bank on the number on my card or statement.\""],
       },
       {
         kind: "choice",

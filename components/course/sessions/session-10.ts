@@ -64,7 +64,7 @@ const ALONGSIDE_PLAN: Step = {
   title: "Our nine routines",
   prompt: WARNING,
   routines: [
-    { when: "If a call or voice note asks for a code or my date of birth", example: "send nothing. For a voice note, I ring the person on a number I already had. For a live call, I hang up and ring them on a trusted number from a different phone line, or after waiting at least 10 to 15 minutes. No answer? I ask another trusted person." },
+    { when: "If a call or voice note asks for a code or my date of birth", example: "send nothing. For a voice note, I ring the person on a number I already had. For a live call, I hang up. If they rang my landline, I use a different phone line. If I can’t, I wait at least 15 minutes, then ring someone else whose voice I know, not the person the caller said they were, to check the line is clear. It only counts if they answer and I recognise them. I never wait to call 999. Then I ring them on a trusted number. No answer? I ask another trusted person." },
     { when: "If an AI answer sounds sure but I can't find where it came from", example: "look for the real record first, then write my own words." },
     { when: "If a poster says more than the page behind it", example: "pass on only what the page says." },
     { when: "If a clip comes with a link to give money", example: "leave the link and tell a trusted adult if I’m worried." },
@@ -81,7 +81,7 @@ const HARD_PLAN: Step = {
   title: "Our nine routines",
   prompt: WARNING,
   routines: [
-    { when: "If a caller asks for a sign-in code or my date of birth", example: "hang up and ring the organisation on a number I find myself, from a different phone line, or after waiting at least 10 to 15 minutes." },
+    { when: "If a caller asks for a sign-in code or my date of birth", example: "hang up. If they rang my landline, I use a different phone line. If I can’t, I wait at least 15 minutes, then ring someone else whose voice I know, not the person the caller said they were, to check the line is clear. It only counts if they answer and I recognise them. I never wait to call 999. Then I ring the organisation on a number I find myself." },
     { when: "If an AI answer adds details I can't trace", example: "cut them, and write only what I can show." },
     { when: "If an AI summary goes further than the page it cites", example: "explain only what the source supports in my own words and cite it." },
     { when: "If a shared screenshot comes with a link to act on", example: "go to the organisation's own site instead." },
@@ -169,7 +169,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
-        ...help.trace,
+        ...help.payment,
         title: "Case 4: The flood photo",
         lead: "Your grown-up is about to tap. You don’t have to look at the picture. You can stop and get help. What would you do about the request for money?",
         message: { from: "A post", text: "Flood on our street today! Send £2 to help. Tap the link." },
@@ -379,7 +379,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
-        ...help.trace,
+        ...help.payment,
         title: "Case 4",
         lead: "You don’t have to watch the video. You can stop and get help. What would you do about the request for money?",
         message: { from: "Group chat", text: "FIRE at the sports centre RIGHT NOW (video). Donate to the rebuild fund here: link." },
@@ -496,7 +496,7 @@ export const ROUTES: readonly Route[] = [
         title: "Case 1",
         message: { from: "Caller \"from the college IT desk\"", text: "Your account is locked. Read me the sign-in code we just sent, and confirm your date of birth." },
         options: [
-          ok("Hang up and ring the college on its published number", "Both stay private, and you contacted the college through a number you found yourself. Use a different phone line if you can, or wait at least 10 to 15 minutes before you call.", ["The college can check its records.", "Explain what made the difference."]),
+          ok("Hang up and ring the college on its published number", "Both stay private, and you contacted the college through a number you found yourself. If they rang your landline, use a different phone line. If you can’t, wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. It only counts if they answer and you recognise them. Never wait to call 999.", ["The college can check its records.", "Explain what made the difference."]),
           hmm("Ask them for your student number to prove they’re real", "Knowing your student number doesn’t prove the caller works there. End the call and use a contact you already trust.", ["The caller quotes a number.", "Try the decision again."]),
           no("Read the code, but not the birthday", "A code is the key to the account. It stays private, whatever the reason.", ["Someone could enter the account.", "Pause and try another way."], CODE_REPAIR),
           no("Confirm the birthday, then see what they ask next", "A birthday can help someone pretend to be you, and you'd stay on their call. What could you do instead?", ["The caller learns your birthday.", "Pause and try another way."], "Already confirmed your birthday? Hang up. Tell someone you trust, and contact your college through its usual IT desk."),
@@ -536,7 +536,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
-        ...help.trace,
+        ...help.app,
         title: "Case 4",
         message: { from: "New account in the local group", text: "Screenshot: “Council tax refund waiting.” Claim here: link." },
         options: [
