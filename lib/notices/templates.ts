@@ -183,7 +183,7 @@ export function coolingOffNotice(f: CoolingOffFacts): Rendered {
     : "If you cancel in time, we refund the whole payment without deducting anything for the days you have used.";
   if (statutory) {
     const promise = f.paidAt ? ` Our own promise ${expired ? "gave" : "gives"} you until the end of ${promiseDay}.` : ` ${pending}`;
-    body.push({ p: `${legalPeriod(`Your legal cooling-off period began on ${renewed}`, f, deadlines)} You ${lawExpired ? "could" : "can"} cancel this renewal in that time without giving a reason.${extended ? ` ${wholePayment}` : ""}${promise}${laterArrival}`, strong: true });
+    body.push({ p: `${legalPeriod(`Your legal cooling-off period began on ${renewed}`, f, deadlines)} ${lawExpired ? "You could cancel this renewal in that time without giving a reason." : "You can cancel this renewal in that time without giving a reason."}${extended ? ` ${wholePayment}` : ""}${promise}${laterArrival}`, strong: true });
   } else if (!f.paidAt) {
     body.push({ p: pending, strong: true });
   } else if (fixed) {
