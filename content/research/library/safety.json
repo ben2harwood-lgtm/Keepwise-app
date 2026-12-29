@@ -1302,7 +1302,7 @@
         },
         {
           "id": "wohn-2018-why-viewers-pay-streamers-2",
-          "statement": "Lonely viewers were more likely to give practical support.",
+          "statement": "Lonelier viewers said they were more willing to give practical support.",
           "question": "What are the risks of children livestreaming?",
           "population": "Adults aged 18–57 who had paid a streamer",
           "geography": "Not stated in the abstract",
@@ -1319,7 +1319,7 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "Paying viewers described their own loneliness and the practical support they gave."
+          "certaintyWhy": "Paying viewers described their own loneliness and their willingness to give practical support."
         }
       ],
       "sample": {

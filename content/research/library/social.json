@@ -1870,7 +1870,7 @@
       "year": 2019,
       "design": "experiment",
       "country": "Germany",
-      "headline": "In two German experiments, people found videos with stronger stories more persuasive and said they were more willing to share them.",
+      "headline": "In two German experiments, people engaged more with videos that had stronger stories and said they were more willing to share them.",
       "authors": "Frischlich L, Rieger D, Morten A, Bente G",
       "venue": "International Journal of Conflict and Violence",
       "caveats": [
@@ -1886,7 +1886,7 @@
       "claims": [
         {
           "id": "frischlich-2019-narrative-persuasion-1",
-          "statement": "People found videos with stronger stories more persuasive and said they were more willing to share them. This applied to both extremist videos and videos challenging them.",
+          "statement": "People engaged more with videos that had stronger stories and said they were more willing to share them. This applied to both extremist videos and videos challenging them.",
           "question": "Are children being pulled towards extreme or hateful content?",
           "population": "338 participants in one German experiment and 155 in the other",
           "geography": "Germany",
