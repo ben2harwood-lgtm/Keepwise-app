@@ -21,6 +21,7 @@ const LINKS: Record<string, string> = {
   "Worried about forced marriage? Get help here": "https://www.gov.uk/stop-forced-marriage",
   "Forced Marriage Unit": "https://www.gov.uk/stop-forced-marriage",
   "Worried about another adult's money? Get help here": "#another-adult",
+  "Follow step 1 first": "/first-hour#stop",
   "See reporting numbers": "/first-hour#report",
   "What to do in the first hour after a scam": "/first-hour",
   "Cyberbullying: what to do first": "/guides/cyberbullying",
@@ -56,10 +57,10 @@ const ADULT_NATIONS: Record<string, string> = {
 };
 
 /**
- * Numbers that dial. Left as plain words: 159 and 7726, 101 where another number replaces it, 999 where the reader texts it
+ * Numbers that dial. Left as plain words: 159 and 7726, 101 where another number replaces it or the reader enters it in the Relay UK app, 999 where the reader texts it
  * or taps it in another app, and the textphone numbers.
  */
-const NUMBERS = ["(?<!text |Tap )999(?! BSL)", "(?<!instead of |, not |18001 )101", "111", "116 123", "0300 123 2040", "0300 426 0101", "028 9065 0222",
+const NUMBERS = ["(?<!text |Tap )999(?! BSL)", "(?<!instead of |, not |18001 |enter )101", "111", "116 123", "0300 123 2040", "0300 426 0101", "028 9065 0222",
   "0345 6000 459", "0800 1111", "0808 800 5000", "0808 808 8000", "0808 2000 247", "0808 168 9111", "0800 027 1234", "0808 80 10 800", "0808 802 1414", "020 7008 0151", "020 7008 5000", "0800 197 9995"];
 const escape = (words: string) => words.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
 const splitter = (links: Record<string, string>) => new RegExp(

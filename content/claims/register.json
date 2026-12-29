@@ -79354,10 +79354,10 @@
       "sources": ["lib/safety/help-page-lines.ts"],
       "surfaces": ["/first-hour"],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line PAID_BY_CARD.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line PAID_BY_CARD. Withdrawn 29 Dec 2026 before approval: replaced by CLM-423-353 (Astra).",
       "scope": "First hour page, held correction.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
     },
     {
@@ -101810,7 +101810,7 @@
         "/emergency"
       ],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line HELP.POLICE_101. Astra's joined safeguarding check, roll-26 Q01 J01-2.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line HELP.POLICE_101. Astra's joined safeguarding check, roll-26 Q01 J01-2. 29 Dec 2026: on /emergency this sentence is now part of CLM-423-262. The guides still use it alone.",
       "scope": "Rebuilt help pages, held.",
       "owner": "Team 6 Free tools",
       "status": "pending-ben",
@@ -102771,7 +102771,7 @@
     },
     {
       "id": "CLM-423-241",
-      "wording": "Neither service removes copies from phones or encrypted chats. You can still ask Childline for help.",
+      "wording": "Neither service removes copies from phones or encrypted chats. If you're under 19, you can still ask Childline for help.",
       "sources": [
         "lib/safety/help-pages.ts"
       ],
@@ -102779,7 +102779,7 @@
         "/emergency"
       ],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.REMOVAL_LIMIT. Astra's joined safeguarding check, roll-26 Q01 J01-6.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.REMOVAL_LIMIT. Astra's joined safeguarding check, roll-26 Q01 J01-6. Reworded 29 Dec 2026 after Astra (roll-81/Q01 J01-1: Childline helps up to 19, and the line before includes adults pictured as children).",
       "scope": "Rebuilt help pages, held.",
       "owner": "Team 6 Free tools",
       "status": "pending-ben",
@@ -103107,7 +103107,7 @@
     },
     {
       "id": "CLM-423-262",
-      "wording": "If someone is threatening a child, or may be abusing one, contact the police first.",
+      "wording": "If someone is threatening a child, or may be abusing one, contact the police first. If that isn't an emergency, call the police on 101 now.",
       "sources": [
         "lib/safety/help-pages.ts"
       ],
@@ -103115,7 +103115,7 @@
         "/emergency"
       ],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.PLATFORM_POLICE. Astra's joined safeguarding check, roll-26 Q01 J01-3.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.PLATFORM_POLICE. Astra's joined safeguarding check, roll-26 Q01 J01-3. Reworded 29 Dec 2026 after Astra (roll-81/Q03 J01-3: the 101 line stood alone and read as if it was for every platform problem. It now takes in CLM-423-183).",
       "scope": "Rebuilt help pages, held.",
       "owner": "Team 6 Free tools",
       "status": "pending-ben",
@@ -103635,7 +103635,7 @@
     },
     {
       "id": "CLM-423-295",
-      "wording": "Watch for a second scam. Don't trust anyone who contacts you offering a refund or to get your money back, by any route, even if they don't ask for a fee. It's very likely another scam.",
+      "wording": "Watch for a second scam. Don't trust unexpected offers to refund you or get your money back, even if there's no fee. If someone says they're from your bank, check by calling the number on your card or statement.",
       "sources": [
         "lib/safety/help-pages.ts"
       ],
@@ -103643,7 +103643,7 @@
         "/first-hour"
       ],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line FIRST_HOUR_PAGE.SECOND. Astra's joined safeguarding check, roll-26 Q01 J01-14.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line FIRST_HOUR_PAGE.SECOND. Astra's joined safeguarding check, roll-26 Q01 J01-14. Reworded 29 Dec 2026 after Astra (roll-81/Q02 J01-1: a real bank can answer a claim the family has made).",
       "scope": "Rebuilt help pages, held.",
       "owner": "Team 6 Free tools",
       "status": "pending-ben",
@@ -155753,7 +155753,7 @@
     },
     {
       "id": "CLM-423-327",
-      "wording": "Not an emergency? With a textphone or Relay UK, call 18001 101, or report on your police force's website.",
+      "wording": "Not an emergency? In the Relay UK smartphone app, enter 101. On a textphone or separate linked phone, dial 18001 101. You can also report on your police force's website.",
       "sources": [
         "lib/safety/help-pages.ts"
       ],
@@ -155761,7 +155761,7 @@
         "/emergency"
       ],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line NO_VOICE_HELP.NOT_EMERGENCY. Added 28 Dec 2026 after a fresh reader. Source: police.uk contact page.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line NO_VOICE_HELP.NOT_EMERGENCY. Added 28 Dec 2026 after a fresh reader. Source: police.uk contact page. Reworded 29 Dec 2026 after Astra (roll-81/Q01 J01-2: the Relay UK app adds 18001 itself).",
       "scope": "Rebuilt help pages, held.",
       "owner": "Team 6 Free tools",
       "status": "pending-ben",
@@ -165031,7 +165031,7 @@
     },
     {
       "id": "CLM-423-353",
-      "wording": "Paid by card? Call your card provider in the same way.",
+      "wording": "Paid by card or shared card details? Call your card provider now using the number on your card or statement, even if no money has been taken.",
       "sources": [
         "lib/safety/help-page-lines.ts"
       ],
@@ -165039,11 +165039,59 @@
         "/first-hour"
       ],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps the rebuilt pages off. Added 28 Dec 2026, because no claim held this line's exact words. Not signed yet. CLM-423-130 already holds part of this line and Astra passed that part; this is the whole line. Ask Ben about the whole line once, not both.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps the rebuilt pages off. Added 28 Dec 2026, because no claim held this line's exact words. Not signed yet. Reworded 29 Dec 2026 after Astra (roll-95/Q01 J01-1: someone who shared card details has to call the card's own provider now, even if nothing was taken. It replaces the whole of the old line, so CLM-423-130 is withdrawn).",
       "scope": "Rebuilt help pages, held.",
       "owner": "Team 6 Free tools",
       "status": "pending-ben",
       "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-354",
+      "wording": "Scammer there or someone coming for cash, cards or valuables? Get away if you can and call 999 now. Don't risk injury to protect valuables. In Scotland, call 999 if the scam is happening now.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Added 29 Dec 2026 after Astra, roll-81/Q03 J01-1: someone who follows a link straight to step 1, 2 or 5 missed this warning at the top of the page. Astra's words.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-355",
+      "wording": "Could a non-emergency call or report alert someone you fear? Get help privately first.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Added 29 Dec 2026 after Astra, roll-81/Q03 J01-4: someone who follows a link straight to step 5 missed this warning. Astra's words.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-356",
+      "wording": "Paid by card on a website? Call your card provider in the same way.",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "The old /first-hour page's own line, already there before any claim held it. Nobody needs to approve it: the rebuilt page replaces it with CLM-423-353, and the old page is deleted at the same time. Added 29 Dec 2026 so the register names every line on the page.",
+      "scope": "Old first hour page only, until the rebuilt one takes its place.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The old /first-hour page is deleted."
     },
     {
       "id": "CLM-429-295",

@@ -14,12 +14,20 @@ import styles from "../../components/free-tools/FreeTools.module.css";
 
 const PAGE = "/first-hour";
 const TEL = `${styles.number} ${styles.tel}`;
-/** A link to a card on /emergency, and the warning about this device, mean nothing on paper. */
-const SCREEN_ONLY: readonly Block[] = [HELP.NO_VOICE, HELP.LOW, HELP.CHECKED, F.ANOTHER_ADULT];
+/** A link to a card on /emergency, and the warning about this device, mean nothing on paper. The 999 warning is already printed at the top. */
+const SCREEN_ONLY: readonly Block[] = [HELP.NO_VOICE, HELP.LOW, HELP.CHECKED, F.ANOTHER_ADULT, F.BANK_LINK];
 const screen = (b: Block) => (SCREEN_ONLY.includes(b) ? styles.screenOnly : undefined);
 const P = ({ b, first }: { b: Block; first?: boolean }) => <HelpBlock block={b} page={PAGE} tel={TEL} className={first ? styles.doFirst : screen(b)} />;
 const Li = ({ b }: { b: Block }) => <HelpBlock block={b} page={PAGE} tel={TEL} as="li" className={screen(b)} />;
 const List = ({ of }: { of: readonly Block[] }) => <ul>{of.map((b, i) => <Li key={i} b={b} />)}</ul>;
+
+/** Many links lead straight to a step, past the 999 warning at the top of the page, so steps 1, 2 and 5 start with it. */
+const Direct = () => (
+  <>
+    <HelpBlock block={{ strong: F.DIRECT }} page={PAGE} tel={TEL} className={styles.screenOnly} />
+    <P b={HELP.NO_VOICE} />
+  </>
+);
 
 const STEPS = [
   { id: "stop", title: F.STOP_TITLE },
@@ -93,6 +101,7 @@ export function FirstHourHelp() {
 
         <div className={`narrow ${styles.stack}`}>
           <Step n={1} id="stop" title={STEPS[0].title}>
+            <Direct />
             <P first b={HELP.PRIVATE} />
             <P first b={HELP.HANG_UP} />
             <P first b={HELP.SCREEN} />
@@ -100,6 +109,8 @@ export function FirstHourHelp() {
           </Step>
 
           <Step n={2} id="bank" title={STEPS[1].title}>
+            <Direct />
+            <P b={F.BANK_LINK} />
             <P first b={HELP.PRIVATE} />
             <P first b={HELP.LANDLINE} />
             <P first b={F.CALL} />
@@ -120,6 +131,8 @@ export function FirstHourHelp() {
           </Step>
 
           <Step n={5} id="report" title={STEPS[4].title}>
+            <Direct />
+            <P first b={F.REPORT_FEAR} />
             <List of={REPORT_LIST} />
             <List of={[HELP.TEXT_7726, F.EMAIL, F.UNSURE]} />
           </Step>

@@ -695,7 +695,7 @@ textarea.input {
   .firstHour .panelBody li,
   .firstHour .legend {
     max-width: none;
-    margin: 1.5pt 0 0;
+    margin: 1pt 0 0;
     font-size: inherit;
     line-height: inherit;
   }

@@ -111,7 +111,7 @@
   /* The rebuilt help is longer. Two columns waste less of each line, so it still fits on four sheets at the same size. */
   @page emergency-help {
     size: A4;
-    margin: 10mm 12mm;
+    margin: 8mm 11mm;
   }
 
   .printed {

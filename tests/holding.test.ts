@@ -9,7 +9,7 @@ import { cookiesOf } from "./helpers/sign-in-cookies";
 const HERE = cookiesOf("adult");
 
 // These tests are about the setting and the release. tests/opening-holds.test.ts covers corrections that still wait.
-vi.mock("../lib/opening-holds", async original => ({ ...(await original<object>()), correctionsHeld: () => [], codeWordWaits: () => false }));
+vi.mock("../lib/opening-holds", async original => ({ ...(await original<object>()), correctionsHeld: () => [], codeWordWaits: () => false, helpWaits: () => false }));
 
 const visit = (path: string, headers: Record<string, string> = {}, method = "GET", origin = "https://keepwise.uk") =>
   middleware(new NextRequest(origin + path, { method, headers: { host: new URL(origin).host, ...headers } }));
