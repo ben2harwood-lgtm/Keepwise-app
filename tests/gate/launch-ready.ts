@@ -12,6 +12,7 @@ import { SUBSCRIPTION_BILLING_READY } from "../../lib/account-release.mjs";
 import { ACTIVITY_KEYS } from "../../lib/academy/progress";
 import { screenApproved } from "../../lib/changes/published";
 import { KEEP_ANSWERS } from "../../lib/first-phone/keep-switch";
+import { deletionEmailApproved } from "../../lib/billing/deletion-email";
 import { dashboardApprovals } from "../../lib/household/approval.mjs";
 import { PLAN_REMINDERS } from "../../lib/household/reminders-switch";
 import { COURSE_SESSIONS } from "../../lib/course/sessions";
@@ -56,6 +57,9 @@ describe("the one full launch", () => {
   it("has the settings that sign-in, deleting an account, emails and buying need", () => expect(missingSettings(), "missing or wrong").toEqual([]));
 
   it("tells people about the cookie every sign-in sets", () => expect(claimSignedOff("CLM-400-114"), "CLM-400-114 is not approved").toBe(true));
+
+  // No email goes until its own words and the words on the screen are both approved (lib/billing/deletion-email.ts; roll-115, membership).
+  it("tells people when a deletion our timer carried out is done", () => expect(deletionEmailApproved(), "CLM-400-353 or CLM-400-368 is not approved").toBe(true));
 
   it("warns what clearing site data takes with it", () => expect(claimSignedOff("CLM-400-122"), "CLM-400-122 is not approved").toBe(true));
 

@@ -160,7 +160,7 @@ export const NOTICE_ADDITIONS = {
   /** The place held at our end while Apple waits for approval (kwa_wait in kwa_r113_fixes.sql). The phone's own note is appleWaiting. */
   appleHold: {
     id: "CLM-1227-082",
-    lines: ["If a purchase in our iPhone app is waiting for approval, we also keep the membership you chose, when you started, a random code for that purchase and a time limit of 26 hours with your account, so you don’t pay twice. Our regular clean-up removes this once the time has passed."],
+    lines: ["When you start a purchase in our iPhone app, we also keep the membership you chose, when you started, a random code for that purchase and a time limit of up to 26 hours with your account, so you don’t pay twice. We remove this when the purchase finishes or you cancel it. If neither happens, our regular clean-up removes it once the time has passed."],
   },
 } as const;
 
