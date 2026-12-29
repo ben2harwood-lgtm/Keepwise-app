@@ -35,8 +35,9 @@ export const PLAN_SAFETY = {
   /**
    * Astra R39 J01-1 (W2.11), word for word: the bank line's continuation after the abuse question (CLM-422-360, reworded).
    * It follows the signed 999 line and WATCHED, in place of "you'll know the order: bank, accounts, evidence, report".
+   * Astra final-29-dec F107: shared words A's short form (SETTLED 29 Dec) before the bank, since this recap covers texts too.
    */
-  firstHour: "Otherwise, if money or bank details may be at risk, call your bank now. Secure affected accounts. Report what happened. You don’t need to collect evidence first.",
+  firstHour: "Otherwise, if money or bank details may be at risk, act now. If they rang your landline, use a different phone line. If you can’t, first ring someone else whose voice you know, not the person the caller said they were, or wait at least 10 to 15 minutes. Never wait to call 999. Then call your bank on the number on your card or statement. Secure affected accounts. Report what happened. You don’t need to collect evidence first.",
   /**
    * The shared abuse question, word for word (shared-words.md item 1, 27 Dec; Astra R39 J01-1, W2.7 and W2.11): after any
    * 999 line, before the recovery check and the bank line (CLM-422-401). Emergency wording.

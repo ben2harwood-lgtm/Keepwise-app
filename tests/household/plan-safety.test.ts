@@ -74,7 +74,7 @@ describe("open", () => {
     expect(text).not.toMatch(/first hour matters most|bank, accounts, evidence, report/);
     // Astra R39 J01-1 (W2.11): the 999 line, then the shared abuse question, then the bank line's continuation.
     expect(find(household(), "firsthour").why).toBe(`${SIGNED_999} ${P.watched} ${P.firstHour}`);
-    expect(P.firstHour).toBe("Otherwise, if money or bank details may be at risk, call your bank now. Secure affected accounts. Report what happened. You don’t need to collect evidence first.");
+    expect(P.firstHour).toBe("Otherwise, if money or bank details may be at risk, act now. If they rang your landline, use a different phone line. If you can’t, first ring someone else whose voice you know, not the person the caller said they were, or wait at least 10 to 15 minutes. Never wait to call 999. Then call your bank on the number on your card or statement. Secure affected accounts. Report what happened. You don’t need to collect evidence first.");
   });
 
   it("never removes a recovery method before a new one works (J04-B6)", () => {

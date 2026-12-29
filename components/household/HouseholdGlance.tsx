@@ -224,7 +224,8 @@ export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_
   ].filter(Boolean);
   return <div className={styles.stack} data-household-entry>
     {problemHref && <p className={`kw-glass ${styles.problem}`}>
-      <NextLink href={problemHref}>Carry on where you left off</NextLink> · {shortDay(problem!.on ?? today)}
+      {/* Never prefetched: showing the link must not tell the server an unfinished record exists (Astra roll-96 Q06 J01-2). */}
+      <NextLink href={problemHref} prefetch={false}>Carry on where you left off</NextLink> · {shortDay(problem!.on ?? today)}
     </p>}
     <div className={styles.top}>
       <section className={styles.hero} aria-labelledby="tonight-heading">

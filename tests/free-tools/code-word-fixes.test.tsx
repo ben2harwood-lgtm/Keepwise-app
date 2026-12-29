@@ -116,9 +116,10 @@ describe("family code word: Astra B35 and B36", () => {
     const { CODE_WORD_FIXES: FIX, CODE_WORD_LANDLINE: LANDLINE, BANK } = await import("../../lib/free-tools/code-word-fixes");
     const text = await page(false);
     const step1 = text.indexOf("Choose your word together, out loud");
-    // 999 (a crime happening now and someone coming to collect included), hang up and the line check, the watching
-    // question, the bank, then the callback, and only then 101, Report Fraud and Northern Ireland (Q03 J01-1 to J01-3).
-    const order = [FIX.EMERGENCY.now, FIX.EMERGENCY.collect, `${FIX.ON_A_CALL.now} ${LANDLINE}`, FIX.STILL_101, FIX.NI_NETWORK, FIX.WATCHING, `${FIX.OTHERWISE} ${BANK}`, FIX.PASSWORD_OR_CODE, `${FIX.ALREADY.ask} ${FIX.ALREADY.link}`, FIX.ON_A_CALL.callBack, FIX.REPORT];
+    // 999 (a crime happening now and someone coming to collect included), the watching question, hang up and the line
+    // check, the bank (shared words SETTLED order D, C, A, bank), then the callback, and only then 101, Report Fraud and Northern Ireland (Q03 J01-1 to J01-3).
+    // Astra roll-53 Q02 J01-2 and shared words SETTLED 29 Dec: 101 and its Northern Ireland line come after the callback.
+    const order = [FIX.EMERGENCY.now, FIX.EMERGENCY.collect, FIX.WATCHING, `${FIX.ON_A_CALL.now} ${LANDLINE}`, `${FIX.OTHERWISE} ${BANK}`, FIX.PASSWORD_OR_CODE, `${FIX.ALREADY.ask} ${FIX.ALREADY.link}`, FIX.ON_A_CALL.callBack, FIX.STILL_101, FIX.NI_NETWORK, FIX.REPORT];
     for (const line of order) {
       expect(text.indexOf(line), line).toBeGreaterThan(-1);
       expect(text.indexOf(line), line).toBeLessThan(step1);
@@ -127,11 +128,11 @@ describe("family code word: Astra B35 and B36", () => {
     // Nothing before 999, and no 101 before the line check (Q03 J01-1).
     const box = text.slice(text.indexOf(FIX.NOW_TITLE), step1);
     expect(box.slice(FIX.NOW_TITLE.length).trim().startsWith(FIX.EMERGENCY.now)).toBe(true);
-    // No 101 before the line check (Q03 J01-1): shared words item 2's 101 sentence comes straight after it, with the
-    // network line straight after that (Astra roll-39 Q01 J01-2, Q03 J01-2); the rest of reporting after the callback.
+    // No 101 before the line check (Q03 J01-1). Since Astra roll-53 Q02 J01-2 and shared words SETTLED 29 Dec, shared words
+    // item 2's 101 sentence comes straight after the callback, with the network line straight after that (Q03 J01-2).
     expect(box.indexOf("101")).toBeGreaterThan(box.indexOf(LANDLINE));
     expect(box.indexOf("101")).toBe(box.indexOf(FIX.STILL_101) + FIX.STILL_101.length - 4);
-    expect(box.slice(box.indexOf(LANDLINE) + LANDLINE.length, box.indexOf(FIX.STILL_101)).trim()).toBe("");
+    expect(box.slice(box.indexOf(FIX.ON_A_CALL.callBack) + FIX.ON_A_CALL.callBack.length, box.indexOf(FIX.STILL_101)).trim()).toBe("");
     expect(box.slice(box.indexOf(FIX.STILL_101) + FIX.STILL_101.length, box.indexOf(FIX.NI_NETWORK)).trim()).toBe("");
     expect(box.indexOf("101", box.indexOf(FIX.NI_NETWORK) + FIX.NI_NETWORK.length)).toBeGreaterThan(box.indexOf(FIX.ON_A_CALL.callBack));
     expect(box.indexOf("Report Fraud")).toBeGreaterThan(box.indexOf(LANDLINE));
@@ -176,7 +177,8 @@ describe("family code word: Astra B35 and B36", () => {
     // Astra roll-41 Q01 J01-1 (W1.7), her words, in place of Ben's signed landline line on the corrected page and cards only.
     const { CODE_WORD_LANDLINE, LANDLINE: SIGNED_LANDLINE } = await import("../../lib/free-tools/code-word-fixes");
     // 28 Dec: shared words items 5 and 19, word for word (SAME-FAULT-landline.md), on both versions and the household plan.
-    expect(CODE_WORD_LANDLINE).toBe("Use a different phone line if you can. If you call your bank on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.");
+    // 29 Dec: shared words A (SETTLED), after its first sentence "Hang up.", which each place has just said.
+    expect(CODE_WORD_LANDLINE).toBe("Use a different phone line if you can. If you call your bank, a relative or any non-emergency number on the landline they rang, first ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Or wait at least 10 to 15 minutes after hanging up, because the scammer may still be connected. Never wait to call 999.");
     expect(SIGNED_LANDLINE).toBe(CODE_WORD_LANDLINE);
     const open = `${await page(false)} ${await answers(false)} ${parsePage(await builder(true)).text}`;
     const held = `${await page(true)} ${await answers(true)} ${parsePage(await builder(false)).text}`;

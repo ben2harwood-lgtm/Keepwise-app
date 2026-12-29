@@ -98,7 +98,7 @@ const HEALTH_ANY_CASE = [
   "ADHD", "autism", "autistic", "asperger'?s?", "dyslexia", "dyslexic", "dyspraxia", "dyspraxic", "dyscalculia",
   "EHCP", "EHC plan", "diagnosis", "diagnosed", "diagnoses", "medication", "medicine", "meds", "prescribed",
   "prescription", "epilepsy", "epileptic", "seizures?", "diabetes", "diabetic", "asthma", "asthmatic", "anxiety",
-  "anxious", "depression", "depressed", "eating disorder", "anorexia", "bulimia", "self[- ]harm(?:ing)?", "suicidal",
+  "anxious", "depression", "depressed", "eating disorder", "anorexia", "bulimia", "self[- ]harm(?:ing)?", "suicid(?:e|al)",
   "therapy", "therapist", "counsell?or", "counsell?ing", "CAMHS", "pregnant", "pregnancy", "allerg(?:y|ies|ic)",
   "tourette'?s?", "cerebral palsy", "down'?s syndrome", "disability", "disabled", "mental health", "hospital",
   "paediatrician", "pediatrician", "psychiatrist", "psychologist", "methylphenidate", "ritalin", "concerta",
@@ -144,13 +144,26 @@ export const findFullNames: Detector = (text) => {
 function clean(word: string) { return word.toLowerCase().replace(/['’]s$/, "").replace(/’/g, "'"); }
 function trimPossessive(name: string) { return name.replace(/['’]s$/, ""); }
 
+const CREDENTIAL = "\\b(?:pass(?:word|code)|pin|api[ _-]?key|access[ _-]?token|(?:one[ -]time|login|verification) code|otp)[ \\t]*";
+const QUOTED = `"[^"\\r\\n]{1,120}"|'[^'\\r\\n]{1,120}'`;
+/**
+ * A labelled secret. After a colon, as in a form ("Password: correct horse battery staple"), an unquoted value runs to the
+ * end of its line, comma or semicolon, so a password with spaces goes whole (Astra roll-96 Q07 J01-10). After "=" or "is"
+ * it is the first word, as before, so the rest of a sentence stays.
+ */
+const findCredentials: Detector = (text) => [
+  ...byGroup(new RegExp(`${CREDENTIAL}:[ \\t]*(${QUOTED}|[^\\s<>"'\\[\\],;](?:[^\\r\\n<>"'\\[\\],;]{0,238}[^\\s<>"'\\[\\],;])?)`, "giu"))(text),
+  ...byGroup(new RegExp(`${CREDENTIAL}(?:=|\\bis\\b)[ \\t]*(${QUOTED}|[^\\s<>"'\\[\\],;]{1,240})`, "giu"))(text),
+];
+
 const rules = [
-  { label: "Possible credential or code", find: byGroup(/\b(?:pass(?:word|code)|pin|api[ _-]?key|access[ _-]?token|(?:one[ -]time|login|verification) code|otp)[ \t]*(?::|=|\bis\b)[ \t]*("[^"\r\n]{1,120}"|'[^'\r\n]{1,120}'|[^\s<>"'\[\],;]{1,240})/giu) },
+  { label: "Possible credential or code", find: findCredentials },
   { label: "Email address", find: byGroup(/(?<![\w.+-])([\w.+-]{1,64}@[a-z0-9-]{1,63}(?:\.[a-z0-9-]{1,63})*\.[a-z]{2,24})(?![\w-])/gi) },
   { label: "Possible UK phone number", find: byGroup(/(?<![\w+])((?:\+44[ -]?(?:\(0\)[ -]?)?|0)(?:\d[ -]?){9}\d)(?!\w|[ -]?\d)/g) },
   { label: "Labelled identifying detail", find: byGroup(/\b(?:full name|name|birth[ -]?date|date of birth|dob|birthday|post[ -]?code|account number|reference number)[ \t]*(?::|=)[ \t]*([^\s\[\]<>,;][^\r\n,;\[\]<>]{0,100})/giu) },
   { label: "Labelled address", find: byGroup(/\b(?<!email )(?:(?:home|street|postal|mailing) )?address[ \t]*(?::|=)[ \t]*([^\s\[\]<>;][^\r\n;\[\]<>]{0,150})/giu) },
-  { label: "Link with extra details", find: byGroup(/\b((?:https?:\/\/|www\.)[^\s<>"'?#]+[?#][^\s<>"']{1,400})/giu) },
+  // The whole link, however long: a cut-off query could leave part of a secret behind (Astra roll-96 Q07 J01-10).
+  { label: "Link with extra details", find: byGroup(/\b((?:https?:\/\/|www\.)[^\s<>"'?#]+[?#][^\s<>"']+)/giu) },
   { label: "UK postcode", find: findPostcodes },
   { label: "Street address", find: findStreetAddresses },
   { label: "School name", find: findSchools },
@@ -188,7 +201,7 @@ export const NEXT_STEP: Record<Label, string> = {
   "Possible UK phone number": "Leave it out, or write “my number”.",
   "Labelled identifying detail": "Remove it, or swap it for a general word.",
   "Labelled address": "Write “our area” or “our town” instead.",
-  "Link with extra details": "Leave the link out, or remove everything after the ? or #.",
+  "Link with extra details": "Leave the whole link out, or write “a link” instead.",
   "UK postcode": "Write “our area” or “our town” instead.",
   "Street address": "Write “our street” or “near our home” instead.",
   "School name": "Write “a school in our town” or “their secondary school” instead.",
@@ -231,3 +244,9 @@ export function replaceFinding(text: string, finding: TextSpan, replacement = "[
   if (sliceTextSpan(text, finding) === null) return text;
   return text.slice(0, finding.start) + replacement + text.slice(finding.end);
 }
+
+/**
+ * Words that bring the shared self-harm and suicide line, read from the whole text checked, never only from what another
+ * detector found, so a plain sentence about suicide still gets it (Astra roll-96 Q07 J01-11).
+ */
+export const needsCrisisLine = (text: string): boolean => /self[- ]?harm|suicid/i.test(text);

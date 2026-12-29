@@ -198,7 +198,7 @@ export function SharedRules({ map, onClose, sheet }: { map: HouseholdMap; onClos
     <p className={styles.briefKicker}>{TWO_HOMES_SAFETY.kicker}</p>
     <h2 id="homes-title" ref={top} tabIndex={-1} className={styles.briefTitle}>{TWO_HOMES_SAFETY.heading}</h2>
     <p className={styles.briefLine}>{TWO_HOMES_SAFETY.share}</p>
-    <p className={`${styles.briefLine} ${styles.muted}`}>They are agreements between adults, not a way to check up on a child.</p>
+    <p className={`${styles.briefLine} ${styles.muted}`}>These are rules for adults to discuss, not a way to check up on a child.</p>
 
     <div className={styles.briefPart}>
       <h3 className={styles.h3}>Living in both homes</h3>

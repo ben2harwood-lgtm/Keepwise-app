@@ -51,21 +51,22 @@ export default function CodeWordPage() {
             <h2 id="do-now" className={styles.panelTitle}>{FIX.NOW_TITLE}</h2>
             {fixed ? (
               <div className={styles.panelBody}>
-                {/* 999 first, a crime happening now and someone coming to collect included (Astra Q03 J01-2). Then hang up and
-                    Ben's landline line. Then, before ringing anyone, the bank for money sent or details shared (Q03 J01-3), after the
-                    watching question (shared words item 1). Then the callback. No 101 before the line check (Astra Q03 J01-1):
-                    shared words item 2's 101 sentence comes straight after it (roll-39 Q01 J01-2), and the rest of reporting
-                    after the callback. The network line sits beside each 101 (Q03 J01-2). */}
+                {/* Shared words SETTLED order: D, then C, then A, then the bank. 999 first, a crime happening now and someone
+                    coming to collect included (D; Astra Q03 J01-2). Then the watching question (C, shared words item 1). Then hang
+                    up and the landline line (A). Then, before ringing anyone, the bank for money sent or details shared (Q03 J01-3).
+                    Then the callback. No 101 before the line check (Astra Q03 J01-1): 101 for reporting comes only after the
+                    callback, and the network line (B) sits beside each 101 (Q03 J01-2). */}
                 <p className={styles.doFirst}><strong>{FIX.EMERGENCY.now}</strong> {FIX.EMERGENCY.collect}</p>
-                <p>{FIX.ON_A_CALL.now} {LANDLINE}</p>
-                <p>{FIX.STILL_101}</p>
-                {/* Shared words item 4 beside every 101 (Astra Q03 J01-2). */}
-                <p><Numbers>{FIX.NI_NETWORK}</Numbers></p>
                 <p>{FIX.WATCHING}</p>
+                <p>{FIX.ON_A_CALL.now} {LANDLINE}</p>
                 <p>{FIX.OTHERWISE} {BANK}</p>
                 <p>{FIX.PASSWORD_OR_CODE}</p>
                 <p>{FIX.ALREADY.ask} <Link href="/first-hour">{FIX.ALREADY.link}</Link>.</p>
                 <p>{FIX.ON_A_CALL.callBack}</p>
+                {/* 101 only after the bank and the callback (Astra roll-53 Q02 J01-2; shared words SETTLED order). */}
+                <p>{FIX.STILL_101}</p>
+                {/* Shared words item 4 beside every 101 (Astra Q03 J01-2). */}
+                <p><Numbers>{FIX.NI_NETWORK}</Numbers></p>
                 <p><Numbers>{FIX.REPORT}</Numbers></p>
                 <p><Numbers>{FIX.NI_NETWORK}</Numbers></p>
               </div>
@@ -105,7 +106,7 @@ export default function CodeWordPage() {
                   // The "two-minute delay" and "a real emergency survives a callback" are gone from both versions (Astra R41 J01-7).
                   // Held: the joined build's answer (Astra A3.52), led by Ben's signed 999 line. Its landline words are the shared
                   // words items 5 and 19 (SAME-FAULT-landline.md, 28 Dec): a different phone line, someone else's voice.
-                  { label: "Hang up and ring his saved number, from a different phone line if you can.", right: true, why: `${SIGNED_999} If you can't reach him, check with the backup person on your card before you send anything. Use a different phone line if you can. If you call your bank on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.` },
+                  { label: "Hang up and ring his saved number, from a different phone line if you can.", right: true, why: `${SIGNED_999} ${LANDLINE} If you can't reach him, try another person you trust on a number you already have. If you still can't check, don't send money or share details.` },
                 ]}
               />
             </div>

@@ -31,7 +31,7 @@ export default function ContinuityPackScreen() {
 
   return <div className={styles.pack}>
     <p>Use the cards with the <Link prefetch={false} href="/library/tools/caregiver-sheet">Caregiver and Two-Home Sheet</Link> or try the{" "}
-      <Link prefetch={false} href="/library/practice/caregiver-grandparent">caregiver conversation</Link>. Nothing here is saved: your choices clear when you leave the page.
+      <Link prefetch={false} href="/library/practice/caregiver-grandparent">caregiver conversation</Link>. KeepWise does not save your choices. Your browser may restore them if you go back.
     </p>
     <p>{NOT_AUTHORITY} <a href={GOV_UK.attorney.url} rel="noreferrer">{GOV_UK.attorney.label}</a></p>
     {scenarioIds.length > 1

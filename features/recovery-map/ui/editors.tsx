@@ -121,6 +121,7 @@ export function RecoveryRoutes({ map, change }: EditorProps) {
             <button type="button" aria-label={`Remove from map: route for ${items[entry.target]} via ${via}`}
               onClick={() => {
                 if (edit === key) setEdit(null);
+                setError("");
                 change((current) => ({ ...current, routes: current.routes.filter((other) => routeKey(other) !== key) }));
               }}>Remove from map</button>
           </div>
@@ -227,6 +228,7 @@ export function AccessMap({ map, change, locationSources }: EditorProps & { loca
                 onClick={() => {
                   if (edit === key) setEdit(null);
                   if (preview === key) setPreview(null);
+                  setError("");
                   change((current) => ({ ...current, access: current.access.filter((other) => accessKey(other) !== key) }));
                 }}>Delete map entry</button>
             </div>

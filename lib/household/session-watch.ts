@@ -50,6 +50,9 @@ export function watchSession(account: Opened, check: CheckSession, reload: () =>
   let answered = false;
   // No answer: not before this.
   let retryAt = 0;
+  // The last question went unanswered for want of a connection: ask as soon as the device is back online, so a sign-out
+  // made elsewhere meanwhile closes the page then, not at the next renewal (Astra roll-96 Q05 J01-3).
+  let lost = false;
   // Hidden for want of an answer, and how often it has asked again by itself.
   let hidden = false;
   let tries = 0;
@@ -140,6 +143,7 @@ export function watchSession(account: Opened, check: CheckSession, reload: () =>
     const { now, stale = false, offline } = await question();
     if (stopped) return false;
     const over = Date.now() >= expires;
+    lost = now === undefined && !stale;
     try {
       if (now === undefined) {
         // Not again at once: the app would ask without pause until the end (roll-44 Q03 J01-10).
@@ -220,8 +224,12 @@ export function watchSession(account: Opened, check: CheckSession, reload: () =>
     wait();
   }
   const seen = () => { if (document.visibilityState === "visible") void ask(); };
+  const online = () => {
+    if (lost && !busy && !stopped && !unchecked && !hidden) { lost = false; void run(() => fresh(false)); return; }
+    look();
+  };
   page.ask?.(ask);
-  window.addEventListener("online", look);
+  window.addEventListener("online", online);
   document.addEventListener("visibilitychange", seen);
   wait(unchecked && navigator.onLine ? RETRY_MS : RECHECK_MS);
   return () => {
@@ -229,7 +237,7 @@ export function watchSession(account: Opened, check: CheckSession, reload: () =>
     clearTimeout(timer);
     // The next page in this tab must not stay hidden.
     cover(false);
-    window.removeEventListener("online", look);
+    window.removeEventListener("online", online);
     document.removeEventListener("visibilitychange", seen);
   };
 }

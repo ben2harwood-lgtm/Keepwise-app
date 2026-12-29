@@ -20,6 +20,7 @@ export function RecoveryMapScreen({ schema, locationSources }: { schema: MemberS
   const [sample, setSample] = useState<RecoveryMap | null>(null);
   const [confirmClear, setConfirmClear] = useState(false);
   const [notice, setNotice] = useState("");
+  const [cleared, setCleared] = useState(0);
   const saved = state.version === 2 ? state.slices["recovery-map"] : undefined;
   const map = sample ?? readSlice(saved) ?? emptyMap;
 
@@ -53,7 +54,8 @@ export function RecoveryMapScreen({ schema, locationSources }: { schema: MemberS
       delete slices["recovery-map"];
       return { ...current, slices };
     }, false);
-    void afterSave(saving, (ok) => setNotice(ok ? "Your map was removed from this browser." : ""));
+    // A new key for the editors once removed, so no typed route or access detail stays in their fields (Astra roll-84 Q03 J01-1).
+    void afterSave(saving, (ok) => { setNotice(ok ? "Your map was removed from this browser." : ""); if (ok) setCleared((n) => n + 1); });
   };
 
   return <div className={styles.screen}>
@@ -62,7 +64,7 @@ export function RecoveryMapScreen({ schema, locationSources }: { schema: MemberS
       {sample ? "Return to my map" : "Try a fictional map"}
     </button>
     <p role="status">{sample ? "Fictional example. Edits here are temporary." : notice || message}</p>
-    {ready && <div className={styles.sections} key={sample ? "example" : "own"}>
+    {ready && <div className={styles.sections} key={sample ? "example" : `own-${cleared}`}>
       <RecoveryRoutes map={map} change={change} />
       <LossResults map={map} />
       <AccessMap map={map} change={change} locationSources={locationSources} />

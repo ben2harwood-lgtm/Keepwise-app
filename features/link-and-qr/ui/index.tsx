@@ -1,7 +1,6 @@
 "use client";
 
-import React, { useRef, useState, type ChangeEvent, type FormEvent } from "react";
-import { MAX_ADDRESS_LENGTH } from "../logic/address";
+import React, { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { readLink, type LinkResult } from "../logic/sender";
 import { decodeQrFile } from "../logic/qr-image";
 import { memberButton } from "../../../lib/member/ui";
@@ -9,6 +8,7 @@ import { describeQrPayload, type QrPayload } from "../logic/qr-payload";
 import styles from "./preview.module.css";
 import { ImageWarning } from "../../../lib/member/image-warning";
 import { reportAddress, type Report } from "./report";
+import { forgetOnLeave } from "../../library-search/ui/forget";
 
 const imageStatus = {
   reading: "Reading image…",
@@ -83,6 +83,11 @@ export default function LinkAndQrScreen() {
     changeExpected("");
     setAddress("");
   }
+  // Leaving the page, or coming back to it from the back-forward cache, clears what was entered and stops a QR read on its
+  // way, as the prompt checker does (Astra roll-96 Q07 J01-8).
+  const latestClear = useRef(clear);
+  latestClear.current = clear;
+  useEffect(() => forgetOnLeave(window, () => latestClear.current()), []);
 
   return (
     <div className={styles.preview}>
@@ -92,12 +97,14 @@ export default function LinkAndQrScreen() {
         <form className={styles.fields} onSubmit={compare}>
           <label>
             Web address
-            <textarea rows={2} maxLength={MAX_ADDRESS_LENGTH} value={address} autoComplete="off" autoCapitalize="none" spellCheck={false}
+            {/* No maxLength: a browser cuts a long paste silently, and the part cut off can hold the real destination. The
+                whole paste is checked, and one over the limit is refused (Astra roll-96 Q07 J01-5). */}
+            <textarea rows={2} value={address} autoComplete="off" autoCapitalize="none" spellCheck={false}
               onChange={(event) => { setAddress(event.currentTarget.value); setAddressResult(null); }} />
           </label>
           <label>
             Who should this be from? (optional)
-            <input maxLength={253} value={expected} autoComplete="off" spellCheck={false}
+            <input value={expected} autoComplete="off" spellCheck={false}
               placeholder="Royal Mail" onChange={(event) => changeExpected(event.currentTarget.value)} />
           </label>
           <button type="submit" className="button button-primary" style={memberButton}>Compare address</button>

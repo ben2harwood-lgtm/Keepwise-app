@@ -63,15 +63,19 @@ describe("return state words", () => {
     expect(swapped).toContain("You changed this phone on 12 December 2026. Check it again on the new one.");
   });
 
-  it("names the owner relative to the viewer and never guesses who marked an unowned shared action", () => {
+  it("never names the assigned adult as the one who marked it done (Astra roll-96 Q06 J01-4)", () => {
     const unowned = markDone(family, "codeword", 1, day);
     expect(plan(unowned)).toContain("Marked complete by you");
     expect(plan(unowned, "p2", true)).toContain("Marked complete on the shared plan");
     expect(plan(unowned, "p2", true)).not.toContain("Marked complete by you");
+    // Assigned to the partner: in this browser alone, only its own adult can have pressed it; on a shared plan, anyone.
     const owned = setOwner(unowned, "codeword", "p2", day);
-    expect(plan(owned)).toContain("Marked complete by Partner");
-    expect(plan(owned, "p2", true)).toContain("Marked complete by you");
-    expect(plan(owned, "p4", true)).toContain("Marked complete by Partner");
+    expect(plan(owned)).toContain("Marked complete by you");
+    expect(plan(owned)).not.toContain("Marked complete by Partner");
+    for (const viewer of ["p2", "p4"] as const) {
+      expect(plan(owned, viewer, true)).toContain("Marked complete on the shared plan");
+      expect(plan(owned, viewer, true)).not.toMatch(/Marked complete by/);
+    }
   });
 
   it("keeps the summary, unknowns and all states in the page even before a group is expanded", () => {

@@ -46,7 +46,7 @@ export const AGE_UP: Record<Threshold, AgeUpCard> = {
     lines: [
       "Many mainstream social apps set 13 as their minimum age today. Draft UK rules would raise it to 16 for many social media services from May 2027, if Parliament approves them. Check each app’s own current age rules first.",
       "Move from setting the rules to agreeing them together, and keep being the calm person they come to.",
-      "Check that each app they join has their real date of birth. Many apps use it to decide which teen settings apply.",
+      "Where an app requires a date of birth, use their real one; if it only needs an age range, share that instead. Many apps use it to decide which teen settings apply.",
     ],
   },
   16: {

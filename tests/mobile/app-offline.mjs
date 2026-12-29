@@ -44,7 +44,7 @@ try {
   assert.equal(new URL(page.url()).pathname, household, "signed-in member (or LIBRARY_PREVIEW) required");
   assert.equal(await page.evaluate(() => document.documentElement.dataset.app), "1");
   const preview = await page.locator('[aria-label="Preview site"]').count() > 0;
-  const chip = page.getByText("Saved on this phone", { exact: true });
+  const chip = page.getByText("Plans made here are saved on this phone", { exact: true });
   assert.equal(await chip.isVisible(), preview, "the pending chip shows on the preview only");
 
   // Save a marker in the app's own storage, the way the plan is kept, to prove it survives the offline reload.
@@ -108,7 +108,7 @@ try {
     }, answer);
     await page.goto(server + household, { waitUntil: "load" });
     await page.getByText("Saved choices are unavailable").waitFor({ timeout: 15_000 });
-    assert.doesNotMatch(await page.locator("body").innerText(), /Saved on this phone/);
+    assert.doesNotMatch(await page.locator("body").innerText(), /Plans made here are saved on this phone/);
   }
   await page.close();
   const fresh = await context.newPage();

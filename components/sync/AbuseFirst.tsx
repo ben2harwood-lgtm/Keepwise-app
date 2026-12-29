@@ -1,5 +1,6 @@
 import React from "react";
 import styles from "./sharing.module.css";
+import { QUICK_EXIT_LINE } from "../../lib/safety/line-fixes";
 
 /**
  * The shared abuse question (rolling/shared-words.md item 1, word for word, with its numbers), shown before an adult asks to
@@ -19,6 +20,8 @@ export const ABUSE_NUMBERS = [
 export function AbuseFirst({ id }: { id: string }) {
   return <div className={styles.abuseFirst} role="note" aria-labelledby={id}>
     <p id={id}><strong>{WATCHED}</strong></p>
+    {/* Before the numbers, which open a call: a call can be seen later (Astra roll-93 Q03 J01-7). Shown once signed. */}
+    {!QUICK_EXIT_LINE.held && <p>{QUICK_EXIT_LINE.CALL_LOG}</p>}
     <ul className={styles.points}>
       {ABUSE_NUMBERS.map((line) => {
         const [before, number, after] = line.split(/(0[89]\d\d(?: \d+)+)/);

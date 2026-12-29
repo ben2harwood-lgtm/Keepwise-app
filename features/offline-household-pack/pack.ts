@@ -53,7 +53,7 @@ export function buildPack(items: readonly unknown[], selectedIds: readonly strin
   const document = [
     "Household offline pack",
     `Created ${day} · United Kingdom`,
-    "This copy keeps the wording it had on the date shown and won't change. When you're online again, open each corrections link to see whether anything has changed since.",
+    "This copy keeps the wording it had on the date shown and won't change. If someone may check your browser or accounts, use a device they can't check to open the corrections links when you're online again.",
     ...selected.map((item) => [
       `${item.title} · version ${item.version}`,
       `Source read ${item.consultedOn}. Checked against it ${item.reviewedOn}. Next check due ${item.reviewBy}.`,

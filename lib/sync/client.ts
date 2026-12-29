@@ -700,9 +700,14 @@ export async function approveDevice(target: Member): Promise<string> {
 /**
  * `seenRev` is the recovery code's revision the adult was shown (SyncStatus recoveryRev): if another adult or browser
  * has made or ended a code since, nothing is replaced ("recovery_changed"), so two adults are never both told their
- * code works (Astra roll-93 Q01 J01-2). A key change made here first ends the code, so the revision read after it is used.
+ * code works (Astra roll-93 Q01 J01-2). A key change made here first ends the code, and the code is then made only over
+ * the revision that key change left, never over whatever is read next (Astra roll-100 Q01 J01-2, Q02 J01-6, Q03 J01-6).
  */
 export async function makeRecoveryCode(seenRev?: number): Promise<string> {
+  return (await makeRecoveryCodeAt(seenRev)).code;
+}
+/** The same, with the revision the new code has, so a screen can stop showing it once that revision has gone (Astra roll-100 Q01 J01-8). */
+export async function makeRecoveryCodeAt(seenRev?: number): Promise<{ code: string; rev: number }> {
   const gen = started();
   let expected = seenRev;
   for (let attempt = 0; attempt < 4; attempt += 1) {
@@ -715,7 +720,13 @@ export async function makeRecoveryCode(seenRev?: number): Promise<string> {
     await sawVersion(me, state);
     const rogue = rogueDevices(state, now.roster);
     if (state.rotate || rogue.length) {
-      if (await rotate(me, state, key, now.household, now.roster, rogue, [], ready, undefined, now.gone)) expected = undefined;
+      // The code the adult was shown has already changed: nothing is changed here, and the screen looks again.
+      if (expected !== undefined && expected !== (state.recoveryRev ?? 0)) throw new SyncProblem("recovery_changed");
+      // A key change deletes any code, which raises the revision once. The code is then made only over that revision,
+      // so one another adult makes before this browser reads again is never replaced unseen (Astra roll-100 Q01 J01-2).
+      if (await rotate(me, state, key, now.household, now.roster, rogue, [], ready, undefined, now.gone)) {
+        expected = (state.recoveryRev ?? 0) + (state.hasRecovery ? 1 : 0);
+      }
       continue;
     }
     const recoveryRev = expected ?? state.recoveryRev ?? 0;
@@ -731,12 +742,12 @@ export async function makeRecoveryCode(seenRev?: number): Promise<string> {
       if (!opens || await recoveryCheck(await recoveryProof(code, recovery, me.household, state.epoch)) !== check) throw new SyncProblem("recovery_unchecked");
       // Stopped or cleared while the code was being made: nothing is sent (Astra roll-93 Q02 J01-7).
       await ready();
-      const result = await api<{ ok: boolean; reason?: string }>({ action: "set-recovery", device: me.device, epoch: state.epoch, recoveryRev, recovery, recoveryCheck: check });
+      const result = await api<{ ok: boolean; reason?: string; recoveryRev?: number }>({ action: "set-recovery", device: me.device, epoch: state.epoch, recoveryRev, recovery, recoveryCheck: check });
       if (!result.ok && result.reason === "recovery_changed") throw new SyncProblem("recovery_changed");
       if (!result.ok) continue;
       // And checked again before the code is shown.
       await ready();
-      return code;
+      return { code, rev: typeof result.recoveryRev === "number" ? result.recoveryRev : recoveryRev + 1 };
     } finally { forget(raw); }
   }
   throw new SyncProblem("busy");
@@ -829,6 +840,11 @@ export type SyncStatus =
   | { kind: "synced"; household: string; members: Member[]; hasRecovery: boolean; recoveryMadeOn?: string | null; recoveryMine?: boolean; recoveryRev?: number; notices: Notice[]; viewer: PersonId | null; viewerChosen: boolean;
       map: SyncedHousehold["map"]; device: string; checkedAt: string;
       /**
+       * True when a change saved in this browser while the sync ran was kept here but not sent: the server took the
+       * earlier plan, so the two are not the same yet (Astra roll-100 Q02 J01-7). The next sync sends it.
+       */
+      unsent?: boolean;
+      /**
        * False when only looked at (peekNow) and this browser hasn't brought the household's plan in yet (a joiner just
        * confirmed): a person can't be chosen until it has (setViewer: not_ready). Missing means true.
        */
@@ -838,7 +854,7 @@ export type SyncStatus =
  * Look only: what the server and the shared record say now, with nothing written to the server or to this
  * browser's plan. The sharing page opens with this, so opening it never sends a private edit.
  */
-export async function peekNow(): Promise<SyncStatus> {
+export async function peekNow(tries = 3): Promise<SyncStatus> {
   const gen = started();
   const stored = await loadDevice();
   if (!stored) return { kind: "off" };
@@ -861,6 +877,13 @@ export async function peekNow(): Promise<SyncStatus> {
   onRoster(me, remote.roster);
   await sawVersion(me, state);
   await check();
+  // Another tab read a newer record while this one was opening: this older one is never shown, so look again
+  // (Astra roll-100 Q02 J01-4).
+  const latest = await loadDevice();
+  if (latest && (latest.epoch > state.epoch || (latest.epoch === state.epoch && latest.version > state.version))) {
+    if (tries > 1) return peekNow(tries - 1);
+    throw new SyncProblem("busy");
+  }
   return { kind: "synced", household: me.household, members: state.devices, hasRecovery: state.hasRecovery,
     recoveryMadeOn: state.recoveryMadeOn ?? null, recoveryMine: state.recoveryMine === true, recoveryRev: state.recoveryRev, notices: [], ...viewerStatus(me, remote.household.map),
     map: remote.household.map, device: me.device, checkedAt: new Date().toISOString(), planHere: me.base !== null };
@@ -1129,8 +1152,10 @@ async function syncOnce(schema: MemberSchema): Promise<SyncStatus> {
       if (!await remember()) continue;
       if (!await rotate(me, state, key, value, remote.roster, rogue, [], stillSharing, { from: local, to: value, replace, id }, gone)) continue;
       await finish(me.device);
+      const after = readLocal(schema);
       return { kind: "synced", household: me.household, members: state.devices.filter(({ id }) => !rogue.includes(id)),
-        hasRecovery: false, notices: told(notices), ...viewerStatus(me, value.map), map: value.map, device: me.device, checkedAt: new Date().toISOString() };
+        hasRecovery: false, notices: told(notices), ...viewerStatus(me, value.map), map: value.map, device: me.device, checkedAt: new Date().toISOString(),
+        unsent: after !== null && plain(after) !== plain(value) };
     }
     let version = state.version;
     if (remote.upgraded || plain(value) !== plain(remote.household) || gone.join() !== remote.gone.join()) {
@@ -1144,9 +1169,12 @@ async function syncOnce(schema: MemberSchema): Promise<SyncStatus> {
       version = put.version!;
     }
     if (!await accept({ version, epoch: me.epoch })) continue;
+    // A save made here while this pass ran is merged into this browser's plan, not into what the server took.
+    const after = readLocal(schema);
+    const unsent = after !== null && plain(after) !== plain(value);
     return { kind: "synced", household: me.household, members: state.devices, hasRecovery: state.hasRecovery,
       recoveryMadeOn: state.recoveryMadeOn ?? null, recoveryMine: state.recoveryMine === true, recoveryRev: state.recoveryRev, notices: told(notices), ...viewerStatus(me, value.map),
-      map: value.map, device: me.device, checkedAt: new Date().toISOString() };
+      map: value.map, device: me.device, checkedAt: new Date().toISOString(), unsent };
   }
   throw new SyncProblem("busy");
 }

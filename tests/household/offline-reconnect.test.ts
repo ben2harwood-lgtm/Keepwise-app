@@ -146,3 +146,20 @@ it("writes nothing for a page whose browser has changed adult", async () => {
   expect(record()).toBeNull();
   expect(() => checkMember()).toThrow();
 });
+
+it("asks again as soon as the phone reconnects after an unanswered check, so a sign-out made meanwhile closes the page (Astra roll-96 Q05 J01-3)", async () => {
+  answer = async () => adult();
+  phone.onLine = true;
+  const account = await openBrowser(check, choose);
+  if (!account || account === "expired") throw new Error("not opened");
+  stop = watchSession(account, check, reload);
+  // Offline, the adult comes back to the page: no answer, and the page stays.
+  phone.onLine = false;
+  document.dispatchEvent(new Event("visibilitychange"));
+  await vi.advanceTimersByTimeAsync(0);
+  expect(reload).not.toHaveBeenCalled();
+  // Signed out everywhere from another device meanwhile; the phone reconnects well before this sign-in's hour is up.
+  answer = async () => null;
+  await reconnect();
+  expect(reload).toHaveBeenCalled();
+});

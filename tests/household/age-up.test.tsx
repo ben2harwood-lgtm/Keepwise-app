@@ -72,12 +72,12 @@ describe("age-up cards on the Today dashboard and household page", () => {
     const map = family("13-14");
     // Ben's approved design (20 Dec) shows the card on Today. Showing it only while the yearly age check is due waits
     // for him behind its own closed switch (lib/household/design-changes.ts).
-    expect(text(renderToStaticMarkup(<Glance map={map} viewer={null} today={day} />))).toContain("What changes at the next age band");
+    expect(text(renderToStaticMarkup(<Glance map={map} viewer={null} today={day} />))).toContain("What changes as they grow older");
     expect(text(renderToStaticMarkup(<Glance map={map} viewer={null} today={day} design={{ ...DESIGN_CHANGES, ageUpDueOnly: true }} />)))
-      .not.toContain("What changes at the next age band");
+      .not.toContain("What changes as they grow older");
     const page = renderToStaticMarkup(<AgeUpCards map={map} today={day} label={label(map)} onPage />);
     const words = text(page);
-    expect(words).toContain("What changes at the next age band");
+    expect(words).toContain("What changes as they grow older");
     expect(words).toContain("Your child · Age 13 to 14");
     expect(words).toContain(AGE_UP[16].title);
     for (const href of [AGE_UP_GUIDE, "/library/age/15-16", INDEPENDENCE_TOOL]) expect(page).toContain(`href="${href}"`);
@@ -108,9 +108,9 @@ describe("age-up cards on the Today dashboard and household page", () => {
     vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times");
     const map = family();
     expect(renderToStaticMarkup(<AgeUpCards map={map} today={day} label={label(map)} />)).toBe("");
-    expect(text(renderToStaticMarkup(<Glance map={map} viewer={null} today={day} />))).not.toContain("next age band");
+    expect(text(renderToStaticMarkup(<Glance map={map} viewer={null} today={day} />))).not.toContain("as they grow older");
     expect(text(renderToStaticMarkup(<MapHome map={map} today={day} justMade={false} save={() => true} clear={() => {}} />)))
-      .not.toContain("next age band");
+      .not.toContain("as they grow older");
   });
 
   it("hides the card for a child under 11", () => {
@@ -121,7 +121,7 @@ describe("age-up cards on the Today dashboard and household page", () => {
   it("sits on the household page, and the yearly check still offers to confirm the band", () => {
     const map = family();
     const page = text(renderToStaticMarkup(<MapHome map={map} today={yearOn} justMade={false} save={() => true} clear={() => {}} />));
-    expect(page).toContain("What changes at the next age band");
+    expect(page).toContain("What changes as they grow older");
     expect(page).toContain("Is Your child still age 11 to 12?");
     expect(page).toContain("Yes, still right");
   });
@@ -154,7 +154,7 @@ describe("rules review after the age band is confirmed", () => {
     const page = review(map);
     expect(page).toContain("School nights: No time agreed yet");
     expect(page).toContain("None on the map yet");
-    expect(page).toContain("Nothing is open for them in the plan right now. See what changes at the next age band");
+    expect(page).toContain("Nothing is open for them in the plan right now. See what changes as they grow older");
   });
 
   it("shows nothing unapproved, and never for an adult", () => {

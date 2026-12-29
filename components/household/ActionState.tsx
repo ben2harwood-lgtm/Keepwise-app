@@ -12,11 +12,12 @@ type Props = { map: HouseholdMap; action: PlannedAction; today: string };
 
 /** Shared by the weekly cards, check-in, whole plan and printout. */
 export function ActionState({ map, action, today }: Props) {
-  const { me, label } = useViewer(map);
+  const { label } = useViewer(map);
   const { shared, pausedHere, unknownHere, clearedHere, corrections } = usePageFlags();
-  const owner = map.people.find(p => p.id === action.owner);
   const local = !shared && !pausedHere && !unknownHere && !clearedHere;
-  const by = owner ? (me(owner) ? "you" : label(owner)) : local ? "you" : null;
+  // Who pressed Mark done isn't recorded, and anyone can press it, whoever the step is assigned to. Only a plan that has
+  // only ever been in this browser can say "you"; a shared one never names an adult (Astra roll-96 Q06 J01-4).
+  const by = local ? "you" : null;
   const again = action.status === "recheck" || action.status === "updated";
   const c = action.correction;
   const since = c && action.doneOn && action.doneOn < c.fixedOn;

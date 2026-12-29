@@ -3,7 +3,7 @@
  *
  * A programme is worked out from the household map each time and never stored. Only which programme was started,
  * for whom, the fixed choice it was started with (a device, an AI tool or a console from the map's catalogue), and
- * the days steps were marked done are stored (lib/programmes/state.ts). Copy rules: calm and specific, no "safe",
+ * the days steps were marked done are stored (lib/programmes/state.ts). Copy rules: calm and specific, no "safe" (except shared emergency words copied as the emergency thread settled them),
  * "protected" or "guarantee", no claims that an app or tool suits an age, and no names.
  */
 import { AI_TOOLS, CONSOLES, DEVICES, isMobile, type AiToolId, type DeviceId } from "../household/catalogue";
@@ -679,7 +679,7 @@ function travel(): ProgrammeStep[] {
     steps: [
       "It’s optional. Check who can already see each location, including family groups.",
       "Share only if everyone freely agrees. Set it to stop when the trip ends, or turn it off that day.",
-      "If changing it could put someone at risk, get advice first. They may notice the change.",
+      "Could a call or change alert someone you fear? Stop here. Get help privately before non-emergency calls, blocking or changes. They may notice the change. England, for women: 0808 2000 247. England, for anyone, including men: Victim Support, 0808 168 9111. Scotland, for anyone: 0800 027 1234. Wales, for anyone: 0808 80 10 800. Northern Ireland, for anyone aged 18 or over: 0808 802 1414. If you’re under 19: Childline, 0800 1111.",
       "Use a mobile data connection you trust for banking or payments.",
     ],
   }, {
@@ -687,7 +687,8 @@ function travel(): ProgrammeStep[] {
     title: "When you get home: tidy up",
     why: "Trip settings left on, and card payments nobody checks, are easy to forget.",
     steps: [
-      "On the day you get home, turn off any trip-only location sharing. Don’t wait for this date.",
+      "Could a call or change alert someone you fear? Stop here. Get help privately before non-emergency calls, blocking or changes. England, for women: 0808 2000 247. England, for anyone, including men: Victim Support, 0808 168 9111. Scotland, for anyone: 0800 027 1234. Wales, for anyone: 0808 80 10 800. Northern Ireland, for anyone aged 18 or over: 0808 802 1414. If you’re under 19: Childline, 0800 1111.",
+      "Otherwise, if safe, on the day you get home, turn off any trip-only location sharing. Don’t wait for this date.",
       "Check bank statements for anything you don’t recognise.",
       "Before removing a travel app, check you don’t need its tickets or sign-in codes. Cancel any subscription separately.",
     ],

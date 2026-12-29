@@ -6,7 +6,7 @@ import { ADULT_FILTER_TEST_ENABLED, NETWORKS, TEST_SITES, type Category, type Ex
 export const CHECK_NAME = "the browser set-up check";
 
 export const headlines: Record<Headline, string> = {
-  "block-observed": "Block observed in this browser on this network",
+  "block-observed": "Possible block in this browser on this network",
   "expected-block-absent": "Expected block absent",
   "no-block-observed": ADULT_FILTER_TEST_ENABLED ? "No block observed for Cloudflare’s test sites" : "No block observed for Cloudflare’s test site",
   "could-not-verify": "Couldn’t verify",
@@ -21,7 +21,7 @@ export const reasons: Record<Exclude<SiteReason, "reached" | "reached-once" | "f
   offline: "This browser said it was offline, so a failed load tells us nothing.",
   "control-failed": "A small image from KeepWise didn’t load either, so the connection may be the problem.",
   "other-site-control-failed": "A neutral image from Wikimedia Commons didn’t load either, so something in this browser or on this network (such as an extension, an ad-blocker or a work or school network) may be stopping images from other sites.",
-  "slow-failure": "The load failed slowly. A filter’s block usually fails at once, so this could be an ordinary network problem.",
+  "slow-failure": "The load failed slowly, so this could be an ordinary network problem.",
   "timed-out": "The load didn’t finish in time, which could be an ordinary network problem.",
   "reference-down": "KeepWise’s server couldn’t reach the test site either, so it may be down for everyone.",
   "reference-unknown": "KeepWise’s server couldn’t confirm the test site was up, so an outage can’t be ruled out.",
@@ -31,11 +31,11 @@ export const reasons: Record<Exclude<SiteReason, "reached" | "reached-once" | "f
 export function siteObservation(category: Category, decision: CheckDecision): string | null {
   const site = decision.sites[category];
   if (site.reason === "reached-once") {
-    return `${siteNames[category]}: loaded on one try and failed on the other. This browser can reach it, which often means a second DNS address that doesn’t filter.`;
+    return `${siteNames[category]}: loaded on one try and failed on the other, so the results don’t agree. One possible cause is a second DNS address that doesn’t filter, so check every DNS address that is set.`;
   }
   if (site.outcome === "reached") return `${siteNames[category]}: loaded. Nothing blocked it in this browser on this network.`;
   if (site.outcome === "blocked") {
-    return `${siteNames[category]}: block observed. The image failed at once in this browser, while KeepWise’s image and an image from another site loaded, and KeepWise’s server could reach the test site.`;
+    return `${siteNames[category]}: possible block. The image failed at once in this browser, while KeepWise’s image and an image from another site loaded, and KeepWise’s server could reach the test site.`;
   }
   return null;
 }
@@ -61,17 +61,17 @@ export function nextSteps(decision: CheckDecision): string[] {
   switch (decision.headline) {
     case "block-observed":
       return [
-        `Blocked in this browser on this network: ${listed(blocked)}.`,
-        ...reached.map((name) => `${name} loaded, so it isn’t blocked here${decision.expectation === "cloudflare-security" && name === siteNames.adult ? " (a malware-only filter isn’t meant to block it)" : ""}.`),
+        `Possible block in this browser on this network: ${listed(blocked)}.`,
+        ...reached.map((name) => `${name} loaded at least once here${decision.expectation === "cloudflare-security" && name === siteNames.adult ? " (a malware and phishing filter isn’t meant to block it)" : ""}.`),
         ...unread,
-        "To see where the filter sits, run the check again on the other network (home network check, below).",
+        "For clues about where the filter sits, run the check again on the other network (home network check, below).",
       ];
     case "expected-block-absent": {
       const addresses = decision.expectation === "other" ? null : filterAddresses[decision.expectation];
       return [
         ...(blocked.length ? [`Blocked here: ${listed(blocked)}. Not blocked: ${listed(reached)}.`] : []),
         "If you set the filter up in the last few minutes, wait a few minutes and run the check again.",
-        ...(addresses ? [`Check the filter addresses are ${addresses}.`] : []),
+        ...(addresses ? [`If you typed in IPv4 DNS addresses, check they are ${addresses}.`] : []),
         "A browser’s own secure DNS setting, a VPN, or iCloud Private Relay in Safari can each go around a network filter. Check whether this browser uses one.",
       ];
     }
@@ -97,7 +97,7 @@ export const filterAddresses: Record<Exclude<Expectation, "other">, string> = {
   "cloudflare-security": "1.1.1.2 and 1.0.0.2",
 };
 
-/** How a network label reads mid-sentence ("loaded by Safari on home Wi-Fi"). */
+/** How a network label reads mid-sentence ("checked by Safari on home Wi-Fi"). */
 export const networkPhrase: Record<NetworkLabel, string> = {
   "home-wifi": "home Wi-Fi",
   "mobile-data": "mobile data",
@@ -112,8 +112,8 @@ export const unknownText = ADULT_FILTER_TEST_ENABLED
 /** What the result card says was examined. */
 export function examinedText(browser: string, network: NetworkLabel, at: string, filter: string): string {
   return ADULT_FILTER_TEST_ENABLED
-    ? `Cloudflare’s malware and adult-content test sites, loaded by ${browser} on ${networkPhrase[network]}, ${dated(at)}. Filter you said you set up: ${filter}.`
-    : `Cloudflare’s malware test site, loaded by ${browser} on ${networkPhrase[network]}, ${dated(at)}. Filter you said you set up: ${filter}.`;
+    ? `Cloudflare’s malware and adult-content test sites, checked by ${browser} on ${networkPhrase[network]}, ${dated(at)}. Filter you said you set up: ${filter}.`
+    : `Cloudflare’s malware test site, checked by ${browser} on ${networkPhrase[network]}, ${dated(at)}. Filter you said you set up: ${filter}.`;
 }
 
 /** A source check date, such as 28 December 2026. */
@@ -132,15 +132,15 @@ export function runSummary(run: SavedRun): string {
 const patternText: Record<Pattern, { title: string; body: string }> = {
   "both-filtered": {
     title: "blocked on home Wi-Fi and on mobile data",
-    body: "The block is probably set on this device or in this browser, or both networks may filter. Other browsers and apps on this device weren’t checked.",
+    body: "The block may be set on this device or in this browser, or both networks may filter. Other browsers and apps on this device weren’t checked.",
   },
   "home-only": {
     title: "blocked on home Wi-Fi only",
-    body: "Your router or broadband is probably doing the filtering. On mobile data, this browser reached it. To filter on mobile data as well, set up a filter on this device (see “Set the filter up”).",
+    body: "Your router or broadband may be doing the filtering. On mobile data, this browser reached it. To filter on mobile data as well, set up a filter on this device (see “Set the filter up”).",
   },
   "mobile-only": {
     title: "blocked on mobile data only",
-    body: "Your mobile network, or a setting that only applies to mobile data, is probably doing it. On home Wi-Fi, this browser reached it.",
+    body: "Your mobile network, or a setting that only applies to mobile data, may be doing it. On home Wi-Fi, this browser reached it.",
   },
   neither: {
     title: "not blocked on either network",

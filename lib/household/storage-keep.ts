@@ -54,6 +54,10 @@ export function remindersOn(who: string | null = owner()): boolean {
   const record = readOwned("on");
   return !!record && record.owner === who && !lapsed(record.on);
 }
+/** The reminder records as they stand, so Clear everything can tell they changed after it asked (Astra roll-96 Q06 J01-5). */
+export function reminderRevision(): string {
+  try { return JSON.stringify([window.localStorage.getItem(REMINDERS_KEY), window.localStorage.getItem(BACKUP_AT_KEY)]); } catch { return "unreadable"; }
+}
 /** Anything reminders keep here, for whoever kept it. */
 export function reminderRecords(): boolean {
   try { return offRecords() || window.localStorage.getItem(PLAN_HERE_KEY) !== null; } catch { return false; }
@@ -72,7 +76,12 @@ export function cookieSeconds(now = Date.now()): number {
 export function turnOnHeld(who: string, today: string, saved: boolean): boolean {
   if (!remindersAvailable() || !who || owner() !== who) return false;
   window.localStorage.setItem(REMINDERS_KEY, JSON.stringify({ owner: who, on: today } satisfies Owned));
-  if (saved) window.localStorage.setItem(PLAN_HERE_KEY, "1");
+  // Both or neither: a full storage that takes the first write but not the marker leaves reminders off, as the adult is
+  // told (Astra roll-96 Q05 J01-5).
+  if (saved) {
+    try { window.localStorage.setItem(PLAN_HERE_KEY, "1"); }
+    catch (error) { window.localStorage.removeItem(REMINDERS_KEY); throw error; }
+  }
   return true;
 }
 /** Turned off, cleared or lapsed. Held. The marker stays until the cookie is known to be gone. True if anything was here. */

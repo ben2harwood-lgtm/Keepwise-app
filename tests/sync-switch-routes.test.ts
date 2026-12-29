@@ -64,6 +64,11 @@ it("the account page can leave every household, live or paused, same origin and 
   const done = await leaveCall();
   expect(done.status).toBe(303); expect(done.headers.get("location")).toBe("/account?result=left");
   expect(leaveAllHouseholds).toHaveBeenLastCalledWith({}, "adult");
+  // A page made for another adult, who has since signed out here: this adult's households stay as they are (Astra roll-93 Q03 J01-6).
+  vi.mocked(leaveAllHouseholds).mockClear();
+  const stale = await leaveCall(`action=leave&owner=${encodeURIComponent(adultTag("someone-else"))}`);
+  expect(stale.headers.get("location")).toBe("/account?result=held");
+  expect(leaveAllHouseholds).not.toHaveBeenCalled();
   vi.mocked(leaveAllHouseholds).mockRejectedValueOnce(new Error("sync_unavailable"));
   expect((await leaveCall()).headers.get("location")).toBe("/account?result=held");
   // Sharing is held off in this build (lib/sync/held.ts), so LAUNCH_ALL alone no longer opens it.

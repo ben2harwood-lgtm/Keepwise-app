@@ -53,7 +53,7 @@ export function HouseholdHomeView({
       <p><label htmlFor="family-focus">What would you like to start with?</label><br />
         <select id="family-focus" value={home.focus ?? ""} style={memberInput}
           onChange={(event) => onFocus((event.target.value || null) as Focus | null)}>
-          <option value="">Use the suggested order</option>
+          <option value="">No preference</option>
           {Object.entries(FOCUSES).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
         </select>
       </p>
@@ -64,7 +64,7 @@ export function HouseholdHomeView({
       <h2 id="family-actions">Next action</h2>
       {programme.next
         ? <p className={styles.next}><Link prefetch={false} href={programme.next.href}>{programme.next.title}</Link> {programme.next.why}</p>
-        : <p>You have marked all the actions in this plan.</p>}
+        : <p>No actions are left to do in your current plan.</p>}
       {programme.gap && <p>{programme.gap}</p>}
       <h3>Your plan</h3>
       <ol>
@@ -183,7 +183,7 @@ function FirstRun({ ready, onStart }: { ready: boolean; onStart: NonNullable<Pla
   }
   return <form className={`kw-glass ${styles.planner}`} onSubmit={submit} aria-labelledby={`${id}-title`}>
     <h2 id={`${id}-title`} className={styles.plannerTitle}>Start your family plan</h2>
-    <p>Choose one change and who will start. You can change any of this later.</p>
+    <p>Choose one change and who will start. For a first phone, an adult always leads the walkthrough step.</p>
     <p><label htmlFor={`${id}-event`}>What is changing?</label><br />
       <select id={`${id}-event`} value={event} style={memberInput} disabled={!ready}
         aria-describedby={error ? `${id}-error` : undefined} onChange={(change) => setEvent(change.currentTarget.value)}>
@@ -218,7 +218,7 @@ function RecheckSession({ home, programme, ready, today, onGoal, onToggle }: {
   const items = recheckSession(home, programme);
   return <section className={`card ${styles.session}`} aria-labelledby="family-recheck">
     <h2 id="family-recheck">Recheck session</h2>
-    <p>Choose what to look at today. Each choice brings up one action from your plan.</p>
+    <p>Choose what to look at today. Each choice can suggest up to one action, including something outside your current plan.</p>
     <div role="group" aria-labelledby="family-recheck-goals" className={styles.goals}>
       <p id="family-recheck-goals"><strong>Look at</strong></p>
       {RECHECK_GOAL_IDS.map((goal) => <label key={goal}>

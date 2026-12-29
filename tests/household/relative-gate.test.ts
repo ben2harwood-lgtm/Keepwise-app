@@ -34,7 +34,7 @@ it("puts 999 first and uses the shared landline words (SAME-FAULT-landline.md, 2
   expect(view.indexOf("{urgentLine()}")).toBeGreaterThan(0);
   expect(view.indexOf("{urgentLine()}")).toBeLessThan(view.indexOf("If a call, text or message feels wrong"));
   expect(view).toContain("Worried about your bank? Use a different phone line if you can. Call your bank on the number on your card or statement, or dial 159 yourself.");
-  expect(view).toContain("Use a different phone line if you can. If you call your bank on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.");
+  expect(view).toContain("Use a different phone line if you can. If you call your bank, a relative or any non-emergency number on the landline they rang, first ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Or wait at least 10 to 15 minutes after hanging up, because the scammer may still be connected. Never wait to call 999.");
   expect(view).not.toMatch(/someone whose voice|different phone if you can|is your only phone/);
   expect(view).not.toMatch(/number on the back of your bank card|wait a few minutes/);
 });

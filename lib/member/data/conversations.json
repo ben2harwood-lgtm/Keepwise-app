@@ -393,7 +393,7 @@
         "followUp": "That sounds like someone you trust. What’s one thing you want them to help you work out?"
       }
     ],
-    "nextStep": "Agree to practise only with made-up examples, and to take a real worry to an adult they trust. If the messages involve threats, sexual pressure or blackmail, it isn’t your child’s fault. Call 999 if anyone is in immediate danger or someone is threatening violence. Otherwise call the police on 101 now. Stop replying. Don’t pay, don’t send any more images or videos, and don’t agree to meet."
+    "nextStep": "Agree to practise only with made-up examples, and to take a real worry to an adult they trust. If the messages involve threats, sexual pressure or blackmail, it isn’t your child’s fault. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. If it isn’t an emergency, call the police on 101 now. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101. Stop replying. Don’t pay, don’t send any more images or videos, and don’t agree to meet."
   },
   {
     "id": "ai-companion-role",
@@ -547,7 +547,7 @@
         "followUp": "I’ll listen first and tell you if we need another adult to help. We can decide how to start that conversation together."
       }
     ],
-    "nextStep": "Add one promise about listening, agree a private way to ask for help, and name another adult they could go to instead of you. If they tell you about abuse, listen and say ‘I’m glad you told me. It’s not your fault.’ Tell them who you need to tell. Don’t speak to the person they name. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn’t an emergency, call the police on 101 or contact children’s social services now."
+    "nextStep": "Add one promise about listening, agree a private way to ask for help, and name another adult they could go to instead of you. If they tell you about abuse, listen and say ‘I’m glad you told me. It’s not your fault.’ Tell them who you need to tell. Don’t speak to the person they name. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. If it isn’t an emergency, call the police on 101 or contact children’s social services now. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101."
   },
   {
     "id": "trust-show-me",
@@ -613,7 +613,7 @@
         "followUp": "Fine. Choose one thing you want a second opinion on and we can look together."
       }
     ],
-    "nextStep": "Ask them to look at the profile as a visitor would, and take out regular times, places and contact details strangers don’t need. If someone is using those details to follow, threaten or pressure them, call 999 if anyone is in immediate danger or someone is threatening violence. Otherwise call the police on 101 now."
+    "nextStep": "Ask them to look at the profile as a visitor would, and take out regular times, places and contact details strangers don’t need. If someone is using those details to follow, threaten or pressure them, call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. If it isn’t an emergency, call the police on 101 now. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101."
   },
   {
     "id": "caregiver-two-homes",
@@ -635,7 +635,7 @@
         "followUp": "Let’s work out when you can call your friends while you’re here. You don’t have to ask anyone else about it."
       }
     ],
-    "nextStep": "If contact between the adults puts nobody at risk, use the Caregiver and Two-Home Sheet to agree one practical rule. If not, agree what happens in your own home. Never ask your child to carry messages or share the other home’s passwords, location or routines. If you’re afraid of the other adult, or they control what you do, get domestic abuse advice first, from a device they can’t check. It’s free, any time. England, for women: 0808 2000 247. England, for anyone, including men: Victim Support, 0808 168 9111. Scotland, for anyone: 0800 027 1234. Wales, for anyone: 0808 80 10 800. Northern Ireland, for anyone aged 18 or over: 0808 802 1414."
+    "nextStep": "If contact between the adults puts nobody at risk and fits any court order or agreed arrangement, use the Caregiver and Two-Home Sheet to agree one practical rule. If not, agree what happens in your own home. Never ask your child to carry messages or share the other home’s passwords, location or routines. If you’re afraid of the other adult, or they control what you do, get domestic abuse advice first, from a device they can’t check. It’s free, any time. England, for women: 0808 2000 247. England, for anyone, including men: Victim Support, 0808 168 9111. Scotland, for anyone: 0800 027 1234. Wales, for anyone: 0808 80 10 800. Northern Ireland, for anyone aged 18 or over: 0808 802 1414."
   },
   {
     "id": "caregiver-grandparent",

@@ -78,7 +78,7 @@ describe("J06-4: off until the adult turns them on", () => {
     expect(html).toContain("Plan reminders are off. Nothing for them is stored until you turn them on.");
     expect(html).toContain("Turn on plan reminders");
     expect(html).toContain("a cookie called kw_plan_kept");
-    expect(html).toContain("Turning them off, signing out here or clearing everything removes these records and the cookie.");
+    expect(html).toContain("Turning them off, signing out here or clearing everything tries to remove these records and the cookie.");
     expect(html).not.toMatch(/\b(safe|protected|guarantee)/i);
   });
   it("neither the choice nor a note shows until Ben has approved the words", () => {
@@ -98,6 +98,21 @@ describe("J06-4: off until the adult turns them on", () => {
     notePlanHereHeld("owner-a");
     expect(store.get(PLAN_HERE_KEY)).toBe("1");
     account.current = { owner: "owner-b" };
+    expect(remindersOn()).toBe(false);
+  });
+});
+
+describe("Astra roll-96 Q05 J01-5: a full storage turns reminders on whole or not at all", () => {
+  it("leaves reminders off when the marker can't be written, as the adult is told", () => {
+    account.current = { owner: "owner-a" };
+    const setItem = localStorage.setItem;
+    localStorage.setItem = (key: string, value: string) => {
+      if (key === PLAN_HERE_KEY) throw new DOMException("full", "QuotaExceededError");
+      setItem(key, value);
+    };
+    try { expect(() => turnOnHeld("owner-a", today(), true)).toThrow(); }
+    finally { localStorage.setItem = setItem; }
+    expect(store.has(REMINDERS_KEY)).toBe(false);
     expect(remindersOn()).toBe(false);
   });
 });

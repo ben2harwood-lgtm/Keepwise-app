@@ -1,4 +1,4 @@
-// A4: "Saved on this phone" and the offline note on the household plan, and the app's worker registration.
+// A4: "Plans made here are saved on this phone" and the offline note on the household plan, and the app's worker registration.
 import { readFileSync } from "node:fs";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -37,7 +37,7 @@ vi.mock("react", async original => ({
 
 const APP = "Mozilla/5.0 Mobile KeepWiseApp/1 (ios)";
 const origin = "https://keepwise.test";
-const copy = { chip: "Saved on this phone", offline: OFFLINE_PLAN_COPY.offline.wording, sync: OFFLINE_PLAN_COPY.sync.wording };
+const copy = { chip: "Plans made here are saved on this phone", offline: OFFLINE_PLAN_COPY.offline.wording, sync: OFFLINE_PLAN_COPY.sync.wording };
 
 function render(node: React.ReactElement) {
   page.at = 0;
@@ -85,7 +85,7 @@ it("shows the chip in the app only, and the offline note only with no connection
   page.states = [];
   stubWindow(APP, true);
   const online = render(<SavedOnPhone copy={copy} syncOn />);
-  expect(online).toContain(">Saved on this phone</span>");
+  expect(online).toContain(">Plans made here are saved on this phone</span>");
   expect(online).not.toContain(copy.offline);
 
   page.states = [];

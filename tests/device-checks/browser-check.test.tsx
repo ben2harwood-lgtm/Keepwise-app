@@ -115,13 +115,13 @@ describe("what to do next", () => {
     const partial = observe({ adult: [loaded, loaded] });
     for (const expectation of ["cloudflare-security", "other"] as const) {
       const steps = nextSteps(classifyRun(partial, expectation, BOTH)).join(" ");
-      expect(steps).toContain("Blocked in this browser on this network: Cloudflare’s malware test site.");
-      expect(steps).toContain("Cloudflare’s adult-content test site loaded, so it isn’t blocked here");
+      expect(steps).toContain("Possible block in this browser on this network: Cloudflare’s malware test site.");
+      expect(steps).toContain("Cloudflare’s adult-content test site loaded at least once here");
       expect(steps).not.toMatch(/filtered for the test sites/);
     }
-    expect(nextSteps(classifyRun(partial, "cloudflare-security", BOTH)).join(" ")).toContain("a malware-only filter isn’t meant to block it");
+    expect(nextSteps(classifyRun(partial, "cloudflare-security", BOTH)).join(" ")).toContain("a malware and phishing filter isn’t meant to block it");
     expect(nextSteps(classifyRun(observe(), "cloudflare-family", BOTH))[0])
-      .toBe("Blocked in this browser on this network: Cloudflare’s malware test site and Cloudflare’s adult-content test site.");
+      .toBe("Possible block in this browser on this network: Cloudflare’s malware test site and Cloudflare’s adult-content test site.");
   });
 
   it("keeps an unread site's reason next to a block", () => {
@@ -185,7 +185,8 @@ describe("home network check", () => {
   it("words every comparison as a likely cause, never an observed setting", () => {
     for (const kind of ["both-filtered", "home-only", "mobile-only"] as const) {
       const text = comparisonText({ kind, category: "malware", otherCategory: null, home: run("home-wifi", "2026-12-07T10:00:00Z", "blocked"), mobile: run("mobile-data", "2026-12-07T10:00:00Z", "blocked") });
-      expect(text.body).toMatch(/probably/);
+      expect(text.body).toMatch(/\bmay\b/);
+      expect(text.body).not.toMatch(/probably/);
       expect(text.title).toMatch(/^Cloudflare’s malware test site: /);
       expect(`${text.title} ${text.body}`).not.toMatch(/\b(safe|protected|guarantee|verified|confirmed)\b/i);
     }
@@ -200,6 +201,12 @@ describe("results kept in this browser", () => {
       headline: "block-observed", sites: { malware: "blocked", adult: "blocked" },
     });
     expect(parseHistory(JSON.stringify([saved]), BOTH)).toEqual([saved]);
+  });
+
+  it("reads a run saved under Samsung's old browser name, shown under the new one (Astra F122)", () => {
+    const saved = savedRun(classifyRun(observe(), "cloudflare-family", BOTH), "home-wifi", "Chrome", new Date("2026-12-07T10:00:00Z"));
+    const old = { ...saved, browser: "Samsung " + "Internet" };
+    expect(parseHistory(JSON.stringify([old]), BOTH)).toEqual([{ ...saved, browser: "Samsung Browser (formerly Samsung Internet)" }]);
   });
 
   it("drops malformed or unexpected entries and never throws", () => {
@@ -231,7 +238,7 @@ describe("results kept in this browser", () => {
   it.each([
     ["Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1", "Safari"],
     ["Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/131.0 Mobile/15E148 Safari/604.1", "Chrome"],
-    ["Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/26.0 Chrome/122.0 Mobile Safari/537.36", "Samsung Internet"],
+    ["Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/26.0 Chrome/122.0 Mobile Safari/537.36", "Samsung Browser (formerly Samsung Internet)"],
     ["Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36 Edg/131.0", "Edge"],
     ["Mozilla/5.0 (Macintosh; Intel Mac OS X 14.7; rv:133.0) Gecko/20100101 Firefox/133.0", "Firefox"],
     ["curl/8.0", "another browser"],
@@ -446,13 +453,13 @@ describe("browser set-up check screen", () => {
   it("explains what is loaded before anything runs, and uses the agreed result words", () => {
     const html = renderToStaticMarkup(<BrowserCheckScreen />);
     expect(html).toContain("Start the set-up check");
-    expect(html).toContain("Cloudflare and Wikimedia see your connection’s address");
-    expect(html).toContain("Nothing about your household is sent");
+    expect(html).toContain("each site this browser reaches sees your connection’s address");
+    expect(html).toContain("No household plan or saved answers are sent");
     expect(html).toContain("Home network check");
     expect(html).toContain("Set the filter up");
     expect(html).not.toMatch(/\b(safe|protected|guarantee[ds]?|verified)\b/i);
     expect(Object.values(headlines)).toEqual([
-      "Block observed in this browser on this network", "Expected block absent",
+      "Possible block in this browser on this network", "Expected block absent",
       "No block observed for Cloudflare’s test site", "Couldn’t verify",
     ]);
   });

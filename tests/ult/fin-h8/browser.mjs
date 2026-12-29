@@ -49,7 +49,7 @@ try {
     }
     await page.evaluate(() => { document.documentElement.style.zoom = "1"; });
     await page.emulateMedia({ media: "print" });
-    assert.ok(await page.getByText(/Nothing new is saved or sent/).isVisible());
+    assert.ok(await page.getByText(/KeepWise doesn’t save or send your marks/).isVisible());
     await page.emulateMedia({ media: "screen" });
     await page.getByRole("button", { name: "Clear this review", exact: true }).click();
     assert.equal(await page.getByText("Your review plan", { exact: true }).count(), 0);

@@ -49,7 +49,7 @@ export function LearnRow({ map, plan, today }: {
         <p className={styles.eyebrow}>Coming up</p>
         <h2 id="due-heading">What’s due this week</h2>
       </header>
-      <p className={styles.muted}>Rechecks and set-aside steps that come back in the next seven days, from the dates in your plan.</p>
+      <p className={styles.muted}>Rechecks due now or in the next seven days, and set-aside steps coming back in that time.</p>
       <ul className={styles.list}>
         {shown.map(item => <li key={item.key}>
           <span><b>{item.title}</b><small data-kind={item.kind}>{when(item)}</small></span>

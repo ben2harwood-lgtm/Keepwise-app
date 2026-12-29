@@ -21,8 +21,10 @@ export const MAX_RUNS = 10;
 
 const HEADLINES: readonly Headline[] = ["block-observed", "expected-block-absent", "no-block-observed", "could-not-verify"];
 const OUTCOMES: readonly SiteOutcome[] = ["blocked", "reached", "could-not-verify", "not-checked"];
-const BROWSERS = ["Safari", "Chrome", "Firefox", "Edge", "Samsung Internet", "Opera", "another browser"] as const;
+const BROWSERS = ["Safari", "Chrome", "Firefox", "Edge", "Samsung Browser (formerly Samsung Internet)", "Opera", "another browser"] as const;
 export type BrowserName = (typeof BROWSERS)[number];
+/** Runs saved before Samsung renamed its browser still read, under the new name. */
+const OLD_SAMSUNG = "Samsung" + " Internet";
 
 /** Strict ISO 8601 UTC time as Date.toISOString() writes it. */
 const ISO_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/;
@@ -30,7 +32,7 @@ const isIsoTime = (value: unknown): value is string => typeof value === "string"
 
 /** A coarse browser name from the user agent. Versions, devices and models are deliberately left out. */
 export function browserName(userAgent: string): BrowserName {
-  if (/SamsungBrowser\//.test(userAgent)) return "Samsung Internet";
+  if (/SamsungBrowser\//.test(userAgent)) return "Samsung Browser (formerly Samsung Internet)";
   if (/Edg(?:A|iOS)?\//.test(userAgent)) return "Edge";
   if (/OPR\/|Opera/.test(userAgent)) return "Opera";
   if (/Firefox\/|FxiOS\//.test(userAgent)) return "Firefox";
@@ -56,7 +58,7 @@ function isSavedRun(value: unknown): value is SavedRun {
   const sites = run.sites as Record<string, unknown> | undefined;
   return isIsoTime(run.at)
     && typeof run.network === "string" && Object.prototype.hasOwnProperty.call(NETWORKS, run.network)
-    && typeof run.browser === "string" && (BROWSERS as readonly string[]).includes(run.browser)
+    && typeof run.browser === "string" && ((BROWSERS as readonly string[]).includes(run.browser) || run.browser === OLD_SAMSUNG)
     && typeof run.expectation === "string" && Object.prototype.hasOwnProperty.call(EXPECTATIONS, run.expectation)
     && HEADLINES.includes(run.headline as Headline)
     && !!sites && typeof sites === "object"
@@ -78,7 +80,8 @@ export function parseHistory(text: string | null, active: readonly Category[] = 
         const sites = { malware: shown("malware", run.sites.malware, active), adult: shown("adult", run.sites.adult, active) };
         // Worked out again from the sites shown now, so an older run's headline can't rest on a switched-off site.
         const headline = headlineFor({ malware: { outcome: sites.malware }, adult: { outcome: sites.adult } }, run.expectation, active);
-        return { at: run.at, network: run.network, browser: run.browser, expectation: run.expectation, headline, sites };
+        const browser: BrowserName = (run.browser as string) === OLD_SAMSUNG ? "Samsung Browser (formerly Samsung Internet)" : run.browser;
+        return { at: run.at, network: run.network, browser, expectation: run.expectation, headline, sites };
       })
       : [];
   } catch {

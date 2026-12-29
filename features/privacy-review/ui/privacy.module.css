@@ -165,3 +165,19 @@
   outline: 3px solid var(--kw-color-focus);
   outline-offset: 2px;
 }
+
+/* "Go to this step": a button that reads as a link, so the step is reached without changing the address. */
+.goTo {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.goTo:focus-visible {
+  outline: 3px solid var(--kw-color-focus);
+  outline-offset: 2px;
+}

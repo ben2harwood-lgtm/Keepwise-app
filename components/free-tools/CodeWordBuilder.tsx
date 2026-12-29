@@ -336,7 +336,7 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
                 <div className={`${styles.printCard} ${styles.walletCard} ${styles.walletFixed}`} aria-label="Wallet card preview">
                   <p><strong>{SIGNED_999}</strong></p>
                   <h3>Stop. Hang up. Call back.</h3>
-                  <p>Never share a code or password. Asked for money? Call back on a saved number, even if they know our word.</p>
+                  <p>Never share a code or password. Asked for money? Call their original number, even if they know our word.</p>
                   <p>Landline? Use another line or wait 10 to 15 minutes before calling back.</p>
                   <Numbers people={filled} />
                   {backup.trim() && <p>Can&apos;t reach them? Call {backup.trim()}.</p>}

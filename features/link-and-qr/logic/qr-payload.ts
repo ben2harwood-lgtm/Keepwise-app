@@ -10,7 +10,7 @@ const representableActions = {
   "upi": "Payment request",
   "bitcoin": "Payment request",
   "lightning": "Payment request",
-  "ethereum": "Payment request",
+  "ethereum": "Ethereum transaction request",
   "payto": "Payment request",
   "otpauth": "Authenticator set-up",
   vcard: "Contact card",

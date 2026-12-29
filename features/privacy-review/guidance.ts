@@ -55,20 +55,20 @@ export const checks = [
     id: "instagram", area: "social", title: "Instagram", guide: "/library/platforms/instagram", forChild: true,
     steps: [
       { id: "see", title: SEE, instruction: "Check the account is private. This is one of the Teen Account defaults." },
-      { id: "contact", title: CONTACT, instruction: "Check messaging is at its strictest, so only people they follow can message them." },
+      { id: "contact", title: CONTACT, instruction: "Check messaging is at its strictest, so only people they follow or are already connected to can message them." },
     ],
   },
   {
     id: "snapchat", area: "social", title: "Snapchat", guide: "/library/platforms/snapchat", forChild: true,
     steps: [
       { id: "see", title: SEE, instruction: "Set View My Story to My Friends or a custom list." },
-      { id: "contact", title: CONTACT, instruction: "Set Contact Me to Friends, not Friends and Contacts, so people who aren’t friends can’t message them." },
+      { id: "contact", title: CONTACT, instruction: "Set Contact Me to Friends, so only friends can contact them directly. Anyone in a group chat with them can still message them there." },
     ],
   },
   {
     id: "youtube", area: "social", title: "YouTube", guide: "/library/platforms/youtube", forChild: true,
     steps: [
-      { id: "content", title: CONTENT, instruction: "On a supervised account, choose the content level: Explore, Explore More or Most of YouTube." },
+      { id: "content", title: CONTENT, instruction: "On a supervised account, choose the content level: Older children, Teens or Older teenagers." },
       { id: "history", title: "What it keeps", instruction: "Pause or clear watch and search history, and decide whether autoplay stays on." },
     ],
   },
@@ -76,14 +76,14 @@ export const checks = [
     id: "discord", area: "social", title: "Discord", guide: "/library/platforms/discord", forChild: true,
     steps: [
       { id: "contact", title: CONTACT, instruction: "Limit friend requests to friends of friends or server members. Decide whether server members can send direct messages." },
-      { id: "data", title: "What it uses", instruction: "In Data and privacy, turn off personalised data and sponsored content." },
+      { id: "data", title: "What it uses", instruction: "In Data and privacy, turn off the settings that personalise sponsored content. Sponsored content can still appear, but it isn’t personalised." },
     ],
   },
   {
     id: "reddit", area: "social", title: "Reddit", guide: "/library/platforms/reddit", forChild: true,
     steps: [
       { id: "see", title: SEE, instruction: "Check the username and bio hold no real name, school or location, and whether post history is public." },
-      { id: "contact", title: CONTACT, instruction: "Set who can send chat requests and private messages to the most restrictive option available." },
+      { id: "contact", title: CONTACT, instruction: "Set who can send chat requests to the most restrictive option available." },
     ],
   },
   {
@@ -97,15 +97,15 @@ export const checks = [
   {
     id: "roblox", area: "gaming", title: "Roblox", guide: "/library/platforms/roblox", forChild: true,
     steps: [
-      { id: "contact", title: CONTACT, instruction: "In Settings, then Parental Controls, turn text or voice chat off or limit it, and review connections." },
+      { id: "contact", title: CONTACT, instruction: "In Settings, then Parental Controls, choose their account, then under Communication turn chat off or limit who they can chat with. Review their friends there too." },
       { id: "content", title: CONTENT, instruction: "In the same place, set the content maturity level." },
     ],
   },
   {
     id: "minecraft", area: "gaming", title: "Minecraft", guide: "/library/platforms/minecraft", forChild: true,
     steps: [
-      { id: "contact", title: CONTACT, instruction: "At family.microsoft.com, on the child’s profile, set Communication to Friends, or Block for the youngest." },
-      { id: "see", title: SEE, instruction: "On the same profile, set Multiplayer and clubs deliberately, and restrict who can add them and see what they play." },
+      { id: "contact", title: CONTACT, instruction: "At account.xbox.com/settings, choose the child’s account, then Privacy, and set who can communicate with voice, text or invites to Friends, or Block for the youngest." },
+      { id: "see", title: SEE, instruction: "In the same settings, under Online Safety, decide whether they can add friends, play multiplayer and join clubs." },
     ],
   },
   {
@@ -119,7 +119,7 @@ export const checks = [
     id: "steam", area: "gaming", title: "Steam", guide: "/library/platforms/steam", forChild: true,
     steps: [
       { id: "see", title: SEE, instruction: "Set the profile, game details and friends list to Friends Only or Private." },
-      { id: "contact", title: CONTACT, instruction: "Limit friend requests and messages to friends, and review requests together." },
+      { id: "contact", title: CONTACT, instruction: "Review friend invites together and accept only people they know." },
     ],
   },
   {
@@ -159,21 +159,22 @@ export const checks = [
   {
     id: "snap-map", area: "location", title: "Snap Map", guide: "/library/platforms/snapchat", forChild: true,
     steps: [
-      { id: "ghost", title: LOCATION, instruction: "Open the Map, then the settings cog, and check Ghost Mode is on. This stops friends seeing their location on the Map." },
+      { id: "ghost", title: LOCATION, instruction: "Open the Map, then the settings cog, and check Ghost Mode is on. It doesn’t stop Live Location they share with a friend, which is a separate setting, so check that too." },
     ],
   },
   {
     id: "iphone-location", area: "location", title: "Location on iPhone", guide: "https://support.apple.com/en-gb/105107",
     steps: [
-      { id: "family", title: LOCATION, childOnly: true, instruction: "On your own iPhone, open Settings, then Family, then Location Sharing, and choose who to share with." },
-      { id: "apps", title: "Each app’s location access", instruction: "On this person’s iPhone, open Settings, then Privacy & Security, then Location Services. Choose Never, Ask Next Time Or When I Share, While Using the App, or Always for each app." },
+      // On the child's iPhone: the same menu on the adult's own phone shares the adult's location (Astra roll-96 Q07 J01-1).
+      { id: "family", title: LOCATION, childOnly: true, instruction: "On your child’s iPhone, open Settings, then Family, then Location Sharing, and check who can see their location. Check your own sharing separately: when the organiser sets up family location sharing, the organiser’s location is shared with everyone in the group automatically." },
+      { id: "apps", title: "Each app’s location access", instruction: "On this person’s iPhone, open Settings, then Privacy & Security, then Location Services. For each app, choose from the options it offers: Never, Ask Next Time Or When I Share, While Using the App, or Always." },
       { id: "lock", title: "Stop changes", childOnly: true, instruction: "Then, in Settings, Family, the child’s name, Content & Privacy Restrictions, use Allow Changes to Settings." },
     ],
   },
   {
     id: "android-location", area: "location", title: "Location on Android", guide: "https://support.google.com/families/answer/7103413?hl=en-GB",
     steps: [
-      { id: "family", title: LOCATION, childOnly: true, instruction: "In Family Link, open Location, then Set up location, choose the child and turn it on." },
+      { id: "family", title: LOCATION, childOnly: true, instruction: "In Family Link, open Location and check whether sharing is on and which parents can see your child’s location. Only use Set up location if every parent who would see it should." },
       { id: "apps", title: "Each app’s location access", instruction: "On this person’s phone, open Settings, then Location, then App location permissions, and switch off apps that don’t need it." },
     ],
   },
@@ -195,7 +196,7 @@ export const checks = [
   {
     id: "router", area: "device", title: "Home broadband router", guide: "/library/platforms/broadband-router",
     steps: [
-      { id: "filter", title: "Home filter", instruction: "Sign in to your broadband provider’s account and check its family filter is on, with a PIN your child doesn’t know." },
+      { id: "filter", title: "Home filter", instruction: "Sign in to your broadband provider’s account and check its family filter is on and only an adult can change it, with a password or PIN your child doesn’t know where the provider offers one." },
     ],
   },
   {

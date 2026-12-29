@@ -11,7 +11,7 @@ export const manifest = {
   requiredPermissions: [],
   evidenceMethod: "Reads selected JPEG or PNG container headers, shrinks large photos in this browser, then reopens the fresh PNG export and compares its pixels, covered areas and chunks in this browser.",
   limitations: [
-    "The tool lists selected types of hidden information. It does not read their values or identify clues in the picture.",
+    "The tool lists selected types of hidden information. It reads only the orientation value, to show the photo the right way up, and doesn’t identify clues in the picture.",
     "Visible details, details encoded in pixels and details added where you share can still identify someone.",
   ],
   sourceIds: ["src-08-photos-location", "src-08-ico-sharing"],

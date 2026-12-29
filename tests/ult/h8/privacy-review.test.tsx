@@ -107,7 +107,7 @@ describe("reading the household map", () => {
 
   it("says so when a child has nothing recorded, and offers the map", () => {
     const html = renderToStaticMarkup(<ChecklistView ready map={household()} />);
-    expect(html).toContain("Nothing is recorded for this person yet.");
+    expect(html).toContain("There are no checklist steps here for this person’s recorded apps or devices yet.");
     expect(html).toContain('href="/library/household"');
     expect(html.indexOf("Child 1, 13 to 14")).toBeLessThan(html.indexOf(">You<"));
     expect(html.indexOf(">TikTok<")).toBeLessThan(html.indexOf(">WhatsApp<"));

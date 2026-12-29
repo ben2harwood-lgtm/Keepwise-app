@@ -17,21 +17,21 @@ const addressErrors = {
 type Note = Exclude<keyof typeof addressNotes, "ip">; // An IP address is already said in the first line.
 const shown = (note: keyof typeof addressNotes): note is Note => note !== "ip";
 const notes: Record<Note, string> = {
-  "missing-scheme": "The address does not start with http or https.",
-  http: "The link is not encrypted.",
+  "missing-scheme": "The address does not specify http:// or https://.",
+  http: "The address uses HTTP, which on its own isn’t encrypted.",
   "user-info": "The link has an @ sign in it. Words before that sign are not where the link goes.",
   "encoded-host": "Part of the web address is written in code.",
   "normalised-host": "Your browser reads this address differently from how it is written.",
   "international-host": "The address uses letters or codes from outside plain English. Some can look like other letters.",
-  "mixed-scripts": "The address mixes letters from different alphabets.",
-  "similar-characters": "It uses lookalike letters to copy the address you gave.",
+  "mixed-scripts": "The address may mix letters from different alphabets.",
+  "similar-characters": "It looks like the address you gave because some letters look alike.",
   "non-standard-port": "The link uses an unusual connection number.",
 };
 
 const relationships: Record<keyof typeof hostRelationships, string> = {
-  exact: "This matches the web address you gave.",
-  subdomain: "This is one part of the web address you gave.",
-  "expected-is-subdomain": "This link goes to a shorter form of the web address you gave.",
+  exact: "The site name matches the one you gave. The rest of the address may be different.",
+  subdomain: "This link adds something in front of the web address you gave.",
+  "expected-is-subdomain": "This link leaves out part of the web address you gave. It may lead to a different site.",
   "different-with-expected-text": "The web address you gave appears in this link, but the link goes somewhere else.",
   different: "This link does not go to the web address you gave.",
 };
@@ -47,9 +47,10 @@ const namePlaces: Record<NamePlace, (name: string) => string> = {
   copy: (name) => `The main web address may be a copy of “${name}”, with letters changed or swapped for lookalikes. Fake links often do this.`,
 };
 
-/** gov.uk, nhs.uk and the like: not anyone can register these, so the "anyone can" line would be false. */
+/** gov.uk, nhs.uk and the like: not anyone can register these, so the "anyone can" line would be false. Approval can be
+ * delegated below the ending, so this never says who runs the site (Astra roll-73 Q02 J01-4). */
 const restrictedMain = (name: string, ending: string) =>
-  `“${name}” is in the main web address. Only approved organisations can get an address ending in ${ending}. Check it is the one you expect.`;
+  `“${name}” is in the main web address. Registration is restricted for addresses ending in ${ending}, but that doesn’t confirm who runs this site. Check it is the one you expect.`;
 
 // Warnings a parent should see at once. The other notes sit with the address details.
 const warnings = ["user-info", "international-host", "mixed-scripts", "similar-characters", "non-standard-port", "http"] as const;
@@ -69,17 +70,20 @@ export function reportAddress(result: LinkResult): Report {
   const lead = !result.domain
     ? `This link starts at a numbered internet address, not a named site: ${host}`
     : unsure
-      ? "We can't tell which site this link goes to. Its full address is under Address details."
+      ? "We can't tell which site this link goes to. Its full host name is under Address details."
       : `This link starts at ${main}.`;
   const isWarning = (note: string) => (warnings as readonly string[]).includes(note);
   const name = result.name;
+  // The whole host name, on show and not only under the details, whenever words come before the main address: a hosting
+  // company's ending (amazonaws.com) can hide a stranger's name in front of it (Astra roll-96 Q07 J01-4).
+  const fullHost = `Full host name: ${result.host}`;
   return {
     lines: [
       // An IP address ends the line without a full stop, so the stop isn't read as part of the number.
       lead,
       ...(result.redirect ? ["It may send you on to another site, and we can't see where."] : []),
       linkNextStep,
-      ...(front && front !== "www" ? [`The words in front of ${main} can say anything.`] : []),
+      ...(front && front !== "www" ? [fullHost, `The words in front of ${main} can say anything.`] : []),
       ...(name ? [
         name.place === "main" && result.domain?.restricted
           ? restrictedMain(name.text, result.domain.restricted)
@@ -94,7 +98,7 @@ export function reportAddress(result: LinkResult): Report {
       ...(result.relationship === "exact" ? [] : [EXACT_HOST_LIMIT]),
     ],
     details: [
-      `Full address: ${result.host}`,
+      fullHost,
       ...(result.suppliedHost !== result.host ? [`As typed: ${result.suppliedHost}`] : []),
       ...(result.scheme ? [`Starts with: ${result.scheme.toUpperCase()}`] : []),
       ...(result.port ? [`Port: ${result.port}`] : []),

@@ -59,7 +59,7 @@ export const EXPECTATIONS = {
     blocks: ["malware", "adult"],
   },
   "cloudflare-security": {
-    label: "Cloudflare 1.1.1.1 for Families: malware only (1.1.1.2)",
+    label: "Cloudflare 1.1.1.1 for Families: malware and phishing (1.1.1.2)",
     blocks: ["malware"],
   },
   other: {

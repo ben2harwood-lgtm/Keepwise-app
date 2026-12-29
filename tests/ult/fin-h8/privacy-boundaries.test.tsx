@@ -12,9 +12,9 @@ describe("FIN-H8 checklist boundaries", () => {
     const html = renderToStaticMarkup(<PrivacyReviewScreen />);
     expect(html.indexOf("Your family’s privacy checklist.")).toBeLessThan(html.indexOf("<input"));
     expect(html).toContain("A mark records your choice only: it changes no setting, and removal may not happen.");
-    expect(html).toContain("Your marks stay on this page only. Nothing new is saved or sent.");
+    expect(html).toContain("Your marks stay on this page only. KeepWise doesn’t save or send your marks. Your browser may keep a record of pages you visit.");
     // These limits precede the no-print parts so a printed plan retains them.
-    expect(html.indexOf("Nothing new is saved or sent")).toBeLessThan(html.indexOf("no-print"));
+    expect(html.indexOf("KeepWise doesn’t save or send your marks")).toBeLessThan(html.indexOf("no-print"));
     // 2026-12-21: house ban on "guaranteed" (review batch E), and the other banned words.
     const steps = [...(checks as readonly Check[]).flatMap((c) => c.steps), ...generalAppSteps].map((s) => `${s.title} ${s.instruction}`).join(" ");
     for (const text of [html, steps]) expect(text).not.toMatch(/guarantee|\bsafe\b|protected|accredited|expert reviewed/i);
