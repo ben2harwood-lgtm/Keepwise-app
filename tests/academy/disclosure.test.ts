@@ -41,7 +41,7 @@ describe("disclosure script on learning pages", () => {
     const lines = [...script.matchAll(/<p[^>]*>(.*?)<\/p>/g)].map(([, line]) => line.replace(/<\/?(strong|a)[^>]*>/g, ""));
     expect(lines).toEqual([
       "If anyone is in immediate danger or someone is threatening violence, call 999 now. Call 999 now if there may have been an overdose or serious self-injury, or if you can’t keep them from harm.",
-      "If they need urgent mental health help and you can keep them from harm for now, stay with them and get urgent advice today. For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000.",
+      "If none of those emergencies applies, but they need urgent mental health help and you can keep them from harm for now, stay with them and get urgent advice today. For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000.",
       "Stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing. If someone has hurt you, it isn’t your fault.”",
       "Let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger. Don’t investigate or confront anyone, and don’t promise to keep it secret. Tell them who you’ll tell and what happens next.",
       "Don’t open, view, ask to see, save, screenshot, copy, download or forward any pictures or videos that are, or might be, intimate or sexual.",
