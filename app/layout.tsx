@@ -17,8 +17,7 @@ import FileSupport from "@/components/FileSupport";
 import { appOfflineEnabled } from "@/lib/pwa/app-offline";
 import { APP_OFFLINE_PAGES, manifestPath, pwaEnabled } from "@/lib/pwa/config";
 import { AppleTransactionSync } from "@/components/apple/AppleTransactionSync";
-import { appleIapEnabled } from "@/lib/apple-iap/config";
-import { reviewPurchaseOn } from "@/lib/apple-iap/review";
+import { appleRecoveryOn } from "@/lib/apple-iap/review";
 
 export const metadata: Metadata = {
   ...(pwaEnabled() ? { manifest: manifestPath } : {}),
@@ -81,8 +80,9 @@ size();addEventListener("pageshow",size);document.addEventListener("visibilitych
         <FileSupport />
         {/* Always present, so a build with either flag off retires an earlier worker (KW161, A4). */}
         <OfflineReading web={pwaEnabled()} app={appOffline()} />
-        {/* A7-1 (J01-7): unfinished Apple transactions go to the server from every page, only with the flag on. */}
-        {appleIapEnabled() || reviewPurchaseOn() ? <AppleTransactionSync /> : null}
+        {/* A7-1 (J01-7), roll-85 Q02 J01-1: unfinished Apple transactions go to the server from every page, whether or not
+            anything is on sale, so closing sales never strands a payment. */}
+        {appleRecoveryOn() ? <AppleTransactionSync /> : null}
       </body>
     </html>
   );

@@ -34,6 +34,11 @@ final class StoreRules {
      * timeout, I/O, SSL handshake and proxy authentication. Others (a bad URL, too many redirects, an unsupported
      * scheme) are not "unreachable".
      */
+    /** Roll-86 Q03 J01-17: an answer that means the site is down for now (bad gateway, unavailable, gateway timeout). */
+    static boolean isUnavailableStatus(int status) {
+        return status == 502 || status == 503 || status == 504;
+    }
+
     static boolean isUnreachableError(int code) {
         switch (code) {
             case android.webkit.WebViewClient.ERROR_HOST_LOOKUP:

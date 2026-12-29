@@ -25,7 +25,8 @@ export type AppleStore = {
   products(options: { ids: readonly string[] }): Promise<{ products: StoreProduct[] }>;
   /** account: the start answer's mark, kept only with an Ask to Buy note, so the note says whose it is. */
   purchase(options: { productId: string; appAccountToken: string; account: string }): Promise<Purchase>;
-  restore(): Promise<{ signedTransactions: string[] }>;
+  /** unverified (roll-85 Q02 J01-5): current subscriptions the phone couldn't verify; older app builds: absent. */
+  restore(): Promise<{ signedTransactions: string[]; unverified?: number }>;
   /** waiting: products bought with Ask to Buy that no parent has answered yet (at most 24 hours; older app builds: absent). */
   unfinished(): Promise<{ signedTransactions: string[]; unverified: number; waiting?: { productId: string; account: string }[] }>;
   finish(options: { signedTransaction: string }): Promise<{ finished: boolean }>;
@@ -34,6 +35,8 @@ export type AppleStore = {
   appTransaction?(): Promise<{ appTransaction?: string }>;
   // J01-10: Capacitor's registered plugin returns a Promise, the raw native bridge returns the handle itself.
   addListener(event: "transaction", listener: (event: { signedTransaction: string }) => void): Promise<ListenerHandle> | ListenerHandle;
+  /** Roll-85 Q02 J01-5: a renewal, approval or redelivery arrived that the phone couldn't verify (never sent on). */
+  addListener(event: "unverified", listener: () => void): Promise<ListenerHandle> | ListenerHandle;
 };
 
 /** The plugin only inside the iPhone app. Android and browsers get nothing, so nothing can be bought there. */
@@ -177,6 +180,15 @@ type Delivery = {
 const delivering = new Map<string, Delivery>();
 
 /**
+ * Roll-85 Q02 J01-2: the every-page sync's own interest (AppleTransactionSync), while it is mounted. Every delivery, whoever
+ * starts it, carries it, so a purchase made on the purchase screen keeps retrying after that screen closes.
+ */
+let keeper: (() => boolean) | null = null;
+export function keepDeliveries(stopped: (() => boolean) | null): void {
+  keeper = stopped;
+}
+
+/**
  * Delivers a transaction: retries with backoff while the answer is "retry" and someone still wants it, and finishes it in
  * StoreKit only once recorded. One delivery per transaction (by transactionId) at a time, whoever asks: the purchase
  * screen and AppleTransactionSync never both send it. A later caller's restore and account join the running delivery
@@ -189,6 +201,7 @@ export function deliverTransaction(store: AppleStore, signedTransaction: string,
   const running = delivering.get(key);
   if (running) {
     running.stops.add(stopped);
+    if (keeper) running.stops.add(keeper);
     running.expected ??= expected;
     if (restore && !running.restore) {
       running.restore = true;
@@ -196,7 +209,8 @@ export function deliverTransaction(store: AppleStore, signedTransaction: string,
     }
     return running.promise;
   }
-  const delivery: Delivery = { promise: Promise.resolve({ kind: "retry" }), restore, expected, stops: new Set([stopped]), wake: () => {} };
+  const delivery: Delivery = { promise: Promise.resolve({ kind: "retry" }), restore, expected,
+    stops: new Set(keeper ? [stopped, keeper] : [stopped]), wake: () => {} };
   const allStopped = () => [...delivery.stops].every(stop => stop());
   delivery.promise = (async (): Promise<Sent> => {
     for (let wait = RETRY_FIRST_MS; ; wait = Math.min(wait * 2, RETRY_MAX_MS)) {

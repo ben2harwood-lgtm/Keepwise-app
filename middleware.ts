@@ -15,7 +15,7 @@ import { workerPath } from "./lib/pwa/config";
 import { renamedGuide } from "./lib/guide-renames";
 import { KEPT_COOKIE, keptSignIn, needsRenewal, RENEW_COOKIE, renewCookieValue, renewSession, SESSION_COOKIE, overHere, signInHere, signIns } from "./lib/auth/renewal";
 import { APPLE_PAYWALL_PATH, isAppleAppRequest, isIosStoreApp } from "./lib/apple-iap/config";
-import { appleSalesOpen, isReviewStart, reviewPurchaseOn } from "./lib/apple-iap/review";
+import { appleRecoveryOn, appleSalesOpen, isReviewStart, reviewPurchaseOn } from "./lib/apple-iap/review";
 
 /** Switches off every page that is not on the launch list (lib/launch.ts). LAUNCH_ALL=1 turns them all back on.
  * The renewal checkout is served only while MEMBERSHIP_ACCESS_DAYS is set (KW-A8D). */
@@ -64,7 +64,7 @@ export function serve(request: NextRequest) {
     // Its own switches decide, not the launch list, because no website visitor can open it. While sales are closed the page
     // itself turns away everyone but Apple's reviewer.
     : isPreviewSite() ? (appleSalesOpen(request.headers.get("host")) ? releaseResponse(request) : notFound())
-      : appleSalesOpen(request.headers.get("host")) || reviewPurchaseOn() ? NextResponse.next() : notFound();
+      : appleSalesOpen(request.headers.get("host")) || reviewPurchaseOn() || appleRecoveryOn() ? NextResponse.next() : notFound();
   else if (learn && !isPreviewSite()) response = storeApp ? NextResponse.next() : notFound();
   else response = releaseResponse(request);
   // Keep both variants of buying routes and all store app refusals out of shared caches.

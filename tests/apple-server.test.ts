@@ -381,11 +381,14 @@ describe("the doors", () => {
       const page = async (session: object) => {
         signedIn(session); vi.doMock("next/headers", () => ({ headers: async () => new Headers({ "user-agent": IOS }) }));
         vi.doMock("../lib/apple-iap/copy", () => ({ applePaywallCopy: () => ({}), applePaywallGatedCopy: () => ({}) }));
-        try { return await (await import("../app/app/membership/page")).default().then(() => "shown", (e: Error) => /404|NOT_FOUND/.test(`${e.message}${(e as { digest?: string }).digest}`) ? "closed" : Promise.reject(e)); }
+        // Roll-85 Q02 J01-1, J01-4: while payments can be recovered, everyone else gets Restore and Manage only ("restore").
+        const buying = (node: { props?: { buying?: boolean; children?: unknown } }): boolean | undefined =>
+          node?.props?.buying ?? buying(node?.props?.children as never);
+        try { return await (await import("../app/app/membership/page")).default().then(node => buying(node as never) ? "shown" : "restore", (e: Error) => /404|NOT_FOUND/.test(`${e.message}${(e as { digest?: string }).digest}`) ? "closed" : Promise.reject(e)); }
         finally { vi.doUnmock("next/headers"); vi.doUnmock("../lib/apple-iap/copy"); }
       };
-      review(); expect([await page(in_()), await page(in_(active)), await page(in_(adult as typeof reviewer)), await page({ status: "absent" })]).toEqual(["shown", "closed", "closed", "closed"]);
-      vi.stubEnv("KEEPWISE_REVIEW_PURCHASE", ""); expect(await page(in_())).toBe("closed");
+      review(); expect([await page(in_()), await page(in_(active)), await page(in_(adult as typeof reviewer)), await page({ status: "absent" })]).toEqual(["shown", "restore", "restore", "restore"]);
+      vi.stubEnv("KEEPWISE_REVIEW_PURCHASE", ""); expect(await page(in_())).not.toBe("shown");
     });
     it("never lets a real payment count for that account, while everyone else's still do", async () => {
       review(); const recorded = { kwa_apply: { outcome: "recorded" } }; const real = says(standing(1, { appAccountToken: reviewer.id }));

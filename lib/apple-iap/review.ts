@@ -22,6 +22,16 @@ export const appleProductsOnSale = (): string[] => APPLE_PRODUCTS.filter(({ plan
  */
 export const reviewPurchaseOn = () => process.env.KEEPWISE_REVIEW_PURCHASE === "1" && !isStudyBuild() && process.env.LAUNCH_ALL !== "1" && !isFreeSiteOnly();
 
+/**
+ * Roll-85 Q02 J01-1: whether the iPhone app hands unfinished Apple payments to the server and offers Restore. Separate from
+ * selling: closing sales (APPLE_SALES_READY, the members-no-checkout switch, the holding page) never stops it, because
+ * somebody may already have paid. It stays on while the in-app switch is on, while the reviewer's test is on, or once the
+ * server has Apple's keys (APPLE_IAP_ENVIRONMENT set), which is when the server can record a payment at all
+ * (app/api/billing/apple/transaction, open whatever is on sale). Never in study or LAUNCH_ALL builds.
+ */
+export const appleRecoveryOn = () => !isStudyBuild() && process.env.LAUNCH_ALL !== "1" &&
+  (process.env.KEEPWISE_APPLE_IAP === "1" || reviewPurchaseOn() || /^(Production|Sandbox)$/.test(process.env.APPLE_IAP_ENVIRONMENT?.trim() ?? ""));
+
 /** While sales are closed, that one request, spelled exactly, from the iPhone app. */
 export const isReviewStart = (request: { nextUrl: { pathname: string }; method: string; headers: Headers }) => reviewPurchaseOn() &&
   request.nextUrl.pathname === APPLE_START_PATH && isAppleAppRequest(request.nextUrl.pathname, request.method, request.headers.get("user-agent")) &&

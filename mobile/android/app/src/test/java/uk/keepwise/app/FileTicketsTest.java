@@ -70,6 +70,34 @@ public class FileTicketsTest {
         assertTrue(tickets.current(tickets.use(fresh)));
     }
 
+    @Test
+    public void anOlderTicketLeavesTheNewestOneUsable() {
+        // Roll-86 Q01 J01-17: two exports overlap and the older one is ready first.
+        FileTickets tickets = new FileTickets(new SecureRandom());
+        String older = tickets.issue();
+        String newer = tickets.issue();
+        assertEquals(-1, tickets.use(older));
+        assertTrue(tickets.current(tickets.use(newer)));
+    }
+
+    @Test
+    public void theWorkerSeesTheGenerationMove() throws Exception {
+        // Roll-86 Q01 J01-12: the file worker checks again before creating and before writing.
+        FileTickets tickets = new FileTickets(new SecureRandom());
+        long operation = tickets.use(tickets.issue());
+        boolean[] seen = new boolean[2];
+        Thread before = new Thread(() -> seen[0] = tickets.stillCurrent(operation));
+        before.start();
+        before.join();
+        tickets.bump(); // the household re-locks
+        Thread after = new Thread(() -> seen[1] = tickets.stillCurrent(operation));
+        after.start();
+        after.join();
+        assertTrue(seen[0]);
+        assertFalse(seen[1]);
+        assertFalse(tickets.stillCurrent(-1));
+    }
+
     /** Stands in for the WebView's adapter: records what reached it. */
     private static final class Page extends PrintDocumentAdapter {
         int layouts;

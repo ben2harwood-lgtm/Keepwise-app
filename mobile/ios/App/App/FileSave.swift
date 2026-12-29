@@ -156,13 +156,13 @@ struct FileTickets {
         return value
     }
 
-    /// Uses the newest ticket, once (a wrong one uses it up too): the generation the operation belongs to, or nil if
+    /// Uses the newest ticket, once: the generation the operation belongs to, or nil if
     /// it isn't the newest ticket or the generation has moved since it was issued.
     mutating func use(_ presented: String?) -> UInt64? {
-        let newest = ticket
+        guard let newest = ticket, ticketGeneration == generation else { ticket = nil; return nil }
+        // Roll-86 Q01 J01-17: an older (or wrong) ticket is refused without using up the newest one.
+        guard let presented, Array(newest.utf8) == Array(presented.utf8) else { return nil }
         ticket = nil
-        guard let newest, let presented, ticketGeneration == generation,
-              Array(newest.utf8) == Array(presented.utf8) else { return nil }
         return generation
     }
 
@@ -253,6 +253,8 @@ final class FileSheets {
 /// origin gets "unavailable". Everything else is passed to Capacitor unchanged.
 final class FileCallGate: NSObject, WKScriptMessageHandler {
     private static let name = "bridge"
+    /// Roll-86 Q01 J01-13: callback id to the file generation it arrived in (main thread only).
+    static var askedIn: [String: UInt64] = [:]
     private weak var inner: WebViewDelegationHandler?
     private weak var bridge: CapacitorBridge?
     private let site: String?
@@ -280,6 +282,12 @@ final class FileCallGate: NSObject, WKScriptMessageHandler {
                 if frame.isMainFrame { refuse(body) }
                 return
             }
+            // Roll-86 Q01 J01-13: the file generation when a ticket was asked for. If the page, the lock or the account
+            // moves on (even back to the same address) before the request is handled, no ticket is issued for it.
+            if (body["methodName"] as? String) == "fileTicket", let id = body["callbackId"] as? String,
+               let rules = bridge?.plugin(withName: "StoreRules") as? StoreRulesPlugin {
+                Self.askedIn[id] = rules.tickets.generation
+            }
         }
         inner?.userContentController(controller, didReceive: message)
     }
@@ -302,7 +310,9 @@ extension StoreRulesPlugin {
     /// page or files aren't allowed here.
     @objc func fileTicket(_ call: CAPPluginCall) {
         DispatchQueue.main.async {
-            guard let webView = self.bridge?.webView, FileRules.isSite(webView.url, site: self.keepWiseSite),
+            let askedIn = FileCallGate.askedIn.removeValue(forKey: call.callbackId)
+            guard askedIn == self.tickets.generation,
+                  let webView = self.bridge?.webView, FileRules.isSite(webView.url, site: self.keepWiseSite),
                   let page = call.getString("page"), page == webView.url?.absoluteString, !self.filesBlocked,
                   let ticket = self.tickets.issue() else {
                 return call.reject("unavailable")

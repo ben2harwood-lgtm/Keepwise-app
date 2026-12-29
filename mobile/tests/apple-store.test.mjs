@@ -31,7 +31,7 @@ test("a transaction is finished only by finish(), which the website calls after 
   assert.match(source("../components/apple/transactions.ts"),
     /if \(sent\.kind === "recorded"\) \{\s*try \{ await store\.finish\(\{ signedTransaction \}\); \}/);
   // Renewals and redelivered unfinished transactions reach the website, verified ones only.
-  assert.match(plugin, /for await result in Transaction\.updates \{\s*Self\.waiting\.clear\(result\.unsafePayloadValue\)\s*guard case \.verified = result else \{ continue \}/);
+  assert.match(plugin, /for await result in Transaction\.updates \{\s*Self\.waiting\.clear\(result\.unsafePayloadValue\)\s*(\/\/[^\n]*\n\s*)*guard case \.verified = result else \{\s*self\?\.notifyListeners\("unverified", data: \[:\]\)\s*continue\s*\}/);
 });
 
 test("every purchase carries the account id as appAccountToken", () => {

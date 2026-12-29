@@ -57,7 +57,7 @@ function plugin() {
     products: vi.fn(async () => ({ products: PRODUCTS })),
     purchase: vi.fn(async (): Promise<{ status: string; signedTransaction?: string }> =>
       ({ status: "purchased-verified", signedTransaction: "jws.signed.tx" })),
-    restore: vi.fn(async (): Promise<{ signedTransactions: string[] }> => ({ signedTransactions: ["jws.restored"] })),
+    restore: vi.fn(async (): Promise<{ signedTransactions: string[]; unverified?: number }> => ({ signedTransactions: ["jws.restored"] })),
     unfinished: vi.fn(async (): Promise<{ signedTransactions: string[]; unverified: number; waiting?: { productId: string; account: string }[] }> =>
       ({ signedTransactions: [], unverified: 0 })),
     finish: vi.fn(async (_options: { signedTransaction: string }) => ({ finished: true })),
@@ -221,7 +221,15 @@ it("middleware answers the screen only for the iPhone app with the flag on, unca
   expect(request(IOS).status).toBe(404);
   vi.stubEnv("KEEPWISE_RELEASE", "r1");
   vi.stubEnv("KEEPWISE_PREVIEW", "");
+  // Roll-85 Q02 J01-1: outside the preview, with sales held closed, the screen is still served for Restore and Manage
+  // (the page itself decides whether anyone may buy); off entirely only without the switch and without Apple's keys.
+  expect(request(IOS).status).toBe(200);
+  vi.stubEnv("KEEPWISE_APPLE_IAP", "");
+  vi.stubEnv("APPLE_IAP_ENVIRONMENT", "");
   expect(request(IOS).status).toBe(404);
+  vi.stubEnv("APPLE_IAP_ENVIRONMENT", "Sandbox");
+  expect(request(IOS).status).toBe(200);
+  for (const ua of [ANDROID, WEB]) expect(request(ua).status).toBe(404);
 });
 
 it("with the flag on outside preview (after the hold), the screen opens in the iPhone app alone, by its own switches", async () => {
@@ -542,13 +550,14 @@ it("opened again while an earlier purchase is still waiting, it shows that and n
   expect((await screen(store))().button(copy.subscribe)).toBeDefined();
 });
 
-it("Ask to Buy: opened again while a parent hasn't answered, it shows the confirming line and no buy button", async () => {
+it("Ask to Buy: opened again while a parent hasn't answered, it shows the awaiting line and no buy button", async () => {
   const store = plugin(); stubDevice(IOS, store);
   const { sent } = server();
   store.unfinished.mockResolvedValue({ signedTransactions: [], unverified: 0, waiting: [{ productId: "uk.keepwise.family.monthly", account: HASH }] });
   let view = (await screen(store, { gated: GATED_ON, accountHash: HASH }))();
-  expect(view.html).toContain(copy.confirming);
-  expect(view.html).not.toContain(GATED_ON.awaiting);
+  // Roll-85 Q02 J01-6: a request a parent may still decline is awaiting, not "confirming" a payment.
+  expect(view.html).toContain(GATED_ON.awaiting);
+  expect(view.html).not.toContain(copy.confirming);
   expect(view.html).not.toContain(copy.failed);
   expect(view.button(copy.subscribe)).toBeUndefined();
   expect(view.button(copy.restore)).toBeDefined();
@@ -757,8 +766,11 @@ it("J01-6: pending and unverified show the awaiting line (or confirming while it
     stubDevice(IOS, store);
     server();
     const { html, button } = await buyFirst(await screen(store, { gated: GATED_ON }));
-    expect(button(copy.subscribe), outcome).toBeDefined();
-    expect(html.includes(copy.failed), outcome).toBe(outcome !== "cancelled");
+    // Roll-85 Q05 W2.11: a purchase call that broke once Apple's sheet may have opened is uncertain: no failure line and
+    // no Subscribe (the confirming line stands in until the "uncertain" line is approved).
+    expect(button(copy.subscribe), outcome).toEqual(outcome === "thrown" ? undefined : expect.anything());
+    expect(html.includes(copy.failed), outcome).toBe(outcome === "failed");
+    if (outcome === "thrown") expect(html, outcome).toContain(copy.confirming);
     expect(html, outcome).not.toContain(GATED_ON.awaiting);
   }
 });
@@ -942,7 +954,7 @@ it("J01-7: every page sweeps unfinished transactions at start and on reconnect, 
     expect(other.unfinished).not.toHaveBeenCalled();
     expect(other.addListener).not.toHaveBeenCalled();
   }
-  expect(readFileSync("app/layout.tsx", "utf8")).toMatch(/\{appleIapEnabled\(\) \|\| reviewPurchaseOn\(\) \? <AppleTransactionSync \/> : null\}/);
+  expect(readFileSync("app/layout.tsx", "utf8")).toMatch(/\{appleRecoveryOn\(\) \? <AppleTransactionSync \/> : null\}/);
 });
 
 it("J01-9: if Apple's manage sheet fails, Apple's subscriptions page opens instead", async () => {
@@ -1109,7 +1121,8 @@ it("J01-7: the purchase screen and the every-page sync never both send the same 
   const { sent } = server(STARTED, OUTSTANDING);
   AppleTransactionSync();
   await screen(store, { accountHash: HASH });
-  const listeners = (store.addListener.mock.calls as unknown as [string, (e: { signedTransaction: string }) => void][]).map(([, l]) => l);
+  const listeners = (store.addListener.mock.calls as unknown as [string, (e: { signedTransaction: string }) => void][])
+    .filter(([event]) => event === "transaction").map(([, l]) => l);
   expect(listeners).toHaveLength(2);
   listeners[0]({ signedTransaction: jws("2000000200", "a") });
   listeners[1]({ signedTransaction: jws("2000000200", "b") });
@@ -1138,6 +1151,66 @@ it("unconfirmed (recorded, naming no account) goes to the account page, finished
   }
 });
 
+it("roll-85 Q02 J01-2: a purchase made after the sync's first sweep keeps retrying once the purchase screen closes", async () => {
+  const { AppleTransactionSync } = await import("@/components/apple/AppleTransactionSync");
+  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+  const store = plugin(); stubDevice(IOS, store);
+  const { answers, sent } = server(STARTED, OUTSTANDING);
+  AppleTransactionSync(); // Mounted first; its sweep finds nothing.
+  await settle();
+  const syncGone = page.cleanup.splice(0);
+  await buyFirst(await screen(store, { accountHash: HASH }));
+  expect(sent()).toHaveLength(1);
+  for (const cleanup of page.cleanup.splice(0)) cleanup(); // The purchase screen closes.
+  await vi.advanceTimersByTimeAsync(2_000);
+  await settle();
+  expect(sent()).toHaveLength(2);
+  answers.transaction = RECORDED;
+  await vi.advanceTimersByTimeAsync(4_000);
+  await settle();
+  expect(store.finish).toHaveBeenCalledTimes(1);
+  for (const cleanup of syncGone) cleanup();
+});
+
+it("roll-85 Q02 J01-3: a start answer for another account opens no sheet", async () => {
+  const store = plugin(); stubDevice(IOS, store);
+  server({ status: 200, body: { accountToken: TOKEN, account: "fedcba9876543210" } });
+  const { html } = await buyFirst(await screen(store, { accountHash: HASH }));
+  expect(store.purchase).not.toHaveBeenCalled();
+  expect(html).toContain(copy.signIn);
+});
+
+it("roll-85 Q02 J01-5: Restore that finds only an unverified subscription says awaiting, and an unverified update hides Subscribe", async () => {
+  const store = plugin(); stubDevice(IOS, store);
+  server();
+  store.restore.mockResolvedValue({ signedTransactions: [], unverified: 1 });
+  let view = await screen(store, { accountHash: HASH, gated: GATED_ON });
+  view().button(copy.restore)!.props.onClick!();
+  await settle();
+  expect(view().html).toContain(GATED_ON.awaiting);
+  expect(view().html).not.toContain(GATED_ON.nothingToRestore);
+  expect(view().button(copy.subscribe)).toBeUndefined();
+  for (const cleanup of page.cleanup.splice(0)) cleanup();
+  page.states = [];
+  view = await screen(store, { accountHash: HASH, gated: GATED_ON });
+  const unverified = (store.addListener.mock.calls as unknown as [string, () => void][]).filter(([event]) => event === "unverified");
+  unverified[unverified.length - 1][1]();
+  await settle();
+  expect(view().button(copy.subscribe)).toBeUndefined();
+  for (const cleanup of page.cleanup.splice(0)) cleanup();
+});
+
+it("roll-85 Q02 J01-1, J01-4: buying={false} shows Restore and Manage only, and asks StoreKit for no plans", async () => {
+  const { ApplePaywall } = await import("@/components/apple/ApplePaywall");
+  const store = plugin(); stubDevice(IOS, store);
+  server();
+  const page_ = await render(<ApplePaywall copy={copy} gated={GATED_ON} productIds={[]} signedIn accountHash={HASH} buying={false} />);
+  expect(page_).not.toContain(copy.subscribe);
+  expect(page_).toContain(copy.restore);
+  expect(page_).toContain(copy.manage);
+  expect(store.products).not.toHaveBeenCalled();
+});
+
 it("the purchase screen closing after a 5xx stops only its own interest: the every-page sync keeps retrying", async () => {
   const { AppleTransactionSync } = await import("@/components/apple/AppleTransactionSync");
   vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
@@ -1158,7 +1231,8 @@ it("the purchase screen closing after a 5xx stops only its own interest: the eve
   await vi.advanceTimersByTimeAsync(4_000);
   await settle();
   expect(store.finish).toHaveBeenCalledWith({ signedTransaction: held });
-  // With every caller gone, it stops.
+  // With every caller gone (the sync too), it stops.
+  for (const cleanup of page.cleanup.splice(0)) cleanup();
   const { deliverTransaction } = await import("@/components/apple/transactions");
   answers.transaction = OUTSTANDING;
   let gone = false;
