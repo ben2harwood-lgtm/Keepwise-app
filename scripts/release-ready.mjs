@@ -28,7 +28,7 @@ export const leftOn = (env = process.env) => ["KEEPWISE_REVIEW_PURCHASE"].filter
 /** Every file that isn't as committed, new ones included, because the build takes those too. Next rewrites next-env.d.ts on each build, and it holds only types. */
 const changed = () => git("status", "--porcelain", "--untracked-files=all", "--", ".", ":!next-env.d.ts");
 /** Worker settings the notice check depends on: what they say, or for a secret only whether it is there (Astra roll-106 Q11 J01-4). */
-const ON_THE_WORKER = ["SUPPORT_EMAIL", "RETENTION_ERASE"];
+const ON_THE_WORKER = ["SUPPORT_EMAIL", "RETENTION_ERASE", "APPLE_IAP_ENVIRONMENT"];
 const SECRETS = ["RETENTION_TIMER_SECRET"];
 /** The settings that are fixed into the build, or that a passed check relied on, as one code. KEEPWISE_HOLDING is read on each request, so it isn't one, and next.config.mjs works out the other two itself. */
 const NOT_SETTINGS = ["KEEPWISE_HOLDING", "KEEPWISE_READY", "KEEPWISE_DASHBOARD_COPY"];
