@@ -261,7 +261,7 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "Only 13 schools were randomly assigned, so the trial could have missed a benefit."
+          "certaintyWhy": "Only 14 schools were randomly assigned, and one withdrew, so the trial could have missed a benefit."
         },
         {
           "id": "acosta-2019-restorative-practices-rct-2",
@@ -1266,7 +1266,7 @@
       "year": 2018,
       "design": "survey",
       "country": "Not stated in the abstract",
-      "headline": "Among adults who had paid a streamer, those who felt closer to them reported giving more support, including money.",
+      "headline": "Among adults who had paid a streamer, those who felt closer to them said they were more willing to give support, including money.",
       "authors": "Wohn DY, Freeman G, McLaughlin C",
       "venue": "Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems",
       "caveats": [
@@ -1281,7 +1281,7 @@
       "claims": [
         {
           "id": "wohn-2018-why-viewers-pay-streamers-1",
-          "statement": "Among adults who had paid a streamer, those who felt closer to them reported giving more support, including money.",
+          "statement": "Among adults who had paid a streamer, those who felt closer to them said they were more willing to give support, including money.",
           "question": "What are the risks of children livestreaming?",
           "population": "Adults aged 18–57 who had paid a streamer",
           "geography": "Not stated in the abstract",
@@ -1860,7 +1860,7 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "The scan covered one app store in 2017 and 2018."
+          "certaintyWhy": "The researchers collected apps from the US and UK Google Play stores in 2017."
         },
         {
           "id": "binns-2018-app-third-party-tracking-2",

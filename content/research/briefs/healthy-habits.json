@@ -29,7 +29,7 @@
     {
       "heading": "Is problem phone use linked with mood and sleep?",
       "certainty": "limited",
-      "why": "Reviews agree on the link, but nearly all the studies measured everything at once, so they cannot show which comes first.",
+      "why": "Reviews agree on the link, but much of the evidence is observational. Some studies that followed people over time suggest it can run both ways, and cause remains uncertain.",
       "text": "Problem phone use, such as overuse or feeling pressure to reply, was linked with low mood, anxiety and poorer sleep. Poor sleep may help explain the link with mental health. Researchers disagree about whether heavy phone use should be called an addiction.",
       "claims": [
         "sohn-2019-problematic-smartphone-use-2",
@@ -63,7 +63,7 @@
       "mavc-2025-school-programmes-screen-time-meta-1"
     ]
   },
-  "uncertainty": "Few trials tested breaks, limits or alerts with children, and most lasted weeks rather than months. Nobody can yet say whether problem phone use comes before low mood and poor sleep, or the other way round.",
+  "uncertainty": "Few trials tested breaks, limits or alerts with children, and most lasted weeks rather than months. Nobody can yet say for sure whether problem phone use causes low mood and poor sleep, or how far each feeds the other.",
   "forYou": {
     "text": "With a teenager, look at the phone's own screen time figures together rather than guessing, then let them choose one limit to try for a few weeks.",
     "why": "Adults' guesses about their phone time often differed from the phone's own figures, and adults who set their own limits used social media less. These studies were with adults, so this is a sensible step rather than a tested one for teenagers."

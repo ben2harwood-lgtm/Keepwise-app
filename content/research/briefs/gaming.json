@@ -20,7 +20,7 @@
       "heading": "How common is problem gaming?",
       "certainty": "limited",
       "why": "Reviews agree it affects a minority, but estimates varied widely depending on the questionnaire used, a questionnaire cannot diagnose a child, and the links with other difficulties come from studies that cannot show which came first.",
-      "text": "A minority of young people met questionnaire criteria for gaming disorder, more often boys than girls. Most adult players in one set of surveys reported no symptoms. Problem gaming was linked with stress, long sessions, family problems, poorer school results and anxiety, but these studies cannot show which came first.",
+      "text": "A minority of young people met questionnaire criteria for gaming disorder, more often boys than girls. Most adult players in one set of surveys reported no symptoms. Problem gaming was linked with stress, more time spent gaming, family problems, poorer school results and anxiety, but these studies cannot show which came first.",
       "claims": [
         "gao-2022-gaming-disorder-prevalence-1",
         "gao-2022-gaming-disorder-prevalence-2",
@@ -51,7 +51,7 @@
     {
       "heading": "Is ordinary gaming linked with mood and wellbeing?",
       "certainty": "limited",
-      "why": "A few surveys and one study of recorded play, several with adults, and some with help from game companies.",
+      "why": "A few surveys and two studies of recorded play, several with adults, and some with help from game companies.",
       "text": "Links between gaming and children's wellbeing were small in both directions. In adults, recorded play time showed little link with how players felt over six weeks, and one study with data from Electronic Arts and Nintendo found a small positive link. In one US study, video games were among the screen activities most linked with later low mood. An older study of game streaming described viewers forming informal online communities.",
       "claims": [
         "przybylski-2014-gaming-adjustment-1",
@@ -73,10 +73,10 @@
       "ferguson-2015-video-games-children-meta-1"
     ]
   },
-  "uncertainty": "Nobody can yet say which children are most likely to develop problems with gaming, or whether gaming causes the small differences seen. Much of the evidence on wellbeing comes from adults.",
+  "uncertainty": "It is still hard to predict which children will develop problems with gaming, and nobody can yet say whether gaming causes the small differences seen. Much of the evidence on wellbeing comes from adults.",
   "forYou": {
     "text": "Rather than focusing only on the type of game, notice whether gaming is crowding out schoolwork, family time or other activities, and talk it through together if it is.",
-    "why": "Links between ordinary gaming and aggression or wellbeing were small, while problem gaming, which affects a minority, went with long sessions, family problems and poorer school results."
+    "why": "Links between ordinary gaming and aggression or wellbeing were small, while problem gaming, which affects a minority, went with more time spent gaming, family problems and poorer school results."
   },
   "changeMind": "Studies that follow children over years using recorded play data, and agreement between research groups on how to measure aggression and problem gaming.",
   "checkedOn": "2026-12-21",

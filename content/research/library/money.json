@@ -35,9 +35,9 @@
       "claims": [
         {
           "id": "xiao-2024-loot-box-disclosure-china-1",
-          "statement": "In China on 2 June 2020, 91 of the 100 highest-grossing iPhone games had loot boxes.",
+          "statement": "In China on 2 June 2020, 91 of 100 games sampled from the highest-grossing iPhone chart had loot boxes.",
           "question": "Are loot boxes and gambling-style games a risk?",
-          "population": "The 100 highest-grossing iPhone games in China",
+          "population": "100 games sampled from the highest-grossing iPhone chart in China",
           "geography": "China",
           "period": "2 June 2020",
           "locator": "Methods and results, Chinese iPhone chart and probability disclosures",
@@ -51,7 +51,7 @@
             }
           ],
           "ben": null,
-          "denominator": "The 100 highest-grossing iPhone games in China",
+          "denominator": "100 games sampled from the highest-grossing iPhone chart in China",
           "figure": {
             "value": 91,
             "unit": "%",
@@ -322,7 +322,7 @@
       "claims": [
         {
           "id": "garea-2021-loot-box-meta-1",
-          "statement": "Fifteen studies linked spending with gambling symptoms. The pooled correlation was 0.26.",
+          "statement": "Fifteen studies examined the link between spending and gambling symptoms. The pooled correlation was 0.26.",
           "question": "Are loot boxes and gambling-style games a risk?",
           "population": "Gamers in 15 studies of gambling symptoms",
           "geography": "International",

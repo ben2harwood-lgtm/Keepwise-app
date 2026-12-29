@@ -16,7 +16,7 @@
       "heading": "Does my phone get in the way of time with my child?",
       "certainty": "limited",
       "why": "Several small studies point the same way, but most were short lab tasks or watched a few families once. One used all-day recordings of a single Australian group.",
-      "text": "Parents who used a phone during time with their young children were seen to start fewer interactions with them, and babies often became upset when a parent stopped responding to look at a phone. In Australian homes, more screen time was linked with fewer words between adults and toddlers. Parents asked to use their phones more felt more distracted and less connected to their children.",
+      "text": "Parents who used a phone during time with their young children were seen to start fewer interactions with them, and babies often became upset when a parent stopped responding to look at a phone. In Australian homes, more screen time was linked with fewer words between adults and toddlers. Parents asked to use their phones more felt more distracted and less socially connected.",
       "claims": [
         "radesky-2015-mothers-phones-structured-task-2",
         "radesky-2014-caregiver-phones-meals-1",
@@ -56,7 +56,7 @@
       "konrad-2021-mother-child-phone-interruption-1"
     ]
   },
-  "uncertainty": "Nobody can yet say whether everyday parental phone use has lasting effects on children. Most studies are small, short or based on parents' own reports, and none here is clearly from the UK.",
+  "uncertainty": "Nobody can yet say whether everyday parental phone use has lasting effects on children. Most studies are small, short or based on parents' own reports.",
   "forYou": {
     "text": "Pick a few times each day, such as meals, play and bedtime with a young child, when your phone goes out of reach with alerts off, and ask before sharing photos of an older child.",
     "why": "Across several small studies, parents on a phone responded less to their young children, and sharing raised dilemmas about the child's own story."

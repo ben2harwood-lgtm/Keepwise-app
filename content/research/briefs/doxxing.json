@@ -1,6 +1,6 @@
 {
   "topic": "doxxing",
-  "appliesTo": "Secondary school students in Hong Kong, adults in online experiments, posts on a few doxing sites, and a small group of parent bloggers. None of the studies is from the UK.",
+  "appliesTo": "Secondary school students in Hong Kong, adults in online experiments, posts on a few doxing sites, and a small group of parent bloggers.",
   "answers": [
     {
       "heading": "How common is doxing among teenagers?",
@@ -24,7 +24,7 @@
       "claims": ["blum-ross-2017-sharenting-1"]
     }
   ],
-  "uncertainty": "We have very little research on doxing, none of it from the UK and none following children over time. Nobody can yet say how many UK children are targeted or how it affects them.",
+  "uncertainty": "We have very little research on doxing. None of the doxing studies here is from the UK and none follows children over time. Nobody can yet say how many UK children are targeted or how it affects them.",
   "forYou": {
     "text": "Talk with your teenager about keeping their address and school off public profiles, and about not joining in when others hunt down someone's details, even if that person seems to deserve it.",
     "why": "Among students who doxed, boys were more likely than girls to look for where someone lives, and adults judged harassment as more deserved when the target had done wrong, though seeing someone step in reduced that. The step itself is our suggestion, and no study here tested it."

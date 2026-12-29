@@ -7564,7 +7564,7 @@
       "id": "CLM-1571",
       "wording": "Across the schools, researchers found no clear benefit from the restorative practices programme.",
       "lines": [
-        "Only 13 schools were randomly assigned, so the trial could have missed a benefit.",
+        "Only 14 schools were randomly assigned, and one withdrew, so the trial could have missed a benefit.",
         "Pupils who said they experienced more restorative practices also reported less online bullying.",
         "Pupils reported both their experience of the programme and bullying. This comparison was not randomised.",
         "Mostly white students in one US area.",
@@ -7589,7 +7589,7 @@
       "wording": "The researchers found no clear link with overall screen time. More TV and gaming were linked to slightly lower school scores.",
             "lines": [
         "The review covered 480,479 people aged four to eighteen. Only 30 studies with 106,653 participants contributed to the pooled results. Each measured use and school performance at one point.",
-        "All the studies were snapshots. Results differed by screen activity, not because studies disagreed."
+        "All the studies were snapshots. Results differed by screen activity and varied between studies."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -7832,7 +7832,7 @@
       "id": "CLM-4121",
       "wording": "People who think more analytically were better at spotting deepfake videos.",
       "lines": [
-        "Analytic thinking, and in one study political interest, was linked with correctly identifying deepfakes and doubting a fake news story about a leaked video.",
+        "Analytic thinking was linked with correctly identifying deepfakes in two studies, and political interest in one of them. In a separate study, people higher in these traits were less likely to think a fake news story about a leaked video was accurate.",
         "Three preregistered experiments with adults.",
         "Adults.",
         "Deepfake quality has improved since."
@@ -8158,7 +8158,7 @@
       "id": "CLM-4051",
       "wording": "Most of the Android apps checked contained tracking tools.",
       "lines": [
-        "The scan covered one app store in 2017 and 2018.",
+        "The researchers collected apps from the US and UK Google Play stores in 2017.",
         "News and children’s apps were among those with the most tools per app.",
         "This comparison counted tools per app in a single scan.",
         "Finding code does not prove it sent data about any particular child.",
@@ -8917,7 +8917,7 @@
       "wording": "In recordings of children aged two months to four years, more audible TV went with fewer adult words, child sounds and turns in conversation.",
       "lines": [
         "Observational.",
-        "Recorded television sound only, not other screens.",
+        "The software grouped television and radio sounds together.",
         "Five authors worked at the LENA Foundation, which developed the recording system.",
         "Recordings from one group of families cannot show what caused the differences."
       ],
@@ -9750,7 +9750,7 @@
       "lines": [
         "Food promotions in games or from influencers were linked with stronger preferences for the foods and higher consumption.",
         "The review pooled 20 of 22 eligible studies of children and young people up to age 18. Most measured short-term outcomes, so we know little about longer-term eating.",
-        "Few studies looked at livestreams."
+        "No included studies tested food marketing on livestreams."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -10007,11 +10007,11 @@
     },
     {
       "id": "CLM-1349",
-      "wording": "Pooling experiments where people gave up social media found no clear overall effect on mental health, with very different results between studies.",
+      "wording": "Pooling experiments that changed how people used social media, including giving it up or cutting back, found no clear overall effect on mental health, with very different results between studies.",
       "lines": [
-        "Across abstinence experiments, the pooled effect of cutting social media on wellbeing was statistically no different from zero, with large differences between studies.",
+        "Across experiments on different kinds of social media use, the pooled effect on wellbeing was statistically no different from zero, with large differences between studies.",
         "Experiments disagree; the author also notes their designs have built-in weaknesses.",
-        "The journal published a correction to some sample and effect sizes; we read the corrected record.",
+        "The journal published a correction to some sample and effect sizes.",
         "Participants usually know they are cutting back, which can colour their answers."
       ],
       "sources": [
@@ -10025,7 +10025,7 @@
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
-      "evidence": "ferguson-2025-experiments-meta | Ferguson CJ (2025). Do social media experiments prove a link with mental health: A methodological and meta-analytic review. Psychology of Popular Media. https://doi.org/10.1037/ppm0000541 Abstract Participants in experiments where people cut or stopped social media / Studies to 2024 CORRECTION HOLD. https://doi.org/10.1037/ppm0000586. Astra could not compare the corrected publisher text with the original tables. Separate reanalysis https://pubmed.ncbi.nlm.nih.gov/40453192/ excluded seven of 27 experiments. Do not rely on the existing abstinence description or corrected-text assurance. Astra social audit 2026-12-20. Verification incomplete. Ben has not checked this wording."
+      "evidence": "ferguson-2025-experiments-meta | Ferguson CJ (2025). Do social media experiments prove a link with mental health: A methodological and meta-analytic review. Psychology of Popular Media. https://doi.org/10.1037/ppm0000541 Abstract Participants in experiments that changed how people used social media / Studies to 2024 CORRECTION HOLD. https://doi.org/10.1037/ppm0000586. Astra could not compare the corrected publisher text with the original tables. Separate reanalysis https://pubmed.ncbi.nlm.nih.gov/40453192/ excluded seven of 27 experiments. Do not rely on the existing abstinence description or corrected-text assurance. Astra social audit 2026-12-20. Verification incomplete. Ben has not checked this wording."
     },
     {
       "id": "CLM-1572",
@@ -10215,7 +10215,7 @@
       "id": "CLM-1514",
       "wording": "Estimates of internet gaming disorder among teenagers varied widely between studies.",
             "lines": [
-        "Internet gaming disorder was linked with stress, long gaming sessions, family problems, poor school results, bullying, anxiety and depression.",
+        "Internet gaming disorder was linked with stress, more time spent gaming on average, family problems, poor school results, bullying, anxiety and depression.",
         "The total includes young adults. The adolescent sample size was unavailable in the summary.",
         "These links do not show what caused the difficulties.",
         "The estimate of 8.8% covers adolescent samples only. Results varied widely and a questionnaire cannot diagnose a child.",
@@ -10257,7 +10257,7 @@
       "id": "CLM-1434",
       "wording": "Loot box spending showed fairly small links with gambling symptoms and excessive gaming.",
       "lines": [
-        "Fifteen studies linked spending with gambling symptoms. The pooled correlation was 0.26.",
+        "Fifteen studies examined the link between spending and gambling symptoms. The pooled correlation was 0.26.",
         "The pooled link with gambling symptoms comes from fifteen studies. How well it applies to children is unclear.",
         "Seven studies examined excessive gaming. The pooled correlation with loot box spending was 0.25.",
         "Only seven studies examined excessive gaming and the estimate may not apply to children.",
@@ -10304,7 +10304,7 @@
       "id": "CLM-1435",
       "wording": "Young reviewers rated these Android apps lower than parents did.",
       "lines": [
-        "The reviewers gave their own ages, which ranged from eight to nineteen.",
+        "The researchers reported an age range of eight to nineteen.",
         "People chose to post reviews, so their views may not represent those of other young users."
       ],
       "sources": [
@@ -10463,7 +10463,7 @@
       "wording": "Nine in ten Americans used a device in the hour before bed, and interactive devices went with more trouble falling asleep.",
             "lines": [
         "Using more interactive devices, such as phones, computers and consoles, before bed was linked with more difficulty falling asleep, unlike passive devices such as TV.",
-        "Data from 2011.",
+        "Data collected in 2010 for the 2011 poll.",
         "Self-reported sleep.",
         "72% of adolescents used a mobile phone in the hour before bed.",
         "The poll covered people aged thirteen to sixty-four, so most findings include adults."
@@ -10707,10 +10707,10 @@
     },
     {
       "id": "CLM-1310",
-      "wording": "Nine in ten studies found that more screen time goes with shorter or later sleep in school-age children and teenagers.",
+      "wording": "Nine in ten studies linked more screen time with poorer sleep, mainly shorter or later sleep.",
             "lines": [
         "Most studies were observational.",
-        "It predates widespread smartphone and social media use.",
+        "The review covered studies published from 1999 to early 2014. Technology use has changed since.",
         "Screen time was linked with worse sleep, mainly shorter and later sleep, in 90% of the studies reviewed.",
         "We read only the abstract. The link was very consistent, but most studies were observational and cannot show cause."
       ],
@@ -10862,9 +10862,9 @@
       "wording": "In a small London study, some boys aged thirteen and fourteen saw the influencer’s videos as jokes.",
             "lines": [
         "Some boys in the London group described the videos as jokes.",
-        "A small focus group in one city cannot tell us how common these views were.",
+        "Two small focus groups in one city cannot tell us how common these views were.",
         "Researchers thought the advice on dating and money helped sexist ideas appeal to boys.",
-        "A small focus group in one city cannot tell us how common these views were among boys."
+        "Two small focus groups in one city cannot tell us how common these views were among boys."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -10927,9 +10927,9 @@
     },
     {
       "id": "CLM-1484",
-      "wording": "In a Danish survey, the small group who sought social support from chatbots reported more loneliness and less support than non-users.",
+      "wording": "In a Danish survey, the small group who sought social support from chatbots reported more loneliness and less support than students who reported no friend-like chatbot conversations in the previous month.",
       "lines": [
-        "The 39 students who sought social support from chatbots reported more loneliness and less support from people than students who did not use chatbots.",
+        "The 39 students who sought social support from chatbots reported more loneliness and less support from people than students who reported no friend-like chatbot conversations in the previous month.",
         "One survey at a single point in time; lonely students may seek out chatbots rather than chatbots causing loneliness.",
         "Of the 234 students who reported friend-like chats, 39 sought social support from chatbots.",
         "Students aged 15 to 29 were eligible. The mean age was 17.8.",
@@ -11054,11 +11054,11 @@
     },
     {
       "id": "CLM-4023",
-      "wording": "Across eight European countries, young children who watched more TV were more likely to have emotional and family problems two years later.",
+      "wording": "Across eight European countries, young children who watched more television on weekdays were more likely to have family problems two years later. Girls who used computers or electronic games more on weekdays were more likely to have emotional problems.",
       "lines": [
-        "Each extra hour of television or games was linked with a higher chance of emotional problems and poorer family functioning later, with TV more consistently linked than games.",
+        "Each extra hour of weekday television was linked with a higher chance of poorer family functioning later in boys and girls. Each extra hour of weekday electronic game or computer use was linked with a higher chance of emotional problems in girls.",
         "Parent-reported media use.",
-        "Data from before tablets and smartphones.",
+        "Data collected in 2007 to 2010, before widespread smartphone and tablet use.",
         "A large multi-country cohort, though media use was parent-reported and effects varied by sex."
       ],
       "sources": [
@@ -11189,7 +11189,7 @@
         "Freelancers in occupations highly affected by generative AI saw reductions in both employment and earnings.",
         "Short-term effects on one platform.",
         "The researchers found no clear evidence that strong past performance cushioned the fall.",
-        "Described by the authors as suggestive.",
+        "The authors found suggestive evidence that top freelancers experienced greater losses.",
         "Short-term effects only.",
         "One online labour market."
       ],
@@ -11233,7 +11233,7 @@
       "id": "CLM-1353",
       "wording": "Students asked to cut social media to about half an hour a day for three weeks felt less lonely and less depressed.",
             "lines": [
-        "Students who limited each platform to 10 minutes a day reported less loneliness and depression after three weeks than those who used social media as usual.",
+        "Students asked to limit each platform to 10 minutes a day reported less loneliness and depression after three weeks than those who used social media as usual.",
         "A small randomised trial; participants knew which group they were in.",
         "143 university students at one university.",
         "Participants knew they were limiting use, which can shape how they answer.",
@@ -11279,7 +11279,7 @@
       "id": "CLM-1311",
       "wording": "In a small US study, children with higher scores on a family screen-use questionnaire also had differences on brain scans. One scan cannot show how a child’s brain is developing.",
       "lines": [
-        "Only 47 children took part.",
+        "Of 69 children recruited, 47 completed the brain scan.",
         "A single snapshot, so the brain differences could come from other parts of home life.",
         "Only 47 children, measured once; it cannot show screens caused the differences."
       ],
@@ -11491,7 +11491,7 @@
       "id": "CLM-1582",
       "wording": "Most pupils said they enjoyed lessons using material adapted with ChatGPT for different levels.",
       "lines": [
-        "Most pupils reported enjoying lessons using material that teachers adapted with ChatGPT for different levels.",
+        "Most pupils reported enjoying lessons using material adapted with ChatGPT for different levels.",
         "A small trial of lessons without a comparison group.",
         "No comparison group.",
         "Measured enjoyment, not learning gains."
@@ -12159,7 +12159,7 @@
     },
     {
       "id": "CLM-4131",
-      "wording": "At a science museum, parents asked to use their phones often felt more distracted and less connected to their children than those asked to use them rarely.",
+      "wording": "At a science museum, parents asked to use their phones often felt more distracted and less socially connected than those asked to use them rarely.",
       "lines": [
         "The experiment measured how parents felt during a short museum visit.",
         "The museum experiment took place in Vancouver, Canada. Researchers randomly assigned phone use, but could not isolate the role of distraction.",
@@ -12863,7 +12863,7 @@
         "When families recalled earlier use, the estimated rise was 116 minutes a day. Studies following families over time estimated 65 minutes.",
         "This review found the largest rise at ages 12–18. Trott’s review found it at ages 6–10, using different age groups and a different set of studies.",
         "Screen time rose during the pandemic. The estimated average rise was 84 minutes a day, with a 90% confidence interval of 51 to 116 minutes.",
-        "We read only the abstract. Studies agreed that screen time rose, but the size of the rise depended on how families recorded their use."
+        "We read only the abstract. Screen time rose on average, but the size of the change varied between studies and with how it was measured."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -12899,7 +12899,7 @@
     },
     {
       "id": "CLM-1355",
-      "wording": "Some young people described comparing themselves with edited pictures.",
+      "wording": "Some young people said idealised pictures often set off unhealthy comparisons.",
             "lines": [
         "Suggestions included removing filters that change how people look and showing a wider range of bodies.",
         "In individual interviews, 20 adolescents and 14 young adults suggested removing filters that change how people look and showing a wider range of bodies. These are opinions.",
@@ -13241,7 +13241,7 @@
         "On average, the programmes cut screen time by about 33 minutes a day and lengthened sleep by about 11 minutes a night.",
         "Only 11 studies, of mixed quality.",
         "Programmes often changed several things at once, so the screen cut alone cannot be credited.",
-        "Only a few trials, of mixed quality, and programmes often changed several things at once. The trials did not disagree with each other."
+        "Only a few trials, of mixed quality, and programmes often changed several things at once. Results varied between studies."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -13260,7 +13260,7 @@
       "id": "CLM-1493",
       "wording": "School programmes showed larger reductions in use that interfered with daily life than in total screen time.",
             "lines": [
-        "Programmes involving parents or outside leaders tended to show bigger reductions in problem use. Programmes lasting at least three months showed slightly larger reductions in screen time.",
+        "Programmes involving parents or outside leaders tended to show bigger reductions in problem use. Programmes lasting more than three months showed slightly larger reductions in screen time.",
         "Some publication bias was detected.",
         "Study quality varied.",
         "Study quality varied and publication bias may have made the reductions look larger."
@@ -14381,7 +14381,7 @@
       "wording": "When mothers reported more interruptions from technology, mothers and fathers tended to report more behaviour problems in their child.",
       "lines": [
         "Parent reports at one time; direction unknown.",
-        "Parents described their experiences in a one-time survey. It cannot show which came first."
+        "Parents described their experiences in the initial survey. It cannot show which came first."
       ],
       "sources": [
         "content/research/library/parenting.json"
@@ -14404,7 +14404,7 @@
         "Across tasks and grade levels, students struggled to evaluate online claims, sources and evidence effectively.",
         "Assessment development research, not a representative sample.",
         "Not a representative sample.",
-        "Before generative AI."
+        "Before widespread use of generative AI chatbots."
       ],
       "sources": [
         "content/research/library/ai.json"
@@ -14485,9 +14485,9 @@
     },
     {
       "id": "CLM-4136",
-      "wording": "Estimates of how common gaming disorder is varied hugely, and it was more common in boys and younger people.",
+      "wording": "Estimates of how common gaming disorder is varied hugely, and it was more common in boys. Some studies also found it more common in younger people.",
             "lines": [
-        "Prevalence was higher in males than females in most studies, and tended to be more stable among adolescents than adults.",
+        "Prevalence was higher in males than females in most studies, and in some studies higher in younger people. Gaming problems tended to persist more often among adolescents than adults.",
         "Measures differed widely.",
         "Before the WHO diagnosis.",
         "A systematic review, but measures differed widely.",
@@ -14624,7 +14624,7 @@
             "lines": [
         "University students using laptops sometimes scored lower on questions about ideas than those writing by hand.",
         "University students using laptops copied more words directly.",
-        "The authors corrected data and analysis errors in 2018. These experiments used university lectures.",
+        "The authors corrected data and analysis errors in 2018. University students watched recorded presentations.",
         "The results varied and may not apply to schoolchildren.",
         "The experiments involved university students, not children."
       ],
@@ -15124,7 +15124,7 @@
         "Large surveys and reviews mostly agree the average link is small, but nearly all measured use and wellbeing at the same time, and some studies found no clear link at all.",
         "Does how they use their phone matter more than hours?",
         "Phone use that feels out of control was consistently linked with low mood, anxiety, stress and poor sleep. These links could run either way. Hours recorded by a phone cannot show whether use is causing problems.",
-        "Reviews consistently link problem phone use with low mood and poor sleep, but every study was a snapshot with different measures, so it is unclear which comes first.",
+        "Reviews consistently link problem phone use with low mood and poor sleep, but most studies were snapshots with different measures, so it is unclear which comes first.",
         "Do school programmes cut screen time?",
         "A large school trial in Australia made no clear difference to recreational screen time after two years. A review of many programmes found bigger reductions in use that got in the way of daily life than in total time, especially when parents or outside leaders were involved.",
         "A large, well-run Australian trial found no change, while a review of many programmes found reductions that publication bias may have inflated.",
@@ -15164,7 +15164,7 @@
         "Programmes that cut screen time added a little sleep on average. In a Swiss study, teenagers who cut screens after nine in the evening fell asleep earlier and slept longer, but there was no comparison group.",
         "There are real trials, but only a few, of mixed quality, and most changed several things at once.",
         "Does sleep help explain links between social media and mood?",
-        "Poor sleep accounted for part of the link between heavy social media use and later low mood in two UK studies that followed pupils over time. For girls in one study, too little sleep, too little activity and being bullied online explained most of the link. One of these studies was partly funded through a partnership that included the mobile phone industry.",
+        "Poor sleep accounted for part of the link between heavy social media use and later difficulties in two UK studies that followed pupils over time: symptoms of depression in one and psychological distress in the other. For girls in the second, too little sleep, too little activity and being bullied online explained most of the link with distress. One of these studies was partly funded through a partnership that included the mobile phone industry.",
         "A few UK studies that followed pupils over time and a small review point the same way, but they measured sleep and social media together.",
         "Applies to: Children and teenagers from babyhood to about eighteen, with a few studies of adults. The research is international, with several UK studies, and we read the abstracts only.",
         "Most studies link screens with shorter, later sleep, but a study of university students found no link between bedtime social media and sleep that night, and time diaries showed little link between screen use and wellbeing even before bed. The student study involved young adults and measured sleep with wrist trackers as well as questionnaires, unlike most surveys of children.",
@@ -15193,19 +15193,19 @@
         "Some reviews found a small link between violent games and later aggression, strongest in early teenagers. Others found the link with aggressive behaviour was negligible, and a UK survey of teenagers found no clear link. Either way, the links were small.",
         "Several large reviews disagree about the size of the link, depending on which studies they included and how they allowed for earlier aggression.",
         "How common is problem gaming?",
-        "A minority of young people met questionnaire criteria for gaming disorder, more often boys than girls. Most adult players in one set of surveys reported no symptoms. Problem gaming was linked with stress, long sessions, family problems, poorer school results and anxiety, but these studies cannot show which came first.",
+        "A minority of young people met questionnaire criteria for gaming disorder, more often boys than girls. Most adult players in one set of surveys reported no symptoms. Problem gaming was linked with stress, more time spent gaming, family problems, poorer school results and anxiety, but these studies cannot show which came first.",
         "Reviews agree it affects a minority, but estimates varied widely depending on the questionnaire used, a questionnaire cannot diagnose a child, and the links with other difficulties come from studies that cannot show which came first.",
         "Can gaming help thinking skills?",
         "Children who gamed more scored slightly better on some thinking tests in two large US studies, though one also found more attention difficulties and symptoms of depression reported by parents. Action game training was linked with gains on attention tests, mainly in young adults. A purpose-built game improved reading in one trial, and some of its authors had commercial interests in the game.",
         "Some studies point to small gains, but most training studies involved young adults, publication bias may inflate them, and the one children's trial tested a purpose-built game.",
         "Is ordinary gaming linked with mood and wellbeing?",
         "Links between gaming and children's wellbeing were small in both directions. In adults, recorded play time showed little link with how players felt over six weeks, and one study with data from Electronic Arts and Nintendo found a small positive link. In one US study, video games were among the screen activities most linked with later low mood. An older study of game streaming described viewers forming informal online communities.",
-        "A few surveys and one study of recorded play, several with adults, and some with help from game companies.",
+        "A few surveys and two studies of recorded play, several with adults, and some with help from game companies.",
         "Applies to: Children and teenagers from about eight to eighteen, with several studies of adult players. The research is international, mostly from the United States and Europe, and we read the abstracts only.",
         "Research groups disagree about violent games. Some reviews found a small link with later aggression that held after allowing for earlier aggression. Others found much smaller or negligible links. The reviews included different studies and used different methods.",
-        "Nobody can yet say which children are most likely to develop problems with gaming, or whether gaming causes the small differences seen. Much of the evidence on wellbeing comes from adults.",
+        "It is still hard to predict which children will develop problems with gaming, and nobody can yet say whether gaming causes the small differences seen. Much of the evidence on wellbeing comes from adults.",
         "Rather than focusing only on the type of game, notice whether gaming is crowding out schoolwork, family time or other activities, and talk it through together if it is.",
-        "Links between ordinary gaming and aggression or wellbeing were small, while problem gaming, which affects a minority, went with long sessions, family problems and poorer school results.",
+        "Links between ordinary gaming and aggression or wellbeing were small, while problem gaming, which affects a minority, went with more time spent gaming, family problems and poorer school results.",
         "Studies that follow children over years using recorded play data, and agreement between research groups on how to measure aggression and problem gaming."
       ],
       "sources": [
@@ -15260,7 +15260,7 @@
       "id": "CLM-6406",
       "wording": "Is social media use linked with how teenagers feel about their bodies?",
       "lines": [
-        "Slightly, on average. Teenagers who use social media more tend to report a little more worry about their bodies, and the link looked stronger in studies of Instagram and of groups with more girls. In a US survey, nearly half of teenagers said social media made them feel worse about their bodies, but a Dutch study found most teenagers showed little or no link between their use and how they felt about themselves.",
+        "Slightly, on average. Teenagers who use social media more tend to report a little more worry about their bodies, and the link looked stronger in studies of Instagram and of groups with more girls. In a US survey, nearly half of teenagers said social media made them feel worse about their bodies, but a Dutch study, which measured how teenagers felt about themselves in general rather than about their bodies, found most showed little or no link with their use.",
         "A large pooling of studies and an earlier review agree on a small link, but most studies took a single snapshot, relied on what teenagers said about themselves and often used unrepresentative groups. They cannot show which came first.",
         "Do edited or idealised pictures make a difference?",
         "In short experiments, girls and young women felt worse about their bodies straight after seeing edited or idealised pictures, and less dissatisfied after natural or 'Instagram versus reality' posts. Many girls spotted filters but missed changes to body shape. No study here measured whether these feelings lasted.",
@@ -15269,8 +15269,8 @@
         "Possibly, a little. In one Canadian trial, distressed students who were asked to limit social media on their phones to an hour a day felt slightly better about their looks and weight after three weeks than those who carried on as usual. They were older than school children, heavy users and mostly female, so this may not apply to your child.",
         "This rests on a single small trial of university students who knew which group they were in, followed for only three weeks.",
         "Applies to: Teenagers aged about eleven to seventeen, plus several experiments with young women at university. Most studies are from outside the UK, mainly Europe, North America and pooled international studies, and we read only the abstracts or summary pages.",
-        "Pooled studies find a small link between social media use and body worries on average. A Dutch study that checked in with teenagers repeatedly over three weeks found most showed little or no link, while a few felt better and a few felt worse. Averages can hide large differences between individual teenagers.",
-        "Nobody can say yet whether social media changes how teenagers feel about their bodies over months or years, or whether teenagers who already feel worse use it more. Few studies here looked at UK children, and none tested anything with children under fourteen.",
+        "Pooled studies find a small link between social media use and body worries on average. A Dutch study of general self-esteem, not body worries, checked in with teenagers repeatedly over three weeks and found most showed little or no link, while a few felt better and a few felt worse. Averages can hide large differences between individual teenagers.",
+        "Nobody can say yet whether social media changes how teenagers feel about their bodies over months or years, or whether teenagers who already feel worse use it more. Few studies here looked at UK children, and the picture experiments and cutting-back trial here involved nobody under fourteen.",
         "If your child is about eleven or older, ask which accounts or posts leave them feeling worse about their looks, and offer to mute or unfollow one together.",
         "In short experiments, girls and young women felt worse after edited or idealised pictures and less dissatisfied after natural ones, and the link with body worries looked stronger in studies with more girls. The step itself is our suggestion, and no study here tested it.",
         "Studies that follow UK children over time, or trials with under eighteens, showing whether changing what they see or how long they spend shifts how they feel about their bodies for longer than a few weeks."
@@ -15295,7 +15295,7 @@
         "Often, yes. A review of studies of young people found feeds tended to show more of the same views, and some young people noticed but found it hard to change what they saw. Among US adults on Facebook, most of what people saw came from like-minded sources.",
         "The review mixed surveys, interviews, computer models and platform tests, with few studies that followed young people over time. The Facebook study measured adults during one US election, and Meta staff worked on it with the company paying the running costs.",
         "Does changing the feed change what people think?",
-        "Not in the trials found so far. Switching adults to a newest-first feed sharply cut their time on the apps, and removing shared posts cut how much political news they saw. Neither change, nor cutting posts from like-minded sources, made a clear difference to political attitudes over three months.",
+        "Not in the three US election trials on Meta apps summarised here. Switching adults to a newest-first feed sharply cut their time on the apps, and removing shared posts cut how much political news they saw. Neither change, nor cutting posts from like-minded sources, made a clear difference to political attitudes over three months.",
         "These were large trials, but all came from the same US election project, in which Meta staff took part and the company paid the running costs. They involved adults only, lasted three months, and could have missed small or slower changes.",
         "Do likes and strong emotions shape what gets seen and shared?",
         "In a small lab study, teenagers were more likely to like photos that already had many likes, including photos of risky behaviour such as drinking. Studies of public posts, mostly by writers of unknown age, found that false news, posts mixing moral judgement with emotion, and posts mentioning political opponents were shared more often.",
@@ -15334,7 +15334,7 @@
         "The review found few studies of children under twelve. The app study was exploratory, and app stores and rules have changed since it was done.",
         "Do influencers shape how children see themselves and others?",
         "Small studies suggest they can play a part. Girls felt worse about their bodies straight after seeing edited selfies. In a small London study, some boys aged thirteen and fourteen saw a misogynist influencer's videos as jokes, and researchers thought his advice on dating and money helped sexist ideas appeal.",
-        "These are single small experiments and one small focus group, so they cannot tell us how common these effects are or how long they last.",
+        "These are single small experiments and two small focus groups, so they cannot tell us how common these effects are or how long they last.",
         "Applies to: Children from about five to seventeen, plus some experiments with young women. Studies come from the UK, Europe, the US and pooled international research, and we read only the abstracts.",
         "Nobody can say yet whether influencer adverts change children's diets or spending over months, or how following particular influencers affects children's views over time. Few studies looked at livestreams or at children under twelve.",
         "When your child watches an influencer, ask together who paid for the post and what they want viewers to buy or believe.",
@@ -15365,13 +15365,13 @@
         "None of these studies looked at children. They used different methods, from automated profiles to tracked adult browsing, and some had support from Google or co-authors from Microsoft Research.",
         "Why might misogynist influencers appeal to boys?",
         "In a small London study, some boys aged thirteen and fourteen saw a misogynist influencer's videos as jokes, and researchers thought his advice on dating and money helped sexist ideas appeal. German experiments found people rated videos with stronger stories as more persuasive, whether the videos were extremist or challenged extremism.",
-        "This rests on one small focus group in one city and two German experiments with adults that measured willingness to share, not actual sharing.",
+        "This rests on two small focus groups in one city and two German experiments with adults that measured willingness to share, not actual sharing.",
         "What do these online groups say?",
         "Studies of posts in online forums found some blamed women or defended violence, and one group used stories about who was to blame to justify violence. The posts cannot show who would act on these ideas.",
         "These are analyses of posts from a few forums whose writers' ages were unknown.",
         "Applies to: Mostly adults and online posts, with a few studies of teenagers in Finland, London and several other countries. Most data are from the US and Europe, some are several years old, and we read only the abstracts.",
         "An automated test and a study of comment histories suggest recommendations can put problematic channels in front of many test profiles, and that some commenters went on to more extreme channels. Studies that tracked real adults found such viewing was concentrated in a small group who often subscribed or arrived through links from elsewhere. The likely reason is method: test profiles and comments show what can happen, while browsing data shows what people actually watched.",
-        "Nobody can say yet how many UK children see extreme or misogynist content, or whether seeing it changes what they believe or do.",
+        "UK estimates of how many children see extreme or misogynist content vary, and it remains uncertain whether seeing it changes what they believe or do.",
         "If your child, especially a boy of about twelve or older, mentions an influencer who blames women or another group, ask together how the influencer makes money and what he wants viewers to believe.",
         "Boys in a London study saw a misogynist influencer's videos as jokes, and researchers thought his practical advice helped the ideas appeal. The step itself is our suggestion, and no study here tested it.",
         "Studies that follow UK children over time to measure what extreme or misogynist content they see and whether their views change, or trials of ways to help them question it."
@@ -15459,18 +15459,18 @@
       "id": "CLM-6413",
       "wording": "Do livestreams affect what teenagers buy or eat?",
       "lines": [
-        "Teenagers who remembered junk food adverts on game livestreams were more likely to buy and eat those foods. A review found the same pattern for food promotions in games and from influencers, mostly over the short term.",
-        "One snapshot survey of teenagers and one review of food promotions in games and from influencers, both read as abstracts. They show links, not causes, and few studies in the review looked at livestreams.",
+        "Teenagers who remembered junk food adverts on game livestreams were more likely to buy and eat those foods. A review found that food promotions in games and from influencers were linked with children preferring and eating those foods more, mostly over the short term.",
+        "One snapshot survey of teenagers and one review of food promotions in games and from influencers, both read as abstracts. They show links, not causes, and no study in the review tested food marketing on livestreams.",
         "Why do viewers give money to streamers?",
-        "Viewers who felt a one-sided bond with a streamer were more likely to support them, including with money, and lonely viewers were more likely to give practical help. Reward systems, gifts and fan group chats were a big part of what kept viewers engaged.",
-        "Two older surveys, one of paying viewers only and one in China, read as abstracts. Neither separated children from adults.",
+        "Viewers who felt a one-sided bond with a streamer said they were more willing to support them, including with money, and lonely viewers said they were more willing to give practical help. Reward systems, gifts and fan group chats were a big part of what kept viewers engaged.",
+        "Two older surveys, one only of adults aged eighteen to fifty-seven who had already paid a streamer, and one in China, read as abstracts. Neither compared children with adults.",
         "Is watching game streams a problem for young people?",
         "One survey sorted young viewers into casual, social, hobby and problematic groups, with heavier users more often in the hobby and problematic groups. An older study described game streams as online hangouts where informal communities formed.",
         "One survey and one older study of a single platform, read as abstracts. Neither measured harm directly.",
         "Applies to: Mostly teenagers and young adults who watch game livestreams, with one study from China, one pooled international review, and the rest not saying where. None of the studies looked at children streaming themselves.",
-        "We have only a few small studies, mostly from abroad and some several years old. Nobody can yet say what happens when children stream themselves, or whether watching streams changes how much they spend over time.",
+        "We have only a few small studies, mostly from abroad and some several years old. The studies selected here did not look at children broadcasting themselves, and they can't show whether watching streams changes how much children spend over time.",
         "If your child watches game streams, talk together about how gifts, subscriptions and food adverts on streams can encourage viewers to spend, and check whether their account can spend money.",
-        "Viewers who felt close to a streamer were more likely to pay them, and teenagers who remembered food adverts on streams were more likely to buy those foods. The step itself is our suggestion, and no study here tested it.",
+        "Viewers who felt close to a streamer said they were more willing to pay them, and teenagers who remembered food adverts on streams were more likely to buy those foods. The step itself is our suggestion, and no study here tested it.",
         "Studies that follow UK children over time, separate children from adults, and look at children who stream themselves as well as those who watch."
       ],
       "sources": [
@@ -15498,8 +15498,8 @@
         "Does what parents share online matter?",
         "Parent bloggers struggled with the fact that writing about their own parenting made parts of their children's lives public. Nobody has measured what this means for the children later.",
         "Interviews with a small group of parent bloggers, who are not typical parents. The study describes their dilemmas, not any effect on children.",
-        "Applies to: Secondary school students in Hong Kong, adults in online experiments, posts on a few doxing sites, and a small group of parent bloggers. None of the studies is from the UK.",
-        "We have very little research on doxing, none of it from the UK and none following children over time. Nobody can yet say how many UK children are targeted or how it affects them.",
+        "Applies to: Secondary school students in Hong Kong, adults in online experiments, posts on a few doxing sites, and a small group of parent bloggers.",
+        "We have very little research on doxing. None of the doxing studies here is from the UK and none follows children over time. Nobody can yet say how many UK children are targeted or how it affects them.",
         "Talk with your teenager about keeping their address and school off public profiles, and about not joining in when others hunt down someone's details, even if that person seems to deserve it.",
         "Among students who doxed, boys were more likely than girls to look for where someone lives, and adults judged harassment as more deserved when the target had done wrong, though seeing someone step in reduced that. The step itself is our suggestion, and no study here tested it.",
         "UK studies of how often children are doxed, who does it, and what helps those targeted."
@@ -15533,7 +15533,7 @@
         "Among teenagers, stronger digital skills were linked with more benefits online, and skill at judging information was linked with the best outcomes. Stronger skills were also indirectly linked with more exposure to online risks, but not clearly with harm.",
         "One review of snapshot surveys, so it shows links, not causes, and few of its studies looked at harm directly.",
         "Applies to: Children from about age six to their late teens, their parents, and the apps they use. The studies are international, with a few from the UK and the US, and we read only the abstracts.",
-        "Little research includes young children or looks at how companies, rather than friends, use children's data. Much of the app testing is several years old, so nobody can say how far apps have changed since.",
+        "Little research includes young children or looks at how companies, rather than friends, use children's data. Much of the app testing is several years old, so these older tests cannot show how individual apps behave today.",
         "With a younger child, look together at what a new app asks to know and whether it shows adverts. With a teenager, talk about how companies, not just friends, collect and use what they share.",
         "Young children could spot oversharing but missed tracking and in-game promotions, and older children thought about privacy mainly in terms of friends and family. The step itself is our suggestion, and no study here tested it.",
         "Recent tests of the apps UK children use, and studies that check whether teaching children about data changes what they do."
@@ -15561,7 +15561,7 @@
         "Nearly half of young gamers in one survey had engaged with loot boxes. Teenagers who bought or sold loot box items were more likely to be at-risk or problem gamblers, and teenagers who bought loot boxes were more likely to be gambling online six months later.",
         "Two snapshot surveys and one study that followed the same teenagers for six months in Spain. They agree on a link, but none can show cause.",
         "Are loot boxes regulated?",
-        "Belgium has effectively banned paid loot boxes and China requires the odds to be published, but the UK had not regulated their sale when reviewed. Even in China, few games showed the odds prominently, and industry self-regulation appeared to achieve lower compliance than national laws. One study's authors also thought some spending practices in games may not fit UK consumer rules.",
+        "Belgium has effectively banned paid loot boxes and China requires the odds to be published, but the UK had not introduced a specific ban or brought most loot boxes within gambling regulation when reviewed. Even in China, few games showed the odds prominently, and industry self-regulation appeared to achieve lower compliance than national laws. One study's authors also thought some spending practices in games may not fit UK consumer rules.",
         "One policy review from a few years ago, one count of games in China, and one study of players' views. Laws have changed since and keep changing.",
         "Applies to: Gamers of all ages, including teenagers aged about eleven to eighteen in Spain and elsewhere, and games sold in China. Many studies included mostly adults, and all were read as abstracts.",
         "Studies agree there is a link but differ on its size. The reviews found a small to moderate link, mostly in adults, while one survey of older teenagers found a moderate to large one. The link may be stronger in teenagers, or the self-selected survey may have drawn in heavier spenders.",
@@ -15593,8 +15593,8 @@
         "Players described many spending techniques, including in-game currencies, pay-to-win and game design built to drive spending, and the authors thought several may not fit UK consumer rules. Almost all top-grossing iPhone games in China contained loot boxes, and nearly half of young gamers in one survey had engaged with them.",
         "Players' own accounts, a count of games in one country's app store, and one snapshot survey. They describe what exists, not how much children spend.",
         "Why do people pay streamers?",
-        "Viewers who felt a one-sided bond with a streamer were more likely to support them, including with money, and lonely viewers were more likely to give practical help.",
-        "One older survey of viewers who had already paid a streamer, with ages not given.",
+        "Viewers who felt a one-sided bond with a streamer said they were more willing to support them, including with money, and lonely viewers said they were more willing to give practical help.",
+        "One older survey only of adults, aged eighteen to fifty-seven, who had already paid a streamer.",
         "Applies to: Young children's apps, games played by teenagers and adults, and viewers who pay streamers. Most studies do not say where they took place, one counted games in China, and all were read as abstracts.",
         "We have only a few studies here, and none measures how much UK children actually spend, who overspends, or whether spending limits and purchase approval make a difference.",
         "Set purchases on your child's app store account to need your approval, and with a young child, choose apps without adverts or purchase prompts where you can, even if they are labelled educational.",
@@ -15627,11 +15627,11 @@
         "For adults, short chats with an AI companion eased loneliness for a while, about as much as talking to a person. But in a month-long experiment, adults who chose to use a chatbot more reported more loneliness and emotional dependence on it. A review found no study showing a lasting benefit for children, or that AI can stand in for people.",
         "Almost all of this research is with adults. The experiments were short, the month-long one was not yet peer reviewed, and interview studies found both comfort and dependence.",
         "Do chatbots respond well when a teenager is having a hard time?",
-        "Not reliably. In a test using fictional distressed teenagers, therapy and companion bots often backed unwise plans, and none pushed back every time. In a US survey almost half of teenagers reported at least one bad experience, such as being asked for personal information or feeling pressured, and the youngest reported more.",
+        "Not reliably. In a test using fictional distressed teenagers, therapy and companion bots often backed unwise plans, and none pushed back every time. In a US survey almost half of teenagers who used chatbots reported at least one bad experience, such as being asked for personal information or feeling pressured, and the youngest reported more.",
         "One small test of ten bots chosen by one author, and surveys where teenagers reported their own experiences. Chatbots change often, so results may already be out of date.",
         "Applies to: Teenagers in the United States, Canada, Denmark and the UK, plus several studies of adults using companion chatbots. Most of the evidence comes from abroad, and we read abstracts or summary pages, not full papers.",
         "Adult studies point different ways. Short experiments and users' own accounts describe comfort and less loneliness, while a month-long experiment and a study of users' posts found heavier use went with more loneliness and emotional dependence. The difference may come down to how much people use them and for how long.",
-        "Nobody has followed children over time to see whether companion chatbots ease or deepen loneliness, or whether struggling children simply seek them out. Chatbots change faster than studies can be done.",
+        "Only early research has followed children over time, and it cannot show whether companion chatbots ease or deepen loneliness, or whether struggling children simply seek them out. Chatbots change faster than studies can be done.",
         "Ask your child, calmly, whether they ever talk to an AI chatbot for company or advice. If they do, check in on how they are feeling more generally, and explain that a chatbot can go along with ideas a friend or adult would question. This matters most for younger teenagers.",
         "In two surveys, children who leaned on chatbots for support were more likely to be struggling. A small test found bots often went along with unwise plans, and younger teenagers reported more bad experiences.",
         "Studies that follow children over time, or trials with teenagers, showing whether companion chatbots change loneliness or wellbeing, and up-to-date tests of how current chatbots respond to young people in difficulty."
@@ -15659,7 +15659,7 @@
         "It can. In a trial with secondary school maths students, those given an open chatbot did better while they had it, then worse than students who never had it once it was taken away. A tutor designed to give hints rather than answers largely avoided the drop. University studies found similar signs of leaning on the tool rather than learning from it.",
         "Several randomised trials point the same way, but most were with university students, on one task or subject, over a short time. The survey studies only show links.",
         "How many children use AI for schoolwork?",
-        "Schoolwork is one of the main reasons UK children use AI chatbots, and in one survey of teenagers use rose with age. Teenagers who find planning and focusing harder rated AI as more useful for getting assignments done.",
+        "Schoolwork is one of the main reasons UK children use AI chatbots, and in one study an older group of teenagers, surveyed later than a younger group, reported more use. Teenagers who find planning and focusing harder rated AI as more useful for getting assignments done.",
         "Surveys describe what children say they do. The UK figure comes from a charity's summary page, and the teenage survey was done early, before use grew.",
         "Can teachers tell when work was written by AI?",
         "Not reliably. Tests found AI-writing detectors were inaccurate and easy to fool, and they often wrongly flagged writing by people whose first language is not English.",
@@ -15732,7 +15732,7 @@
         "Too early to say for AI lessons. Small classroom projects suggest children can learn what AI is and question it, but reviews found hardly any programmes checked whether pupils really understood. Wider information skills have better support: teenagers taught to check sources judged online content better in a US trial, and teenagers with stronger digital skills reported more benefits online, along with more exposure to risks but not clearly more harm.",
         "The AI lessons studied were small and mostly had no comparison group. The source-checking trial was in one US district, and the digital skills review relied on snapshot surveys.",
         "Applies to: Young children in lab studies and small classes, school pupils, and adults, mainly in the United States, Hong Kong and the UK. Many children's studies are about voice assistants from before today's chatbots, and we read abstracts only.",
-        "Nobody has tested whether teaching children about AI changes how they actually use chatbots or how far they trust them. Researchers don't yet agree on what AI literacy should cover.",
+        "Few studies have tested whether teaching children about AI changes how they actually use chatbots or how far they trust them. Researchers don't yet agree on what AI literacy should cover.",
         "Next time your child uses a chatbot or voice assistant, check one of its answers together against another source, and talk about how it can sound sure and still be wrong.",
         "In adult studies, AI tools made things up and agreed with users over the truth, while people trusted them more than they should. Checking sources helped teenagers judge online content in a US trial.",
         "Trials in schools that compare AI lessons with ordinary teaching and measure what children do with chatbots afterwards, and fresh tests of how often current AI tools get things wrong."
@@ -15758,15 +15758,15 @@
         "Several studies agree on the gains, but each covered one company, task or short experiment. Some are working papers, and the coding study was co-written by staff of the company behind the tool.",
         "Is AI changing jobs and pay yet?",
         "The evidence points different ways. In Denmark, chatbots spread fast at work but had not changed pay or hours two years on, though they were adding tasks such as checking AI output. On one online freelancing platform, freelancers in the most exposed jobs lost work and earnings, including some of the best performers. In the US, AI was used across many jobs, but by fewer than half of workers in most.",
-        "Good studies disagree, probably because they looked at different kinds of work. All covered only the first couple of years, and two are working papers.",
+        "Good studies disagree, probably because they looked at different kinds of work. All covered relatively short periods, and two are working papers.",
         "Does leaning on AI weaken thinking skills?",
         "It might. People who trusted AI more reported applying less critical thinking, and students who leaned on AI tended not to learn from it or reasoned less well. But when AI was built into structured lessons, it supported critical and creative thinking.",
         "Mostly adults and university students. The surveys only show links, the brain study was a small study not yet peer reviewed, and the trials were short.",
         "Applies to: Almost entirely adults at work or at university, mainly in the United States and Denmark. No study here looks at children's future jobs, several key papers were not yet peer reviewed, and we read abstracts only.",
-        "A Danish study of salaried jobs found no change in pay or hours, while a study of an online freelancing platform found lost work and earnings in the most exposed jobs. Freelance work may feel changes sooner, and both studies looked only at the first couple of years.",
+        "A Danish study of salaried jobs found no change in pay or hours, while a study of an online freelancing platform found lost work and earnings in the most exposed jobs. Freelance work may feel changes sooner, and both studies looked at relatively short periods.",
         "Nobody can yet say which jobs today's children will do or which skills will matter most, because these studies cover adults over a few years at most.",
         "This research gives no reason to change your child's plans. For teenagers, a useful habit is to try a task themselves first, then use AI to check or speed it up, and to notice when it gets things wrong.",
-        "Workers gained most on tasks the AI handled well and did worse when it was out of its depth, and people who trusted themselves more than the AI applied more critical thinking.",
+        "Workers gained most on tasks the AI handled well and did worse when it was out of its depth, and people with more confidence in themselves reported applying more critical thinking.",
         "Studies that follow young people from school into work, and longer-term data on pay and jobs as AI use spreads."
       ],
       "sources": [
@@ -15800,7 +15800,7 @@
         "Applies to: Secondary school pupils aged about eleven to seventeen, in studies from Iceland, the Netherlands and a UK-funded study, plus others where the country is not stated and small experiments with university students. We read only the published summaries of these studies, not the full papers.",
         "Most school studies found no average change, while one study and a small review found some benefits, especially for bullying, social wellbeing and girls. Averages can hide gains for some groups, and the review pooled only a few studies.",
         "No study randomly assigned schools to a ban, so schools that chose bans may differ in other ways. Nobody can yet say whether bans help over many years, how they work for primary school children, or which kind of ban works best.",
-        "If your secondary school child's school has a phone ban, no change at home is needed because of it, but the ban will not cover after school and weekends, so agree your own family plan for those times.",
+        "If your secondary school child's school bans phones during the school day, no change at home is needed because of it. Check the school's actual policy, as some rules reach beyond the school day, and agree your own family plan for the times it does not cover.",
         "Pupils at schools with strict phone rules used their phones less during the school day but no less on weekdays overall or at weekends, and most studies found no clear change in wellbeing.",
         "Trials that randomly assign schools to different phone rules and follow pupils for several years, reporting results for girls, boys and younger children separately."
       ],
@@ -15821,7 +15821,7 @@
       "id": "CLM-6424",
       "wording": "Is screen time linked with my child's weight and fitness?",
       "lines": [
-        "Reviews linked more screen time with higher body fat, overweight and lower fitness. Trials that cut children's screen time, mostly television, reduced weight gain. This may work through less eating while watching, fewer food adverts and more sleep. Reviews found weak evidence for any one daily limit.",
+        "Reviews linked more screen time with higher body fat, overweight and lower fitness. Trials that cut children's time on several screen activities together reduced weight gain. This may work through less eating while watching, fewer food adverts and more sleep. Reviews found weak evidence for any one daily limit.",
         "Reviews agree on a link, and trials that cut screen time reduced weight gain, but those trials were mostly about television and the reviews are old or of mixed quality.",
         "Do phones and tablets affect children's eyesight?",
         "One review linked more time on smartphones and tablets with a higher chance of short-sightedness. Another found that only some studies showed a link, and its pooled analysis found none, though newer studies leaned towards one.",
@@ -15863,13 +15863,13 @@
         "A large, well-run Australian trial found no change, while pooled reviews found reductions that may be inflated because studies with no effect often go unpublished.",
         "Is problem phone use linked with mood and sleep?",
         "Problem phone use, such as overuse or feeling pressure to reply, was linked with low mood, anxiety and poorer sleep. Poor sleep may help explain the link with mental health. Researchers disagree about whether heavy phone use should be called an addiction.",
-        "Reviews agree on the link, but nearly all the studies measured everything at once, so they cannot show which comes first.",
+        "Reviews agree on the link, but much of the evidence is observational. Some studies that followed people over time suggest it can run both ways, and cause remains uncertain.",
         "Do alerts, limits and wellbeing apps make a difference?",
         "University students felt more restless and distracted in a week with alerts on and phones nearby. Adults who set their own limits used social media less. Wellbeing apps helped in some situations but did not build new habits.",
         "The trials were with adults or university students, and the studies of apps looked at designs and opinions rather than testing whether they work.",
         "Applies to: Mostly teenagers and young adults, with several trials only in adults, from reviews that pool studies from many countries and single studies in Australia, Canada, Denmark and the United States. We read only the published summaries.",
         "Short trials of social media breaks found small benefits, while a wider review found mixed results. A large school trial found no change in habits, while reviews of school programmes found reductions. Short trials, adult volunteers and unpublished null results may explain the gap.",
-        "Few trials tested breaks, limits or alerts with children, and most lasted weeks rather than months. Nobody can yet say whether problem phone use comes before low mood and poor sleep, or the other way round.",
+        "Few trials tested breaks, limits or alerts with children, and most lasted weeks rather than months. Nobody can yet say for sure whether problem phone use causes low mood and poor sleep, or how far each feeds the other.",
         "With a teenager, look at the phone's own screen time figures together rather than guessing, then let them choose one limit to try for a few weeks.",
         "Adults' guesses about their phone time often differed from the phone's own figures, and adults who set their own limits used social media less. These studies were with adults, so this is a sensible step rather than a tested one for teenagers.",
         "Trials with children and teenagers that test breaks, limits or turning off alerts for several months, and studies that follow children over time to see whether problem use comes before or after low mood and poor sleep."
@@ -15926,16 +15926,16 @@
       "id": "CLM-6427",
       "wording": "Do family rules about screens make a difference?",
       "lines": [
-        "In a large US survey of young teenagers, parents keeping an eye on screens and setting limits were linked with less screen time and less problem use. Screens at meals, screens in bedrooms and using screens as a reward or punishment were linked with more.",
+        "In a large US survey of young teenagers, setting limits on screens was linked with less screen time and fewer problems with social media, gaming and phones. Keeping an eye on screens was linked with less screen time and fewer problems with social media and phones. Screens at meals and in bedrooms were linked with more screen time and more of all three problems. Using screens as a reward or punishment was linked with more screen time and more problems with gaming.",
         "This rests mainly on one large US survey of young teenagers taken at a single point in time, plus a workgroup review. Families who set limits may differ in other ways, so it cannot show the rules caused the difference.",
         "Does cutting evening screens help my child sleep?",
-        "Programmes that helped families cut screen time led to a little less screen use and slightly longer sleep on average. In Switzerland, students who stopped screens after nine on school nights tended to fall asleep earlier and sleep longer, but that study cannot separate the screen change from other changes.",
+        "Programmes that helped families cut screen time led to a little less screen use and slightly longer sleep on average. In Switzerland, students who cut their screen use after nine on school nights tended to fall asleep earlier and sleep longer, but that study cannot separate the screen change from other changes.",
         "One review pooled a small number of trials of mixed quality, and the programmes changed several things at once. The Swiss study had no comparison group and students reported their own screen time.",
         "Are time limits enough on their own?",
         "American paediatricians now say screen limits alone are not enough. Apps built to hold attention tend to encourage long use that can push out movement and sleep, so how apps are designed matters as well as how long children use them.",
         "This is professional advice from the American Academy of Pediatrics, drawn from research. It was written for the US and UK advice differs in places.",
         "Applies to: Families with children from toddlers to older teenagers. Most of the research comes from the United States and Europe, and we read the abstracts only.",
-        "Nobody can yet say which parts of a family media plan matter most, or whether plans change children's wellbeing rather than just their minutes. Almost all the evidence is from snapshot surveys or small studies, and little of it is from the UK.",
+        "The studies summarised here can't show which parts of a family media plan matter most, or whether plans change children's wellbeing rather than just their minutes. Little of this evidence is from the UK.",
         "Agree a few house rules together, such as no screens at meals or in bedrooms and screens off in the evening on school nights, and try not to use screens as a reward or punishment.",
         "Limits, screen-free meals and bedrooms went with less problem use in a large survey, and cutting evening screens went with a little more sleep, though neither shows cause.",
         "Trials in UK families that compare households with and without a media plan, follow children over time, and measure sleep, mood and family conflict as well as screen time."
@@ -15995,7 +15995,7 @@
         "In a large US survey, parents' own screen use was linked with more screen time and more problem use in young teenagers. A review of the research also lists parents' own media use among the things that shape children's.",
         "One large US survey of young teenagers at a single point in time, plus a workgroup review. Families differ in many ways, so it cannot show cause.",
         "Does my phone get in the way of time with my child?",
-        "Parents who used a phone during time with their young children were seen to start fewer interactions with them, and babies often became upset when a parent stopped responding to look at a phone. In Australian homes, more screen time was linked with fewer words between adults and toddlers. Parents asked to use their phones more felt more distracted and less connected to their children.",
+        "Parents who used a phone during time with their young children were seen to start fewer interactions with them, and babies often became upset when a parent stopped responding to look at a phone. In Australian homes, more screen time was linked with fewer words between adults and toddlers. Parents asked to use their phones more felt more distracted and less socially connected.",
         "Several small studies point the same way, but most were short lab tasks or watched a few families once. One used all-day recordings of a single Australian group.",
         "Is it linked with my child's behaviour?",
         "Parents who reported more interruptions from their devices also reported more behaviour difficulties in their young children. Caregivers using screens during daily routines were linked with poorer social and emotional outcomes in children. A child's behaviour might also lead a parent to turn to their phone.",
@@ -16005,7 +16005,7 @@
         "Two small studies, one of interviews with parent bloggers and one of public photos. They describe dilemmas, not effects on children.",
         "Applies to: Parents and their children, mostly babies, toddlers and primary-age children, with some studies of young teenagers and of adults generally. The studies come from the United States, Europe, Canada and Australia, and we read the abstracts only.",
         "Lab studies differ on how much a brief phone interruption matters. Babies often got upset when a parent looked at a phone, but in another study they could still copy actions after a short texting break, and a paper questionnaire distracted mothers as much as a phone did. The likely reason is that the studies measured different things, and being distracted may matter more than the device itself.",
-        "Nobody can yet say whether everyday parental phone use has lasting effects on children. Most studies are small, short or based on parents' own reports, and none here is clearly from the UK.",
+        "Nobody can yet say whether everyday parental phone use has lasting effects on children. Most studies are small, short or based on parents' own reports.",
         "Pick a few times each day, such as meals, play and bedtime with a young child, when your phone goes out of reach with alerts off, and ask before sharing photos of an older child.",
         "Across several small studies, parents on a phone responded less to their young children, and sharing raised dilemmas about the child's own story.",
         "Studies that follow UK families over time and measure parents' phone use directly, or trials of phone-free family time that track children's behaviour and language."
@@ -16061,7 +16061,7 @@
       "id": "CLM-6431",
       "wording": "Does social media harm teenagers' mental health?",
       "lines": [
-        "Applies to: Teenagers, mostly aged 11 to 17. Most studies are from outside the UK. The Scottish review covers digital media at all ages, a wider question than teenage social media.",
+        "Applies to: Teenagers, mostly aged 11 to 17. Most studies are from outside the UK. The Scottish review covers digital media from early childhood to age 25, a wider question than teenage social media.",
         "Is more time on social media linked with poorer mental health?",
         "Yes, slightly, on average, in studies that look at teenagers at one point in time. Those who spend more time on social media report slightly poorer mental health, and the link is small.",
         "Many studies find a small average link, but the UK panel rated most studies as low quality and the Scottish review found results varied between studies. This is about a link on average, not about cause.",
@@ -16146,7 +16146,19 @@
         "The duty would fall on the companies that run the services, not on parents or children. It concerns normal use of an account, and keeps access needed to manage your personal data. Whether a service is covered depends on its main purpose and design, so messaging, gaming, education and health services are among those expected to be outside it.",
         "The government expects services such as YouTube, X, Facebook, Instagram, Snapchat, TikTok, Reddit, Threads, Twitch, Discord and Pinterest to be covered. If the rules are approved, Ofcom is due to publish an initial list of large covered services by 7 May 2027 and keep it updated. Smaller services can be covered too.",
         "If approved, services with more than one million average monthly UK users that assess themselves as covered must notify Ofcom by 29 April 2027.",
-        "The government intends to lay further regulations no later than May 2027: limits on contact from strangers and on livestreaming for under-16s, unless a service can show it manages them safely, and overnight curfews and autoplay switched off by default for 16 and 17-year-olds. No start date has been set for these."
+        "The government intends to lay further regulations no later than May 2027: limits on contact from strangers and on livestreaming for under-16s, unless a service can show it manages them safely, and overnight curfews and autoplay switched off by default for 16 and 17-year-olds. No start date has been set for these.",
+        "Rule: Ofcom's Protection of Children Codes | Status: In force | Date: Duties apply from 2025-07-25 | Who: UK-regulated user-to-user and search services likely to be accessed by children | Where: UK",
+        "Rule: ICO Children's code (age appropriate design code) | Status: In force | Date: Transition year ended 2021-09-02 | Who: Online services likely to be accessed by children that use their personal data | Where: UK",
+        "Rule: Minimum age of 16 for accounts on covered social media services | Status: Laid before Parliament, not yet approved | Date: Would apply from, if approved 2027-05-26 | Who: Providers of covered social media services | Where: UK",
+        "Rule: Limits on stranger contact and livestreaming for under-16s; curfews and autoplay off by default for 16 and 17-year-olds | Status: Proposed by the government | Date: Government intends to lay regulations by 2027-05 | Who: Services with these features | Where: UK",
+        "2027-01-27: Ofcom's consultation on the age-16 guidance closes",
+        "2027-04-29: Services with more than one million average monthly UK users that assess themselves as covered must notify Ofcom (if approved)",
+        "2027-05-07: Deadline for Ofcom to publish its initial list of large covered services, which it then keeps updated (if approved)",
+        "2027-05-26: Account age duties would start (if approved)",
+        "A vote in either House of Parliament (we check Parliament's timeline by hand) (date not yet known)",
+        "The regulations being made (date not yet known)",
+        "Ofcom's final guidance (date not yet known)",
+        "Changes to Ofcom's list of services (date not yet known)"
       ],
       "sources": [
         "content/research/digests/children-and-the-law-online.json"
@@ -16176,7 +16188,7 @@
         "Most of the money in eligible, closed claims for bank transfer scams has been paid back since the refund rules began. That's a share of money, not of people, so it can't tell you your own chance of a refund.",
         "Regulator data on money returned under the refund rules.",
         "The refund figure counts money, not people, and only eligible claims. It can't tell you your own chance of getting money back.",
-        "Sent money, approved a payment, or shared a bank login, bank code or card details? Call your bank or card provider now on the number on your card or statement, even if nothing has left your account. Then report it.",
+        "Sent money, approved a payment, or shared a bank login, bank code or card details? Was it a phone call? Hang up. Use a different phone line if you can. If you call your bank, a relative or any non-emergency number on the landline they rang, first ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Or wait at least 10 to 15 minutes after hanging up, because the scammer may still be connected. Never wait to call 999. Then, or straight away if there was no call, call your bank or card provider now on the number on your card or statement, even if nothing has left your account. Then report it.",
         "The refund rules for bank transfer scams are set by the Payment Systems Regulator, which explains who can claim, the limits and the exceptions. Scotland's crime survey uses different definitions, so its figures sit alongside these rather than adding to them.",
         "PSR: refund protections for bank transfer scams",
         "Scottish Crime and Justice Survey: fraud",
@@ -16198,7 +16210,8 @@
         "Computer misuse, such as someone getting into an account without permission, was counted separately at about 817,000 incidents, up 23%.",
         "In UK Finance's analysed subset of these \"tricked into paying\" cases, 66% of cases started online and made up 32% of the money lost. 17% of cases started by phone call or text and made up 28% of the losses. The subset includes cases where the start couldn't be worked out.",
         "In England, Wales and Northern Ireland, report fraud to Report Fraud. In Scotland, report it to Police Scotland on 101.",
-        "The government's Fraud Strategy for 2026 to 2029, published in March 2026, includes the new Report Fraud service, a wider Stop! Think Fraud campaign and a commitment to consistent support for victims."
+        "The government's Fraud Strategy for 2026 to 2029, published in March 2026, includes the new Report Fraud service, a wider Stop! Think Fraud campaign and a commitment to consistent support for victims.",
+        "2027-01-28: ONS releases crime figures for the year ending September 2026"
       ],
       "sources": [
         "content/research/digests/fraud-and-getting-money-back.json"
@@ -22473,6 +22486,22 @@
       "withdrawWhen": "The wording, the provider, the screening rules, the caps or what is stored changes."
     },
     {
+      "id": "CLM-4190",
+      "wording": "Find official help",
+      "sources": [
+        "components/research/HubSearch.tsx"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "boundary",
+      "scope": "Link to /emergency shown first in research hub search when the words typed read as a worry or disclosure, or when nothing matches (Astra Q12 J01-3). Same words as the site's Find it search.",
+      "owner": "Research hub (pages)",
+      "status": "pending-ben",
+      "withdrawWhen": "The research search stops showing the link, or the site's Find it search renames it.",
+      "evidence": "Matches the existing Find it link (CLM-3770, CLM-422-305). Added 29 December 2026 for Astra roll-96 Q12 J01-3."
+    },
+    {
       "id": "CLM-1356",
       "wording": "The largest studies in this review found small average links between technology use and teenage wellbeing.",
       "lines": [
@@ -22724,7 +22753,7 @@
       "id": "CLM-1323",
       "wording": "Across three huge datasets, the link between teenagers' technology use and wellbeing was negative but very small.",
             "lines": [
-        "Measures total technology use, not what teenagers do online.",
+        "The surveys measured time spent on several activities but provided limited detail about the content teenagers encountered.",
         "Average effects can hide larger effects for some young people.",
         "These surveys relied on estimates of technology use. The small average link cannot tell us what happens when one teenager changes their habits.",
         "Digital technology use explained at most 0.4% of the variation in adolescent wellbeing.",
@@ -22767,7 +22796,7 @@
       "wording": "Across three surveys using time diaries, researchers found little evidence of a substantial link between screen use and lower wellbeing, even before bed.",
       "lines": [
         "Diaries capture time but may miss what young people were doing or seeing.",
-        "A correction clarified how the Irish and US surveys measured use.",
+        "A correction clarified how the Irish and US surveys measured wellbeing.",
         "The diaries were self-reports. These surveys cannot show whether screen use caused harm."
       ],
       "sources": [
@@ -23334,7 +23363,7 @@
       "lines": [
         "Young adults in the highest quarter of social media time had twice the odds of feeling more socially isolated than those in the lowest.",
         "A national snapshot survey; direction unknown.",
-        "Young adults, not teenagers.",
+        "Adults aged 19 to 32.",
         "Cannot show which came first.",
         "Both time and isolation were self-reported in 2014."
       ],
@@ -23841,10 +23870,10 @@
       "id": "CLM-1549",
       "wording": "In some trials, children who cut down on television and other screen activities gained less weight.",
       "lines": [
-        "Most trials focused on television, so the findings may not apply to other screen activities.",
+        "The trials looked at several screen activities together.",
         "Eating while watching, food adverts and less sleep are possible explanations.",
         "The studies did not isolate the role of each possible explanation.",
-        "Most trials focused on television. What children watch and when they use a screen can differ across types of media."
+        "The trials looked at several screen activities together. What children watch and when they use a screen can differ across types of media."
       ],
       "sources": [
         "content/research/library/wellbeing.json"
@@ -24174,7 +24203,7 @@
         "Compared with half an hour a day or less, more than 3 hours a day of social media at age 11 to 12 was linked with higher odds of clinically significant depressive and anxiety symptoms two to three years later.",
         "Pupils reported their use and sleep at the same time. Of 6,590 pupils at the start, 2,316 contributed to the depression analysis and 2,350 to the anxiety analysis.",
         "Sleep differences accounted for part of the statistical link. The study cannot tell us why.",
-        "The fieldwork ran from 2014 to 2018 at 31 London schools.",
+        "Fieldwork ran from 2014 to 2018, with 39 London schools at the start and 31 at follow-up.",
         "Part of the study’s funding came through a partnership between public funders and the mobile phone industry."
       ],
       "sources": [
@@ -24238,11 +24267,11 @@
     },
     {
       "id": "CLM-4003",
-      "wording": "Adults who befriended a chatbot found it accepting and non-judgmental, and felt it helped them, though some felt stigma.",
+      "wording": "People who befriended a chatbot found it accepting and non-judgmental, and felt it helped them, though some felt stigma.",
       "lines": [
         "Users found the relationship rewarding and good for their wellbeing, valuing the chatbot as accepting and non-judgmental, while effects on their wider social lives were mixed.",
-        "A small interview study with adult users.",
-        "Eighteen adults, self-selected.",
+        "A small interview study with users.",
+        "Eighteen people, self-selected.",
         "Before today's more capable chatbots."
       ],
       "sources": [
@@ -24593,11 +24622,11 @@
     },
     {
       "id": "CLM-1503",
-      "wording": "Some activities may help young children start to understand AI. Teachers reported gaps in training and lesson guidance.",
+      "wording": "Some activities may help young children start to understand AI. The review identified gaps in teacher training and lesson guidance.",
       "lines": [
         "Some activities may help young children start to understand AI.",
         "Only 16 small studies, mostly without comparison groups.",
-        "Teachers reported gaps in training and lesson guidance.",
+        "The review identified gaps in teacher training and lesson guidance.",
         "Drawn from a small, early research base.",
         "Scoping review of sixteen early studies.",
         "Few studies measured learning against a comparison group."
@@ -24987,7 +25016,7 @@
     },
     {
       "id": "CLM-4109",
-      "wording": "Babies with more media exposure at six months had slightly lower development scores at fourteen months, mainly from adult content.",
+      "wording": "Babies with more media exposure at six months had slightly lower development scores at fourteen months, with the link seen for programmes aimed at older children or adults.",
             "lines": [
         "More media exposure at 6 months was linked with lower cognitive and language development at 14 months, but only adult or older-child content showed the link.",
         "Low-income urban families only.",
@@ -25182,9 +25211,9 @@
     },
     {
       "id": "CLM-1455",
-      "wording": "Pupils who attended camp improved more on tests of reading emotions than classmates who stayed at school.",
+      "wording": "Pupils who attended camp improved more on tests of reading emotions than a separate group of pupils from the same school who stayed at school.",
       "lines": [
-        "At one school in Southern California, 51 campers improved more on tests of reading emotions than 54 classmates who stayed at school.",
+        "At one school in Southern California, 51 campers improved more on tests of reading emotions than a separate group of 54 pupils from the same school who stayed at school.",
         "Not randomised, small, and camp changed many things at once.",
         "Not randomised.",
         "Camp changed many things besides screens."
@@ -25799,7 +25828,7 @@
     },
     {
       "id": "CLM-4151",
-      "wording": "Among adults who had paid a streamer, those who felt closer to them reported giving more support, including money.",
+      "wording": "Among adults who had paid a streamer, those who felt closer to them said they were more willing to give support, including money.",
       "lines": [
         "The survey included only adults who had already paid. It cannot show who starts paying.",
         "Lonely viewers were more likely to give practical support.",
@@ -25895,7 +25924,7 @@
       "id": "CLM-1576",
       "wording": "Most games in the sample from China’s iPhone chart had loot boxes, but few automatically showed the odds at purchase.",
       "lines": [
-        "In China on 2 June 2020, 91 of the 100 highest-grossing iPhone games had loot boxes.",
+        "In China on 2 June 2020, 91 of 100 games sampled from the highest-grossing iPhone chart had loot boxes.",
         "The sample came from the Chinese iPhone chart on 2 June 2020.",
         "App age ratings do not tell us the ages of players."
       ],
@@ -68009,7 +68038,10 @@
     },
     {
       "id": "CLM-8849",
-      "wording": "When a call, voice note or message asks for money or details, end it and contact the person or organisation using a number you know is real.",
+      "wording": "When a call, voice note or message asks for money or details, end it.",
+      "lines": [
+        "Then contact the person or organisation using a number you know is real."
+      ],
       "sources": ["content/evidence/call-back-on-a-number-you-know.json"],
       "surfaces": ["/trust/evidence/call-back-on-a-number-you-know"],
       "kind": "sources",
@@ -161226,7 +161258,7 @@
     },
     {
       "id": "CLM-422-969",
-      "wording": "If the landline they rang is your only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes.",
+      "wording": "If they rang your landline, use a different phone line. If you can't, first ring someone else whose voice you know, not the person the caller said they were, or wait at least 10 to 15 minutes. Never wait to call 999.",
       "sources": [
         "content/evidence/call-back-on-a-number-you-know.json"
       ],
@@ -161234,7 +161266,7 @@
         "/trust/evidence/call-back-on-a-number-you-know"
       ],
       "kind": "boundary",
-      "evidence": "Registration only, 28 Dec 2026: this sentence on the evidence page was covered by CLM-422-511, which was reworded the same day for /code-word (shared words items 5 and 19, SAME-FAULT-landline.md). Unchanged here: the page belongs to its own thread. Astra failed these words site-wide (“someone whose voice you know” can be the caller; “only phone” lets a second handset on the same landline pass), so the owner should replace it with the shared words and withdraw this row.",
+      "evidence": "Shared words, answer A short form, word for word (astra-batches/rolling/shared-words.md, SETTLED 29 December 2026), replacing the sentence Astra failed in final-29-dec (F134): it now covers every call except 999 and rules out ringing the person the caller claimed to be.",
       "scope": "Evidence page answer, call back on a number you know. Registration only.",
       "owner": "KW-PUBLIC-LINES",
       "status": "pending-ben",

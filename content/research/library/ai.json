@@ -410,7 +410,7 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "Described by the authors as suggestive."
+          "certaintyWhy": "The authors found suggestive evidence that top freelancers experienced greater losses."
         }
       ],
       "doi": "10.1287/orsc.2023.18441"
@@ -2108,7 +2108,7 @@
       "year": 2025,
       "design": "cross-sectional",
       "country": "Denmark",
-      "headline": "In a Danish survey, the small group who sought social support from chatbots reported more loneliness and less support than non-users.",
+      "headline": "In a Danish survey, the small group who sought social support from chatbots reported more loneliness and less support than students who reported no friend-like chatbot conversations in the previous month.",
       "authors": "Herbener AB, Damholdt MF",
       "venue": "International Journal of Human-Computer Studies",
       "caveats": [
@@ -2149,9 +2149,9 @@
         },
         {
           "id": "herbener-2025-chatbot-loneliness-danish-2",
-          "statement": "The 39 students who sought social support from chatbots reported more loneliness and less support from people than students who did not use chatbots.",
+          "statement": "The 39 students who sought social support from chatbots reported more loneliness and less support from people than students who reported no friend-like chatbot conversations in the previous month.",
           "question": "What happens when children treat an AI as a friend?",
-          "population": "39 students seeking social support from chatbots and students who did not use chatbots",
+          "population": "39 students seeking social support from chatbots and students who reported no friend-like chatbot conversations in the previous month",
           "geography": "Denmark",
           "period": "Published 2025",
           "locator": "Methods (page 4) and results",
@@ -2435,11 +2435,11 @@
       "year": 2021,
       "design": "qualitative",
       "country": "Not stated in the abstract",
-      "headline": "Adults who befriended a chatbot found it accepting and non-judgmental, and felt it helped them, though some felt stigma.",
+      "headline": "People who befriended a chatbot found it accepting and non-judgmental, and felt it helped them, though some felt stigma.",
       "authors": "Skjuve M, Følstad A, Fostervold KI, Brandtzaeg PB",
       "venue": "International Journal of Human-Computer Studies",
       "caveats": [
-        "Eighteen adults, self-selected.",
+        "Eighteen people, self-selected.",
         "Before today's more capable chatbots."
       ],
       "verified": {
@@ -2452,7 +2452,7 @@
           "id": "skjuve-2021-human-chatbot-relationships-1",
           "statement": "Users found the relationship rewarding and good for their wellbeing, valuing the chatbot as accepting and non-judgmental, while effects on their wider social lives were mixed.",
           "question": "What happens when children treat an AI as a friend?",
-          "population": "Adults who had formed a friendship with a companion chatbot",
+          "population": "Users who had formed a friendship with a companion chatbot",
           "geography": "Not stated in the abstract",
           "period": "Published 2021",
           "locator": "Abstract",
@@ -2467,12 +2467,12 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "A small interview study with adult users."
+          "certaintyWhy": "A small interview study with users."
         }
       ],
       "sample": {
         "n": 18,
-        "unit": "adult users"
+        "unit": "users"
       },
       "doi": "10.1016/j.ijhcs.2021.102601"
     },
@@ -3953,7 +3953,7 @@
       "url": "https://doi.org/10.3390/su151814025",
       "kind": "study",
       "where": "Montevideo, Uruguay",
-      "method": "Test lessons in which teachers used ChatGPT to adapt learning material to pupils' different levels.",
+      "method": "Test lessons using learning material adapted with ChatGPT to pupils' different levels.",
       "topics": [
         "ai-in-schoolwork"
       ],
@@ -3980,7 +3980,7 @@
       "claims": [
         {
           "id": "jauhiainen-2023-chatgpt-primary-lesson-1",
-          "statement": "Most pupils reported enjoying lessons using material that teachers adapted with ChatGPT for different levels.",
+          "statement": "Most pupils reported enjoying lessons using material adapted with ChatGPT for different levels.",
           "question": "Does AI help or harm children's learning?",
           "population": "Pupils aged 8 to 14 in four classes at two Montevideo schools",
           "geography": "Montevideo, Uruguay",
@@ -4637,7 +4637,7 @@
       "year": 2023,
       "design": "report",
       "country": "International",
-      "headline": "Some activities may help young children start to understand AI. Teachers reported gaps in training and lesson guidance.",
+      "headline": "Some activities may help young children start to understand AI. The review identified gaps in teacher training and lesson guidance.",
       "authors": "Su J, Ng DTK, Chu SKW",
       "venue": "Computers and Education: Artificial Intelligence",
       "caveats": [
@@ -4673,7 +4673,7 @@
         },
         {
           "id": "su-2023-ai-literacy-early-years-2",
-          "statement": "Teachers reported gaps in training and lesson guidance.",
+          "statement": "The review identified gaps in teacher training and lesson guidance.",
           "question": "What do children need to understand about AI?",
           "population": "Young children in 16 empirical studies",
           "geography": "International",
@@ -5910,7 +5910,7 @@
       "claims": [
         {
           "id": "appel-2022-detecting-political-deepfakes-1",
-          "statement": "Analytic thinking, and in one study political interest, was linked with correctly identifying deepfakes and doubting a fake news story about a leaked video.",
+          "statement": "Analytic thinking was linked with correctly identifying deepfakes in two studies, and political interest in one of them. In a separate study, people higher in these traits were less likely to think a fake news story about a leaked video was accurate.",
           "question": "Can children tell what is real online?",
           "population": "Adults in three preregistered studies",
           "geography": "Not stated in the abstract",
@@ -6969,7 +6969,7 @@
       "venue": "Theory & Research in Social Education",
       "caveats": [
         "Not a representative sample.",
-        "Before generative AI."
+        "Before widespread use of generative AI chatbots."
       ],
       "verified": {
         "exists": "crossref",

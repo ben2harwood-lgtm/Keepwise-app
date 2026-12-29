@@ -6,7 +6,7 @@
       "heading": "Is social media use linked with how teenagers feel about their bodies?",
       "certainty": "limited",
       "why": "A large pooling of studies and an earlier review agree on a small link, but most studies took a single snapshot, relied on what teenagers said about themselves and often used unrepresentative groups. They cannot show which came first.",
-      "text": "Slightly, on average. Teenagers who use social media more tend to report a little more worry about their bodies, and the link looked stronger in studies of Instagram and of groups with more girls. In a US survey, nearly half of teenagers said social media made them feel worse about their bodies, but a Dutch study found most teenagers showed little or no link between their use and how they felt about themselves.",
+      "text": "Slightly, on average. Teenagers who use social media more tend to report a little more worry about their bodies, and the link looked stronger in studies of Instagram and of groups with more girls. In a US survey, nearly half of teenagers said social media made them feel worse about their bodies, but a Dutch study, which measured how teenagers felt about themselves in general rather than about their bodies, found most showed little or no link with their use.",
       "claims": [
         "fortunato-2026-body-image-meta-1",
         "fortunato-2026-body-image-meta-2",
@@ -39,14 +39,14 @@
     }
   ],
   "differ": {
-    "text": "Pooled studies find a small link between social media use and body worries on average. A Dutch study that checked in with teenagers repeatedly over three weeks found most showed little or no link, while a few felt better and a few felt worse. Averages can hide large differences between individual teenagers.",
+    "text": "Pooled studies find a small link between social media use and body worries on average. A Dutch study of general self-esteem, not body worries, checked in with teenagers repeatedly over three weeks and found most showed little or no link, while a few felt better and a few felt worse. Averages can hide large differences between individual teenagers.",
     "claims": [
       "fortunato-2026-body-image-meta-1",
       "valkenburg-2021-person-specific-self-esteem-1",
       "valkenburg-2021-person-specific-self-esteem-2"
     ]
   },
-  "uncertainty": "Nobody can say yet whether social media changes how teenagers feel about their bodies over months or years, or whether teenagers who already feel worse use it more. Few studies here looked at UK children, and none tested anything with children under fourteen.",
+  "uncertainty": "Nobody can say yet whether social media changes how teenagers feel about their bodies over months or years, or whether teenagers who already feel worse use it more. Few studies here looked at UK children, and the picture experiments and cutting-back trial here involved nobody under fourteen.",
   "forYou": {
     "text": "If your child is about eleven or older, ask which accounts or posts leave them feeling worse about their looks, and offer to mute or unfollow one together.",
     "why": "In short experiments, girls and young women felt worse after edited or idealised pictures and less dissatisfied after natural ones, and the link with body worries looked stronger in studies with more girls. The step itself is our suggestion, and no study here tested it."
