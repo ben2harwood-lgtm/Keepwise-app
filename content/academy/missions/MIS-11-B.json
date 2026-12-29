@@ -147,7 +147,7 @@
         "url": "https://www.reportfraud.police.uk/reporting-a-fraud/",
         "locale": "en-GB",
         "checkedDate": "2026-11-27",
-        "conditions": "For fraud in England, Wales or Northern Ireland that isn’t happening now, contact Report Fraud online or on 0300 123 2040. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss.",
+        "conditions": "For fraud in England, Wales or Northern Ireland that isn’t happening now, contact Report Fraud online or on 0300 123 2040. In Northern Ireland, call 101 instead if it happened in the last 24 hours, you know who did it and they live there, the person is vulnerable, or the police could save evidence or prevent a loss. On Tesco Mobile or giffgaff in Northern Ireland use 028 9065 0222 instead of 101.",
         "free": true
       },
       {
@@ -174,7 +174,7 @@
     },
     {
       "id": "map-jurisdiction",
-      "instruction": "Next, reporting. If anyone is in immediate danger or someone is threatening violence, call 999 now. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. In England, Wales or Northern Ireland, if the scam is still happening and it isn’t an emergency, call the police on 101. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101. Otherwise, in England, Wales and Northern Ireland, use Report Fraud on 0300 123 2040. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss. In Scotland, call Police Scotland on 101. The payment in this story was this morning, so this adult calls 101.",
+      "instruction": "Next, reporting. If anyone is in immediate danger or someone is threatening violence, call 999 now. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. In England, Wales or Northern Ireland, if the scam is still happening and it isn’t an emergency, call the police on 101. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101. Otherwise, in England, Wales and Northern Ireland, use Report Fraud on 0300 123 2040. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss. In Scotland, call 999 if the scam is happening right now. If it isn’t, call Police Scotland on 101. The payment in this story was this morning, so this adult calls 101.",
       "alternative": "Point to the line that fits this story: Northern Ireland, in the last 24 hours, so 101."
     },
     {
@@ -189,7 +189,7 @@
     },
     {
       "id": "if-then-plan",
-      "instruction": "Make a plan for yourself: “If I see a payment I don’t recognise, then I contact my bank straight away, using the number on my card.” Say it, write it or keep it in your head. You don’t have to tell anyone.",
+      "instruction": "Make a plan for yourself: “If I’m in danger, I call 999. If I’m afraid of someone who may be watching my accounts, I get advice first. Otherwise, if I see a payment I don’t recognise, then I contact my bank straight away, using the number on my card.” Say it, write it or keep it in your head. You don’t have to tell anyone.",
       "alternative": "You can share your plan or keep it to yourself. Both count as finished."
     }
   ],

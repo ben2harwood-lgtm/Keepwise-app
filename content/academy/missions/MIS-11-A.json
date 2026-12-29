@@ -122,7 +122,7 @@
     }
   ],
   "expectedOutput": "Three lines: what you saw, what you don’t know and what you’d check next. Deciding not to buy counts. A plan for yourself. Sharing it is up to you.",
-  "safeStop": "This is practice, so don’t contact a seller, open a payment page or use real seller details. You can finish with a question still open. Has this really happened to you? Stop here. If you’re afraid of someone who may be watching your accounts, open the help at the top of this page first. Otherwise, if money or bank details may be at risk, call your bank now, using the number on your card.",
+  "safeStop": "This is practice, so don’t contact a seller, open a payment page or use real seller details. You can finish with a question still open. Has this really happened to you? Stop here. If the scam is still happening, or you’re afraid of someone who may be watching your accounts or phone, go to “Need help now?” at the top of this page first. Otherwise, if money or bank details may be at risk, call your bank now, using the number on your card.",
   "evidence": "read-reflect",
   "checkId": null,
   "privacyBoundary": "Use fictional seller facts and categories. Keep personal contacts, URLs from real offers, payment details, messages and files out of the worksheet."

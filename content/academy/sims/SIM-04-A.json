@@ -362,7 +362,7 @@
       "prompt": "You paused the exercise to seek help.",
       "choices": [],
       "outcome": "stop-and-seek-help",
-      "feedback": "For a real card or payment concern, contact the relevant bank or payment provider independently. You do not need to enter any information here. Your plan: If a text says my delivery is paused and asks me to pay, then I check my order in the app I already use and leave the text alone. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "For a real card or payment concern, go to “Need help now?” at the top of this page first. Then contact the relevant bank or payment provider independently. You do not need to enter any information here. Your plan: If a text says my delivery is paused and asks me to pay, then I check my order in the app I already use and leave the text alone. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     }
   ],

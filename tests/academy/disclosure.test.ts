@@ -50,7 +50,7 @@ describe("disclosure script on learning pages", () => {
       "In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
       "For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
       "Children and young people under 19 can call Childline free, any time, on 0800 1111.",
-      "If they’re 18, they can still call Childline until their 19th birthday. If the person telling you is 18 or over and it isn’t an emergency, help them call the police on 101 or contact the council’s adult social care team. In Scotland, that’s the council’s social work service. In Northern Ireland, that’s the Adult Protection Gateway Service at the local Health and Social Care Trust. Don’t involve anyone who may be harming them.",
+      "If they’re 18, they can still call Childline until their 19th birthday. If the person telling you is 18 or over, you suspect abuse, exploitation or neglect, and it isn’t an emergency, help them call the police on 101 or contact the council’s adult social care team. In Scotland, that’s the council’s social work service. In Northern Ireland, that’s the Adult Protection Gateway Service at the local Health and Social Care Trust. Don’t involve anyone who may be harming them.",
       "Afterwards, write down what they said, in their words, and when. Keep the note private and somewhere anyone who may be harming them can’t find it. Don’t use a shared device or account, or the family sheet.",
       "See what to do next.",
     ]);

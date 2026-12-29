@@ -182,7 +182,7 @@
         {
           "id": "qr-open-first",
           "text": "Choose to open what the code offers before reading it.",
-          "feedback": "Nothing opens in the exercise. Some phones open things as soon as they scan a code. If you can’t check where a code leads, leave it alone and ask staff. Already paid or entered card details for real? Call your bank now, using the number on your card.",
+          "feedback": "Nothing opens in the exercise. Some phones open things as soon as they scan a code. If you can’t check where a code leads, leave it alone and ask staff. Already paid or entered card details for real? Go to “Need help now?” at the top of this page now, before you call your bank.",
           "nextNodeId": "qr-repair",
           "rationale": "Repairs the choice to launch without seeing what it does.",
           "kind": "repair"
@@ -266,7 +266,7 @@
           "text": "It is the shop's code, so I would pay.",
           "kind": "repair",
           "nextNodeId": "qr-inconclusive",
-          "feedback": "The sign says menu, but the code says pay. Don’t pay through it. Ask staff for the menu another way. Already paid or entered card details for real? Call your bank now, using the number on your card.",
+          "feedback": "The sign says menu, but the code says pay. Don’t pay through it. Ask staff for the menu another way. Already paid or entered card details for real? Go to “Need help now?” at the top of this page now, before you call your bank.",
           "rationale": "Added so the node has three or more plausible options."
         }
       ],
@@ -312,7 +312,7 @@
       "prompt": "You found another route to the menu.",
       "choices": [],
       "outcome": "completed",
-      "feedback": "You got the menu from staff. No payment was made. Your plan: If a menu code asks me to pay, or I can’t check where it leads, I stop and ask staff for the menu another way. If I have already paid or shared card details, I call my bank now. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
+      "feedback": "You got the menu from staff. No payment was made. Your plan: If a menu code asks me to pay, or I can’t check where it leads, I stop and ask staff for the menu another way. If I have already paid or shared card details, I check “Need help now?” before I call my bank. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
       "assetIds": []
     },
     {
@@ -320,7 +320,7 @@
       "prompt": "The code stays unexplained.",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "You don’t have to know what a code is for to leave it alone. Ask staff for the menu. If you have already paid or entered card details for real, don’t wait. Call your bank now, using the number on your card. Your plan: If a menu code asks me to pay, or I can’t check where it leads, I stop and ask staff for the menu another way. If I have already paid or shared card details, I call my bank now. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
+      "feedback": "You don’t have to know what a code is for to leave it alone. Ask staff for the menu. If you have already paid or entered card details for real, don’t wait. Go to “Need help now?” at the top of this page now, before you call your bank. Your plan: If a menu code asks me to pay, or I can’t check where it leads, I stop and ask staff for the menu another way. If I have already paid or shared card details, I check “Need help now?” before I call my bank. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
       "assetIds": []
     },
     {
@@ -328,7 +328,7 @@
       "prompt": "You got the menu in a way that works for you.",
       "choices": [],
       "outcome": "completed",
-      "feedback": "A paper menu, read-aloud menu or usual venue page can let you continue with your original task. Your plan: If a menu code asks me to pay, or I can’t check where it leads, I stop and ask staff for the menu another way. If I have already paid or shared card details, I call my bank now. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
+      "feedback": "A paper menu, read-aloud menu or usual venue page can let you continue with your original task. Your plan: If a menu code asks me to pay, or I can’t check where it leads, I stop and ask staff for the menu another way. If I have already paid or shared card details, I check “Need help now?” before I call my bank. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
       "assetIds": []
     }
   ],
@@ -339,5 +339,5 @@
   ],
   "maxDepth": 4,
   "replay": "use-unseen-variant-first",
-  "notice": "A made-up menu and payment choice. You do not need to scan anything, because the story gives the words in the code. You can pause or stop at any time. Has this happened for real? Don’t pay or enter any details through the code. Already paid or entered card details? Call your bank now, using the number on your card."
+  "notice": "A made-up menu and payment choice. You do not need to scan anything, because the story gives the words in the code. You can pause or stop at any time. Has this happened for real? Don’t pay or enter any details through the code. Already paid or entered card details? Go to “Need help now?” at the top of this page now, before you call your bank."
 }

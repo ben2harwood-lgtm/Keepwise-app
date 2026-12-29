@@ -113,7 +113,7 @@
         "url": "https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-text-message",
         "locale": "en-GB",
         "checkedDate": "2026-12-26",
-        "conditions": "Already paid, or shared bank details or a bank code? Call the bank first, on the number on the card. If the code was for another account, use that account’s own help page to secure it now. To report a scam text in the UK, forward it to 7726. Only forward it if it has no pictures or videos. It is free. If 7726 doesn't work, ask your phone provider how to report it.",
+        "conditions": "Already paid, or shared bank details or a bank code? Go to “Need help now?” at the top of this page now, before you call the bank. If the code was for another account, use that account’s own help page to secure it now. To report a scam text in the UK, forward it to 7726. Only forward it if it has no pictures or videos. It is free. If 7726 doesn't work, ask your phone provider how to report it.",
         "free": true
       }
     ]
@@ -207,7 +207,7 @@
       "prompt": "It's their choice",
       "choices": [],
       "outcome": "completed",
-      "feedback": "They choose what to show you and when to talk. You don't need to see the inbox or keep a copy. If they've already paid, or shared bank details or a bank code, that can't wait. Offer to help them call their bank now. If the code was for another account, use that account’s own help page to secure it now. Your plan: If someone asks me to look at a suspicious text, then I ask what they want to show me and let them decide.",
+      "feedback": "They choose what to show you and when to talk. You don't need to see the inbox or keep a copy. If they've already paid, or shared bank details or a bank code, that can't wait. Open “Need help now?” at the top of this page together first, then offer to help them call their bank. If the code was for another account, use that account’s own help page to secure it now. Your plan: If someone asks me to look at a suspicious text, then I ask what they want to show me and let them decide.",
       "assetIds": []
     }
   ],
@@ -217,5 +217,5 @@
   ],
   "maxDepth": 2,
   "replay": "allowed",
-  "notice": "This is a made-up story. You can pause or stop at any time. If this is a real text, don't tap its links or reply. If you've already paid or shared bank details or a bank code, call your bank now on the number on your card. If the code was for another account, use that account’s own help page to secure it now. If it happened to someone else, they make the call. You can help if they want you to."
+  "notice": "This is a made-up story. You can pause or stop at any time. If this is a real text, don't tap its links or reply. If you've already paid or shared bank details or a bank code, go to “Need help now?” at the top of this page now, before you call your bank. If the code was for another account, use that account’s own help page to secure it now. If it happened to someone else, they make the call. You can help if they want you to."
 }
