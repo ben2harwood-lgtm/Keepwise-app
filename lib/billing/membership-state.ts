@@ -194,7 +194,9 @@ export function membershipState(adult: AccessUser, sub: MemberSubscription | nul
       if (!confirmed) return { kind: "waiting", source: "automatic", control, message: waiting };
       const collecting = now < Date.parse(periodEnd) + RENEWAL_GRACE_DAYS * 86_400_000;
       // The three days of kws_renewal_grace.sql, so the promise has an end. The last whole day is the one named.
-      const open = ownEnd && accessOpen(ownEnd, now) ? ` ${membershipMessages.collectingOpen(ukDay(new Date(Date.parse(ownEnd) - 1).toISOString()))}` : "";
+      // A gift can keep the library open for longer, but that is not this membership (roll-107 CLM-400-026).
+      const until = Math.min(Date.parse(ownEnd ?? ""), Date.parse(periodEnd) + RENEWAL_GRACE_DAYS * 86_400_000);
+      const open = until > now ? ` ${membershipMessages.collectingOpen(ukDay(new Date(until - 1).toISOString()))}` : "";
       return { kind: "expired", source: "automatic", control, message: `Your last paid period ended on ${ukDay(periodEnd)}. ${collecting ? membershipMessages.collecting + open : membershipMessages.unconfirmed} ${guidance} We may still take a payment already due or in progress.` };
     }
     return { kind: "expired", source: "automatic", control: live ? control : null,

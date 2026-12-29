@@ -113,7 +113,8 @@ export function watchSession(account: Opened, check: CheckSession, reload: () =>
     if (!next) {
       if (hidden) page.offer?.(null);
       hidden = false;
-      cover(false);
+      // Nobody is looking, so it stays covered until they come back and the server has answered again.
+      if (document.visibilityState !== "hidden") cover(false);
     }
     wait(longest);
     if (sure) page.confirmed?.();
@@ -195,8 +196,8 @@ export function watchSession(account: Opened, check: CheckSession, reload: () =>
     try { return checked(now, asked); } catch { return conceal(true); }
   }
   /**
-   * Ask without hiding anything first: the adult is reading. Only a missing answer, or one that they no longer have this
-   * page, hides it. A question already on its way was asked before they came back, so another follows it.
+   * Ask without hiding anything first: the page was refreshed while the adult is reading, or it is covered already because
+   * they had left it. Only a missing answer, or one that they no longer have this page, hides it. A question already on its way was asked before they came back, so another follows it.
    */
   function ask(): Promise<boolean> {
     // Timers stand still in a sleep, so on waking the time may be long up. Nothing shows while the server is asked.
@@ -219,10 +220,13 @@ export function watchSession(account: Opened, check: CheckSession, reload: () =>
     if (account.ends && !told && time >= expires - ENDING_MS) { told = true; page.ending?.(true); }
     wait();
   }
-  const seen = () => { if (document.visibilityState === "visible") void ask(); };
+  /** Covered from the moment the tab is out of sight, so whoever opens it next sees nothing until the server says that this
+   * is still the same adult: a sign-out elsewhere may never have reached this tab (roll-106 Q05 J01-1). */
+  const seen = () => { if (document.visibilityState === "visible") void ask(); else cover(true); };
   page.ask?.(ask);
   window.addEventListener("online", look);
   document.addEventListener("visibilitychange", seen);
+  if (document.visibilityState === "hidden") cover(true);
   wait(unchecked && navigator.onLine ? RETRY_MS : RECHECK_MS);
   return () => {
     stopped = true;

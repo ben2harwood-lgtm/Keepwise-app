@@ -19,7 +19,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
  *  - each code is ten digits, compared in constant time, and the real provider still issues the session;
  *  - wrong guesses are counted per account (kws_reviewer_lock_per_account.sql): five lock that account for six hours;
  *  - every address of the form review-<random>@keepwise.uk is barred from real payments for good, whatever the settings say,
- *    so an old account stays barred after its slot moves to a new address (isReviewerAddress).
+ *    so an old account stays barred after its slot moves to a new address (isReviewerAddress);
+ *  - and the account itself is remembered in the database (kwa_reviewers, kwa_r106_fixes.sql), so it also stays barred if its address changes.
  * No email is sent for these accounts, and signing in grants nothing: what each account holds was written beforehand.
  */
 export const REVIEWER_DOMAIN = "@keepwise.uk";
@@ -72,15 +73,21 @@ export const isReviewPurchaser = (email: string | undefined | null): boolean => 
   return !!account && PURCHASE_SLOTS.includes(account.slot);
 };
 
+/** The addresses that may have a test purchase now, for kwa_apply (lib/billing/apple/record.ts). */
+export const reviewPurchaserAddresses = (): string[] => PURCHASE_SLOTS.flatMap((slot) => {
+  const email = reviewerAddresses().find((account) => account.slot === slot)?.email;
+  return email && isReviewPurchaser(email) ? [email] : [];
+});
+
 /** Every address of ours in a reviewer setting, even one that is mistyped or used twice: sign-in refuses those, the bar doesn't. */
-const barred = (): string[] => [...REVIEWER_SLOTS.map((slot) => `${prefix(slot)}_EMAIL`), "REVIEWER_EMAIL"]
+export const barredAddresses = (): string[] => [...REVIEWER_SLOTS.map((slot) => `${prefix(slot)}_EMAIL`), "REVIEWER_EMAIL"]
   .map((name) => env(name).toLowerCase()).filter((address) => address.endsWith(REVIEWER_DOMAIN));
 
 /**
  * Every reviewer address, with no switch and no end date, so a reviewer account never takes a real payment, during a
  * review or after it. The reserved form is enough: no setting has to stay. The older single REVIEWER_EMAIL is barred while set.
  */
-export const isReviewerAddress = (email: string | undefined | null): boolean => ADDRESS.test(normal(email)) || barred().includes(normal(email));
+export const isReviewerAddress = (email: string | undefined | null): boolean => ADDRESS.test(normal(email)) || barredAddresses().includes(normal(email));
 
 export function isReviewerCode(email: string | undefined | null, code: string): boolean {
   const account = reviewerAccount(email);

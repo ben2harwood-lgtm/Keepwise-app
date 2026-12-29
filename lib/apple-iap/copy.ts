@@ -25,7 +25,10 @@ export const APPLE_PAYWALL_COPY = {
   unavailable: { id: "CLM-393-013", wording: "Subscriptions aren’t available right now." },
 } as const;
 
+/** The lines only somebody buying needs. Without them the screen sells nothing, but still offers Restore and Manage. */
+type BuyingLine = "terms" | "monthly" | "yearly" | "subscribe";
 export type ApplePaywallCopy = Record<keyof typeof APPLE_PAYWALL_COPY, string>;
+export type AppleScreenCopy = Omit<ApplePaywallCopy, BuyingLine> & Record<BuyingLine, string | null>;
 
 /**
  * Lines that must never go live unapproved. Each is a claim, pending Ben, and gated off: unlike the screen's other
@@ -54,7 +57,7 @@ export const APPLE_PAYWALL_GATED_COPY = {
   // J01-2: the summary of the cooling-off rights, and the link to all of it in one place (/terms#apple).
   prePurchase: { id: "CLM-393-021", wording: "Your legal right to change your mind starts when you subscribe and normally ends at the end of the 14th day afterwards. Apple also gives you 14 days from the date on your receipt to withdraw. You can get a full refund when you withdraw from your initial subscription. If you pay yearly, you can also withdraw within 14 days after each yearly renewal. Apple may then deduct a proportionate amount for what you’ve already received. To withdraw, open Purchase History in your Apple Account, select the subscription and choose Withdraw Transaction. On Apple’s website, select the subscription again, tap Next, then Confirm. You can also send Apple a clear statement that you want to withdraw." },
   appleTermsLink: { id: "CLM-400-249", wording: "Full subscription information, including your cancellation and refund rights" },
-  // J01-6: pending (Ask to Buy), or Apple took the payment but the phone could not verify it.
+  // J01-6: Apple took the payment but the phone could not verify it.
   awaiting: { id: "CLM-393-014", wording: "Your purchase is waiting to be confirmed. There’s no need to buy again." },
   // J01-7: Restore found nothing for this Apple Account.
   nothingToRestore: { id: "CLM-393-015", wording: "We didn’t find a subscription to restore." },
@@ -62,7 +65,8 @@ export const APPLE_PAYWALL_GATED_COPY = {
   otherAccount: { id: "CLM-393-016", wording: "This purchase is linked to a different KeepWise account. Sign in to that account to use it." },
   // J01-5: the server kept the purchase for a person to look at (409 needs_support).
   needsSupport: { id: "CLM-393-017", wording: "We need to check this purchase before your membership starts. Please email us with the order number from your Apple receipt. There’s no need to buy again." },
-  // roll-85 Q05 J01-5: the purchase call failed without saying whether Apple took it. Never followed by a buy button.
+  // roll-85 Q05 J01-5: the purchase call failed without saying whether Apple took it. Roll-106 Q07 J01-2: also a purchase waiting for
+  // a parent (Ask to Buy) or the bank, because Apple never tells the app when it is declined. Never followed by a buy button.
   uncertain: { id: "CLM-400-350", wording: "We couldn’t confirm whether your purchase went through. Check your Apple subscriptions before trying again." },
   // J01-5: start answered 409 (already a member, a purchase in progress, or another way of paying): no sheet.
   notNow: { id: "CLM-393-018", wording: "You can’t start an Apple subscription on this account right now." },
@@ -88,8 +92,20 @@ export function applePaywallCopy(): ApplePaywallCopy | null {
   return Object.fromEntries(entries.map(([key, { wording }]) => [key, wording])) as ApplePaywallCopy;
 }
 
-/** The Apple paragraph on /terms, and the Apple section of the privacy notice (app/privacy/page.tsx). */
-const LINKED_PAGES = [NOTICE_ADDITIONS.termsApple.id, "CLM-400-238"];
+/**
+ * Roll-106 Q07 J01-1: the screen with Restore and Manage only, for somebody who may already have paid. It waits for its own lines and
+ * not for the ones about buying, so an approval of those that runs out never takes it away.
+ */
+export function appleRecoveryCopy(): AppleScreenCopy | null {
+  const entries = Object.entries(APPLE_PAYWALL_COPY) as [keyof ApplePaywallCopy, { id: string; wording: string }][];
+  const buying = (key: string) => ["terms", "monthly", "yearly", "subscribe"].includes(key);
+  if (!isPreviewSite() && !entries.every(([key, { id, wording }]) => buying(key) || signedOff(id, wording))) return null;
+  return Object.fromEntries(entries.map(([key, { wording }]) => [key, buying(key) ? null : wording])) as AppleScreenCopy;
+}
+
+/** The Apple paragraph on /terms, the Apple section of the privacy notice (app/privacy/page.tsx), and what the screen says when
+ * nobody knows how a purchase ended. Nobody can start one before all three are approved. */
+const NEEDED_TO_BUY = [NOTICE_ADDITIONS.termsApple.id, "CLM-400-238", APPLE_PAYWALL_GATED_COPY.uncertain.id];
 
 /**
  * Each gated line only once Ben has approved its exact wording; otherwise null, so the screen shows nothing.
@@ -99,5 +115,5 @@ const LINKED_PAGES = [NOTICE_ADDITIONS.termsApple.id, "CLM-400-238"];
 export function applePaywallGatedCopy(): ApplePaywallGatedCopy {
   const entries = Object.entries(APPLE_PAYWALL_GATED_COPY) as [keyof typeof APPLE_PAYWALL_GATED_COPY, { id: string; wording: string }][];
   const gated = Object.fromEntries(entries.map(([key, { id, wording }]) => [key, signedOff(id, wording) ? wording : null])) as ApplePaywallGatedCopy;
-  return LINKED_PAGES.every(claimSignedOff) ? gated : { ...gated, factsHeading: null };
+  return NEEDED_TO_BUY.every(claimSignedOff) ? gated : { ...gated, factsHeading: null };
 }

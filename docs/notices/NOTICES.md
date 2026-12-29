@@ -190,6 +190,11 @@ It uses one of the free plan's five schedules. Each run sends at most 12 emails,
 [50 outgoing requests per call](https://developers.cloudflare.com/workers/platform/limits/). The free plan also
 allows 10 ms of processor time per call. Check that in the hosted rehearsal and move to the paid plan if runs are cut off.
 
+Automatic deletion also emails each adult once, after their account and sign-in are gone. That email can't be repeated, because
+the address has gone too, so it is tried twice at once and a failure is reported as a fault of the run. It isn't counted in
+the day's 90 places. If the email provider is down, the cancellation run still does the refunds, answers 503 and says so in the
+`x-emails-refused` header, like the other runs.
+
 To deploy: `npx wrangler deploy --config wrangler.timer.jsonc`, then `npx wrangler secret put` for
 `NOTICES_JOB_SECRET`, `RETENTION_TIMER_SECRET`, `RESEND_API_KEY` and `NOTICES_FROM` with `--config wrangler.timer.jsonc`.
 Set all of them, with the same values as the site. A missing key is reported as a failed job. Check the first

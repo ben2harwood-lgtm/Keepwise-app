@@ -6,12 +6,12 @@ import type { RequestBudget } from "../../notices/request-budget";
 import { isReviewRecord } from "../../auth/reviewer";
 import { recordNotice, recordSubscription } from "./record";
 import { NotSigned } from "./signed";
-import { missedNotices, readNotice, type AppleStore, type AppleWorld } from "./store";
+import { missedNotices, readNotice, readPayment, type AppleStore, type AppleWorld } from "./store";
 
 const SECOND = 1000, HOUR = 3600 * SECOND, DAY = 24 * HOUR;
 /** Apple keeps its list this long. A test one is kept 30 days. */
 const KEPT: Record<AppleWorld, number> = { Production: 179 * DAY, Sandbox: 29 * DAY };
-/** One that still can't be recorded after this long is reported each time and no longer waited for. */
+/** One that still can't be recorded after this long is no longer waited for here. Support is told, and its purchase is tried again daily. */
 const GIVE_UP = 7 * DAY;
 const SUPPORT = "hello@keepwise.uk";
 
@@ -20,6 +20,7 @@ const ALERTS: Record<string, string> = {
   paying_twice: "Paying twice: an Apple subscription as well as a web one, or two in one household",
   no_account: "Someone has an Apple purchase that was made with no account, and could not be given it automatically",
   unknown_account: "An Apple purchase names an account that no longer exists",
+  not_recorded: "An Apple purchase could not be put on record in seven days, and is being tried again every day",
   reviewer_charged: "Apple took a real payment on an app reviewer's account, and nothing was opened for it",
 };
 export interface CatchUp { read: number; checked: number; failed: number; unfinished: boolean; told: number }
@@ -37,7 +38,7 @@ export async function catchUp(db: SupabaseClient, store: AppleStore, sender: Ema
     if (error) throw new Error(`apple_${name}`);
     return data as unknown;
   };
-  // One subscription needs up to three calls: Apple, whose it is, and the record. The last eight are for the end of the run.
+  // One subscription needs up to three calls: Apple, the record, and sending it to the back or noting it for support. The last eight are for the end of the run.
   const room = () => budget.room(3 + 8);
   // Messages also leave enough to ask which subscriptions are due and check three, so a long list after an outage never stops the daily check.
   const messageRoom = () => budget.room(3 + 8 + 10);
@@ -62,12 +63,16 @@ export async function catchUp(db: SupabaseClient, store: AppleStore, sender: Ema
       if (!fresh.has(id) || tried.has(id)) continue;
       if (!messageRoom()) { allRead = false; break; }
       tried.add(id);
-      await recordNotice(db, store, signed, fetcher).then(() => { result.read += 1; }, error => {
+      await recordNotice(db, store, signed, fetcher).then(() => { result.read += 1; }, async error => {
         // One that will never be readable is reported now and not waited for. Anything else is tried again next time, and the
         // place stays before it: a purchase Apple's list doesn't have yet too, because it can appear there later.
         result.failed += 1; const old = at !== null && Date.parse(at) < now.getTime() - GIVE_UP;
         if (error instanceof NotSigned) return;
-        certain = false; if (!old) held = true;
+        certain = false;
+        // Before its place is passed over, its purchase is written down for the daily check and for support. If that fails, it waits.
+        const kept = old && await readNotice(store, signed).then(n => readPayment(store, n.signedPayment))
+          .then(p => call("kwa_note_unresolved", { original: p.original, environment: p.world })).then(() => true, () => false);
+        if (!kept) held = true;
       });
     }
     if (!allRead) break;
@@ -86,7 +91,7 @@ export async function catchUp(db: SupabaseClient, store: AppleStore, sender: Ema
     // A reviewer account's made-up record (scripts/reviewer-accounts.mjs): Apple has never heard of it, so it isn't asked.
     if (isReviewRecord(original)) { await call("kwa_checked", { original }); continue; }
     try {
-      const { outcome } = await recordSubscription(db, store, original, environment, { known: true, fetcher }); result.checked += 1;
+      const { outcome } = await recordSubscription(db, store, original, environment, { fetcher }); result.checked += 1;
       if (outcome === "not_allowed") await call("kwa_checked", { original }); // Nothing was written, so it goes to the back here.
     }
     catch { result.failed += 1; await call("kwa_checked", { original }); }

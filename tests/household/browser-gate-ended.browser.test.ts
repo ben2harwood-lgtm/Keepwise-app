@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { build, type Plugin } from "esbuild";
@@ -285,6 +285,27 @@ describe.skipIf(!existsSync(chrome))("a saved plan when the sign-in is over", ()
     failing = false;
     await again.click();
     await page.waitForFunction(() => (document.getElementById("typed") as HTMLInputElement | null)?.offsetParent);
+    expect(await page.inputValue("#typed")).toBe("half a sentence");
+  });
+
+  it("covers the page while its tab is out of sight, still prints it, and gives back the place and the box (roll-106 Q05 J01-1)", async () => {
+    const page = await saved();
+    const rule = readFileSync(root + "app/globals.css", "utf8").match(/@media screen \{ html\[data-kw-away\].*\}/)![0];
+    await page.addStyleTag({ content: rule });
+    await page.evaluate(() => { document.body.style.minHeight = "5000px"; });
+    await page.fill("#typed", "half a sentence");
+    await page.evaluate(() => scrollTo(0, 900));
+    const at = await page.evaluate(() => scrollY); expect(at).toBeGreaterThan(0);
+    const turn = (state: string) => page.evaluate((now) => {
+      Object.defineProperty(document, "visibilityState", { value: now, configurable: true }); document.dispatchEvent(new Event("visibilitychange"));
+    }, state);
+    await turn("hidden");
+    expect(await page.isVisible("#held")).toBe(false);
+    await page.emulateMedia({ media: "print" }); expect(await page.isVisible("#held")).toBe(true);
+    await page.emulateMedia({ media: null });
+    await turn("visible");
+    await page.waitForFunction(() => !document.documentElement.hidden && document.getElementById("held")?.offsetParent);
+    expect(await page.evaluate(() => [scrollY, document.activeElement?.id])).toEqual([at, "typed"]);
     expect(await page.inputValue("#typed")).toBe("half a sentence");
   });
 

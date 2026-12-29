@@ -205,7 +205,13 @@ describe("store-review sign-in routes", () => {
     on();
     const response = await typeCode(form("/auth/code", `code=${CODE}`, withCookies(REVIEWER)));
     expect(setBy(response, "session")?.value).toBe(TOKEN);
-    expect(mocks.rpc.mock.calls).toEqual([["kws_reviewer_reserve", { p_slot: "none" }], ["kws_reviewer_reset", { p_slot: "none", p_attempt: 5 }]]);
+    expect(mocks.rpc.mock.calls).toEqual([["kws_reviewer_reserve", { p_slot: "none" }], ["kws_reviewer_reset", { p_slot: "none", p_attempt: 5 }], ["kwa_mark_reviewer", { adult: "app-adult" }]]);
+  });
+  it("remembers the account itself, and signs nobody in when that can't be written down", async () => {
+    on();
+    mocks.rpc.mockImplementation(async (name: string) => ({ data: name === "kws_reviewer_reserve" ? 5 : null, error: name === "kwa_mark_reviewer" ? { message: "down" } : null }));
+    const response = await typeCode(form("/auth/code", `code=${CODE}`, withCookies(REVIEWER)));
+    expect(reasonOf(response)).toBe("unavailable"); expect(setBy(response, "session")?.value || "").toBe("");
   });
   it("never lets a fixed code sign in another address or another reviewer account, or anyone once the switch is off", async () => {
     on();

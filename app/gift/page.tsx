@@ -8,12 +8,13 @@ import { SiteHeader } from "../../components/SiteHeader";
 import { getAdultSession } from "../../lib/auth/session";
 import { giftSalesHere } from "../../lib/billing/available";
 import { stripeConfig } from "../../lib/billing/fulfilment";
-import { buyerGifts, GIFT_DELIVERY, GIFT_TERMS, giftCopyDay, giftCopyDays, giftOffer, giftRefunds, giftWording, type Gift } from "../../lib/billing/gift";
+import { buyerGifts, GIFT_CODE_ARRIVED, GIFT_DELIVERY, GIFT_TERMS, giftCopyDay, giftCopyDays, giftOffer, giftRefunds, giftWording, type Gift } from "../../lib/billing/gift";
 import { checkoutConfig, checkoutOpenNow, START_NOW_FIELD, startNowWording, SUBSCRIPTION_BILLING_READY } from "../../lib/checkout";
 import { getDb } from "../../lib/db";
 import { giftContract, legal, paymentMethod, supplyLimits } from "../../lib/legal";
 import { gbpPence } from "../../lib/pricing";
 import { giftWordingReady } from "../../lib/notices/wording";
+import { claimSignedOff } from "../../lib/trust/claims";
 import { ukDay } from "../../lib/billing/membership-account";
 
 export const dynamic = "force-dynamic";
@@ -57,6 +58,8 @@ function BoughtGift({ gift }: { gift: Gift }) {
         <button className="button button-secondary" name="action" value={gift.issued ? "replace" : "issue"}>
           {gift.issued ? "Replace and download a new code" : "Download gift code"}
         </button>
+        {!gift.code_kept && claimSignedOff("CLM-400-352") && <p>{GIFT_CODE_ARRIVED}</p>}
+        {gift.issued && !gift.code_kept && <button className="button button-secondary" name="action" value="arrived">I have the gift code</button>}
       </>}
       {(gift.refundable || gift.pending) && <button className="button button-secondary" name="action" value="refund">
         {gift.pending ? "Retry refund" : "Refund this unused gift"}

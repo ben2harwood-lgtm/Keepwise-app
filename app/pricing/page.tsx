@@ -16,6 +16,7 @@ import { monthlyReminders, priceLine, yearlyReminders } from "../../lib/notices/
 import { supplyLimits } from "../../lib/legal";
 import { annualComparison, annualSaving, comparison, offer, paymentTerms, plusBenefits, pricingComparisonEnabled } from "../../lib/offer";
 import { gbpPence, isOfferedPlan, plans, type Plan } from "../../lib/pricing";
+import { claimSignedOff } from "../../lib/trust/claims";
 
 // The renewal examples follow today's UK payment date, even across a cached build.
 export const dynamic = "force-dynamic";
@@ -52,7 +53,7 @@ function Membership({ plus = false, development = false, now, canBuy }: {
       ) : <p><strong>Yearly plan.</strong> {offer.startLine}</p>}
       <p>If you pay yearly today (UK time), your plan renews automatically on {firstRenewalDate(now)} at {gbpPence(pence)} a year unless you cancel. {yearlyReminders()}</p>
       {compare && !plus && <p><strong className="block">{comparison.month} {monthPrice}</strong> {comparison.monthLength}</p>}
-      {!plus && <p>If you pay monthly today (UK time), your plan renews automatically on {firstRenewalDate(now, "month")} at {monthPrice} a month unless you cancel. {monthlyReminders()}</p>}
+      {!plus && <p>If you pay monthly today (UK time), your plan renews automatically on {firstRenewalDate(now, "month")} at {monthPrice} a month unless you cancel. {claimSignedOff("CLM-400-354") && "If you pay later today, it can be the day after. "}{monthlyReminders()}</p>}
       <p>{paymentTerms}{compare && ` ${comparison.rights}`}</p>
       <PurchaseNotes surface="/pricing" />
       {canBuy && <BuyBox sales withFree={false} choices={choices} />}

@@ -195,7 +195,8 @@ export function cancelDeadlines(period: CancellationPeriod) {
   // the ordinary twelve-month backstop. Delayed delivery must never shorten it.
   const quoted = sent && ukDate(sent) <= correctionLastDay ? commercialRefundEnds(sent) : paidEnd;
   const promise = latest(latest(paidEnd, receiptEnd), quoted);
-  return { statutory, promised: statutory ? latest(promise, statutory) : promise, correctionLastDay,
+  /** normal: the end when the notice went on time. */
+  return { statutory, normal: qualifying ? ordinary : null, promised: statutory ? latest(promise, statutory) : promise, correctionLastDay,
     extended: statutory !== null && statutory > ordinary };
 }
 

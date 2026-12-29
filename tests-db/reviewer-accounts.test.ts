@@ -40,7 +40,7 @@ describe("setting the reviewer accounts", () => {
       { slot: "expired", email: ENV.REVIEWER_EXPIRED_EMAIL, ok: true },
       { slot: "active", email: ENV.REVIEWER_ACTIVE_EMAIL, ok: true },
     ]);
-    expect(skipped).toEqual([]);
+    expect(skipped).toEqual(["deletion"]); // No address set for it here.
     expect(await standing(ENV.REVIEWER_NONE_EMAIL)).toBeNull();
     expect(await standing(ENV.REVIEWER_EXPIRED_EMAIL)).toMatchObject({ status: "expired", open: false, auto_renew: false });
     expect(await standing(ENV.REVIEWER_ACTIVE_EMAIL)).toMatchObject({ status: "active", open: true, auto_renew: false });
@@ -49,6 +49,8 @@ describe("setting the reviewer accounts", () => {
     const [expired, active] = [await adultOf(ENV.REVIEWER_EXPIRED_EMAIL), await adultOf(ENV.REVIEWER_ACTIVE_EMAIL)];
     expect(subs).toEqual([{ id: `kwreview-active-${active}`, environment: "Sandbox", own_only: true }, { id: `kwreview-expired-${expired}`, environment: "Sandbox", own_only: true }]);
     expect(await rows("select price_milli, currency from kwa_transactions")).toEqual([{ price_milli: null, currency: null }, { price_milli: null, currency: null }]);
+    // Every one is remembered by account, so none can ever pay for real.
+    expect((await rows("select u.email from kwa_reviewers r join users u on u.id = r.user_id order by 1")).map(r => r.email)).toEqual([ENV.REVIEWER_ACTIVE_EMAIL, ENV.REVIEWER_EXPIRED_EMAIL, ENV.REVIEWER_NONE_EMAIL]);
     // Nothing for support to look at, and no payment for the daily check to ask Apple about other than its own made-up one.
     expect(await rows("select key from kwa_alerts")).toEqual([]);
   });
@@ -89,7 +91,7 @@ describe("setting the reviewer accounts", () => {
   it("reports a never-had account that has a membership record, and changes nothing for it", async () => {
     const adult = await adultOf(ENV.REVIEWER_NONE_EMAIL);
     await rows(`select kwa_apply(jsonb_build_object('original', 'kwreview-stray', 'environment', 'Sandbox', 'own_only', true, 'plan', 'family-year',
-      'status', 'active', 'auto_renew', false, 'signed_at', now(), 'token', $1::text, 'transactions', jsonb_build_array(jsonb_build_object(
+      'status', 'active', 'auto_renew', false, 'test_buyers', jsonb_build_array('review-none4821@keepwise.uk'), 'signed_at', now(), 'token', $1::text, 'transactions', jsonb_build_array(jsonb_build_object(
       'id', 'kwreview-stray-1', 'token', $1::text, 'purchased_at', now() - interval '1 day', 'expires_at', now() + interval '1 day', 'signed_at', now()))))`, [adult]);
     expect(await setAccount(db, ENV, "none", ENV.REVIEWER_NONE_EMAIL, NOW)).toEqual({ slot: "none", email: ENV.REVIEWER_NONE_EMAIL, ok: false, problem: "has_a_membership_record" });
   });

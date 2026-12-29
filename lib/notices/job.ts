@@ -588,6 +588,7 @@ async function send(db: SupabaseClient, sender: EmailSender | null, due: Due[], 
       if (!(error instanceof SendFailed) || error.reason === "status_401" || error.reason === "status_403" || error.reason === "status_429") {
         stopped = true;
         if (error instanceof SendFailed) report.providerRefused = error.reason;
+        else down ??= "unexpected";
       } else if (error.reason === "network" || /^status_5/.test(error.reason)) down ??= error.reason;
       continue;
     }

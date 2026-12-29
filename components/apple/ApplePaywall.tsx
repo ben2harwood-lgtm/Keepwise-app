@@ -5,26 +5,26 @@ import { APPLE_PAYWALL_PATH } from "../../lib/apple-iap/config";
 import { APPLE_SUBSCRIPTIONS_URL } from "../../lib/apple-iap/paths";
 import { brand } from "../../lib/brand";
 import { isPreviewSite } from "../../lib/preview";
-import type { ApplePaywallCopy, ApplePaywallGatedCopy } from "../../lib/apple-iap/copy";
+import type { ApplePaywallGatedCopy, AppleScreenCopy } from "../../lib/apple-iap/copy";
 import { KEY_FACTS, keyFactsReady, planFacts, planIncludes } from "../../lib/apple-iap/facts";
-import { appleStore, deliverTransaction, removeListener, startPurchase, type Sent, type StoreProduct } from "./transactions";
+import { appleStore, deliverTransaction, newAttempt, releasePurchase, removeListener, startPurchase, type Sent, type StoreProduct } from "./transactions";
 
 export { appleStore, sendTransaction, type AppleStore, type StoreProduct } from "./transactions";
 
 /**
  * What the screen shows (roll-46 J01-5, J01-6, J01-7):
- *  - confirming: bought or restored, and the server has not yet recorded it (5xx, offline): retried with backoff; or
- *    opened again while an Ask to Buy request still waits for a parent (the phone's note, at most 24 hours);
- *  - awaiting: pending (Ask to Buy), or Apple took the payment but the phone could not verify it. Unverified stays
+ *  - confirming: bought or restored, and the server has not yet recorded it (5xx, offline): retried with backoff;
+ *  - awaiting: Apple took the payment but the phone could not verify it. Unverified stays
  *    "awaiting" here for good: the phone never sends what it couldn't verify, and the server learns of the purchase
  *    from Apple (its notifications, and the catch-up timer) instead;
  *  - otherAccount, needsSupport: the server kept the purchase (409); notNow: start refused (409), so no sheet;
  *  - signIn: the server asked for sign-in (401, or "sign in again" for an unlinked purchase): the purchase is kept;
  *  - uncertain (roll-85 Q05 W2.11): the purchase call itself broke after Apple's sheet may have opened, so nobody knows
- *    whether it went through: never "failed", never Subscribe again on this screen;
+ *    whether it went through: never "failed", never Subscribe again on this screen. Roll-106 Q07 J01-2: also a pending purchase
+ *    (Ask to Buy, or a check by the bank), now or when the screen opens again, because Apple never tells the app of a refusal;
  *  - nothing: Restore found nothing; failed: StoreKit failed, nothing was bought; unavailable: no products.
  * Every state after a purchase or restore hides the buy buttons, so nothing ever invites a second purchase.
- * While their wording is pending Ben, awaiting falls back to the approved "confirming" line; otherAccount,
+ * While their wording is pending Ben, awaiting and uncertain fall back to the approved "confirming" line; otherAccount,
  * needsSupport, notNow and nothing show no line at all (docs/launch/APPLE-SUBSCRIPTIONS.md).
  */
 type Status = "idle" | "confirming" | "awaiting" | "uncertain" | "otherAccount" | "needsSupport" | "notNow" | "signIn" |
@@ -46,7 +46,7 @@ export const COMPLETED_PATH = "/account";
  * so the screen always knows whose purchase it may finish.
  */
 export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash, buying = true, reviewer = false }: {
-  copy: ApplePaywallCopy; gated: ApplePaywallGatedCopy; productIds: readonly string[]; signedIn: boolean;
+  copy: AppleScreenCopy; gated: ApplePaywallGatedCopy; productIds: readonly string[]; signedIn: boolean;
   accountHash: string | null;
   /**
    * Roll-85 Q02 J01-1, J01-4: false when this adult may not start a purchase here (sales closed, or something already pays
@@ -64,6 +64,8 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash, b
   // Each showing of the screen (for one account): gone once it has closed or the account changed, which stops its
   // retries and keeps its late answers off the screen.
   const [life] = useState({ current: { gone: false } });
+  /** Roll-106 Q06 J01-1: this purchase attempt's id. Kept until Apple's sheet was closed and the server has given its place back. */
+  const [attempt] = useState({ id: null as string | null });
   const [shownFor] = useState({ key: null as string | null }); // Whose screen the state below belongs to.
   // J01-1 to J01-3: no buy button until what the plan includes and all the UK information are approved, and shown with its own prices.
   // The preview site (no payments) still shows the buttons, so the screen can be tried there.
@@ -100,6 +102,7 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash, b
     if (shownFor.key !== null && shownFor.key !== key) {
       setStatus("idle");
       setLooked(false);
+      attempt.id = null;
     }
     shownFor.key = key;
     const store = appleStore();
@@ -116,9 +119,8 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash, b
         deliver(signedTransactions, false);
       } else if (unverified > 0) setStatus("awaiting");
       // Ask to Buy still waiting for a parent: not unfinished yet, so only the phone's own note says so. Another
-      // account's request on this phone is not this adult's purchase, and says nothing here. Roll-85 Q02 J01-6: a request
-      // a parent may yet decline is "awaiting", not "confirming" (no payment is known to be under way).
-      else if (Array.isArray(waiting) && waiting.some(({ account }) => !account || account === accountHash)) setStatus("awaiting");
+      // account's request on this phone is not this adult's purchase, and says nothing here. A parent may have declined it.
+      else if (Array.isArray(waiting) && waiting.some(({ account }) => !account || account === accountHash)) setStatus("uncertain");
       setLooked(true);
     }, () => { if (!showing.gone) setStatus("unavailable"); });
     if (buying) store.products({ ids: productIds }).then(({ products: found }) => {
@@ -157,8 +159,19 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash, b
     setBusy(true);
     let sheet = false;
     try {
+      // Roll-106 Q07 J01-2: looked at again now, not only when the screen opened: an earlier purchase may have moved on since. The phone's
+      // note of a waiting one goes after 24 hours, which proves nothing, so the server is asked next as well.
+      const held = await store.unfinished();
+      if (showing.gone) return;
+      if (held.signedTransactions.length) {
+        setStatus("confirming");
+        return deliver(held.signedTransactions, false);
+      }
+      if (held.unverified > 0) return setStatus("awaiting");
+      if (held.waiting?.some(({ account }) => !account || account === accountHash)) return setStatus("uncertain");
+      attempt.id ??= newAttempt();
       // J01-5: the server first says whether this account may buy, and gives the token Apple links the purchase to.
-      const start = await startPurchase(productId, reviewer ? store : null);
+      const start = await startPurchase(productId, attempt.id, reviewer ? store : null);
       if (showing.gone) return; // The screen closed, or another adult signed in, while the server answered: no sheet.
       if (start.kind === "sign-in") return setStatus("signIn");
       if (start.kind === "refused") return setStatus("notNow");
@@ -174,10 +187,12 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash, b
       if (result.status === "purchased-verified" && result.signedTransaction) {
         setStatus("confirming");
         deliver([result.signedTransaction], false, accountHash ?? start.account);
-      } else if (result.status === "purchased-verified" || result.status === "purchased-unverified" || result.status === "pending") {
+      } else if (result.status === "purchased-verified" || result.status === "purchased-unverified") {
         setStatus("awaiting"); // Payment may already have happened: never a failure, never another purchase.
-      } else if (result.status === "failed") setStatus("failed");
-      // Cancelled: nothing changes.
+      } else if (result.status === "pending") setStatus("uncertain"); // Waiting for a parent or the bank, who may say no.
+      else if (result.status === "failed") setStatus("failed");
+      // Cancelled: nothing changes on the screen, and the household's place is given back.
+      else if (attempt.id && await releasePurchase(attempt.id)) attempt.id = null;
     } catch {
       // Roll-85 Q05 W2.11: once Apple's sheet may have opened, a broken answer says nothing about the payment.
       if (!showing.gone) setStatus(sheet ? "uncertain" : "failed");
@@ -258,7 +273,7 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash, b
         </section>
       ) : null}
       {/* Roll-85 Q05: how Apple charges, on its own and above the first Subscribe button. */}
-      <p>{copy.terms}</p>
+      {plain(copy.terms)}
       {products?.length ? (
         <ul>
           {products.map(product => (

@@ -127,7 +127,26 @@ export function BrowserGate({ children, checkAction, words }: Props) {
       if (on) covers.add(why); else covers.delete(why);
       draw.current!();
     }
-    draw.current = () => { document.documentElement.hidden = covers.size > 0 && !showing.current; };
+    // Hiding the page loses the place and the box being typed in, and it is hidden each time the tab is left. Both come back.
+    let place: { x: number; y: number; at: Element | null } | undefined;
+    draw.current = () => {
+      const root = document.documentElement;
+      const hide = covers.size > 0 && !showing.current;
+      if (hide) place ??= { x: window.scrollX, y: window.scrollY, at: document.activeElement };
+      // Out of sight, only the screen is covered (app/globals.css): Android draws a page for the printer while its print
+      // screen is in front of it, and that must not come out empty.
+      const away = hide && document.visibilityState === "hidden";
+      root.toggleAttribute("data-kw-away", away);
+      root.hidden = hide && !away;
+      if (hide || covers.size || showing.current || !place) return;
+      const { x, y, at } = place;
+      place = undefined;
+      window.scrollTo({ left: x, top: y, behavior: "instant" });
+      if (at instanceof HTMLElement && at.isConnected && at !== document.activeElement) at.focus({ preventScroll: true });
+    };
+    // Back in sight, before anything is drawn. A page being left stays as it is.
+    const drawAgain = () => { if (!gone) draw.current?.(); };
+    document.addEventListener("visibilitychange", drawAgain);
     const offerAgain = (why: "time" | "other", next?: Offer) => { if (!gone) setOffers((now) => ({ ...now, [why]: next })); };
     function submit(event: SubmitEvent) {
       if (event.defaultPrevented || !(event.target instanceof HTMLFormElement)) return;
@@ -338,6 +357,8 @@ export function BrowserGate({ children, checkAction, words }: Props) {
       askNow.current = undefined;
       for (const timer of timers) window.clearTimeout(timer);
       if (covers.size) document.documentElement.hidden = false;
+      document.documentElement.removeAttribute("data-kw-away");
+      document.removeEventListener("visibilitychange", drawAgain);
       draw.current = undefined;
       window.removeEventListener("submit", submit);
       window.removeEventListener("pagehide", hide);

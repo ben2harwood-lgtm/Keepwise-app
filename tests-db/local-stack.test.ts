@@ -30,7 +30,7 @@ import { KEYS, SQL_FILES } from "../scripts/local-stack/config.mjs";
 import { eventDigest, madeUpEvent, madeUpSessionId, MADE_UP_PRICE_ID } from "../scripts/local-stack/made-up-event.mjs";
 import { plans } from "../lib/pricing";
 import { giftDeadlines, unusedGift } from "../lib/billing/gift";
-import { ukDate } from "../lib/billing/uk-days.mjs";
+import { startOfUkDay, ukDate } from "../lib/billing/uk-days.mjs";
 import { runNotices } from "../lib/notices/job";
 import type { EmailMessage, EmailSender } from "../lib/notices/provider";
 import { cancelDeadlines } from "../lib/billing/subscription";
@@ -1467,14 +1467,23 @@ describe("prepaid gift memberships", () => {
   });
 
   it("cancels and refunds a gift nobody can use once its buyer's account goes, but keeps a downloaded code working", async () => {
-    const [unissued, given] = [await giftPayment(30), await paidGift(30)];
+    const [unissued, given, broken] = [await giftPayment(30), await paidGift(30), await paidGift(30)];
     const other = (await adultFor(await signIn(newEmail())))!;
     expect((await unissued.download(new Date())).error).toBeNull();
-    expect(await unusedGift(db, unissued.details.buyer, "test")).toBe("yes");
-    for (const gift of [unissued, given]) await stack.sql(
+    expect(await unusedGift(db, unissued.details.buyer, "test")).toBe("refunded");
+    // The buyer says that this code arrived. Nobody says so for the other, whose download broke off (roll-106 Q04 J01-2).
+    const kept = (gift: typeof given, version: number, buyer = gift.details.buyer) => db.rpc("kws_gift_code_saved", { ...gift.details, buyer, version });
+    const { code_version } = (await db.rpc("kws_gifts_for", { buyer: given.details.buyer, mode: "test" })).data[0];
+    expect((await kept(given, code_version + 1)).data).toBe(false); expect((await kept(given, code_version, other.id)).data).toBe(false);
+    expect(await unusedGift(db, given.details.buyer, "test")).toBe("refunded");
+    expect((await kept(given, code_version)).data).toBe(true);
+    expect(await unusedGift(db, given.details.buyer, "test")).toBe("kept");
+    for (const gift of [unissued, given, broken]) await stack.sql(
       "update billing_intents set user_id=null,auth_subject=null,provider_context=null,erased_at=now() where id=$1", [gift.details.intent]);
     const queued = (await db.rpc("kws_gift_refund_work", { at: new Date().toISOString(), mode: "test" })).data as { intent: string; refund_due: boolean; ack_state: string }[];
     expect(queued.find(r => r.intent === unissued.details.intent)).toMatchObject({ refund_due: true, ack_state: "none" });
+    expect(queued.find(r => r.intent === broken.details.intent)).toMatchObject({ refund_due: true });
+    expect((await broken.redeem(other.id)).error).toBeTruthy();
     expect(queued.some(r => r.intent === given.details.intent)).toBe(false);
     expect((await stack.sql("select 1 from kws_gift_copies where intent_id=$1", [unissued.details.intent])).rowCount).toBe(0);
     expect((await given.redeem(other.id)).error).toBeNull();
@@ -1496,20 +1505,23 @@ describe("prepaid gift memberships", () => {
     expect((await stack.sql("select 1 from kws_gift_copies where intent_id=$1", [details.intent])).rowCount).toBe(0);
   });
 
-  it("moves a day's deadline on when a second try that evening may arrive after midnight, never back", async () => {
+  it("never changes a file already downloaded, and dates one from the last hour of a day as the next day's (roll-106 Q04 J01-1)", async () => {
     const { details, arrived } = await giftPayment(30);
-    const day = ukDate(new Date(Date.now() - 2 * 86_400_000));
-    const at = (time: string) => new Date(`${day}T${time}:00Z`);
-    const late = new Date(giftDeadlines(at("12:00"), at("12:00")).promised.getTime() + 86_400_000);
+    const midnight = startOfUkDay(ukDate(new Date(Date.now() - 2 * 86_400_000))).getTime();
+    const at = (hours: number) => new Date(midnight + hours * 3_600_000);
     const save = (saved: Date, release: Date, receipt: string) => db.rpc("kws_gift_confirmation_downloaded",
       { ...details, saved_at: saved.toISOString(), release_at: release.toISOString(), receipt });
-    const first = giftDeadlines(at("12:00"), at("12:00")).promised;
-    expect((await save(at("12:00"), first, "Noon file")).data.copy).toBe("Noon file");
-    expect((await save(at("22:30"), late, "Late file")).data.copy).toBe("Late file");
-    expect((await save(at("22:31"), first, "Early dates again")).data.copy).toBe("Late file");
-    expect((await arrived(at("12:00"))).data).toBe(true);
+    const [first, next] = [at(12), at(36)].map(day => giftDeadlines(day, day).promised);
+    // Any later date does for the second day: a weekend can give both days the same one.
+    const later = new Date(next.getTime() + 86_400_000);
+    expect((await save(at(12), first, "Noon file")).data.copy).toBe("Noon file");
+    expect((await save(at(22.5), later, "Later dates")).data.copy).toBe("Noon file");
+    expect((await save(at(23.5), later, "Late file")).data.copy).toBe("Late file");
+    const [row] = (await db.rpc("kws_gifts_for", { buyer: details.buyer, mode: "test" })).data;
+    expect(row.copy_days).toEqual([ukDate(at(12)), ukDate(at(36))]);
+    expect((await arrived(at(12))).data).toBe(true);
     const saved = (await stack.sql("select confirmation, refund_until from kws_gifts where intent_id=$1", [details.intent])).rows[0];
-    expect(saved).toEqual({ confirmation: "Late file", refund_until: late });
+    expect(saved).toEqual({ confirmation: "Noon file", refund_until: first });
   });
 
   it("never unlocks a gift sooner than 14 days after its file, however old the purchase", async () => {
@@ -1734,7 +1746,7 @@ describe("prepaid gift memberships", () => {
     const payment = madeUpEvent("paid", terms).paymentId!;
     const [{ auth_subject: subject }] = (await stack.sql("select auth_subject from users where id=$1", [details.buyer])).rows;
     const erase = () => stack.sql("select kwe_erase_account($1,$2)", [subject, hash(`erase-${details.intent}`)]);
-    const close = async (case_ref: string | null, id = payment) => (await db.rpc("kws_close_refund", { payment: id, case_ref, seen: 9900 })).error?.message;
+    const close = async (case_ref: string | null, id = payment, refunds = ["re_gift"]) => (await db.rpc("kws_close_refund", { payment: id, case_ref, seen: 9900, refunds })).error?.message;
     const holds = async () => (await db.from("kws_refund_holds").select("payment_id,refund_id,case_ref").eq("payment_id", payment)).data;
     const work = async () => (await db.rpc("kws_gift_refund_work", { at: new Date().toISOString(), mode: "test" })).data.filter((row: { intent: string }) => row.intent === details.intent);
     expect(await close("case-1")).toMatch(/refund_not_open/); // Nobody has asked for this one.

@@ -17,7 +17,7 @@ const apple = madeUpApple();
 const DAY = 86_400_000; const NOW = Date.now();
 const p8 = generateKeyPairSync("ec", { namedCurve: "P-256" }).privateKey.export({ type: "pkcs8", format: "pem" }) as string;
 const store: AppleStore = { world: "Production", keyId: "ABCDEFGHIJ", issuer: randomUUID(), key: p8, appId: 42, root: apple.root };
-const adult = { id: randomUUID(), email: "adult@example.test" };
+const adult = { id: randomUUID(), email: "adult@example.test" }; const ATTEMPT = randomUUID();
 const ORIGINAL = "2000000111";
 const paid = (more: object = {}) => ({ bundleId: APPLE_BUNDLE, productId: "uk.keepwise.family.monthly", type: "Auto-Renewable Subscription", inAppOwnershipType: "PURCHASED",
   environment: "Production", transactionId: "2000000222", originalTransactionId: ORIGINAL, appAccountToken: adult.id, purchaseDate: NOW - DAY, expiresDate: NOW + 29 * DAY,
@@ -106,37 +106,29 @@ describe("putting it on record", () => {
     expect(await recordFromApp(db.client, store, apple.signed(paid(plus)), { adult, restore: false, fresh: true }, says(standing(1, plus)))).toEqual({ outcome: "recorded" });
     expect(db.rpc.mock.calls[0][1]!.e).toMatchObject({ plan: "plus-year", status: "active" });
   });
-  it("counts a test purchase on the live site for the reviewer alone", async () => {
-    const sandbox = () => says(standing(1, { environment: "Sandbox" }, { environment: "Sandbox" }, { environment: "Sandbox" }));
-    const test = apple.signed(paid({ environment: "Sandbox" })); const db = database({ kwa_apply: { outcome: "recorded" }, users: { id: adult.id, email: "review-first4821@keepwise.uk" } });
-    expect(await recordFromApp(db.client, store, test, { adult, restore: false, fresh: true }, sandbox())).toEqual({ outcome: "not_allowed" });
-    expect(db.rpc).not.toHaveBeenCalled();
+  /** What the database is told, for it to judge (tests-db/apple.test.ts). */
+  const told = async (where: "Sandbox" | "Production", site: AppleStore = store) => { const db = database({ kwa_apply: { outcome: "recorded" } });
+    await recordSubscription(db.client, site, ORIGINAL, where, { fetcher: says(standing(1, { environment: where }, { environment: where }, { environment: where })) });
+    return db.rpc.mock.calls[0][1]!.e as { own_only: boolean; test_buyers: string[]; barred: string[]; product: string }; };
+  it("names who may have a test purchase on the live site: the never-had and expired reviewers, only while that is switched on", async () => {
+    expect(await told("Sandbox")).toMatchObject({ own_only: true, test_buyers: [], product: "uk.keepwise.family.monthly" });
     vi.stubEnv("REVIEWER_NONE_EMAIL", "review-first4821@keepwise.uk"); vi.stubEnv("REVIEWER_NONE_CODE", "1234567890"); vi.stubEnv("REVIEWER_SIGN_IN", "1");
     vi.stubEnv("REVIEWER_ACTIVE_EMAIL", "review-active4821@keepwise.uk"); vi.stubEnv("REVIEWER_ACTIVE_CODE", "2345678901");
-    vi.stubEnv("KEEPWISE_RELEASE", "r1"); vi.stubEnv("LAUNCH_ALL", ""); vi.stubEnv("KEEPWISE_REVIEW_PURCHASE", "1");
-    // Not for the "active" reviewer account: only "never had" and "expired" may buy in the test shop.
-    expect(await recordFromApp(db.client, store, test, { adult: { ...adult, email: "review-active4821@keepwise.uk" }, restore: false, fresh: true }, sandbox())).toEqual({ outcome: "not_allowed" });
-    expect(db.rpc).not.toHaveBeenCalled();
-    expect(await recordFromApp(db.client, store, test, { adult: { ...adult, email: "review-first4821@keepwise.uk" }, restore: false, fresh: true }, sandbox())).toEqual({ outcome: "recorded" });
-    expect(db.rpc.mock.calls[0][1]!.e).toMatchObject({ own_only: true, environment: "Sandbox" });
+    vi.stubEnv("KEEPWISE_RELEASE", "r1"); vi.stubEnv("LAUNCH_ALL", ""); expect((await told("Sandbox")).test_buyers).toEqual([]);
+    vi.stubEnv("KEEPWISE_REVIEW_PURCHASE", "1"); expect((await told("Sandbox")).test_buyers).toEqual(["review-first4821@keepwise.uk"]);
+    vi.stubEnv("REVIEWER_SIGN_IN", ""); expect((await told("Sandbox")).test_buyers).toEqual([]);
+  });
+  it("names every reviewer address to bar from a real one, whatever is switched on", async () => {
+    vi.stubEnv("REVIEWER_EMAIL", "older-reviewer@keepwise.uk"); vi.stubEnv("REVIEWER_ACTIVE_EMAIL", "review-active4821@keepwise.uk");
+    expect(await told("Production")).toMatchObject({ own_only: false, test_buyers: [], barred: ["review-active4821@keepwise.uk", "older-reviewer@keepwise.uk"] });
+  });
+  it("lets a test purchase count as a site's own only where the site says it is one (roll-106 Q06 J01-5)", async () => {
+    const shop: AppleStore = { ...store, world: "Sandbox" };
+    expect((await told("Sandbox", shop)).own_only).toBe(false); // This test run says so (NODE_ENV=test).
+    vi.stubEnv("NODE_ENV", ""); expect((await told("Sandbox", shop)).own_only).toBe(true);
+    vi.stubEnv("KEEPWISE_PREVIEW", "1"); expect((await told("Sandbox", shop)).own_only).toBe(false);
     // The other way round, a real purchase never reaches a test site.
-    expect(await recordFromApp(db.client, { ...store, world: "Sandbox" }, apple.signed(paid()), { adult, restore: false, fresh: true }, says({}))).toEqual({ outcome: "not_allowed" });
-  });
-  it("records a new test purchase only while a review purchase, or buying, is switched on", async () => {
-    const reviewer = { id: adult.id, email: "review-first4821@keepwise.uk" };
-    vi.stubEnv("REVIEWER_NONE_EMAIL", reviewer.email); vi.stubEnv("REVIEWER_NONE_CODE", "1234567890"); vi.stubEnv("REVIEWER_SIGN_IN", "1");
-    const go = async () => { const db = database({ kwa_apply: { outcome: "recorded" }, users: reviewer });
-      return (await recordFromApp(db.client, store, apple.signed(paid({ environment: "Sandbox" })), { adult: reviewer, restore: true, fresh: true }, says(standing(1, { environment: "Sandbox" }, { environment: "Sandbox" }, { environment: "Sandbox" })))).outcome; };
-    vi.stubEnv("KEEPWISE_REVIEW_PURCHASE", ""); expect(await go()).toBe("not_allowed");
-    vi.stubEnv("KEEPWISE_RELEASE", "r1"); vi.stubEnv("LAUNCH_ALL", ""); vi.stubEnv("KEEPWISE_REVIEW_PURCHASE", "1"); expect(await go()).toBe("recorded");
-  });
-  it("the daily check never gives time to an account that may not have it, but always takes it away", async () => {
-    vi.stubEnv("KEEPWISE_RELEASE", "r1"); vi.stubEnv("LAUNCH_ALL", ""); vi.stubEnv("KEEPWISE_REVIEW_PURCHASE", "1");
-    const go = async (where: "Sandbox" | "Production", status: number, email: string, more: object = {}) => { const db = database({ kwa_apply: { outcome: "recorded" }, users: { id: adult.id, email } });
-      return (await recordSubscription(db.client, store, ORIGINAL, where, { known: true, fetcher: says(standing(status, { environment: where, ...more }, { environment: where }, { environment: where })) })).outcome; };
-    expect(await go("Sandbox", 1, adult.email)).toBe("not_allowed"); expect(await go("Production", 1, "review-apple4821@keepwise.uk")).toBe("not_allowed");
-    expect(await go("Sandbox", 2, adult.email)).toBe("recorded"); expect(await go("Sandbox", 5, adult.email, { revocationDate: NOW })).toBe("recorded");
-    expect(await go("Production", 1, adult.email)).toBe("recorded"); expect(await go("Production", 1, "review-apple4821@keepwise.uk", { appAccountToken: undefined })).toBe("recorded");
+    expect(await recordFromApp(database().client, shop, apple.signed(paid()), { adult, restore: false, fresh: true }, says({}))).toEqual({ outcome: "not_allowed" });
   });
   it("never answers Apple's request for what a customer has used", async () => {
     const db = database(); const fetcher = says({});
@@ -238,6 +230,8 @@ describe("the daily check", () => {
       const apple = vi.fn(async (url: unknown) => String(url).includes("/history") ? Response.json({ notificationHistory: [{ signedPayload: old }], hasMore: false })
         : ++asked === 1 ? new Response(null, { status: 503 }) : Response.json(standing()));
       expect(await catchUp(budget.db(db.client), store, null, new Date(NOW + 8 * DAY), budget, budget.fetch(apple as never))).toMatchObject({ failed: 1, unfinished: true });
+      // Roll-106 Q06 J01-6: written down for the daily check and support before its place is passed over.
+      expect(db.rpc.mock.calls.filter(c => c[0] === "kwa_note_unresolved")).toEqual([["kwa_note_unresolved", { original: ORIGINAL, environment: "Production" }]]);
       return names(db).includes("kwa_note_read");
     };
     expect(await go([])).toBe(false); expect(await go([{ original: ORIGINAL, environment: "Production" }])).toBe(true);
@@ -256,8 +250,8 @@ describe("the daily check", () => {
     ready = true; const second = await go(); expect(second).toMatchObject({ read: 1, failed: 0, unfinished: false }); expect(second.names).toContain("kwa_note_read");
   });
   it("sends one it may not record to the back of the queue", async () => {
-    const db = database({ kwa_unseen: [], kwa_to_check: [{ original: ORIGINAL, environment: "Production" }], kwa_alerts_due: [], users: { id: adult.id, email: "review-apple4821@keepwise.uk" } });
-    await run(db, site([]) as never); expect(names(db)).toContain("kwa_checked"); expect(names(db)).not.toContain("kwa_apply");
+    const db = database({ kwa_unseen: [], kwa_to_check: [{ original: ORIGINAL, environment: "Production" }], kwa_alerts_due: [], kwa_apply: { outcome: "not_allowed" } });
+    await run(db, site([]) as never); expect(names(db)).toContain("kwa_checked");
   });
   it("stops before the host's limit on calls", async () => {
     const budget = new RequestBudget(); const due = Array.from({ length: 30 }, () => ({ original: ORIGINAL, environment: "Production" }));
@@ -288,6 +282,9 @@ describe("the doors", () => {
     // Nor does the live site ever hold the test shop's.
     expect(appleStore({ ...keys, NODE_ENV: "production", KEEPWISE_PREVIEW: "" })).toBeNull();
     expect(appleStore({ ...keys, NODE_ENV: "production", KEEPWISE_PREVIEW: "1" })).toMatchObject({ world: "Sandbox" });
+    // A server that doesn't say what it is counts as the live one.
+    for (const NODE_ENV of [undefined, "", "staging"]) expect(appleStore({ ...keys, KEEPWISE_PREVIEW: "", NODE_ENV }), String(NODE_ENV)).toBeNull();
+    for (const NODE_ENV of ["development", "test"]) expect(appleStore({ ...keys, KEEPWISE_PREVIEW: "", NODE_ENV })).toMatchObject({ world: "Sandbox" });
   });
   it("opens two exact requests to the iPhone app and nothing else under buying", () => {
     const status = (path: string, method: string, agent: string) => serve(new NextRequest(`https://keepwise.example${path}`, { method, headers: { "user-agent": agent } })).status;
@@ -330,7 +327,7 @@ describe("the doors", () => {
       const db = signedIn(session, rpc); if (!waiting) words();
       vi.doMock("../lib/billing/apple/signed", async (real) => { const all = await real<typeof import("../lib/billing/apple/signed")>(); return { ...all, readSigned: (s: unknown, o: object = {}) => all.readSigned(s, { ...o, root: apple.root }) }; });
       const { POST } = await import("../app/api/billing/apple/start/route");
-      const response = await POST(new Request(`${LIVE}${START}`, { method: "POST", body: JSON.stringify({ productId: "uk.keepwise.family.monthly", ...body }), headers: { "user-agent": IOS, origin: LIVE, ...headers } }));
+      const response = await POST(new Request(`${LIVE}${START}`, { method: "POST", body: JSON.stringify({ productId: "uk.keepwise.family.monthly", attempt: ATTEMPT, ...body }), headers: { "user-agent": IOS, origin: LIVE, ...headers } }));
       vi.doUnmock("../lib/billing/apple/signed");
       return { status: response.status, body: await response.text(), type: response.headers.get("content-type"), cache: response.headers.get("cache-control"), db };
     };
@@ -342,7 +339,7 @@ describe("the doors", () => {
         review(release); expect(door(START).headers.get("x-middleware-next"), release).toBe("1");
         const { status, body, db } = await go(in_()); expect([status, JSON.parse(body)]).toEqual([200, { accountToken: reviewer.id, account: accountMark(reviewer.id), testShopOnly: true }]);
         // The same for every phone a reviewer signs in on, so one never waits for another.
-        expect(db.rpc).toHaveBeenCalledWith("kwa_start", expect.objectContaining({ sign_in: 0 }));
+        expect(db.rpc).toHaveBeenCalledWith("kwa_start", expect.objectContaining({ attempt: ATTEMPT, reviewing: true }));
       }
     });
     it("gives everyone else exactly the closed answer", async () => {
@@ -422,24 +419,11 @@ describe("the doors", () => {
       review(); expect([await page(in_()), await page(in_(active)), await page(in_(adult as typeof reviewer)), await page({ status: "absent" })]).toEqual(["shown", "restore", "restore", "restore"]);
       vi.stubEnv("KEEPWISE_REVIEW_PURCHASE", ""); expect(await page(in_())).not.toBe("shown");
     });
-    it("never lets a real payment count for that account, while everyone else's still do", async () => {
-      review(); const recorded = { kwa_apply: { outcome: "recorded" } }; const real = says(standing(1, { appAccountToken: reviewer.id }));
-      const theirs = database({ ...recorded, users: reviewer });
-      const claim = { adult: reviewer, restore: true, fresh: true };
-      expect(await recordSubscription(theirs.client, store, ORIGINAL, "Production", { claim, fetcher: real })).toEqual({ outcome: "not_allowed" });
-      expect(await recordSubscription(theirs.client, store, ORIGINAL, "Production", { fetcher: real })).toEqual({ outcome: "not_allowed" });
-      // Nothing is recorded, and support is told. If that can't be written down, Apple sends its message again.
-      expect(theirs.rpc.mock.calls).toEqual([["kwa_reviewer_charged", { original: ORIGINAL }], ["kwa_reviewer_charged", { original: ORIGINAL }]]);
-      const down = database({ ...recorded, users: reviewer }); down.rpc.mockResolvedValue({ data: null, error: { message: "down" } } as never);
-      await expect(recordSubscription(down.client, store, ORIGINAL, "Production", { fetcher: real })).rejects.toThrow("apple_record_unavailable");
-      vi.stubEnv("REVIEWER_NONE_EMAIL", ""); // Even with its address no longer in any setting.
-      vi.stubEnv("REVIEWER_NONE_CODE", ""); vi.stubEnv("REVIEWER_SIGN_IN", ""); // And after the review.
-      expect(await recordSubscription(theirs.client, store, ORIGINAL, "Production", { fetcher: real })).toEqual({ outcome: "not_allowed" });
-      // The same for every reviewer account, the "active" one included.
-      const activeDb = database({ ...recorded, users: active });
-      expect(await recordSubscription(activeDb.client, store, ORIGINAL, "Production", { fetcher: says(standing(1, { appAccountToken: active.id })) })).toEqual({ outcome: "not_allowed" });
-      const others = database({ ...recorded, users: adult });
-      expect(await recordSubscription(others.client, store, ORIGINAL, "Production", { fetcher: says(standing()) })).toEqual({ outcome: "recorded" });
+    it("is closed to an account the database remembers as a reviewer's, whatever its address is now (roll-106 Q06 J01-3)", async () => {
+      review("r1"); vi.stubEnv("KEEPWISE_PREVIEW", "1"); vi.stubEnv("KEEPWISE_APPLE_IAP", "1"); vi.stubEnv("KEEPWISE_HOLDING", "off"); vi.stubEnv("APP_URL", "https://keepwise.example");
+      const answer = await go(in_(adult as typeof reviewer), {}, { origin: "https://keepwise.example" }, { kwa_start: "reviewer" });
+      expect([answer.status, answer.body]).toEqual([404, "Not found"]);
+      expect(answer.db.rpc).toHaveBeenCalledWith("kwa_start", expect.objectContaining({ reviewing: false }));
     });
   });
 
@@ -448,7 +432,7 @@ describe("the doors", () => {
     const family = ["uk.keepwise.family.monthly", "uk.keepwise.family.yearly"]; const plus = "uk.keepwise.familyplus.yearly";
     const start = async (productId: string) => { signedIn({ status: "authenticated", user: adult, signedInAt: Math.floor(NOW / 1000) }, { kwa_start: null });
       const { POST } = await import("../app/api/billing/apple/start/route");
-      return (await POST(new Request("https://keepwise.example/api/billing/apple/start", { method: "POST", body: JSON.stringify({ productId }), headers: { "user-agent": IOS, origin: "https://keepwise.example" } }))).status; };
+      return (await POST(new Request("https://keepwise.example/api/billing/apple/start", { method: "POST", body: JSON.stringify({ productId, attempt: ATTEMPT }), headers: { "user-agent": IOS, origin: "https://keepwise.example" } }))).status; };
     for (const [name, value] of Object.entries({ KEEPWISE_PREVIEW: "1", KEEPWISE_APPLE_IAP: "1", KEEPWISE_HOLDING: "off", APP_URL: "https://keepwise.example", APPLE_IAP_ENVIRONMENT: "Sandbox", PLUS_ON_SALE: "0" })) vi.stubEnv(name, value);
     expect(appleProductsOnSale()).toEqual(family);
     expect(await start(family[0])).toBe(200); expect(await start(plus)).toBe(400);
@@ -457,18 +441,23 @@ describe("the doors", () => {
   });
 
   it("answers whether this household can buy", async () => {
-    const go = async (session: object, answers: Record<string, unknown> = {}, body: unknown = { productId: "uk.keepwise.family.monthly" }, headers = {}) => {
+    const go = async (session: object, answers: Record<string, unknown> = {}, body: unknown = { productId: "uk.keepwise.family.monthly", attempt: ATTEMPT }, headers = {}) => {
       signedIn(session, answers); const { POST } = await import("../app/api/billing/apple/start/route");
       const response = await POST(post("/api/billing/apple/start", body, headers)); return [response.status, await response.json().catch(() => null)];
     };
     expect(await go(here())).toEqual([200, { accountToken: adult.id, account: accountMark(adult.id) }]);
     const session = here(); const db = signedIn(session);
-    await (await import("../app/api/billing/apple/start/route")).POST(post("/api/billing/apple/start", { productId: "uk.keepwise.family.monthly" }));
-    expect(db.rpc.mock.calls[0]).toEqual(["kwa_start", expect.objectContaining({ adult: adult.id, sign_in: session.signedInAt })]);
+    await (await import("../app/api/billing/apple/start/route")).POST(post("/api/billing/apple/start", { productId: "uk.keepwise.family.monthly", attempt: ATTEMPT }));
+    expect(db.rpc.mock.calls[0]).toEqual(["kwa_start", expect.objectContaining({ adult: adult.id, attempt: ATTEMPT, reviewing: false })]);
+    // Without an attempt nothing starts. Closing the sheet gives that attempt's place back, and nothing else.
+    for (const attempt of [undefined, "", "me", 7]) expect(await go(here(), {}, { productId: "uk.keepwise.family.monthly", attempt })).toEqual([400, { reason: "attempt" }]);
+    const closing = signedIn(here()); const closed = await (await import("../app/api/billing/apple/start/route")).POST(post("/api/billing/apple/start", { attempt: ATTEMPT, cancelled: true }));
+    expect([closed.status, await closed.json(), closing.rpc.mock.calls]).toEqual([200, { released: true }, [["kwa_release", { adult: adult.id, attempt: ATTEMPT }]]]);
+    expect((await go({ status: "absent" }, {}, { attempt: ATTEMPT, cancelled: true }))[0]).toBe(401);
     expect(await go(here(), { kwa_start: "household" })).toEqual([409, { reason: "household" }]);
     expect((await go(here(), { kwa_start: "surprise" }))[0]).toBe(503);
     expect((await go({ status: "absent" }))[0]).toBe(401); expect((await go({ status: "unavailable" }))[0]).toBe(503);
-    expect((await go(here(), {}, { productId: "x" }))[0]).toBe(400); expect((await go(here(), {}, "{"))[0]).toBe(400);
+    expect((await go(here(), {}, { productId: "x", attempt: ATTEMPT }))[0]).toBe(400); expect((await go(here(), {}, "{"))[0]).toBe(400);
     expect((await go(here(), {}, {}, { origin: "https://elsewhere.example" }))[0]).toBe(403); expect((await go(here(), {}, {}, { "user-agent": ANDROID }))[0]).toBe(404);
     vi.stubEnv("KEEPWISE_APPLE_IAP", ""); expect((await go(here()))[0]).toBe(404);
     vi.stubEnv("KEEPWISE_APPLE_IAP", "1"); vi.stubEnv("KEEPWISE_PREVIEW", ""); expect((await go(here()))[0]).toBe(404); // Ben's switch in the code

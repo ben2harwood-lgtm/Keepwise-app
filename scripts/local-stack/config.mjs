@@ -80,4 +80,6 @@ export const SQL_FILES = [
   "supabase/migrations/kwn_r80_emails.sql",
   "supabase/migrations/kws_r80_gifts.sql",
   "supabase/migrations/kwa_r85_fixes.sql",
+  "supabase/migrations/kwa_r106_fixes.sql",
+  "supabase/migrations/kws_r106_fixes.sql",
 ];

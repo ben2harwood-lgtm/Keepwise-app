@@ -4,6 +4,7 @@ import { ACCOUNTS_PER_RUN, eraseLapsedMembers, REQUESTS_PER_RUN, retentionRunTim
 import { receiptHash } from "../lib/account-erasure";
 
 const mocks = vi.hoisted(() => ({ db: null as unknown }));
+vi.mock("../lib/trust/claims", async original => ({ ...await original<typeof import("../lib/trust/claims")>(), claimSignedOff: () => true }));
 vi.mock("../lib/db", () => ({ getDb: () => mocks.db }));
 import { GET, POST } from "../app/api/ops/retention/route";
 import { dueJobs } from "../workers/timer/worker.mjs";
@@ -145,6 +146,22 @@ describe("eraseLapsedMembers", () => {
     expect(second.from).toHaveBeenCalledWith("kwe_erasure_jobs");
     expect(removeProvider).toHaveBeenCalledWith(second.db, "s1"); expect(second.cleared).toEqual(["h-s1"]);
     expect(rederived).not.toHaveBeenCalled(); expect(run2).toMatchObject({ pending: 1, finished: 1 });
+  });
+
+  it("tells each adult once that their deletion is complete, and support when that email can't go (roll-106 Q07 J01-4)", async () => {
+    const sent: string[] = [];
+    const sender = { name: "outbox" as const, send: vi.fn(async (m: { to: string; subject: string }) => { sent.push(`${m.to} ${m.subject}`); return { id: "em" }; }) };
+    const run = (db: SupabaseClient, more = {}) => eraseLapsedMembers(db, new Date(), { dryRun: false, finish: async () => {}, receipt, sender, ...more });
+    expect(await run(fakeDb([row(1)], { email: "a@example.test", refuse: { s2: "not_lapsed" } }).db)).toMatchObject({ erased: 1, untold: 0 });
+    expect(sent).toEqual(["a@example.test Your KeepWise account has been deleted"]);
+    // Not finished, so nobody is told yet. The run that finishes it is asked to.
+    const stuck = fakeDb([row(1)], { email: "a@example.test" });
+    expect(await run(stuck.db, { finish: async () => { throw new Error("provider_deletion_pending"); } })).toMatchObject({ erased: 0 });
+    expect(sent).toHaveLength(1); expect(stuck.cleared).toEqual([receiptHash(receipt("s1"))]);
+    sender.send.mockRejectedValueOnce(new Error("down")); // Once is tried again.
+    expect(await run(fakeDb([row(1)], { email: "a@example.test" }).db)).toMatchObject({ untold: 0 }); expect(sent).toHaveLength(2);
+    sender.send.mockRejectedValue(new Error("down"));
+    const none = await run(fakeDb([row(1)], { email: "a@example.test" }).db); expect(none).toMatchObject({ erased: 1, untold: 1 }); expect(none.faults).toBeGreaterThan(0);
   });
 
   it("lists every account that is due, past a thousand, and one that is held never blocks later ones", async () => {

@@ -155,6 +155,25 @@ it("doesn't ask without pause when a sign-in that is ending goes offline before 
   expect(check.mock.calls.length - asked).toBeLessThanOrEqual(1);
 });
 
+it("covers the page while its tab is out of sight, and until the server has answered on return (roll-106 Q05 J01-1)", async () => {
+  let done: ((now: ReturnType<typeof answer> | null) => void) | undefined;
+  const check = vi.fn(() => new Promise<ReturnType<typeof answer> | null>((resolve) => { done = resolve; }));
+  watch(check, "key", HOUR);
+  const turn = (state: string) => { page.visibilityState = state; page.dispatchEvent(new Event("visibilitychange")); };
+  turn("hidden");
+  expect(covered).toEqual([true]);
+  // A renewal answered while nobody is looking doesn't uncover it.
+  await vi.advanceTimersByTimeAsync(HOUR - RENEW_MS); done!(answer()); await settle();
+  expect(covered).toEqual([true]);
+  turn("visible"); await settle();
+  expect(covered).toEqual([true]);
+  done!(answer()); await settle();
+  expect(covered).toEqual([true, false]); expect(reload).not.toHaveBeenCalled();
+  // Someone else has signed in meanwhile, and this tab never heard.
+  turn("hidden"); turn("visible"); await settle(); done!(answer("b")); await settle();
+  expect(covered).toEqual([true, false, true]); expect(reload).toHaveBeenCalledTimes(1);
+});
+
 it("closes on waking after its time ran out, when timers stood still", async () => {
   const hour = answer();
   const check = vi.fn(async () => hour); // Not renewed: no "Keep me signed in".

@@ -6,6 +6,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { after } from "next/server";
+import { CANCELLATION_CALLS } from "../lib/notices/cancellation-recovery";
+import { RequestBudget } from "../lib/notices/request-budget";
 import { senderFromEnv } from "../lib/notices/provider";
 import { recurringPrice, subscriptionLine } from "./helpers/subscription-line";
 import { coolingOffNotice } from "../lib/notices/templates";
@@ -1187,6 +1189,16 @@ describe("scheduled cancellation recovery", () => {
       [{ ...work, subscription_id: "older" }] : [] }));
     expect(await (await scheduled()).json()).toMatchObject({ recovered: 0, needsSupport: 1 });
     expect(f.calls).toHaveLength(0);
+  });
+  it.each(["cancel", "end-now", "refund"] as const)("finishes a queued %s and a renewal taken meanwhile within the calls it is given (roll-106 Q04 J01-3)", async (action) => {
+    const f = await queuedDuringOutage(action, { at: now / 1000 + 1 });
+    const spend = vi.spyOn(RequestBudget.prototype, "spend");
+    expect(await (await scheduled()).json()).toMatchObject({ recovered: 1 });
+    const all = spend.mock.calls.length; spend.mockClear();
+    // The same run with nothing queued: the difference is what this one cost.
+    f.rpc.mockImplementation(async name => ({ data: ["kwn_cancellation_work", "kwn_due_acks", "kws_gift_refund_work"].includes(name) ? [] : true }));
+    await scheduled();
+    expect(all - spend.mock.calls.length).toBeLessThanOrEqual(CANCELLATION_CALLS); spend.mockRestore();
   });
   it("keeps billing recovery independent of a sender outage or failed notice ledger read", async () => {
     const f = fixture();

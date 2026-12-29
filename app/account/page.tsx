@@ -38,8 +38,8 @@ import { AdultField } from "../../components/household/AdultField";
 import { AdultPage } from "../../components/household/AdultPage";
 import { AbuseFirst } from "../../components/sync/AbuseFirst";
 import { APPLE_PAYWALL_PATH, isIosStoreApp } from "../../lib/apple-iap/config";
-import { applePaywallCopy } from "../../lib/apple-iap/copy";
-import { reviewPurchaseOn } from "../../lib/apple-iap/review";
+import { applePaywallCopy, appleRecoveryCopy } from "../../lib/apple-iap/copy";
+import { appleRecoveryOn, reviewPurchaseOn } from "../../lib/apple-iap/review";
 import { APPLE_MEMBERSHIP_LINK, appleOfferTo } from "../../lib/apple-iap/link";
 import { isReviewPurchaser } from "../../lib/auth/reviewer";
 import { adultTag } from "../../lib/household/adult-tag";
@@ -239,6 +239,8 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   // In the iPhone app while Apple sales are open, the membership offer below goes to the purchase screen instead of the
   // website's checkout (which the app never shows), for an adult the start route would let buy. Not beside the reviewer's own link.
   const appleOffer = !reviewScreen && !unavailable && await appleOfferTo(session.user);
+  // Roll-106 Q07 J01-1: with no offer to make, the iPhone app still links the screen for its Restore and Manage buttons.
+  const recoverScreen = !reviewScreen && !appleOffer && appleRecoveryOn() && isIosStoreApp((await headers()).get("user-agent")) ? appleRecoveryCopy()?.heading : null;
   const accessNote = showApple && state.source === "apple" ? null : state.source === "covered" || (!membership && state.kind !== "refunded") ? state.message : null;
   // Beside both buttons, because either one clears this browser. Hidden until the register has it signed off.
   const clearsHere = claimSignedOff("CLM-400-010") && <p>Signing out here normally clears the plans and progress linked to your account in this browser. Answers saved before signing in may still be here. If clearing fails, use this browser’s site-data settings. To keep your plans, first download a copy under “Saved plans and progress on this browser”. For your first-phone plan, choose “Download my answers” on its page. That file makes the plan again, but not your ticks. On a shared device, a download may not be safe either.{CLEARING_WARNING}</p>;
@@ -268,7 +270,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     {membership && <Membership sub={membership} state={own} progress={progress} storeApp={storeApp} payments={payments}
       queued={!!queue?.due} canUpgrade={!queue?.due && !unavailable && !session.user.viaHousehold && session.user.isCurrent && session.user.hasPaidPurchase && searchParams?.result !== "upgrading"} />}
     {earlier.map(({ sub, state }) => <Membership key={sub.id} sub={sub} state={state} progress={null} storeApp={storeApp} payments={payments} queued={false} canUpgrade={false} />)}
-    {reviewScreen && <p><Link prefetch={false} href={APPLE_PAYWALL_PATH}>{reviewScreen}</Link></p>}
+    {(reviewScreen || recoverScreen) && <p><Link prefetch={false} href={APPLE_PAYWALL_PATH}>{reviewScreen || recoverScreen}</Link></p>}
     {rejoin && <p data-kw-buy><Link prefetch={false} href="/checkout/system">See the membership</Link></p>}
     {appleOffer && own.kind === "ended" && <p data-apple-offer><Link prefetch={false} href={APPLE_PAYWALL_PATH}>{APPLE_MEMBERSHIP_LINK}</Link></p>}
     {showApple && <article className="kw-glass" data-apple-membership={showApple.status}>

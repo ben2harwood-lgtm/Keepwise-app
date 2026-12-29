@@ -10,7 +10,8 @@ export const dynamic = "force-dynamic";
 
 /**
  * Apple's messages about renewals, refunds and cancellations. Apple's signature is the only thing that lets one in. It stays
- * open whether or not anything is on sale. Anything but 200 makes Apple send it again, and the daily check finds what never came.
+ * open whether or not anything is on sale. Apple takes 200 to 206 as delivered. After any
+ * other answer it tries a real purchase's message five more times over about three days, and a test one never. The daily check finds what never came.
  */
 export async function POST(request: Request): Promise<Response> {
   const store = appleStore(); const db = store ? getDb() : null;

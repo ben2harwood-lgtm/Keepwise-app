@@ -48,7 +48,7 @@ interface GiftWork { intent: string; payment: string; amount: number; requested_
   ack_state: Work["ack_state"] | "none"; retry_unconfirmed: boolean }
 /** The most calls one refund, and one cancellation with its refund, normally take. Neither starts without room for them. */
 const GIFT_CALLS = 5;
-const CANCELLATION_CALLS = 16;
+export const CANCELLATION_CALLS = 18;
 /** Left for the gift list, the held refunds and support's email. */
 const LAST_CALLS = 4;
 /** Of those, support's email: its place, then the email. */
@@ -117,7 +117,9 @@ export async function recoverCancellations(client: SupabaseClient, sender: Email
   let sendUnavailable = false;
   try {
     // Half the run at most, so a busy hour of records never holds up the refunds behind it, or the other way round.
-    await runNotices(db, sender, { origin, now, dryRun, only: { acknowledgement: null }, budget, keep: CANCELLATION_CALLS + GIFT_CALLS + LAST_CALLS + 1 });
+    const sent = await runNotices(db, sender, { origin, now, dryRun, only: { acknowledgement: null }, budget, keep: CANCELLATION_CALLS + GIFT_CALLS + LAST_CALLS + 1 });
+    // The provider took none of them, which it reports without a fault (roll-106 Q04 J01-5). Everything else below still runs first.
+    sendUnavailable = !dryRun && !!sent.providerRefused;
   } catch { sendUnavailable = true; }
 
   const { data, error } = await db.rpc("kwn_cancellation_work", { at: now.toISOString() });

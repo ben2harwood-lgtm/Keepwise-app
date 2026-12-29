@@ -140,6 +140,7 @@ function noticeDeadlines(f: ConfirmationFacts | CoolingOffFacts) {
     fixed: ukDate(f.deliveredAt) > ends.correctionLastDay,
     extended: ends.extended,
     lawDay: ends.statutory && ukDay(new Date(ends.statutory.getTime() - 1)),
+    normalDay: ends.normal && ukDay(new Date(ends.normal.getTime() - 1)),
     promiseDay: ukDay(new Date(ends.promised.getTime() - 1)),
     lawExpired: ends.statutory && ends.statutory <= asOf,
     expired: ends.promised <= asOf,
@@ -150,15 +151,15 @@ function noticeDeadlines(f: ConfirmationFacts | CoolingOffFacts) {
 
 /**
  * When the legal period began and when it ends. Only a person's finding (infoDutyMet) lets it say the law has extended the
- * period. A late notice alone may or may not have, so then it says that we are checking and gives our own promise, which
- * always covers the latest day the law could give.
+ * period. A late notice alone may or may not have. The notice must still give the date the period ends (DMCC Act 2024
+ * s266(2)(c)), so then it gives the normal day and the latest day the law could give, and says that we go by the later one.
  */
 function legalPeriod(began: string, f: NoticeTiming, d: ReturnType<typeof noticeDeadlines>): string {
   const end = `at the end of ${d.lawDay} (UK time).`;
   if (!d.extended) return `${began} and ${d.lawExpired ? "ended" : "ends"} ${end}`;
   if (f.infoDutyMet === false) return `${began}. Your legal cancellation period has been extended. It ${d.lawExpired ? "ended" : "now ends"} ${end}`;
-  return d.expired ? `${began}. We are checking whether your legal cancellation period was extended. Under our own promise, you could cancel until at least the end of ${d.promiseDay} (UK time).`
-    : `${began}. We are checking whether your legal cancellation period has been extended. Under our own promise, you can cancel until at least the end of ${d.promiseDay} (UK time).`;
+  return d.lawExpired ? `${began}. It normally ends at the end of ${d.normalDay} (UK time). This notice may have been late, so we treated your legal cancellation period as ending later, ${end}`
+    : `${began}. It normally ends at the end of ${d.normalDay} (UK time). This notice may be late, so we are treating your legal cancellation period as ending later, ${end}`;
 }
 
 /** What to do when the page doesn't offer the right button, for a renewal known by its date. */
@@ -169,7 +170,7 @@ const missingButton = (renewed: string) =>
 export function coolingOffNotice(f: CoolingOffFacts): Rendered {
   const renewed = ukDay(f.renewedAt); const price = gbpPence(f.pence);
   const deadlines = noticeDeadlines(f);
-  const { fixed, extended, lawDay, promiseDay, laterArrival } = deadlines;
+  const { fixed, extended, expired, lawExpired, lawDay, promiseDay, laterArrival } = deadlines;
   const statutory = lawDay !== null;
   const pending = "Our refund promise runs for 14 days after we take payment, or longer if the last day falls on a weekend or UK bank holiday. Your account will show the exact date.";
   const body: Block[] = [
@@ -177,10 +178,12 @@ export function coolingOffNotice(f: CoolingOffFacts): Rendered {
       ? `Your ${plans[f.plan].name} membership renewed on ${renewed} and ${price} was paid on ${ukDay(f.paidAt)}. It continues until ${ukDay(f.periodEnd)}.`
       : `Your ${plans[f.plan].name} membership renewed on ${renewed}, for ${price}. We haven’t yet confirmed receipt of that payment. Once we have, your membership continues until ${ukDay(f.periodEnd)} unless you cancel.` },
   ];
-  const wholePayment = "If you cancel in time, we refund the whole payment without deducting anything for the days you have used.";
+  // In the past tense once the time it is about has gone (roll-107 CLM-400-221).
+  const wholePayment = expired ? "If you cancelled in time, we refund the whole payment without deducting anything for the days you have used."
+    : "If you cancel in time, we refund the whole payment without deducting anything for the days you have used.";
   if (statutory) {
-    const promise = f.paidAt && extended && f.infoDutyMet !== false ? "" : f.paidAt ? ` Our own promise gives you until the end of ${promiseDay}.` : ` ${pending}`;
-    body.push({ p: `${legalPeriod(`Your legal cooling-off period began on ${renewed}`, f, deadlines)} You can cancel this renewal in that time without giving a reason.${extended ? ` ${wholePayment}` : ""}${promise}${laterArrival}`, strong: true });
+    const promise = f.paidAt ? ` Our own promise ${expired ? "gave" : "gives"} you until the end of ${promiseDay}.` : ` ${pending}`;
+    body.push({ p: `${legalPeriod(`Your legal cooling-off period began on ${renewed}`, f, deadlines)} You ${lawExpired ? "could" : "can"} cancel this renewal in that time without giving a reason.${extended ? ` ${wholePayment}` : ""}${promise}${laterArrival}`, strong: true });
   } else if (!f.paidAt) {
     body.push({ p: pending, strong: true });
   } else if (fixed) {
@@ -196,7 +199,7 @@ export function coolingOffNotice(f: CoolingOffFacts): Rendered {
     { link: `${f.origin}/account`, label: "Open your account" },
   );
   if (f.paidAt) {
-    body.push({ p: `If you cancel by the end of ${promiseDay}, you get the whole ${price} back, with nothing taken off, to the card you paid with. Your membership ends when you cancel. Refunds usually take 5 to 10 working days to arrive.` });
+    body.push({ p: `If you ${expired ? "cancelled" : "cancel"} by the end of ${promiseDay}, you get the whole ${price} back, with nothing taken off, to the card you paid with. Your membership ends when you cancel. Refunds usually take 5 to 10 working days to arrive.` });
   } else {
     body.push(
       { p: '"Cancel renewal" only stops future renewals. This payment is still due if you use that button alone.' },
@@ -402,12 +405,21 @@ export function giftPurchaseConfirmation(f: { origin: string; reference: string;
     : "We send this email because you have just bought a KeepWise gift. Please keep it: it confirms your contract and your right to cancel."));
 }
 
+/** The account has gone, in a run nobody was there to see. Apple asks for a word when a deletion that took time is complete
+ * (App Review Guideline 5.1.1). Sent by lib/billing/retention.ts, which keeps no address afterwards. */
+export function accountDeleted(): Rendered {
+  return render("Your KeepWise account has been deleted", "Your KeepWise account has been deleted", [
+    { p: "We have finished deleting your KeepWise account and your sign-in. Your access has ended.", strong: true },
+    { p: "Plans and answers saved on your own devices, and files you downloaded, stay there until you remove them." },
+  ], footer("We send this email once, to confirm that the deletion is complete."));
+}
+
 /** A declined renewal: how to pay, or stop owing it. Sent apart from the notice of the 14 days (lib/notices/job.ts). */
 export function paymentFailed(f: { origin: string; plan: Plan; renewedAt: Date; pence: number }): Rendered {
   return render("KeepWise: your renewal payment has not gone through", "Your renewal payment has not gone through", [
     { p: `Your ${plans[f.plan].name} membership renewed on ${ukDay(f.renewedAt)}. We have not been able to take the ${gbpPence(f.pence)} payment.` },
-    { p: "Check your account before paying again. If this renewal has already been paid, do not pay again. To keep your membership, you don’t need to do anything. To cancel it, choose “Refund this payment” beside this renewal before the deadline shown in your account.", strong: true },
-    { p: 'If your card was declined and you want to keep your membership, open your account page and choose "Pay with another card".' },
+    { p: 'Check your account before paying again. If it still shows this payment as failed and you want to keep your membership, choose "Pay with another card" there. Your membership can stop if this payment isn’t made.', strong: true },
+    { p: "If your account shows that this renewal has now been paid, do not pay again. You don’t need to do anything to keep your membership. To cancel it, choose “Refund this payment” beside this renewal before the deadline shown in your account." },
     { link: `${f.origin}/account`, label: "Open your account" },
     { p: 'If you do not want to keep it, choose "End now" on the same page. Your membership ends straight away and you no longer owe this payment.' },
     { p: missingButton(ukDay(f.renewedAt)) },
