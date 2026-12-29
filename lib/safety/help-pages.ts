@@ -56,6 +56,12 @@ export const NO_VOICE_HELP = {
   CHILD: "Under 19? Childline chat needs an account. Calls and chats can leave traces.",
 } as const;
 
+/**
+ * The last line of the apps' offline emergency page only. Google Play asks health apps to remind people to consult a professional
+ * (Astra roll-117 Q05 J01-1). The 999 line stays first on the page.
+ */
+export const APP_MEDICAL_LINE = "Consult a healthcare professional, such as your GP, for medical advice, diagnosis or treatment. In an emergency, call 999 now.";
+
 /** Where to report a scam, in one order everywhere. Each condition is its own paragraph or bullet. */
 export const REPORT = {
   EMERGENCY: "Emergency? Call 999 now.",

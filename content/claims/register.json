@@ -168285,6 +168285,22 @@
       "withdrawWhen": "The old /first-hour page is deleted."
     },
     {
+      "id": "CLM-423-359",
+      "wording": "Consult a healthcare professional, such as your GP, for medical advice, diagnosis or treatment. In an emergency, call 999 now.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "iOS and Android offline emergency page"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it out of the apps. New 29 Dec 2026 after Astra (roll-117/Q05 J01-1). Google Play's Health Content and Services policy says apps must \"remind users to consult a healthcare professional for medical advice, diagnosis, or treatment\": https://support.google.com/googleplay/android-developer/answer/16679511. The last sentence keeps it from delaying an emergency call.",
+      "scope": "The last line of the apps' offline emergency page, held. The website doesn't show it.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or Google changes its policy."
+    },
+    {
       "id": "CLM-429-295",
       "wording": "not available under 16. For 16 and 17, check who can send message requests and choose \"Don't receive\" to switch them off.",
       "sources": [
