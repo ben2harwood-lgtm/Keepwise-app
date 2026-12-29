@@ -281,7 +281,7 @@ export function FirstPhonePlanView({
   );
 }
 
-export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote, removeProblem, clearChanged, keepChanged, untickChanged, unreadable, clearLabel, unreadFile, notice = null, sales }: {
+export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote, removeProblem, clearChanged, keepChanged, untickBeside, untickChanged, unreadable, clearLabel, unreadFile, notice = null, sales }: {
   clearLabel?: string;
   /** Said when the browser could not read the file that was chosen. Null until approved. */
   unreadFile?: string | null;
@@ -291,6 +291,8 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote
   clearChanged?: string | null;
   /** Said when answers weren't saved because another tab had saved others. Null until approved. */
   keepChanged?: string | null;
+  /** The same for unticking Keep, while this tab still shows answers of its own. Null until approved. */
+  untickBeside?: string | null;
   /** Said when unticking Keep stopped because another tab had changed the saved answers. Null until approved. */
   untickChanged?: string | null;
   /** Said when this browser has something saved that can't be opened. Null until approved: the questions open instead. */
@@ -413,7 +415,7 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote
         const now = answersNow();
         // Other answers were saved: the ones on show are this tab's own now, and the parent is asked which to save.
         if (now.beside !== null && storedNote) told.current = now.record;
-        if (now.choices) setMessage((now.beside === null ? untickChanged : storedNote && keepChanged) || STORAGE_PROBLEM);
+        if (now.choices) setMessage((now.beside === null ? untickChanged : keep ? storedNote && keepChanged : untickBeside) || STORAGE_PROBLEM);
         return;
       }
       if (!keep) markShown(null);

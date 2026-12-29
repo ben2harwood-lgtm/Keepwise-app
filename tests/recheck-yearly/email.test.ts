@@ -19,7 +19,7 @@ function fakeDb(recheck: { user_id: string; email: string; key: string }[], used
   const calls: { name: string; args: Record<string, unknown> }[] = [];
   let ids = 0;
   const db = {
-    from: () => ({ select: () => ({ eq: () => ({ count: used, error: null }) }) }),
+    from: () => ({ select: () => ({ eq: () => ({ not: () => ({ count: used, error: null }) }) }) }),
     rpc: async (name: string, args: Record<string, unknown>) => {
       calls.push({ name, args });
       if (name === "kwn_not_ready") return { data: [], error: null };

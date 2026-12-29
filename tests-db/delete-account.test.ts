@@ -77,8 +77,8 @@ const enquiries = async (email: string) => (await one("select count(*)::int as n
 const CONTACT = "Never write to the account's inbox, and tell nobody whether there is an account.";
 const referenceIn = (text: string) => /record now: ([a-f0-9-]{29})/.exec(text)![1];
 /** What the proof shows about the account, and about the form records in turn. Both are yes unless a test says otherwise. */
-let proof = { account: "yes", records: [] as string[] };
-afterEach(() => { proof = { account: "yes", records: [] }; });
+let proof = { account: "yes", records: [] as string[], list: "yes" };
+afterEach(() => { proof = { account: "yes", records: [], list: "yes" }; });
 /** Answers in order. A function runs first, so something can change while the question waits. */
 async function talk(...answers: Answer[]) {
   const said: string[] = []; const left = [...answers];
@@ -86,7 +86,7 @@ async function talk(...answers: Answer[]) {
     said.push(question);
     if (question.startsWith("Does the proof Ben wrote down")) return proof.account;
     if (question.startsWith("Does the proof show")) return proof.records.shift() ?? "yes";
-    if (question.startsWith("Open Suppressions in Resend")) return "yes";
+    if (question.startsWith("This address is on Resend's list")) return proof.list;
     const next = left.shift();
     if (next === undefined) throw new Error(`no answer left for: ${question}`);
     return typeof next === "string" ? next : next();
@@ -221,13 +221,13 @@ describe("deleting an account asked for by email", () => {
   });
   it("reads the time a request arrived as UK time", () => {
     const means = (typed: string) => { const at = arrivedAt(typed); return at && [new Date(at.from).toISOString(), new Date(at.to).toISOString()]; };
-    expect(means("2026-07-01 12:00")).toEqual(["2026-07-01T11:00:00.000Z", "2026-07-01T11:00:59.999Z"]);
-    expect(means("2026-12-01 12:00:43")).toEqual(["2026-12-01T12:00:43.000Z", "2026-12-01T12:00:43.999Z"]);
+    expect(means("2026-07-01 12:00")).toEqual(["2026-07-01T11:00:00.000Z", "2026-07-01T11:01:00.000Z"]);
+    expect(means("2026-12-01 12:00:43")).toEqual(["2026-12-01T12:00:43.000Z", "2026-12-01T12:00:44.000Z"]);
     // The hour that comes twice means either, unless the email's own offset says which. The one that never comes means nothing.
-    expect(means("2026-10-25 01:30")).toEqual(["2026-10-25T00:30:00.000Z", "2026-10-25T01:30:59.999Z"]);
-    expect(means("2026-10-25 01:30:05 +01:00")).toEqual(["2026-10-25T00:30:05.000Z", "2026-10-25T00:30:05.999Z"]);
-    expect(means("2026-10-25 01:30:05 +0000")).toEqual(["2026-10-25T01:30:05.000Z", "2026-10-25T01:30:05.999Z"]);
-    expect(means("2026-12-01 07:00:05 -05:00")).toEqual(["2026-12-01T12:00:05.000Z", "2026-12-01T12:00:05.999Z"]);
+    expect(means("2026-10-25 01:30")).toEqual(["2026-10-25T00:30:00.000Z", "2026-10-25T01:31:00.000Z"]);
+    expect(means("2026-10-25 01:30:05 +01:00")).toEqual(["2026-10-25T00:30:05.000Z", "2026-10-25T00:30:06.000Z"]);
+    expect(means("2026-10-25 01:30:05 +0000")).toEqual(["2026-10-25T01:30:05.000Z", "2026-10-25T01:30:06.000Z"]);
+    expect(means("2026-12-01 07:00:05 -05:00")).toEqual(["2026-12-01T12:00:05.000Z", "2026-12-01T12:00:06.000Z"]);
     for (const wrong of ["2026-03-29 01:30", "2026-02-30 10:00", "2026-02-30 10:00:00 +00:00", "2026-12-01 25:00", "2026-12-01 12:00:61", "2026-12-01 12:00 +15:00"]) expect(arrivedAt(wrong), wrong).toBeUndefined();
   });
 
@@ -364,6 +364,7 @@ describe("deleting an account asked for by email", () => {
   // Astra roll-44 Q04 J01-1
   it("stops when an older account took the address after the request, or nothing shows whose it was", async () => {
     const who = await person(); proof.account = "no"; const unsure = await prepare(who.email);
+    expect(unsure.text).toContain("already belonged to the person asking and had this address when the request arrived? Type yes only if you're sure of both."); // roll-80 Q08 J01-1
     expect(unsure.result).toBe("stopped"); expect(unsure.text).toContain("It may be someone else's."); expect(unsure.text).not.toContain("Code");
     proof.account = "yes"; await stack.sql("alter table auth.users add column if not exists email_change_sent_at timestamptz");
     await stack.sql("update auth.users set email_change_sent_at = now() - interval '1 hour' where id = $1", [who.subject]);
@@ -388,6 +389,10 @@ describe("deleting an account asked for by email", () => {
     const near = await enquiry(who.email); await stack.sql("update enquiries set created_at = $2 where id = $1", [near, new Date(minute + 30_000)]);
     const at = (seconds: string) => talk("prepare", "yes", "yes", "CASE-1", who.email, `${uk(minute)}${seconds}`, "delete");
     const close = await at(""); expect(close.text).toContain("so close to the request that it may have come after it"); expect(noteOf(close.text)).toMatchObject({ remove: "1" });
+    // The last half millisecond of a second is still in it (Astra roll-80 Q08 J01-3).
+    const finest = await person(); const last = await enquiry(finest.email); await stack.sql("update enquiries set created_at = $2::timestamptz + interval '43.9995 seconds' where id = $1", [last, new Date(minute)]);
+    const listed = await talk("prepare", "yes", "yes", "CASE-1", finest.email, `${uk(minute)}:43`, "delete"); expect(noteOf(listed.text)).toMatchObject({ remove: "1" });
+    expect((await remove(finest.email, noteOf(listed.text), ...sure, finest.email)).text).toContain("the sign-in, 1 form record");
     const before = await at(":43"); expect(before.text).not.toContain("so close to the request"); expect(noteOf(before.text)).toMatchObject({ remove: "1" });
     expect((await talk("prepare", "yes", "yes", "CASE-1", who.email, `${uk(minute)}:21`)).text).toContain("It arrived after the request");
   });
@@ -419,7 +424,22 @@ describe("deleting an account asked for by email", () => {
       answers = [[200, { object: "suppression", id: "second-entry-1", email: second.email }], [200, { object: "suppression", id: "second-entry-1", deleted: true }]];
       const gone = await remove(second.email, other, ...sure, second.email);
       expect(gone.text).toContain("was on Resend's list and has been removed"); expect(await waiting()).toEqual([entry]);
+      // Only Ben's note can say it's safe, and form records alone never show whose entry it is (Astra roll-80 Q08 J01-2).
+      const unsafe = await person(); const third = await approved(unsafe.email); proof.list = "no"; asked.length = 0;
+      answers = [[200, { object: "suppression", id: "third-entry-1", email: unsafe.email }]];
+      const stays = await remove(unsafe.email, third, ...sure, unsafe.email);
+      expect(stays.result).toBe("deleted"); expect(stays.text).toContain("It stays on that list."); expect(asked).toEqual([`GET /suppressions/${encodeURIComponent(unsafe.email)}`]);
+      await enquiry("forms-only@example.test"); const forms = await approved("forms-only@example.test", ["delete"]); asked.length = 0;
+      expect((await remove("forms-only@example.test", forms, ...sure, "forms-only@example.test")).result).toBe("deleted"); expect(asked).toEqual([]); expect(await waiting()).toEqual([entry]);
     } finally { spy.mockRestore(); await stack.sql("delete from kwe_suppression_removals"); }
+  });
+
+  it("without a Resend key, says to check that list only once the account has gone (Astra roll-80 Q08 J01-2)", async () => {
+    const who = await person(); const byHand = "Open Suppressions in Resend and search for this address.";
+    const stopped = await run(who.email, [], "no"); expect(stopped.result).toBe("stopped"); expect(stopped.text).not.toContain(byHand);
+    const gone = await run(who.email, [], ...sure, who.email); expect(gone.text.indexOf(byHand)).toBeGreaterThan(gone.text.indexOf("Deleted."));
+    await enquiry("forms-only-2@example.test"); const forms = await run("forms-only-2@example.test", ["delete"], ...sure, "forms-only-2@example.test");
+    expect(forms.result).toBe("deleted"); expect(forms.text).not.toContain(byHand);
   });
 
   // J01-6 and J01-14

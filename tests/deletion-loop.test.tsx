@@ -7,8 +7,8 @@ import { serve as middleware } from "../middleware";
 import { adultTag } from "../lib/household/adult-tag";
 import { freshForDeletion } from "../lib/account-erasure";
 import { claimSignedOff } from "../lib/trust/claims";
-import { GIFT_UNCHECKED } from "../lib/billing/gift";
-import { salesOpen } from "../lib/sales-open";
+import { GIFT_CODE_CHECK, GIFT_UNCHECKED } from "../lib/billing/gift";
+import { SUBSCRIPTION_BILLING_READY } from "../lib/checkout";
 import { offersAllowed } from "../lib/billing/offers";
 
 const mocks = vi.hoisted(() => ({ db: vi.fn(), cancel: vi.fn(), process: vi.fn(), send: vi.fn(), session: vi.fn(), approved: new Set<string>(), withheld: new Set<string>() }));
@@ -91,8 +91,8 @@ it("says it couldn't check for an unused gift when the gift list can't be read, 
   gifts = { data: null, error: { message: "gift_unavailable" } };
   const html = await page();
   expect(html).toContain(GIFT_UNCHECKED);
-  // The gift page link only where gifts can be bought on this request; never a price.
-  expect(html.includes('href="/gift"')).toBe(await salesOpen() && await offersAllowed());
+  // The gift page link wherever the gift page works, on sale or not; never a price.
+  expect(html.includes('href="/gift"')).toBe(SUBSCRIPTION_BILLING_READY && await offersAllowed());
   expect(html).not.toMatch(/£|checkout\/system/);
   // A clear "no gifts" answer says nothing about gifts.
   gifts = { data: [], error: null };
@@ -183,7 +183,9 @@ describe("deleting now, beside deleting at the end (Astra roll-46 Q04 J01-1)", (
   it("offers both, says what is lost, and still offers it after a deletion was scheduled", async () => {
     approve(); const html = await page();
     expect(html).toContain("Delete my account when my membership ends on 2 June 2030"); expect(html).toContain('value="delete-now"');
-    expect(html).toContain("for you and for anyone else it covers"); expect(html).not.toMatch(/£|data-kw-buy|checkout\/system/);
+    expect(html).toContain("everyone covered by your membership loses access"); expect(html).toContain("we also refund that renewal payment");
+    // One refund line, and it allows for that renewal (roll-80 Q11 J01-2, Q14 J01-1).
+    expect(html).toContain("except for a recent renewal"); expect(html).not.toContain("does not give you a refund. Request any refund first."); expect(html).not.toMatch(/£|data-kw-buy|checkout\/system/);
     rpc.mockResolvedValueOnce({ data: { due: period, pending: false } }); const queued = await page();
     expect(queued).toContain("Cancel scheduled deletion"); expect(queued).toContain('value="delete-now"');
     subs[0].status = "past_due"; expect(await page()).not.toContain('value="delete-now"');
@@ -215,4 +217,30 @@ it("says a cancellation is being finished only from a stored record, never from 
   const typed = await page("ending"); expect(typed).toContain("End my membership now and continue"); expect(typed).not.toContain("finishing your cancellation");
   rpc.mockResolvedValueOnce({ data: { due: null, pending: false, ending: true } });
   const stored = await page(); expect(stored).toContain("finishing your cancellation"); expect(stored).not.toContain("End my membership now and continue");
+});
+
+describe("gifts on the deletion page (Astra roll-80 Q05 J01-3, Q11 J01-1)", () => {
+  const waiting = { data: { due: null, pending: true, gift_only: true } };
+  it("does not call a gift refund a membership cancellation, and keeps the membership choices", async () => {
+    for (const id of ["CLM-400-120", "CLM-400-123", "CLM-400-321"]) mocks.approved.add(id);
+    rpc.mockResolvedValueOnce(waiting); const html = await page();
+    expect(html).toContain("waiting for the refund of a gift you cancelled"); expect(html).not.toContain("finishing your cancellation");
+    expect(html).toContain('value="queue"'); expect(html).toContain('value="delete-now"');
+  });
+  it("offers no final deletion until that refund is done, with or without the new line", async () => {
+    subs = [];
+    for (const approved of [true, false]) {
+      mocks.approved.clear(); mocks.withheld.clear(); (approved ? mocks.approved : mocks.withheld).add("CLM-400-321");
+      rpc.mockResolvedValueOnce(waiting); const html = await page();
+      expect(html).not.toContain("Permanently delete my account");
+      expect(html).toContain(approved ? "waiting for the refund of a gift you cancelled" : "finishing your cancellation");
+    }
+  });
+  it("tells a buyer to check they still have a code that was already made", async () => {
+    const gift = { intent: "x", redeemed: false, refunded: false, pending: false };
+    for (const id of ["CLM-400-174", "CLM-400-320"]) mocks.approved.add(id);
+    gifts = { data: [{ ...gift, issued: true }], error: null }; expect(await page()).toContain(GIFT_CODE_CHECK);
+    gifts = { data: [{ ...gift, issued: false }], error: null }; const none = await page();
+    expect(none).toContain("a gift that has not been used"); expect(none).not.toContain(GIFT_CODE_CHECK);
+  });
 });

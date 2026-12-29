@@ -80,7 +80,7 @@ describe.skipIf(!existsSync(chrome))("a saved plan when the sign-in is over", ()
         await slow;
         if (!refused) session = null;
         const sent = new URLSearchParams(route.request().postData() ?? "");
-        const pressed = `&press=${sent.get("press")}&adult=${encodeURIComponent(sent.get("owner") ?? "")}`;
+        const pressed = `&press=${sent.get("press")}&adult=${encodeURIComponent(sent.get("owner") ?? (pathname === "/auth/delete-account" ? "a" : ""))}`; // A deletion's receipt names the adult too.
         const to = pathname === "/auth/sign-out" ? `/sign-in?signed_out=1${pressed}` : pathname === "/auth/sign-out-everywhere" ? `/sign-in?signed_out=everywhere${pressed}` : `/account/delete?state=${refused ? "payment" : "done"}${pressed}`;
         return route.fulfill({ contentType: "text/html", body: `<script>location.replace(${JSON.stringify(to)})</script>` });
       }
@@ -311,13 +311,15 @@ describe.skipIf(!existsSync(chrome))("a saved plan when the sign-in is over", ()
     refused = true;
     const everywhere = await sentBy((page) => page.getByRole("button", { name: "Sign out everywhere" }).click());
     expect(everywhere).toMatchObject({ owner: "a" }); expect(everywhere).not.toHaveProperty("guess");
-    // The page that says a deletion must be tried again was made for nobody, so its form names no one.
+    // The page that says a deletion must be tried again was made for nobody, so its form names no one, whichever adult's choices are
+    // saved here: someone else may have signed in since, and their account must stay (roll-80 Q07 J01-1).
     failing = false; await saved(); session = null;
     const page = await open("/account/delete?state=retry");
     await ready(page);
     const [sent] = await Promise.all([page.waitForRequest((request) => request.method() === "POST"), page.click("#delete-account button")]);
     const deletion = Object.fromEntries(new URLSearchParams(sent.postData()!));
-    expect(deletion).toMatchObject({ owner: "a" }); expect(deletion).not.toHaveProperty("guess");
+    expect(deletion).toMatchObject({ confirm: "delete", press: expect.any(String) });
+    expect(deletion).not.toHaveProperty("owner"); expect(deletion).not.toHaveProperty("guess");
   });
 
   it.each([["Sign out and clear saved choices", true], ["#sign-out", false]])("when nobody was signed in, %s clears: %s (roll-44 Q03 J01-2)", async (button, clears) => {
@@ -418,6 +420,30 @@ describe.skipIf(!existsSync(chrome))("a saved plan when the sign-in is over", ()
     await (await open("/sign-in")).getByText("Saved choices are unavailable").waitFor();
     made = "";
     for (const path of ["/library", "/sign-in?signed_out=1", "/sign-in?reason=still-signed-in"]) await (await open(path)).getByText("Saved choices are unavailable").waitFor();
+  });
+
+  it("takes the press and the coded adult out of the address once they have been read (roll-80 Q14 J01-5)", async () => {
+    const page = await saved();
+    await page.click("#delete-account button");
+    await page.waitForURL((url) => url.searchParams.get("state") === "done");
+    await ready(page);
+    await expect.poll(() => new URL(page.url()).search).toBe("?state=done");
+    expect(await plan(page)).toBeNull();
+  });
+
+  it("puts an open dialog away while the retry screen shows, and brings it back with the page (roll-80 Q14 J01-4)", async () => {
+    const page = await saved();
+    // Outside the page's own part of the document, as the portals are.
+    await page.evaluate(() => { const box = document.createElement("dialog"); box.id = "box"; box.textContent = "Private"; document.body.append(box); box.showModal(); });
+    failing = true;
+    await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+    const again = page.getByRole("button", { name: "Try again" });
+    await again.waitFor();
+    expect(await page.isVisible("#box")).toBe(false);
+    failing = false;
+    await again.click({ timeout: 3000 });
+    await page.waitForSelector("#box", { state: "visible" });
+    expect(await page.evaluate(() => document.querySelector("#box")!.matches(":modal"))).toBe(true);
   });
 
   it("keeps it when the deletion was refused, and after that sign-in's hour ends", async () => {

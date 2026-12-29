@@ -3,9 +3,12 @@ import { AUTH_HEADERS, sameOriginPost } from "../../../../../lib/auth/policy";
 import { accountMark } from "../../../../../lib/billing/apple/account-mark";
 import { appleStore, fromTestShop } from "../../../../../lib/billing/apple/store";
 import { accountToken, isIosStoreApp } from "../../../../../lib/apple-iap/config";
+import { applePaywallCopy, applePaywallGatedCopy } from "../../../../../lib/apple-iap/copy";
+import { keyFactsReady, planIncludes } from "../../../../../lib/apple-iap/facts";
 import { appleProductsOnSale, appleSalesOpen, reviewPurchaseOn } from "../../../../../lib/apple-iap/review";
 import { isReviewerAddress, isReviewPurchaser } from "../../../../../lib/auth/reviewer";
 import { getDb } from "../../../../../lib/db";
+import { isPreviewSite } from "../../../../../lib/preview";
 import { syncLive } from "../../../../../lib/sync/switch";
 import { readAppPost } from "../../../../../lib/billing/apple/app-post";
 
@@ -17,6 +20,14 @@ const answer = (body: object, status = 200) => Response.json(body, { status, hea
 
 /** Word for word what middleware.ts answers while sales are closed. */
 const closed = () => new Response("Not found", { status: 404, headers: { "content-type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
+
+/** The approvals the purchase screen's buy button waits for (app/app/membership/page.tsx, ApplePaywall.tsx), asked again here so
+ * an old copy of the screen can't start a purchase without them. The preview shows pending words. */
+function wordsApproved(productId: string): boolean {
+  if (applePaywallCopy() === null) return false;
+  const gated = applePaywallGatedCopy();
+  return isPreviewSite() || (keyFactsReady(gated) && planIncludes(gated, { id: productId }) !== null);
+}
 
 /** While sales are closed: only Apple's reviewer on the "never had" or "expired" account, signed in, in Apple's own test shop
  * (lib/apple-iap/review.ts). */
@@ -33,6 +44,7 @@ async function reviewing(request: Request): Promise<boolean> {
 /**
  * The iPhone app asks this just before Apple's payment sheet. It says no when the household already has a membership, or
  * another way to buy is open, and otherwise holds the household's place for 30 minutes. It takes no payment and grants nothing.
+ * `testShopOnly` tells the app to check for Apple's test shop once more, right before the sheet (AppleStore.swift).
  */
 export async function POST(request: Request): Promise<Response> {
   if (!isIosStoreApp(request.headers.get("user-agent")) || !(appleSalesOpen(request.headers.get("host")) || await reviewing(request))) return closed();
@@ -49,9 +61,13 @@ export async function POST(request: Request): Promise<Response> {
     if (session.status !== "authenticated" || !token) return answer({ reason: "sign_in" }, 401);
     // No reviewer account ever starts a real purchase, whether or not sales are open or review sign-in is on, and only the
     // "never had" and "expired" ones start a test purchase.
-    if (isReviewerAddress(session.user.email) && !(isReviewPurchaser(session.user.email) && await fromTestShop(store!, body.appTransaction))) return closed();
-    const { data, error } = await db.rpc("kwa_start", { adult: session.user.id, product: body.productId, sharing: syncLive() });
+    const reviewer = isReviewerAddress(session.user.email);
+    if (reviewer && !(isReviewPurchaser(session.user.email) && await fromTestShop(store!, body.appTransaction))) return closed();
+    if (!wordsApproved(body.productId)) return answer({ reason: "unavailable" }, 503);
+    // The same adult signed in on a second phone waits too: another Apple Account there could pay for a second membership.
+    // Reviewers share one account between phones and never really pay, so they don't.
+    const { data, error } = await db.rpc("kwa_start", { adult: session.user.id, product: body.productId, sharing: syncLive(), sign_in: reviewer ? 0 : session.signedInAt ?? null });
     if (error || (data !== null && !REASONS.has(data))) return answer({ reason: "unavailable" }, 503);
-    return data === null ? answer({ accountToken: token, account: accountMark(session.user.id) }) : answer({ reason: data }, 409);
+    return data === null ? answer({ accountToken: token, account: accountMark(session.user.id), ...(reviewer ? { testShopOnly: true } : {}) }) : answer({ reason: data }, 409);
   } catch { return answer({ reason: "unavailable" }, 503); }
 }

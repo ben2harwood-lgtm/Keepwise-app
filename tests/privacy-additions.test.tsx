@@ -70,7 +70,9 @@ describe("lines the outside check asked the privacy notice to add", () => {
     const [line] = NOTICE_ADDITIONS.termsApple.lines;
     expect(terms.indexOf(line)).toBeLessThan(terms.indexOf("Membership at a glance"));
     for (const place of ["<strong>Payment and commitment</strong>", "<strong>Renewal</strong>", "4. Price and payment.", "5. How long it lasts and renewal.",
-      "6. Cancelling and refunds.", "7. Your account.", "Billing dates at a glance", "11. Fair use.", "12. Changes."]) expect(terms, place).toContain(place);
+      "6. Cancelling and refunds.", "7. Your account.", "Billing dates at a glance", "11. Fair use.", "12. Changes.", "13. Our responsibility to you."]) expect(terms, place).toContain(place);
+    // The purchase screen's link to the full information (components/apple/ApplePaywall.tsx) lands on all of it.
+    expect(terms.slice(terms.indexOf('id="apple"'), terms.indexOf("Membership at a glance"))).toContain(NOTICE_ADDITIONS.termsApple.lines[2]);
     expect(has(await notice(ids, { page: "terms" }), NOTICE_ADDITIONS.termsApple.id)).toBe(false);
   });
 

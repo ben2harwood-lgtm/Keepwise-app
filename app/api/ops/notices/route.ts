@@ -72,7 +72,7 @@ export async function POST(request: Request) {
     return Response.json(alert === true ? { ...report, alerted } : report,
       // What could be read and recorded was sent. The error makes the timer try again and tell support.
       // The same when the provider refuses everything: no support email can go either, so the timer's own failed run is the record.
-      { status: alerted === "failed" ? 502 : report.receiptsNotCleared || (report.providerRefused && !report.dryRun) || report.exceptions.some((e) => e.key === UNREADABLE || e.reason === "ledger" || e.reason === "badRecord") ? 503 : 200, headers: AUTH_HEADERS });
+      { status: alerted === "failed" ? 502 : report.receiptsNotCleared || (report.providerRefused && !report.dryRun) || report.exceptions.some((e) => e.key === UNREADABLE || e.reason === "ledger" || e.reason === "badRecord") ? 503 : 200, headers: { ...AUTH_HEADERS, ...(report.providerRefused && !report.dryRun ? { "x-emails-refused": "1" } : {}) } });
   } catch {
     return Response.json({ error: "unavailable" }, { status: 503, headers: AUTH_HEADERS });
   }

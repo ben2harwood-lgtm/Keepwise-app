@@ -528,6 +528,20 @@ describe("a renewal collected across a refund made outside the account is refund
     expect((await POST(signed(notification("charge.refunded", { object: "charge", id: "ch_renew", livemode: false }, "evt_given")))).status).toBe(204);
     expect(f.rpc).toHaveBeenLastCalledWith("kws_release_refund", { payment: "pi_renew" });
   });
+  it("a refunded bill that was paid after its own period doesn't end a membership that has carried on (Astra roll-80 Q02 J01-1)", async () => {
+    const late = seconds + 400 * 86400;
+    const f = withRenewal({ firstRefunded: false, renewalAt: late }); vi.setSystemTime((late + 2 * 86400) * 1000);
+    Object.assign(f.renewalCharge, { refunded: true, amount_refunded: 9900 });
+    Object.assign(f.refund, { charge: "ch_renew", payment_intent: "pi_renew", created: late + 30 });
+    f.charge.balance_transaction.created = late + 86400; // A later payment, for a period still running.
+    const check = () => refundPaymentsAfterRefund("sub_fixture", stripeConfig()!, f.db as unknown as SupabaseClient, f.fetcher);
+    expect(await check()).toBeNull();
+    expect(f.keys).toEqual([]);
+    // The same bill paid inside its own period did open the library, so its refund still ends the membership.
+    f.renewalCharge.created = f.renewalCharge.balance_transaction.created = seconds + 60;
+    f.charge.balance_transaction.created = seconds - 120;
+    expect(await check()).toBe("pi_renew");
+  });
   it("reads every page of a long payment history", async () => {
     const f = withRenewal({ firstRefunded: true }); const real = f.fetcher.getMockImplementation()!; const pages: (string | null)[] = [];
     f.fetcher.mockImplementation(async (input, init) => {
@@ -553,6 +567,21 @@ describe("a renewal collected across a refund made outside the account is refund
     expect(f.keys).toEqual(["kws-refund-pi_renew"]);
     expect(f.rpc.mock.calls).toEqual([["kws_release_refund", { payment: "pi_renew" }]]);
     expect(await settleOwedRefunds(db, null, at, f.fetcher)).toBe(2);
+  });
+  it("owed refunds that stay pending don't keep a newer one from being asked for (Astra roll-80 Q02 J01-3)", async () => {
+    const f = withRenewal({ firstRefunded: false }); const config = stripeConfig()!;
+    const rows = ["pi_a", "pi_b", "pi_c"].map((payment_id, i) => ({ payment_id, amount_pence: 500, owed: true, held_at: iso(seconds + i) }));
+    const db = { rpc: f.db.rpc, from: () => ({ select: () => ({ is: async () => ({ data: rows, error: null }),
+      eq: () => ({ maybeSingle: async () => ({ data: null, error: null }) }) }) }) } as unknown as SupabaseClient;
+    const first: string[] = [];
+    for (const hour of [0, 1, 2]) {
+      let left = 1; const asked: string[] = [];
+      await settleOwedRefunds(db, config, new Date(+now + hour * 3_600_000), (async (input: string | URL | Request, init?: RequestInit) => {
+        asked.push(...`${input} ${init?.body ?? ""}`.match(/pi_[abc]/g) ?? []); throw new Error("busy");
+      }) as typeof fetch, false, () => left-- > 0);
+      first.push(asked[0]);
+    }
+    expect(first.sort()).toEqual(["pi_a", "pi_b", "pi_c"]);
   });
   /** Stripe's refunds of the renewal, answered as Stripe does: one key, one refund. `next` is how each new one starts. */
   function refundsAtStripe(f: ReturnType<typeof withRenewal>, next: string) {

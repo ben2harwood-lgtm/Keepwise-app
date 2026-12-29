@@ -71,7 +71,7 @@ describe("delivery events", () => {
   });
   it("distinguishes dated dispatch from delivery and bounce, and ignores unrelated events", () => {
     expect(deliveryEvent(body)).toEqual({ providerId: "em_madeup1", event: "delivered", at: new Date("2027-01-05T10:00:03.000Z") });
-    expect(deliveryEvent(body.replace("email.delivered", "email.bounced"))?.event).toBe("bounced");
+    for (const never of ["email.bounced", "email.failed", "email.suppressed"]) expect(deliveryEvent(body.replace("email.delivered", never))?.event, never).toBe("bounced");
     expect(deliveryEvent(body.replace("email.delivered", "email.sent"))).toEqual({
       providerId: "em_madeup1", event: "sent", at: new Date("2027-01-05T10:00:03.000Z") });
     for (const type of ["email.sent", "email.delivered"]) {
@@ -200,7 +200,7 @@ describe("email words", () => {
     expect(r.text).toContain("https://keepwise.uk/account");
     expect(r.text).toContain("can't be turned off");
     expect(r.html).not.toMatch(/<img|utm_/);
-    const monthly = renewalReminder({ origin: "https://keepwise.uk", plan: "family-month", renewsAt: new Date("2028-03-02T00:00:00Z"), pence: 1100, stage: "monthly", contractMade: new Date("2027-02-02T10:00:00Z") });
+    const monthly = renewalReminder({ origin: "https://keepwise.uk", plan: "family-month", renewsAt: new Date("2028-03-02T00:00:00Z"), pence: 1100, stage: "monthly", contractMade: new Date("2027-02-02T10:00:00Z"), anchor: new Date("2027-02-02T10:00:00Z") });
     expect(monthly.text).toContain("Your membership renews every month at £11 until you cancel.");
     expect(monthly.text).not.toContain("previous renewal");
   });
@@ -211,24 +211,22 @@ describe("email words", () => {
     expect(r.text).toContain("Refund this payment");
     expect(r.text).toContain("the whole £99 back");
   });
-  it("a late renewal notice says so and gives the latest day the law could allow, then our promise's", () => {
+  it("a late renewal notice says so and that we are checking, and gives our promise's day", () => {
     const r = coolingOffNotice({ origin: "https://keepwise.uk", plan: "family-year", renewedAt: new Date("2028-01-05T10:00:00Z"),
       paidAt: new Date("2028-01-05T10:00:00Z"), deliveredAt: new Date("2028-01-25T09:00:00Z"), pence: 9900,
       periodEnd: new Date("2029-01-04T10:00:00Z"), contractMade: new Date("2027-01-05T10:00:00Z") });
-    expect(r.text).toContain("Your legal cooling-off period began on 5 January 2028. Because this notice is late, we count it as ending at the end of 7 February 2028 (UK time).");
-    expect(r.text).toContain("Our own promise gives you until the end of 8 February 2028.");
+    expect(r.text).toContain("Your legal cooling-off period began on 5 January 2028. We are checking whether your legal cancellation period has been extended. Under our own promise, you can cancel until at least the end of 8 February 2028 (UK time).");
     // Nobody has decided whether it broke the law, so it says neither that it did nor that the law extended the period.
-    expect(r.text).not.toMatch(/We should have sent|has been extended/);
+    expect(r.text).not.toMatch(/We should have sent|period has been extended\. It|7 February 2028/);
     expect(r.text).toContain("If you cancel in time, we refund the whole payment without deducting anything for the days you have used.");
     expect(r.text).not.toContain("a refund could be reduced");
   });
-  it("a renewal notice corrected after the 12-month window gives the law's fixed end (reg 6(3)(b)) and our longer promise", () => {
+  it("a renewal notice corrected after the 12-month window keeps to our promise, which covers the law's fixed end (reg 6(3)(b))", () => {
     const r = coolingOffNotice({ origin: "https://keepwise.uk", plan: "family-year", renewedAt: new Date("2028-01-05T10:00:00Z"),
       paidAt: new Date("2028-01-05T10:00:00Z"), deliveredAt: new Date("2029-01-10T09:00:00Z"), pence: 9900,
       periodEnd: new Date("2029-01-04T10:00:00Z"), contractMade: new Date("2027-01-05T10:00:00Z") });
     // Renewed 5 Jan 2028: the correction window ran 6 Jan 2028 to 5 Jan 2029, so a 10 Jan 2029 notice gets 18 Jan.
-    expect(r.text).toContain("we count it as ending at the end of 18 January 2029 (UK time).");
-    expect(r.text).toContain("Our own promise gives you until the end of 19 January 2029.");
+    expect(r.text).toContain("We are checking whether your legal cancellation period has been extended. Under our own promise, you can cancel until at least the end of 19 January 2029 (UK time).");
   });
   it("keeps the cancellation instructions fixed when later arrival can no longer extend the deadline", () => {
     const facts = { origin: "https://keepwise.uk", plan: "family-year" as const, paidAt: new Date("2027-01-05T10:00:00Z"),
@@ -546,7 +544,7 @@ function fakeDb(due: { failed?: unknown[]; missed?: unknown[]; support?: unknown
   onClaim?: () => void) {
   const calls: { name: string; args: Record<string, unknown> }[] = [];
   let ids = 0;
-  const db = { from: () => ({ select: () => ({ eq: () => ({ count: 0, error: null }) }) }),
+  const db = { from: () => ({ select: () => ({ eq: () => ({ not: () => ({ count: 0, error: null }) }) }) }),
     rpc: async (name: string, args: Record<string, unknown>) => {
     calls.push({ name, args });
     if (name === "kwn_due_confirmations") return { data: due.bought ?? [], error: null };
@@ -641,7 +639,7 @@ describe("the gift buyer's confirmation email", () => {
     const { text, html } = giftPurchaseConfirmation(facts);
     // The refund terms name the downloaded file once the gift wording is approved (giftRefunds), the plain terms before.
     expect(text).toContain(giftWordingReady() ? giftRefunds() : GIFT_REFUNDS);
-    if (giftWordingReady()) expect(giftRefunds()).toContain("The confirmation file you download from your gift page shows the cancellation and refund deadlines");
+    if (giftWordingReady()) expect(giftRefunds()).toContain("The confirmation file shows our full refund deadline");
     // What the recipient gets: told to the giver once the gift wording is approved, the member's own description before.
     expect(text).toContain(giftContract().service.split("\n\n")[0]);
     if (giftWordingReady()) expect(text).toContain("The recipient gets one membership for their household.");

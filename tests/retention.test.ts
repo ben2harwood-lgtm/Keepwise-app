@@ -39,7 +39,7 @@ function fakeDb(members: Member[], opts: { pending?: string[]; refuse?: Record<s
       return { data: { pending: jobs.length, jobs: turn(jobs, j => `h-${j}`, place.job, args.most).map(subject => ({ receipt_hash: `h-${subject}`, subject, created_at: "2024-01-01T00:00:00Z" })),
         found: list.length, overdue: list.filter(m => Date.parse(m.due) < Date.parse(args.late_before as string)).length,
         // Those within 12 hours of the two-day limit first, each group in its own turns.
-        accounts: [true, false].flatMap(urgent => turn(list.filter(m => soon(m) === urgent), m => m.due + m.user_id, place.urgent === urgent ? place.account : "", null).map(m => ({ ...m, urgent })))
+        accounts: [true, false].flatMap(urgent => turn(list.filter(m => soon(m) === urgent), m => m.due + m.user_id, place.account, null).map(m => ({ ...m, urgent })))
           .slice(0, args.most === null ? undefined : args.most as number).map(m => ({ ...m, checkouts: checkouts[m.user_id] ?? 0, email: opts.email ?? "" })),
         signins: signIns.length, suppressed: opts.suppressed ?? [] }, error: null };
     }
@@ -160,14 +160,14 @@ describe("eraseLapsedMembers", () => {
   const small = { dryRun: false, finish: async () => {}, receipt, perRun: ACCOUNTS_PER_RUN, requests: REQUESTS_PER_RUN };
 
   it("one held account doesn't delay another past its turn, and a missed limit is a fault even once deleted (Astra Q15 J01-8)", async () => {
-    // The reviewer's case: 35 due at once, the first held, runs every six hours.
-    const members = Array.from({ length: 35 }, (_, i) => ({ ...row(i + 1), due: "2029-02-22T02:00:00Z" }));
+    // The reviewer's case: 40 due at once, the first held, runs every six hours. They all become urgent before the seventh.
+    const members = Array.from({ length: 40 }, (_, i) => ({ ...row(i + 1), due: "2029-02-22T02:00:00Z" }));
     const refuse: Record<string, string> = { s1: "payment_in_progress" };
     const { db, calls } = fakeDb(members, { refuse, removes: true });
     const faults: number[] = [];
     for (let run = 0; run < 8; run += 1) faults.push((await eraseLapsedMembers(db, runAt("2029-02-22T03:00:00Z", run), small)).faults);
-    // Six runs of five, then the held one again just before its limit, and the last ones with it. All within two days.
-    expect(tried(calls)).toEqual([...members.slice(0, 30), members[0], ...members.slice(30, 34), members[34], members[0]].map(m => m.auth_subject));
+    // Eight runs of five. The held one never takes another's turn when they become urgent (Astra roll-80 Q09 J01-8).
+    expect(tried(calls)).toEqual(members.map(m => m.auth_subject));
     expect(faults).toEqual([0, 0, 0, 0, 0, 0, 0, 0]);
     // The hold clears after the two-day limit. The run that ends it still says the limit was missed.
     delete refuse.s1;
@@ -242,6 +242,15 @@ describe("eraseLapsedMembers", () => {
       expect(await eraseLapsedMembers(db, now, small)).toMatchObject({ suppressed: 1, faults: 1 });
       expect(asked.slice(0, 3)).toEqual([entry, "gone-already", "still-there"].map(e => `DELETE https://api.resend.com/suppressions/${e}`));
       expect(calls.find(c => c.fn === "kwe_suppressions_removed")?.args).toEqual({ entries: [entry, "gone-already"] });
+    });
+    it("holds the account and answers with a fault when both keys are lost, and only on a site that sends through Resend", async () => {
+      vi.stubEnv("RESEND_SUPPRESSIONS_KEY", ""); vi.stubEnv("RESEND_API_KEY", ""); const fetcher = vi.fn(); vi.stubGlobal("fetch", fetcher);
+      vi.stubEnv("NOTICES_SENDER", "resend"); const { db, calls } = fakeDb([today], { email });
+      expect(await eraseLapsedMembers(db, now, small)).toMatchObject({ erased: 0, faults: 1, held: [{ user: "u0001", reason: "suppression_unknown" }] });
+      expect(calls.some(c => /erase_lapsed$|erase_noted/.test(c.fn))).toBe(false);
+      expect((await eraseLapsedMembers(fakeDb([]).db, now, small)).faults).toBe(1);
+      vi.stubEnv("NOTICES_SENDER", "outbox"); expect(await eraseLapsedMembers(fakeDb([today], { email }).db, now, small)).toMatchObject({ erased: 1, faults: 0 });
+      expect(fetcher).not.toHaveBeenCalled();
     });
     it("finds out that the key can't use the list even when nobody is due", async () => {
       resend([401, { name: "restricted_api_key" }]); expect((await eraseLapsedMembers(fakeDb([]).db, now, small)).faults).toBe(1);

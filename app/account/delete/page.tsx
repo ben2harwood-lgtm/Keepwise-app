@@ -10,16 +10,16 @@ import { ERASURE_COOKIE, deletionState, freshForDeletion, readReceipt, receiptHa
 import { canEndNow, memberSubscription, paymentRefund, ukDay } from "../../../lib/billing/membership-account";
 import { membershipState, subscriptionThatCounts } from "../../../lib/billing/membership-state";
 import { deletionRollback } from "../../../lib/release";
-import { salesOpen } from "../../../lib/sales-open";
+import { SUBSCRIPTION_BILLING_READY } from "../../../lib/checkout";
 import { offersAllowed } from "../../../lib/billing/offers";
 import { brand } from "../../../lib/brand";
 import { DELETED_COPIES, DELETION_COPIES, SHARED_COPIES } from "../../../lib/deletion-copies";
-import { PAYMENT_RETENTION } from "../../../lib/payment-retention";
+import { APPLE_RETENTION, PAYMENT_RETENTION } from "../../../lib/payment-retention";
 import { AdultField } from "../../../components/household/AdultField";
 import { AdultPage } from "../../../components/household/AdultPage";
 import { adultTag } from "../../../lib/household/adult-tag";
 import { ScheduledDeletion } from "../ScheduledDeletion";
-import { GIFT_DELETED, GIFT_UNCHECKED, unusedGift } from "../../../lib/billing/gift";
+import { GIFT_CODE_CHECK, GIFT_DELETED, GIFT_UNCHECKED, unusedGift } from "../../../lib/billing/gift";
 import { stripeConfig } from "../../../lib/billing/fulfilment";
 import { appleStore } from "../../../lib/billing/apple/store";
 import { claimSignedOff } from "../../../lib/trust/claims";
@@ -31,9 +31,11 @@ const support = <a href={`mailto:${brand.supportEmail}`}>{brand.supportEmail}</a
 // Google Play needs this page to name the app the account belongs to.
 const covers = <p>This deletes your account for the KeepWise app on iPhone and Android and for keepwise.uk.</p>;
 const removed = <p>Deletion permanently removes your sign-in account, account email address and any households, questionnaires and plans we hold for you alone. Support emails you sent us and records held by our payment provider are handled separately under our privacy notice.</p>;
+/** Straight after the general line, which is only about payments made on our website. */
+const AppleKeeps = () => appleStore() !== null && claimSignedOff("CLM-400-351") && <p>{APPLE_RETENTION}</p>;
 const explanation = <>
   {removed}
-  <p>{PAYMENT_RETENTION}</p>
+  <p>{PAYMENT_RETENTION}</p><AppleKeeps />
   <p>{DELETION_COPIES}</p>
 </>;
 const finishing = <p role="status">We are finishing your cancellation. Try again in a few minutes. <Link prefetch={false} href="/account/delete">Check again</Link></p>;
@@ -44,12 +46,17 @@ const confirm = (adult?: string) => <form action="/auth/delete-account" method="
 
 /** CLM-400-120: deleting now, beside deleting at the end of the paid period. Apple asks for both (Astra roll-46 Q04 J01-1). */
 const DELETE_NOW = {
-  heading: "Or delete your account now",
-  effect: "Your membership ends straight away, for you and for anyone else it covers. You lose the rest of the time you have paid for. If your membership renewed in the last 14 days, we refund that renewal payment. We do not refund any other payment, so ask for any refund first.",
-  after: "We email you a record that your membership has ended. Then come back to this page to confirm, and your account is deleted straight away. If you do not come back, our next clean-up deletes it.",
+  heading: "Or start deleting your account now",
+  // The renewal refund is real: endNow and renewalStart, lib/billing/membership-account.ts.
+  refunds: "Deleting your account does not refund membership payments, except for a recent renewal as explained below. Request any other membership refund first.",
+  effect: "Once cancellation is complete, everyone covered by your membership loses access for the rest of the paid period. If your membership renewed in the last 14 days, we also refund that renewal payment. Check whether you can get any other refund and ask for it before deleting your account. Your legal rights are unchanged.",
+  after: "We’ll email you a record of your cancellation request. Come back to this page to check whether cancellation has finished and confirm deletion. If you do not come back, we normally delete your account within a day of our payment provider confirming that your membership has ended. It takes longer if another payment or refund is still being settled. If deletion has not finished, follow the instructions here or contact support.",
   agree: "I understand. End my membership and permanently delete my account.",
-  button: "Delete my account now",
+  button: "End my membership and start account deletion",
 };
+/** CLM-400-321: a gift refund still to come holds only the deletion itself (Astra roll-80 Q11 J01-1). */
+const GIFT_REFUND = "We are waiting for the refund of a gift you cancelled. We can delete your account once our payment provider confirms that refund.";
+const noRefund = <p>Deleting your account does not give you a refund. Request any refund first.</p>;
 /** CLM-400-121: only once memberships can be bought through Apple. Apple alone can stop those payments. */
 const appleBilling = () => (process.env.KEEPWISE_APPLE_IAP === "1" || appleStore() !== null) && claimSignedOff("CLM-400-121") && <p>If you pay for KeepWise through Apple, deleting your account does not stop Apple charging you. Cancel your subscription with Apple as well: <a href="https://apps.apple.com/account/subscriptions">open your Apple subscriptions</a>.</p>;
 
@@ -61,7 +68,7 @@ async function membershipOptions(session: Awaited<ReturnType<typeof getAdultSess
   const [sub, queue, gift] = await Promise.all([memberSubscription(db, session.user), deletionState(db, session.user.id),
     // Only a warning, so a list that can't be read never stops anyone deleting their account.
     claimSignedOff("CLM-400-174") ? unusedGift(db, session.user.id, stripeConfig()?.mode ?? "live") : "no"]);
-  const giftPage = gift !== "no" && await salesOpen() && await offersAllowed();
+  const giftPage = gift !== "no" && SUBSCRIPTION_BILLING_READY && await offersAllowed();
   const membership = membershipState(session.user, subscriptionThatCounts(session.user, sub), { own: true });
   const immediate = sub && !sub.endedAt && canEndNow(sub.status);
   const running = sub && !sub.endedAt && ["active", "trialing"].includes(sub.status);
@@ -76,17 +83,20 @@ async function membershipOptions(session: Awaited<ReturnType<typeof getAdultSess
   </form> : null;
   const eligible = sub?.payments.some(payment => paymentRefund(payment).right);
   const fresh = freshForDeletion(session.signedInAt);
-  const finishingNow = queue.pending || (!!sub && !sub.endedAt && queue.ending);
+  const giftWaits = queue.giftOnly && claimSignedOff("CLM-400-321");
+  const finishingNow = (queue.pending && !queue.giftOnly) || (!!sub && !sub.endedAt && queue.ending);
   return <>
+    {now && fresh && !finishingNow ? <p>{DELETE_NOW.refunds}</p> : noRefund}
     <h2>Your membership</h2>
     {immediate ? <p>{sub.status === "past_due" ? "Your renewal payment failed (past due)." : `Your membership is ${sub.status}.`}</p>
       : running ? <p>{sub.cancelAtPeriodEnd ? "Your membership will not renew." : queue.due ? "We are checking that renewal has stopped." : "Your membership is set to renew."} Your current period ends on {ukDay(sub.currentPeriodEnd)}.</p>
       : <p>{membership.message || "You have no membership of your own."}</p>}
     {eligible && <p>You have a payment within the 14-day refund window or an extension. You can <Link prefetch={false} href="/account">ask for a refund</Link> now. A refund can end your membership straight away. It does not delete your account: that is a separate step.</p>}
-    {gift === "yes" && <p role="status">You bought a gift that has not been used. If you delete your account, you can no longer save its confirmation, download its code or ask for its refund from your gift page.{claimSignedOff("CLM-400-211") && ` ${GIFT_DELETED}`}{giftPage && <> <Link prefetch={false} data-kw-buy href="/gift">Open your gift page</Link></>}</p>}
+    {(gift === "yes" || gift === "issued") && <p role="status">You bought a gift that has not been used. If you delete your account, you can no longer save its confirmation, download its code or ask for its refund from your gift page.{claimSignedOff("CLM-400-211") && ` ${GIFT_DELETED}`}{gift === "issued" && claimSignedOff("CLM-400-320") && ` ${GIFT_CODE_CHECK}`}{giftPage && <> <Link prefetch={false} data-kw-buy href="/gift">Open your gift page</Link></>}</p>}
     {gift === "unknown" && claimSignedOff("CLM-400-212") && <p role="status">{GIFT_UNCHECKED}{giftPage && <> <Link prefetch={false} data-kw-buy href="/gift">Open your gift page</Link></>}</p>}
     {state === "cancelled" && !queue.due && <p role="status">There is no scheduled deletion for your account.</p>}
     {queue.due && <ScheduledDeletion due={queue.due} adult={adult} />}
+    {giftWaits && <p role="status">{GIFT_REFUND}</p>}
     {finishingNow ? finishing
       : !fresh ? <p><Link prefetch={false} href="/sign-in?next=/account/delete">Sign in again</Link> to review and confirm deletion within ten minutes.</p>
       : immediate ? <form action="/auth/delete-account" method="post"><AdultField id={adult} />
@@ -100,7 +110,8 @@ async function membershipOptions(session: Awaited<ReturnType<typeof getAdultSess
         <label><input type="checkbox" required name="confirm" value="queue" /> I understand deletion is permanent.</label>
         <button className="button button-primary" type="submit">Delete my account when my membership ends on {ukDay(sub.currentPeriodEnd)}</button>
       </form>{now}</>
-      : <><p>Access ends straight away. No email is sent.</p>{confirm(adult)}</>}
+      : queue.giftOnly ? !giftWaits && finishing
+      : <><p>Access ends straight away. We don’t send a separate email about the deletion. If your membership is ending too, we email you a record of that.</p>{confirm(adult)}</>}
   </>;
 }
 
@@ -138,14 +149,14 @@ export default async function DeleteAccountPage({ searchParams }: { searchParams
         {removed}
         <p>This cannot be undone. {DELETION_COPIES}</p>
         {syncLive() && <p>{SHARED_COPIES}</p>}
-        <p>{PAYMENT_RETENTION}</p>
-        <p>Deleting your account does not give you a refund. Request any refund first.</p>
+        <p>{PAYMENT_RETENTION}</p><AppleKeeps />
+        {session.status !== "authenticated" && noRefund}
         {appleBilling()}
         {state === "payment" && <p role="status">We cannot yet confirm that an unfinished checkout has ended without payment. Nothing has changed. If a payment is in progress, wait for its result, then try again. If you left checkout or it failed, retry here so we can check its status again. If this continues, <a href={`mailto:${brand.supportEmail}`}>contact support</a> for help resolving the checkout before deleting your account.</p>}
         {state === "membership" && <p role="status">Nothing has been deleted. Check your options below. You can also <Link prefetch={false} href="/account">cancel your renewal or ask for a refund</Link> if eligible.</p>}
         {state === "held" && <p role="status">We could not confirm the change. Check the details below or contact {support}.</p>}
         {state === "retry" && <p role="status">Deletion has not finished. Your access may already have ended. Please retry here to finish deleting your sign-in account.</p>}
-        {await membershipOptions(session, state).catch(() => <p role="alert">We could not check your membership. Please reload or contact {support}.</p>)}
+        {await membershipOptions(session, state).catch(() => <>{noRefund}<p role="alert">We could not check your membership. Please reload or contact {support}.</p></>)}
         <p>Need help? Email {support}.</p>
         <p><Link prefetch={false} href="/library">Return to member area</Link></p>
       </>}

@@ -95,6 +95,15 @@ export function BrowserGate({ children, checkAction, words }: Props) {
   const showing = useRef(false);
   const draw = useRef<(() => void) | undefined>(undefined);
   useLayoutEffect(() => { showing.current = replaced; draw.current?.(); }, [replaced]);
+  // An open dialog stays above everything, wherever it sits in the page, and nothing under it can be pressed. So it is
+  // closed while the retry screen shows, and comes back with the page (roll-80 Q14 J01-4).
+  const retrying = !!offer;
+  useLayoutEffect(() => {
+    if (!retrying) return;
+    const open = [...document.querySelectorAll<HTMLDialogElement>("dialog[open]")];
+    for (const dialog of open) dialog.close();
+    return () => { for (const dialog of open) if (dialog.isConnected && !dialog.open) dialog.showModal(); };
+  }, [retrying]);
   const [ending, setEnding] = useState(false);
   const [choose, setChoose] = useState<((answer: Choice) => void) | null>(null);
   useEffect(() => {
@@ -124,7 +133,10 @@ export function BrowserGate({ children, checkAction, words }: Props) {
       if (event.defaultPrevented || !(event.target instanceof HTMLFormElement)) return;
       const action = event.target.getAttribute("action");
       const deleting = action === "/auth/delete-account" && new FormData(event.target, event.submitter).get("confirm") === "delete";
-      const known = event.target.querySelector<HTMLInputElement>("input[name=owner]")?.value || opened?.owner || page;
+      // A form that tries an unfinished deletion again was made for nobody, and someone else may have signed in since. It
+      // never borrows a name from this browser: the server then refuses it for anyone signed in (roll-80 Q07 J01-1).
+      const own = event.target.querySelector<HTMLInputElement>("input[name=owner]")?.value;
+      const known = own || (deleting ? undefined : opened?.owner || page);
       const begin = deleting ? beginLeaving : action === "/auth/sign-out" ? !known && new FormData(event.target).has("clear") ? beginClear : beginSignOut : action === "/auth/sign-out-everywhere" ? beginSignOutEverywhere : null;
       if (!begin) return;
       // The server compares the adult with whoever is signed in by now, and repeats the press only when it has done what
@@ -140,7 +152,7 @@ export function BrowserGate({ children, checkAction, words }: Props) {
       // Nobody has been named yet, so this is only whose choices are saved here. The adult signed in may be another one.
       // Only a plain sign-out is told: the others compare the name with the account themselves (roll-44 Q03 J01-6).
       if (adult && !known && action === "/auth/sign-out") send("guess", "1");
-      if (adult) send("owner", adult);
+      if (adult && (own || !deleting)) send("owner", adult);
       leaving = true;
       unwatch?.();
       // After the browser has taken the form.
@@ -175,12 +187,13 @@ export function BrowserGate({ children, checkAction, words }: Props) {
       setState("blocked");
     }
     /** Lets the page go, only for the adult it was made for. */
-    function show(adult: string | null, signOutState: SignOut) {
+    function show(adult: string | null, signOutState: SignOut, sure = true) {
       page = madeFor() ?? page;
       if (!adult) askNow.current = stillNobody;
       if (page !== undefined && page !== (adult ?? "")) return wrong();
       found.current = { ...signOutState, checked: true };
-      setChecked({ adult, first: page, wrong, confirm: () => askNow.current?.() ?? Promise.resolve(false),
+      // Opened offline, nothing the server made for them shows until it has answered itself (roll-80 Q07 J01-2).
+      setChecked({ adult, first: sure ? page : undefined, wrong, confirm: () => askNow.current?.() ?? Promise.resolve(false),
         answered: (heard) => { hearing.current.add(heard); return () => { hearing.current.delete(heard); }; } });
       release();
       setState("ready");
@@ -282,6 +295,7 @@ export function BrowserGate({ children, checkAction, words }: Props) {
         setChoose(() => (answer: Choice) => { setChoose(null); resolve(answer); });
       }), left);
       if (gone) return;
+      forgetPress();
       if (account === "expired") {
         if (pathname !== "/sign-in" && pathname !== "/account/delete") {
           setState("expired");
@@ -290,7 +304,15 @@ export function BrowserGate({ children, checkAction, words }: Props) {
         return show(null, { hidden: true });
       }
       if (account) watch(account);
-      show(account?.owner ?? null, account ? { signedIn: true } : { everywhere });
+      show(account?.owner ?? null, account ? { signedIn: true } : { everywhere }, account?.backup !== "");
+    }
+    /** The press and the coded adult have been read. Whoever uses this browser next has no need of them (roll-80 Q14 J01-5). */
+    function forgetPress() {
+      const url = new URL(window.location.href);
+      const names = ["press", "adult", "nobody"].filter((name) => url.searchParams.has(name));
+      if (!names.length) return;
+      for (const name of names) url.searchParams.delete(name);
+      try { window.history.replaceState(window.history.state, "", url); } catch { /* Only the address is left as it was. */ }
     }
     // Never revive a cached React tree.
     window.addEventListener("submit", submit);

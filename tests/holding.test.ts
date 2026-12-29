@@ -92,7 +92,9 @@ describe("the quiet opening", () => {
   });
   it.each(["r0", "r0m", "r1"])("sells nothing to anyone in %s", async (release) => {
     vi.stubEnv("KEEPWISE_RELEASE", release);
-    for (const path of ["/pricing", "/checkout/system", "/gift", "/api/billing/checkout", "/api/billing/gift"]) {
+    // Gifts already bought stay reachable to their signed-in buyer (Astra roll-96 Q01 J01-3). The POST sells none here: giftSalesAvailable asks holdingOn.
+    for (const path of ["/gift", "/api/billing/gift"]) expect(await kind(await visit(path, { cookie: `${HERE.current}; ${HERE.session}=a.b.c` }))).toBe(release === "r0" ? "closed" : "site");
+    for (const path of ["/pricing", "/checkout/system", "/api/billing/checkout"]) {
       expect(await kind(await visit(path, { cookie: `${HERE.current}; ${HERE.session}=a.b.c` }))).toBe("closed");
       expect(["closed", "holding"]).toContain(await kind(await visit(path)));
     }

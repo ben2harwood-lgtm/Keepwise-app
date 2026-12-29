@@ -15,10 +15,11 @@ const TIMEOUT_MS = 8_000;
 const ENTRY = /^[A-Za-z0-9_-]{8,64}$/;
 
 const key = (env: Env) => env.RESEND_SUPPRESSIONS_KEY?.trim() || env.RESEND_API_KEY?.trim() || null;
-/** False on a site that sends nothing through Resend, such as a test copy. There is then no list to ask about. */
-export const usesResend = (env: Env = process.env) => !!key(env);
+/** False on a site that sends nothing through Resend, such as a test copy. There is then no list to ask about. A site set to
+ * send through it that has lost its keys still has a list, so it counts, and every question about it is refused below. */
+export const usesResend = (env: Env = process.env) => !!key(env) || env.NOTICES_SENDER?.trim() === "resend";
 
-/** "refused": Resend answered, and asking again won't help (a wrong key, one that can only send, or an address it can't read).
+/** "refused": Resend answered, and asking again won't help (no key, a wrong one, one that can only send, or an address it can't read).
  * "unavailable": anything else that isn't a clear answer. */
 export class SuppressionUnknown extends Error {
   constructor(readonly why: "refused" | "unavailable") { super("suppression_unknown"); }
@@ -26,6 +27,7 @@ export class SuppressionUnknown extends Error {
 
 /** A redirect is never followed, because the address would go with it. */
 async function ask(method: "GET" | "DELETE", which: string, env: Env, fetcher: typeof fetch): Promise<Response> {
+  if (!key(env)) throw new SuppressionUnknown("refused");
   let response: Response;
   try {
     response = await fetcher(`${LIST}${which}`, { method, headers: { Authorization: `Bearer ${key(env)}` },

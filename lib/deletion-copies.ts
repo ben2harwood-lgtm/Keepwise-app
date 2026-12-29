@@ -9,8 +9,8 @@ export const DELETION_COPIES = "Deleting your account here normally clears the p
 /** CLM-400-109: what clearing site data takes with it (Astra Q13 J01-15). Until it is approved we say what may be left and
  * don't tell anyone to clear it, because that could remove somebody else's saved work (Astra roll-44 Q04 J01-6). */
 export const DELETED_COPIES = claimSignedOff("CLM-400-109")
-  ? "Some saved plans or answers may still be in this browser or app. You can clear this site’s data in your browser settings. That removes everything KeepWise has saved in this browser profile, including anything saved before signing in or by someone else who uses it. Save a copy of anything you or they still need first. If you used an installed web app, you may need to clear its data separately too. Copies on your other devices, and files you downloaded, stay there. No email is sent."
-  : "Some saved plans or answers may still be in this browser or app. Copies on your other devices, and files you downloaded, stay there. No email is sent.";
+  ? "Some saved plans or answers may still be in this browser or app. You can clear this site’s data in your browser settings. That removes everything KeepWise has saved in this browser profile, including anything saved before signing in or by someone else who uses it. Save a copy of anything you or they still need first. If you used an installed web app, you may need to clear its data separately too. Copies on your other devices, and files you downloaded, stay there. We don’t send a separate email about the deletion. If your membership is ending too, we email you a record of that."
+  : "Some saved plans or answers may still be in this browser or app. Copies on your other devices, and files you downloaded, stay there. We don’t send a separate email about the deletion. If your membership is ending too, we email you a record of that.";
 /** CLM-400-122: follows every line that names site-data settings (Astra roll-44 Q04 J01-6). Nothing opens until it is approved
  * (tests/gate/launch-ready.ts). */
 export const CLEARING_WARNING = claimSignedOff("CLM-400-122")

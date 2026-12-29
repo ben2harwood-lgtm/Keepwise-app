@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { brand } from "../brand";
+import { syncLive } from "../sync/switch";
 import { gbpPence } from "../pricing";
 import { giftWordingReady } from "../notices/wording";
 import { cancelDeadlines, commercialRefundEnds, endOfUkDay, ukDate } from "./subscription";
@@ -9,7 +10,7 @@ export const GIFT_REFUNDS = "While your account stays open, an unused gift stays
 
 /** These refund terms name "your confirmation", which the email is also called, but only the file has the dates. */
 export const giftRefunds = () => giftWordingReady() ? GIFT_REFUNDS.replace("Your confirmation shows both deadlines and the release date.",
-  "The confirmation file you download from your gift page shows the cancellation and refund deadlines and when the code becomes available.") : GIFT_REFUNDS;
+  "The confirmation file shows our full refund deadline and when the code becomes available.") : GIFT_REFUNDS;
 /** A cancelled gift's record has no such file to point to. */
 const giftRefundsRecord = GIFT_REFUNDS.replace(" Your confirmation shows both deadlines and the release date.", "");
 const GIFT_ARRIVED = "The code stays locked until you tell us on your gift page that this file has arrived.";
@@ -18,13 +19,17 @@ export const GIFT_CANCEL_LAW = "You normally have until the end of the 14th day 
 export const GIFT_CANCEL_SENT = "You only need to send your cancellation before the deadline. It still counts if we receive it later. We will refund your original payment method without charging a fee.";
 
 /** Before the buyer orders (Consumer Contracts Regulations 2013 regs 13 and 14): what the gift is, what it needs, how to pay. */
-export const GIFT_OFFER = "One payment gives one household 365 days of access from redemption. The membership includes a personalised first-phone plan, printable family resources, guides to apps, games and devices, short parent courses, practice conversations, household planning tools and updates. The recipient needs an up-to-date web browser, internet access and email for sign-in codes. The gift does not renew automatically.";
+const GIFT_OFFER = "One payment gives the recipient 365 days of access from redemption, for use with their household. Other adults cannot currently access this membership through their own accounts. The membership includes a personalised first-phone plan, printable family resources, guides to apps, games and devices, short parent courses, practice conversations, household planning tools and updates. The recipient needs an up-to-date web browser, internet access and email for sign-in codes. The gift does not renew automatically.";
+/** The limit on other adults is said only while household sharing is closed. */
+export const giftOffer = () => syncLive() ? GIFT_OFFER.replace(" Other adults cannot currently access this membership through their own accounts.", "") : GIFT_OFFER;
 export const GIFT_DELIVERY = "Your gift code is delivered online through your gift page once it unlocks.";
 /** For the account deletion page. A gift whose code nobody has is refunded there (kws_gift_fixes.sql). */
 export const GIFT_DELETED = "If the gift’s code hasn’t been downloaded, deleting your account cancels the gift, and we refund it in full to your original card.";
+/** Shown when a code was made for an unused gift. A broken download leaves nobody holding it, and nobody can ask again once the account has gone. */
+export const GIFT_CODE_CHECK = "We have already made the code for a gift you bought, so deleting your account does not cancel or refund that gift. Check that you, or the person you gave it to, still have the code file. We cannot send it again after your account is deleted. If nobody has it, replace the code on your gift page first.";
 export const GIFT_UNCHECKED = "We couldn’t check whether you have bought a gift that hasn’t been used. If you have, use your gift page before you delete your account.";
 const howToCancel = (where: string) => `To cancel without giving a reason, choose "Refund this unused gift" ${where} or send us a clear message by email or post using the details above before the deadline. You can use this optional form.`;
-const cancelForm = (seller: string, ordered?: string) => `To ${seller}\nI hereby give notice that I cancel my contract for the ${brand.name} gift membership above. ${ordered && giftWordingReady() ? `Ordered on ${ordered}. ` : ""}Name ______ Address ______ Date ______ Signature (paper only) ______`;
+const cancelForm = (seller: string, ordered?: string) => `To ${seller}\nI hereby give notice that I cancel my contract for the ${brand.name} gift membership above. ${!giftWordingReady() ? "" : ordered ? `Ordered on ${ordered}. ` : "Ordered on ______. "}Name ______ Address ______ Date ______ Signature (paper only) ______`;
 
 /** The whole contract, for someone who cancelled before they had a copy of it. Used by the saved record and the email. */
 export const giftContractRecord = (f: { seller: string; service: string; complaints: string; ordered?: string; until?: string; origin?: string | null }): string[] => [
@@ -35,12 +40,12 @@ export const giftContractRecord = (f: { seller: string; service: string; complai
 ];
 
 /** The two dates in that record. */
-export const giftRecordDates = (orderedAt: Date, paidAt: Date) => ({ ordered: day(orderedAt), until: lastDay(commercialRefundEnds(paidAt)) });
+export const giftRecordDates = (orderedAt: Date | null | undefined, paidAt: Date) => ({ ordered: orderedAt ? day(orderedAt) : undefined, until: lastDay(commercialRefundEnds(paidAt)) });
 
 /** The intent tier and the UK start-now version together identify the words shown.
  * Only the recipient asks for immediate access. */
 export function giftWording(action: "buy" | "redeem", digitalAcknowledgement: boolean): string {
-  if (action === "buy") return "I understand that the gift stays locked until I save my confirmation and my refund window closes.";
+  if (action === "buy") return "I understand that the gift stays locked until I save my confirmation, confirm that I have received it, and my refund window closes.";
   return "Please start my membership straight away." + (digitalAcknowledgement
     ? " I understand that once the library and downloads open, the legal right to cancel does not apply to that digital content."
     : " This does not affect legal cancellation rights.");
@@ -72,17 +77,21 @@ export async function buyerGifts(db: SupabaseClient, buyer: string, mode: "test"
   return data;
 }
 
-/** Before an account goes: does this adult hold a gift nobody has used? A list that can't be read is "unknown", never "no". */
-export async function unusedGift(db: SupabaseClient, buyer: string, mode: "test" | "live"): Promise<"yes" | "no" | "unknown"> {
+/** Before an account goes: does this adult hold a gift nobody has used? "issued" means a code was made for one of them.
+ * A list that can't be read is "unknown", never "no". */
+export async function unusedGift(db: SupabaseClient, buyer: string, mode: "test" | "live"): Promise<"yes" | "issued" | "no" | "unknown"> {
   try {
-    return (await buyerGifts(db, buyer, mode)).some(gift => !gift.redeemed && !gift.refunded && !gift.pending) ? "yes" : "no";
+    const unused = (await buyerGifts(db, buyer, mode)).filter(gift => !gift.redeemed && !gift.refunded && !gift.pending);
+    return !unused.length ? "no" : unused.some(gift => gift.issued) ? "issued" : "yes";
   } catch { return "unknown"; }
 }
 
 // One-off supplies continue to use receipt-based correction after the subscription change.
-// Our promise counts from the saved file. The law counts from the first time the buyer got the cancellation details, usually by email.
+// Our promise counts from the saved file, however old the purchase is (Astra roll-80 Q05 J01-2). The law counts from the first time the buyer got the cancellation details, usually by email.
 export function giftDeadlines(paidAt: Date, savedAt: Date, emailedAt: Date | null = null) {
-  const saved = cancelDeadlines({ paidAt, cancelInfoAt: savedAt, oneOffGift: true });
+  const file = cancelDeadlines({ paidAt, cancelInfoAt: savedAt, oneOffGift: true });
+  const fromFile = commercialRefundEnds(savedAt);
+  const saved = { ...file, promised: file.promised > fromFile ? file.promised : fromFile };
   if (!emailedAt || emailedAt >= savedAt) return saved;
   const { statutory, extended } = cancelDeadlines({ paidAt, cancelInfoAt: emailedAt, oneOffGift: true });
   return { ...saved, statutory, extended };
@@ -103,9 +112,6 @@ export async function giftConfirmation(db: SupabaseClient, buyer: string, intent
   if (!statutory) throw new Error("gift_unavailable");
   const ordered = gift.ordered_at ? day(new Date(gift.ordered_at)) : undefined;
   const purchase = `${brand.name} gift membership\n${seller ? seller + "\n" : ""}Reference ${intent}\nPaid ${gbpPence(gift.amount_pence)} once on ${day(paid)}.`;
-  const availability = promised <= saved
-    ? `when you save this confirmation on ${day(saved)}`
-    : `from the start of ${day(promised)}`;
   // A gift redeemed before confirmations existed keeps its dates and its redeemed state. Its record is a
   // purchase record only: no refund promise and no code release, because neither can be given any more.
   const redeemedRecord = gift.redeemed
@@ -116,10 +122,10 @@ export async function giftConfirmation(db: SupabaseClient, buyer: string, intent
     purchase, details.service, GIFT_TERMS, giftRefunds(),
     `Confirmation saved on ${day(saved)}. All dates are UK dates.`,
     // We can't show when the law's own period began, so the file gives our deadline and says when the law can give longer (Q07 J01-2).
-    giftWordingReady() ? `You can cancel and get all your money back until the end of ${lastDay(promised)} (UK time). We count that from the day you saved this file, so it gives you at least the normal 14 days.`
+    giftWordingReady() ? `You can cancel and get all your money back until the end of ${lastDay(promised)} (UK time). Our refund promise gives you at least 14 days after the date shown on this confirmation.`
       : `Your legal cancellation period${extended ? " has been extended and" : ""} ${statutory <= saved ? "ended" : "ends"} at the end of ${lastDay(statutory)}. Our full refund promise runs through ${lastDay(promised)}.`,
     ...(giftWordingReady() ? [GIFT_CANCEL_LAW, GIFT_CANCEL_SENT, GIFT_ARRIVED] : []),
-    `Unless cancelled or refunded, the code is available ${availability} at ${origin}/gift. Give it privately to an adult parent or carer. They sign in there to start access. Neither of you is charged again for this gift.`,
+    `Unless cancelled or refunded, the code is available from the start of ${day(promised)} at ${origin}/gift. Give it privately to an adult parent or carer. They sign in there to start access. Neither of you is charged again for this gift.`,
     howToCancel(`at ${origin}/gift`), cancelForm(seller, ordered),
     `${details.complaints} Our full terms are at ${origin}/terms.`,
   ].join("\n\n") : null;
@@ -128,7 +134,7 @@ export async function giftConfirmation(db: SupabaseClient, buyer: string, intent
   });
   if (error || !data) throw new Error("gift_unavailable");
   const status = [
-    data.cancelled_at && `We received your gift cancellation on ${day(new Date(data.cancelled_at))}. The code cannot be used.`,
+    data.cancelled_at && `You asked us to cancel this gift on ${day(new Date(data.cancelled_at))}. The code cannot be used.`,
     data.refunded && "The payment has been refunded.",
   ].filter(Boolean).join("\n");
   if (!data.copy && !status) throw new Error("gift_unavailable");

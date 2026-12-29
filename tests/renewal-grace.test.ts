@@ -28,17 +28,10 @@ it("keeps the page wording and the database on the same number of days, and noth
 it.each(["family-year", "family-month", "plus-year"] as Plan[])("the database accepts the tick each %s buyer sees, and the earlier one", plan => {
   const line = [...sql.matchAll(new RegExp(`when '${plan}' then wording in \\('([^']+)', '([^']+)'\\)`, "g"))];
   const [december, january] = [new Date("2026-12-30T12:00:00Z"), new Date("2027-01-01T00:00:00Z")].map(at => startNowWording(at, plan));
-  // The ticks of 22 December, kept in kws_renewal_grace.sql: the ones shown until CLM-400-218 is approved.
+  // The ticks of 22 December, kept in kws_renewal_grace.sql and never sold.
   const earlier = line.map(m => m[2]);
-  if (!claimSignedOff("CLM-400-218")) {
-    expect(earlier).toEqual([december.version, january.version]);
-    for (const tick of [december, january]) {
-      expect(tick.label).toContain("it opens once my confirmation has reached me, or I have saved it, inside my 14 days to cancel");
-      expect(tick.label).not.toContain("as soon as I pay");
-      expect(START_NOW_VERSIONS[tick.version]).toBe(tick.label);
-    }
-  } else {
-    // Approved: the ticks of 28 December. The database's last definition of kwn_start_wording_fits (in SQL_FILES order) must
+  {
+    // The ticks of 28 December. The database's last definition of kwn_start_wording_fits (in SQL_FILES order) must
     // accept them as the newest of each period, and still every earlier one, so a buyer is never refused for what they ticked.
     const last = SQL_FILES.map(file => readFileSync(file, "utf8")).flatMap(text => text.split(/^(?=create )/m))
       .filter(part => /^create (?:or replace )?function kwn_start_wording_fits\b/.test(part)).at(-1)!;
@@ -53,8 +46,19 @@ it.each(["family-year", "family-month", "plus-year"] as Plan[])("the database ac
     }
   }
   for (const [, earlier] of line) expect(START_NOW_VERSIONS[earlier]).toContain("it opens as soon as I pay");
-  // An upgrade starts from an open membership, so its wording is unchanged.
-  expect(upgradeStartWording(january ? new Date("2027-01-01T00:00:00Z") : new Date()).version).toBe("2027-01-01.1");
+  // An upgrade starts from an open membership and starts no legal period of its own, so from January it has its own tick.
+  expect(upgradeStartWording(new Date("2027-01-01T00:00:00Z")).version).toBe("2027-01-01.12");
+});
+
+it("the upgrade tick promises our refund and claims no new legal right, and the database accepts it for an upgrade only (Astra roll-80 Q12 W8.1)", () => {
+  const tick = upgradeStartWording(new Date("2027-01-01T00:00:00Z"));
+  expect(tick.label).toContain("KeepWise promises a full refund of this upgrade if I cancel within 14 days of paying.");
+  expect(tick.label).not.toMatch(/as soon as I pay|my 14 days/);
+  expect(START_NOW_VERSIONS[tick.version]).toBe(tick.label);
+  const last = SQL_FILES.map(file => readFileSync(file, "utf8")).flatMap(text => text.split(/^(?=create )/m))
+    .filter(part => /^create (?:or replace )?function kwn_start_wording_fits\b/.test(part)).at(-1)!;
+  expect(last).toContain(`when 'upgrade' then wording = '${tick.version}'`);
+  expect(last.split(`'${tick.version}'`)).toHaveLength(2);
 });
 
 it("an evening run looks for renewal notes only", async () => {

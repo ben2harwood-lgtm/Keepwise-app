@@ -33,7 +33,9 @@ function browser() {
 }
 
 /** Opened offline ten minutes before its record ends, then left open. */
+let hidden = false;
 async function openedOffline() {
+  hidden = false;
   answer = async () => adult();
   phone.onLine = true;
   await openBrowser(check, choose);
@@ -42,7 +44,7 @@ async function openedOffline() {
   const account = await openBrowser(check, choose);
   if (!account || account === "expired") throw new Error("not opened");
   expect(account.backup).toBe("");
-  stop = watchSession(account, check, reload);
+  stop = watchSession(account, check, reload, { cover: (now) => { hidden = now; } });
 }
 async function reconnect() {
   phone.onLine = true;
@@ -79,8 +81,14 @@ it("keeps saving after the offline record would have ended", async () => {
   await vi.advanceTimersByTimeAsync(60 * MINUTE);
   expect(reload).not.toHaveBeenCalled();
   expect(currentAccount()).toMatchObject({ owner: "a", backup: "" });
+  expect(hidden).toBe(false);
+  // Past that window too, no answer is no word that the adult has lost it: hidden, and kept (roll-80 Q07 J01-4).
   await vi.advanceTimersByTimeAsync(7 * DAY);
-  expect(reload).toHaveBeenCalled();
+  expect(hidden).toBe(true); expect(reload).not.toHaveBeenCalled();
+  phone.onLine = true;
+  window.dispatchEvent(new Event("online"));
+  await vi.advanceTimersByTimeAsync(0);
+  expect(hidden).toBe(false); expect(reload).not.toHaveBeenCalled();
 });
 
 it.each([["after the page noticed", true], ["before the page noticed", false]])("downloads and restores a backup %s", async (_, noticed) => {

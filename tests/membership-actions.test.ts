@@ -48,7 +48,7 @@ function fixture(opts: { paidAt?: string; renewal?: boolean; otherAdult?: boolea
     const start = now / 1000 + (id === "in_older" || capture?.outstanding ? -3600 : 1);
     return {
       object: "invoice", id, livemode: false, status: "open", billing_reason: "subscription_cycle", created: start,
-      lines: { object: "list", has_more: false, data: [{ parent: { type: "subscription_item_details" }, period: { start } }] },
+      lines: { object: "list", has_more: false, data: [{ parent: { type: "subscription_item_details" }, period: { start, end: start + 365 * 86400 } }] },
       parent: { type: "subscription_details", subscription_details: { subscription: "sub_mine" } },
     };
   });
@@ -713,6 +713,8 @@ describe("KW-S2 account membership actions", () => {
     expect(f.invoices.map(i => i.status)).toEqual(["void", "void"]);
     expect(f.calls.some(c => c.path === "/v1/refunds")).toBe(false);
     expect(f.subRow.ended_at).toBeNull();
+    // Our own record still says paused or unpaid until Stripe's message arrives (Astra roll-80 Q03 J01-2).
+    expect(await follow(result)).toContain("Nothing more will be taken for this membership.");
   });
   it("ends immediately even with cancellation scheduled, voids every open invoice and leaves local changes to webhooks", async () => {
     const f = pastDue();
@@ -767,7 +769,8 @@ describe("KW-S2 account membership actions", () => {
   });
   it.each([{ at: now / 1000, refunded: 1000 }, { at: null }])("holds a partial refund or unverifiable capture during end-now (%j)", async (capture) => {
     const f = pastDue(capture);
-    expect((await post("action=end-now")).status).toBe(503);
+    // To the account page, which says it is unfinished and how to reach us (Astra roll-96 Q15 J01-4).
+    expect((await post("action=end-now")).headers.get("location")).toBe("/account?result=held");
     expect(f.calls.some((c) => c.path === "/v1/refunds")).toBe(false);
   });
   it("holds a failed Stripe cancellation without voiding or updating local records", async () => {
@@ -1206,7 +1209,7 @@ it("asks for a new code before an upgrade or restarting renewal, but never befor
 });
 
 describe("Family to Family Plus", () => {
-  const form = "action=upgrade&quote=in_first.2027-02-15.19350&start_now=2027-01-01.1";
+  const form = "action=upgrade&quote=in_first.2027-02-15.19350&start_now=2027-01-01.12";
   function monthly() {
     const f = fixture({ paidAt: "2027-02-01T12:00:00Z" });
     // 14 of 28 days remain on this paid period.
@@ -1274,7 +1277,7 @@ describe("Family to Family Plus", () => {
     expect(html).toContain("It renews automatically on 15 February 2028 at £199 a year");
     expect((await post(form)).headers.get("location")).toBe("/account?result=upgrading");
     expect(f.rpc).toHaveBeenCalledWith("kws_prepare_upgrade", { sub: "row1", family: "in_first", quoted_day: "2027-02-15",
-      due: 19350, plus_price: "price_plus", wording: "2027-01-01.1" });
+      due: 19350, plus_price: "price_plus", wording: "2027-01-01.12" });
     expect(f.write).toHaveBeenCalledTimes(1);
     const [init] = f.write.mock.calls[0];
     expect(init.method).toBe("POST");
@@ -1325,7 +1328,7 @@ describe("Family to Family Plus", () => {
     Object.assign(f.provider, { trial_end: Date.parse(f.payRow.period_end) / 1000 });
     const quote = "in_first.2027-03-15.10380";
     expect(renderToStaticMarkup(await AccountPage({}))).toContain(quote);
-    const request = `action=upgrade&quote=${quote}&start_now=2027-01-01.1`;
+    const request = `action=upgrade&quote=${quote}&start_now=2027-01-01.12`;
     expect((await post(request)).headers.get("location")).toBe("/account?result=upgrading");
     expect(f.rpc).toHaveBeenCalledWith("kws_prepare_upgrade", expect.objectContaining({ family: "in_first", due: 10380 }));
     expect(f.write).toHaveBeenCalledTimes(1);

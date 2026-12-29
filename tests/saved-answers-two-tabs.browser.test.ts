@@ -68,7 +68,7 @@ const app = `
   // Moves as the site does, within the page, so that this tab keeps its own answers.
   const root = createRoot(document.getElementById("root"));
   window.go = (to) => { history.pushState(null, "", to); root.render(h("div", { key: to }, draw(to))); };
-  const draw = (path) => ({ "/plan": () => h(FirstPhonePlan, { facts: publicFacts, isMember: false, sales: false, clearChanged: "Changed elsewhere", removeProblem: "May still be here", untickChanged: "Untick again", keepChanged: "Only in this tab", storedNote: new URLSearchParams(location.search).has("note") && "Others are saved", unreadable: "Saved but closed" }),
+  const draw = (path) => ({ "/plan": () => h(FirstPhonePlan, { facts: publicFacts, isMember: false, sales: false, clearChanged: "Changed elsewhere", removeProblem: "May still be here", untickChanged: "Untick again", keepChanged: "Only in this tab", untickBeside: "Untick in a new tab", storedNote: new URLSearchParams(location.search).has("note") && "Others are saved", unreadable: "Saved but closed" }),
     "/start": () => h(FirstPhoneQuestions, { cleared: "Cleared elsewhere" }),
     "/lesson": () => h(Lesson),
     "/steps": () => h(FirstPhoneWalkthrough, { facts: { pairings, steps, apps } }),
@@ -251,7 +251,9 @@ describe.skipIf(!existsSync(chrome))("one browser's saved choices in two tabs", 
     await one.waitForTimeout(150);
     for (const _ of [1, 2, 3]) {
       await one.getByRole("checkbox").click();
-      await one.getByText("Only in this tab").waitFor();
+      // Unticking is never answered with the way to replace them (roll-72 Q03 J01-2).
+      await one.getByText("Untick in a new tab").waitFor();
+      expect(await one.getByText("Only in this tab").count()).toBe(0);
       await one.waitForTimeout(100);
       expect(await stored(one)).toBe(serialiseKeptChoices(B));
     }

@@ -23,7 +23,7 @@ const failedPayment = { user_id: USER, email: "d@example.test", plan: "family-ye
 type Answer = { data: unknown; error: { message: string } | null };
 function world(lists: Record<string, unknown[]>, answer: (name: string, args: Record<string, unknown>) => Answer | void = () => {}, used = 0) {
   const calls: { name: string; args: Record<string, unknown> }[] = []; const sent: EmailMessage[] = []; let ids = 0; let reads = 0;
-  const db = { from: () => { reads++; return { select: () => ({ eq: () => ({ count: used, error: null }), is: () => ({ data: [], error: null }) }) }; },
+  const db = { from: () => { reads++; return { select: () => ({ eq: () => ({ not: () => ({ count: used, error: null }) }), is: () => ({ data: [], error: null }) }) }; },
     rpc: async (name: string, args: Record<string, unknown>) => {
       calls.push({ name, args });
       return answer(name, args) ?? (name === "kwn_claim" ? { data: [{ id: `c${++ids}`, claim: "t", basis_at: args.at, words: args.new_words, capped: false, placed: true }], error: null }
@@ -103,6 +103,12 @@ describe("the day's places", () => {
     const report = await runNotices(w.db, { ...w.sender, send: async () => { throw new SendFailed("status_429", true); } }, options);
     expect(report.providerRefused).toBe("status_429");
   });
+  it.each(["status_503", "network"])("fails the run in an outage (%s), and not once anything has gone (Astra roll-96 Q04 J01-2)", async (reason) => {
+    const due = { kwn_due_renewals: [reminder(1), reminder(2)] }; const send = vi.fn().mockRejectedValueOnce(new SendFailed(reason, true)).mockResolvedValue({ id: "em" });
+    const none = world(due); const some = world(due);
+    expect((await runNotices(none.db, { ...none.sender, send: async () => { throw new SendFailed(reason, true); } }, options)).providerRefused).toBe(reason);
+    expect((await runNotices(some.db, { ...some.sender, send }, options)).providerRefused).toBeUndefined();
+  });
 });
 
 describe("a list that isn't a list", () => {
@@ -163,6 +169,19 @@ describe("one run's calls", () => {
       return seen[0];
     };
     expect(await first(NOW)).not.toBe(await first(new Date(NOW.getTime() + 5 * 60_000)));
+  });
+  it("starts no outside call once only the last ones are left, so what was done can still be recorded", async () => {
+    const budget = new RequestBudget(5); const fetcher = vi.fn(async () => new Response("{}")); const get = budget.fetch(fetcher as never, 2);
+    for (let i = 0; i < 3; i++) await get("https://api.stripe.test/");
+    await expect(get("https://api.stripe.test/")).rejects.toThrow("requests_spent");
+    expect(fetcher).toHaveBeenCalledTimes(3); expect(budget.used).toBe(3); expect(budget.room(2)).toBe(true);
+  });
+  it("counts support's own email", async () => {
+    const failing = { kwn_cancellation_work: [{ key: "case", user_id: "u", subscription_id: "s", action: "cancel", invoice_id: null, notified_at: NOW.toISOString(), channel: "account",
+      billing_pending: false, check_end: true, retry_unconfirmed: false, ack_state: "delivered" }] };
+    const spend = vi.spyOn(RequestBudget.prototype, "spend"); const w = world(failing);
+    await recoverCancellations(w.db, w.sender, options.origin, NOW, false);
+    expect(w.sent.map((m) => m.to)).toEqual(["hello@keepwise.uk"]); expect(spend).toHaveBeenCalledTimes(w.total() + 1);
   });
   it("support's emails have their own few places, and say when they are gone", async () => {
     const failing = { kwn_cancellation_work: [{ key: "case", user_id: "u", subscription_id: "s", action: "cancel", invoice_id: null, notified_at: NOW.toISOString(), channel: "account",

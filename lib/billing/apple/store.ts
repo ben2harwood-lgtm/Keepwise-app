@@ -13,12 +13,14 @@ export const APPLE_BUNDLE = "uk.keepwise.app";
 const HOSTS: Record<AppleWorld, string> = { Production: "https://api.storekit.apple.com", Sandbox: "https://api.storekit-sandbox.apple.com" };
 const TIMEOUT_MS = 10_000;
 
-/** The preview never touches a real purchase, whatever else is set. */
+/** The preview never touches a real purchase, whatever else is set. And the live site always uses the real shop: set to the test
+ * one, free test purchases would count as paid for everyone. */
 export function appleStore(env: Record<string, string | undefined> = process.env): AppleStore | null {
   const world = env.APPLE_IAP_ENVIRONMENT?.trim(); const appId = Number(env.APPLE_IAP_APP_ID);
   const keyId = env.APPLE_IAP_KEY_ID?.trim() ?? ""; const issuer = env.APPLE_IAP_ISSUER_ID?.trim() ?? ""; const key = env.APPLE_IAP_KEY?.trim() ?? "";
   if ((world !== "Production" && world !== "Sandbox") || !/^[A-Z0-9]{10}$/.test(keyId) || !/^[0-9a-f-]{36}$/i.test(issuer) || !key.includes("PRIVATE KEY")) return null;
   if (world === "Production" && (isPreviewSite(env.KEEPWISE_PREVIEW) || !(Number.isSafeInteger(appId) && appId > 0))) return null;
+  if (world === "Sandbox" && env.NODE_ENV === "production" && !isPreviewSite(env.KEEPWISE_PREVIEW)) return null;
   return { world, keyId, issuer, key, appId: world === "Production" ? appId : null };
 }
 
@@ -130,7 +132,8 @@ export async function missedNotices(store: AppleStore, from: number, to: number,
   return { next, signed: ((answer.notificationHistory ?? []) as { signedPayload?: unknown }[]).flatMap(item => typeof item?.signedPayload === "string" ? [item.signedPayload] : []) };
 }
 
-/** Tells Apple whose purchase this is, after it was claimed. Its later messages then carry our account number. */
+/** Tells Apple whose purchase this is, once support has checked the order number (docs/launch/APPLE-SUBSCRIPTIONS.md). Its messages then
+ * carry our account number, and Restore records it. */
 export async function nameAccount(store: AppleStore, original: string, where: AppleWorld, account: string, fetcher: typeof fetch = fetch): Promise<void> {
   if (!await ask(store, where, "PUT", `/inApps/v1/transactions/${encodeURIComponent(text(original, NUMBER))}/appAccountToken`, { appAccountToken: text(account, UUID) }, fetcher)) throw new AppleUnavailable(404);
 }

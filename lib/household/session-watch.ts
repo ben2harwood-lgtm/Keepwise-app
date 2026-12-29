@@ -61,7 +61,8 @@ export function watchSession(account: Opened, check: CheckSession, reload: () =>
     const left = expires - Date.now();
     const times = [left, longest];
     if (!unchecked && !answered) times.push(Math.max(left - RENEW_MS, retryAt - Date.now()));
-    if (account.ends && !told) times.push(left - ENDING_MS);
+    // Not while unchecked: look() asks the server then instead, so it would come straight back here (roll-80 Q07 J01-5).
+    if (account.ends && !told && !unchecked) times.push(left - ENDING_MS);
     timer = setTimeout(look, Math.max(0, Math.min(...times)));
   }
   function cover(hide: boolean) {
@@ -176,8 +177,9 @@ export function watchSession(account: Opened, check: CheckSession, reload: () =>
     }
   }
   /**
-   * The same for a plan opened offline, which stays open without a connection until its own window ends. When the server
-   * is reached but can't say, the page is hidden and kept: that is no word that the adult has lost it (Q03 J01-9).
+   * The same for a plan opened offline, which stays open without a connection until its own window ends. Then, or
+   * when the server is reached but can't say, the page is hidden and kept: neither is word that the adult has lost it
+   * (roll-80 Q07 J01-4, roll-44 Q03 J01-9).
    */
   async function reconnect(): Promise<boolean> {
     hideAtEnd();
@@ -187,7 +189,7 @@ export function watchSession(account: Opened, check: CheckSession, reload: () =>
     if (stopped) return false;
     if (now === undefined) {
       const offline = failure instanceof TypeError || !navigator.onLine;
-      if (offline && Date.now() >= expires) { reload(); return false; }
+      if (offline && Date.now() >= expires) return conceal(false);
       return offline ? stay(false, navigator.onLine ? RETRY_MS : RECHECK_MS) : conceal(unknownQuestion(failure));
     }
     try { return checked(now, asked); } catch { return conceal(true); }
@@ -203,7 +205,6 @@ export function watchSession(account: Opened, check: CheckSession, reload: () =>
       do await busy; while (busy);
       next = undefined;
       if (stopped) return false;
-      if (unchecked && !hidden && Date.now() >= expires) { reload(); return false; }
       tries = 0;
       return run(unchecked && !hidden ? reconnect : () => fresh(true));
     })();
@@ -213,7 +214,7 @@ export function watchSession(account: Opened, check: CheckSession, reload: () =>
     const time = Date.now();
     if (busy) { if (time >= expires) cover(true); return; }
     if (hidden) return void run(() => fresh(true));
-    if (unchecked) return time >= expires ? reload() : void run(reconnect);
+    if (unchecked) return void run(reconnect);
     if (time >= expires || (!answered && time >= Math.max(expires - RENEW_MS, retryAt))) return void run(() => fresh(false));
     if (account.ends && !told && time >= expires - ENDING_MS) { told = true; page.ending?.(true); }
     wait();

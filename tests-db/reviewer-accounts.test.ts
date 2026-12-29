@@ -80,7 +80,10 @@ describe("setting the reviewer accounts", () => {
     // Swapped by mistake: the running one can't pass for ended, and is reported.
     const swapped = { ...ENV, REVIEWER_EXPIRED_EMAIL: ENV.REVIEWER_ACTIVE_EMAIL, REVIEWER_ACTIVE_EMAIL: ENV.REVIEWER_EXPIRED_EMAIL };
     const { results } = await setReviewerAccounts(db, swapped, later(5));
-    expect(results.find(r => r.slot === "expired")).toMatchObject({ ok: false });
+    expect(results.map(r => r.ok)).toEqual([true, false, false]);
+    expect(await standing(ENV.REVIEWER_ACTIVE_EMAIL)).toMatchObject({ status: "active", open: true }); // Neither was written to.
+    expect(await standing(ENV.REVIEWER_EXPIRED_EMAIL)).toMatchObject({ status: "expired", open: false });
+    expect((await setReviewerAccounts(db, ENV, later(4.5))).results.map(r => r.ok)).toEqual([true, true, true]);
   });
 
   it("reports a never-had account that has a membership record, and changes nothing for it", async () => {

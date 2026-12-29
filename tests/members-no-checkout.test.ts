@@ -15,11 +15,12 @@ beforeEach(() => { for (const key of ["KEEPWISE_RELEASE", "KEEPWISE_PREVIEW", "L
 afterEach(() => vi.unstubAllEnvs());
 
 const buyingRoutes = [
-  "/pricing", "/pricing/", "/checkout/system", "/checkout/stay-current", "/gift", "/api/billing/checkout",
-  "/api/billing/local", "/api/billing/gift",
+  "/pricing", "/pricing/", "/checkout/system", "/checkout/stay-current", "/api/billing/checkout",
+  "/api/billing/local",
 ];
-const leavingRoutes = ["/api/account/membership", "/api/account/refund", "/api/billing/webhook"];
-const memberRoutes = ["/sign-in", "/auth", "/account", "/account/delete", "/library", "/library/first-phone", "/founding", "/api/billing/founding"];
+// The gift page and its POST stay for a gift already bought. The POST sells nothing here (tests/gift-sales.test.tsx).
+const leavingRoutes = ["/api/billing/gift", "/api/account/membership", "/api/account/refund", "/api/billing/webhook"];
+const memberRoutes = ["/sign-in", "/auth", "/account", "/account/delete", "/library", "/library/first-phone", "/gift", "/founding", "/api/billing/founding"];
 const freeRoutes = ["/", "/start", "/plan", "/emergency", "/terms", "/privacy", "/guides", "/topics"];
 
 describe("members, no checkout", () => {
@@ -56,7 +57,7 @@ describe("members, no checkout", () => {
   it("keeps links to member pages and drops links to buying pages", () => {
     vi.stubEnv("KEEPWISE_RELEASE", "r0m");
     for (const path of ["/library", "/account", "/sign-in", "/founding"]) expect(servedPath(path), path).toBe(path);
-    for (const path of ["/pricing", "/gift", "/checkout/system", "/api/billing/checkout"]) expect(servedPath(path), path).toBeUndefined();
+    for (const path of ["/pricing", "/checkout/system", "/api/billing/checkout"]) expect(servedPath(path), path).toBeUndefined();
   });
 
   it("does not widen the other releases", () => {

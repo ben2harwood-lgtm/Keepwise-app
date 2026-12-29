@@ -406,6 +406,39 @@ describe("first-phone answers in this browser", () => {
     expect([data.size, b.readAnswers()]).toEqual([0, a]);
   });
 
+  it("never clears the same answers saved again after a clear before they are shown (roll-72 Q01 J01-11)", async () => {
+    const { b, kept } = await files();
+    b.setAnswers(a, true);
+    const seen = b.keptRecord();
+    const again = kept(a, [], { id: "4".repeat(16), made: "5".repeat(16) });
+    store(again);
+    expect(b.clearAnswersFrom(seen)).toBe("changed");
+    expect(data.get(STORAGE_KEY)).toBe(again);
+    expect(b.clearAnswersFrom(again)).toBe("done");
+    expect(data.size).toBe(0);
+  });
+
+  it.each(["untick", "change"] as const)("drops a copy of cleared answers even when others were saved in between (%s, roll-72 Q01 J01-12)", async (by) => {
+    const { b, kept } = await files();
+    b.setAnswers(a, true);
+    const seen = b.keptRecord()!;
+    const { made } = JSON.parse(seen);
+    store(kept(other as never, [], { id: "6".repeat(16), made }));
+    const mine = by === "untick" ? a : { ...(a as object), apps: ["roblox"] } as never;
+    if (by === "untick") expect(b.keepAnswersFrom(a, false, seen)).toBe("changed");
+    else expect(b.changeAnswers(mine, seen)).toEqual({ started: null });
+    expect(b.readAnswers()).toEqual(mine);
+    data.delete(STORAGE_KEY);
+    expect(b.readAnswers()).toBeNull();
+    // Answers loaded from a file were never a copy of them.
+    b.setAnswers(a, true);
+    b.setTabAnswers(mine);
+    store(kept(other as never, [], { id: "7".repeat(16), made: JSON.parse(b.keptRecord()!).made }));
+    expect(b.keepAnswersFrom(mine, false, seen)).toBe("changed");
+    data.delete(STORAGE_KEY);
+    expect(b.readAnswers()).toEqual(mine);
+  });
+
   it("starts a second press from the record its own save made, not from one saved since (roll-20 Q03 J01-2)", async () => {
     const { b, kept } = await files();
     b.setAnswers(a, true);

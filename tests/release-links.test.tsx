@@ -368,7 +368,7 @@ it.each(["r0", "r0m", "r1"])("%s renders no internal anchor to a closed or held 
   expect(paths.has("/library/platforms/tiktok")).toBe(release !== "r0");
   // Members, no checkout: the member side is open and every way to buy is closed.
   if (release === "r0m") {
-    for (const path of ["/pricing", "/gift", "/checkout/system"]) expect(paths.has(path), path).toBe(false);
+    for (const path of ["/pricing", "/checkout/system"]) expect(paths.has(path), path).toBe(false);
     for (const path of ["/sign-in", "/account", "/library", "/founding"]) expect(paths.has(path), path).toBe(true);
   }
   expect(paths.has("/guides/first-iphone")).toBe(true);

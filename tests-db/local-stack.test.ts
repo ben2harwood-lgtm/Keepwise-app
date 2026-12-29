@@ -1496,16 +1496,40 @@ describe("prepaid gift memberships", () => {
     expect((await stack.sql("select 1 from kws_gift_copies where intent_id=$1", [details.intent])).rowCount).toBe(0);
   });
 
-  it("counts a refund request from when it reached us, and refuses one that says it is older than that", async () => {
+  it("moves a day's deadline on when a second try that evening may arrive after midnight, never back", async () => {
+    const { details, arrived } = await giftPayment(30);
+    const day = ukDate(new Date(Date.now() - 2 * 86_400_000));
+    const at = (time: string) => new Date(`${day}T${time}:00Z`);
+    const late = new Date(giftDeadlines(at("12:00"), at("12:00")).promised.getTime() + 86_400_000);
+    const save = (saved: Date, release: Date, receipt: string) => db.rpc("kws_gift_confirmation_downloaded",
+      { ...details, saved_at: saved.toISOString(), release_at: release.toISOString(), receipt });
+    const first = giftDeadlines(at("12:00"), at("12:00")).promised;
+    expect((await save(at("12:00"), first, "Noon file")).data.copy).toBe("Noon file");
+    expect((await save(at("22:30"), late, "Late file")).data.copy).toBe("Late file");
+    expect((await save(at("22:31"), first, "Early dates again")).data.copy).toBe("Late file");
+    expect((await arrived(at("12:00"))).data).toBe(true);
+    const saved = (await stack.sql("select confirmation, refund_until from kws_gifts where intent_id=$1", [details.intent])).rows[0];
+    expect(saved).toEqual({ confirmation: "Late file", refund_until: late });
+  });
+
+  it("never unlocks a gift sooner than 14 days after its file, however old the purchase", async () => {
+    const { details } = await giftPayment(500);
+    const now = new Date();
+    const save = (release: Date) => db.rpc("kws_gift_confirmation_downloaded",
+      { ...details, saved_at: now.toISOString(), release_at: release.toISOString(), receipt: "Old gift file" });
+    expect((await save(now)).error).toBeTruthy();
+    expect((await save(giftDeadlines(new Date(now.getTime() - 500 * 86_400_000), now).promised)).error).toBeNull();
+  });
+
+  it("counts a refund request from when it reached us, however long it took to process", async () => {
     const { details, issue } = await paidGift();
     await stack.sql("update kws_gifts set refund_until=now() - interval '5 seconds' where intent_id=$1", [details.intent]);
     const ask = (secondsAgo: number) => db.rpc("kws_refund_gift", { ...details, asked_at: new Date(Date.now() - secondsAgo * 1000).toISOString() });
     expect((await ask(0)).error).toBeTruthy();
     expect((await ask(-120)).error).toBeTruthy();
-    expect((await ask(3600)).error).toBeTruthy();
-    expect((await ask(60)).error).toBeTruthy(); // Before the payment.
-    await stack.sql("update billing_intents set paid_at = paid_at - interval '10 minutes' where id=$1", [details.intent]);
-    expect((await ask(60)).error).toBeNull();
+    expect((await ask(1200)).error).toBeTruthy(); // Before the payment.
+    await stack.sql("update billing_intents set paid_at = paid_at - interval '30 minutes' where id=$1", [details.intent]);
+    expect((await ask(1200)).error).toBeNull(); // Twenty minutes in the queue (roll-80 Q05 J01-4).
     expect((await issue()).error).toBeTruthy();
   });
 
@@ -1710,7 +1734,7 @@ describe("prepaid gift memberships", () => {
     const payment = madeUpEvent("paid", terms).paymentId!;
     const [{ auth_subject: subject }] = (await stack.sql("select auth_subject from users where id=$1", [details.buyer])).rows;
     const erase = () => stack.sql("select kwe_erase_account($1,$2)", [subject, hash(`erase-${details.intent}`)]);
-    const close = async (case_ref: string | null, id = payment) => (await db.rpc("kws_close_refund", { payment: id, case_ref })).error?.message;
+    const close = async (case_ref: string | null, id = payment) => (await db.rpc("kws_close_refund", { payment: id, case_ref, seen: 9900 })).error?.message;
     const holds = async () => (await db.from("kws_refund_holds").select("payment_id,refund_id,case_ref").eq("payment_id", payment)).data;
     const work = async () => (await db.rpc("kws_gift_refund_work", { at: new Date().toISOString(), mode: "test" })).data.filter((row: { intent: string }) => row.intent === details.intent);
     expect(await close("case-1")).toMatch(/refund_not_open/); // Nobody has asked for this one.

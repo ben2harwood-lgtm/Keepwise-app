@@ -57,10 +57,11 @@ export default async function PlanPage() {
               unreadFile={claimSignedOff("CLM-400-105") ? "We couldn’t read that file. Try again." : null}
               removeProblem={claimSignedOff("CLM-400-089") ? `We couldn’t confirm that your saved answers have gone from this browser. Before anyone else uses it, clear this site’s data in your browser settings.${CLEARING_WARNING}` : null}
               clearChanged={claimSignedOff("CLM-400-097") ? "Your saved answers changed in another tab, so they weren’t cleared. Check the answers saved now. To clear them, press the button again." : null}
-              keepChanged={claimSignedOff("CLM-400-110") ? "Another tab changed your saved answers. These answers are still only in this tab. To replace the saved answers, choose “Save these answers instead” again." : null}
+              keepChanged={claimSignedOff("CLM-400-110") ? "The saved answers were not replaced. To replace them with the answers shown here, choose “Save these answers instead” again." : null}
+              untickBeside={claimSignedOff("CLM-400-260") ? "The saved answers are still on this device. Open your plan in a new tab to check them. If you want to remove them, untick “Keep my answers on this device” there." : null}
               untickChanged={claimSignedOff("CLM-400-112") ? "Your saved answers changed in another tab, so they are still saved on this device. Check them first. To remove them, untick the box again." : null}
-              unreadable={claimSignedOff("CLM-400-113") ? "We couldn’t open the answers saved in this browser. They may still be here. Try again, or answer the four questions to make a plan in this tab only." : null}
-              storedNote={claimSignedOff("CLM-400-068") && <p className="fine">These answers are only in this tab. The answers saved on this device are the ones kept before. To save these in their place, choose “Save these answers instead”.</p>}>
+              unreadable={claimSignedOff("CLM-400-113") ? "We couldn’t open the answers saved in this browser. They may still be here. Try again, or open the four questions. If your saved answers appear there, changing them can update the copy saved on this device." : null}
+              storedNote={claimSignedOff("CLM-400-068") && <p className="fine">This tab is using a separate copy of your answers. Answers saved on this device may be the same or different. To replace the saved copy, choose “Save these answers instead”.</p>}>
               {sales && !isMember && !notice && <PurchaseNotes surface="/plan" />}
             </FirstPhonePlan>
           </div>

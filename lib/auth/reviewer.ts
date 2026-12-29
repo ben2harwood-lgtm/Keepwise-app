@@ -17,8 +17,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
  *    not guessable, because anyone who knew one could keep it locked. Two slots can't share an address or a code;
  *  - each code is ten digits, compared in constant time, and the real provider still issues the session;
  *  - wrong guesses are counted per account (kws_reviewer_lock_per_account.sql): five lock that account for six hours;
- *  - every reviewer address, and the older REVIEWER_EMAIL, is barred from real payments for good, switch on or off
- *    (isReviewerAddress). Keep the address secrets set after a review; only the switch goes off.
+ *  - every address of the form review-<random>@keepwise.uk is barred from real payments for good, whatever the settings say,
+ *    so an old account stays barred after its slot moves to a new address (isReviewerAddress).
  * No email is sent for these accounts, and signing in grants nothing: what each account holds was written beforehand.
  */
 export const REVIEWER_DOMAIN = "@keepwise.uk";
@@ -75,11 +75,9 @@ const barred = (): string[] => [...REVIEWER_SLOTS.map((slot) => `${prefix(slot)}
 
 /**
  * Every reviewer address, with no switch and no end date, so a reviewer account never takes a real payment, during a
- * review or after it. The older single REVIEWER_EMAIL stays barred too.
+ * review or after it. The reserved form is enough: no setting has to stay. The older single REVIEWER_EMAIL is barred while set.
  */
-export const isReviewerAddress = (email: string | undefined | null): boolean => barred().includes(normal(email));
-/** Any reviewer address is set (so live payments are checked against them). */
-export const anyReviewerAddress = (): boolean => barred().length > 0;
+export const isReviewerAddress = (email: string | undefined | null): boolean => ADDRESS.test(normal(email)) || barred().includes(normal(email));
 
 export function isReviewerCode(email: string | undefined | null, code: string): boolean {
   const account = reviewerAccount(email);

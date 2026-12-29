@@ -31,7 +31,7 @@ const yes = async (talk: Talk, question: string) => await answer(talk, question)
 const stop = (talk: Talk, why: string): Outcome => { talk.say(`\nStopped. Nothing was deleted. ${why}`); return "stopped"; };
 const ukTime = (at: string | number) => new Date(at).toLocaleString("sv-SE", { timeZone: "Europe/London" }).slice(0, 16);
 /**
- * The first and last moment the typed time can mean, or undefined. UK time, unless an offset follows. Seconds left out, or an
+ * The first moment the typed time can mean, and the first one after it (never .999: the database counts finer than that), or undefined. UK time, unless an offset follows. Seconds left out, or an
  * hour that comes twice, make it wider, so nothing in between is decided by a guess (Astra roll-44 Q04 J01-4).
  */
 export function arrivedAt(typed: string): { from: number; to: number } | undefined {
@@ -43,7 +43,7 @@ export function arrivedAt(typed: string): { from: number; to: number } | undefin
   if (Number(hours ?? 0) > 14 || Number(minutes ?? 0) > 59) return undefined;
   const can = offset ? [at - (sign === "-" ? -1 : 1) * (Number(hours ?? 0) * 60 + Number(minutes ?? 0)) * 60_000]
     : [at - 3_600_000, at].filter((one) => ukTime(one) === `${day} ${minute}`);
-  return can.length ? { from: can[0], to: can.at(-1)! + (second ? 999 : 59_999) } : undefined;
+  return can.length ? { from: can[0], to: can.at(-1)! + (second ? 1_000 : 60_000) } : undefined;
 }
 const counted = (n: number) => `${n} form record${n === 1 ? "" : "s"}`;
 const line = (r: FormRecord) => `${r.source}, ${ukTime(r.at)}, ${r.id}`;
@@ -63,7 +63,7 @@ export function projectHost(address: string | undefined): string | null {
 
 /** Every setting is asked for, so a key left in the shell is never used by mistake. The project is agreed before the key is typed. */
 export async function readSettings(talk: Talk): Promise<boolean> {
-  for (const name of ["SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", "BILLING_MODE", "APP_URL", "STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET", "STRIPE_PRICE_SYSTEM", "RESEND_API_KEY", "RESEND_SUPPRESSIONS_KEY"])
+  for (const name of ["SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", "BILLING_MODE", "APP_URL", "STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET", "STRIPE_PRICE_SYSTEM", "RESEND_API_KEY", "RESEND_SUPPRESSIONS_KEY", "NOTICES_SENDER"])
     delete process.env[name];
   const set = async (name: string, ask: (question: string) => Promise<string>, note = "") => {
     const value = (await ask(`${name}${note}: `)).trim();
@@ -87,7 +87,7 @@ export async function readSettings(talk: Talk): Promise<boolean> {
       await set("STRIPE_WEBHOOK_SECRET", hidden, " (won't show)");
       await set("STRIPE_PRICE_SYSTEM", plain);
     }
-    talk.say("The next one finds this address on Resend's list of addresses it won't send to. Without it you check that list by hand.");
+    talk.say("The next one finds this address on Resend's list of addresses it won't send to. Without it you check that list by hand after the deletion.");
     await set("RESEND_SUPPRESSIONS_KEY", hidden, " (won't show)");
     return true;
   } catch { stop(talk, "The settings weren't finished."); return false; }
@@ -192,8 +192,9 @@ async function prepare(run: Run): Promise<Outcome> {
     if (signIn?.erasing) talk.say("  They deleted their account, but it stopped before the sign-in was removed. This finishes it.");
     const held = target.account && await membership(run, target.account);
     if (held) return stop(talk, held);
-    // We hold no history of addresses, so nothing here can show whose this account was on that day. Only the proof can.
-    if (!await yes(talk, `Does the proof Ben wrote down show that this exact ${target.account ? "account" : "sign-in"}, which began on ${day(target.since)}, already belonged to the person asking when the request arrived? Type yes or no: `))
+    // We hold no history of addresses, so nothing here can show whose this account was on that day, or which address it had.
+    // Only the proof can (roll-80 Q08 J01-1).
+    if (!await yes(talk, `Does the proof Ben wrote down show that this exact ${target.account ? "account" : "sign-in"}, which began on ${day(target.since)}, already belonged to the person asking and had this address when the request arrived? Type yes only if you're sure of both. Type yes or no: `))
       return stop(talk, "It may be someone else's. Tell Ben.");
   } else talk.say("\nNo account or sign-in in this project has exactly this address today.");
 
@@ -201,7 +202,7 @@ async function prepare(run: Run): Promise<Outcome> {
   const records: Approval["records"] = [];
   for (const record of found.records) {
     talk.say(`\n  ${line(record)}`);
-    const at = Date.parse(record.at); const later = at > arrived.to;
+    const at = Date.parse(record.at); const later = at >= arrived.to;
     if (later) talk.say("  It arrived after the request, so it isn't part of it and stays.");
     else {
       if (at >= arrived.from) talk.say("  It arrived so close to the request that it may have come after it. Compare it with the exact time on the email. Keep it if you can't tell.");
@@ -271,13 +272,17 @@ async function remove(run: Run): Promise<Outcome> {
   const held = account && await membership(run, account);
   if (held) return stop(talk, held);
 
-  // Looked up while the address is still here. Only Resend's id for the entry is kept (lib/suppressions.ts).
+  // Only looked up here. Taken off before the deletion, our emails could reach an inbox someone else reads while the account is
+  // still there. For form records alone it stays, because they don't show that the entry is about this person (roll-80 Q08
+  // J01-2). Only Resend's id for the entry is kept (lib/suppressions.ts).
   let entry: string | null = null;
-  if (usesResend()) {
+  if (since && usesResend()) {
     try { entry = await suppressionEntry(run.email); }
     catch { return stop(talk, "Resend couldn't say whether this address is on its list. Check that the key has full access, and try again."); }
-  } else if (!await yes(talk, "Open Suppressions in Resend and search for this address. If it's there, remove it. Is it off that list? Type yes or no: "))
-    return stop(talk, "Do that first. After the deletion nothing here shows which entry was theirs.");
+    if (entry && !await yes(talk, "This address is on Resend's list, so our emails don't reach it. Does Ben's note say it's safe to take it off once the account has gone? Type yes or no: ")) {
+      entry = null; talk.say("  It stays on that list. Write that down and tell Ben.");
+    }
+  }
 
   if (!await yes(talk, "Is now a time the account holder agreed is safe to delete it? Type yes or no: ")) return stop(talk, "Agree a time first. A deletion can be noticed.");
   run.reference = makeReference(run.email);
@@ -330,6 +335,9 @@ async function finish(run: Run): Promise<Outcome> {
     talk.say(`\nFound since the approval: ${[someone && "an account or a sign-in", more && counted(more), again && `${counted(again)} on the keep list, sent again since`].filter(Boolean).join(", ")}. Ben hasn't approved deleting that, and it may be someone else's.`);
     talk.say("It hasn't been touched. Don't tell them that everything is gone. Tell Ben.");
     return "unfinished";
+  }
+  if ((removed.account || removed.sign_in) && !usesResend()) {
+    talk.say("\nNo Resend key was given, so its list is left to you. Open Suppressions in Resend and search for this address. If it's there, remove it only if Ben's note says that's safe.");
   }
   talk.say("\nDon't tell them yet. First work through \"Before you tell them\" in the support drill.");
   return "deleted";

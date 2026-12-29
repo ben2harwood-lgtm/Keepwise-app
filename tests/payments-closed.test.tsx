@@ -106,7 +106,7 @@ describe("what checkout says", () => {
     const html = await checkout({ refused: "1" });
     expect(html).toContain(CLOSED);
     expect(html.includes("No payment was taken through this page.")).toBe(approved);
-    expect(html.includes("The library will open when your confirmation email arrives")).toBe(approved);
+    expect(html.includes("The library will open when we record delivery of your confirmation email, or when you confirm that you have saved your copy.")).toBe(approved);
     expect(html.includes("It will renew automatically at £99 a year unless you cancel.")).toBe(approved);
     expect(html.includes("to ask for a full refund of that payment.")).toBe(approved);
     expect(html.includes("You can ask for a full refund within 14 days of each payment.")).toBe(!approved);

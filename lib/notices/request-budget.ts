@@ -26,8 +26,14 @@ export class RequestBudget {
     } });
   }
 
-  /** Every try counts, also one that fails. */
-  fetch(fetcher: typeof fetch = fetch): typeof fetch {
-    return ((...args: Parameters<typeof fetch>) => { this.spend(); return fetcher(...args); }) as typeof fetch;
+  /**
+   * Every try counts, also one that fails. None starts once only `keep` calls are left, so work that turns out longer than
+   * expected stops like a lost connection, can still be recorded, and goes on in the next run.
+   */
+  fetch(fetcher: typeof fetch = fetch, keep = 0): typeof fetch {
+    return (async (...args: Parameters<typeof fetch>) => {
+      if (!this.room(1 + keep)) throw new Error("requests_spent");
+      this.spend(); return fetcher(...args);
+    }) as typeof fetch;
   }
 }

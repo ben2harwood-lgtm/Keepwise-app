@@ -24,6 +24,9 @@ let lastShown: string | null = null;
 let from: "file" | "unsaved" | null = null;
 // For "unsaved": the kept record they were meant to replace, exactly as it was stored.
 let meantToReplace: string | null = null;
+// The kept record this tab's answers were once the same as, by when it was made. When that one is cleared these go too, even
+// if something else was kept in between or they have changed since (roll-72 Q01 J01-12).
+let copyOf: { made: string | null } | null = null;
 // The children an adult said this tab's answers are for. Kept answers carry theirs in their own record.
 let temporaryFor: number[] = [];
 // The same, when the kept record couldn't be rewritten to hold them: for this tab, and that record only.
@@ -73,12 +76,13 @@ function sweepOldSave(raw: string): void {
 /** The record was cleared, though not by this tab's doing: its copies here go too (Astra Q18 J01-11, J01-12). */
 function clearedElsewhere() {
   const was = lastKept?.raw ?? null;
+  const copied = copyOf !== null && copyOf.made === lastKept?.made;
   lastKept = namedHere = null;
-  if (temporary && (from === "unsaved" || sameChoices(contents(was)?.choices ?? null, temporary))) dropTemporary();
+  if (temporary && (from === "unsaved" || copied || sameChoices(contents(was)?.choices ?? null, temporary))) dropTemporary();
 }
 
 function dropTemporary() {
-  temporary = from = meantToReplace = null;
+  temporary = from = meantToReplace = copyOf = null;
   temporaryFor = [];
 }
 
@@ -127,6 +131,12 @@ export function clearedSince(started: string | null): boolean {
   if (started === null) return false;
   const stored = storedAnswers();
   return stored.state === "none" || (stored.state === "withdrawn" && stored.asked) || (stored.state === "kept" && stored.made !== (contents(started)?.made ?? null));
+}
+
+/** Where answers taken from this record came from. Null when it isn't one. */
+function copyFrom(raw: string | null): typeof copyOf {
+  const kept = contents(raw);
+  return kept && { made: kept.made };
 }
 
 /** What a stored record holds, or null when it isn't one. */
@@ -233,11 +243,14 @@ export function sameChoices(a: FirstPhoneChoices | null, b: FirstPhoneChoices | 
   return a !== null && b !== null && JSON.stringify(parseChoices(a)) === JSON.stringify(parseChoices(b));
 }
 
-/** Whether two records say the same to a family: the same answers, for the same children. */
+/**
+ * Whether two records say the same to a family: the same answers, for the same children, and one a later version of the
+ * other. Saved again after a clear is another record, even with the same words: nobody here has seen it (roll-72 Q01 J01-11).
+ */
 export function sameContents(a: string | null, b: string | null): boolean {
   if (a === b) return true;
   const [one, two] = [contents(a), contents(b)];
-  return !!one && !!two && sameChoices(one.choices, two.choices) && [...one.children].sort().join() === [...two.children].sort().join();
+  return !!one && !!two && one.made === two.made && sameChoices(one.choices, two.choices) && [...one.children].sort().join() === [...two.children].sort().join();
 }
 
 /** True when this device holds a readable kept record (the parent ticked Keep), whatever this tab shows. */
@@ -278,7 +291,9 @@ export function keepAnswersFrom(choices: FirstPhoneChoices, keep: boolean, seen:
   if (!temporary && clearedSince(seen)) return "gone";
   if (stored.state === "kept" && stored.raw !== seen) {
     if (!sameChoices(stored.choices, choices)) {
+      const was = temporary ? copyOf : copyFrom(seen);
       setTabAnswers(choices, null); // They are in no record now, so this tab holds them.
+      copyOf = was;
       return "changed";
     }
     if (!keep && !sameContents(stored.raw, seen)) return "changed";
@@ -333,6 +348,7 @@ export function restoreTemporaryAnswers(choices: FirstPhoneChoices | null) {
   lastKept = namedHere = null;
   temporary = next;
   temporaryFor = [];
+  copyOf = null;
   from = next && "file";
   meantToReplace = null;
 }
@@ -364,7 +380,7 @@ export function setAnswers(choices: FirstPhoneChoices | null, keep = false) {
   if (cleared !== "kept" || !next) {
     temporary = next;
     temporaryFor = children;
-    from = meantToReplace = null;
+    from = meantToReplace = copyOf = null;
   }
   if (cleared === "kept") throw new Error("Could not clear saved choices");
   if (cleared === "unconfirmed") throw new Error("Could not confirm that saved choices were cleared");
@@ -379,7 +395,7 @@ export function setTabAnswers(choices: FirstPhoneChoices, why: "file" | null = "
   temporaryFor = childrenFor(choices);
   temporary = checkedCopy(choices);
   from = why;
-  meantToReplace = null;
+  meantToReplace = copyOf = null;
   if (unreadable) throw new Error("Could not read saved choices");
 }
 
@@ -404,7 +420,9 @@ export function changeAnswers(choices: FirstPhoneChoices, started: string | null
   };
   if (temporary && from !== "unsaved") return inTab(from as null);
   if (started === null || stored.state !== "kept" || stored.raw !== started) {
+    const was = temporary ? copyOf : copyFrom(started);
     setTabAnswers(choices, null);
+    copyOf = was;
     return { started: null };
   }
   try {

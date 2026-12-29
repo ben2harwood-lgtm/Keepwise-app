@@ -90,7 +90,7 @@ describe("only our own subscriptions", () => {
 
 describe("putting it on record", () => {
   it("records how things stand now, whatever the app sent", async () => {
-    const db = database({ kwa_apply: { outcome: "recorded", access: "ended", until: null, name_account: false } });
+    const db = database({ kwa_apply: { outcome: "recorded", access: "ended", until: null } });
     await recordFromApp(db.client, store, apple.signed(paid()), { adult, restore: false, fresh: false }, says(standing(5, { revocationDate: NOW })));
     expect(db.rpc.mock.calls[0][1]!.e).toMatchObject({ original: ORIGINAL, status: "revoked", token: adult.id, claimer: adult.id, own_only: false, transactions: [{ revoked_at: new Date(NOW).toISOString() }] });
   });
@@ -113,6 +113,7 @@ describe("putting it on record", () => {
     expect(db.rpc).not.toHaveBeenCalled();
     vi.stubEnv("REVIEWER_NONE_EMAIL", "review-first4821@keepwise.uk"); vi.stubEnv("REVIEWER_NONE_CODE", "1234567890"); vi.stubEnv("REVIEWER_SIGN_IN", "1");
     vi.stubEnv("REVIEWER_ACTIVE_EMAIL", "review-active4821@keepwise.uk"); vi.stubEnv("REVIEWER_ACTIVE_CODE", "2345678901");
+    vi.stubEnv("KEEPWISE_RELEASE", "r1"); vi.stubEnv("LAUNCH_ALL", ""); vi.stubEnv("KEEPWISE_REVIEW_PURCHASE", "1");
     // Not for the "active" reviewer account: only "never had" and "expired" may buy in the test shop.
     expect(await recordFromApp(db.client, store, test, { adult: { ...adult, email: "review-active4821@keepwise.uk" }, restore: false, fresh: true }, sandbox())).toEqual({ outcome: "not_allowed" });
     expect(db.rpc).not.toHaveBeenCalled();
@@ -121,13 +122,21 @@ describe("putting it on record", () => {
     // The other way round, a real purchase never reaches a test site.
     expect(await recordFromApp(db.client, { ...store, world: "Sandbox" }, apple.signed(paid()), { adult, restore: false, fresh: true }, says({}))).toEqual({ outcome: "not_allowed" });
   });
-  it("tells Apple whose it is after a claim, and keeps the claim if that fails", async () => {
-    const quiet = vi.spyOn(console, "error").mockImplementation(() => undefined);
-    const db = database({ kwa_apply: { outcome: "recorded", access: "open", until: null, name_account: true } });
-    const fetcher = vi.fn(async (_url: unknown, init?: RequestInit) => init?.method === "PUT" ? new Response(null, { status: 500 }) : Response.json(standing(1, { appAccountToken: undefined })));
-    expect(await recordFromApp(db.client, store, apple.signed(paid({ appAccountToken: undefined })), { adult, restore: true, fresh: true }, fetcher as never)).toMatchObject({ outcome: "recorded" });
-    expect(fetcher.mock.calls[1][0]).toBe(`https://api.storekit.apple.com/inApps/v1/transactions/${ORIGINAL}/appAccountToken`);
-    expect(JSON.parse(String(fetcher.mock.calls[1][1]!.body))).toEqual({ appAccountToken: adult.id }); expect(quiet).toHaveBeenCalledOnce();
+  it("records a new test purchase only while a review purchase, or buying, is switched on", async () => {
+    const reviewer = { id: adult.id, email: "review-first4821@keepwise.uk" };
+    vi.stubEnv("REVIEWER_NONE_EMAIL", reviewer.email); vi.stubEnv("REVIEWER_NONE_CODE", "1234567890"); vi.stubEnv("REVIEWER_SIGN_IN", "1");
+    const go = async () => { const db = database({ kwa_apply: { outcome: "recorded" }, users: reviewer });
+      return (await recordFromApp(db.client, store, apple.signed(paid({ environment: "Sandbox" })), { adult: reviewer, restore: true, fresh: true }, says(standing(1, { environment: "Sandbox" }, { environment: "Sandbox" }, { environment: "Sandbox" })))).outcome; };
+    vi.stubEnv("KEEPWISE_REVIEW_PURCHASE", ""); expect(await go()).toBe("not_allowed");
+    vi.stubEnv("KEEPWISE_RELEASE", "r1"); vi.stubEnv("LAUNCH_ALL", ""); vi.stubEnv("KEEPWISE_REVIEW_PURCHASE", "1"); expect(await go()).toBe("recorded");
+  });
+  it("the daily check never gives time to an account that may not have it, but always takes it away", async () => {
+    vi.stubEnv("KEEPWISE_RELEASE", "r1"); vi.stubEnv("LAUNCH_ALL", ""); vi.stubEnv("KEEPWISE_REVIEW_PURCHASE", "1");
+    const go = async (where: "Sandbox" | "Production", status: number, email: string, more: object = {}) => { const db = database({ kwa_apply: { outcome: "recorded" }, users: { id: adult.id, email } });
+      return (await recordSubscription(db.client, store, ORIGINAL, where, { known: true, fetcher: says(standing(status, { environment: where, ...more }, { environment: where }, { environment: where })) })).outcome; };
+    expect(await go("Sandbox", 1, adult.email)).toBe("not_allowed"); expect(await go("Production", 1, "review-apple4821@keepwise.uk")).toBe("not_allowed");
+    expect(await go("Sandbox", 2, adult.email)).toBe("recorded"); expect(await go("Sandbox", 5, adult.email, { revocationDate: NOW })).toBe("recorded");
+    expect(await go("Production", 1, adult.email)).toBe("recorded"); expect(await go("Production", 1, "review-apple4821@keepwise.uk", { appAccountToken: undefined })).toBe("recorded");
   });
   it("never answers Apple's request for what a customer has used", async () => {
     const db = database(); const fetcher = says({});
@@ -214,7 +223,7 @@ describe("the daily check", () => {
     expect(done.left).toBe(0);
   }, 60_000);
   it("gets through many in the same second", async () => {
-    expect((await hourly(Array.from({ length: 100 }, (_, i) => LATER - 2 * DAY + i), LATER - 3 * DAY - 1, 40)).left).toBe(0);
+    expect((await hourly(Array.from({ length: 100 }, (_, i) => LATER - 2 * DAY + i), LATER - 3 * DAY - 1, 60)).left).toBe(0); // Each one also asks whose it is, so a run gets through about two.
   }, 60_000);
   it("isn't held up for good by one that always fails", async () => {
     expect((await hourly(Array.from({ length: 120 }, (_, i) => LATER - 6 * DAY + i * 3_600_000), LATER - 7 * DAY - 1, 60, 0)).left).toBe(1);
@@ -238,12 +247,17 @@ describe("the daily check", () => {
     expect(await run(db, vi.fn(async (url: unknown) => String(url).includes("/history") ? new Response(null, { status: 500 }) : Response.json(standing())) as never)).toMatchObject({ checked: 1, failed: 1, unfinished: true });
     expect(names(db)).not.toContain("kwa_note_read");
   });
-  it("reports a message about a purchase Apple doesn't know, and isn't held up by it", async () => {
-    const db = database({ kwa_unseen: [randomUUID()], kwa_to_check: [], kwa_alerts_due: [] }); const id = randomUUID(); db.rpc.mockImplementation(async (name: string) =>
-      ({ data: name === "kwa_unseen" ? [id] : ["kwa_to_check", "kwa_alerts_due"].includes(name) ? [] : null, error: null }));
-    const nothing = vi.fn(async (url: unknown) => String(url).includes("/history") ? Response.json({ notificationHistory: [{ signedPayload: notice({ notificationUUID: id }) }], hasMore: false })
-      : Response.json({ errorCode: 4040010 }, { status: 404 }));
-    expect(await run(db, nothing as never)).toMatchObject({ failed: 1, unfinished: false }); expect(names(db)).toContain("kwa_note_read");
+  it("asks again about a purchase Apple's list doesn't have yet, and records it once it does", async () => {
+    const id = randomUUID(); let ready = false;
+    const apple = vi.fn(async (url: unknown) => String(url).includes("/history") ? Response.json({ notificationHistory: [{ signedPayload: notice({ notificationUUID: id }) }], hasMore: false })
+      : ready ? Response.json(standing()) : Response.json({ errorCode: 4040010 }, { status: 404 }));
+    const go = async () => { const db = database({ kwa_unseen: [id], kwa_apply: { outcome: "recorded" }, kwa_to_check: [], kwa_alerts_due: [] }); return { ...await run(db, apple as never), names: names(db) }; };
+    const first = await go(); expect(first).toMatchObject({ read: 0, failed: 1, unfinished: true }); expect(first.names).not.toContain("kwa_note_read");
+    ready = true; const second = await go(); expect(second).toMatchObject({ read: 1, failed: 0, unfinished: false }); expect(second.names).toContain("kwa_note_read");
+  });
+  it("sends one it may not record to the back of the queue", async () => {
+    const db = database({ kwa_unseen: [], kwa_to_check: [{ original: ORIGINAL, environment: "Production" }], kwa_alerts_due: [], users: { id: adult.id, email: "review-apple4821@keepwise.uk" } });
+    await run(db, site([]) as never); expect(names(db)).toContain("kwa_checked"); expect(names(db)).not.toContain("kwa_apply");
   });
   it("stops before the host's limit on calls", async () => {
     const budget = new RequestBudget(); const due = Array.from({ length: 30 }, () => ({ original: ORIGINAL, environment: "Production" }));
@@ -271,6 +285,9 @@ describe("the doors", () => {
     expect(appleStore({ ...keys, APPLE_IAP_ENVIRONMENT: "Production" })).toBeNull();
     expect(appleStore({ ...keys, APPLE_IAP_ENVIRONMENT: "Production", APPLE_IAP_APP_ID: "42", KEEPWISE_PREVIEW: "" })).toMatchObject({ world: "Production", appId: 42 });
     expect(appleStore({ ...keys, APPLE_IAP_ENVIRONMENT: "Production", APPLE_IAP_APP_ID: "42", KEEPWISE_PREVIEW: "1" })).toBeNull();
+    // Nor does the live site ever hold the test shop's.
+    expect(appleStore({ ...keys, NODE_ENV: "production", KEEPWISE_PREVIEW: "" })).toBeNull();
+    expect(appleStore({ ...keys, NODE_ENV: "production", KEEPWISE_PREVIEW: "1" })).toMatchObject({ world: "Sandbox" });
   });
   it("opens two exact requests to the iPhone app and nothing else under buying", () => {
     const status = (path: string, method: string, agent: string) => serve(new NextRequest(`https://keepwise.example${path}`, { method, headers: { "user-agent": agent } })).status;
@@ -292,6 +309,10 @@ describe("the doors", () => {
     const db = database(answers); vi.resetModules();
     vi.doMock("../lib/auth/session", () => ({ getAdultSession: async () => session })); vi.doMock("../lib/db", () => ({ getDb: () => db.client })); return db;
   };
+  /** Every line the buy button waits for, or all but some of them. */
+  const words = (missing: string[] = [], screen = true) => vi.doMock("../lib/apple-iap/copy", async original => { const real = await original<typeof import("../lib/apple-iap/copy")>();
+    return { ...real, applePaywallCopy: () => screen ? {} : null, applePaywallGatedCopy: () => Object.fromEntries(Object.keys(real.APPLE_PAYWALL_GATED_COPY).map(key => [key, missing.includes(key) ? null : "x"])) }; });
+  afterEach(() => { vi.doUnmock("../lib/apple-iap/copy"); });
   const here = (ago = 60_000) => ({ status: "authenticated", user: adult, signedInAt: Math.floor((Date.now() - ago) / 1000) });
 
   describe("Apple's reviewer, while sales are closed", () => {
@@ -306,19 +327,22 @@ describe("the doors", () => {
     };
     const door = (path: string, method = "POST", agent = IOS) => serve(new NextRequest(`${LIVE}${path}`, { method, headers: { "user-agent": agent, host: "keepwise.uk", cookie: "kw_adult_session=x" } }));
     const go = async (session: object, body: object = { appTransaction: record() }, headers: Record<string, string> = {}, rpc: Record<string, unknown> = {}) => {
-      const db = signedIn(session, rpc);
+      const db = signedIn(session, rpc); if (!waiting) words();
       vi.doMock("../lib/billing/apple/signed", async (real) => { const all = await real<typeof import("../lib/billing/apple/signed")>(); return { ...all, readSigned: (s: unknown, o: object = {}) => all.readSigned(s, { ...o, root: apple.root }) }; });
       const { POST } = await import("../app/api/billing/apple/start/route");
       const response = await POST(new Request(`${LIVE}${START}`, { method: "POST", body: JSON.stringify({ productId: "uk.keepwise.family.monthly", ...body }), headers: { "user-agent": IOS, origin: LIVE, ...headers } }));
       vi.doUnmock("../lib/billing/apple/signed");
       return { status: response.status, body: await response.text(), type: response.headers.get("content-type"), cache: response.headers.get("cache-control"), db };
     };
+    let waiting = false; beforeEach(() => { waiting = false; });
     const in_ = (user = reviewer) => ({ status: "authenticated", user, signedInAt: Math.floor(NOW / 1000) });
 
     it("can start one, in the quiet opening and in either release", async () => {
       for (const release of ["r0m", "r1"]) {
         review(release); expect(door(START).headers.get("x-middleware-next"), release).toBe("1");
-        const { status, body } = await go(in_()); expect([status, JSON.parse(body)]).toEqual([200, { accountToken: reviewer.id, account: accountMark(reviewer.id) }]);
+        const { status, body, db } = await go(in_()); expect([status, JSON.parse(body)]).toEqual([200, { accountToken: reviewer.id, account: accountMark(reviewer.id), testShopOnly: true }]);
+        // The same for every phone a reviewer signs in on, so one never waits for another.
+        expect(db.rpc).toHaveBeenCalledWith("kwa_start", expect.objectContaining({ sign_in: 0 }));
       }
     });
     it("gives everyone else exactly the closed answer", async () => {
@@ -362,6 +386,14 @@ describe("the doors", () => {
       expect((await go(in_(active), undefined, home)).status).toBe(404);
       vi.stubEnv("REVIEWER_SIGN_IN", ""); expect((await go(in_(), undefined, home)).status).toBe(404);
     });
+    it("can't start while any approval the buy button needs is missing", async () => {
+      const { KEY_FACTS } = await import("../lib/apple-iap/facts"); review(); waiting = true;
+      const ask = async () => { const { status, db } = await go(in_()); return [status, db.rpc.mock.calls.length]; };
+      words(); expect(await ask()).toEqual([200, 1]);
+      words([], false); expect(await ask()).toEqual([503, 0]);
+      for (const line of ["tierFamily", "factsHeading", "factsYear", "factsMonth", "appleTermsLink", ...KEY_FACTS]) { words([line]); expect(await ask(), line).toEqual([503, 0]); }
+      words(["tierPlus"]); expect(await ask()).toEqual([200, 1]); // Another plan's line.
+    });
     it("changes no sign-in cookies on the way to the closed answer", async () => {
       review(); const { middleware } = await import("../middleware"); const left = `kw_adult_session-${"ab".repeat(18)}=x`;
       const answer = await middleware(new NextRequest(`${LIVE}${START}`, { method: "POST", headers: { "user-agent": IOS, host: "keepwise.uk", cookie: left } }));
@@ -393,7 +425,11 @@ describe("the doors", () => {
       const claim = { adult: reviewer, restore: true, fresh: true };
       expect(await recordSubscription(theirs.client, store, ORIGINAL, "Production", { claim, fetcher: real })).toEqual({ outcome: "not_allowed" });
       expect(await recordSubscription(theirs.client, store, ORIGINAL, "Production", { fetcher: real })).toEqual({ outcome: "not_allowed" });
-      expect(theirs.rpc).not.toHaveBeenCalled();
+      // Nothing is recorded, and support is told. If that can't be written down, Apple sends its message again.
+      expect(theirs.rpc.mock.calls).toEqual([["kwa_reviewer_charged", { original: ORIGINAL }], ["kwa_reviewer_charged", { original: ORIGINAL }]]);
+      const down = database({ ...recorded, users: reviewer }); down.rpc.mockResolvedValue({ data: null, error: { message: "down" } } as never);
+      await expect(recordSubscription(down.client, store, ORIGINAL, "Production", { fetcher: real })).rejects.toThrow("apple_record_unavailable");
+      vi.stubEnv("REVIEWER_NONE_EMAIL", ""); // Even with its address no longer in any setting.
       vi.stubEnv("REVIEWER_NONE_CODE", ""); vi.stubEnv("REVIEWER_SIGN_IN", ""); // And after the review.
       expect(await recordSubscription(theirs.client, store, ORIGINAL, "Production", { fetcher: real })).toEqual({ outcome: "not_allowed" });
       // The same for every reviewer account, the "active" one included.
@@ -423,6 +459,9 @@ describe("the doors", () => {
       const response = await POST(post("/api/billing/apple/start", body, headers)); return [response.status, await response.json().catch(() => null)];
     };
     expect(await go(here())).toEqual([200, { accountToken: adult.id, account: accountMark(adult.id) }]);
+    const session = here(); const db = signedIn(session);
+    await (await import("../app/api/billing/apple/start/route")).POST(post("/api/billing/apple/start", { productId: "uk.keepwise.family.monthly" }));
+    expect(db.rpc.mock.calls[0]).toEqual(["kwa_start", expect.objectContaining({ adult: adult.id, sign_in: session.signedInAt })]);
     expect(await go(here(), { kwa_start: "household" })).toEqual([409, { reason: "household" }]);
     expect((await go(here(), { kwa_start: "surprise" }))[0]).toBe(503);
     expect((await go({ status: "absent" }))[0]).toBe(401); expect((await go({ status: "unavailable" }))[0]).toBe(503);

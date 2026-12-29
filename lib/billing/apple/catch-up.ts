@@ -4,7 +4,7 @@ import { supportPlace } from "../../notices/job";
 import type { EmailSender } from "../../notices/provider";
 import type { RequestBudget } from "../../notices/request-budget";
 import { isReviewRecord } from "../../auth/reviewer";
-import { recordNotice, recordSubscription, UnknownToApple } from "./record";
+import { recordNotice, recordSubscription } from "./record";
 import { NotSigned } from "./signed";
 import { missedNotices, readNotice, type AppleStore, type AppleWorld } from "./store";
 
@@ -20,6 +20,7 @@ const ALERTS: Record<string, string> = {
   paying_twice: "Paying twice: an Apple subscription as well as a web one, or two in one household",
   no_account: "Someone has an Apple purchase that was made with no account, and could not be given it automatically",
   unknown_account: "An Apple purchase names an account that no longer exists",
+  reviewer_charged: "Apple took a real payment on an app reviewer's account, and nothing was opened for it",
 };
 export interface CatchUp { read: number; checked: number; failed: number; unfinished: boolean; told: number }
 
@@ -38,8 +39,8 @@ export async function catchUp(db: SupabaseClient, store: AppleStore, sender: Ema
   };
   // One subscription needs up to three calls: Apple, whose it is, and the record. The last eight are for the end of the run.
   const room = () => budget.room(3 + 8);
-  // Messages also leave enough for three subscriptions, so a long list after an outage never stops the daily check.
-  const messageRoom = () => budget.room(3 + 8 + 9);
+  // Messages also leave enough to ask which subscriptions are due and check three, so a long list after an outage never stops the daily check.
+  const messageRoom = () => budget.room(3 + 8 + 10);
 
   const from = Math.max(Date.parse(String(await call("kwa_read_to", { env: store.world }) ?? "")) || now.getTime() - 7 * DAY, now.getTime() - KEPT[store.world]);
   // Read in stretches of time, and the place moves on after each one. A stretch with more than a page in it is made shorter first,
@@ -62,10 +63,10 @@ export async function catchUp(db: SupabaseClient, store: AppleStore, sender: Ema
       if (!messageRoom()) { allRead = false; break; }
       tried.add(id);
       await recordNotice(db, store, signed, fetcher).then(() => { result.read += 1; }, error => {
-        // One that will never be readable, or about a purchase Apple itself doesn't know, is reported now and not waited for.
-        // Anything else is tried again next time, and the place stays before it.
+        // One that will never be readable is reported now and not waited for. Anything else is tried again next time, and the
+        // place stays before it: a purchase Apple's list doesn't have yet too, because it can appear there later.
         result.failed += 1; const old = at !== null && Date.parse(at) < now.getTime() - GIVE_UP;
-        if (error instanceof NotSigned || error instanceof UnknownToApple) return;
+        if (error instanceof NotSigned) return;
         certain = false; if (!old) held = true;
       });
     }
@@ -84,7 +85,10 @@ export async function catchUp(db: SupabaseClient, store: AppleStore, sender: Ema
     if (!room()) { result.unfinished = true; break; }
     // A reviewer account's made-up record (scripts/reviewer-accounts.mjs): Apple has never heard of it, so it isn't asked.
     if (isReviewRecord(original)) { await call("kwa_checked", { original }); continue; }
-    try { await recordSubscription(db, store, original, environment, { known: true, fetcher }); result.checked += 1; }
+    try {
+      const { outcome } = await recordSubscription(db, store, original, environment, { known: true, fetcher }); result.checked += 1;
+      if (outcome === "not_allowed") await call("kwa_checked", { original }); // Nothing was written, so it goes to the back here.
+    }
     catch { result.failed += 1; await call("kwa_checked", { original }); }
   }
   result.unfinished ||= !allRead;

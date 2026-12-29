@@ -92,6 +92,8 @@ export function renewalReminder(f: RenewalFacts): Rendered {
   const every = monthly ? "month" : "year";
   const subject = f.stage === "late" ? `Reminder: your KeepWise membership renews on ${day}` : `Your KeepWise membership renews on ${day}`;
   const last = ukDay(startOfUkDay(lastCancellationDay(f.renewsAt)));
+  // Without the original billing day, a 31st would be told the wrong date after a short February.
+  if (monthly && !f.anchor) throw new Error("notices_anchor");
   return render(subject, `Your membership renews on ${day}`, [
     { p: [`Your ${plans[f.plan].name} membership renews on ${day} for ${price}.`,
       ...(f.previousRenewal ? [comparedWith(f.previousRenewal.pence, f.pence)] : []),
@@ -109,7 +111,8 @@ interface NoticeTiming {
   deliveredAt: Date;
   dispatchedAt?: Date;
   infoDutyMet?: boolean | null;
-  correctedAt?: Date;
+  /** Null when the duty was not met and no correction is on record. */
+  correctedAt?: Date | null;
   asOf?: Date;
 }
 
@@ -147,14 +150,15 @@ function noticeDeadlines(f: ConfirmationFacts | CoolingOffFacts) {
 
 /**
  * When the legal period began and when it ends. Only a person's finding (infoDutyMet) lets it say the law has extended the
- * period. A late notice alone may or may not have, so then it gives the latest day that could apply and why.
+ * period. A late notice alone may or may not have, so then it says that we are checking and gives our own promise, which
+ * always covers the latest day the law could give.
  */
-function legalPeriod(began: string, notice: string, f: NoticeTiming, d: ReturnType<typeof noticeDeadlines>): string {
+function legalPeriod(began: string, f: NoticeTiming, d: ReturnType<typeof noticeDeadlines>): string {
   const end = `at the end of ${d.lawDay} (UK time).`;
   if (!d.extended) return `${began} and ${d.lawExpired ? "ended" : "ends"} ${end}`;
-  if (f.infoDutyMet === false) return `${began}. It has been extended and ${d.lawExpired ? "ended" : "now ends"} ${end}`;
-  return d.lawExpired ? `${began}. Because this ${notice} is late, we counted it as ending ${end}`
-    : `${began}. Because this ${notice} is late, we count it as ending ${end}`;
+  if (f.infoDutyMet === false) return `${began}. Your legal cancellation period has been extended. It ${d.lawExpired ? "ended" : "now ends"} ${end}`;
+  return d.expired ? `${began}. We are checking whether your legal cancellation period was extended. Under our own promise, you could cancel until at least the end of ${d.promiseDay} (UK time).`
+    : `${began}. We are checking whether your legal cancellation period has been extended. Under our own promise, you can cancel until at least the end of ${d.promiseDay} (UK time).`;
 }
 
 /** What to do when the page doesn't offer the right button, for a renewal known by its date. */
@@ -175,8 +179,8 @@ export function coolingOffNotice(f: CoolingOffFacts): Rendered {
   ];
   const wholePayment = "If you cancel in time, we refund the whole payment without deducting anything for the days you have used.";
   if (statutory) {
-    const promise = f.paidAt ? ` Our own promise gives you until the end of ${promiseDay}.` : ` ${pending}`;
-    body.push({ p: `${legalPeriod(`Your legal cooling-off period began on ${renewed}`, "notice", f, deadlines)} You can cancel this renewal in that time without giving a reason.${extended ? ` ${wholePayment}` : ""}${promise}${laterArrival}`, strong: true });
+    const promise = f.paidAt && extended && f.infoDutyMet !== false ? "" : f.paidAt ? ` Our own promise gives you until the end of ${promiseDay}.` : ` ${pending}`;
+    body.push({ p: `${legalPeriod(`Your legal cooling-off period began on ${renewed}`, f, deadlines)} You can cancel this renewal in that time without giving a reason.${extended ? ` ${wholePayment}` : ""}${promise}${laterArrival}`, strong: true });
   } else if (!f.paidAt) {
     body.push({ p: pending, strong: true });
   } else if (fixed) {
@@ -255,7 +259,7 @@ export function purchaseConfirmation(f: ConfirmationFacts): Rendered {
   const deadlines = noticeDeadlines(f);
   const { fixed, lawDay, promiseDay: lastDay, expired, laterArrival } = deadlines;
   const upgrade = !!f.upgradeFamilyEnd;
-  const legalDeadline = lawDay ? `${legalPeriod(`Your initial legal cancellation period began on ${ukDay(contract)}`, "confirmation", f, deadlines)} `
+  const legalDeadline = lawDay ? `${legalPeriod(`Your initial legal cancellation period began on ${ukDay(contract)}`, f, deadlines)} `
     : upgrade ? "You chose this upgrade within the membership you already had, so it does not start a new legal cancellation period. Any legal right you still have to cancel that membership stays the same. " : "";
   const late = ukDate(f.deliveredAt) > ukDate(f.paidAt);
   const renews = ukDay(f.renewsAt); const renewal = gbpPence(f.renewalPence);
@@ -390,7 +394,7 @@ export function giftPurchaseConfirmation(f: { origin: string; reference: string;
     ...(ready ? [{ p: GIFT_CANCEL_LAW }] : []),
     { p: giftRefunds() },
     { p: `How to cancel: choose “Refund this unused gift” on your gift page, or tell us clearly that you want to cancel, by email to ${legal.supportEmail} or by post to ${legal.name}, ${legal.address}. You can use the form below, but you don't have to.${ready ? ` ${GIFT_CANCEL_SENT}` : ""}` },
-    { p: `Model cancellation form. To ${legal.name}, ${legal.address}, ${legal.supportEmail}: I hereby give notice that I cancel my contract for the supply of the following service: KeepWise gift membership. Ordered on: ${ukDay(f.orderedAt ?? f.paidAt)}. Reference: ${f.reference}. Name: ______. Address: ______. Signature (only if you send this form on paper): ______. Date: ______.` },
+    { p: `Model cancellation form. To ${legal.name}, ${legal.address}, ${legal.supportEmail}: I hereby give notice that I cancel my contract for the supply of the following service: KeepWise gift membership. Ordered on: ${f.orderedAt ? ukDay(f.orderedAt) : "______"}. Reference: ${f.reference}. Name: ______. Address: ______. Signature (only if you send this form on paper): ______. Date: ______.` },
     { p: contract.complaints },
     { link: `${f.origin}/terms#cancelling`, label: "Full cancellation and refund terms" },
     { link: `${f.origin}/terms#consumer-rights`, label: "Your consumer rights" },
@@ -402,10 +406,10 @@ export function giftPurchaseConfirmation(f: { origin: string; reference: string;
 export function paymentFailed(f: { origin: string; plan: Plan; renewedAt: Date; pence: number }): Rendered {
   return render("KeepWise: your renewal payment has not gone through", "Your renewal payment has not gone through", [
     { p: `Your ${plans[f.plan].name} membership renewed on ${ukDay(f.renewedAt)}. We have not been able to take the ${gbpPence(f.pence)} payment.` },
+    { p: "Check your account before paying again. If this renewal has already been paid, do not pay again. To keep your membership, you don’t need to do anything. To cancel it, choose “Refund this payment” beside this renewal before the deadline shown in your account.", strong: true },
     { p: 'If your card was declined and you want to keep your membership, open your account page and choose "Pay with another card".' },
     { link: `${f.origin}/account`, label: "Open your account" },
     { p: 'If you do not want to keep it, choose "End now" on the same page. Your membership ends straight away and you no longer owe this payment.' },
-    { p: "If this payment has since gone through and you want to keep your membership, you don’t need to do anything. If you want to cancel, choose “Refund this payment” beside this renewal before the deadline shown in your account." },
     { p: missingButton(ukDay(f.renewedAt)) },
   ], footer("We send this email because we could not take a payment for your membership."));
 }
@@ -464,7 +468,7 @@ export function giftCancelled(f: { reference: string; askedAt: Date; pence: numb
     { p: giftWordingReady() ? `We have accepted your request for a full refund of ${gbpPence(f.pence)} to your original card. This email confirms your request. Once issued, refunds usually take 5 to 10 working days to appear.`
       : `We are refunding the full ${gbpPence(f.pence)} to the card you paid with. Once issued, refunds usually take 5 to 10 working days to arrive.` },
     ...giftContractRecord({ seller: sellerDisclosure, ...giftContract(), origin: appOrigin(),
-      ...(f.paidAt ? giftRecordDates(f.orderedAt ?? f.paidAt, f.paidAt) : {}) }).map(p => ({ p })),
+      ...(f.paidAt ? giftRecordDates(f.orderedAt, f.paidAt) : {}) }).map(p => ({ p })),
   ], footer("Please keep this email as a record of your cancellation."));
 }
 

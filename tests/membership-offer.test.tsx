@@ -47,7 +47,7 @@ describe("B8 free and paid first-phone comparison", () => {
   const steps = "See the steps in order and what each one is for.";
   const guided = "Follow the guided 72-hour set-up and use the 3-day check-in to agree what to adjust.";
   const rights = "Our refund promise is in addition to your statutory rights.";
-  const access = "The library opens when your confirmation email arrives, or as soon as you save the copy on screen.";
+  const access = "The library opens when we record delivery of your confirmation email, or when you confirm that you have saved your copy.";
   const yearly = "Yearly total due today";
   const monthly = "Monthly total due today";
   const yearLength = "The first year lasts 365 days.";
@@ -492,7 +492,10 @@ describe("membership key information (Ben, 11 Dec: charge on the day access star
       ? "between 30 and 8 days before each yearly renewal, and again between 7 and 3 days before it"
       : "between 30 and 8 days before each yearly renewal, and again in the 7 days before it");
     expect(december).toContain("in one step, from your account page");
-    expect(december).toContain("by the end of the 14th day after the day you pay (or of the next working day, if that day is a weekend or a bank holiday anywhere in the UK), and get the whole payment back");
+    expect(december).toContain("by the end of the 14th day after the day you pay (or of the next working day, if that day is a weekend or a bank holiday anywhere in the UK)");
+    // Stopping renewal is not asking for the money back (Astra roll-96 Q15 J01-2).
+    expect(december).toContain("choose “Refund this payment” on your account page or email us");
+    expect(december).toContain("“Cancel renewal” on its own does not refund you.");
     expect(december).toContain("We promise the same after every yearly renewal.");
     // Astra, PR 78: a December contract has no statutory renewal right (DMCC rules start 1 Jan 2027), so none is claimed.
     expect(december).not.toMatch(/legal right to cancel/);

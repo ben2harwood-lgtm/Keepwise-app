@@ -37,7 +37,7 @@ describe("the gift email and file", () => {
   it("speak of the recipient's household, and say where answers are kept and how they are lost", async () => {
     for (const text of [email(), await file(gift)]) {
       for (const part of ["The recipient gets one membership for their household", "a first-phone plan made from their answers", "while their membership lasts",
-        "Clearing that browser’s data can delete them. We cannot recover them.", "The recipient needs an up-to-date web browser"]) expect(text).toContain(part);
+        "disappear when they reload or close the tab unless they choose “Keep my answers on this device”", "The recipient needs an up-to-date web browser"]) expect(text).toContain(part);
       expect(text).not.toMatch(/your household|your answers|your plan|while you are a member/);
     }
     // The same list as the membership's own, so a change to one is noticed in the other.
@@ -47,7 +47,7 @@ describe("the gift email and file", () => {
 
   it("keep the legal period apart from our promise, and say a cancellation sent in time counts", async () => {
     for (const text of [email(), await file(gift)]) for (const part of ["the law can give you longer. Our full refund promise also covers the whole time your gift is locked.",
-      "The confirmation file you download from your gift page shows the cancellation and refund deadlines", "It still counts if we receive it later."]) expect(text).toContain(part);
+      "The confirmation file shows our full refund deadline", "It still counts if we receive it later."]) expect(text).toContain(part);
     expect(email()).not.toContain("Your confirmation shows both deadlines");
   });
 
@@ -58,6 +58,13 @@ describe("the gift email and file", () => {
     expect(email()).not.toContain("just bought");
   });
 
+  it("leave the order date blank when we don't know it, and never pass the payment date off as it", async () => {
+    expect(email({ orderedAt: null })).toContain("Ordered on: ______.");
+    const cancelled = giftCancelled({ reference: intent, askedAt: new Date("2027-01-07T18:00:00Z"), pence: 9900, paidAt: new Date(gift.paid_at) }).text;
+    for (const text of [cancelled, await file(gift)]) expect(text).toContain("Ordered on ______.");
+    expect(cancelled).not.toContain("Ordered on 5 January 2027");
+  });
+
   it("count the law from the delivered email and our promise from the file", async () => {
     const paid = new Date(gift.paid_at); const saved = new Date("2027-01-23T14:00:00Z");
     const both = giftDeadlines(paid, saved, new Date("2027-01-05T11:05:00Z"));
@@ -65,7 +72,7 @@ describe("the gift email and file", () => {
     const text = await file({ ...gift, emailed_at: "2027-01-05T11:05:00Z" });
     // A delivered email can't prove when the law's period began, so the file gives only our own date (Q07 J01-2).
     for (const copy of [text, await file(gift)]) {
-      expect(copy).toContain("You can cancel and get all your money back until the end of 8 February 2027 (UK time). We count that from the day you saved this file");
+      expect(copy).toContain("You can cancel and get all your money back until the end of 8 February 2027 (UK time). Our refund promise gives you at least 14 days after the date shown on this confirmation.");
       expect(copy).toContain("the law can give you longer");
       expect(copy).not.toContain("Your legal cancellation period");
     }
@@ -80,7 +87,7 @@ describe("the gift email and file", () => {
 
   it("give a buyer who cancelled first the whole contract, without inviting them to use it", async () => {
     const text = await file({ ...gift, pending: true, refundable: false }, "2027-01-07T18:00:00Z");
-    for (const part of ["We received your gift cancellation on 7 January 2027. The code cannot be used.", "The contract as it stood when you paid", "one membership for their household", "Complaints:",
+    for (const part of ["You asked us to cancel this gift on 7 January 2027. The code cannot be used.", "The contract as it stood when you paid", "one membership for their household", "Complaints:",
       "Fixture Seller Ltd", "You could cancel until at least the end of 19 January 2027 (UK time).", "To cancel without giving a reason", "I hereby give notice", "It still counts if we receive it later."])
       expect(text).toContain(part);
     expect(text).not.toMatch(/the code is available/);
@@ -95,7 +102,7 @@ describe("the gift email and file", () => {
     // With the purchase's own dates, and no pointer to a file that shows them.
     const dated = giftCancelled({ reference: intent, askedAt: new Date("2027-01-07T18:00:00Z"), pence: 9900, orderedAt: new Date("2027-01-04T23:30:00Z"), paidAt: new Date("2027-01-05T00:05:00Z") }).text;
     for (const part of ["You could cancel until at least the end of 19 January 2027 (UK time).", "Ordered on 4 January 2027."]) expect(dated).toContain(part);
-    expect(dated).not.toMatch(/confirmation file you download|confirmation shows both deadlines/);
+    expect(dated).not.toMatch(/confirmation file shows our|confirmation shows both deadlines/);
   });
 
   it("keep the earlier words until all of the new ones are approved", async () => {
@@ -121,7 +128,8 @@ describe("the pages a gift buyer uses", () => {
   it("say unknown, never no, when the list of gifts can't be read", async () => {
     const db = (data: unknown, error: unknown = null) => ({ rpc: async () => ({ data, error }) }) as never;
     expect(await unusedGift(db([gift]), "adult", "test")).toBe("yes");
-    expect(await unusedGift(db([{ ...gift, redeemed: true }]), "adult", "test")).toBe("no");
+    expect(await unusedGift(db([gift, { ...gift, issued: true }]), "adult", "test")).toBe("issued");
+    expect(await unusedGift(db([{ ...gift, issued: true, redeemed: true }]), "adult", "test")).toBe("no");
     expect(await unusedGift(db(null, {}), "adult", "test")).toBe("unknown");
   });
 

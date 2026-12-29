@@ -3,6 +3,7 @@ import { stubSender } from "./helpers/sender-env";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import GiftPage from "../app/gift/page";
+import { adultTag } from "../lib/household/adult-tag";
 import { POST } from "../app/api/billing/gift/route";
 import { GIFT_CANCEL_LAW, GIFT_CANCEL_SENT, GIFT_TERMS, giftDeadlines, giftRefunds } from "../lib/billing/gift";
 import { giftContract } from "../lib/legal";
@@ -30,7 +31,7 @@ vi.mock("../components/SiteFooter", () => ({ SiteFooter: () => null }));
 const intent = "12345678-1234-4234-8234-123456789abc";
 const origin = "https://keepwise.test";
 const post = (body: string, from = origin) => POST(new Request(origin + "/api/billing/gift", {
-  method: "POST", body, headers: { origin: from, "content-type": "application/x-www-form-urlencoded" },
+  method: "POST", body: body.replace(/^action=(buy|redeem)&/, `action=$1&owner=${adultTag("adult")}&`), headers: { origin: from, "content-type": "application/x-www-form-urlencoded" },
 }));
 const page = () => GiftPage({ searchParams: Promise.resolve({}) });
 beforeEach(() => {
@@ -169,7 +170,7 @@ describe("gift page and server actions", () => {
       expect(copy).not.toContain("6 February 2027");
       expect(copy).not.toContain("What the recipient gets:");
       const blocks = [giftContract().service, GIFT_TERMS, giftRefunds(), "Confirmation saved on 23 January 2027. All dates are UK dates.",
-        "You can cancel and get all your money back until the end of 8 February 2027 (UK time). We count that from the day you saved this file, so it gives you at least the normal 14 days.",
+        "You can cancel and get all your money back until the end of 8 February 2027 (UK time). Our refund promise gives you at least 14 days after the date shown on this confirmation.",
         GIFT_CANCEL_LAW, GIFT_CANCEL_SENT, "The code stays locked until you tell us on your gift page that this file has arrived.", "Unless cancelled or refunded, the code is available from the start of 9 February 2027 at "];
       let at = -1;
       for (const block of blocks) {
@@ -203,8 +204,9 @@ describe("gift page and server actions", () => {
       amount_pence: 9900, refund_until: null, refundable: true }], error: null })
       .mockImplementationOnce(async (_, args) => ({ data: { copy: args.receipt }, error: null }));
     const copy = await (await post("action=confirm&intent=" + intent)).text();
-    expect(copy).toContain("available when you save this confirmation on 1 March 2028");
-    expect(copy).not.toContain("available from the start of");
+    // Our 14 days after the file hold however old the purchase is (roll-80 Q05 J01-2).
+    expect(copy).toContain("available from the start of 16 March 2028");
+    expect(fixture.rpc).toHaveBeenLastCalledWith("kws_gift_confirmation_downloaded", expect.objectContaining({ release_at: "2028-03-16T00:00:00.000Z" }));
   });
 
   it("gives a dated cancellation record even when the buyer cancelled before saving a copy", async () => {
@@ -213,7 +215,7 @@ describe("gift page and server actions", () => {
       data: { copy: null, cancelled_at: "2027-01-07T18:00Z", refunded: false }, error: null,
     });
     const copy = await (await post("action=confirm&intent=" + intent)).text();
-    expect(copy).toContain("We received your gift cancellation on 7 January 2027");
+    expect(copy).toContain("You asked us to cancel this gift on 7 January 2027");
     expect(copy).not.toContain("has been refunded");
     expect(copy).not.toContain("available from");
     expect(fetch).not.toHaveBeenCalled();
@@ -261,6 +263,16 @@ describe("gift page and server actions", () => {
     fixture.rpc.mockResolvedValueOnce({ error: {} });
     expect((await redeem()).headers.get("location")).toBe("/gift?result=invalid");
     expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it("never sells to, or uses a code on, the adult who signed in after the page was opened (Astra roll-96 Q01 J01-2)", async () => {
+    const raw = (body: string) => POST(new Request(origin + "/api/billing/gift", { method: "POST", body, headers: { origin, "content-type": "application/x-www-form-urlencoded" } }));
+    const wording = startNowWording().version; const code = "ab".repeat(16);
+    for (const owner of ["", adultTag("another")]) for (const action of ["buy", `redeem&code=${code}`]) {
+      expect((await raw(`action=${action}&start_now=${wording}&owner=${owner}`)).headers.get("location")).toBe("/gift?result=held");
+    }
+    expect((await raw(`action=redeem&code=${code}&start_now=${wording}`)).status).toBe(400);
+    expect(fixture.rpc).not.toHaveBeenCalled(); expect(fetch).not.toHaveBeenCalled();
   });
 
   it("reserves the refund first and retries a provider fault with the same full amount and key", async () => {

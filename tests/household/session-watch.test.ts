@@ -118,8 +118,41 @@ it("stays open while there is no answer, and asks again each hour and when looke
   await settle();
   expect(check).toHaveBeenCalledTimes(3);
   expect(reload).not.toHaveBeenCalled();
+  expect(covered).toEqual([]);
   await vi.advanceTimersByTimeAsync(7 * DAY);
-  expect(reload).toHaveBeenCalled(); // Never past the window.
+  // Never past the window: hidden, but kept, as nobody has said that the adult has lost it (roll-80 Q07 J01-4).
+  expect(covered).toEqual([true]); expect(reload).not.toHaveBeenCalled();
+});
+
+it.each([["online", null], ["online", "a"], ["return", null], ["return", "a"]] as const)(
+  "keeps what is typed when an offline plan's time runs out, until the server answers on %s with %s (roll-80 Q07 J01-4)", async (how, who) => {
+    let up = false;
+    const offer = vi.fn();
+    stop = watchSession({ owner: "a", backup: "", expires: Date.now() + HOUR }, async () => { if (!up) throw new TypeError("Load failed"); return who && answer(who); },
+      reload as () => void, { cover: (hidden) => covered.push(hidden), offer });
+    // A sleep, in which timers stood still.
+    vi.setSystemTime(Date.now() + 2 * HOUR);
+    page.dispatchEvent(new Event("visibilitychange"));
+    await settle();
+    expect(covered).toEqual([true]); expect(offer).toHaveBeenLastCalledWith(expect.any(Function), true); expect(reload).not.toHaveBeenCalled();
+    up = true;
+    if (how === "online") window.dispatchEvent(new Event("online")); else page.dispatchEvent(new Event("visibilitychange"));
+    await settle();
+    expect(covered).toEqual(who ? [true, false] : [true]); expect(reload).toHaveBeenCalledTimes(who ? 0 : 1);
+  });
+it("doesn't ask without pause when a sign-in that is ending goes offline before its warning (roll-80 Q07 J01-5)", async () => {
+  phone.onLine = false;
+  allowed.mockResolvedValue({ ...answer(), backup: "", expires: Date.now() + 5 * HOUR });
+  const check = vi.fn(offline);
+  const ending = vi.fn();
+  // The clock jumps past the warning and the end, as in a sleep.
+  stop = watchSession({ owner: "a", backup: "key", expires: Date.now() + HOUR, ends: true }, check, reload as () => void, { cover: (hidden) => covered.push(hidden), ending });
+  vi.setSystemTime(Date.now() + 5 * HOUR - ENDING_MS + 1000 - RENEW_MS);
+  page.dispatchEvent(new Event("visibilitychange"));
+  await settle();
+  const asked = check.mock.calls.length;
+  await vi.advanceTimersByTimeAsync(RENEW_MS);
+  expect(check.mock.calls.length - asked).toBeLessThanOrEqual(1);
 });
 
 it("closes on waking after its time ran out, when timers stood still", async () => {
@@ -340,8 +373,10 @@ it("keeps the app's page, and what is typed in it, at the end of the hour once t
   watch(vi.fn(offline), "key", HOUR);
   await vi.advanceTimersByTimeAsync(HOUR + 1000);
   expect(reload).not.toHaveBeenCalled(); expect(covered.at(-1)).toBe(false);
+  // That leave has its own end too. Then the page is hidden, and still kept (roll-80 Q07 J01-4).
+  allowed.mockResolvedValue(null);
   await vi.advanceTimersByTimeAsync(5 * HOUR);
-  expect(reload).toHaveBeenCalled();
+  expect(covered.at(-1)).toBe(true); expect(reload).not.toHaveBeenCalled();
 });
 it("offers a way on, and keeps the page hidden, when the browser stops reading what is saved (Q12 J01-9)", async () => {
   extend.mockImplementation(() => { throw new Error("SecurityError"); });

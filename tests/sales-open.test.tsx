@@ -6,7 +6,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { configureTestSales } from "./setup/legal-sales";
 
-const request = vi.hoisted(() => ({ host: "keepwise.uk" as string | null, agent: "Safari", session: vi.fn(), purchase: vi.fn(), own: vi.fn() }));
+const request = vi.hoisted(() => ({ host: "keepwise.uk" as string | null, agent: "Safari", session: vi.fn(), purchase: vi.fn(), own: vi.fn(), standing: "none" }));
 vi.mock("next/headers", () => ({
   headers: async () => new Headers({ ...(request.host ? { host: request.host } : {}), "user-agent": request.agent }), cookies: async () => ({ get: () => undefined, getAll: () => [] }),
 }));
@@ -16,7 +16,7 @@ vi.mock("../lib/billing/account", () => ({ accountPurchases: async () => [] }));
 vi.mock("../lib/billing/founding", async original => ({ ...await original<typeof import("../lib/billing/founding")>(), foundingEnds: async () => null }));
 vi.mock("../lib/billing/standing", async original => ({
   ...await original<typeof import("../lib/billing/standing")>(), readOwnMembership: request.own,
-  lockedMembership: async () => ({ standing: "none" }),
+  lockedMembership: async () => ({ standing: "none" }), purchaseDetails: async () => ({ standing: request.standing }),
 }));
 vi.mock("../lib/notices/waiting", () => ({ confirmationWaitingFor: async () => null, latestPurchaseCopyFor: request.purchase }));
 
@@ -43,7 +43,7 @@ beforeEach(() => {
   request.host = "keepwise.uk"; request.agent = "Safari";
   request.session.mockReset().mockResolvedValue({ status: "authenticated", user, expiresAt: Date.now() / 1000 + 600 });
   request.purchase.mockReset().mockResolvedValue(null);
-  request.own.mockReset();
+  request.own.mockReset(); request.standing = "none";
 });
 afterEach(() => vi.unstubAllEnvs());
 
@@ -136,6 +136,16 @@ describe.each([["closed", "", false], ["open", "off", true]])("with sales built 
   });
 });
 
+it.each(["pending", "unavailable"])("a gift household whose own purchase is %s is not offered a second one (Astra roll-80 Q03 J01-1)", async standing => {
+  vi.stubEnv("KEEPWISE_HOLDING", "off"); request.host = "keepwise.test"; vi.stubEnv("APP_URL", "https://keepwise.test");
+  request.own.mockResolvedValue({ sub: null, state: { kind: "unpaid" } });
+  const gift = async () => renderToStaticMarkup(await renewalNotice({ ...user, viaGift: true, accessEndsAt: new Date(Date.now() + 86_400_000).toISOString() }));
+  expect(await gift()).toMatch(BUY);
+  request.standing = standing;
+  expect(await gift()).toContain("Your gift covers library access");
+  expect(await gift()).not.toMatch(BUY);
+});
+
 it("the store apps are never sent an offer, or a word about buying, while buying is open on the website (Astra roll-46 Q04)", async () => {
   vi.stubEnv("KEEPWISE_HOLDING", "off"); request.host = "keepwise.test"; vi.stubEnv("APP_URL", "https://keepwise.test");
   request.own.mockResolvedValue({ sub: null, state: { kind: "unpaid" } });
@@ -199,7 +209,10 @@ describe("no page can decide on sales without the holding check", () => {
       !/^app\/(pricing|checkout|gift)\//.test(path) && link.test(code));
     for (const path of NOT_SERVED) expect(isLaunchPath(path.replace(/^app|\/page\.tsx$/g, ""))).toBe(false);
     expect(source.filter(({ code }) => new RegExp(`from "[^"]*${UNUSED.replace(/^.*\/|\.tsx$/g, "")}"`).test(code))).toEqual([]);
-    for (const { path, code } of linking) if (![...NOT_SERVED, UNUSED].includes(path)) expect(code, path).toMatch(/\bsalesOpen\(|\bsalesShown\(|\bsales: boolean\b/);
+    // Only for an adult who already holds a gift. That page keeps its refund open when sales are closed, and sells nothing then.
+    const held = "app/account/delete/page.tsx";
+    expect(source.find(({ path }) => path === held)!.code.replace(/href="\/gift"/g, "")).not.toMatch(link);
+    for (const { path, code } of linking) if (![...NOT_SERVED, UNUSED, held].includes(path)) expect(code, path).toMatch(/\bsalesOpen\(|\bsalesShown\(|\bsales: boolean\b/);
   });
   it("asks on every request, never when the site is built", () => {
     const pages = source.filter(({ path, code }) => path.startsWith("app/") && /\b(salesOpen|noticeDetails|renewalNotice|LibraryLocked)\b/.test(code));

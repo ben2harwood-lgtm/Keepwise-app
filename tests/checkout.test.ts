@@ -726,8 +726,7 @@ describe("KW-A9 rehearsal repairs at the checkout route", () => {
     await expect(prepareCheckout("system", f.db as never, other)).rejects.toThrow("checkout_wording");
   });
   it("Astra round 3: 31 December checkouts close at UK midnight, and the last 45 minutes refuse", () => {
-    // The ticks in force: those of 28 December once CLM-400-218 is approved, the earlier pair until then.
-    const [december, january] = claimSignedOff("CLM-400-218") ? ["2026-12-28.1", "2027-01-01.9"] : [START_NOW_DECEMBER.version, START_NOW_JANUARY.version];
+    const [december, january] = ["2026-12-28.1", "2027-01-01.9"];
     expect(START_NOW_VERSIONS[december]).toBeTruthy(); expect(START_NOW_VERSIONS[january]).toBeTruthy();
     expect(startNowWording(new Date("2026-12-31T23:59:59Z")).version).toBe(december);
     expect(startNowWording(new Date("2027-01-01T00:00:00Z")).version).toBe(january);
@@ -762,7 +761,7 @@ describe("KW-A9 rehearsal repairs at the checkout route", () => {
   });
   it("Astra round 4: Stripe's page states the renewal rule, never a date that can go stale after midnight", () => {
     // The reminder window as approved (CLM-400-215 and 216): "between 7 and 3 days" once signed, "in the 7 days" before.
-    expect(renewalSummary()).toBe(`Your membership starts on the day you pay. It opens when your confirmation email arrives, or as soon as you save the copy on screen. It renews automatically at £99 a year, 365 days after the day you pay (UK time), unless you cancel. We email you between 30 and 8 days before each renewal, and again ${REMINDERS_APPROVED ? "between 7 and 3 days" : "in the 7 days"} before it. Cancel any time from your account page; cancel within 14 days of paying for a full refund.`);
+    expect(renewalSummary()).toBe(`Your membership starts on the day you pay. It opens when we record delivery of your confirmation email, or when you confirm that you have saved your copy. It renews automatically at £99 a year, 365 days after the day you pay (UK time), unless you cancel. We email you between 30 and 8 days before each renewal, and again ${REMINDERS_APPROVED ? "between 7 and 3 days" : "in the 7 days"} before it. On your account page, “Cancel renewal” stops future payments at any time. For a full refund, choose “Refund this payment” there within 14 days of paying.`);
   });
   function delayed(paymentStatus: string, extra: Record<string, unknown> = {}) {
     nativeEnv(); const f = nativeFixture();

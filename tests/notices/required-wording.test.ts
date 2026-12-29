@@ -21,7 +21,7 @@ function everyEmail(): Rendered[] {
     for (const plan of ["family-year", "family-month", "plus-year"] as const) for (const made of [day("2026-12-20"), day("2027-01-05")]) {
       const pence = expectedPence(plan);
       for (const stage of ["early", "late", "monthly"] as const) for (const previousRenewal of [null, { pence }, { pence: 5000 }, { pence: 90000 }])
-        all.push(renewalReminder({ origin, plan, renewsAt: day("2028-01-05"), pence, stage, contractMade: made, previousRenewal }));
+        all.push(renewalReminder({ origin, plan, renewsAt: day("2028-01-05"), pence, stage, contractMade: made, previousRenewal, anchor: made }));
       for (const infoDutyMet of [null, false]) for (const late of ["2028-01-05", "2028-01-09", "2028-03-09", "2029-03-09"]) for (const paidAt of [null, day("2028-01-05")])
         all.push(coolingOffNotice({ origin, plan, renewedAt: day("2028-01-05"), paidAt, pence, periodEnd: day("2029-01-04"), contractMade: made, deliveredAt: day(late), infoDutyMet }));
       const bought = (over: object, late = 0) => all.push(purchaseConfirmation({ origin, plan, paidAt: made, pence, renewsAt: day("2028-01-05"), renewalPence: pence,

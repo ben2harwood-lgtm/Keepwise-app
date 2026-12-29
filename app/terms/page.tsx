@@ -1,4 +1,6 @@
 import { appleStore } from "../../lib/billing/apple/store";
+import { applePaywallGatedCopy } from "../../lib/apple-iap/copy";
+import { APPLE_UK_TERMS_URL } from "../../lib/apple-iap/paths";
 import { addition } from "../../lib/privacy-app-words";
 import { claimSignedOff } from "../../lib/trust/claims";
 import { searchMetadata } from "@/lib/search";
@@ -36,7 +38,7 @@ export default async function TermsPage() {
             {!noticesReady(membership ? "payments" : accounts ? "accounts" : "site", email, !!icoRegistration(legal.icoNumber, legal.name), running)
               && <p role="status">Draft. These terms are not yet in force.</p>}
             <h1 className="page-title">Terms, in plain English</h1>
-            {membership && appleStore() !== null && addition("termsApple").map(words => <p key={words}>{words}</p>)}
+            {membership && appleStore() !== null && <AppleTerms />}
             {membership && <dl className="card" aria-label="Membership at a glance">
               <dt><strong>Who can buy</strong></dt>
               <dd>{supplyLimits}</dd>
@@ -62,6 +64,17 @@ export default async function TermsPage() {
       <SiteFooter companySurface="/terms" />
     </>
   );
+}
+
+/** Everything somebody who pays Apple needs, in one place and first on the page. The iPhone app's purchase screen links here. */
+function AppleTerms() {
+  const words = addition("termsApple");
+  if (!words.length) return null;
+  const { renewal, reminders, priceChanges, prePurchase } = applePaywallGatedCopy();
+  return <section id="apple">
+    {[...words, renewal, reminders, priceChanges, prePurchase].map(line => line && <p key={line}>{line}</p>)}
+    <p><a href={APPLE_UK_TERMS_URL}>Apple’s terms</a></p>
+  </section>;
 }
 
 function FreeTerms({ accounts, membershipProposed, email }: { accounts: boolean; membershipProposed: boolean; email: string | null }) {
@@ -148,7 +161,7 @@ function MembershipTerms({ identity, email }: { identity: string; email: string 
       <section>
         <h2>5. How long it lasts and renewal.</h2>
         {SUBSCRIPTION_BILLING_READY && <p><strong>Gift membership.</strong> {GIFT_TERMS}</p>}
-        <p>{SUBSCRIPTION_BILLING_READY && <strong>Family and Family Plus. </strong>}{membershipStart} Your membership then renews automatically for another year or month on your chosen plan, and the renewal price becomes due on the renewal date, and we charge your card on or after it, unless you cancel before then.</p>
+        <p>{SUBSCRIPTION_BILLING_READY && <strong>Family and Family Plus. </strong>}{membershipStart} Your membership then renews automatically for another year or month on your chosen plan unless you cancel before the renewal date. The renewal price becomes due on that date. We charge your card on or after that date.</p>
         <p>For example, if you pay yearly on 18 December 2026, your first renewal is on {firstRenewalDate(new Date("2026-12-18T12:00:00Z"))}. If you pay on 8 January 2027, it is on {firstRenewalDate(new Date("2027-01-08T12:00:00Z"))}.</p>
         <p>{yearlyReminders()} On the monthly plan, {monthlyReminders().replace("We", "we")} You can cancel at any time from your account page in one step. Your membership then runs to the end of the period you have paid for and is not renewed.</p>
       </section>
@@ -161,7 +174,7 @@ function MembershipTerms({ identity, email }: { identity: string; email: string 
       <section>
         <h2>7. Your account.</h2>
         <p>{sharingOn() ? "While sharing is on, approved adults in your household can use the library with their own sign-ins while the membership lasts." : "While household sharing is off or paused, only the adult who holds the membership can use it to sign in to the library. For a gift, that’s the adult who redeems the code. Other adults need their own access."}</p>
-        <p>You sign in with a code we email to you, so keep access to that email address. The membership is for your household&apos;s use. Each adult keeps their own sign-in private, and children use the material with an adult. We email you to sign you in, to confirm your purchase, before renewals as described in section 5 (with the date, the price and how to cancel), when your membership renews (about your 14 days to change your mind) and, rarely, to tell you about an important change to your account, these terms or our privacy notice. These emails are part of your membership, so they can&apos;t be turned off while it renews. Any other email, such as a check-in reminder, comes only if you ask for it. We send no marketing emails.</p>
+        <p>You sign in with a code we email to you, so keep access to that email address. The membership is for your household&apos;s use. Each adult keeps their own sign-in private, and children use the material with an adult. We email you to sign you in, confirm purchases, remind you before renewals as described in section 5 (with the date, the price and how to cancel), explain your 14 days to change your mind when your membership renews, confirm cancellations and refunds, tell you about failed payments and, rarely, tell you about an important change to your account, these terms or our privacy notice. These emails are part of your membership, so they can&apos;t be turned off while it renews. Any other email, such as a check-in reminder, comes only if you ask for it. We send no marketing emails.</p>
       </section>
       <section>
         <h2>8. Your answers and progress.</h2>

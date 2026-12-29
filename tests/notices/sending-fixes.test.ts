@@ -14,10 +14,10 @@ const reminder = (i: number, over = {}) => ({ user_id: USER, email: `p${i}@examp
 type Answer = { data: unknown; error: { message: string } | null };
 function world(lists: Record<string, unknown[]>, answer: (name: string, args: Record<string, unknown>) => Answer | void = () => {}) {
   const calls: { name: string; args: Record<string, unknown> }[] = []; const sent: EmailMessage[] = []; let ids = 0;
-  const db = { from: () => ({ select: () => ({ eq: () => ({ count: 0, error: null }) }) }), rpc: async (name: string, args: Record<string, unknown>) => {
+  const db = { from: () => ({ select: () => ({ eq: () => ({ not: () => ({ count: 0, error: null }) }) }) }), rpc: async (name: string, args: Record<string, unknown>) => {
     calls.push({ name, args });
     return answer(name, args) ?? (name === "kwn_claim" ? { data: [{ id: `c${++ids}`, claim: "try-3", basis_at: args.at, words: args.new_words, capped: false }], error: null }
-      : name === "kwn_finish" ? { data: true, error: null } : { data: lists[name === "kwn_due_optin" ? String(args.what) : name] ?? [], error: null });
+      : ["kwn_finish", "kwn_note_outcome"].includes(name) ? { data: true, error: null } : { data: lists[name === "kwn_due_optin" ? String(args.what) : name] ?? [], error: null });
   } };
   const sender: EmailSender = { name: "outbox", async send(m) { sent.push(m); return { id: `em_${sent.length}` }; } };
   return { db: db as never, calls, sent, sender, finishes: () => calls.filter((c) => c.name === "kwn_finish").map((c) => c.args) };
@@ -77,7 +77,7 @@ describe("the day's limit", () => {
   });
   it("lets one that holds a place be tried again when the day is already full", async () => {
     const w = world({ kwn_due_renewals: [reminder(1), reminder(2)], kwn_retry_keys: [{ kind: "renewal_late", key: "sub2:x" }] });
-    const db = { from: () => ({ select: () => ({ eq: () => ({ count: 90, error: null }) }) }), rpc: (w.db as unknown as { rpc: unknown }).rpc } as never;
+    const db = { from: () => ({ select: () => ({ eq: () => ({ not: () => ({ count: 90, error: null }) }) }) }), rpc: (w.db as unknown as { rpc: unknown }).rpc } as never;
     const report = await runNotices(db, { ...w.sender, name: "resend" }, options);
     expect(w.sent.map((m) => m.to)).toEqual(["p2@example.test"]);
     expect(w.calls.filter((c) => c.name === "kwn_claim").map((c) => c.args.send_key)).toEqual(["sub2:x"]);
@@ -125,8 +125,8 @@ describe("the record of a Family Plus refund", () => {
     await runNotices(w.db, w.sender, options);
     expect(w.sent).toHaveLength(0); expect(w.calls.some((c) => c.name === "kwn_note_outcome")).toBe(false);
   });
-  it("is not sent while that can't be written down", async () => {
-    const w = world({ kwn_due_acks: [ack] }, (name) => name === "kwn_note_outcome" ? { data: null, error: { message: "down" } } : undefined);
+  it.each([{ data: null, error: { message: "down" } }, { data: false, error: null }, { data: null, error: null }])("is not sent while that can't be written down (%o)", async (answer) => {
+    const w = world({ kwn_due_acks: [ack] }, (name) => name === "kwn_note_outcome" ? answer : undefined);
     await runNotices(w.db, w.sender, options);
     expect(w.sent).toHaveLength(0);
   });
@@ -146,6 +146,12 @@ describe("a retry whose facts have changed", () => {
       : name === "kwn_reword" ? { data: "moved", error: null } : undefined);
     return { one, w, report: await runNotices(w.db, w.sender, options) };
   }
+  it("never counts an email found wrong as its own correction (Astra roll-80 Q01 J01-5)", async () => {
+    const found = { ...paid, contract_made: "2027-01-05T09:00:00Z", dispatched_at: "2027-12-21T10:00:00Z", info_duty_met: false };
+    const words = async (row: object) => { const w = world({ kwn_due_cooling_off: [row] }); await runNotices(w.db, w.sender, options); return w.sent[0].text; };
+    expect(await words({ ...found, info_corrected_at: null })).toContain("It now ends at the end of 2 January 2029 (UK time).");
+    expect(await words({ ...found, info_corrected_at: "2028-01-05T10:00:00Z" })).not.toContain("2 January 2029");
+  });
   it("repeats the same email under the same key while nothing changed", async () => {
     const { one, w } = await retried({ ...paid, paid_at: null, amount_pence: null });
     expect(w.sent).toEqual([{ ...one.sent[0], idempotencyKey: `c1:${Date.parse(earlier)}` }]);

@@ -353,6 +353,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
   it("offers a first purchase instead of renewal near the end of gift-only cover", async () => {
     signIn({ ...member, hasPaidPurchase: false, viaGift: true, accessStartsAt: "2027-04-30T00:00:00Z", accessEndsAt: "2027-06-06T12:00:00Z" });
     vi.mocked(accountPurchases).mockResolvedValue([]);
+    database.now = { from: () => ({ select: () => ({ eq: () => ({ eq: async () => ({ data: [], error: null }) }) }) }) };
     for (const html of [await account(), ...await memberPages()]) {
       expect(html).toContain("Your gift covers library access until 6 June 2027.");
       expect(html).toContain('href="/checkout/system"');
@@ -441,8 +442,8 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     expect(hasLibraryAccess(adult)).toBe(false);
     for (const page of [await account(), await receiptForPurchase(), ...await lockedPages(adult)]) {
       expect(page).toContain('data-membership-state="expired"');
-      expect(page).toContain("Your last paid period ended on 2 June 2027. Your renewal payment is being taken.");
-      expect(page).not.toMatch(/Your membership has ended|stays open while we wait/);
+      expect(page).toContain("Your last paid period ended on 2 June 2027. We’re waiting for confirmation of your renewal payment.");
+      expect(page).not.toMatch(/Your membership has ended|stays open until/);
       expect(page).toContain(cancelAtPeriodEnd ? "You have stopped future renewals." : "stops future renewals at the end");
       expect(page).toContain("already due or in progress");
       expect(page).not.toMatch(/Nothing more is charged|nothing more to pay|It renews on|when it renews|2 June 2028/);
@@ -458,7 +459,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     const at = (time: string, who = adult, own = live) => membershipState(who, own, { now: Date.parse(time), own: true });
     const stopped = { ...live, cancelAtPeriodEnd: true };
     for (const own of [live, stopped]) {
-      expect(at("2027-06-05T11:59:59Z", adult, own).message).toContain("Your membership stays open while we wait for it.");
+      expect(at("2027-06-05T11:59:59Z", adult, own).message).toContain("Your membership stays open until 5 June 2027 while we wait.");
       const late = at("2027-06-05T12:00:00Z", adult, own);
       expect(late.message).toContain("so this membership is paused. It opens again when the payment goes through.");
       expect(late).toMatchObject({ kind: "expired", control: { value: own === live ? "cancel" : "resume" } });
@@ -740,7 +741,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
       paidAt: purchase.paid_at!, cancelInfoAt: purchase.paid_at, periodEnd: end }] }));
     for (const page of [await account(), await receiptForPurchase(), ...await lockedPages(adult)]) {
       expect(page).toContain('data-membership-state="expired"');
-      expect(page).toContain("Your last paid period ended on 31 May 2027. Your renewal payment is being taken.");
+      expect(page).toContain("Your last paid period ended on 31 May 2027. We’re waiting for confirmation of your renewal payment.");
       expect(page).toContain("Refund deadline: the end of 17 May 2027 (UK time).");
       expect(page).not.toMatch(/Refund this payment|data-buy-box|href="\/checkout\//);
     }
@@ -844,7 +845,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
       expect(html).not.toMatch(/when it renews|It renews on/);
     }
     for (const html of [renderToStaticMarkup(await planNotice(adult)), (await memberPages())[1]]) {
-      expect(html).toContain(kind === "past_due" ? "Your renewal payment failed." : kind === "expired" ? "Your renewal payment is being taken." : "Your membership has ended.");
+      expect(html).toContain(kind === "past_due" ? "Your renewal payment failed." : kind === "expired" ? "We’re waiting for confirmation of your renewal payment." : "Your membership has ended.");
       expect(html).not.toMatch(/stay-current|data-buy-box/);
     }
   });
