@@ -22,6 +22,7 @@ const LINKS: Record<string, string> = {
   "Forced Marriage Unit": "https://www.gov.uk/stop-forced-marriage",
   "Worried about another adult's money? Get help here": "#another-adult",
   "Follow step 1 first": "/first-hour#stop",
+  "safe calling advice in step 2": "/first-hour#bank",
   "See reporting numbers": "/first-hour#report",
   "What to do in the first hour after a scam": "/first-hour",
   "Cyberbullying: what to do first": "/guides/cyberbullying",

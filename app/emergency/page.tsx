@@ -7,7 +7,6 @@ import { BULLYING_HELP, PICTURE_HELP, pictureHelpHeld } from "../../lib/safety/p
 import { WatchedDevice } from "../../components/safety/WatchedDevice";
 import { HOME_ABUSE_HELP, homeAbuseHelpHeld } from "../../lib/safety/home-abuse-help";
 import { EMERGENCY_ORDER } from "../../lib/safety/emergency-order";
-import { EMERGENCY_LINES as NEW, HURT_CHILD_HELP, helpPageLinesHeld } from "../../lib/safety/help-page-lines";
 import { urgentLine } from "../../lib/safety/line-fixes";
 import { MISSING_CHILD_HELP, missingChildHelpHeld } from "../../lib/safety/missing-child-help";
 import { WhatNext } from "../../components/free-tools/WhatNext";
@@ -25,7 +24,7 @@ export const metadata: Metadata = {
 };
 
 /** Changed 21 December 2026. Each line is registered word for word in content/claims/register.json. */
-const NOW = {
+const COPY = {
   NEVER_SEEN: "You can report the threat even if you have never seen the image or video.",
   NUDIFY: 'Including fake or AI-generated "nudify" images or videos.',
   IMG_WARNING: "Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image or video of an under-18.",
@@ -55,9 +54,6 @@ const NOW = {
   HACKED: "Hacked account? Use the service's own account recovery, from a device you trust. Report Harmful Content does not review hacked accounts.",
 } as const;
 
-/** The corrections from 26 December are off until Ben signs them. Then delete each old line above that a new one replaces. */
-const fixed = !helpPageLinesHeld();
-const COPY = fixed ? { ...NOW, SUPPORT: NEW.SUPPORT, STOP: NEW.STOP, PROOF: NEW.PROOF, IMG_WARNING: NEW.IMG_WARNING, TELL_ADULT: NEW.TELL_ADULT, SCAM_SCREEN: NEW.SCAM_SCREEN, ADULT_HELPLINE: NEW.ADULT_HELPLINE } : NOW;
 
 /**
  * /emergency — the emergency signpost (spec §2 + §7.7). HARD GUARDRAILS:
@@ -95,7 +91,6 @@ function Situations() {
       <h2 id="situations-title" className={styles.jumpTitle}>{blackmailLink ? EMERGENCY_ORDER.blackmailLink.title : "Something else? Find your situation"}</h2>
       <ul>
         {!missingChildHelpHeld() && <li><a href="#missing">{MISSING_CHILD_HELP.TITLE}</a></li>}
-        {fixed && <li><a href="#hurt">{HURT_CHILD_HELP.TITLE}</a></li>}
         {blackmailLink && <li><a href="#child-threatened">{EMERGENCY_ORDER.blackmailLink.label}</a></li>}
         {!pictureHelpHeld() && <li><a href="#bullying">{BULLYING_HELP.TITLE}</a></li>}
         {SITUATIONS.map((s) => (
@@ -158,7 +153,7 @@ export default function EmergencyPage() {
         </div>
       </div>
 
-      <main className={fixed ? `${styles.sheet} ${styles.fourSheets}` : styles.sheet}>
+      <main className={styles.sheet}>
         <section className="page-hero">
           <div className="container">
             <p className="eyebrow" style={{ color: "var(--emergency)" }}>
@@ -168,13 +163,12 @@ export default function EmergencyPage() {
               If something is happening right now, use the right route first.
             </h1>
             <p className="page-lede">
-              {fixed && `${NEW.FIND} `}This page tells you who to contact. {brand.name} doesn&apos;t
+              This page tells you who to contact. {brand.name} doesn&apos;t
               handle emergencies or give bespoke incident advice — it points you
               to the services set up to help. We don&apos;t monitor, investigate,
               or intervene.
             </p>
-            {!missingChildHelpHeld() && <p><strong>{fixed ? <Tappable line={NEW.MISSING} /> : <a href="#missing">{MISSING_CHILD_HELP.TITLE}</a>}</strong></p>}
-            {fixed && <p><Tappable line={NEW.NI_101} /></p>}
+            {!missingChildHelpHeld() && <p><strong><a href="#missing">{MISSING_CHILD_HELP.TITLE}</a></strong></p>}
             <WatchedDevice />
           </div>
         </section>
@@ -188,7 +182,7 @@ export default function EmergencyPage() {
             <article id="sextortion" className="emergency-card">
               <h3>Sextortion or blackmail in progress</h3>
               <p>
-                {fixed ? NEW.WHO : "Someone threatening to share a nude or intimate image or video unless you pay or do what they want."}
+                Someone threatening to share a nude or intimate image or video unless you pay or do what they want.
               </p>
               <p>
                 <strong>
@@ -200,7 +194,6 @@ export default function EmergencyPage() {
               <WatchedDevice />
               <p><Tappable line={COPY.SUPPORT} /> {COPY.NOT_FAULT}</p>
               <p><strong>{COPY.STOP}</strong> Paying tends to invite more demands.</p>
-              {fixed && <p><Tappable line={NEW.PAID} /></p>}
               <p>{COPY.PROOF}</p>
               <p>
                 If there is no immediate danger, report the blackmail to police on{" "}
@@ -219,7 +212,7 @@ export default function EmergencyPage() {
               <p>
                 <a href="https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/">Report Remove</a>{" "}
                 {COPY.REPORT_REMOVE}{" "}
-                <a href="https://takeitdown.ncmec.org/">Take It Down</a> {COPY.TAKE_IT_DOWN}{fixed && ` ${NEW.OWN_COPY}`}
+                <a href="https://takeitdown.ncmec.org/">Take It Down</a> {COPY.TAKE_IT_DOWN}
               </p>
               <h4>{COPY.ADULT}</h4>
               <p><Tappable line={COPY.ADULT_HELPLINE} /></p>
@@ -240,15 +233,6 @@ export default function EmergencyPage() {
               </article>
             )}
 
-            {fixed && (
-              <article id="hurt" className="emergency-card">
-                <h3>{HURT_CHILD_HELP.TITLE}</h3>
-                <p><strong><Tappable line={HURT_CHILD_HELP.EMERGENCY} /></strong></p>
-                <p><Tappable line={NEW.ARE_YOU_THE_CHILD} /></p>
-                <p><Tappable line={HURT_CHILD_HELP.OTHERWISE} /></p>
-                <p>{HURT_CHILD_HELP.CHILD}</p>
-              </article>
-            )}
 
             <article id="image-shared" className="emergency-card">
               <h3>{pictureHelpHeld() ? "A nude or sexual image or video of an under-18 — shared or threatened" : PICTURE_HELP.TITLE}</h3>
@@ -281,7 +265,7 @@ export default function EmergencyPage() {
                 </a>{" "}
                 {COPY.REPORT_REMOVE}{" "}
                 <a href="https://takeitdown.ncmec.org/">Take It Down</a>{" "}
-                {COPY.TAKE_IT_DOWN}{fixed && ` ${NEW.OWN_COPY}`}
+                {COPY.TAKE_IT_DOWN}
               </p>
               {!pictureHelpHeld() && <p>{PICTURE_HELP.LIMIT}</p>}
             </article>
@@ -307,17 +291,11 @@ export default function EmergencyPage() {
             <article id="grooming" className="emergency-card">
               <h3>Suspected grooming</h3>
               <p>{COPY.GROOMING_WHO}</p>
-              {fixed && <>
-                <p><strong><Tappable line={NEW.GROOMING_NOW} /></strong></p>
-                <p><Tappable line={NEW.ARE_YOU_THE_CHILD} /></p>
-              </>}
-              {fixed ? <p><strong><Tappable line={NEW.GROOMING_POLICE} /></strong></p> : (
-                <p>
+              <p>
                   <strong>If a child is in immediate danger, call <Tel n="999" /> now.</strong>{" "}
                   To report suspected abuse to the police when there is no immediate
                   danger, call <Tel n="101" after="." />
                 </p>
-              )}
               <p>
                 You can also report to{" "}
                 <a href="https://www.ceop.police.uk/ceop-reporting/">CEOP</a>.{" "}
@@ -327,15 +305,8 @@ export default function EmergencyPage() {
 
             <article id="scam" className="emergency-card">
               <h3>A scam, fraud, or money lost</h3>
-              {fixed && <>
-                <p><strong><Tappable line={NEW.STILL_HAPPENING} /></strong></p>
-                <p>{NEW.SCAM_STOP}</p>
-                {/* A neutral name, because it shows in the address bar and the browser history. */}
-                <p id="support-options">{NEW.WATCHED}</p>
-                <p><Tappable line={NEW.ABUSE_LINES} /></p>
-              </>}
               <p>{COPY.SCAM_SCREEN}</p>
-              <p>{fixed ? NEW.SCAM_PHONE : COPY.SCAM_PHONE}</p>
+              <p>{COPY.SCAM_PHONE}</p>
               <p>
                 <strong>{COPY.SCAM_BANK}</strong>
               </p>
@@ -346,9 +317,8 @@ export default function EmergencyPage() {
                   Report Fraud (formerly Action Fraud)
                 </a>{" "}
                 · <Tel n="0300 123 2040" /> (England, Wales, Northern Ireland).{" "}
-                {fixed ? <Tappable line={NEW.SCOTLAND} /> : <>In Scotland, report to Police Scotland on <Tel n="101" after="." /></>}
+                In Scotland, report to Police Scotland on <Tel n="101" after="." />
               </p>
-              {fixed && <p><Tappable line={NEW.NI_POLICE} /></p>}
               <p>
                 <Link href="/first-hour">What to do in the first hour after a scam</Link>
               </p>
@@ -357,9 +327,8 @@ export default function EmergencyPage() {
             <article id="platform" className="emergency-card">
               <h3>Harmful content or abuse on a platform</h3>
               <p>{pictureHelpHeld() ? COPY.HARM_KINDS : <Tappable line={BULLYING_HELP.HARM_KINDS} />}</p>
-              {fixed && <p><Tappable line={NEW.HARM_FIRST} /></p>}
               <p>
-                {fixed ? NEW.HARM_OTHER : "Report it to the platform first."} If that doesn&apos;t resolve it,
+                Report it to the platform first. If that doesn&apos;t resolve it,
                 use{" "}
                 <a href="https://reportharmfulcontent.com/">
                   Report Harmful Content
@@ -399,29 +368,26 @@ export default function EmergencyPage() {
             <article id="school" className="emergency-card">
               <h3>A concern connected to school</h3>
               <p>{pictureHelpHeld() ? "Peer-on-peer abuse, image-sharing among classmates, bullying." : <Tappable line={BULLYING_HELP.SCHOOL_KINDS} />}</p>
-              {fixed ? <p><Tappable line={NEW.SCHOOL_POLICE} /></p> : (
-                <p>
+              <p>
                   If a child is in immediate danger, call <Tel n="999" after="." /> Report blackmail,
                   sexual pressure or suspected abuse to the police (<Tel n="101" /> when
                   there&apos;s no immediate danger) without waiting for school.
                 </p>
-              )}
               {!pictureHelpHeld() && <p><Tappable line={PICTURE_HELP.SCHOOL_STAFF} /></p>}
               <p>
                 {pictureHelpHeld()
                   ? "If pupils are involved, tell the school's safeguarding or child-protection lead today."
                   : <>{PICTURE_HELP.SCHOOL_CARD.ask} <a href="#image-shared">{PICTURE_HELP.SCHOOL_CARD.link}</a>. <Tappable line={PICTURE_HELP.SCHOOL_CARD.rest} /></>}{" "}
-                {fixed ? <Tappable line={NEW.SCHOOL_SERVICES} /> : <>If you need to report a
+                If you need to report a
                 child-protection concern, contact local children&apos;s social
                 services. In Northern Ireland, contact the Gateway team at your
                 local Health and Social Care Trust. Use CEOP for online sexual
-                abuse or grooming.</>}
+                abuse or grooming.
               </p>
             </article>
 
             <article id="worried" className="emergency-card">
               <h3>Worried about a child in general</h3>
-              {fixed && <p><strong><Tappable line={NEW.NIGHT} /></strong></p>}
               <p>
                 <a href="https://www.nspcc.org.uk/">
                   NSPCC Helpline
@@ -430,10 +396,10 @@ export default function EmergencyPage() {
               </p>
               <p>
                 The NSPCC receives email at help@nspcc.org.uk from 11am to 4pm
-                every day. Email sent outside those hours will not be received.{!fixed && <> If
+                every day. Email sent outside those hours will not be received. If
                 a child may be at risk and help can&apos;t wait, contact the police
                 or local children&apos;s social services (in Northern Ireland, the
-                Gateway team at your Health and Social Care Trust).</>}
+                Gateway team at your Health and Social Care Trust).
               </p>
             </article>
 
