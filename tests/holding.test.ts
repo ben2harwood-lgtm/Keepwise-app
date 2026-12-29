@@ -143,9 +143,9 @@ describe("the quiet opening", () => {
     expect(holdingHtml(true).match(/href="(?!\/icon|\/fonts)[^"]+"/g)).toEqual(['href="mailto:hello@keepwise.uk"', 'href="/emergency"']);
   });
   it("says who gets a visitor's details once that line is approved, and not before (roll-106 Q11 J01-6)", async () => {
-    const { claims } = JSON.parse(readFileSync("content/claims/register.json", "utf8")) as { claims: { id: string; wording: string; status: string }[] };
+    const { claims } = JSON.parse(readFileSync("content/claims/register.json", "utf8")) as { claims: { id: string; wording: string; lines?: string[]; status: string }[] };
     const row = claims.find(({ id }) => id === HOLDING_PRIVACY.id)!;
-    expect(row.wording).toBe(HOLDING_PRIVACY.wording);
+    expect(row).toMatchObject({ wording: HOLDING_PRIVACY.wording, lines: [HOLDING_PRIVACY.objection] });
     if (!HOLDING_PRIVACY.held) expect(row.status).toBe("approved");
     const was = HOLDING_PRIVACY.held, words = PRIVACY_VERIFICATION.supportInboxWords;
     try {
@@ -155,6 +155,8 @@ describe("the quiet opening", () => {
       expect(holdingHtml()).not.toContain(HOLDING_PRIVACY.wording);
       PRIVACY_VERIFICATION.supportInboxWords = "Made-up words on what protects the inbox.";
       expect(holdingHtml()).toContain(`${HOLDING_PRIVACY.wording} Made-up words on what protects the inbox.`);
+      // The right to object stands in a paragraph of its own.
+      expect(holdingHtml()).toContain(`>${HOLDING_PRIVACY.objection}</p>`);
       for (const held of [true, false]) { HOLDING_PRIVACY.held = held; for (const urgent of [true, false]) expect(holdingHtml(urgent).includes(HOLDING_PRIVACY.wording)).toBe(!held); }
     } finally { HOLDING_PRIVACY.held = was; PRIVACY_VERIFICATION.supportInboxWords = words; }
   });
@@ -165,7 +167,7 @@ describe("the quiet opening", () => {
       expect(rows.find(row => row.id === id)).toMatchObject({ wording, status: "approved", approvedBy: "Ben" });
     }
     const words = holdingHtml().replace(/<head>[\s\S]*<\/head>/, "").replace(/<[^>]+>/g, "|").split("|").map(s => s.trim()).filter(Boolean);
-    expect(words).toEqual(["KeepWise", HOLDING_COPY.heading.wording, HOLDING_COPY.text.wording, ...(holdingPrivacyHeld() ? [] : [`${HOLDING_PRIVACY.wording} ${PRIVACY_VERIFICATION.supportInboxWords}`]), ...HOLDING_COPY.links.wording.split(" · ")]);
+    expect(words).toEqual(["KeepWise", HOLDING_COPY.heading.wording, HOLDING_COPY.text.wording, ...(holdingPrivacyHeld() ? [] : [`${HOLDING_PRIVACY.wording} ${PRIVACY_VERIFICATION.supportInboxWords}`, HOLDING_PRIVACY.objection]), ...HOLDING_COPY.links.wording.split(" · ")]);
     expect(holdingHtml()).not.toMatch(/<script|https?:\/\/(?!www\.w3\.org)/);
   });
 });
