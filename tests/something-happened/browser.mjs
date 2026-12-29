@@ -627,9 +627,13 @@ await Promise.all([
     await p.locator('#money-report').getByLabel(/not recording a report/).check();
     await p.locator('#money-report').getByLabel(/not recording a report/).uncheck();
     ok('even when an answer hides its form for a while (roll-31 Q04 J01-9)', await p.locator('#money-report input[type=text]').inputValue() === 'HALF 2');
+    ok('says that the other plan isn\'t printed', (await txt(p)).includes('This prints only the plan on the screen'));
     await p.emulateMedia({ media: 'print' });
     const paper = await p.locator('body').innerText();
-    ok('paper has both plans, under their own names', paper.indexOf('Plan 1') < paper.indexOf('AB 123') && paper.indexOf('AB 123') < paper.indexOf('Plan 2') && paper.indexOf('Plan 2') < paper.indexOf('CD 456'), paper);
+    ok('paper has only the plan on the screen, under its own name (G06 J01-3)', /Plan 2/.test(paper) && /CD 456/.test(paper) && !/Plan 1|AB 123/.test(paper), paper);
+    await p.emulateMedia({ media: 'screen' });
+    await p.getByRole('button', { name: 'Start a plan for someone else' }).click();
+    ok('and nothing is offered for a plan with nothing on it', await p.getByRole('button', { name: 'Print a copy' }).count() === 0);
     ok('someone else: no errors', !w.errs.length, w.errs.join('|').slice(0, 300));
     await w.c.close();
   }),

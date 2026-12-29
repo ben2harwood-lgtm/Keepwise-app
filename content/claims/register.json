@@ -20554,6 +20554,7 @@
         "Check your account for the money. If it hasn't arrived by the day the bank gave you, call the bank again.",
         "We try to delete them when you press delete, when you sign out on this device, or when someone else signs in here. When your sign-in expires, they're hidden but not deleted. If you choose \"Sign out everywhere\" on another device, this browser may still show them until its sign-in expires, normally within an hour. An open page may still be visible. We aim to delete the record 30 days after all its plans are finished or 12 months after its last change, whichever comes first. If we couldn't establish the date at the time, we count from the next successful date check instead. We try to delete it when someone signed in opens the library or account in this browser and profile on or after the due date. It may stay longer.",
         "A printout or saved file is a separate copy. Check who could see it before you make one. It stays until you get rid of it.",
+        "This prints only the plan on the screen. Open each other plan to print it too.",
         "This doesn't remove printouts, saved files, calendar reminders or your device's own backups.",
         "Nothing you type here is sent to …, or kept on this device unless you choose to. Before you hand this device to someone else, press “Clear everything on this page”. Closing the page may not be enough.",
         "This plan is finished",

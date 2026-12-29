@@ -268,14 +268,13 @@ export function Path<R extends object, Step extends string, Id extends string>({
       })}
     </ol>
 
-    <KeepPanel problem={problem} keepNote={plan.keepNote} kept={{ ...kept, keep() { setKeptIn(null); kept.keep(); }, remove(version) { setKeptIn(null); kept.remove(version); } }} started={started} alone={alone} clearable={(touched && kept.state !== "on") || !alone} finished={!othersOpen && onShow(book).done} prints={prints} title={keepTitle} waiting={waiting} onOpen={go} onClear={() => onClear?.()} />
-    {started && !held && <section className={styles.copy}>
+    <KeepPanel problem={problem} keepNote={plan.keepNote} kept={{ ...kept, keep() { setKeptIn(null); kept.keep(); }, remove(version) { setKeptIn(null); kept.remove(version); } }} started={started} alone={alone} clearable={(touched && kept.state !== "on") || !alone} finished={!othersOpen && onShow(book).done} prints={prints && record !== empty} several={others.length > 0} title={keepTitle} waiting={waiting} onOpen={go} onClear={() => onClear?.()} />
+    {record !== empty && !held && <section className={styles.copy}>
       <h2>Dates and references</h2>
       <P>Printed {today && longDay(today)}. {NEW.printKeep}</P>
-      {book.plans.filter((each) => each.record !== empty).map((each) => <React.Fragment key={each.id}>
-        {others.length > 0 && <h3>{name(each)}</h3>}
-        <PrintedRows plan={plan} entry={each} today={today} one={!others.length} />
-      </React.Fragment>)}
+      {/* Only the plan on the screen. Another may be about someone else, whose details this reader wouldn't expect to hand over. */}
+      {others.length > 0 && <h3>{name(onShow(book))}</h3>}
+      <PrintedRows plan={plan} entry={onShow(book)} today={today} one={!others.length} />
     </section>}
 
     <details className={styles.sources}>

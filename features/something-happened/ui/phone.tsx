@@ -139,5 +139,5 @@ export const phone: Plan<PhoneRecord, PhoneStep, PhoneNextId> = {
   person: { words: PHONE_PEOPLE }, bodies: { lock: Lock, money: Money, accounts: Accounts, report: Report, after: After },
   contactSteps: { network: "lock", bank: "money", police: "report", insurer: "report" },
   rows, sources: PHONE_SOURCES,
-  sourceNote: <>Last checked 22 December 2026. Some lines come from our <a href="/first-hour">first hour guide</a> and <Link href="/guides/hacked-account-or-lost-phone">lost phone guide</Link>. The rest comes from:</>,
+  sourceNote: <>Last checked 22 December 2026. Some lines come from our <a href="/first-hour">first hour guide</a> and <Link prefetch={false} href="/guides/hacked-account-or-lost-phone">lost phone guide</Link>. The rest comes from:</>,
 };
