@@ -603,6 +603,10 @@ describe("before claiming full retention coverage (Astra, PR 76 round 7)", () =>
     try {
       await keep(2); expect(await order()).toEqual([0, 1, 3, 2]); // a place among the others never sends an urgent one to the back
       await keep(0); expect(await order()).toEqual([1, 0, 2, 3]);
+      // Once they are all about to be late, one already tried still waits behind the one that wasn't (roll-80 Q09 J01-8).
+      await keep(2); const [{ work: next }] = await rows<{ work: { accounts: { user_id: string; urgent: boolean }[] } }>("select kws_retention_work($1::timestamptz, $2::timestamptz, null) as work", [AT(), ago(0.75)]);
+      const mine = next.accounts.filter(a => made.includes(a.user_id));
+      expect(mine.every(a => a.urgent)).toBe(true); expect(mine.map(a => made.indexOf(a.user_id))).toEqual([3, 0, 1, 2]);
     } finally { await rows("select kws_keep_retention_place(null, null, null, null, null)"); await rows("delete from users where id = any($1)", [made]); await rows("delete from auth.users a where a.email like 'c-%' and not exists (select 1 from users u where u.auth_subject = a.id) and a.created_at < now() - interval '700 days'"); }
   });
 
@@ -701,6 +705,25 @@ describe("before claiming full retention coverage (Astra, PR 76 round 7)", () =>
     } finally { await other.query("rollback"); await other.end(); }
     expect(await clear()).toMatchObject({ grants: 1, faults: 0 }); expect(await kept()).toEqual([]);
   });
+
+  it("twenty records that can't be cleared don't stop the one after them for ever (Astra roll-80 Q09 J01-20)", async () => {
+    // Ids that sort before everyone else's, then one that sorts after them.
+    const ids = Array.from({ length: 21 }, (_, i) => `00000000-0000-4000-8000-0000000000${String(i + 10)}`);
+    const other = await stack.connect(); const clear = async () => (await rows<{ done: Record<string, number> }>("select kws_clear_short_records($1::timestamptz) as done", [AT()]))[0].done;
+    const place = async () => (await rows<{ grant_tried: string | null }>("select grant_tried from kws_settings"))[0].grant_tried;
+    try {
+      for (const id of ids) {
+        await rows("insert into users (id, email) values ($1, $2)", [id, `stuck-${id}@example.test`]);
+        await rows("insert into kw_founding_grants(recipient_id, redeemed_at, ends_at) values ($1, $2, $3)", [id, ago(1200), ago(800)]);
+      }
+      await other.query("begin"); for (const id of ids.slice(0, 20)) await other.query("select pg_advisory_xact_lock(kws_cover_lock_key($1))", [id]);
+      expect(await clear()).toMatchObject({ grants: 0, faults: 20 }); expect(await place()).toBe(ids[19]);
+      expect(await clear()).toMatchObject({ grants: 1 });
+      await other.query("rollback");
+      // Nothing left to pass over, so no id is kept.
+      await clear(); expect(await place()).toBeNull(); expect(await rows("select 1 from kw_founding_grants where recipient_id = any($1)", [ids])).toEqual([]);
+    } finally { await other.query("rollback"); await other.end(); await rows("delete from kw_founding_grants where recipient_id = any($1)", [ids]); await rows("delete from users where id = any($1)", [ids]); }
+  }, 30_000);
 
   it("clears finished receipts, unused codes and old free-year records on time, and nothing else", async () => {
     const hash = () => randomUUID().replace(/-/g, "") + randomUUID().replace(/-/g, "");

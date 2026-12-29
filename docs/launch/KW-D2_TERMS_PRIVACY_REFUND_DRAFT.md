@@ -85,7 +85,7 @@ KeepWise Family costs £99 a year or £11 a month. KeepWise Family Plus costs £
 
 **Gift membership.** After payment, save your confirmation on the gift page. A late save can delay release. You can’t download or use the code until the 14-day refund window and any longer cancellation period have ended. While it’s locked, you can cancel on the gift page for a full refund. The 365 days start when the recipient redeems the code, even if they already have access. The gift doesn’t renew. Any existing subscription continues separately.
 
-**Family and Family Plus. **Your membership starts on the day you pay. Your first year lasts 365 days or, if you pay monthly, your first month lasts one calendar month. Your membership then renews automatically for another year or month on your chosen plan, and the renewal price becomes due on the renewal date, and we charge your card on or after it, unless you cancel before then.
+**Family and Family Plus. **Your membership starts on the day you pay. Your first year lasts 365 days or, if you pay monthly, your first month lasts one calendar month. Your membership then renews automatically for another year or month on your chosen plan unless you cancel before the renewal date. The renewal price becomes due on that date. We charge your card on or after that date.
 
 For example, if you pay yearly on 18 December 2026, your first renewal is on 18 December 2027. If you pay on 8 January 2027, it is on 8 January 2028.
 
@@ -103,7 +103,7 @@ Model cancellation form. To [LEGAL NAME], [ADDRESS], [EMAIL]: I hereby give noti
 
 While household sharing is off or paused, only the adult who holds the membership can use it to sign in to the library. For a gift, that’s the adult who redeems the code. Other adults need their own access.
 
-You sign in with a code we email to you, so keep access to that email address. The membership is for your household's use. Each adult keeps their own sign-in private, and children use the material with an adult. We email you to sign you in, to confirm your purchase, before renewals as described in section 5 (with the date, the price and how to cancel), when your membership renews (about your 14 days to change your mind) and, rarely, to tell you about an important change to your account, these terms or our privacy notice. These emails are part of your membership, so they can't be turned off while it renews. Any other email, such as a check-in reminder, comes only if you ask for it. We send no marketing emails.
+You sign in with a code we email to you, so keep access to that email address. The membership is for your household's use. Each adult keeps their own sign-in private, and children use the material with an adult. We email you to sign you in, confirm purchases, remind you before renewals as described in section 5 (with the date, the price and how to cancel), explain your 14 days to change your mind when your membership renews, confirm cancellations and refunds, tell you about failed payments and, rarely, tell you about an important change to your account, these terms or our privacy notice. These emails are part of your membership, so they can't be turned off while it renews. Any other email, such as a check-in reminder, comes only if you ask for it. We send no marketing emails.
 
 **8. Your answers and progress.**
 
@@ -268,7 +268,7 @@ While account deletion is unfinished, we keep a coded receipt, the time and the 
 
 **Keeping one adult’s choices apart from another’s**
 
-To keep one adult’s saved choices apart from another’s, this browser keeps a coded reference to the signed-in account. It is removed or replaced after you sign out here or another account signs in here. If your sign-in simply expires, it stays. When you sign out here or confirm account deletion, this browser also keeps a short record of it: what you asked for, a random code, a time limit and the same coded reference. It removes that when KeepWise next opens here and finds that the request has finished or failed. Clearing KeepWise’s site data removes both. This tab briefly keeps a copy of that record so we clear the right person’s choices. We remove that copy when the check finishes. If the check is interrupted, it may stay until the tab closes.
+To keep one adult’s saved choices apart from another’s, this browser keeps a coded reference to the signed-in account. It is removed or replaced after you sign out here or another account signs in here. If your sign-in simply expires, it stays. When you sign out here or confirm account deletion, this browser also keeps a short record of it: what you asked for, a random code, a time limit and the same coded reference. It removes that when KeepWise next opens here and finds that the request has finished or failed. Clearing KeepWise’s site data removes both. This tab briefly keeps a copy of that record so we clear the right person’s choices. We normally remove that copy when the check finishes. It can stay until you close the tab. When you sign out here or confirm account deletion, the page address can briefly include the random code and coded account reference. Your browsing history may keep that address. Clearing site data does not clear browsing history.
 
 We do not use advertising or tracking cookies.
 

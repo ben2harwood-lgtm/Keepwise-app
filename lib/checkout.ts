@@ -194,12 +194,12 @@ export function keyInfo(now = new Date(), plan: Plan = "family-year"): string[] 
     : `${renews} (UK time) if you start now`;
   return [
     `Today: you pay ${gbpPence(pence)} for your first ${interval}${equivalent}.`,
-    `Starts: today. Your membership opens when your confirmation email arrives, or as soon as you save the copy on screen. Your first ${interval} lasts ${yearly ? "365 days" : "one calendar month from the start of your subscription"}. ${MINIMUM_COMMITMENT}`,
+    `Starts: today. Your membership opens when we record delivery of your confirmation email, or when you confirm that you have saved your copy. Your first ${interval} lasts ${yearly ? "365 days" : "one calendar month from the start of your subscription"}. ${MINIMUM_COMMITMENT}`,
     `First renewal: ${timing}, at ${gbpPence(pence)}${equivalent}. It then renews automatically every ${interval} unless you cancel.`,
     `If we ever change the renewal price, we tell you before your next renewal. ${PRICE_CHANGES}`,
     ...(yearly ? [renewalReminderLine()] : [MONTHLY_BILLING, monthlyReminders()]),
     `Cancel: any time, in one step, from your account page. ${CANCEL_NOTICE} Your membership then runs to the end of the ${interval} you have paid for and is not renewed.`,
-    `Refunds: you can cancel within 14 days of paying, by the end of the 14th day after the day you pay (or of the next working day, if that day is a weekend or a bank holiday anywhere in the UK), and get the whole payment back, whether or not you have used it. We promise the same after every ${interval}ly renewal. This is on top of your rights under UK consumer law.`,
+    `Refunds: to end your membership and get the whole payment back, whether or not you have used it, choose “Refund this payment” on your account page or email us within 14 days of paying: by the end of the 14th day after the day you pay (or of the next working day, if that day is a weekend or a bank holiday anywhere in the UK). “Cancel renewal” on its own does not refund you. We promise the same after every ${interval}ly renewal. This is on top of your rights under UK consumer law.`,
     // The first cancellation right is every plan's, and comes before the one after each renewal.
     ...(claimSignedOff("CLM-400-217") && ukDate(now) >= DMCC_SUBSCRIPTIONS_START ? [INITIAL_CANCELLATION_LINE] : []),
     // Contracts made from 1 January 2027 have the statutory renewal cooling-off period (DMCC Act 2024 s265; the
@@ -246,24 +246,9 @@ const originalJanuary = {
   version: "2027-01-01.1",
   label: "Please start my membership straight away. I understand it opens as soon as I pay, inside my 14 days to cancel. I keep my legal right to cancel within those 14 days, and KeepWise’s own promise means I get the whole payment back if I do.",
 } as const;
-/** Since 22 December 2026 the plan ticks say when the membership really opens: once the confirmation is delivered or
- * saved (lib/notices/waiting.ts). An upgrade is already open, so it keeps the original wording. */
-const opens = (label: string) => label.replace("it opens as soon as I pay, inside", "it opens once my confirmation has reached me, or I have saved it, inside");
-// Keep each recorded label immutable. The database accepts date.revision values only.
-// These are the choices the buyer ticked, including the billing period for Family.
-function planTicks(choice: string, december: string, january: string) {
-  return {
-    december: { version: december, label: `${choice} ${opens(originalDecember.label)}` },
-    january: { version: january, label: `${choice} ${opens(originalJanuary.label)}` },
-  };
-}
-const ticks = {
-  "family-year": planTicks("I choose KeepWise Family for a year.", "2026-12-22.1", "2027-01-01.6"),
-  "family-month": planTicks("I choose KeepWise Family for a month.", "2026-12-22.2", "2027-01-01.7"),
-  "plus-year": planTicks("I choose KeepWise Family Plus for a year.", "2026-12-22.3", "2027-01-01.8"),
-};
-/** From when CLM-400-218 is approved. The confirmation can arrive late, so these no longer promise that the membership opens
- * inside the 14 days. The database knows these versions too (kwn_start_wording_fits in kwn_sending_fixes.sql). */
+/** The confirmation can arrive late, so the plan ticks don't promise that the membership opens inside the 14 days
+ * (CLM-400-218, which no live sale goes without: lib/notices/wording.ts). Keep each recorded label immutable. The database
+ * accepts date.revision values only, and knows these versions too (kwn_start_wording_fits in kwn_sending_fixes.sql). */
 const startNow = "Please start my membership straight away, without waiting for my 14 days to cancel to end. I understand that it opens when you record delivery of my confirmation email or I confirm that I have saved my copy.";
 const newTicks = (choice: string, december: string, january: string) => ({
   december: { version: december, label: `${choice} ${startNow} I also understand that once the library and downloads open, the law’s right to cancel does not apply to that digital content. KeepWise’s own promise still applies: if I cancel within the 14 days, I get the whole payment back.` },
@@ -274,20 +259,25 @@ const openingTicks = {
   "family-month": newTicks("I choose KeepWise Family for a month.", "2026-12-28.2", "2027-01-01.10"),
   "plus-year": newTicks("I choose KeepWise Family Plus for a year.", "2026-12-28.3", "2027-01-01.11"),
 };
-export const START_NOW_DECEMBER = ticks["family-year"].december;
-export const START_NOW_JANUARY = ticks["family-year"].january;
+export const START_NOW_DECEMBER = openingTicks["family-year"].december;
+export const START_NOW_JANUARY = openingTicks["family-year"].january;
 
-/** An upgrade changes the existing subscription. Its express request keeps the original wording. */
+/** An upgrade changes the existing subscription and starts no legal cancellation period of its own, so its tick promises our refund
+ * and leaves any legal right as it is. The database knows this version (kwn_start_wording_fits in kws_r80_payments.sql). */
+const upgradeJanuary = {
+  version: "2027-01-01.12",
+  label: "Please start my Family Plus upgrade straight away. KeepWise promises a full refund of this upgrade if I cancel within 14 days of paying. Any legal right I still have to cancel my existing membership stays the same.",
+} as const;
 export function upgradeStartWording(now: Date) {
-  return ukDate(now) >= DMCC_SUBSCRIPTIONS_START ? originalJanuary : originalDecember;
+  return ukDate(now) >= DMCC_SUBSCRIPTIONS_START ? upgradeJanuary : originalDecember;
 }
 
 /** The tick in force for this plan at a moment (UK calendar). */
 export function startNowWording(now = new Date(), plan: Plan = "family-year") {
-  const pair = (claimSignedOff("CLM-400-218") ? openingTicks : ticks)[plan];
+  const pair = openingTicks[plan];
   return ukDate(now) >= DMCC_SUBSCRIPTIONS_START ? pair.january : pair.december;
 }
-/** The plan ticks used before 22 December 2026, never on a live sale. */
+/** The first plan ticks, never on a live sale. */
 const earlierTicks = [
   ["I choose KeepWise Family for a year.", "2026-12-13.1", "2027-01-01.2"],
   ["I choose KeepWise Family for a month.", "2026-12-13.2", "2027-01-01.3"],
@@ -297,7 +287,7 @@ const earlierTicks = [
 ]);
 /** Purchase confirmations must still quote the original, pre-plan wording. */
 export const START_NOW_VERSIONS: Readonly<Record<string, string>> = Object.fromEntries(
-  [originalDecember, originalJanuary, ...earlierTicks, ...[...Object.values(ticks), ...Object.values(openingTicks)].flatMap(pair => [pair.december, pair.january])]
+  [originalDecember, originalJanuary, upgradeJanuary, ...earlierTicks, ...Object.values(openingTicks).flatMap(pair => [pair.december, pair.january])]
     .map(({ version, label }) => [version, label]),
 );
 /** Minutes a Stripe Checkout Session must stay open at the least (Stripe: expires_at at least 30 minutes ahead). */

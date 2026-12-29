@@ -1,5 +1,5 @@
 -- KW-RECHECK (dark): the yearly re-check reminder, an opt-in email like the quarterly check-in. Design: docs/YEARLY-RECHECK.md.
--- Apply after kwn_sending_fixes.sql. Deliberately NOT in the hosted install list (docs/launch/HOSTED_SETUP_NOTES.md section 1):
+-- Apply after kwn_r80_emails.sql. Deliberately NOT in the hosted install list (docs/launch/HOSTED_SETUP_NOTES.md section 1):
 -- the local stack applies it only while KEEPWISE_YEARLY_RECHECK=1, as Circle phase 1 does with kw_circle.sql.
 -- No new personal data: one opt-in time per adult. No household content and no email address is stored; the job reads
 -- users.email at send time. Everything cascades when kwe_erase_account deletes the users row.
@@ -64,14 +64,14 @@ language sql stable set search_path = public, pg_temp as $$
   order by c.user_id;
 $$;
 
--- As in kwn_sending_fixes.sql, with the yearly re-check. The only change is its branch. It is an optional email there already.
+-- As in kwn_r80_emails.sql, with the yearly re-check. The only change is its branch. It is an optional email there already.
 create or replace function kwn_still_wanted(adult uuid, what text, send_key text, at timestamptz) returns boolean
 language plpgsql set search_path = public, pg_temp as $$
 begin
   if what in ('checkin', 'radar', 'recheck') then
     perform 1 from notice_choices c join users u on u.id = c.user_id
       where c.user_id = adult and u.email is not null and kwn_member_open(adult, at)
-        and case what when 'checkin' then c.checkin_since when 'radar' then c.radar_since else c.recheck_since end <= at
+        and case what when 'checkin' then c.checkin_since when 'radar' then c.radar_since else c.recheck_since end <= least(at, kwn_period_start(send_key))
         -- Off and on again starts a new yearly series, so an email due in the old one is dropped.
         and (what <> 'recheck' or send_key like adult::text || ':' || to_char(c.recheck_since at time zone 'Europe/London', 'YYYYMMDD') || ':%')
       for share of c;

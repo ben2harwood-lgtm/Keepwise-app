@@ -374,7 +374,7 @@ async function startWorker({ worker, assets, logs }) {
       const url = request.url;
       const one = (request.headers.get("accept") ?? "").includes("pgrst.object");
       if (url.includes("/auth/v1/user")) {
-        return Response.json({ id: SUBJECT, aud: "authenticated", email: EMAIL, email_confirmed_at: iso(-9), is_anonymous: false });
+        return Response.json({ id: SUBJECT, aud: "authenticated", email: EMAIL, email_confirmed_at: iso(-9), is_anonymous: false, phone: "" });
       }
       if (url.includes("/rest/v1/users")) {
         const row = { id: USER, auth_subject: SUBJECT, email: EMAIL, is_admin: false };

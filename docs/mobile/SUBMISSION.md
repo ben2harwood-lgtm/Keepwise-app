@@ -136,16 +136,16 @@ A fourth account, a second adult in a shared household, is left out while househ
 - **The switch:** `REVIEWER_SIGN_IN=1` turns review sign-in on. It is off unless set, and turning it on needs Ben's
   yes. There is no end date: leave it on while an app is in review or published, so the accounts work at all times.
   When it is off, the fixed codes do nothing and the addresses get ordinary emailed codes.
-- **Leave the addresses set for good**, even with the switch off: every reviewer address is barred from real payments
-  (Stripe checkout and gifts, and real Apple purchases), and that bar reads the addresses. The older single
-  `REVIEWER_EMAIL`, if still set, stays barred too; `REVIEWER_CODE` and `REVIEWER_UNTIL` are no longer read.
+- **No real payments, ever:** every address of the form `review-…@keepwise.uk` is barred from real payments (Stripe checkout
+  and gifts, and real Apple purchases), with the switch on or off and whether or not a setting names it. The older single
+  `REVIEWER_EMAIL` is barred while it is set; `REVIEWER_CODE` and `REVIEWER_UNTIL` are no longer read.
 - **Guesses:** five wrong codes lock that account (and only that one) for six hours
   (`supabase/migrations/kws_reviewer_lock_per_account.sql`). Locked, wrong and unknown look the same from outside.
 - **Setting the states:** run `node scripts/reviewer-accounts.mjs` in Ben's terminal with `SUPABASE_URL`,
   `SUPABASE_SERVICE_ROLE_KEY` and the three `REVIEWER_*_EMAIL` settings in that shell. Without `--write` it only says
   what it would do. With `--write` it makes each account, and for "expired" and "active" writes a made-up Apple
   record marked Sandbox, for that account alone, numbered `kwreview-…` (never a real purchase; the daily Apple check
-  skips it). It refuses any other address. Run it again before each review, and after a reviewer deletes an account
+  skips it). It refuses any other address, and leaves an account that already holds a different state as it is. Run it again before each review, and after a reviewer deletes an account
   (the deletion test): it brings the account back in its state. If it reports that "never had" has a membership record,
   delete that account in the app and run it again. Before giving a slot a new address, delete its old account in the app:
   the script only touches the addresses set now, so an old "active" account would stay a member. No website code grants a membership because of who is asking.

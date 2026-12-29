@@ -33,7 +33,7 @@ const tree = `
     return React.createElement("p", null, "Header");
   }
   export const tree = () => React.createElement(React.Fragment, null, React.createElement(Busy),
-    React.createElement(BrowserGate, { checkAction: async () => ({ owner: "a", backup: "key", expires: Date.now() + 3600000 }) },
+    React.createElement(BrowserGate, { checkAction: async () => { if (window.offline) throw new TypeError("Load failed"); return { owner: "a", backup: "key", expires: Date.now() + 3600000, member: true, offline: 86400000 }; } },
       React.createElement(AdultPage, { owner: "a" }, React.createElement("main", { id: "held" }, React.createElement("h1", null, "Held page"),
         React.createElement(SignedOutNotice, { everywhereLine: null })))));
 `;
@@ -84,6 +84,28 @@ describe.skipIf(!existsSync(chrome))("the saved-choices check keeps the server-r
       await page.close();
       expect(result).toEqual({ kept: true, recovered: [], text: "Held page" });
     }
+  }, 60_000);
+
+  it("keeps what the server made for an adult out of sight while only the app's offline leave has opened the page (roll-80 Q07 J01-2)", async () => {
+    const context = await browser.newContext({ userAgent: "Mozilla/5.0 KeepWiseApp/1.0" });
+    await context.addInitScript(() => Object.assign(window, { Capacitor: { Plugins: { StoreRules: { householdUnlocked: async () => ({ unlocked: true }) } } } }));
+    const css = readFileSync(root + "app/globals.css", "utf8").split("\n").filter((line) => line.includes("data-kw-adult")).join("\n");
+    await context.route("**/*", (route) => route.fulfill({ contentType: "text/html",
+      body: `<!doctype html><html lang="en-GB"><head><style>${css}</style></head><body><div id="root">${html}</div><script>${script}</script></body></html>` }));
+    const page = await context.newPage();
+    const open = () => page.waitForFunction(() => !document.querySelector("[inert]"));
+    await page.goto("http://127.0.0.1:9/library");
+    await open();
+    await expect.poll(() => page.locator("#held").isVisible()).toBe(true);
+    // The next page arrives just before the connection goes, so nobody has said whose sign-in this is.
+    await page.addInitScript(() => { Object.assign(window, { offline: true }); });
+    await page.reload();
+    await open();
+    await page.waitForTimeout(500);
+    expect(await page.locator("#held").isVisible()).toBe(false);
+    await page.evaluate(() => { Object.assign(window, { offline: false }); window.dispatchEvent(new Event("online")); });
+    await expect.poll(() => page.locator("#held").isVisible(), { timeout: 10_000 }).toBe(true);
+    await context.close();
   }, 60_000);
 
   // Part of a slow page can be on screen before React reaches it, after the check has passed for a page that named

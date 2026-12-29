@@ -79,14 +79,17 @@ export const NOTICE_ADDITIONS = {
     id: "CLM-1227-057",
     lines: ["Each record in Something’s happened also holds random codes: one for the record, one for its latest change and one for each plan in it. They say nothing about who it is about."],
   },
-  /** First on /terms: it says which parts of the page are only for memberships bought on our website. */
+  /**
+   * First on /terms: what someone who pays Apple needs, in one place. The purchase screen links here for the full information,
+   * so app/terms/page.tsx shows its summary lines underneath.
+   */
   termsApple: {
     id: "CLM-1227-059",
     lines: [
-      "If you buy through Apple, Apple takes your payments and automatically renews your subscription until you cancel. Apple sends renewal reminders at the intervals set out in its UK terms and tells you about price rises. We don’t send those reminders ourselves. Apple may charge you up to 24 hours before renewal, so cancel before then in your Apple subscription settings to avoid another charge.",
-      "You can also change your mind within 14 days of receiving your initial subscription receipt and within 14 days of each yearly renewal. To use this right, go to Purchase History in your Apple Account and choose “Withdraw Transaction”, or tell Apple clearly that you want to withdraw. Apple refunds the initial payment in full. After a yearly renewal it can deduct an amount for the service already provided. Turning off renewal alone does not request a refund.",
-      "For other Apple payment refunds, contact Apple. If something is wrong with KeepWise, or we owe you a refund under these terms or the law, you can contact us directly. You do not have to give up a claim against us.",
-      "“Payment and commitment” and “Renewal” below, sections 4, 5 and 6 (including our own 14-day refund promise), the purchase and renewal emails in section 7 and the billing dates at the end apply only to memberships bought on keepwise.uk. All other sections apply to you, including sections 11, 12 and 13. Nothing here takes away your legal rights against us or Apple.",
+      "If you pay through Apple, Apple takes your payments, renews your membership, tells you about price rises and sends the renewal reminders. We don’t send renewal reminders for those payments. Cancel automatic renewal in your Apple subscription settings. Ask Apple for a refund of a payment it took. If your claim concerns our service or our promises in sections 11, 12 or 13, you can also contact us directly using the details in section 1. We remain responsible for honouring those promises and your legal rights against us, including if Apple declines your request. These parts of the terms are only for memberships bought on keepwise.uk: “Payment and commitment” and “Renewal” just below, sections 4, 5 and 6 (including our own 14-day refund promise), the purchase, renewal, cancellation, refund and failed-payment emails in section 7, and the billing dates at the end. The rest of these terms still apply to you. Nothing here takes away your legal rights, whether against us or Apple.",
+      "Your membership opens when we have verified your Apple purchase and linked it to your KeepWise account. If confirmation is delayed, you do not need to buy again. Contact us using the details in section 1 if you need help.",
+      "Your initial cancellation period begins when you subscribe and normally ends at the end of the 14th day afterwards. On the yearly plan, a new cancellation period begins on each yearly renewal day and normally ends at the end of the 14th day afterwards. These periods can be longer if the required information or notice is late. Withdrawing ends your subscription. Cancelling automatic renewal alone lets you use the remaining time you have paid for, and doesn’t ask for a refund.",
+      "To withdraw, open Purchase History in your Apple Account, select your subscription and choose “Withdraw Transaction”. On Apple’s website, select the subscription, then tap Next and Confirm. Or tell Apple clearly that you want to withdraw. Apple refunds the first payment in full. After a yearly renewal it can keep back an amount for the service you have already had.",
     ],
   },
   /** Only while the website keeps guides to read offline (lib/pwa/config.ts). app/kw-offline.js leaves the sensitive ones out. */

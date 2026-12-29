@@ -35,7 +35,8 @@ Use `kwn_payment_dates` to check the original order, renewal liability, capture,
 `info_duty_met` is what a person found when they checked the information given for a payment, and `info_corrected_at` when the first
 compliant correction went. Record both with `select kwn_note_info_duty(:invoice, false, :corrected_at)`, or `true` and null if the duty was met.
 They take precedence over timing. While they are empty the calculation gives the longest period the law could allow, and the emails say
-only that we count it that way, never that we broke or met a duty. Investigate missing
+only that we count it that way, never that we broke or met a duty. Never record a notice that quotes the longest
+date as the correction: the account would then close the right earlier than that email promised. Investigate missing
 dispatch events, bounces and corrections sent on a different UK date from the dated notice. An on-screen
 copy counts once it has been downloaded and the buyer says so. A later delivery can extend the commercial promise within the correction window.
 
@@ -311,7 +312,7 @@ The larger budget exists only in the test. Actual capacity and a staffed handove
    - `RESEND_API_KEY` (secret) and `RESEND_SUPPRESSIONS_KEY` (secret, full access). Without the second, automatic deletion
      holds each account and reports a fault. Never give it to the timer
    - `RESEND_WEBHOOK_SECRET` (secret, `whsec_...`): in Resend, add a webhook to
-     `https://keepwise.uk/api/notices/events` for `email.sent`, `email.delivered` and `email.bounced`, and copy
+     `https://keepwise.uk/api/notices/events` for `email.sent`, `email.delivered`, `email.bounced`, `email.failed` and `email.suppressed`, and copy
      its signing secret here. Without the secret the sender stays off. The signed send event records
      electronic dispatch. Delivery of the purchase confirmation opens access. A bounce reopens the
      notice and an accepted required email without delivery is retried after 24 hours.

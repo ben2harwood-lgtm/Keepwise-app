@@ -82,6 +82,11 @@ describe("store-review sign-in settings", () => {
     // The bar on real payments is wider: any address of ours in a setting, even a mistyped one.
     expect(isReviewerAddress(email)).toBe(email.endsWith("@keepwise.uk"));
   });
+  it("bars an old reviewer address from real payments after its slot has moved on, and with no setting at all", () => {
+    on(); expect(isReviewerAddress("review-older4821@keepwise.uk")).toBe(true);
+    for (const name of ["REVIEWER_NONE_EMAIL", "REVIEWER_EXPIRED_EMAIL", "REVIEWER_ACTIVE_EMAIL"]) vi.stubEnv(name, "");
+    expect(isReviewerAddress(REVIEWER)).toBe(true); expect(isReviewerAddress("hello@keepwise.uk")).toBe(false);
+  });
   it.each(["123456", "12345678901", "48291057ab", "4829 105736"])("needs a ten-digit code: %s", (code) => {
     on(); vi.stubEnv("REVIEWER_NONE_CODE", code); expect(reviewerAccount(REVIEWER)).toBeNull();
   });

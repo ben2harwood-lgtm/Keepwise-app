@@ -199,7 +199,7 @@ export async function endNow(db: SupabaseClient, config: StripeConfig, sub: Memb
 
 /** Check for an unfinished void even after the webhook. A redirect can also beat that webhook. */
 export function needsEndNowCheck(sub: MemberSubscription, result?: string): boolean {
-  return sub.status === "canceled" || ((sub.status === "past_due" || renewalOwed(sub)) && (result === "ended" || result === "held"));
+  return sub.status === "canceled" || ((canEndNow(sub.status) || renewalOwed(sub)) && (result === "ended" || result === "held"));
 }
 
 /** A redirect alone cannot confirm that the unpaid renewal was cleared. */

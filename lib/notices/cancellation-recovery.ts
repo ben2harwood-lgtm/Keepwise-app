@@ -51,6 +51,8 @@ const GIFT_CALLS = 5;
 const CANCELLATION_CALLS = 16;
 /** Left for the gift list, the held refunds and support's email. */
 const LAST_CALLS = 4;
+/** Of those, support's email: its place, then the email. */
+const SUPPORT_CALLS = 2;
 const TICK_MS = 5 * 60_000;
 /** Starts one further along on each run, so one that always fails never keeps the others waiting. */
 const inTurn = <T,>(rows: T[], now: Date): T[] => {
@@ -74,7 +76,7 @@ async function recoverGifts(db: SupabaseClient, budget: RequestBudget, now: Date
           const config = stripeConfig();
           if (!config) throw new Error("billing_unavailable");
           // The first key is the buyer's own (lib/billing/gift-refund.ts). A closed one is never asked for again.
-          await refundPayment(row.payment, row.amount, config, db, budget.fetch(), `kws-gift-refund-${row.payment}`); sent = true;
+          await refundPayment(row.payment, row.amount, config, db, budget.fetch(fetch, LAST_CALLS), `kws-gift-refund-${row.payment}`); sent = true;
         } catch { /* Told below, and tried again on the next run. */ }
       }
       // Stripe's own message marks it refunded, usually within a minute.
@@ -92,18 +94,19 @@ async function recoverGifts(db: SupabaseClient, budget: RequestBudget, now: Date
 /** Finishes the refunds we owe, then says how many need a person. Told on every run until each is closed (docs/launch/SUBSCRIPTIONS.md). */
 async function heldRefunds(db: SupabaseClient, budget: RequestBudget, now: Date, dryRun: boolean): Promise<string[]> {
   let left: number;
-  try { left = await settleOwedRefunds(db, stripeConfig(), now, budget.fetch(), dryRun, () => budget.room(GIFT_CALLS + 2)); }
+  try { left = await settleOwedRefunds(db, stripeConfig(), now, budget.fetch(fetch, SUPPORT_CALLS), dryRun, () => budget.room(GIFT_CALLS + SUPPORT_CALLS)); }
   catch { return ["failed refunds: the list could not be read, check kws_refund_holds"]; }
   return left ? [`failed refunds: ${left} to return by hand, check kws_refund_holds and "A refund that failed" in docs/launch/SUBSCRIPTIONS.md`] : [];
 }
 
-/** Only opaque request keys go to support. Repeated identical alerts share a key for six hours. */
-async function alertBen(db: SupabaseClient, sender: EmailSender, lines: string[], now: Date): Promise<boolean> {
-  const text = ["Check notice_acknowledgements by key. Verify delivery and Stripe before intervening. See docs/notices/NOTICES.md.", ...lines].join("\n");
+/** Only opaque request keys go to support. Each run starts at a different place in the work, so the lines are sorted. Repeated identical alerts share a key for six hours. */
+async function alertBen(db: SupabaseClient, sender: EmailSender, budget: RequestBudget, lines: string[], now: Date): Promise<boolean> {
+  const text = ["Check notice_acknowledgements by key. Verify delivery and Stripe before intervening. See docs/notices/NOTICES.md.", ...[...lines].sort()].join("\n");
   const digest = createHash("sha256").update(text).digest("hex");
   const idempotencyKey = `cancellation-support:${Math.floor(now.getTime() / (6 * HOUR))}:${digest}`;
   // Two of the day's support emails are kept for the one about reminders (owner-alert.ts).
   if (!await supportPlace(db, sender, idempotencyKey, now, SUPPORT_EMAILS_A_DAY - 2)) return false;
+  budget.spend();
   await sender.send({ to: "hello@keepwise.uk", subject: "KeepWise cancellations need attention", text, html: `<pre>${text}</pre>`, idempotencyKey });
   return true;
 }
@@ -129,7 +132,7 @@ export async function recoverCancellations(client: SupabaseClient, sender: Email
       try {
         const sub = await memberSubscription(db, { id: row.user_id }, row.subscription_id);
         if (sub) {
-          const result = await processCancellation(db, sub, row, "recovery", budget.fetch());
+          const result = await processCancellation(db, sub, row, "recovery", budget.fetch(fetch, LAST_CALLS));
           pending = result === false;
           if (result === true) recovered++;
         }
@@ -143,7 +146,7 @@ export async function recoverCancellations(client: SupabaseClient, sender: Email
   let alerted: boolean | undefined;
   if (!dryRun && alerts.length) {
     console.error("cancellation_needs_support", { count: alerts.length });
-    if (sender) alerted = await alertBen(db, sender, alerts, now);
+    if (sender) alerted = await alertBen(db, sender, budget, alerts, now);
   }
   if (sendUnavailable || (!dryRun && !sender)) throw new Error("cancellation_sender_unavailable");
   return { dryRun, outstanding: data.length + gifts.outstanding, recovered, waiting, needsSupport: alerts.length,

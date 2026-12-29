@@ -7,8 +7,8 @@ export const PAYMENT_FAILED_CLAIMS = ["CLM-400-136", "CLM-400-137", "CLM-400-139
 const RENEWAL_WORDS = Array.from({ length: 19 }, (_, i) => `CLM-400-${215 + i}`).filter(id => id !== "CLM-400-230");
 
 /** Required membership emails: the confirmation, reminders, the renewal's 14 days (s266) and the end notice (s261(3)(a)). */
-export const REQUIRED_EMAIL_CLAIMS = ["CLM-160", ...["030", "047", "048", "063", "064",
-  "123", "130", "131", "132", "133", "135", "143"].map(n => `CLM-400-${n}`), ...RENEWAL_WORDS];
+export const REQUIRED_EMAIL_CLAIMS = ["CLM-160", ...["047", "048", "063", "064",
+  "123", "130", "131", "132", "133", "135", "143", "280"].map(n => `CLM-400-${n}`), ...RENEWAL_WORDS];
 /** What the account and the library say about refunds and payments we can't check. */
 const ACCOUNT = ["100", "101", "102", "103", "191", "192", "194"].map(n => `CLM-400-${n}`);
 /**
@@ -21,5 +21,5 @@ export const requiredEmailWordingReady = () => [...REQUIRED_EMAIL_CLAIMS, ...ACC
 export const GIFT = [...Array.from({ length: 13 }, (_, i) => 160 + i), 205, 206, 207, 208, 209, 210, 213].map(n => `CLM-400-${n}`);
 export const giftWordingReady = () => GIFT.every(claimSignedOff);
 /** Gift lines already in use that Ben has not approved yet. With those above, no gift is sold for real money until he has. */
-export const GIFT_SALE = ["024", "036", "037", "038", "039", "040", "041", "042", "043", "044", "045", "060", "061", "173", "174", "211", "212"].map(n => `CLM-400-${n}`);
+export const GIFT_SALE = ["024", "036", "037", "038", "039", "040", "041", "042", "043", "044", "045", "060", "061", "173", "174", "211", "212", "320", "322", "323"].map(n => `CLM-400-${n}`);
 export const giftSaleWordingReady = () => giftWordingReady() && GIFT_SALE.every(claimSignedOff);

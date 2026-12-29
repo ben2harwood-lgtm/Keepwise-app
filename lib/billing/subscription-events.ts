@@ -467,6 +467,12 @@ interface SubscriptionCharge { paymentId: string; amount: number; created: strin
 /** Past this many payments, reading each one alone would take more requests than a Worker may make in one go. */
 const READ_ALONE = 3;
 
+/** A renewal bill with one plain period that was already over when the money was taken. Any other bill counts as usual. */
+function paidAfterItsPeriod(invoice: Record<string, unknown>, paidAt: string): boolean {
+  const lines = (invoice.lines ? list(invoice.lines) : []).filter((line) => object(line.parent ?? {}).type === "subscription_item_details");
+  return invoice.billing_reason === "subscription_cycle" && lines.length === 1 && instant(object(lines[0].period).end) <= paidAt;
+}
+
 /** The first full refund and the remaining payments on the subscription, from Stripe's own record. */
 async function subscriptionCharges(id: string, config: StripeConfig, fetcher: typeof fetch, renewalsAfter?: string) {
   const query = new URLSearchParams({ subscription: id, status: "paid", limit: "100", "expand[]": "data.payments" });
@@ -506,6 +512,8 @@ async function subscriptionCharges(id: string, config: StripeConfig, fetcher: ty
         typeof charge.amount !== "number" || typeof charge.amount_refunded !== "number" ||
         charge.refunded !== (charge.amount_refunded === charge.amount)) throw new Error("stripe_charge");
     const created = captureTime(charge, paid[0]);
+    // A bill paid after its own period had passed opened nothing (overduePayment), so giving it back ends nothing either.
+    if (charge.refunded && paidAfterItsPeriod(invoice, created)) continue;
     if (charge.refunded) {
       const at = await fullRefundTime(chargeId, charge.amount, config, fetcher).catch((error: Error) => {
         if (error.message !== "stripe_refund_pending") throw error;
@@ -621,7 +629,10 @@ export async function settleOwedRefunds(db: SupabaseClient, config: StripeConfig
   const { data, error } = await db.from("kws_refund_holds").select("payment_id,amount_pence,owed,held_at").is("closed_at", null);
   if (error || !Array.isArray(data)) throw new Error("billing_unavailable");
   let people = 0;
-  for (const row of [...data].sort((a, b) => Date.parse(a.held_at) - Date.parse(b.held_at))) {
+  // Oldest first, but each hour starts one further on, so refunds that stay pending never keep a newer one from being asked for.
+  const rows = [...data].sort((a, b) => Date.parse(a.held_at) - Date.parse(b.held_at));
+  const from = rows.length ? Math.floor(+now / 3_600_000) % rows.length : 0;
+  for (const row of [...rows.slice(from), ...rows.slice(0, from)]) {
     const late = +now - Date.parse(row.held_at) > REFUND_WAIT_DAYS * 86_400_000;
     // Only while there is room, so a run stays inside the host's limit on outgoing calls.
     if (!row.owed || !config || dryRun || !room()) { if (!row.owed || late || !config) people++; continue; }

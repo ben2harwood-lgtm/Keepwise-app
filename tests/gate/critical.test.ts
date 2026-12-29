@@ -65,7 +65,8 @@ it.each(["r0", "r0m", "r1"])("walks the %s sitemap and checks the right exclusio
   expect(closed.includes("/library/academy")).toBe(release === "r0" || !academyOpens("/library/academy"));
   expect(open.includes("/course")).toBe(release !== "r0" && COURSE_OPEN);
   expect(open.filter(path => closed.includes(path))).toEqual([]);
-  expect(release === "r1" ? open : closed).toEqual(expect.arrayContaining(["/pricing", "/checkout/system", "/gift"]));
+  expect(release === "r1" ? open : closed).toEqual(expect.arrayContaining(["/pricing", "/checkout/system"]));
+  expect(release === "r0" ? closed : open).toContain("/gift"); // For a gift already bought. It sells nothing in r0m.
   expect(release === "r0" ? closed : open).toEqual(expect.arrayContaining(["/sign-in"]));
   expect(open).not.toContain("/request-check");
 });

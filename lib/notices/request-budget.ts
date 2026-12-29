@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { isRedirect } from "../no-redirect-fetch";
 
 /**
  * Cloudflare's free plan stops a request after 50 outgoing calls, and a run stopped there loses what it was doing. A run
@@ -32,13 +33,19 @@ export class RequestBudget {
     } });
   }
 
-  /** Every try counts, also one that fails. Nothing goes anywhere but PLACES. */
-  fetch(fetcher: typeof fetch = fetch): typeof fetch {
+  /**
+   * Nothing goes anywhere but PLACES, not even when one of them sends it on. Every try counts, also one that fails. None starts once only `keep` calls are left, so work that turns out longer than
+   * expected stops like a lost connection, can still be recorded, and goes on in the next run.
+   */
+  fetch(fetcher: typeof fetch = fetch, keep = 0): typeof fetch {
     return (async (...args: Parameters<typeof fetch>) => {
+      if (!this.room(1 + keep)) throw new Error("requests_spent");
       this.spend();
       const to = args[0] instanceof Request ? args[0].url : String(args[0]);
       if (!URL.canParse(to) || !PLACES.includes(new URL(to).origin)) throw new Error("unexpected_destination");
-      return fetcher(...args);
+      const answer = await fetcher(args[0], { ...args[1], redirect: "manual" });
+      if (isRedirect(answer)) throw new Error("unexpected_destination");
+      return answer;
     }) as typeof fetch;
   }
 }

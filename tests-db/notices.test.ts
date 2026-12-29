@@ -10,6 +10,7 @@ import { createClient } from "@supabase/supabase-js";
 import { startStack } from "../scripts/local-stack/stack.mjs";
 import { KEYS } from "../scripts/local-stack/config.mjs";
 import { runNotices } from "../lib/notices/job";
+import { ukQuarter, ukWeek } from "../lib/notices/periods";
 import { followingRenewal } from "../lib/billing/subscription";
 import { expectedPence, gbpPence, type Plan } from "../lib/pricing";
 import type { EmailMessage, EmailSender } from "../lib/notices/provider";
@@ -294,6 +295,19 @@ describe("kwn_notices", () => {
     const never = await adult();
     expect(await claim(never, "checkin", `${never}:P1`)).toBeNull();
     expect(await claim(never, "renewal_late", `${never}:R1`)).not.toBeNull();
+  });
+
+  it("an adult who turned an email off and on again after its period began waits for the next one (Astra roll-80 Q04 J01-8)", async () => {
+    const starts = async (key: string) => (await rows<{ s: Date | null }>("select kwn_period_start($1) as s", [`u:${key}`]))[0].s;
+    // The same moments as lib/notices/periods.ts, across summer time and a week that belongs to the next year.
+    for (const day of ["2027-01-01T12:00:00Z", "2027-04-01T12:00:00Z", "2027-07-15T12:00:00Z", "2026-12-31T12:00:00Z", "2030-12-31T12:00:00Z", "2027-03-29T12:00:00Z"])
+      for (const period of [ukQuarter(new Date(day)), ukWeek(new Date(day))]) expect(await starts(period.key), period.key).toEqual(period.start);
+    expect(await starts("P1")).toBeNull();
+    for (const [kind, { key, start }] of [["checkin", ukQuarter(NOW)], ["radar", ukWeek(NOW)]] as const) {
+      const u = await optedIn(); const since = (when: Date) => rows(`update notice_choices set ${kind}_since = $2 where user_id = $1`, [u, when]);
+      await since(new Date(start.getTime() + 60_000)); expect(await claim(u, kind, `${u}:${key}`)).toBeNull();
+      await since(start); expect(await claim(u, kind, `${u}:${key}`)).toMatch(/-/);
+    }
   });
 
   it("a claim waits for a deletion or an unsubscribe under way, without a deadlock, and then sends nothing", async () => {
@@ -830,11 +844,13 @@ describe("kwn_notices", () => {
       // The new request was refused. The first may still have gone.
       await d.finish(again, "failed", 8); expect(await d.used()).toBe(1);
     });
-    it("support's own emails take places too, and only a few", async () => {
+    it("support's own emails have only a few places, and never take a member's (Astra roll-80 Q04 J01-3)", async () => {
       const d = await day("support"); const u = await adult();
       const ask = async (request: string) => (await rows<{ ok: boolean }>("select kwn_support_place($1, $2, 2) as ok", [request, d.when(0)]))[0].ok;
       expect([await ask("a"), await ask("a"), await ask("b"), await ask("c")]).toEqual([true, true, true, false]);
-      expect(await d.take(u, `${randomUUID()}:a`, 1, 2)).toMatchObject({ capped: true });
+      const mine = await d.take(u, `${randomUUID()}:a`, 1, 1); expect(mine).toMatchObject({ capped: false });
+      expect(await rows("select kwn_reword($1, $2, $3, 2, $4) as ok", [mine.id, mine.claim, d.when(2), "a".repeat(64)])).toEqual([{ ok: "moved" }]);
+      expect(await d.take(u, `${randomUUID()}:b`, 3, 2)).toMatchObject({ capped: true });
     });
   });
 
@@ -881,11 +897,24 @@ describe("kwn_notices", () => {
       expect(await rows(`select kwn_finish($1, 'sent', $2, $3, ${OWN_CLAIM}) as ok`, [send, mail, at(0.02)])).toEqual([{ ok: true }]);
       expect(await row()).toMatchObject([{ state: "sent", provider_id: mail }]);
     }
-    // An older request than the one the send is on now is kept apart, and one for a send that has gone is nothing.
+    // An older request than the one the send is on now did go too. It and what became of it are recorded, and the newer one is
+    // left as it is (Astra roll-80 Q04 J01-1). One for a send that has gone is nothing.
     const u = await adult(); const send = (await claim(u, "renewal_late", `${randomUUID()}:a`))!; const old = pid("em");
-    expect(await accepted(send, ms - 1000, old)).toEqual([{ ok: false }]);
-    expect(await rows("select state from notice_sends where id = $1", [send])).toEqual([{ state: "claimed" }]);
-    expect(await rows("select send_id from notice_late_receipts where provider_id = $1", [old])).toEqual([{ send_id: send }]);
+    const now = () => rows("select state, provider_id, basis_at, delivered_at from notice_sends where id = $1", [send]);
+    await rows("insert into notice_late_receipts(provider_id, send_id, accepted_at) values ($1, $2, $3)", [old, send, NOW.toISOString()]);
+    await rows("select kwn_delivery_event($1, 'sent', $2)", [old, at(0.009)]);
+    expect(await accepted(send, ms - 1000, old)).toEqual([{ ok: true }]);
+    expect(await now()).toEqual([{ state: "claimed", provider_id: null, basis_at: NOW, delivered_at: null }]);
+    await rows("select kwn_delivery_event($1, 'delivered', $2)", [old, at(0.01)]);
+    expect(await now()).toEqual([{ state: "claimed", provider_id: null, basis_at: NOW, delivered_at: new Date(at(0.01)) }]);
+    expect(await rows("select send_id, basis_at, dispatched_at, delivered_at from notice_deliveries where provider_id = $1", [old]))
+      .toEqual([{ send_id: send, basis_at: new Date(ms - 1000), dispatched_at: new Date(at(0.009)), delivered_at: new Date(at(0.01)) }]);
+    expect(await rows("select 1 from notice_late_receipts where provider_id = $1", [old])).toEqual([]);
+    expect(await rows("select 1 from notice_events_waiting where provider_id = $1", [old])).toEqual([]);
+    // One that bounced never fails the newer request.
+    const other = (await claim(u, "renewal_late", `${randomUUID()}:a`))!; const bounced = pid("em");
+    await accepted(other, ms - 1000, bounced); await rows("select kwn_delivery_event($1, 'bounced', $2)", [bounced, at(0.01)]);
+    expect(await rows("select state from notice_sends where id = $1", [other])).toEqual([{ state: "claimed" }]);
     expect(await accepted(randomUUID(), ms, pid("em"))).toEqual([{ ok: false }]);
   });
 

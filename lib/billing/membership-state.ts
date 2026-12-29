@@ -43,8 +43,8 @@ export const membershipMessages = {
   past_due: "Your renewal payment failed.",
   paused: "Your membership is paused because a payment is outstanding. You can still end your subscription.",
   stopped: "Your membership is paused. You can still end your subscription.",
-  collecting: "Your renewal payment is being taken.",
-  collectingOpen: "Your membership stays open while we wait for it.",
+  collecting: "We’re waiting for confirmation of your renewal payment.",
+  collectingOpen: (until: string) => `Your membership stays open until ${until} while we wait.`,
   unconfirmed: "We have not been able to confirm your renewal payment, so this membership is paused. It opens again when the payment goes through.",
 };
 const { waiting, ended } = membershipMessages;
@@ -193,7 +193,8 @@ export function membershipState(adult: AccessUser, sub: MemberSubscription | nul
       // Never confirmed, so never open: the confirmation comes first.
       if (!confirmed) return { kind: "waiting", source: "automatic", control, message: waiting };
       const collecting = now < Date.parse(periodEnd) + RENEWAL_GRACE_DAYS * 86_400_000;
-      const open = accessOpen(ownEndsAt(adult), now) ? ` ${membershipMessages.collectingOpen}` : "";
+      // The three days of kws_renewal_grace.sql, so the promise has an end. The last whole day is the one named.
+      const open = ownEnd && accessOpen(ownEnd, now) ? ` ${membershipMessages.collectingOpen(ukDay(new Date(Date.parse(ownEnd) - 1).toISOString()))}` : "";
       return { kind: "expired", source: "automatic", control, message: `Your last paid period ended on ${ukDay(periodEnd)}. ${collecting ? membershipMessages.collecting + open : membershipMessages.unconfirmed} ${guidance} We may still take a payment already due or in progress.` };
     }
     return { kind: "expired", source: "automatic", control: live ? control : null,

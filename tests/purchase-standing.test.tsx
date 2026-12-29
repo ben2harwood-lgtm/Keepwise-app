@@ -273,7 +273,7 @@ describe("KW-A9 checkout page: no second checkout, and refusals land on plain wo
     expect(html).toContain('href="/"');
   });
   it("a renewal still being taken is not called ended", async () => {
-    const message = "Your last paid period ended on 2 June 2027. Your renewal payment is being taken.";
+    const message = "Your last paid period ended on 2 June 2027. We’re waiting for confirmation of your renewal payment.";
     configure(); vi.mocked(purchaseDetails).mockResolvedValueOnce({ standing: "closed", state: { kind: "expired", source: "automatic", control: null, message } });
     const html = renderToStaticMarkup(await CheckoutPage({ params: Promise.resolve({ tier: "system" }) }));
     expect(text(html)).toContain(message);

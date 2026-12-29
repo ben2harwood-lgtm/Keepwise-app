@@ -11,7 +11,7 @@ export function familyNote(plan: Plan) {
   const price = gbpPence(pence);
   const reminders = interval === "month" ? monthlyReminders() : `We email you ${yearlyReminderTiming("each renewal")}.`;
   const note = claimSignedOff("CLM-400-083") && claimSignedOff("CLM-400-084")
-    ? `One membership will cover your household. Your paid period will start on the day you pay. The library will open when your confirmation email arrives or you save the confirmation on screen. It will renew automatically at ${price} a ${interval} unless you cancel.`
+    ? `One membership will cover your household. Your paid period will start on the day you pay. The library will open when we record delivery of your confirmation email, or when you confirm that you have saved your copy. It will renew automatically at ${price} a ${interval} unless you cancel.`
     : claimSignedOff("CLM-871") ? purchaseCopy.renewal : "";
   return `${note} ${reminders}`.trim();
 }

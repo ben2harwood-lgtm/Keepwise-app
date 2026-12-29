@@ -59,7 +59,7 @@ async function call(env, job) {
     // Erasing has its own switch (RETENTION_ERASE), and Apple its own keys. Off is a choice, not a fault.
     if (response.ok || ((job.name === "retention" || job.name === "apple") && response.status === 409)) return null;
     const late = job.name === "retention" && response.status === 500 ? Number(response.headers.get("x-overdue")) || 0 : 0;
-    return `status ${response.status}${late ? `, ${late} overdue` : ""}`;
+    return `status ${response.status}${late ? `, ${late} overdue` : ""}${response.headers.get("x-emails-refused") ? ", no email accepted" : ""}`;
   } catch { return "no answer"; }
 }
 
@@ -101,6 +101,8 @@ export async function tick(env, now, { wait = (ms) => new Promise((done) => setT
       await wait(RETRY_AFTER_MS); problem = await call(env, job);
       // A deletion that missed its time limit is told to support whatever the second try answers. Its own count is newer.
       if (first.endsWith("overdue") && !problem?.endsWith("overdue")) problem = problem ? `${problem}, after ${first}` : first;
+      // Emails the provider would not take wait their turn, so the second try finds nothing to send. That is no recovery.
+      if (first.endsWith("no email accepted")) problem ??= first;
     }
     if (problem) failures.push({ name: job.name, problem });
   }

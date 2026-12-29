@@ -7,6 +7,7 @@ import { checkoutOpenNow, databaseCheckoutIo, prepareCheckout, START_NOW_FIELD, 
 import { checkoutContext, nativeCheckoutSession, nativeTerminalUnpaid, stripeConfig, stripePriceId } from "../../../../lib/billing/fulfilment";
 import { giftSalesAvailable, requestHost } from "../../../../lib/billing/available";
 import { brand } from "../../../../lib/brand";
+import { adultTag } from "../../../../lib/household/adult-tag";
 import { getDb } from "../../../../lib/db";
 import { giftConfirmation, giftConfirmationSaved } from "../../../../lib/billing/gift";
 import { requestGiftRefund } from "../../../../lib/billing/gift-refund";
@@ -24,7 +25,7 @@ export async function POST(request: Request): Promise<Response> {
   try {
     const form = await readAuthForm(request);
     const action = form.get("action");
-    const fields = action === "buy" ? [START_NOW_FIELD] : action === "redeem" ? [START_NOW_FIELD, "code"]
+    const fields = action === "buy" ? [START_NOW_FIELD, "owner"] : action === "redeem" ? [START_NOW_FIELD, "owner", "code"]
       : action === "saved" ? ["intent", "day"] : action === "issue" || action === "replace" ? ["intent", "version"] : ["intent"];
     if (!action || !["buy", "redeem", "issue", "replace", "refund", "confirm", "saved"].includes(action) ||
         form.size !== fields.length + 1 || fields.some(key => form.getAll(key).length !== 1)) return invalid();
@@ -38,6 +39,8 @@ export async function POST(request: Request): Promise<Response> {
     const buyer = session.user.id;
     const mode = config.mode;
     if (action === "buy" || action === "redeem") {
+      // Another adult may have signed in since this page was opened. Nothing is bought for, or used up on, their account.
+      if (form.get("owner") !== adultTag(buyer)) return redirect("/gift?result=held");
       const now = new Date();
       const wording = form.get(START_NOW_FIELD);
       if (wording !== startNowWording(now).version || !checkoutOpenNow(now)) return redirect("/gift?result=changed");

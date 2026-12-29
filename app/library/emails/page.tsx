@@ -4,6 +4,7 @@ import { getAdultSession } from "../../../lib/auth/session";
 import { foundingDisclosed } from "../../../lib/billing/founding";
 import { getDb } from "../../../lib/db";
 import { AdultPage } from "../../../components/household/AdultPage";
+import { AdultField } from "../../../components/household/AdultField";
 import { adultTag } from "../../../lib/household/adult-tag";
 import { claimSignedOff } from "../../../lib/trust/claims";
 import { MemberFrame } from "../../../lib/member/ui";
@@ -53,14 +54,14 @@ export default async function EmailsPage(props: { searchParams?: Promise<{ resul
       <p>{choices.checkin ? "New quarterly reminders are unavailable just now." : "Quarterly check-in reminders are unavailable just now."}</p>
       {/* Stopping never depends on the sender: an unticked (absent) box turns reminders off. */}
       {choices.checkin && <form action="/api/notices/choices" method="post">
-        <input type="hidden" name="form" value="emails" />
+        <input type="hidden" name="form" value="emails" /><AdultField id={session.user.id} />
         <p>Your quarterly reminders are on.</p>
         <button className="button" type="submit">Stop quarterly reminders</button>
       </form>}</article>
     : !sends && !choices.checkin ? <article className="card"><h2>Emails you can choose</h2>
       <p>{sends === null ? "Quarterly check-in reminders are unavailable just now." : "Quarterly check-in reminders are only for adults with their own paid membership."}</p></article>
     : <form action="/api/notices/choices" method="post" className="card">
-      <input type="hidden" name="form" value="emails" />
+      <input type="hidden" name="form" value="emails" /><AdultField id={session.user.id} />
       <h2>Emails you can choose</h2>
       <p><label><input type="checkbox" name="checkin" defaultChecked={choices.checkin} /> Email me a family check-in reminder each quarter, while I have my own paid membership.</label></p>
       <p>This is optional. We save your choice and when you made it with your account. If you stay eligible, your first reminder comes at the start of the next quarter. Each reminder has a link to stop it, and you can untick the box here.</p>

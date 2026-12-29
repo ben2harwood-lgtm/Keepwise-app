@@ -45,6 +45,7 @@ import { isReviewPurchaser } from "../../lib/auth/reviewer";
 import { adultTag } from "../../lib/household/adult-tag";
 import { APPLE_ACCOUNT, APPLE_MANAGE, APPLE_REFUND, appleLine, appleLinesReady, appleStanding, appleTwiceReady, type AppleStanding } from "../../lib/billing/apple/standing";
 import { appleStore } from "../../lib/billing/apple/store";
+import { APPLE_RETENTION } from "../../lib/payment-retention";
 import AppSaveLink from "../../components/AppSaveLink";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Your account" };
@@ -257,11 +258,11 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
       {/* Until the words are approved, the line from /account/delete, so nobody is left with nothing after a request that failed. */}
       {claimSignedOff("CLM-400-014") ? <>{unconfirmedBefore}<a href={`mailto:${brand.supportEmail}`}>email us</a>{unconfirmedAfter}</>
         : <>Need help? Email <a href={`mailto:${brand.supportEmail}`}>{brand.supportEmail}</a>.</>}
-      {claimSignedOff("CLM-400-066") && claimSignedOff("CLM-400-054") && <> <Link prefetch={false} href="/account">Check your account again</Link> {claimSignedOff("CLM-400-102") ? "in a few minutes. Send your cancellation before the deadline, even if we haven’t confirmed your request yet." : "in a few minutes before you try again."}</>}
+      {claimSignedOff("CLM-400-066") && claimSignedOff("CLM-400-102") && <> <Link prefetch={false} href="/account">Check your account again</Link> in a few minutes. Send your cancellation before the deadline, even if we haven’t confirmed your request yet.</>}
     </p>}
     <div className={styles.actions}>
       <p><Link prefetch={false} href="/library">{state.kind === "waiting" && state.source !== "covered" ? "Check your confirmation" : "Open your membership"}</Link></p>
-      {SUBSCRIPTION_BILLING_READY && sales && <p data-kw-buy><Link prefetch={false} href="/gift">{GIFT_SALES_READY ? "Give a membership or use a gift code" : "Gift membership"}</Link></p>}
+      {SUBSCRIPTION_BILLING_READY && <p data-kw-buy><Link prefetch={false} href="/gift">{sales && GIFT_SALES_READY ? "Give a membership or use a gift code" : "Gift membership"}</Link></p>}
       <p><Link prefetch={false} href="/library/emails">Choose your emails</Link></p>
     </div>
     {membership && <Membership sub={membership} state={own} progress={progress} storeApp={storeApp} payments={payments}
@@ -288,7 +289,8 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
         <h2>Gift membership</h2>
         <p>{!storeApp && <>{gbp(purchase.amount_pence / 100)} · </>}{purchase.refunded ? "Refunded" : purchase.paid_at ? "Paid" : "Payment not confirmed"}</p>
         {purchase.paid_at && <p><Link prefetch={false} href={`/account/receipt?purchase=${purchase.id}`}>View and print receipt</Link></p>}
-        {SUBSCRIPTION_BILLING_READY && sales && !purchase.refunded && <Link prefetch={false} data-kw-buy href="/gift">Manage your gifts</Link>}
+        {/* Shown when buying is closed too: the buyer still needs their code, their record or their refund. */}
+        {SUBSCRIPTION_BILLING_READY && !purchase.refunded && <Link prefetch={false} data-kw-buy href="/gift">Manage your gifts</Link>}
       </article>;
       let status = purchase.refunded ? "confirmed" : "none";
       let refundUnavailable = false;
@@ -326,7 +328,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
       <p>This account has {browsers === 1 ? "a browser" : `${browsers} browsers`} in a shared household plan. You can leave from here at any time, even without the browser you joined with. Nobody is emailed, but the other adults will see that you left, and they keep their copy of the shared plan.</p>
       <p>Any access the other adults have through your membership ends straight away, and they may notice. Any access you have through theirs ends too.</p>
       <AbuseFirst id="leave-watched" />
-      <form action="/api/account/household" method="post"><input type="hidden" name="action" value="leave" />
+      <form action="/api/account/household" method="post"><AdultField id={session.user.id} /><input type="hidden" name="action" value="leave" />
         <button className="button button-secondary" type="submit">Leave shared households</button></form>
     </>}
     <section className="kw-glass">
@@ -344,6 +346,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
       {deletion && <p><Link prefetch={false} href="/account/delete">Delete my account</Link></p>}
       <p>Contact <a href={`mailto:${brand.supportEmail}`}>{brand.supportEmail}</a> to correct or delete your account. No deletion request has been submitted by viewing this page.</p>
       <p>After account deletion we keep payment records, including amounts, dates and provider references. See the <Link href="/privacy">privacy notice</Link> for retention and provider details.</p>
+      {appleStore() !== null && claimSignedOff("CLM-400-351") && <p>{APPLE_RETENTION}</p>}
       <p>Remove downloaded files and backups separately on each device, especially if you share it.</p>
       {clearsHere}
       <form action="/auth/sign-out" method="post"><AdultField id={session.user.id} /><button className="button button-secondary">Sign out</button></form>

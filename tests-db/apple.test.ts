@@ -1,4 +1,4 @@
-/** Apple in-app subscriptions (`npm run test:db`): supabase/migrations/kwa_apple.sql on real PostgreSQL. Made-up people and purchases only. */
+/** Apple in-app subscriptions (`npm run test:db`): supabase/migrations/kwa_apple.sql on real PostgreSQL, with kwa_r85_fixes.sql. Made-up people and purchases only. */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { randomBytes, randomUUID } from "node:crypto";
 import { createServer, type AddressInfo } from "node:net";
@@ -43,10 +43,10 @@ const report = ({ original, token = null, from = -5, to = 25, payment = number()
   transactions: more.transactions ?? [{ id: payment, token, purchased_at: at(from), expires_at: at(to), price_milli: 11000, currency: "GBP",
     signed_at: signed, revoked_at: more.revoked ?? null, replaced: false }],
 });
-const apply = (r: Report) => value<{ outcome: string; access?: string; until?: string; name_account?: boolean }>("select kwa_apply($1)", [report(r)]);
+const apply = (r: Report) => value<{ outcome: string; access?: string; until?: string }>("select kwa_apply($1)", [report(r)]);
 const open = async (id: string) => (await rows<{ open: boolean; via_apple: boolean }>(
   "select access_starts <= now() and access_ends > now() as open, via_apple from kws_access_window($1)", [id]))[0];
-const start = (id: string, sharing = true) => value<string | null>("select kwa_start($1, 'uk.keepwise.family.monthly', $2)", [id, sharing]);
+const start = (id: string, sharing = true, signIn: number | null = null) => value<string | null>("select kwa_start($1, 'uk.keepwise.family.monthly', $2, $3)", [id, sharing, signIn]);
 const buyOnWeb = (subject: string) => rows<{ id: string }>("select (kws_create_intent($1, 'family-month', 'price_madeup', 1100, null)).id", [subject]);
 /** A paid web subscription, running unless told otherwise. */
 async function web(person: { id: string; subject: string }, more: { ended?: number; stopping?: boolean } = {}) {
@@ -65,7 +65,7 @@ const alerts = (kind: string) => rows<{ key: string }>("select key from kwa_aler
 describe("what Apple has been paid for", () => {
   it("opens the pages to the end of the paid time, and a renewal carries on", async () => {
     const a = await adult(); const original = number();
-    expect(await apply({ original, token: a.id, from: -20, to: 10 })).toMatchObject({ outcome: "recorded", access: "open", name_account: false });
+    expect(await apply({ original, token: a.id, from: -20, to: 10 })).toMatchObject({ outcome: "recorded", access: "open" });
     expect(await open(a.id)).toEqual({ open: true, via_apple: true });
     const renewed = await apply({ original, token: a.id, from: 10, to: 40, signed: at(0) });
     expect(Date.parse(renewed.until!)).toBeGreaterThan(Date.now() + 39 * DAY);
@@ -96,6 +96,13 @@ describe("what Apple has been paid for", () => {
     await apply({ original, token: a.id, from: -5, to: 25 });
     await apply({ original, token: a.id, payment: next, from: 0, to: 365, plan: "plus-year", signed: at(0) });
     await apply({ original, token: a.id, payment: next, from: 0, to: 365, plan: "plus-year", status: "revoked", auto_renew: false, revoked: at(0) });
+    expect((await open(a.id))?.open ?? false).toBe(false);
+  });
+  it("counts it once in whichever order the two payments are reported", async () => {
+    const a = await adult(); const original = number(); const next = { original, token: a.id, payment: number(), from: 0, to: 365, plan: "plus-year" };
+    await apply({ ...next, signed: at(-0.01) });
+    await apply({ original, token: a.id, from: -5, to: 25, signed: at(-0.02) }); // The older payment, late.
+    await apply({ ...next, status: "revoked", auto_renew: false, revoked: at(0) });
     expect((await open(a.id))?.open ?? false).toBe(false);
   });
   it("refuses a report from the future or from the other environment", async () => {
@@ -132,16 +139,13 @@ describe("whose it is", () => {
     expect((await open(a.id)).open).toBe(true); expect(await open(b.id)).toBeUndefined();
     expect(await apply({ original, token: a.id, claimer: a.id })).toMatchObject({ outcome: "recorded" });
   });
-  it("bought with no account, opens nothing until one device claims it after a fresh code, and only once", async () => {
-    const [a, b] = [await adult(), await adult()]; const original = number(); const payment = number();
+  it("bought with no account, is never given to whoever sends it, and support is told once", async () => {
+    const [a, b] = [await adult(), await adult()]; const original = number(); const payment = number(); const before = (await alerts("no_account")).length;
     expect(await apply({ original, payment })).toMatchObject({ outcome: "unclaimed" });
-    expect(await apply({ original, payment, claimer: a.id })).toEqual({ outcome: "needs_support" });
-    expect(await apply({ original, payment, claimer: a.id, restore: true })).toEqual({ outcome: "sign_in_again" });
-    expect(await open(a.id)).toBeUndefined();
-    const both = await Promise.all([a, b].map(p => apply({ original, payment, claimer: p.id, restore: true, fresh: true })));
-    expect(both.map(x => x.outcome).sort()).toEqual(["other_account", "recorded"]);
-    expect(both.find(x => x.outcome === "recorded")!.name_account).toBe(true);
-    // Apple's own later messages still have no account number, and change nothing about whose it is.
+    for (const person of [a, b]) expect(await apply({ original, payment, claimer: person.id, restore: true, fresh: true })).toEqual({ outcome: "needs_support" });
+    expect(await open(a.id)).toBeUndefined(); expect((await alerts("no_account")).length).toBe(before + 1);
+    // Once support has checked whose it is and Apple holds that account, Restore records it. Later messages with no account change nothing.
+    expect(await apply({ original, payment, token: a.id, claimer: a.id, restore: true })).toMatchObject({ outcome: "recorded", access: "open" });
     expect(await apply({ original, from: 25, to: 55 })).toMatchObject({ outcome: "recorded" });
   });
   it("can't be claimed once it is over", async () => {
@@ -177,6 +181,41 @@ describe("one membership for a household", () => {
     expect((await Promise.all([start(a.id), start(b.id)])).sort()).toEqual([null, "pending"].sort());
     await rows("update kwa_reservations set until = now() - interval '1 second'");
     expect(await start(b.id)).toBeNull();
+  });
+  it("holds an adult's second sign-in back, and lets the first try again after closing Apple's sheet", async () => {
+    const a = await adult();
+    expect((await Promise.all([start(a.id, true, 1), start(a.id, true, 2)])).sort()).toEqual([null, "pending"].sort());
+    await rows("delete from kwa_reservations where user_id = $1", [a.id]);
+    expect(await start(a.id, true, 1)).toBeNull(); expect(await start(a.id, true, 1)).toBeNull(); expect(await start(a.id, true, 2)).toBe("pending");
+    await rows("update kwa_reservations set until = now() - interval '1 second' where user_id = $1", [a.id]);
+    expect(await start(a.id, true, 2)).toBeNull();
+  });
+  it("keeps a purchase waiting when Apple reports an older subscription that has ended (Astra roll-96 Q03 J01-5)", async () => {
+    const a = await adult(); const old = { original: number(), token: a.id, payment: number(), from: -40, to: -10, status: "expired", auto_renew: false };
+    await apply(old); expect(await start(a.id, true, 1)).toBeNull();
+    await apply(old); expect(await start(a.id, true, 2)).toBe("pending");
+    await expect(buyOnWeb(a.subject)).rejects.toThrow("apple_membership");
+    await apply({ original: number(), token: a.id });
+    expect(await value("select count(*)::int from kwa_reservations where user_id = $1", [a.id])).toBe(0);
+  });
+  it("keeps the web checkout closed while Apple retries a co-member's payment", async () => {
+    const [a, b, t, u] = [await adult(), await adult(), await adult(), await adult()]; await household(a.id, b.id); await household(t.id, u.id);
+    const original = number(); await apply({ original, token: a.id, from: -31, to: -1, status: "retry", auto_renew: true });
+    await expect(buyOnWeb(b.subject)).rejects.toThrow("apple_membership");
+    await apply({ original, token: a.id, from: -31, to: -1, status: "expired", auto_renew: false }); expect(await buyOnWeb(b.subject)).toHaveLength(1);
+    await apply({ original: number(), token: t.id, from: -31, to: -1, status: "retry", auto_renew: true, environment: "Sandbox", own_only: true });
+    expect(await buyOnWeb(u.subject)).toHaveLength(1);
+  });
+  it("tells support when one adult pays from two Apple Accounts", async () => {
+    const a = await adult(); await apply({ original: number(), token: a.id }); const twice = async () => (await value<{ twice: boolean }>("select kwa_standing($1)", [a.id])).twice;
+    expect(await twice()).toBe(false);
+    const second = number(); await apply({ original: second, token: a.id }); expect(await twice()).toBe(true);
+    const id = await value<string>("select id from kwa_subscriptions where original_transaction_id = $1", [second]);
+    expect((await alerts("paying_twice")).filter(x => x.key === `twice:${id}`)).toHaveLength(1);
+  });
+  it("tells support once when a reviewer account is charged, without Apple's number", async () => {
+    const original = number(); await rows("select kwa_reviewer_charged($1)", [original]); await rows("select kwa_reviewer_charged($1)", [original]);
+    const told = await alerts("reviewer_charged"); expect(told).toHaveLength(1); expect(told[0].key).toMatch(/^reviewer:[0-9a-f]{16}$/); expect(told[0].key).not.toContain(original);
   });
   it("says why, for each way to be covered already", async () => {
     const people = await Promise.all(Array.from({ length: 6 }, () => adult()));
@@ -272,7 +311,8 @@ describe("the daily check", () => {
   });
   it("is closed to everyone but the server", async () => {
     for (const role of ["anon", "authenticated"]) {
-      expect(await value("select has_function_privilege($1, 'kwa_apply(jsonb)', 'execute')", [role])).toBe(false);
+      for (const name of ["kwa_apply(jsonb)", "kwa_start(uuid,text,boolean,bigint)", "kwa_reviewer_charged(text)", "kwa_paid_elsewhere(uuid)"])
+        expect(await value("select has_function_privilege($1, $2, 'execute')", [role, name]), name).toBe(false);
       expect(await value("select has_table_privilege($1, 'kwa_transactions', 'select')", [role])).toBe(false);
     }
     expect(await value("select has_table_privilege('service_role', 'kwa_transactions', 'select')")).toBe(false);

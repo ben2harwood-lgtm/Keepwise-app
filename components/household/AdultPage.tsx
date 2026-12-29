@@ -30,8 +30,10 @@ export function AdultPage({ owner, children }: { owner: string; children: React.
   const hydrating = useSyncExternalStore(never, () => false, () => true);
   const [shown, setShown] = useState<React.ReactNode>(() => !checked || hydrating ? children : null);
   // The rest of a slow page can arrive after the check, already drawn. It stays hidden (data-kw-sure, app/globals.css)
-  // until the server has been asked (roll-44 Q03 J01-5).
-  const [sure, setSure] = useState(() => !checked || !hydrating || checked.first === owner);
+  // until the server has been asked (roll-44 Q03 J01-5). The first page is drawn before it is told what the check found,
+  // so that is looked at each time, not remembered from then (roll-80 Q07 J01-2).
+  const [told, setTold] = useState(() => !hydrating);
+  const sure = told || !checked || checked.first === owner;
   const other = checked !== null && (checked.adult ?? "") !== owner;
   const unseen = checked !== null && !other && (shown !== children || !sure);
   const wrong = checked?.wrong;
@@ -42,7 +44,7 @@ export function AdultPage({ owner, children }: { owner: string; children: React.
     if (!unseen || !confirm || !answered) return;
     let gone = false;
     let unconfirmed = false;
-    const show = () => { if (!gone) { setShown(children); setSure(true); } };
+    const show = () => { if (!gone) { setShown(children); setTold(true); } };
     void confirm().then((same) => { if (same) show(); else unconfirmed = true; });
     // Without an answer then, the next one was asked for after this arrived, so it counts (Q03 J01-11).
     const stop = answered(() => { if (unconfirmed) show(); });

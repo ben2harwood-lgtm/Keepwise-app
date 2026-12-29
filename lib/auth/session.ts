@@ -88,16 +88,17 @@ export async function verifyProviderIdentity(client: SupabaseClient, token: stri
   // The service names the user and the email field in every real answer, even when the email is blank. One without them
   // says nothing about this adult, so it is an outage and never signs them out (Astra Q11 J01-4).
   // The same goes for the anonymous mark, which every real answer has, and for a time or a phone number that isn't one
-  // (roll-44 Q02 J01-4). The time is left out when the address isn't confirmed.
-  const confirmed: unknown = user?.email_confirmed_at ?? null; const phone: unknown = user?.phone ?? "";
+  // (roll-44 Q02 J01-4). The times are left out when nothing is confirmed. The phone never is: it is blank when there is
+  // none, and without it a phone check could pass for an email one (roll-80 Q06 J01-1).
+  const confirmed: unknown = user?.email_confirmed_at ?? null; const phoneConfirmed: unknown = user?.phone_confirmed_at ?? "";
   if (typeof user?.id !== "string" || !user.id || typeof user.email !== "string" || typeof user.is_anonymous !== "boolean" ||
-      typeof phone !== "string" || (confirmed !== null && (typeof confirmed !== "string" || (confirmed !== "" && !Number.isFinite(Date.parse(confirmed)))))) {
+      typeof user.phone !== "string" || typeof phoneConfirmed !== "string" || (confirmed !== null && (typeof confirmed !== "string" || (confirmed !== "" && !Number.isFinite(Date.parse(confirmed)))))) {
     throw new Error("auth_unavailable");
   }
   if (!user.email || !confirmed || user.is_anonymous) return null;
   // KeepWise signs in by email only and never stores a phone number. A code sent to a phone looks the same in the token
   // as an emailed one ("otp"), so an account that has a phone could pass for a fresh email check (Astra Q11 J01-5).
-  if (phone || user.phone_confirmed_at) return null;
+  if (user.phone || phoneConfirmed) return null;
   return { id: user.id, email: user.email };
 }
 

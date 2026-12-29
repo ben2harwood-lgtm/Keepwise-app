@@ -1033,6 +1033,21 @@ it("J01-2: the UK information waits for the Apple parts of /terms and /privacy, 
   vi.doUnmock("@/lib/trust/claims-slim.generated.json");
 });
 
+it("a line whose approval has ended, or whose record is incomplete, doesn't open buying", async () => {
+  vi.stubEnv("KEEPWISE_PREVIEW", "");
+  const { id, wording } = APPLE_PAYWALL_GATED_COPY.renewal;
+  const row = { id, wording, status: "approved", owner: "Ben", approvedBy: "Ben", approvedOn: "2026-12-28", complete: true, sources: [], surfaces: [], lines: [] };
+  try {
+    for (const [change, shown] of [[{}, true], [{ complete: false }, false], [{ endsOn: "2026-12-28" }, false]] as const) {
+      vi.resetModules();
+      vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-29T12:00:00Z") });
+      vi.doMock("@/lib/trust/claims-slim.generated.json", () => ({ claims: [{ ...row, ...change }] }));
+      const { applePaywallGatedCopy: gatedNow } = await import("@/lib/apple-iap/copy");
+      expect(gatedNow().renewal, JSON.stringify(change)).toBe(shown ? wording : null);
+    }
+  } finally { vi.useRealTimers(); vi.doUnmock("@/lib/trust/claims-slim.generated.json"); }
+});
+
 it("a placeholder never shows, even with every line approved, so a plan still waiting for its words can't be bought", async () => {
   vi.resetModules();
   vi.doMock("@/lib/trust/claims-slim.generated.json", () => ({ claims: claims.map(c =>

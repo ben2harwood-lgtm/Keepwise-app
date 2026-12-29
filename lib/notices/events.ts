@@ -1,6 +1,7 @@
 /**
  * Team 12: the email provider's delivery events (Resend webhooks, signed the Svix way). Accepting an email
- * is not delivering it: a dated "sent" records dispatch, a "delivered" opens access, and a "bounced" event sends the notice again.
+ * is not delivering it: a dated "sent" records dispatch, a "delivered" opens access, and a "bounced" event sends the notice again. "failed" and "suppressed" mean
+ * the email never went, so they count as bounced.
  * Every other event is ignored.
  */
 import { createHmac, timingSafeEqual } from "node:crypto";
@@ -45,7 +46,7 @@ export function deliveryEvent(body: string): DeliveryEvent | null {
   let parsed: unknown;
   try { parsed = JSON.parse(body); } catch { return null; }
   const e = parsed as { type?: unknown; created_at?: unknown; data?: { email_id?: unknown; tags?: unknown } } | null;
-  const event = e?.type === "email.sent" ? "sent" : e?.type === "email.delivered" ? "delivered" : e?.type === "email.bounced" ? "bounced" : null;
+  const event = e?.type === "email.sent" ? "sent" : e?.type === "email.delivered" ? "delivered" : ["email.bounced", "email.failed", "email.suppressed"].includes(String(e?.type)) ? "bounced" : null;
   const providerId = e?.data?.email_id;
   if (!event || typeof providerId !== "string" || !/^[A-Za-z0-9_-]{1,120}$/.test(providerId)) return null;
   const at = typeof e?.created_at === "string" ? new Date(e.created_at) : new Date(NaN);

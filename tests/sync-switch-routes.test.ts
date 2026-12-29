@@ -14,6 +14,7 @@ import { getAdultSession } from "../lib/auth/session";
 import { leaveAllHouseholds } from "../lib/sync/leave";
 import { handleSync } from "../lib/sync/server";
 import { POST as sync } from "../app/api/sync/route";
+import { adultTag } from "../lib/household/adult-tag";
 import { POST as leave } from "../app/api/account/household/route";
 import { pendingOpen } from "./helpers/switch-state";
 
@@ -23,7 +24,7 @@ const device = "6f1c2f4e-3b1a-4c5d-8e9f-0a1b2c3d4e5f";
 const syncCall = (body: unknown) => sync(new Request(`${ORIGIN}/api/sync`, {
   method: "POST", headers: { origin: ORIGIN, "content-type": "application/json" }, body: JSON.stringify(body),
 }));
-const leaveCall = (body = "action=leave", origin = ORIGIN) => leave(new Request(`${ORIGIN}/api/account/household`, {
+const leaveCall = (body = `action=leave&owner=${adultTag("adult")}`, origin = ORIGIN) => leave(new Request(`${ORIGIN}/api/account/household`, {
   method: "POST", headers: { origin, "content-type": "application/x-www-form-urlencoded" }, body,
 }));
 afterEach(() => { vi.clearAllMocks(); vi.unstubAllEnvs(); });
@@ -52,11 +53,14 @@ it("while paused, sync accepts only leaving", async () => {
 it("the account page can leave every household, live or paused, same origin and signed in only", async () => {
   vi.stubEnv("APP_URL", ORIGIN); vi.stubEnv("SYNC_PAUSED", "1");
   expect((await leaveCall(undefined, "https://other.test")).status).toBe(403);
-  for (const body of ["action=stay", "action=leave&user=other", ""]) expect((await leaveCall(body)).status).toBe(400);
+  for (const body of ["action=stay", "action=leave", "action=leave&user=other", ""]) expect((await leaveCall(body)).status).toBe(400);
   vi.mocked(getAdultSession).mockResolvedValue({ status: "absent", user: null });
   expect((await leaveCall()).headers.get("location")).toBe("/sign-in?next=%2Faccount");
   expect(leaveAllHouseholds).not.toHaveBeenCalled();
   vi.mocked(getAdultSession).mockResolvedValue(authenticated);
+  // A page the last adult left open never takes this one out of their household (Astra roll-96 Q01 J01-1).
+  expect((await leaveCall(`action=leave&owner=${adultTag("another")}`)).headers.get("location")).toBe("/account?result=held");
+  expect(leaveAllHouseholds).not.toHaveBeenCalled();
   const done = await leaveCall();
   expect(done.status).toBe(303); expect(done.headers.get("location")).toBe("/account?result=left");
   expect(leaveAllHouseholds).toHaveBeenLastCalledWith({}, "adult");

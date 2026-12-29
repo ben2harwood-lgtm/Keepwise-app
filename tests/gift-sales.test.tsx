@@ -17,15 +17,16 @@ vi.mock("../lib/db", () => ({ getDb: () => ({ rpc: f.rpc, from: f.from }) }));
 vi.mock("../components/SiteHeader", () => ({ SiteHeader: () => null }));
 vi.mock("../components/SiteFooter", () => ({ SiteFooter: () => null }));
 import GiftPage from "../app/gift/page";
+import { adultTag } from "../lib/household/adult-tag";
 import { POST } from "../app/api/billing/gift/route";
-import { GIFT_DELIVERY, GIFT_OFFER } from "../lib/billing/gift";
+import { GIFT_DELIVERY, giftOffer } from "../lib/billing/gift";
 import { paymentMethod, supplyLimits } from "../lib/legal";
 import * as release from "../lib/account-release.mjs";
 import { paymentsAvailable, giftSalesAvailable } from "../lib/billing/available";
 import { prepareCheckout, startNowWording, type CheckoutIo } from "../lib/checkout";
 
 const intent = "12345678-1234-4234-8234-123456789abc"; const HOST = "keepwise.test";
-const post = async (body: string) => (await POST(new Request(`https://${HOST}/api/billing/gift`, { method: "POST", body,
+const post = async (body: string) => (await POST(new Request(`https://${HOST}/api/billing/gift`, { method: "POST", body: body.replace(/^action=(buy|redeem)&/, `action=$1&owner=${adultTag("adult")}&`),
   headers: { origin: `https://${HOST}`, host: HOST, "content-type": "application/x-www-form-urlencoded" } }))).headers.get("location");
 const page = async () => renderToStaticMarkup(await GiftPage({ searchParams: Promise.resolve({}) }));
 const buy = () => post(`action=buy&start_now=${startNowWording().version}`);
@@ -73,7 +74,7 @@ describe("the gift switch", () => {
     f.gifts = true;
     const html = await page();
     const order = html.indexOf('value="buy"');
-    for (const part of [GIFT_OFFER, GIFT_DELIVERY, paymentMethod, supplyLimits]) {
+    for (const part of [giftOffer(), GIFT_DELIVERY, paymentMethod, supplyLimits]) {
       expect(html).toContain(part);
       expect(html.indexOf(part)).toBeLessThan(order);
     }

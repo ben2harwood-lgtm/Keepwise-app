@@ -114,10 +114,11 @@ export async function finishErasure(db: SupabaseClient, receipt: string,
 /** Deletion needs an emailed link or code from the last ten minutes. A renewed session never counts as one. */
 export const freshForDeletion = (signedInAt: number | undefined, now = Date.now()) => recentlyProved(signedInAt, 600, now);
 
-/** `ending`: a stored request to end the membership now is still being carried out, or our copy hasn't caught up with it. */
-export async function deletionState(db: SupabaseClient, adult: string): Promise<{ due: string | null; pending: boolean; ending: boolean }> {
+/** `giftOnly`: all that is left to settle is a gift refund. It holds the deletion itself, never the membership.
+ * `ending`: a stored request to end the membership now is still being carried out, or our copy hasn't caught up with it. */
+export async function deletionState(db: SupabaseClient, adult: string): Promise<{ due: string | null; pending: boolean; giftOnly: boolean; ending: boolean }> {
   const { data, error } = await db.rpc("kwe_deletion_state", { adult });
   if (error || typeof data?.pending !== "boolean" ||
       (data.due !== null && !Number.isFinite(Date.parse(data.due)))) throw new Error("erasure_unavailable");
-  return { due: data.due, pending: data.pending, ending: data.ending === true };
+  return { due: data.due, pending: data.pending, giftOnly: data.pending && data.gift_only === true, ending: data.ending === true };
 }

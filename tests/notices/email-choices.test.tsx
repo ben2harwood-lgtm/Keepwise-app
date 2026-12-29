@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import EmailsPage from "../../app/library/emails/page";
+import { adultTag } from "../../lib/household/adult-tag";
 import { POST } from "../../app/api/notices/choices/route";
 import { readUnsubscribe } from "../../lib/notices/tokens";
 
@@ -19,7 +20,7 @@ vi.mock("../../lib/db", () => ({ getDb: () => db }));
 
 function save(body: string) {
   return POST(new Request(origin + "/api/notices/choices", {
-    method: "POST", headers: { origin }, body: new URLSearchParams(body),
+    method: "POST", headers: { origin }, body: new URLSearchParams(body.includes("owner=") ? body : `${body}&owner=${adultTag(adult)}`),
   }));
 }
 
@@ -82,6 +83,12 @@ describe("weekly radar sign-up hold", () => {
     expect((await save("form=emails&checkin=on&radar=on")).status).toBe(400);
     expect(db.rpc).not.toHaveBeenCalled();
     expect(db.update).not.toHaveBeenCalled();
+  });
+
+  it("never changes the choice of the adult who signed in after the page was opened (Astra roll-96 Q01 J01-6)", async () => {
+    expect((await save(`form=emails&checkin=on&owner=${adultTag("another")}`)).headers.get("location")).toBe("/library/emails?result=held");
+    expect((await save("form=emails&checkin=on&owner=")).headers.get("location")).toBe("/library/emails?result=held");
+    expect(db.rpc).not.toHaveBeenCalled();
   });
 
   it("still lets members start and stop check-ins", async () => {

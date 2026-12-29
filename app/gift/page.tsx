@@ -2,12 +2,13 @@ import React from "react";
 import styles from "../member.module.css";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { AdultField } from "../../components/household/AdultField";
 import { SiteFooter } from "../../components/SiteFooter";
 import { SiteHeader } from "../../components/SiteHeader";
 import { getAdultSession } from "../../lib/auth/session";
 import { giftSalesHere } from "../../lib/billing/available";
 import { stripeConfig } from "../../lib/billing/fulfilment";
-import { buyerGifts, GIFT_DELIVERY, GIFT_OFFER, GIFT_TERMS, giftCopyDay, giftCopyDays, giftRefunds, giftWording, type Gift } from "../../lib/billing/gift";
+import { buyerGifts, GIFT_DELIVERY, GIFT_TERMS, giftCopyDay, giftCopyDays, giftOffer, giftRefunds, giftWording, type Gift } from "../../lib/billing/gift";
 import { checkoutConfig, checkoutOpenNow, START_NOW_FIELD, startNowWording, SUBSCRIPTION_BILLING_READY } from "../../lib/checkout";
 import { getDb } from "../../lib/db";
 import { giftContract, legal, paymentMethod, supplyLimits } from "../../lib/legal";
@@ -40,7 +41,7 @@ function BoughtGift({ gift }: { gift: Gift }) {
     {!gift.refund_until && !gift.pending && !gift.refunded && !gift.redeemed && <form method="post" action={endpoint} data-kw-buy>
       <input type="hidden" name="intent" value={gift.intent} />
       {giftWordingReady() && <p>Once the file has arrived, choose “I have my gift confirmation”. The gift stays locked until you do. If the download fails, choose “Save gift confirmation” again to retrieve your copy.</p>}
-      {giftWordingReady() && <p>Choose the button with the same date as “Confirmation saved on” in your file.</p>}
+      {giftWordingReady() && <p>Choose the button with the same date as “Confirmation saved on” in your file. If that date is missing, refresh this page first.</p>}
       <input type="hidden" name="action" value="saved" />
       {giftCopyDays(gift).map(day => <button className="button button-secondary" key={day} name="day" value={day}>
         {giftWordingReady() ? "I have my gift confirmation" : "Continue"} ({giftCopyDay(day)})</button>)}
@@ -88,7 +89,7 @@ export default async function GiftPage({ searchParams }: { searchParams: Promise
   const selling = await giftSalesHere();
   const acknowledgeContent = version.startsWith("2026-");
   const result = (await searchParams).result ?? "";
-  const message = result === "nofile" ? (giftWordingReady() ? "We have no confirmation file saved on that day. Save your gift confirmation, then choose the button with the date in the new file." : HELD)
+  const message = result === "nofile" ? (giftWordingReady() ? "We have no confirmation file recorded for that date. Save your gift confirmation again, refresh this page, then choose the button with the date in your new file." : HELD)
     : messages.get(result);
   return <>
     <SiteHeader descriptor="Gift membership" />
@@ -107,6 +108,7 @@ export default async function GiftPage({ searchParams }: { searchParams: Promise
           <p>Read the <Link href="/terms">terms</Link> and <Link href="/privacy">privacy notice</Link> before continuing.</p>
           {!checkoutOpenNow(now) ? <p>Gift checkout and redemption pause while the terms change. Please come back after midnight UK time.</p> : <>
             <form className="kw-glass" method="post" action={endpoint} data-kw-buy>
+              <AdultField id={session.user.id} />
               <h2>Use a gift code</h2>
               <p>No card needed. Your year starts today, even if you already have access. Any existing subscription will continue separately.</p>
               <label>Gift code <input className={styles.code} name="code" maxLength={48} autoComplete="off" spellCheck={false} required /></label>
@@ -114,8 +116,9 @@ export default async function GiftPage({ searchParams }: { searchParams: Promise
               <button className="button button-primary" name="action" value="redeem">Start my gift membership</button>
             </form>
             {selling && <form className="kw-glass" method="post" action={endpoint} data-kw-buy>
+              <AdultField id={session.user.id} />
               <h2>Give a year for {offer.price}</h2>
-              {giftWordingReady() ? <p><strong>{GIFT_OFFER}</strong></p> : giftContract().service.split("\n\n").map(p => <p key={p}>{p}</p>)}
+              {giftWordingReady() ? <p><strong>{giftOffer()}</strong></p> : giftContract().service.split("\n\n").map(p => <p key={p}>{p}</p>)}
               <p><strong>{GIFT_TERMS}</strong></p>
               <p>{giftRefunds()}</p>
               <p>Once the gift unlocks, download the code here and send it privately to an adult parent or carer.</p>

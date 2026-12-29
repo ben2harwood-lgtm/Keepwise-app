@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { AccessUser } from "../lib/access";
 import { membershipState, renewalMarker, type MembershipState } from "../lib/billing/membership-state";
-import { readOwnMembership, renewalUnderway } from "../lib/billing/standing";
+import { purchaseDetails, readOwnMembership, renewalUnderway } from "../lib/billing/standing";
 import { getDb } from "../lib/db";
 import { RENEWAL_PATH } from "../lib/launch";
 import { endDateWords, renewalOpen } from "../lib/membership";
@@ -37,9 +37,11 @@ export async function renewalNotice(user: AccessUser | null, { accountLinked = f
     const db = getDb();
     const founding = db ? await foundingEnds(db, user.id).catch(() => null) : null;
     if (founding && !giftCoversAccess(user.accessEndsAt, founding)) return <p data-membership-end>Your free Founding Families year runs until {endDateWords(founding)}. It ends by itself and never charges you.</p>;
+    // Their own first purchase may still be settling. Any doubt offers none.
+    const buy = sales && renewalOpen(user.accessEndsAt) && (await purchaseDetails(user, db)).standing === "none";
     return <p data-membership-end>
       Your gift covers library access until {endDateWords(user.accessEndsAt)}. It does not renew.
-      {sales && renewalOpen(user.accessEndsAt) && <span data-kw-buy> <Link prefetch={false} href="/checkout/system">Buy a membership</Link></span>}
+      {buy && <span data-kw-buy> <Link prefetch={false} href="/checkout/system">Buy a membership</Link></span>}
     </p>;
   }
   if (!state.message) return null;

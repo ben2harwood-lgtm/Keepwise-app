@@ -89,14 +89,15 @@ export interface NoticeDates {
   dispatched_at: string | null;
   cancel_info_at: string | null;
   info_duty_met: boolean | null;
-  /** The first compliant correction on record. The notice going now is one itself, so none means that one. */
+  /** The first compliant correction on record. */
   info_corrected_at?: string | null;
 }
 
 // A retry uses any proven earlier dispatch, even if the original has not yet arrived.
 function noticeTiming(row: NoticeDates, basis: Date) {
   return { contractMade: new Date(row.contract_made), asOf: basis, infoDutyMet: row.info_duty_met,
-    ...(row.info_corrected_at ? { correctedAt: new Date(row.info_corrected_at) } : {}),
+    // When the duty was found not met, an earlier send can't be its own correction. Only a recorded one, or this first notice, is.
+    ...(row.info_corrected_at ? { correctedAt: new Date(row.info_corrected_at) } : row.info_duty_met === false && row.dispatched_at ? { correctedAt: null } : {}),
     dispatchedAt: row.dispatched_at ? new Date(row.dispatched_at) : basis,
     deliveredAt: row.cancel_info_at ? new Date(row.cancel_info_at) : basis };
 }
@@ -207,7 +208,8 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
   // nothing never takes it back, so at worst the member gets the settled record twice.
   const outcomeNote = (r: Ack): Pick<Due, "note" | "settled"> => {
     const open = (r.family_kept ?? null) === null && !!r.family_end && Date.parse(r.family_end) > Date.parse(r.ends_at);
-    const tell = () => rpcValue(db, "kwn_note_outcome", { request_key: r.key, owed: open });
+    // False means there is no such record, so nothing would send the second one. The first then waits (roll-80 Q06 J01-3).
+    const tell = async () => { if (await rpcValue(db, "kwn_note_outcome", { request_key: r.key, owed: open }) !== true) throw new Error("notices_kwn_note_outcome"); };
     return open ? { note: tell } : { settled: tell };
   };
   for (const r of acks) {
@@ -393,7 +395,7 @@ async function remainingBudget(db: SupabaseClient, sender: EmailSender | null, o
   // day costs no claims. kwn_claim counts again as it takes each place.
   if (sender?.name === "resend") {
     const { count, error } = await db.from("notice_places").select("request", { count: "exact", head: true })
-      .eq("day", options.now.toISOString().slice(0, 10));
+      .eq("day", options.now.toISOString().slice(0, 10)).not("request", "like", "support:%"); // support's own few, as in kwn_claim
     if (error || count == null) throw new Error("notices_daily_usage");
     cap = Math.max(0, cap - count);
   }
@@ -433,7 +435,7 @@ async function send(db: SupabaseClient, sender: EmailSender | null, due: Due[], 
   const cap = options.cap ?? DEFAULT_DAILY_CAP;
   let budget = await remainingBudget(db, sender, options);
   let retries: Set<string> | null = null;
-  let stopped = false;
+  let stopped = false; let down: string | undefined;
   let lost = 0;
   let calls = 0;
   let nextSend = 0;
@@ -586,7 +588,7 @@ async function send(db: SupabaseClient, sender: EmailSender | null, due: Due[], 
       if (!(error instanceof SendFailed) || error.reason === "status_401" || error.reason === "status_403" || error.reason === "status_429") {
         stopped = true;
         if (error instanceof SendFailed) report.providerRefused = error.reason;
-      }
+      } else if (error.reason === "network" || /^status_5/.test(error.reason)) down ??= error.reason;
       continue;
     }
     // The provider has accepted it, so from here a fault is about our record and never sends it again or drops the
@@ -619,6 +621,8 @@ async function send(db: SupabaseClient, sender: EmailSender | null, due: Due[], 
     report.sent[d.kind] += 1;
     reportLate(d);
   }
+  // The provider answered nobody: an outage, so the run fails and the timer tries again (Astra roll-96 Q04 J01-2).
+  if (down && !Object.values(report.sent).some(Boolean)) report.providerRefused ??= down;
   return report;
 }
 

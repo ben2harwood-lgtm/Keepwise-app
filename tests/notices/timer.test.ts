@@ -107,6 +107,14 @@ describe("the membership timer", () => {
     expect(await run({ "x-overdue": "0" })).toEqual({ failures: [], told: 0 });
   });
 
+  it("still tells support when no email was accepted, though the second try finds nothing to send (Astra roll-96 Q04 J01-2)", async () => {
+    let first = true; const fetcher = vi.fn(async () => new Response("{}"));
+    const env = { NOTICES_JOB_SECRET: SECRET, APP_URL: "https://keepwise.uk", RESEND_API_KEY: "re_test", NOTICES_FROM: "hello@keepwise.uk",
+      APP: { fetch: async () => { const was = first; first = false; return new Response("{}", was ? { status: 503, headers: { "x-emails-refused": "1" } } : {}); } } };
+    expect(await tick(env as never, new Date("2027-01-10T03:20:00Z"), { wait: async () => {}, fetcher })).toEqual([{ name: "cancellations", problem: "status 503, no email accepted" }]);
+    expect(fetcher).toHaveBeenCalledTimes(1);
+  });
+
   it("keeps the overdue count whatever the second try answers, and gives each different warning its own key (Astra roll-44 Q05 J01-18)", async () => {
     const run = async (...answers: [number, string][]) => {
       const keys: string[] = []; const texts: string[] = [];

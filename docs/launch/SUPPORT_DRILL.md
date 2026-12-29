@@ -169,9 +169,10 @@ delete their account themselves at [`/account`](../../app/account/page.tsx). Don
    aren't enough, even together. Never ask for a passport or for details about children.
 2. Agree with the account holder a safe way to hear from us, and a day when it's safe to delete, because the change can be noticed. Tell them that any free year ends
    with the account, and any gift whose code was never downloaded is cancelled and refunded.
-3. The proof must also show that this exact account was theirs **when the request arrived**. Someone can take over an address later, or change an older account
-   to it. The script shows the day the account began and asks. We keep no history of addresses, so if nothing shows it, stop and tell Ben.
-4. Ben decides every time. He writes down the case number, what proved it, what shows the account was theirs that day, the safe way to write and the day.
+3. The proof must also show that this exact account was theirs **and had this address when the request arrived**. Someone can take over an address later, or change an older account
+   to it. The script shows the day the account began and asks. We keep no history of addresses, so if either isn't certain, stop and tell Ben.
+4. Ben decides every time. He writes down the case number, what proved it, what shows the account was theirs and had the address that day, the safe way to write and the day.
+   He also writes whether the address may come off Resend's list of addresses it won't send to once the account has gone. If someone else reads the inbox, it stays.
 5. If there's no such proof, stop, delete nothing and hand it to Ben. Never guess. If they say they didn't ask, close the case.
 6. If they asked for only part of it to go, such as one form message, don't use the script. Tell Ben.
 
@@ -199,8 +200,9 @@ delete their account themselves at [`/account`](../../app/account/page.tsx). Don
 3. **Ben approves it.** He checks the list himself, then writes down the case number, the address, the code, the day the account began, and how many form records to
    delete and to keep. He also writes which of their emails and feedback to delete and which to keep. The code works once, for 14 days, and only for that list.
 4. **Delete it.** On the agreed day, run the script and type delete. Type the values from Ben's note. If they don't match, stop and tell Ben.
-   The script also looks the address up on Resend's list of addresses it won't send to, and removes it after the deletion. If you gave no Resend key, it asks you
-   to do that by hand first. Write down the reference before you type the address again. Nothing is deleted before that. Then everything on the list goes together, or nothing does.
+   If an account or a sign-in is going, the script also looks the address up on Resend's list. If it's there, it asks whether Ben's note says it may come off,
+   and only takes it off after the deletion. If you gave no Resend key, it tells you when to do that by hand. Never take an address off that list before the
+   deletion has finished, or because only form records went. Write down the reference before you type the address again. Nothing is deleted before that. Then everything on the list goes together, or nothing does.
 5. If it refuses because something has changed or the code ran out, tell Ben. He can approve a new list. Don't write to the inbox about it.
 6. If it says NOT CONFIRMED, wait a minute, run it again and type that reference, then the same address. Don't tell them it's done.
 7. If it says something was found since the approval, that hasn't been touched and may be someone else's. Tell Ben.
@@ -214,7 +216,7 @@ Do only what Ben's approval covers, within the same deadline. Whatever it keeps,
 - **Inbox.** Find their other emails to us, sent copies and any feedback. Select only the messages Ben listed and delete them. Then open Trash, select those same messages
   and delete them for good. Never empty the whole Trash, because it can hold other families' messages. Write down why we keep any others.
 - **Anyone we gave their information to.** Tell them what has been erased, unless that is impossible or would take effort out of proportion. If the person asks who they are, tell them.
-- **Companies that work for us.** The script has dealt with Resend's list of addresses it won't send to, or told you that the clean-up will. Check the email sender's sent emails, the inbox provider, the payment provider and the database provider for what the approval covers. Delete what we can,
+- **Companies that work for us.** The script has dealt with Resend's list of addresses it won't send to, or told you that the clean-up will, or what to do by hand. Check the email sender's sent emails, the inbox provider, the payment provider and the database provider for what the approval covers. Delete what we can,
   and find out when the rest goes.
 - **Logs.** Security and delivery logs can hold the address for a time. Write down when they run out.
 - **Backups.** An old copy can stay until it runs out. Never put a whole old copy back into use. Restore it somewhere separate, and bring back only accounts that are still

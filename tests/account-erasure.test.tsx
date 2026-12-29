@@ -263,7 +263,7 @@ describe("adult account erasure", () => {
       expect(page).toContain("This deletes your account for the KeepWise app on iPhone and Android and for keepwise.uk.");
     }
     expect(html).toContain("six years"); expect(html).toContain("Request any refund first");
-    expect(html).toContain("Access ends straight away"); expect(html).toContain("No email is sent");
+    expect(html).toContain("Access ends straight away"); expect(html).toContain("We don’t send a separate email about the deletion.");
     expect(html).not.toMatch(/name="(user_id|subject|email)"|width:375px/);
     // ULT-M1 card: the parked launch-list change stays prohibited; the release owner (lane S2) adds these paths.
     expect(isLaunchPath("/account/delete")).toBe(false);

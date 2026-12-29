@@ -36,7 +36,8 @@ function ledger(holdDelivery?: string) {
       return { select: () => ({ eq: (column: string, since: string) => {
         expect(column).toBe("day");
         expect(since).toBe(day(offset).toISOString().slice(0, 10));
-        return { count: [...accepted.values()].filter(d => d === offset).length, error: null };
+        return { not: (...left: string[]) => { expect(left).toEqual(["request", "like", "support:%"]);
+          return { count: [...accepted.values()].filter(d => d === offset).length, error: null }; } };
       } }) };
     },
     async rpc(name: string, args: Record<string, string>) {

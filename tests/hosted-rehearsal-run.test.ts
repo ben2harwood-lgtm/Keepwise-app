@@ -683,11 +683,8 @@ describe("hosted subscription test clocks", () => {
     expect(checkoutSessionExpiry(new Date("2026-12-31T22:00:00Z"))).toBe(midnight.getTime() / 1000);
     expect(checkoutOpenNow(before)).toBe(false);
     expect(checkoutOpenNow(midnight)).toBe(true);
-    if (!claimSignedOff("CLM-400-218")) {
-      expect(startNowWording(before)).toEqual(START_NOW_DECEMBER);
-      expect(startNowWording(midnight)).toEqual(START_NOW_JANUARY);
-    } else {
-      // CLM-400-218 approved: the ticks of 28 December are in force, December's before midnight and January's from it. Neither
+    {
+      // The ticks of 28 December are in force, December's before midnight and January's from it. Neither
       // promises any more that the membership opens inside the 14 days (the confirmation can arrive late).
       const [december, january] = [startNowWording(before), startNowWording(midnight)];
       expect(december.version).toBe("2026-12-28.1");
