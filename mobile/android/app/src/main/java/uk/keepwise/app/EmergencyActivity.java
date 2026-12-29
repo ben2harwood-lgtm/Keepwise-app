@@ -8,6 +8,7 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
+import android.view.WindowManager;
 import android.webkit.WebResourceRequest;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebResourceResponse;
@@ -63,9 +64,10 @@ public class EmergencyActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         // H11 J01-1: Recents names it only "KeepWise" and, from Android 13, keeps no picture of it. Earlier versions
-        // hide the page whenever it leaves the screen (onPause), so the picture Android takes is blank.
+        // mark this one screen secure (roll-115 Q01 J01-3), so no preview shows it, split screen included.
         setTaskDescription(new ActivityManager.TaskDescription("KeepWise"));
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) setRecentsScreenshotEnabled(false);
+        else getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
         // J01-3: a reminder tap still waiting for a page must not open check-in after this.
         ReminderTaps.superseded();
         WebViewAssetLoader assets = new WebViewAssetLoader.Builder()
@@ -94,6 +96,11 @@ public class EmergencyActivity extends Activity {
             }
 
             @Override
+            public void onPageCommitVisible(WebView v, String url) {
+                if (waitingForTop) topDrawn();
+            }
+
+            @Override
             public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest request) {
                 open(request.getUrl());
                 return true;
@@ -106,6 +113,7 @@ public class EmergencyActivity extends Activity {
                 if (v.getParent() instanceof android.view.ViewGroup) ((android.view.ViewGroup) v.getParent()).removeView(v);
                 v.destroy();
                 page = null;
+                waitingForTop = false;
                 showCalls();
                 return true;
             }
@@ -115,7 +123,11 @@ public class EmergencyActivity extends Activity {
         // for the detail, share the rest.
         page = view;
         setContentView(callScreen(readPage(), false, view));
-        view.loadUrl(pageFor(getIntent()));
+        // Roll-115 Q01 J01-2: Android rebuilding this screen (after its process ended) or opening it again from Recents
+        // shows the top, never the section the last reader chose.
+        boolean fromHistory = savedInstanceState != null
+            || (getIntent().getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0;
+        view.loadUrl(fromHistory ? PAGE : pageFor(getIntent()));
     }
 
     /** Another emergency link while this screen is open (singleTop): open its section. */
@@ -131,7 +143,21 @@ public class EmergencyActivity extends Activity {
     protected void onRestart() {
         super.onRestart();
         setIntent(intent(this));
-        if (page != null) page.loadUrl(PAGE);
+        if (page != null) {
+            // Roll-115 Q01 J01-3: the last section stays covered until the top of the page is drawn.
+            waitingForTop = true;
+            if (screen != null) screen.setVisibility(View.INVISIBLE);
+            page.loadUrl(PAGE);
+            // The page is the app's own file, so it is drawn at once; never leave help hidden if it isn't.
+            page.postDelayed(() -> { if (waitingForTop) topDrawn(); }, 1_500);
+        }
+    }
+
+    private boolean waitingForTop;
+
+    private void topDrawn() {
+        waitingForTop = false;
+        if (screen != null) screen.setVisibility(View.VISIBLE);
     }
 
     @Override
@@ -146,7 +172,7 @@ public class EmergencyActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
-        if (screen != null) screen.setVisibility(View.VISIBLE);
+        if (screen != null && !waitingForTop) screen.setVisibility(View.VISIBLE);
     }
 
 

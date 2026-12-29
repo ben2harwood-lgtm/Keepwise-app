@@ -125,7 +125,7 @@ purchase journey is tested (Q06 J01-2; STORE-PACK-V1.md section 5, steps 5 and 8
   2. The MEMBERSHIP section reads: "KeepWise is free to download. Who to contact, the code word card, check-in reminders and some guides work without signing in. The full guide library, member course lessons and your household plan need an active paid membership. If you already have a KeepWise membership, sign in to use it. Memberships can't be bought in this app."
   3. Apple's licence agreement line is left out (Android has none), and after the 999 line comes this line (roll-112
      Q03 J01-4, Google's government-information rule; CLM-9323, pending Ben + Astra):
-     > KeepWise is independent and doesn't represent the government, the police or the NHS. The UK contact details in the app come from each service's own official website.
+     > KeepWise is independent and doesn't represent the government, the police or the NHS. Official sources for the public service contacts in the app: 999 and 101, police.uk; 111, nhs.uk; CEOP, ceop.police.uk; Report Fraud, reportfraud.police.uk; government help pages, gov.uk, gov.wales, mygov.scot and nidirect.gov.uk.
 - **Data safety:** STORE-PACK-V1.md section 4, the full-launch inventory. There is no short answer: the website
   inside the app is part of the app for both stores, so sign-in, payment records and security records
   all count. Household sharing is off at launch (Ben, 29 Dec): leave out the lines only sharing collects (Q06 J01-10).
@@ -150,7 +150,7 @@ purchase journey is tested (Q06 J01-2; STORE-PACK-V1.md section 5, steps 5 and 8
 | CLM-9324 | Apple's standard licence agreement (EULA) link, App Store only (roll-112 Q01 J01-2; only with Apple's standard EULA) |
 | CLM-9323 | Google Play only: KeepWise is independent of the government, police and NHS, and where its contact details come from (roll-112 Q03 J01-4) |
 | CLM-9311 | Google Play short description (replaces CLM-5403) |
-| CLM-9312 to CLM-9316 | Screenshot captions (see Screenshots) |
+| CLM-9312 to CLM-9315 | Screenshot captions (see Screenshots). CLM-9316 is withdrawn (29 Dec) |
 | CLM-9317, CLM-9318 | Apple and Google reviewer notes (STORE-PACK-V1.md section 3; replace CLM-5413) |
 | CLM-9319 | App Store subtitle (the home page's own line, unchanged) |
 | CLM-9320 | The 999 line (existing emergency wording, unchanged) |
@@ -268,7 +268,7 @@ planning only. Final store images come from the signed release builds on real de
 | 3 | Family code word, locked or with the word hidden | CLM-9313: "A code word card on when to call back" |
 | 4 | Guides | CLM-9314: "Step-by-step guides for phones, apps, games and AI" |
 | 5 | A course session | CLM-9315: "A family course to work through together". If the session shown needs a membership, add the line "Member lesson: needs a paid membership." |
-| 6 | Every device: the reminder screen with a reminder really scheduled on that phone. No public screenshot shows a price (Apple 2.3.7, "screenshots... should not include prices"; roll-112 Q05 J01-1). The Apple purchase screen goes only in each subscription's private review screenshot | CLM-167 (approved, unchanged): "Family check-in reminders". CLM-9316 ("Membership through Apple") is no longer a public caption |
+| 6 | Every device: the reminder screen with a reminder really scheduled on that phone. No public screenshot shows a price (Apple 2.3.7, "screenshots... should not include prices"; roll-112 Q05 J01-1). The Apple purchase screen goes only in each subscription's private review screenshot | CLM-167 (approved, unchanged): "Family check-in reminders". CLM-9316 ("Membership through Apple") is withdrawn and no longer a public caption |
 
 Rules for every image (Apple 2.3.3, 2.3.8, 2.3.9):
 

@@ -50,7 +50,7 @@ Each item below names who does it. Nothing here is claimed as done until its evi
    the Apple review. All four accounts go in App Review Information at once (Apple), and "active" and "deletion" in
    App access (Play). Household sharing is off at launch and is not mentioned.
    **Who:** Ben (settings, decisions).
-6. **Claims.** Ben and Astra approve LISTING.md version 3 (CLM-9300 to CLM-9316), the screenshot captions and the
+6. **Claims.** Ben and Astra approve LISTING.md version 3 (CLM-9300 to CLM-9315; CLM-9316 withdrawn), the screenshot captions and the
    reviewer notes (CLM-9317, CLM-9318). Ben decides each line in "Emergency wording held for Ben" in LISTING.md;
    nothing in these papers changes emergency wording. **Who:** Ben, Astra.
 7. **UK subscription rules for contracts from 1 January 2027.** For each way to pay, write down who the trader is
