@@ -3,24 +3,43 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { getGuides } from "../../lib/guides";
 import matter from "gray-matter";
-import { REVIEWS_DIR, confirmedCheck, guideBody, guideFingerprint, guideSteps, parseReview } from "../../lib/trust/source-review";
+import { REVIEWS_DIR, confirmedCheck, guideBody, guideFingerprint, guideSteps, parseReview, shownFieldText, stepText } from "../../lib/trust/source-review";
 
 /** A guide's check date needs a matching review of this exact version (Astra B61, J01-2). */
 
-const raw = `---\ntitle: "Example"\nupdatedAt: "2026-12-20"\nsourcesCheckedOn: "2026-12-21"\n---\n\n1. Open Settings.\n2. Tap Family.\n3. Talk first.\n`;
+const raw = `---\ntitle: "Example"\nsummary: "Open the app"\nupdatedAt: "2026-12-20"\nsourcesCheckedOn: "2026-12-21"\n---\n\n1. Open Settings.\n2. Tap Family.\n3. Talk first.\n`;
 /**
  * Rows for the sample guide's other steps: a full review covers every step (Astra Q22, J01-5), and the intro, here the
  * whole numbered list, is a block with its own row (Astra Q22, second review).
  */
 const INTRO = "| — | 1. Open Settings. 2. Tap Family. 3. Talk first | https://support.example.org/help-1 | Match |";
 const REST = `\n| 2 | Tap Family | https://support.example.org/help-2 | Match |\n| 3 | Talk first | https://support.example.org/help-2 | Match |\n${INTRO}`;
+/** Rows for the title and summary, which the page shows above the body (Astra roll-65 Q02, J01-1). */
+const shownRows = (summary = "Open the app", title = "Example", source = "https://support.example.org/help-1") =>
+  `| Title | ${title} | ${source} | Match |\n| Summary | ${summary} | ${source} | Match |\n`;
+/** The frontmatter as gray-matter reads it, or nothing when it can't be read (some samples never close it). */
+const front = (text: string) => { try { return matter(text, {}).data; } catch { return undefined; } };
 const review = (changes: Record<string, string | null> = {}, rows = "| 1 | Open Settings | https://support.example.org/help-1 | Match. |" + REST) => {
   const fields = { Date: "21 December 2026", Reviewer: "AI model (Claude Opus 5.5), reading official pages through a web reader", Result: "PASS after corrections", "Guide text": `sha256 ${guideFingerprint(raw)}`, ...changes };
   const head = Object.entries(fields).filter(([, v]) => v !== null).map(([k, v]) => `- ${k}: ${v}`).join("\n");
   return `# Source review: example\n\n${head}\n\n| Step | Says | Source | Result |\n|---|---|---|---|\n${rows}\n`;
 };
 const links: { url: string; consultedOn?: string }[] = [{ url: "https://support.example.org/help-1", consultedOn: "2026-12-21" }, { url: "https://support.example.org/help-2", consultedOn: "2026-12-21" }];
-const check = (md: string | null, claimed: unknown = "2026-12-21", text = raw, l = links) => confirmedCheck("example", claimed, text, l, () => md);
+/**
+ * The sample records predate the title and summary rows, so `check` adds them to a record's first step table (an empty
+ * cell for any Notes column); `checkAsWritten` takes the record exactly as given.
+ */
+const withShown = (md: string | null) => {
+  if (md === null || md.includes("| Title |")) return md;
+  const lines = md.split("\n");
+  const at = lines.findIndex((line, k) => /^\| Step \|.*\|$/.test(line) && /^\|[ :|-]+\|$/.test(lines[k + 1] ?? ""));
+  if (at < 0) return md;
+  const extra = " |".repeat(Math.max(0, lines[at].split("|").length - 6));
+  lines.splice(at + 2, 0, ...shownRows().trimEnd().split("\n").map((row) => row + extra));
+  return lines.join("\n");
+};
+const checkAsWritten = (md: string | null, claimed: unknown = "2026-12-21", text = raw, l = links) => confirmedCheck("example", claimed, text, l, () => md, undefined, front(text));
+const check = (md: string | null, claimed: unknown = "2026-12-21", text = raw, l = links) => checkAsWritten(withShown(md), claimed, text, l);
 
 describe("confirmed source checks", () => {
   it("accepts a passing review of this version, on the same day, with every dated source read that day", () => {
@@ -215,10 +234,10 @@ describe("confirmed source checks", () => {
   describe("every step, once, in full (Astra Q22)", () => {
     const H1 = "help-1", H2 = "help-2";
     const url = (h: string) => `https://support.example.org/${h}`;
-    const recordFor = (text: string, rows: string) => `# Source review: example\n\n- Date: 21 December 2026\n- Reviewer: AI model (Claude Opus 5.5), reading official pages through a web reader\n- Result: PASS\n- Guide text: sha256 ${guideFingerprint(text)}\n\n| Step | Says | Source | Result |\n|---|---|---|---|\n${rows}\n`;
+    const recordFor = (text: string, rows: string) => `# Source review: example\n\n- Date: 21 December 2026\n- Reviewer: AI model (Claude Opus 5.5), reading official pages through a web reader\n- Result: PASS\n- Guide text: sha256 ${guideFingerprint(text)}\n\n| Step | Says | Source | Result |\n|---|---|---|---|\n${shownRows("Open the app and check the family settings", "Example", "https://support.example.org/help-2")}${rows}\n`;
     const row = (step: string, says: string, h: string | null = H1, result = "Match") => `| ${step} | ${says} | ${h ? url(h) : "—"} | ${h ? result : "Advice"} |`;
     const guide = (body: string, eol = "\n") => `---\ntitle: "Example"\nsummary: "Open the app and check the family settings"\nsourcesCheckedOn: "2026-12-21"\n---\n\n${body}`.replace(/\n/g, eol);
-    const ok = (text: string, rows: string[], body?: string) => confirmedCheck("example", "2026-12-21", text, links, () => recordFor(text, rows.join("\n")), body);
+    const ok = (text: string, rows: string[], body?: string) => confirmedCheck("example", "2026-12-21", text, links, () => recordFor(text, rows.join("\n")), body, front(text));
     const intro = (says: string) => row("—", says);
 
     it("J01-5: refuses a review of only the first instruction, and a repeated first row", () => {
@@ -409,7 +428,7 @@ describe("confirmed source checks", () => {
         const text = guide("1. Turn on Ask to Buy.\n");
         const rows = [row("1", "Turn on Ask to Buy", H2), row("—", "1. Turn on Ask to Buy", H2)];
         const dated = (h1?: string, h2?: string) => [{ url: url(H1), consultedOn: h1 }, { url: url(H2), consultedOn: h2 }];
-        const check2 = (l: { url: string; consultedOn?: string }[]) => confirmedCheck("example", "2026-12-21", text, l, () => recordFor(text, rows.join("\n")));
+        const check2 = (l: { url: string; consultedOn?: string }[]) => confirmedCheck("example", "2026-12-21", text, l, () => recordFor(text, rows.join("\n")), undefined, front(text));
         expect(check2(dated(undefined, "2026-12-21"))).toBe("2026-12-21");
         // The cited source has no date, and an unrelated source carries it: no date.
         expect(check2(dated("2026-12-21", undefined))).toBeUndefined();
@@ -441,5 +460,61 @@ describe("confirmed source checks", () => {
       expect(parsed.aiOnly, f).toBe(true);
     }
     expect(getGuides().filter((g) => g.sourcesCheckedOn)).toEqual([]);
+  });
+});
+
+// Astra roll-65: the page shows the title and summary above the body, and a link can't split emphasis.
+describe("the title and summary, and links with asterisks (Astra roll-65)", () => {
+  const S1 = "https://support.example.org/help-1";
+  const withRows = (title: string, summary: string, extra = "") =>
+    review().replace("|---|---|---|---|\n", `|---|---|---|---|\n| Title | ${title} | ${S1} | Match |\n| Summary | ${summary} | ${S1} | Match |\n${extra}`);
+
+  it("Q02 J01-1: a review of the body alone gives no date; the title and summary each need a full row", () => {
+    // The reproduction: every body step checked, the title and summary not.
+    expect(checkAsWritten(review())).toBeUndefined();
+    expect(checkAsWritten(withRows("Example", "Open the app"))).toBe("2026-12-21");
+    // Only one of them, part of one, or another guide's words: no date.
+    expect(checkAsWritten(review().replace("|---|---|---|---|\n", `|---|---|---|---|\n| Title | Example | ${S1} | Match |\n`))).toBeUndefined();
+    expect(checkAsWritten(review().replace("|---|---|---|---|\n", `|---|---|---|---|\n| Summary | Open the app | ${S1} | Match |\n`))).toBeUndefined();
+    expect(checkAsWritten(withRows("Example", "Open"))).toBeUndefined();
+    expect(checkAsWritten(withRows("Another example", "Open the app"))).toBeUndefined();
+    // Twice, or as Advice with no source: no date.
+    expect(checkAsWritten(withRows("Example", "Open the app", `| Title | Example | ${S1} | Match |\n`))).toBeUndefined();
+    expect(checkAsWritten(review().replace("|---|---|---|---|\n", `|---|---|---|---|\n| Title | Example | — | Advice |\n| Summary | Open the app | ${S1} | Match |\n`))).toBeUndefined();
+    // Its source must be one of the guide's own, consulted that day.
+    expect(checkAsWritten(withRows("Example", "Open the app").replace(`| Summary | Open the app | ${S1}`, "| Summary | Open the app | https://elsewhere.example.org/x"))).toBeUndefined();
+    const undated = [{ url: S1 }, { url: "https://support.example.org/help-2", consultedOn: "2026-12-21" }];
+    expect(checkAsWritten(withRows("Example", "Open the app"), "2026-12-21", raw, undated)).toBeUndefined();
+    // A caller that doesn't pass the frontmatter, or a guide with no summary: no date.
+    expect(confirmedCheck("example", "2026-12-21", raw, links, () => withRows("Example", "Open the app"))).toBeUndefined();
+    const noSummary = raw.replace('summary: "Open the app"\n', "");
+    expect(confirmedCheck("example", "2026-12-21", noSummary, links, () => withRows("Example", "Open the app").replace(guideFingerprint(raw), guideFingerprint(noSummary)), undefined, front(noSummary))).toBeUndefined();
+  });
+
+  it("Q02 J01-1: quotes a title with a colon in full, but refuses one with formatting characters", () => {
+    const titled = raw.replace('title: "Example"', 'title: "WhatsApp: the settings to check"');
+    const md = withRows("WhatsApp: the settings to check", "Open the app").replace(guideFingerprint(raw), guideFingerprint(titled));
+    expect(checkAsWritten(md, "2026-12-21", titled)).toBe("2026-12-21");
+    // A colon in a body row is still refused.
+    expect(checkAsWritten(md.replace("| 2 | Tap Family |", "| 2 | Tap Family: later |"), "2026-12-21", titled)).toBeUndefined();
+    // The page shows the title as typed, so a * or a link in it can't be matched for sure.
+    expect(shownFieldText("*Example*")).toBeNull();
+    expect(shownFieldText("[Example](https://example.org)")).toBeNull();
+    expect(shownFieldText("")).toBeNull();
+    expect(shownFieldText(undefined)).toBeNull();
+    expect(shownFieldText("  WhatsApp:  the settings.  ")).toBe("WhatsApp: the settings");
+  });
+
+  it("Q01 J01-1: refuses a link whose words hold an asterisk, so *[123*](…) can't read as 123", () => {
+    expect(stepText("Type *[123*](https://example.org/help).")).toBeNull();
+    expect(stepText("Type [1*2](https://example.org/help).")).toBeNull();
+    expect(guideSteps("## 1. Type *[123*](https://example.org/help).\n")).toBeNull();
+    // A link with plain words, and emphasis around a whole link, still read as before.
+    expect(stepText("Type [123](https://example.org/help).")).toBe("Type 123");
+    expect(stepText("Type *[123](https://example.org/help)* now")).toBe("Type 123 now");
+    const linked = raw.replace("1. Open Settings.", "1. Type *[123*](https://example.org/help).");
+    const md = withRows("Example", "Open the app").replace(guideFingerprint(raw), guideFingerprint(linked))
+      .replace("| 1 | Open Settings |", "| 1 | Type 123 |").replace("| — | 1. Open Settings.", "| — | 1. Type 123.");
+    expect(checkAsWritten(md, "2026-12-21", linked)).toBeUndefined();
   });
 });

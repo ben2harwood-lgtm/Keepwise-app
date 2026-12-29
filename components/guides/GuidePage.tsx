@@ -15,6 +15,7 @@ import { GUIDE_CHECK_DATES_OPEN } from "../../lib/launch";
 import { CHECK_RULE, CHECK_RULE_CLAIMS, ruleToday, shownCheck } from "../../lib/trust/check-rule";
 import { servedPath } from "../../lib/release";
 import { WhyWeAdvise } from "../trust/WhyWeAdvise";
+import { WhileCurrent } from "../trust/WhileCurrent";
 import { TwoPhoneTest } from "./TwoPhoneTest";
 import { WatchedDevice } from "../safety/WatchedDevice";
 import { guideNeedsWarning } from "../../lib/safety/watched-device";
@@ -127,8 +128,11 @@ export function GuidePage({ guide, showFreshness, today = ruleToday() }: { guide
             <p className={styles.note}>Updated <time dateTime={guide.updatedAt}>{checkedLabel(guide.updatedAt)}</time></p>
           )}
           {/* Locked (lib/launch.ts): no check line at all. Otherwise exactly one, by the rule. */}
+          {/* Hidden in the browser once the check runs out, even on a tab left open (WhileCurrent). */}
           {check.state === "current" && ruleLine("guideChecked") && (
-            <p className={styles.note}>{dated(CHECK_RULE.guideChecked, check.on)}</p>
+            <WhileCurrent on={check.on} dueOn={check.dueOn}>
+              <p className={styles.note}>{dated(CHECK_RULE.guideChecked, check.on)}</p>
+            </WhileCurrent>
           )}
           {check.state === "overdue" && ruleLine("guideOverdue") && <p className={styles.note}>{CHECK_RULE.guideOverdue}</p>}
           {check.state === "none" && guideTemplateClaim(UNCONFIRMED, guide.slug) && (

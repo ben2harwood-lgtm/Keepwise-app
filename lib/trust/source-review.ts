@@ -84,8 +84,14 @@ const COLUMNS = new Set(["step", "says", "what the guide says", "source", "sourc
 const PASSED = /^PASS(?: after corrections)?\.?$/;
 const AI_REVIEWER = /^AI model \(Claude [A-Za-z]+ \d+(?:\.\d+)?\), reading official (?:help )?pages(?: and legislation)? through a web reader\.?$/;
 const TITLE = /^# Source review: [a-z0-9-]+$/;
-/** A step number such as 3 or 3a, or "—" for a block with no number: the intro or an unnumbered section (Astra Q22). */
-const STEP = /^(?:\d+[a-z]?|—)$/;
+/**
+ * A step number such as 3 or 3a, "—" for a block with no number (the intro or an unnumbered section, Astra Q22), or
+ * "Title" or "Summary" for the guide's title and summary, which the guide page shows above the body (Astra roll-65 Q02,
+ * J01-1).
+ */
+const STEP = /^(?:\d+[a-z]?|—|Title|Summary)$/;
+/** The rows for the guide's title and summary: their Says cell must be the whole frontmatter value, exactly. */
+const SHOWN_FIELDS = ["Title", "Summary"] as const;
 /** The Source cell is one bare https link and nothing else; it must be one of the guide's own source links. */
 const SOURCE = /^https:\/\/\S+$/;
 /** The Says cell quotes the guide: no brackets, semicolons or colons to hang a qualification on. */
@@ -157,7 +163,9 @@ export function parseReview(markdown: string): SourceReview {
         const quoted = rawRow[quote] ?? "";
         if (row.length !== header.length || !STEP.test(row[step] ?? "") || /[<>]/.test(lines[j]) ||
           (notes >= 0 && row[notes] !== "" && row[notes] !== "—") || !(RESOLVED.has(status) || advice) ||
-          !sourceOk || !quoted || SAYS_BANNED.test(quoted)) unreadable++;
+          // A title or summary row must quote the whole value exactly (confirmedCheck), so nothing can hang on a colon
+          // there, and titles have them ("WhatsApp: the settings to check together").
+          !sourceOk || !quoted || (!SHOWN_FIELDS.some((f) => f === row[step]) && SAYS_BANNED.test(quoted))) unreadable++;
         else {
           says.push(quoted);
           reviewRows.push({ step: row[step], says: quoted, advice, result: status });
@@ -222,6 +230,10 @@ const BOLD = /(^|[\s(\[“‘"'])\*\*([^\s*][^*\n]*?(?<=[^\s*]))\*\*(?=$|[\s.,;:
 const ITALIC = /(^|[\s(\[“‘"'])\*([^\s*][^*\n]*?(?<=[^\s*]))\*(?=$|[\s.,;:!?)\]’'"”])/gu;
 
 export function stepText(text: string): string | null {
+  // A * inside a link's words can't be emphasis with a * outside it (CommonMark: links bind first), so taking the link
+  // syntax out first would let *[123*](https://…) read as emphasised 123 while the family sees *123*. Refuse it
+  // (Astra roll-65 Q01, J01-1).
+  if (/\[[^\[\]\n]*\*[^\[\]\n]*\]\(/.test(text)) return null;
   const shown = text
     .replace(/\[([^\[\]\n]+)\]\((https:\/\/[^\s()<>]+)\)/g, "$1")
     .replace(BOLD, "$1$2")
@@ -340,9 +352,22 @@ export function guideSteps(body: string): GuideStep[] | null {
 }
 
 /**
+ * The guide's title or summary as the page shows it, for matching: plain text (the page doesn't read it as Markdown),
+ * with runs of whitespace as one space and one final full stop dropped. Null when it isn't a non-empty string, or when
+ * it has anything stepText would read as formatting, so the plain words and a review's quote could differ (fails
+ * closed).
+ */
+export function shownFieldText(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  const literal = value.replace(/\s+/g, " ").trim().replace(/\.$/, "").trim();
+  return literal && stepText(value) === literal ? literal : null;
+}
+
+/**
  * The confirmed full-check day for a guide, or undefined. `claimed` is the guide's own sourcesCheckedOn; `raw` its
- * whole file; `links` its source links; `body` the guide's content as gray-matter parsed it (frontmatter removed).
- * Without `body`, the body is worked out from `raw` (guideBody).
+ * whole file; `links` its source links; `body` the guide's content as gray-matter parsed it (frontmatter removed);
+ * `front` its frontmatter as gray-matter parsed it, for the title and summary the page shows. Without `body`, the body
+ * is worked out from `raw` (guideBody). Without `front`, there is no date.
  */
 export function confirmedCheck(
   slug: string,
@@ -351,6 +376,7 @@ export function confirmedCheck(
   links: { url?: string; consultedOn?: string }[],
   read: (slug: string) => string | null = readReview,
   body?: string,
+  front?: { title?: unknown; summary?: unknown },
 ): string | undefined {
   if (!validDay(claimed)) return undefined;
   const markdown = read(slug);
@@ -364,8 +390,17 @@ export function confirmedCheck(
   // gray-matter's content has no frontmatter left in it, so only its line endings are made "\n".
   const text = body === undefined ? guideBody(raw) : body.replace(/\r\n?/g, "\n");
   if (text === null) return undefined;
-  const steps = guideSteps(text);
-  if (!steps || steps.length === 0 || review.rows.length !== steps.length) return undefined;
+  const bodySteps = guideSteps(text);
+  if (!bodySteps || bodySteps.length === 0) return undefined;
+  // The page shows the title and summary above the body, so each needs its own row quoting it in full, against a
+  // source, like any step (Astra roll-65 Q02, J01-1). A caller that doesn't pass the frontmatter, a guide whose title or
+  // summary can't be read, or one with no row for either, gets no date.
+  if (!front || typeof front !== "object") return undefined;
+  const title = shownFieldText(front.title);
+  const summary = shownFieldText(front.summary);
+  if (title === null || summary === null) return undefined;
+  const steps: GuideStep[] = [{ number: "Title", text: title }, { number: "Summary", text: summary }, ...bodySteps];
+  if (review.rows.length !== steps.length) return undefined;
   // The guide doesn't mark which blocks are advice, so an Advice row can't stand in for a step: every block, intro
   // and unnumbered sections included, is checked against a source (fails closed, Astra Q22 second review).
   if (review.rows.some((row) => row.advice)) return undefined;

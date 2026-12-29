@@ -8,8 +8,9 @@ import type { Guide } from "../guides";
  * page, the member what's-changed and what's-changing pages, the footer, /trust and /trust/freshness.
  *
  * - Meaning: a guide has a check date only when lib/trust/source-review.ts confirms its review record, and that
- *   record covers every part of this exact version of the guide (intro, every section and every numbered step, each
- *   quoted in full), each against one of the guide's own sources consulted that day, by an AI model only.
+ *   record covers every part of this exact version of the guide (its title and summary, intro, every section and
+ *   every numbered step, each quoted in full), each against one of the guide's own sources consulted that day, by an
+ *   AI model only.
  * - Window: a check is current for FRESHNESS_DAYS of its guide's kind (AI guides 60 days, setup, scam and family
  *   guides 90 days), counted from the check day. The day after, it is overdue.
  * - Overdue fails closed: its date is no longer shown as a check anywhere. The guide page says the check is overdue,
