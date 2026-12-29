@@ -34,6 +34,12 @@ describe("a build for keepwise.uk needs every launch check to have passed", () =
     }
   });
 
+  it("needs a new pass when the support address or the deletion settings change, and never holds the secret itself (roll-106 Q11 J01-4)", () => {
+    const env = { SUPPORT_EMAIL: "hello@keepwise.uk", RETENTION_ERASE: "1", RETENTION_TIMER_SECRET: "a" };
+    const code = (change: object) => settingsCode({ ...env, ...change } as never);
+    expect(code({ RETENTION_TIMER_SECRET: "b" })).toBe(code({}));
+    for (const change of [{ SUPPORT_EMAIL: "x@y.example" }, { SUPPORT_EMAIL: "" }, { RETENTION_ERASE: "" }, { RETENTION_ERASE: "0" }, { RETENTION_TIMER_SECRET: "" }]) expect(code(change)).not.toBe(code({}));
+  });
   it("keeps the real settings away from the tests, which set their own", () => {
     expect(plainEnv({ PATH: "/bin", RETENTION_ERASE: "1", RETENTION_TIMER_SECRET: "x", SUPPORT_EMAIL: "a@b.example", SUPABASE_URL: "x", RESEND_API_KEY: "x", STRIPE_SECRET_KEY: "x",
       APPLE_KEY: "x", APP_URL: "https://keepwise.uk", KEEPWISE_RELEASE: "r1", NEXT_PUBLIC_APP_URL: "x", PLUS_ON_SALE: "1" } as never)).toEqual({ PATH: "/bin" });

@@ -63,10 +63,16 @@ export { CALLBACK_RULE };
 export const halfFilled = (p: Person) => !p.name.trim() !== !p.number.trim();
 
 /**
+ * The areas where some numbers have only nine digits after the zero: Bolton (01204), Blackburn (01254) and the others, and 016977. Anywhere
+ * else a digit is missing (Astra roll-106 Q11 J01-5). From Google's libphonenumber metadata for the UK, read 29 December 2026, which
+ * follows Ofcom's numbering data. By area, not by block, so that a real number is never refused.
+ */
+const SHORT_AREA = /^(?:16977\d{4}|1(?:2(?:0[48]|54|76|9[78])|3(?:6[34]|8[46])|4(?:04|20|6[01]|8[08])|5(?:2[47]|6[26])|6(?:06|29|35|47|59|95)|7(?:26|44|50|68)|8(?:27|37|84)|9(?:0[05]|35|4[69]|63|95))\d{5})$/;
+
+/**
  * A complete UK number's national digits, without the domestic zero ("7700900123"), or null (Astra R41 J01-13, Q18
  * J01-5, Q03 J01-5, roll-39 Q02 J01-2 to J01-4). Spaces, dashes, dots and brackets are allowed. Accepted: 0 then 10
- * digits starting 2, 3 or 7, or 9 or 10 digits starting 1 (some 01 areas, such as 016977, have 10 digits in all;
- * Ofcom's numbering), or the same after +44 or 0044, with or without the domestic zero ("+44 (0)", "+44 (020)").
+ * digits starting 1, 2, 3 or 7, or 0 then 9 digits in the few areas that have them (SHORT_AREA), or the same after +44 or 0044, with or without the domestic zero ("+44 (0)", "+44 (020)").
  * Other countries aren't accepted: their lengths need numbering data this page doesn't carry (FIX.UK_ONLY says so).
  */
 export function ukNational(number: string): string | null {
@@ -82,8 +88,7 @@ export function ukNational(number: string): string | null {
     if (!international.startsWith("44")) return null;
     national = international.slice(2).replace(/^0/, "");
   }
-  // Big city areas, 011x and 01x1, always have ten digits after the zero (Ofcom), so a digit is missing there.
-  return /^(?:[237]\d{9}|1\d{8,9})$/.test(national) && !/^1(?:1\d|\d1)\d{6}$/.test(national) ? national : null;
+  return /^[1237]\d{9}$/.test(national) || SHORT_AREA.test(national) ? national : null;
 }
 
 /** A number nobody could dial, or one that isn't a complete UK number. Blank is fine. type="tel" checks none of this. */

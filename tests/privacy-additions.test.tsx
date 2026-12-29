@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 /** The notice, as an adult with an account sees it, with these claims approved on top of the real register. */
 // waiting: these lines still wait for Ben, whatever the real register says now (a switched-on register approves them).
-async function notice(approved: string[], { sharing = false, apple = false, accounts = true, page = "privacy", checked = false, waiting = false } = {}) {
+async function notice(approved: string[], { sharing = false, apple = false, accounts = true, page = "privacy", checked = false, waiting = false, deletes = checked as boolean } = {} as { sharing?: boolean; apple?: boolean; accounts?: boolean; page?: string; checked?: boolean; waiting?: boolean; deletes?: boolean }) {
   vi.resetModules();
   const extra = new Set(approved);
   vi.doMock("../lib/trust/claims", async (original) => {
@@ -13,6 +13,7 @@ async function notice(approved: string[], { sharing = false, apple = false, acco
     const held = new Set<string>(waiting ? all.map(({ id }) => id) : []);
     return { ...real, claimSignedOff: (id: string) => extra.has(id) || (!held.has(id) && real.claimSignedOff(id)) };
   });
+  vi.doMock("../lib/billing/retention-run", () => ({ deletionRuns: async () => deletes }));
   vi.doMock("../lib/billing/apple/store", () => ({ appleStore: () => (apple ? {} : null) }));
   // Checked: as the notice stands once every company it names has been checked (lib/legal.ts privacyChecked).
   const { verifiedRecord } = await import("./helpers/privacy-record");
@@ -29,7 +30,7 @@ const all = Object.values(NOTICE_ADDITIONS);
 const has = (html: string, id: string) => all.find(one => one.id === id)!.lines.every(line => html.includes(line));
 const APPLE = ["applePays", "appleReference", "appleItself", "appleWaiting", "appleHandles", "appleRecords", "appleEmails", "deleteApple"] as const;
 
-afterEach(() => { vi.doUnmock("../lib/trust/claims"); vi.doUnmock("../lib/billing/apple/store"); vi.doUnmock("../lib/legal"); });
+afterEach(() => { vi.doUnmock("../lib/trust/claims"); vi.doUnmock("../lib/billing/apple/store"); vi.doUnmock("../lib/legal"); vi.doUnmock("../lib/billing/retention-run"); });
 
 describe("lines the outside check asked the privacy notice to add", () => {
   it("shows none of them before they are approved", async () => {
@@ -54,6 +55,8 @@ describe("lines the outside check asked the privacy notice to add", () => {
     const ids = [...all.map(({ id }) => id), "CLM-400-120", "CLM-400-123"];
     expect(has(await notice(ids), NOTICE_ADDITIONS.deleteNow.id)).toBe(false);
     expect(has(await notice(ids, { checked: true }), NOTICE_ADDITIONS.deleteNow.id)).toBe(true);
+    // It promises the next clean-up, so it waits until automatic deletion runs (Astra roll-107 G027).
+    expect(has(await notice(ids, { checked: true, deletes: false }), NOTICE_ADDITIONS.deleteNow.id)).toBe(false);
   });
 
   it("says nothing about an account on the free site", async () => {

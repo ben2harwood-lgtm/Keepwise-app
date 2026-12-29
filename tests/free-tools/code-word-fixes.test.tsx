@@ -407,6 +407,9 @@ describe("family code word: Astra B35 and B36", () => {
     for (const ok of ["+44 07700 900123", "+44 020 7946 0000", "0303 123 4567", "+44 20 7946 0000"]) expect(unusableNumber(ok), ok).toBe(false);
     // 01 numbers can have 10 digits (016977 0123); 02, 03 and 07 still need 11.
     for (const ok of ["016977 0123", "01697 70123", "+44 16977 0123", "+44 (0)16977 0123", "0044 016977 0123"]) expect(unusableNumber(ok), ok).toBe(false);
+    // Nine digits after the zero only where Ofcom has them: Bolton does, Cambridge doesn't (roll-106 Q11 J01-5).
+    for (const ok of ["01204 12345", "+44 1204 12345", "01223 123456"]) expect(unusableNumber(ok), ok).toBe(false);
+    for (const bad of ["01223 12345", "+44 1223 12345", "01697 12345", "0161 496 000"]) expect(unusableNumber(bad), bad).toBe(true);
     for (const bad of ["016977 012", "020 7946 012", "0303 123 456", "07700 90012", "+44 20 7946 012", "+44 7700 90012", "01632 9600000"]) expect(unusableNumber(bad), bad).toBe(true);
     expect(cardPeople([{ name: "Mum", number: "07700 90" }], true)).toEqual([]);
     expect(needsCheck({ name: "Mum", number: "07700 90" })).toBe(true);

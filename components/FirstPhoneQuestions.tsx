@@ -359,7 +359,7 @@ export function FirstPhoneQuestions({ tabNote, unreadFile, cleared }: {
     // What these answers were made from, as it was when the parent pressed.
     const from = started.current;
     try {
-      const saved = await inTurn((alone) => changeAnswers(choices, from, alone));
+      const saved = await inTurn(() => changeAnswers(choices, from));
       if (saved === "gone") {
         forget();
         fill();

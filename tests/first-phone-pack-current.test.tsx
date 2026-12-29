@@ -253,7 +253,9 @@ describe("unsaved changes (J01-11)", () => {
     // Going back fails: the ticks on the page stay, and the parent is told (R38 J01-6).
     blocked = true;
     (walk().props.onReload as () => void)();
-    expect(html(walk())).toContain("The ones on this page are still here, but they are not saved.");
+    // Nothing could be read here, not even the answers, so it doesn't say the ticks were unreadable (Astra roll-107 G024).
+    expect(html(walk())).toContain("We couldn’t read your saved answers. The ticks on this page are still here, but they are not saved.");
+    expect(html(walk())).not.toContain("couldn’t read your saved ticks");
     expect(html(walk())).toContain(`${keys.length} of ${keys.length} marked complete`);
     blocked = false;
     (walk().props.onReload as () => void)();
@@ -321,6 +323,29 @@ describe("saves and answers that change while a page is open (fresh review, 27 D
   const [first, second, third] = keysFor(buildFirstPhonePlan({ ageBand: "11-12", childPhone: "iphone", parentPhone: "iphone", apps: [] }, tick));
   const noLocks = () => vi.stubGlobal("navigator", {});
   const locks = () => vi.stubGlobal("navigator", { locks: { request: async (_name: string, work: () => unknown) => work() } });
+
+  it("checks whose the answers are for a second tick that came while the first was being saved (roll-106 Q11 J01-3)", async () => {
+    const { setTabAnswers, readAnswers } = await import("../lib/first-phone/browser");
+    const mine = { ageBand: "11-12", childPhone: "iphone", parentPhone: "iphone", apps: [] } as never;
+    answers("11-12", [1]); ticks(1, { 1: {} });
+    readAnswers(); setTabAnswers(mine, null); // This tab's own copy, beside the kept record.
+    walk(); child().onConfirm?.(); await settle();
+    let open!: () => void; let turns = 0;
+    const held = new Promise<void>((done) => { open = done; });
+    vi.stubGlobal("navigator", { locks: { request: async (_name: string, work: () => unknown) => {
+      turns += 1;
+      if (turns === 1) await held;
+      // Between the two saves another adult clears the answers and keeps the same ones for child 2.
+      if (turns === 2) data.set(STORAGE_KEY, serialiseKeptChoices(mine, [2], { id: "c".repeat(16), made: "c".repeat(16) }));
+      return work();
+    } } });
+    steps().onToggle(first, true);
+    steps().onToggle(second, true);
+    open(); await settle(); await settle();
+    expect(turns).toBeGreaterThan(1);
+    expect(Object.keys(saved())).not.toContain(second);
+    expect(kept().children).toEqual([2]);
+  });
 
   it("asks whose the new answers are once a save in flight, or a retry, is done", async () => {
     for (const retry of [false, true]) {
@@ -441,6 +466,16 @@ describe("saves and answers that change while a page is open (fresh review, 27 D
       vi.setSystemTime(new Date(2026, 11, 29, 0, 5)); open(); await settle();
       expect(saved()).toEqual({ [first]: "2026-12-28" });
     } finally { vi.useRealTimers(); }
+  });
+
+  it("says the ticks couldn't be read only when it was the ticks, not the answers (Astra roll-107 G024)", async () => {
+    answers("11-12", [1]); data.set(PROGRESS_KEY, "{"); walk(); steps().onBlank(); steps().onToggle(first, true);
+    steps().onReload();
+    expect(html(walk())).toContain("We still couldn’t read your saved ticks. The ones on this page are still here.");
+    blocked = true; steps().onReload(); blocked = false;
+    expect(html(walk())).toContain("We couldn’t read your saved answers. The ticks on this page are still here.");
+    expect(html(walk())).not.toContain("We still couldn’t read your saved ticks");
+    expect(html(walk())).toContain("1 of 21 marked complete");
   });
 
   it("keeps the ticks on the page when the saved answers have gone by the time the adult looks again (Q16 J01-8)", async () => {

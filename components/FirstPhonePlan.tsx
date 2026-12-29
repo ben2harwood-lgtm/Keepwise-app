@@ -349,7 +349,7 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote
     setStored(beside !== null);
     if (sameChoices(saved, showing.current)) return;
     showing.current = saved;
-    setMessage(beside === "file" ? LOADED_MESSAGE : beside === "unsaved" || savedUnreadable() ? STORAGE_PROBLEM : null);
+    setMessage(beside === "file" ? LOADED_MESSAGE : savedUnreadable() ? STORAGE_PROBLEM : null);
     setPlan(assemblePlan(facts, saved, todayLocal()));
   }, [facts, unreadable]);
 

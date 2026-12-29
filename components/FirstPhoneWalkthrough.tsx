@@ -288,7 +288,7 @@ export function FirstPhoneWalkthroughView({
   unsaved?: "failed" | "blank";
   /** The adult's last ticks were not saved: the saved ones were cleared or replaced elsewhere. */
   dropped?: boolean;
-  reloadFailed?: "ticks" | "answers";
+  reloadFailed?: "ticks" | "answers" | "unread";
   /** The ticks on this page are still on their way into the saved record. */
   pending?: boolean;
   onToggle?: (key: string, checked: boolean) => void;
@@ -506,13 +506,14 @@ function TicksDropped() {
 
 /** Says that ticks aren't saved, on every screen that can show while they aren't. */
 function UnsavedNote({ unsaved, dropped, reloadFailed, onRetry, onReload }: {
-  unsaved?: "failed" | "blank"; dropped?: boolean; reloadFailed?: "ticks" | "answers"; onRetry?: () => void; onReload?: () => void;
+  unsaved?: "failed" | "blank"; dropped?: boolean; reloadFailed?: "ticks" | "answers" | "unread"; onRetry?: () => void; onReload?: () => void;
 }) {
   if (unsaved === "blank") return (
     <div role="alert" data-unsaved>
       <p>Ticks you make here last only while this page is open. We couldn’t read your saved ticks, and we have not changed them.</p>
       <button type="button" className="button button-secondary" onClick={onReload}>Try to read the saved ticks again</button>
       {reloadFailed === "ticks" && <p>We still couldn’t read your saved ticks. The ones on this page are still here.</p>}
+      {reloadFailed === "unread" && <p>We couldn’t read your saved answers. The ticks on this page are still here.</p>}
       {reloadFailed === "answers" && <><p>Your saved answers are no longer in this browser. The ticks on this page are still here.</p><NoAnswersYet /></>}
     </div>
   );
@@ -523,6 +524,7 @@ function UnsavedNote({ unsaved, dropped, reloadFailed, onRetry, onReload }: {
       {reloadFailed !== "answers" && <><button type="button" className="button button-primary" onClick={onRetry}>Try saving again</button>{" "}</>}
       <button type="button" className="button button-secondary" onClick={onReload}>Go back to the saved ticks</button>
       {reloadFailed === "ticks" && <p>We couldn’t read your saved ticks. The ones on this page are still here, but they are not saved.</p>}
+      {reloadFailed === "unread" && <p>We couldn’t read your saved answers. The ticks on this page are still here, but they are not saved.</p>}
       {reloadFailed === "answers" && <><p>Your saved answers are no longer in this browser. The ticks on this page are still here, but they are not saved.</p><NoAnswersYet /></>}
     </div>
   );
@@ -572,7 +574,7 @@ interface Shown {
   /** "failed": changes that could not be saved. "blank": ticks for this visit, because the saved ones can't be read. */
   unsaved?: "failed" | "blank";
   /** "ticks": the saved ones still can't be read. "answers": the saved answers this page began from have gone. */
-  reloadFailed?: "ticks" | "answers";
+  reloadFailed?: "ticks" | "answers" | "unread";
   /** What the saved record holds, so nothing is called finished before it is saved. */
   saved?: PhonePlans;
 }
@@ -603,6 +605,8 @@ export function FirstPhoneWalkthrough({ facts }: { facts: FactSet<Step> }) {
   const confirmed = useRef(new Set<number>());
   // Changes that only open a stage: they aren't progress, so nothing waits for them.
   const quiet = useRef(new WeakSet<ProgressChange>());
+  // The child whose answers a waiting tick was made under.
+  const needs = useRef(new WeakMap<ProgressChange, ChildNumber>());
   const outstanding = () => waiting.current.some((edit) => !quiet.current.has(edit));
   // The adult's last ticks weren't saved, because the saved ones were cleared or replaced elsewhere (Astra roll-83 Q01 J01-4).
   const [dropped, showDropped] = useState(() => lostTicks);
@@ -636,7 +640,9 @@ export function FirstPhoneWalkthrough({ facts }: { facts: FactSet<Step> }) {
             if (!named) next.current ??= "look";
           }
         });
-        for (const child of children) naming.current.delete(child);
+        // A tick that came while these were on their way still has to check whose answers are here (Astra roll-106 Q11 J01-3).
+        const later = waiting.current.slice(batch.length).map((edit) => needs.current.get(edit));
+        for (const child of children) if (!later.some((one) => one === child)) naming.current.delete(child);
         known.current = seen;
         waiting.current.splice(0, batch.length);
         const now = latest.current!;
@@ -689,7 +695,7 @@ export function FirstPhoneWalkthrough({ facts }: { facts: FactSet<Step> }) {
       }
     } catch {
       // Nothing on the page is dropped until its replacement has been read.
-      if (latest.current?.unsaved || waiting.current.length) show({ ...latest.current!, unsaved: latest.current!.unsaved ?? "failed", reloadFailed: "ticks" });
+      if (latest.current?.unsaved || waiting.current.length) show({ ...latest.current!, unsaved: latest.current!.unsaved ?? "failed", reloadFailed: what === "ticks" ? "ticks" : "unread" });
       else { show(null); setUnreadable({ what, plan }); }
     }
   }, [facts, save, show]);
@@ -733,10 +739,11 @@ export function FirstPhoneWalkthrough({ facts }: { facts: FactSet<Step> }) {
   const phone = plan.choices.childPhone;
   const { child } = plans;
   /** Shows a change at once, then saves it. Ticks made because the saved ones can't be read are never saved. */
-  const change = (edit: ProgressChange, stage = false) => {
+  const change = (edit: ProgressChange, stage = false, named?: ChildNumber) => {
     const now = latest.current!;
     if (next.current === "drop") return; // The adult has asked for the saved ticks, and they are on their way.
     if (stage) quiet.current.add(edit);
+    if (named) needs.current.set(edit, named);
     const plans = edit(now.plans);
     if (now.unsaved === "blank") return show({ ...now, plans, belong: plans.child === now.plans.child ? now.belong : confirmed.current.has(plans.child) });
     waiting.current.push(edit);
@@ -760,7 +767,7 @@ export function FirstPhoneWalkthrough({ facts }: { facts: FactSet<Step> }) {
   const onReload = () => load(true);
 
   if (!belong) {
-    return <WhoseAnswers summary={plan.summary} child={child} onChild={onChild} onConfirm={() => { name(); onChild(child); }}>
+    return <WhoseAnswers summary={plan.summary} child={child} onChild={onChild} onConfirm={() => { name(); change((saved) => ({ ...saved, child }), false, child); }}>
       <UnsavedNote unsaved={unsaved} dropped={dropped} reloadFailed={reloadFailed} onRetry={onRetry} onReload={onReload} />
     </WhoseAnswers>;
   }
@@ -784,7 +791,7 @@ export function FirstPhoneWalkthrough({ facts }: { facts: FactSet<Step> }) {
         name();
         // The day of the press, however long the save takes (Q16 J01-11).
         const day = todayLocal();
-        change(forChild((progress) => setTick(progress, key, checked, day)));
+        change(forChild((progress) => setTick(progress, key, checked, day)), false, child);
       }}
       onStage={(stage) => {
         change(forChild((progress) => ({ ...progress, activeStage: stage })), true);

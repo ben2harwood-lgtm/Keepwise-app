@@ -173,6 +173,7 @@ delete their account themselves at [`/account`](../../app/account/page.tsx). Don
    to it. The script shows the day the account began and asks. We keep no history of addresses, so if either isn't certain, stop and tell Ben.
 4. Ben decides every time. He writes down the case number, what proved it, what shows the account was theirs and had the address that day, the safe way to write and the day.
    He also writes whether the address may come off Resend's list of addresses it won't send to once the account has gone. If someone else reads the inbox, it stays.
+   If it stays, he also writes a day to look at it again, within a month, and does so every month until it comes off. Keep only the case number, Resend's id for the entry and that day.
 5. If there's no such proof, stop, delete nothing and hand it to Ben. Never guess. If they say they didn't ask, close the case.
 6. If they asked for only part of it to go, such as one form message, don't use the script. Tell Ben.
 

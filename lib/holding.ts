@@ -1,5 +1,6 @@
 import { isFreeSiteOnly, isSalesPath, SUBSCRIPTION_BILLING_READY } from "./account-release.mjs";
 import { OCR_ASSETS } from "./launch";
+import { HOLDING_PRIVACY } from "./holding-privacy";
 import { codeWordWaits, correctionsHeld, helpWaits } from "./opening-holds";
 import { isPreviewSite } from "./preview";
 import { urgentLine } from "./safety/line-fixes";
@@ -123,7 +124,7 @@ export function holdingHtml(urgentOnly = false): string {
   const waits = helpWaits("/emergency");
   const help = waits ? "" : `<li><a href="/emergency">${scammed}</a></li>`;
   const urgent = waits ? `<p style="margin:0 0 2rem;color:#fbfbf3"><strong>${escape(urgentLine()).replace("999", '<a href="tel:999" style="display:inline">999</a>')}</strong></p>` : "";
-  return `<!doctype html>
+  const page = `<!doctype html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
@@ -156,4 +157,5 @@ a:focus-visible{outline:3px solid #f4d49e;outline-offset:3px;border-radius:2px}
 </body>
 </html>
 `;
+  return HOLDING_PRIVACY.held ? page : page.replace("<footer>", `<footer><p style="max-width:46rem;margin:0 0 1rem;font-size:.9375rem;color:#c6e2d3">${escape(HOLDING_PRIVACY.wording)}</p>`);
 }

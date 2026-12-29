@@ -54,6 +54,9 @@ describe("the one full launch", () => {
 
   it("warns what clearing site data takes with it", () => expect(claimSignedOff("CLM-400-122"), "CLM-400-122 is not approved").toBe(true));
 
+  // Changed answers are kept only by "Save these answers instead", which shows with the first line. The second says when a save was refused.
+  it.each(["CLM-400-068", "CLM-400-110"])("lets people keep changed first-phone answers (%s)", (id) => expect(claimSignedOff(id), `${id} is not approved`).toBe(true));
+
   it("shows every line the outside check asked the privacy notice to add", () => {
     expect(Object.values(NOTICE_ADDITIONS).map(({ id }) => id).filter(id => !claimSignedOff(id)), "not approved").toEqual([]);
   });

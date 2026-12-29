@@ -60,7 +60,7 @@ export default async function PlanPage() {
               keepChanged={claimSignedOff("CLM-400-110") ? "The saved answers were not replaced. To replace them with the answers shown here, choose “Save these answers instead” again." : null}
               untickBeside={claimSignedOff("CLM-400-260") ? "The saved answers are still on this device. Open your plan in a new tab to check them. If you want to remove them, untick “Keep my answers on this device” there." : null}
               untickChanged={claimSignedOff("CLM-400-112") ? "Your saved answers changed in another tab, so they are still saved on this device. Check them first. To remove them, untick the box again." : null}
-              unreadable={claimSignedOff("CLM-400-113") ? "We couldn’t open the answers saved in this browser. They may still be here. Try again, or open the four questions. If your saved answers appear there, changing them can update the copy saved on this device." : null}
+              unreadable={claimSignedOff("CLM-400-113") ? "We couldn’t open the answers saved in this browser. They may still be here. Try again, or open the four questions. If your saved answers appear there, changing them won’t change the copy saved on this device until you choose “Save these answers instead” on your plan." : null}
               storedNote={claimSignedOff("CLM-400-068") && <p className="fine">This tab is using a separate copy of your answers. Answers saved on this device may be the same or different. To replace the saved copy, choose “Save these answers instead”.</p>}>
               {sales && !isMember && !notice && <PurchaseNotes surface="/plan" />}
             </FirstPhonePlan>

@@ -62272,7 +62272,7 @@
     },
     {
       "id": "CLM-400-113",
-      "wording": "We couldn’t open the answers saved in this browser. They may still be here. Try again, or open the four questions. If your saved answers appear there, changing them can update the copy saved on this device.",
+      "wording": "We couldn’t open the answers saved in this browser. They may still be here. Try again, or open the four questions. If your saved answers appear there, changing them won’t change the copy saved on this device until you choose “Save these answers instead” on your plan.",
       "sources": ["app/plan/page.tsx"],
       "surfaces": ["/plan"],
       "kind": "privacy",
@@ -66735,7 +66735,7 @@
       "id": "CLM-8660",
       "wording": "An answers file holds only your four answers, not your plan or progress.",
       "lines": [
-        "If you have already chosen to keep answers, changes are saved too."
+        "If you change answers you have kept, your changes stay in this tab until you save them."
       ],
       "sources": ["app/privacy/page.tsx"],
       "surfaces": ["/privacy"],
@@ -67198,12 +67198,16 @@
         "If your email provider permanently rejects a message or reports a spam complaint, … can keep your address and the reason on a separate list.",
         "We use your email choices to send reminders you ask for.",
         "Founding Family feedback requests are an exception to the opt-in emails described above. We may send them because we have a legitimate interest in improving KeepWise. You can decline or stop them at any time without losing your free year. We send a separate message before your free year ends as part of our agreement with you.",
-        "We have a legitimate interest in delivering emails reliably and avoiding duplicate or unwanted messages. We use delivery records to check this. If your email provider permanently rejects a message or reports a spam complaint, Resend can keep your address and the reason on a separate list. This stops further emails, including sign-in codes. The entry can remain after the delivery logs expire. We remove it when you ask us to start emailing you again or to delete your information. If you need help receiving a code, email hello@keepwise.uk from an address only you can open."
+        "We have a legitimate interest in delivering emails reliably and avoiding duplicate or unwanted messages. We use delivery records to check this. If your email provider permanently rejects a message or reports a spam complaint, Resend can keep your address and the reason on a separate list. This stops further emails, including sign-in codes. The entry can remain after the delivery logs expire. You can ask us to remove it, for example so that our emails reach you again. When your account is deleted, we try to remove it too. It can stay if that doesn’t work, or if you asked us by email and removing it might not be safe for you. You can still ask us to take it off later. If you need help receiving a code, email hello@keepwise.uk from an address only you can open."
       ],
-      "sources": ["app/privacy/page.tsx"],
-      "surfaces": ["/privacy"],
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
       "kind": "privacy",
-      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-26). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
+      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-26). Checked against the code in this branch. Its recheck, then Ben, due before merge. What happens to an address on the separate list reworded 29 Dec 2026 after Astra roll-107 G027: lib/account-erasure.ts eraseAccount (a refused lookup doesn't stop the deletion), lib/suppressions.ts, docs/launch/SUPPORT_DRILL.md.",
       "scope": "The opening privacy notice, terms and account deletion.",
       "owner": "KW-PRIVACY-OPENING",
       "status": "pending-ben",
@@ -79143,6 +79147,7 @@
       "id": "CLM-499-825",
       "wording": "Ticks you make here last only while this page is open. We couldn’t read your saved ticks, and we have not changed them.",
       "lines": [
+        "We couldn’t read your saved answers. The ticks on this page are still here.",
         "We still couldn’t read your saved ticks.",
         "The ones on this page are still here.",
         "Your saved answers are no longer in this browser. The ticks on this page are still here."
@@ -79154,7 +79159,7 @@
         "/library/first-phone"
       ],
       "kind": "boundary",
-      "evidence": "Shown for ticks made after the saved record couldn't be read. Nothing is written (tests/first-phone-pack-current.test.tsx).",
+      "evidence": "Shown for ticks made after the saved record couldn't be read. Nothing is written (tests/first-phone-pack-current.test.tsx). A failure to read the answers has its own line, so ticks are called unreadable only when they were tried (Astra roll-107 G024).",
       "scope": "Members' pages and the steps they share, before sign-in opens.",
       "owner": "KW-MEMBER-LINES",
       "status": "pending-ben",
@@ -79164,6 +79169,7 @@
       "id": "CLM-499-826",
       "wording": "The ones on this page are still here, but they are not saved.",
       "lines": [
+        "We couldn’t read your saved answers. The ticks on this page are still here, but they are not saved.",
         "We couldn’t read your saved ticks.",
         "Your saved answers are no longer in this browser. The ticks on this page are still here, but they are not saved."
       ],
@@ -79174,7 +79180,7 @@
         "/library/first-phone"
       ],
       "kind": "boundary",
-      "evidence": "Shown when going back to the saved ticks fails. The ticks on the page stay (tests/first-phone-pack-current.test.tsx).",
+      "evidence": "Shown when going back to the saved ticks fails. The ticks on the page stay (tests/first-phone-pack-current.test.tsx). A failure to read the answers has its own line (Astra roll-107 G024).",
       "scope": "Members' pages and the steps they share, before sign-in opens.",
       "owner": "KW-MEMBER-LINES",
       "status": "pending-ben",
@@ -80079,7 +80085,7 @@
     },
     {
       "id": "CLM-1227-011",
-      "wording": "Being blackmailed? If anyone is in immediate danger, someone is threatening violence or the blackmail is happening now, call 999 now. Otherwise call the police on 101 now. Don’t pay.",
+      "wording": "Being blackmailed? If anyone is in immediate danger, someone is threatening violence, the blackmail is happening now, or a serious crime is about to happen or has just happened, call 999 now. Otherwise call the police on 101 now. Don’t pay.",
       "sources": [
         "lib/safety/printed-pack-lines.ts"
       ],
@@ -80087,7 +80093,7 @@
         "/library/first-phone/pack"
       ],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held, so it shows on no page. Sources and reasons: emergency-pages/after-astra-26-dec/. The printed pack.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held, so it shows on no page. Sources and reasons: emergency-pages/after-astra-26-dec/. The printed pack. Serious crime about to happen or just happened added 29 Dec 2026 after Astra roll-107 G024 (https://www.police.uk/pu/contact-us/what-and-how-to-report/how-to-report/).",
       "scope": "Held safety correction.",
       "owner": "Team 6 Free tools",
       "status": "pending-ben",
@@ -162425,7 +162431,7 @@
         "/privacy"
       ],
       "kind": "privacy",
-      "evidence": "app/account/delete/page.tsx, DELETE_NOW (CLM-400-120) and scheduled deletion. Only a running Stripe subscription gets the later date; Apple, gift and free-year members get immediate deletion. Reworded on 29 December 2026 in the outside check's own words (roll-88 Q01).",
+      "evidence": "app/account/delete/page.tsx, DELETE_NOW (CLM-400-120) and scheduled deletion. Only a running Stripe subscription gets the later date; Apple, gift and free-year members get immediate deletion. Reworded on 29 December 2026 in the outside check's own words (roll-88 Q01). Shown only while automatic deletion runs (app/privacy/page.tsx, Astra roll-107 G027).",
       "scope": "Privacy notice, hidden until approved (lib/privacy-app-words.ts). From the outside check roll-46 Q06. Renumber to the real pull request.",
       "owner": "Project review",
       "status": "pending-ben",
@@ -166987,7 +166993,8 @@
         "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
         "If something is happening right now:",
         "Online sexual abuse, grooming, or pressure to move to a private/secret app → CEOP: ceop.police.uk/ceop-reporting/",
-        "A nude or sexual image of an under-18 (including fake/AI \"nudify\" images) → Report Remove (Childline + IWF): childline.org.uk",
+        "A nude or sexual image of you that's online, if you're under 18 (including fake/AI \"nudify\" images) → Report Remove (Childline + IWF): childline.org.uk",
+        "Any other nude or sexual image of an under-18 → police on 101, or 999 in an emergency. If it's online and you already know the web address, tell the Internet Watch Foundation: iwf.org.uk/report. Don't open, save or share it to report it.",
         "Worried about a child and not sure where to start → NSPCC Helpline 0808 800 5000 (phone Mon–Fri 10am–4pm; email help@nspcc.org.uk 11am–4pm, every day).",
         "Your child wants to talk to someone → Childline 0800 1111 (free, confidential, under-19s).",
         "These services help, advise and act. This plan does not — it points you to them."
@@ -167000,7 +167007,7 @@
         "/library/first-phone/pack"
       ],
       "kind": "sources",
-      "evidence": "Changed 29 Dec 2026 after Astra roll-96 Q12, J01-1: the signpost said urgent but not life-threatening went to 101, which could send a crime in progress to 101. GOV.UK says call 999 if a crime is happening now or someone is in immediate danger, and 101 for non-emergencies: https://www.gov.uk/contact-police. The police line is now the site's shared police line word for word (lib/safety/tool-lines.ts TOOL_SAFETY_LINES.POLICE, also held by CLM-9874). The other routes are unchanged; Astra's fact checks in the same review confirmed NSPCC, Childline, CEOP and Report Remove.",
+      "evidence": "Changed 29 Dec 2026 after Astra roll-96 Q12, J01-1: the signpost said urgent but not life-threatening went to 101, which could send a crime in progress to 101. GOV.UK says call 999 if a crime is happening now or someone is in immediate danger, and 101 for non-emergencies: https://www.gov.uk/contact-police. The police line is now the site's shared police line word for word (lib/safety/tool-lines.ts TOOL_SAFETY_LINES.POLICE, also held by CLM-9874). The other routes are unchanged; Astra's fact checks in the same review confirmed NSPCC, Childline, CEOP and Report Remove. Picture lines changed 29 Dec 2026 after Astra roll-107 G023: Report Remove is only for under-18s reporting online pictures of themselves (https://www.iwf.org.uk/our-technology/report-remove/); others report a known address at https://www.iwf.org.uk/report/ or tell the police.",
       "scope": "The hash-pinned emergency signpost in assembled plans, the first-phone pack and Ask, as at 29 December 2026.",
       "owner": "Content: emergency signpost police line",
       "status": "pending-ben",
@@ -167294,6 +167301,22 @@
       "owner": "KW-EDU-ACADEMY",
       "status": "pending-ben",
       "withdrawWhen": "The course’s copy, the guidance, a number or the wording changes."
+    },
+    {
+      "id": "CLM-1227-073",
+      "wording": "FRM Systems Ltd runs KeepWise. When you open this page, Cloudflare, which runs our website for us, receives your internet address, the page you asked for, the time and some details of your browser. We use them to show you the page and to stop attacks, which is our legitimate interest. We can see some of these records for up to 31 days. Cloudflare may keep its own for longer and may use computers outside the UK. To ask for your information, object or complain, email hello@keepwise.uk. You can also complain to the Information Commissioner’s Office at ico.org.uk.",
+      "sources": [
+        "lib/holding-privacy.ts"
+      ],
+      "surfaces": [
+        "/"
+      ],
+      "kind": "privacy",
+      "evidence": "Same facts as the opening privacy notice (app/privacy/page.tsx, CLM-1227-031 and its neighbours): Cloudflare runs the site, security events and visit reports are visible for up to 31 days on our plan, and Cloudflare publishes that it may keep its own records for longer and process outside the UK. ICO guidance on when to provide privacy information (roll-106 Q11 J01-6). Held: HOLDING_PRIVACY.held keeps it off the page. Astra's check, then Ben.",
+      "scope": "The “opening soon” page, wherever it is shown.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The host, what a page visit sends, or the company changes."
     }
   ]
 }

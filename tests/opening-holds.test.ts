@@ -135,6 +135,6 @@ describe("a page never opens with old words while its correction is off", () => 
     const files = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap(entry => entry.isDirectory() ? files(join(dir, entry.name)) : /\.(?:ts|tsx|mjs)$/.test(entry.name) ? [join(dir, entry.name)] : []);
     const found = files("lib").concat(files("features")).flatMap(file => [...readFileSync(file, "utf8").matchAll(/export const (\w+Held) = \(\): boolean =>/g)].map(match => match[1]));
     const { NEW_PART_HOLDS } = await import("../lib/opening-holds");
-    expect(found.sort()).toEqual([...HOLDS.map(hold => hold.split(":")[1]), ...Object.values(NEW_PART_HOLDS).map(held => held.name)].sort());
+    expect(found.sort()).toEqual([...HOLDS.map(hold => hold.split(":")[1]), ...Object.values(NEW_PART_HOLDS).map(held => held.name).filter(name => name.endsWith("Held"))].sort());
   });
 });

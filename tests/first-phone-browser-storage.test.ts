@@ -179,7 +179,7 @@ describe("first-phone answers in this browser", () => {
     expect(b.besideKept()).toBeNull();
   });
 
-  it("tries again to save changes that didn't fit, but only over the same kept answers", async () => {
+  it("puts changed answers over the kept ones only when the adult asks, and leaves both when that fails (roll-106 Q11 J01-1)", async () => {
     const b = await import("../lib/first-phone/browser");
     b.setAnswers(a, true);
     const kept = data.get(STORAGE_KEY)!;
@@ -187,7 +187,7 @@ describe("first-phone answers in this browser", () => {
     const write = window.localStorage.setItem;
     window.localStorage.setItem = () => { throw new Error("full"); };
     b.changeAnswers(mine, b.answersNow().started);
-    expect([b.besideKept(), data.get(STORAGE_KEY)]).toEqual(["unsaved", kept]);
+    expect([b.besideKept(), data.get(STORAGE_KEY)]).toEqual(["elsewhere", kept]);
     // Saving them on purpose fails too, and what was kept is still there (roll-6 J01-4).
     expect(() => b.setAnswers(mine, true)).toThrow("full");
     expect([b.readAnswers(), data.get(STORAGE_KEY)]).toEqual([mine, kept]);
@@ -195,6 +195,8 @@ describe("first-phone answers in this browser", () => {
     const began = b.answersNow().started;
     expect(began).toBe(kept);
     b.changeAnswers(mine, began);
+    expect([b.answersKept(), b.readAnswers(), data.get(STORAGE_KEY)]).toEqual([false, mine, kept]);
+    expect(b.keepAnswersFrom(mine, true, kept)).toBe("done");
     expect([b.answersKept(), b.readAnswers()]).toEqual([true, mine]);
   });
 
@@ -350,8 +352,8 @@ describe("first-phone answers in this browser", () => {
     expect(b.answersNow().choices).toBeNull();
     // Changes meant to replace the cleared ones.
     b.setAnswers(a, true);
-    b.changeAnswers(other as never, b.keptRecord(), false);
-    expect(b.besideKept()).toBe("unsaved");
+    b.changeAnswers(other as never, b.keptRecord());
+    expect(b.besideKept()).toBe("elsewhere");
     lost();
     expect(b.readAnswers()).toBeNull();
     // Other answers made or loaded here were never saved, so they stay.
@@ -426,7 +428,7 @@ describe("first-phone answers in this browser", () => {
     store(kept(other as never, [], { id: "6".repeat(16), made }));
     const mine = by === "untick" ? a : { ...(a as object), apps: ["roblox"] } as never;
     if (by === "untick") expect(b.keepAnswersFrom(a, false, seen)).toBe("changed");
-    else expect(b.changeAnswers(mine, seen)).toEqual({ started: null });
+    else expect(b.changeAnswers(mine, seen)).toEqual({ started: seen });
     expect(b.readAnswers()).toEqual(mine);
     data.delete(STORAGE_KEY);
     expect(b.readAnswers()).toBeNull();
@@ -439,7 +441,7 @@ describe("first-phone answers in this browser", () => {
     expect(b.readAnswers()).toEqual(mine);
   });
 
-  it("starts a second press from the record its own save made, not from one saved since (roll-20 Q03 J01-2)", async () => {
+  it("starts a second press from the record it began from, and leaves one saved since alone (roll-20 Q03 J01-2)", async () => {
     const { b, kept } = await files();
     b.setAnswers(a, true);
     const saved = b.changeAnswers(other as never, b.keptRecord());
@@ -448,7 +450,7 @@ describe("first-phone answers in this browser", () => {
     // Another tab saves before the parent presses again.
     const newer = kept(a, [3], { id: "3".repeat(16), made: JSON.parse(saved.started!).made });
     store(newer);
-    expect(b.changeAnswers(other as never, saved.started)).toEqual({ started: null });
+    expect(b.changeAnswers(other as never, saved.started)).toEqual({ started: saved.started });
     expect([data.get(STORAGE_KEY), b.besideKept()]).toEqual([newer, "elsewhere"]);
   });
 
@@ -465,6 +467,32 @@ describe("first-phone answers in this browser", () => {
     expect(b.changeAnswers(other as never, started)).toBe("gone");
     expect(b.keepAnswersFrom(a, false, started)).toBe("gone");
     expect([data.get(STORAGE_KEY), b.readAnswers()]).toEqual([again, a]);
+  });
+
+  it("never brings back answers whose saved record was cleared while a change waited, however they were held (roll-106 Q05 J01-2)", async () => {
+    const { b, kept } = await files();
+    for (const replaced of [false, true]) {
+      b.setAnswers(a, true);
+      const first = b.changeAnswers(other as never, b.keptRecord());
+      if (first === "gone") throw new Error("gone");
+      // Cleared in another tab, and perhaps others kept, before this change has its turn.
+      if (replaced) store(kept(a, [3], { id: "8".repeat(16), made: "8".repeat(16) })); else data.delete(STORAGE_KEY);
+      expect(b.changeAnswers({ ...(other as object), apps: [] } as never, replaced ? null : first.started)).toBe("gone");
+      expect(b.readAnswers()).toEqual(replaced ? a : null);
+      data.delete(STORAGE_KEY); b.readAnswers();
+    }
+  });
+
+  it("asks before the same answers, given here on their own, replace a record another tab kept for a child (roll-106 Q11 J01-2)", async () => {
+    const { b, kept } = await files();
+    b.setTabAnswers(a, null);
+    const theirs = kept(a, [2], { id: "9".repeat(16), made: "9".repeat(16) });
+    store(theirs);
+    expect(b.keepAnswersFrom(a, true, null)).toBe("changed");
+    expect([data.get(STORAGE_KEY), b.readAnswers(), b.besideKept()]).toEqual([theirs, a, "elsewhere"]);
+    // Told of it, the adult chooses again. The new record is theirs, and names nobody.
+    expect(b.keepAnswersFrom(a, true, theirs)).toBe("done");
+    expect([b.answersFor(), JSON.parse(data.get(STORAGE_KEY)!).made === "9".repeat(16)]).toEqual([[], false]);
   });
 
   it("doesn't take a replaced record's child for its own when Keep waited for its turn (roll-102 Q03 J01-1)", async () => {
@@ -507,8 +535,8 @@ describe("first-phone answers in this browser", () => {
     expect(() => b.keepAnswersFrom(a, true, saved!, false)).toThrow("Another tab");
     expect(() => b.keepAnswersFrom(a, false, saved!, false)).toThrow("Another tab");
     expect(() => b.clearAnswersFrom(saved!, false)).toThrow("Another tab");
-    expect(b.changeAnswers(other as never, saved!, false)).toEqual({ started: saved });
-    expect([data.get(STORAGE_KEY), b.besideKept()]).toEqual([saved, "unsaved"]);
+    expect(b.changeAnswers(other as never, saved!)).toEqual({ started: saved });
+    expect([data.get(STORAGE_KEY), b.besideKept()]).toEqual([saved, "elsewhere"]);
     // Without locks nothing is ever saved, so an adult may always remove what an earlier version left.
     vi.stubGlobal("navigator", {});
     expect(() => b.keepAnswersFrom(a, true, saved!, false)).toThrow("Another tab");

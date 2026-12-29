@@ -51,12 +51,14 @@ async function answerAgain(choices: unknown) {
   await vi.waitFor(() => expect(push).toHaveBeenCalled());
 }
 
-describe("Change my answers keeps the Keep choice (flow review, 23 Dec)", () => {
-  it("keeps new answers on this device when the old ones were kept, so a reload still finds a plan", async () => {
+describe("Change my answers leaves kept answers to the adult", () => {
+  it("holds changed answers in this tab until the adult chooses to replace the kept ones (Astra roll-106 Q11 J01-1)", async () => {
     const browser = await import("../lib/first-phone/browser");
     browser.setAnswers(before, true);
+    const kept = data.get(STORAGE_KEY);
     await answerAgain(after);
-    expect(push).toHaveBeenCalledWith("/plan");
+    expect([browser.readAnswers(), browser.besideKept(), data.get(STORAGE_KEY)]).toEqual([after, "elsewhere", kept]);
+    expect(browser.keepAnswersFrom(after as never, true, kept!)).toBe("done");
     expect(browser.answersKept()).toBe(true);
     expect(JSON.parse(data.get(STORAGE_KEY)!)).toMatchObject({ keep: true, choices: after });
     // A reload drops this tab's memory: the new answers are still there.
@@ -64,10 +66,19 @@ describe("Change my answers keeps the Keep choice (flow review, 23 Dec)", () => 
     expect((await import("../lib/first-phone/browser")).readAnswers()).toEqual(after);
   });
 
-  it("goes on replacing the kept answers when the plan is asked for twice", async () => {
+  it("leaves kept answers kept when nothing was changed", async () => {
+    const browser = await import("../lib/first-phone/browser");
+    browser.setAnswers(before, true);
+    const kept = data.get(STORAGE_KEY);
+    await answerAgain(before);
+    expect([browser.answersKept(), data.get(STORAGE_KEY)]).toEqual([true, kept]);
+  });
+
+  it("holds only the newest change when the plan is asked for twice", async () => {
     const browser = await import("../lib/first-phone/browser");
     const { FirstPhoneQuestions } = await import("../components/FirstPhoneQuestions");
     browser.setAnswers(before, true);
+    const kept = data.get(STORAGE_KEY);
     hooks.cursor = 0;
     const { onFinish } = (FirstPhoneQuestions() as unknown as { props: { onFinish: (c: unknown) => void } }).props;
     onFinish(after);
@@ -75,8 +86,7 @@ describe("Change my answers keeps the Keep choice (flow review, 23 Dec)", () => 
     const last = { ...(after as object), apps: [] };
     onFinish(last);
     await vi.waitFor(() => expect(push).toHaveBeenCalledTimes(2));
-    expect(browser.besideKept()).toBeNull();
-    expect(JSON.parse(data.get(STORAGE_KEY)!).choices).toEqual(last);
+    expect([browser.readAnswers(), browser.besideKept(), data.get(STORAGE_KEY)]).toEqual([last, "elsewhere", kept]);
   });
 
   it("leaves answers that were not kept for this tab only, as before", async () => {
@@ -99,24 +109,24 @@ describe("Change my answers keeps the Keep choice (flow review, 23 Dec)", () => 
     expect(browser.besideKept()).toBe("file");
   });
 
-  it("keeps the old kept answers and says so when the browser is full", async () => {
+  it("keeps the old kept answers when the browser is full", async () => {
     const browser = await import("../lib/first-phone/browser");
     browser.setAnswers(before, true);
     vi.spyOn(window.localStorage, "setItem").mockImplementation(() => { throw new Error("full"); });
     await answerAgain(after);
     expect(browser.readAnswers()).toEqual(after);
-    expect(browser.besideKept()).toBe("unsaved");
+    expect(browser.besideKept()).toBe("elsewhere");
     expect(JSON.parse(data.get(STORAGE_KEY)!).choices).toEqual(before);
   });
 
   it.each([["has no locks", {}], ["refuses the lock", { locks: { request: async () => { throw new Error("SecurityError"); } } }]])(
-    "leaves the saved answers alone in a browser that %s, and says so (Astra Q18 J01-1)", async (_, navigator) => {
+    "leaves the saved answers alone in a browser that %s, (Astra Q18 J01-1)", async (_, navigator) => {
       vi.stubGlobal("navigator", navigator);
       const browser = await import("../lib/first-phone/browser");
       browser.setAnswers(before, true);
       const kept = data.get(STORAGE_KEY);
       await answerAgain(after);
-      expect([browser.readAnswers(), browser.besideKept(), data.get(STORAGE_KEY)]).toEqual([after, "unsaved", kept]);
+      expect([browser.readAnswers(), browser.besideKept(), data.get(STORAGE_KEY)]).toEqual([after, "elsewhere", kept]);
     });
 
   it("never saves answers whose box was unticked, even when another tab has kept others", async () => {

@@ -20,13 +20,11 @@ let removalAsked: { raw: string | null } | null = null;
 let lastKept: { raw: string; made: string | null } | null = null;
 // The kept record whose answers this tab last put on show. Only that one may be cleared without asking again.
 let lastShown: string | null = null;
-// Why this tab has answers of its own: they came from a file, or could not be saved over the kept ones.
-let from: "file" | "unsaved" | null = null;
-// For "unsaved": the kept record they were meant to replace, exactly as it was stored.
-let meantToReplace: string | null = null;
+// Set when this tab's own answers came from a file.
+let from: "file" | null = null;
 // The kept record this tab's answers were once the same as, by when it was made. When that one is cleared these go too, even
-// if something else was kept in between or they have changed since (roll-72 Q01 J01-12).
-let copyOf: { made: string | null } | null = null;
+// if something else was kept in between or they have changed since (roll-72 Q01 J01-12). `raw` is that record as it was.
+let copyOf: { made: string | null; raw: string } | null = null;
 // The children an adult said this tab's answers are for. Kept answers carry theirs in their own record.
 let temporaryFor: number[] = [];
 // The same, when the kept record couldn't be rewritten to hold them: for this tab, and that record only.
@@ -78,11 +76,11 @@ function clearedElsewhere() {
   const was = lastKept?.raw ?? null;
   const copied = copyOf !== null && copyOf.made === lastKept?.made;
   lastKept = namedHere = null;
-  if (temporary && (from === "unsaved" || copied || sameChoices(contents(was)?.choices ?? null, temporary))) dropTemporary();
+  if (temporary && (copied || sameChoices(contents(was)?.choices ?? null, temporary))) dropTemporary();
 }
 
 function dropTemporary() {
-  temporary = from = meantToReplace = copyOf = null;
+  temporary = from = copyOf = null;
   temporaryFor = [];
 }
 
@@ -139,7 +137,7 @@ export const answersMark = (): string | null => contents(answersNow().record)?.m
 /** Where answers taken from this record came from. Null when it isn't one. */
 function copyFrom(raw: string | null): typeof copyOf {
   const kept = contents(raw);
-  return kept && { made: kept.made };
+  return raw !== null && kept ? { made: kept.made, raw } : null;
 }
 
 /** What a stored record holds, or null when it isn't one. */
@@ -151,13 +149,13 @@ export interface AnswersNow {
   choices: FirstPhoneChoices | null;
   /** The children an adult said these answers are for. */
   children: number[];
-  /** The kept record that changing them would replace: null when nobody asked to keep these, or nothing is kept. */
+  /** The kept record these answers are, or were made from. Null when they were never kept, or came from a file. */
   started: string | null;
   problem: "damaged" | "blocked" | null;
   /** The readable kept record, whatever this tab shows. */
   record: string | null;
   /** Why this tab's answers differ from the kept ones. Null when they are the kept ones, or nothing is kept. */
-  beside: "file" | "unsaved" | "elsewhere" | null;
+  beside: "file" | "elsewhere" | null;
 }
 /** What this tab shows, from one look at the storage. Two looks could find two records (Q16 J01-1, second reading J01-3). */
 export function answersNow(): AnswersNow {
@@ -165,7 +163,7 @@ export function answersNow(): AnswersNow {
   const stored = storedAnswers();
   const record = stored.state === "kept" ? stored.raw : null;
   if (temporary) {
-    return { choices: { ...temporary, apps: [...temporary.apps] }, children: [...temporaryFor], started: from === "unsaved" ? meantToReplace : null,
+    return { choices: { ...temporary, apps: [...temporary.apps] }, children: [...temporaryFor], started: copyOf?.raw ?? null,
       problem: null, record, beside: record === null ? null : from ?? "elsewhere" };
   }
   if (stored.state === "kept") {
@@ -302,7 +300,10 @@ export function keepAnswersFrom(choices: FirstPhoneChoices, keep: boolean, seen:
   if (stored.state === "blocked" || (stored.state === "withdrawn" && !stored.asked)) throw new Error("Could not read saved choices");
   if (!temporary && clearedSince(seen)) return "gone";
   if (stored.state === "kept" && stored.raw !== seen) {
-    if (!sameChoices(stored.choices, choices)) {
+    // The same four answers in a record this tab's own never came from may be for another child, so the adult is asked then
+    // too, or that child would be lost without a word (Astra roll-106 Q11 J01-2).
+    const another = keep && temporary !== null && copyOf?.made !== stored.made;
+    if (another || !sameChoices(stored.choices, choices)) {
       const was = temporary ? copyOf : copyFrom(seen);
       setTabAnswers(choices, null); // They are in no record now, so this tab holds them.
       copyOf = was;
@@ -363,7 +364,6 @@ export function restoreTemporaryAnswers(choices: FirstPhoneChoices | null) {
   temporaryFor = [];
   copyOf = null;
   from = next && "file";
-  meantToReplace = null;
 }
 
 /**
@@ -383,7 +383,7 @@ export function setAnswers(choices: FirstPhoneChoices | null, keep = false) {
     const kept = contents(now.record);
     // Only answers that came from this very record carry on in it. Answers from a file, or given here on their own, don't say
     // whose they are, so they take nobody from the record they replace, and begin a new one (Astra roll-72 Q02 J01-2, roll-102 Q03 J01-1).
-    const same = kept !== null && (!temporary || (from === "unsaved" ? sameRecord(now.record, meantToReplace) : copyOf !== null && copyOf.made === kept.made));
+    const same = kept !== null && (!temporary || (copyOf !== null && copyOf.made === kept.made));
     const theirs = same && sameChoices(kept.choices, choices) ? kept.children : [];
     const children = new Set([...(sameChoices(now.choices, choices) ? now.children : []), ...theirs]);
     lastShown = write(choices, [...children], same ? kept.made : newMark());
@@ -397,7 +397,7 @@ export function setAnswers(choices: FirstPhoneChoices | null, keep = false) {
   if (cleared !== "kept" || !next) {
     temporary = next;
     temporaryFor = children;
-    from = meantToReplace = copyOf = null;
+    from = copyOf = null;
   }
   if (cleared === "kept") throw new Error("Could not clear saved choices");
   if (cleared === "unconfirmed") throw new Error("Could not confirm that saved choices were cleared");
@@ -412,42 +412,33 @@ export function setTabAnswers(choices: FirstPhoneChoices, why: "file" | null = "
   temporaryFor = why === "file" ? [] : childrenFor(choices);
   temporary = checkedCopy(choices);
   from = why;
-  meantToReplace = copyOf = null;
+  copyOf = null;
   if (unreadable) throw new Error("Could not read saved choices");
 }
 
 /**
- * Changed answers. `started` is from answersNow(), when the parent began. The kept answers are replaced only when the
- * record is exactly the one the parent began from, its children included (Astra Q18 J01-1), and this tab holds the lock
- * (`alone`): this save is automatic, so nobody has been asked. Answers from a file, answers nobody asked to keep, and
- * answers begun before another tab kept or changed some, stay in this tab: only the parent's own choice saves them
- * (Astra R10 J01-1, roll-6 J01-1).
+ * Changed answers. `started` is from answersNow(), when the parent began. They stay in this tab, beside whatever is kept: only the
+ * adult's own choice on the plan page puts them in place of a kept record, because on a shared device it may be another family's
+ * (Astra roll-106 Q11 J01-1). Answers left as they were stay kept. Call it through inTurn, so that it follows a Keep or a Clear.
  * Returns what a next change starts from, found in the same turn (Q03 J01-2). "gone" when the answers they began from
- * were cleared while this waited: nothing is saved or shown again (Q03 J01-4).
+ * were cleared while this waited: nothing is shown again (Q03 J01-4).
  */
-export function changeAnswers(choices: FirstPhoneChoices, started: string | null, alone = true): { started: string | null } | "gone" {
+export function changeAnswers(choices: FirstPhoneChoices, started: string | null): { started: string | null } | "gone" {
+  const own = temporary !== null;
   const stored = storedAnswers();
-  if (clearedSince(started)) return "gone";
-  const inTab = (why: "unsaved" | null) => {
+  // Looking has just dropped this tab's copy of a record that was cleared (Astra roll-106 Q05 J01-2).
+  if ((own && !temporary) || clearedSince(started)) return "gone";
+  if (temporary && from === "file") {
     temporaryFor = childrenFor(choices);
     temporary = checkedCopy(choices);
-    from = why;
-    meantToReplace = why && started;
-    return { started: meantToReplace };
-  };
-  if (temporary && from !== "unsaved") return inTab(from as null);
-  if (started === null || stored.state !== "kept" || stored.raw !== started) {
-    // Another record kept since, even with the same answers, may be another child's: nobody named on it is named here.
-    const theirs = !temporary && stored.state === "kept" && !sameRecord(stored.raw, started);
-    const was = temporary ? copyOf : copyFrom(started);
-    setTabAnswers(choices, null);
-    copyOf = was;
-    if (theirs) temporaryFor = [];
     return { started: null };
   }
-  try {
-    if (!alone) throw new Error("Another tab may be writing");
-    setAnswers(choices, true);
-    return { started: lastShown };
-  } catch { return inTab("unsaved"); }
+  if (!temporary && stored.state === "kept" && stored.raw === started && sameChoices(stored.choices, choices)) return { started };
+  // Another record kept since, even with the same answers, may be another child's: nobody named on it is named here.
+  const theirs = !temporary && stored.state === "kept" && !sameRecord(stored.raw, started);
+  const was = temporary ? copyOf : copyFrom(started);
+  setTabAnswers(choices, null);
+  copyOf = was;
+  if (theirs) temporaryFor = [];
+  return { started: was?.raw ?? null };
 }
