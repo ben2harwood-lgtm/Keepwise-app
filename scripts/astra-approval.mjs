@@ -484,13 +484,13 @@ const unmarked = (text) => decoded(String(text).replace(/&(\w+);/g, (all, name) 
  * decides that here first. Each address is read by the URL parser, as a browser reads it, and judged by its real scheme, host and path
  * (roll-106 J01-1, J01-2). The words themselves are searched as well, for one that stands inside another address.
  */
-const APPS = /(?<![\w-])(?:(?:tg|telegram|whatsapp|signal|sgnl|viber|skype|line|discord|facetime|facetime-audio|imessage|fb-messenger|callto|intent|javascript|data|vbscript|file):(?=[^\s:])|(?:t|telegram|wa|m|ig|signal|line|kik|viber)\.me(?![\w.-])|telegram\.dog(?![\w.-])|(?:signal\.group|discord\.gg|(?:api|web|chat|call)\.whatsapp\.com|whatsapp\.com\/(?:send|channel)|messenger\.com\/t|discord\.com\/invite|join\.skype\.com|snapchat\.com\/add)(?![\w-]))/i;
+const APPS = /(?<![\w-])(?:(?:tg|telegram|whatsapp|signal|sgnl|viber|skype|line|discord|facetime|facetime-audio|imessage|fb-messenger|callto|intent|javascript|data|vbscript|file):(?=[^\s:])|(?:t|telegram|wa|m|ig|signal|line|kik|viber)\.me(?![\w.-])|telegram\.dog(?![\w.-])|(?:signal\.group|discord\.gg|(?:api|web|chat|call)\.whatsapp\.com|whatsapp\.com\/(?:send|channel)|messenger\.com\/t|teams\.(?:microsoft|live|cloud\.microsoft)(?:\.(?:com|us))?\/l\/chat|discord\.com\/invite|join\.skype\.com|snapchat\.com\/add)(?![\w-]))/i;
 const ALLOWED = ["tel:", "sms:", "mailto:", "https:"];
 /** Hosts that open a chat, with everything under them, and hosts where only these paths do. */
 const CHAT_HOSTS = ["t.me", "telegram.me", "telegram.dog", "wa.me", "m.me", "ig.me", "signal.me", "line.me", "kik.me", "viber.me", "signal.group", "discord.gg", "api.whatsapp.com",
   "web.whatsapp.com", "chat.whatsapp.com", "call.whatsapp.com", "messenger.com", "join.skype.com", "teams.microsoft.com", "teams.live.com", "teams.cloud.microsoft", "teams.microsoft.us"];
 const CHAT_PATHS = [["whatsapp.com", /^\/(?:send|channel|call)\b/], ["discord.com", /^\/(?:invite|channels)\b/], ["snapchat.com", /^\/add\b/], ["instagram.com", /^\/(?:direct|m)\b/], ["facebook.com", /^\/(?:messages|msg)\b/]];
-const uncoded = (text) => { let open = text; for (let i = 0; i < 3; i += 1) open = open.replace(/%[\da-f]{2}/gi, (code) => { const n = parseInt(code.slice(1), 16); return n > 31 && n < 127 ? String.fromCharCode(n) : code; }); return open; };
+const uncoded = (text) => { let open = text; for (let was = ""; was !== open;) { was = open; open = open.replace(/%[\da-f]{2}/gi, (code) => { const n = parseInt(code.slice(1), 16); return n < 32 ? "" : n < 127 ? String.fromCharCode(n) : code; }); } return open; };
 /** Whether this parsed address opens a chat. */
 function opensChat({ hostname, pathname }) {
   const host = uncoded(hostname).replace(/\.+$/, "");
@@ -498,13 +498,24 @@ function opensChat({ hostname, pathname }) {
   const on = (home) => host === home || host.endsWith(`.${home}`);
   return CHAT_HOSTS.some(on) || CHAT_PATHS.some(([home, chat]) => on(home) && chat.test(path));
 }
+/**
+ * Every name that could be a site, wherever it stands: alone, such as t.me/help, or wrapped in another address, such as a redirect link with a
+ * chat in it (roll-108 J01-1). What follows a name is only looked at, so a name inside it is found too. These are judged only for opening a
+ * chat, because words can look like a name.
+ */
+const NAMES = /(?<![\p{L}\p{N}.-])((?:[\p{L}\p{N}-]+\.)+\p{L}{2,}\.?(?::\d*)?)(?=((?:[/\\?#][^\s"'`<>)\]]*)?))/giu;
+/** The first chat address anywhere in this text, however often it was coded, or undefined. */
+function chatIn(text) {
+  for (const [, name, rest] of uncoded(text).replace(/[\u3002\uff61]/g, ".").matchAll(NAMES)) { let url; try { url = new URL(`https://${name}${rest}`); } catch { continue; } if (opensChat(url)) return name; }
+  return undefined;
+}
 /** What is wrong with one address, or null. One with no scheme is a page of ours, and one with a name to be filled in is read with a word there. */
 function wrongAddress(address) {
   const text = String(address).replace(/\$?\{[^{}]*\}/g, "x");
   let url;
   try { url = new URL(text, "https://keepwise.uk"); } catch { return text; }
   if (!ALLOWED.includes(url.protocol)) return url.protocol;
-  return url.protocol === "https:" && (url.username || url.password || url.port || opensChat(url)) ? url.href : null;
+  return url.protocol === "https:" && (url.username || url.password || url.port || opensChat(url)) ? url.href : chatIn(text) ?? null;
 }
 const ADDRESS_KEY = /^(?:href|url|uri|to|link|src|action|dest(?:ination)?|address)$/i;
 /** Every address stored as a value of its own in structured copy: whatever stands under such a name, and any text that is only an address. */
@@ -518,16 +529,13 @@ const WRITTEN = [
   /<([a-z][a-z\d+.-]*:[^<>\s]*)>/gi,
   /(?<![\p{L}\p{N}])([a-z][a-z\d+.-]*:[/\\]{2}[^\s"'`<>)\]]+)/giu,
 ];
-/** A name such as t.me/help with nothing before it. It is only judged for opening a chat, because words can look like one. */
-const BARE = /(?<![\p{L}\p{N}@/\\.-])(?:[/\\]{2})?((?:[\p{L}\p{N}-]+\.)+\p{L}{2,}\.?(?::\d*)?(?:[/\\?#][^\s"'`<>)\]]*)?)/giu;
 function foreign(claim) {
   for (const address of claimText(claim).flatMap((one) => storedAddresses(one))) { const bad = wrongAddress(address); if (bad) return bad; }
   for (const one of says(claim)) {
     const text = unmarked(one);
     for (const way of new Set([one, text, uncoded(text)])) {
       for (const form of WRITTEN) for (const [, ...found] of way.matchAll(form)) { const bad = wrongAddress(found.find((part) => part !== undefined) ?? ""); if (bad) return bad; }
-      for (const [, name] of way.matchAll(BARE)) { let url; try { url = new URL(`https://${name}`); } catch { continue; } if (opensChat(url)) return name; }
-      const app = APPS.exec(way)?.[0];
+      const app = chatIn(way) ?? APPS.exec(way)?.[0];
       if (app) return app;
     }
   }

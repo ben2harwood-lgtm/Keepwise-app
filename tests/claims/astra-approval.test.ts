@@ -999,6 +999,14 @@ it("takes no link into a messaging app, however it is written, and no address bu
     expect(passes({ copy: [{ label: "Help", href }], approvedBy: "Ben" }), href).toContain("a link this check doesn't take");
   for (const wording of ["[Go](<http://example.org/family help>)", '<a href="http://example.org/family help">Go</a>', "Chat at teams.microsoft.com:443/l/chat/0/0.", "[Go][a]\n\n[a]: <http://example.org/a b>"]) expect(passes({ wording, approvedBy: "Ben" }), wording).toContain("a link this check doesn't take");
   for (const href of ["/library/first phone", "#top", "?step=2", "https://example.org/family help", "https://www.whatsapp.com/security", "mailto:hello@keepwise.uk?subject=Help me", "sms:85258"]) expect(passes({ copy: [{ label: "Help", href }], approvedBy: "Ben" }), href).not.toContain("a link this check doesn't take");
+  // Nor does a chat wrapped inside another address, such as a copied redirect link, however often it was coded (roll-108 J01-1).
+  const chat = "https://teams.microsoft.com/l/chat/0/0?users=help@example.org";
+  const coded = (text: string, times: number): string => (times ? coded(encodeURIComponent(text), times - 1) : text);
+  for (const inside of [...[0, 1, 2, 5].map((times) => coded(chat, times)), coded("https://x@t.me/helpers", 1), coded("//teams.microsoft.com:443/x", 2), coded("https://chat.whatsapp.com/abc", 2), "teams%252Emicrosoft%252Ecom%252Fl%252Fchat", "https%3A%2F%2Ft%09.me%2Fa"]) {
+    const href = `https://www.google.com/url?q=${inside}`;
+    for (const one of [{ wording: `[Ask](${href})` }, { wording: `<a href="${href}">Ask</a>` }, { wording: `Ask at ${href}.` }, { copy: [{ label: "Ask", href }] }]) expect(passes({ ...one, approvedBy: "Ben" }), JSON.stringify(one)).toContain("a link this check doesn't take");
+  }
+  for (const href of ["https://www.google.com/url?q=https%3A%2F%2Fwww.nhs.uk%2Fhelp", "https://support.microsoft.com/teams/l/chat", "https://example.org/about.me/help"]) expect(passes({ copy: [{ label: "Help", href }], approvedBy: "Ben" }), href).not.toContain("a link this check doesn't take");
   for (const wording of ["Minimum ages. WhatsApp: 13. Signal: 13.", "Open Settings in Telegram.", "Read [their page](https://faq.whatsapp.com/123).", "Read [their page](https://telegram.org/faq)."]) expect(passes({ wording, approvedBy: "Ben" }), wording).not.toContain("a link this check doesn't take");
 });
 
