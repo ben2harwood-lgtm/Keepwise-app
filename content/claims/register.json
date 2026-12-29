@@ -67154,7 +67154,7 @@
       "id": "CLM-8688",
       "wording": "While account deletion is unfinished, we keep a coded receipt, the time and the account reference needed to finish it.",
       "lines": [
-        "When deletion succeeds, we remove the account reference.",
+        "When deletion succeeds, we remove the account reference. If your address is on our email provider’s separate list, described below, we keep the account reference until that entry has gone.",
         "We keep the coded receipt for up to two days, so that a repeated request can show the result safely."
       ],
       "sources": ["app/privacy/page.tsx"],
