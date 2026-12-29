@@ -40,6 +40,9 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 
 public class MainActivity extends BridgeActivity {
+    /** When the app last restarted for a renderer Android reclaimed (elapsedRealtime). */
+    private static long lastRendererRestart = -30_001;
+
     StoreRulesPlugin rules;
     private String storeGuard = "";
     /** A shared screenshot waiting for the checker page, in memory only (PendingShare.java). */
@@ -160,7 +163,9 @@ public class MainActivity extends BridgeActivity {
                 view.destroy();
                 // Android ended a renderer it needed the memory back from (often while the app was away): a fresh app,
                 // which starts at the bundled Home and the lock. A renderer that crashed: native emergency help.
-                if (!detail.didCrash()) { recreate(); return true; }
+                // Once only in 30 seconds, so a phone short of memory can't restart the app over and over.
+                long now = android.os.SystemClock.elapsedRealtime();
+                if (!detail.didCrash() && now - lastRendererRestart > 30_000) { lastRendererRestart = now; recreate(); return true; }
                 startActivity(EmergencyActivity.intent(MainActivity.this));
                 finish();
                 return true;

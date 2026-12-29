@@ -782,6 +782,6 @@ test("the signed archive check and the build-number rule are written down", () =
 test("roll-86 Q03 J01-1, J01-17: no WebView or a dead renderer opens emergency help; a site that is down shows Home's note", () => {
   const main = read("android/app/src/main/java/uk/keepwise/app/MainActivity.java");
   assert.match(main, /super\.onCreate\(savedInstanceState\);\s*(\/\/[^\n]*\n\s*)*if \(bridge == null \|\| bridge\.getWebView\(\) == null\) \{\s*startActivity\(EmergencyActivity\.intent\(this\)\);\s*finish\(\);\s*return;/);
-  assert.match(main, /public boolean onRenderProcessGone\(WebView view, android\.webkit\.RenderProcessGoneDetail detail\) \{[\s\S]{0,600}if \(!detail\.didCrash\(\)\) \{ recreate\(\); return true; \}\s*startActivity\(EmergencyActivity\.intent\(MainActivity\.this\)\);\s*finish\(\);\s*return true;/);
+  assert.match(main, /public boolean onRenderProcessGone\(WebView view, android\.webkit\.RenderProcessGoneDetail detail\) \{[\s\S]{0,600}if \(!detail\.didCrash\(\) && now - lastRendererRestart > 30_000\) \{ lastRendererRestart = now; recreate\(\); return true; \}\s*startActivity\(EmergencyActivity\.intent\(MainActivity\.this\)\);\s*finish\(\);\s*return true;/);
   assert.match(main, /onReceivedHttpError[\s\S]{0,500}request\.isForMainFrame\(\) && "GET"\.equalsIgnoreCase\(request\.getMethod\(\)\) && StoreRules\.isPagePath\(request\.getUrl\(\)\.getPath\(\)\)\s*&& rules != null && StoreRules\.isUnavailableStatus\(response\.getStatusCode\(\)\)[\s\S]{0,80}rules\.siteFailed/);
 });

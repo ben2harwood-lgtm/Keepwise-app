@@ -29,22 +29,22 @@ final class StoreRules {
     /** N6: how long a load of the site may go without the server answering before the bundled Home's note shows. */
     static final long FIRST_PAINT_TIMEOUT_MS = 8_000;
 
-    /**
-     * N6: the WebView errors that mean the site couldn't be reached (WebViewClient.ERROR_*): host lookup, connect,
-     * timeout, I/O, SSL handshake and proxy authentication. Others (a bad URL, too many redirects, an unsupported
-     * scheme) are not "unreachable".
-     */
-    /** Roll-86 Q03 J01-17: an answer that means the site is down for now (bad gateway, unavailable, gateway timeout). */
     /** Roll-86 Q03 J01-17: a page, not an answer from the site's own /api/ or /auth/ routes. */
     static boolean isPagePath(String path) {
         if (path == null) return true;
         return !(path.equals("/api") || path.startsWith("/api/") || path.equals("/auth") || path.startsWith("/auth/"));
     }
 
+    /** Roll-86 Q03 J01-17: an answer that means the site is down for now (bad gateway, unavailable, gateway timeout). */
     static boolean isUnavailableStatus(int status) {
         return status == 502 || status == 503 || status == 504;
     }
 
+    /**
+     * N6: the WebView errors that mean the site couldn't be reached (WebViewClient.ERROR_*): host lookup, connect,
+     * timeout, I/O, SSL handshake and proxy authentication. Others (a bad URL, too many redirects, an unsupported
+     * scheme) are not "unreachable".
+     */
     static boolean isUnreachableError(int code) {
         switch (code) {
             case android.webkit.WebViewClient.ERROR_HOST_LOOKUP:
