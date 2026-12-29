@@ -802,7 +802,7 @@ public class StoreRulesPlugin extends Plugin {
 
     private void showUnlessLocked() {
         // Roll-86 Q02 J01-7: never over a buying page.
-        if (StoreRules.isBlocked(view().getUrl())) return;
+        if (StoreRules.isBlocked(view().getUrl())) { if (!leavingBlocked) leaveBlockedPage(); return; }
         if (!awaitingLockPage && !coveredUntilDrawn && widgetPage == null && !intercept(view().getUrl())) {
             view().setVisibility(View.VISIBLE);
         }

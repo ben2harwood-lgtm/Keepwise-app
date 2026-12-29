@@ -158,6 +158,9 @@ public class MainActivity extends BridgeActivity {
             public boolean onRenderProcessGone(WebView view, android.webkit.RenderProcessGoneDetail detail) {
                 if (view.getParent() instanceof android.view.ViewGroup) ((android.view.ViewGroup) view.getParent()).removeView(view);
                 view.destroy();
+                // Android ended a renderer it needed the memory back from (often while the app was away): a fresh app,
+                // which starts at the bundled Home and the lock. A renderer that crashed: native emergency help.
+                if (!detail.didCrash()) { recreate(); return true; }
                 startActivity(EmergencyActivity.intent(MainActivity.this));
                 finish();
                 return true;
@@ -168,7 +171,10 @@ public class MainActivity extends BridgeActivity {
             @Override
             public void onReceivedHttpError(WebView view, WebResourceRequest request, android.webkit.WebResourceResponse response) {
                 super.onReceivedHttpError(view, request, response);
-                if (request.isForMainFrame() && rules != null && StoreRules.isUnavailableStatus(response.getStatusCode())) {
+                // Only a page being opened (GET), never a form sent to the site or a sign-in or account answer, which has
+                // its own message for a 503 (cancelling, say).
+                if (request.isForMainFrame() && "GET".equalsIgnoreCase(request.getMethod()) && StoreRules.isPagePath(request.getUrl().getPath())
+                        && rules != null && StoreRules.isUnavailableStatus(response.getStatusCode())) {
                     rules.siteFailed(request.getUrl().toString());
                 }
             }

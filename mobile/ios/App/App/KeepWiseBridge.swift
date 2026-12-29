@@ -1406,6 +1406,9 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     func cover() {
+        // Review of roll-86 Q02 J01-1: any cover (going inactive too, not only leaving) makes an earlier return's cookie
+        // answer stale, so it can't take the cover off while the app switcher is taking its picture.
+        returnTurn += 1
         covered = true
         moved()
         bridge?.webView?.isHidden = true
@@ -1419,7 +1422,6 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     func leave() {
-        returnTurn += 1
         cover()
         session.leave(.now)
         prompt?.invalidate()
@@ -1443,6 +1445,17 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
         guard let store = bridge?.webView?.configuration.websiteDataStore.httpCookieStore else { return uncover() }
         readSignIn(store) { [weak self] in
             guard let self, turn == self.returnTurn, self.covered else { return }
+            self.uncover()
+        }
+        // If the cookie store never answers, the app must not stay blank (emergency help is in this same view): after
+        // three seconds the household re-locks, as if the account might have changed, and the cover comes off.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 3) { [weak self] in
+            guard let self, turn == self.returnTurn, self.covered else { return }
+            self.session.unlocked = false
+            self.prompt?.invalidate()
+            self.prompt = nil
+            self.moved()
+            FileSheets.shared.closeForLock?()
             self.uncover()
         }
     }

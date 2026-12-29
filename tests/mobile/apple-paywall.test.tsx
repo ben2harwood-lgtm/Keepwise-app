@@ -221,15 +221,32 @@ it("middleware answers the screen only for the iPhone app with the flag on, unca
   expect(request(IOS).status).toBe(404);
   vi.stubEnv("KEEPWISE_RELEASE", "r1");
   vi.stubEnv("KEEPWISE_PREVIEW", "");
-  // Roll-85 Q02 J01-1: outside the preview, with sales held closed, the screen is still served for Restore and Manage
-  // (the page itself decides whether anyone may buy); off entirely only without the switch and without Apple's keys.
-  expect(request(IOS).status).toBe(200);
-  vi.stubEnv("KEEPWISE_APPLE_IAP", "");
-  vi.stubEnv("APPLE_IAP_ENVIRONMENT", "");
+  // Outside the preview, before Ben's code switch for selling in the app, nobody can have paid: no screen, whether the
+  // in-app switch or Apple's keys are set (roll-85 Q02 J01-1 review).
   expect(request(IOS).status).toBe(404);
+  vi.stubEnv("KEEPWISE_APPLE_IAP", "");
   vi.stubEnv("APPLE_IAP_ENVIRONMENT", "Sandbox");
-  expect(request(IOS).status).toBe(200);
+  expect(request(IOS).status).toBe(404);
   for (const ua of [ANDROID, WEB]) expect(request(ua).status).toBe(404);
+});
+
+it("roll-85 Q02 J01-1: once selling in the app has been switched on in the code, closing sales keeps Restore and payment recovery", async () => {
+  vi.resetModules();
+  vi.doMock("@/lib/account-release.mjs", async original => ({ ...await original<typeof import("@/lib/account-release.mjs")>(), APPLE_SALES_READY: true }));
+  try {
+    const { appleRecoveryOn } = await import("@/lib/apple-iap/review");
+    vi.stubEnv("KEEPWISE_PREVIEW", "");
+    vi.stubEnv("KEEPWISE_RELEASE", "r1");
+    vi.stubEnv("KEEPWISE_APPLE_IAP", "1");
+    expect(appleRecoveryOn()).toBe(true);
+    vi.stubEnv("KEEPWISE_APPLE_IAP", "");
+    vi.stubEnv("APPLE_IAP_ENVIRONMENT", "");
+    expect(appleRecoveryOn()).toBe(false);
+    vi.stubEnv("APPLE_IAP_ENVIRONMENT", "Production");
+    expect(appleRecoveryOn()).toBe(true);
+    vi.stubEnv("KEEPWISE_RELEASE", "r0");
+    expect(appleRecoveryOn()).toBe(false);
+  } finally { vi.doUnmock("@/lib/account-release.mjs"); vi.resetModules(); }
 });
 
 it("with the flag on outside preview (after the hold), the screen opens in the iPhone app alone, by its own switches", async () => {
@@ -242,9 +259,11 @@ it("with the flag on outside preview (after the hold), the screen opens in the i
   vi.stubEnv("KEEPWISE_RELEASE", "r1");
   expect(isLaunchPath("/app/membership")).toBe(false); // Not a page of the website.
   const status = () => gated(new NextRequest("https://keepwise.uk/app/membership", { headers: { "user-agent": IOS, host: "keepwise.uk" } })).status;
-  expect(status()).toBe(404); // The site hasn't opened.
-  vi.stubEnv("KEEPWISE_RELEASE", "r0m");
-  expect(gated(new NextRequest("https://keepwise.uk/app/membership", { headers: { "user-agent": IOS } })).status).toBe(404);
+  // The site is held closed, but selling in the app has been switched on, so somebody may have paid: the screen is served
+  // for Restore and Manage, and the page offers no plans (roll-85 Q02 J01-1).
+  expect(status()).toBe(200);
+  vi.stubEnv("KEEPWISE_RELEASE", "r0m"); // Checkout held closed: the same, Restore and Manage only.
+  expect(gated(new NextRequest("https://keepwise.uk/app/membership", { headers: { "user-agent": IOS } })).status).toBe(200);
   vi.stubEnv("KEEPWISE_RELEASE", "r1");
   expect(gated(new NextRequest("https://keepwise.uk/app/membership/x", { headers: { "user-agent": IOS } })).status).toBe(404);
   for (const ua of [ANDROID, WEB]) expect(gated(new NextRequest("https://keepwise.uk/app/membership", { headers: { "user-agent": ua } })).status).toBe(404);
@@ -278,7 +297,7 @@ it("shows StoreKit's price and period, and buys only with the account id as appA
     method: "POST", body: JSON.stringify({ signedTransaction: "jws.signed.tx", restore: false }),
   }));
   const source = readFileSync("components/apple/ApplePaywall.tsx", "utf8");
-  expect(source).toMatch(/store\.purchase\(\{ productId, appAccountToken: start\.accountToken, account: start\.account \}\)/);
+  expect(source).toMatch(/store\.purchase\(\{ productId, appAccountToken: start\.accountToken, account: start\.account,\s*\.\.\.\(start\.testShopOnly \? \{ testShopOnly: true \} : \{\}\) \}\)/);
   expect(source).toMatch(/if \(!store \|\| !signedIn \|\| busy\) return;/);
   // Finished only through the plugin's finish(), after a recorded answer for the signed-in account's hash.
   expect(readFileSync("components/apple/transactions.ts", "utf8").match(/store\.finish\(/g)).toHaveLength(1);
@@ -531,6 +550,14 @@ it("sends the app's signed record with the start request when the plugin has one
   await vi.advanceTimersByTimeAsync(APP_RECORD_WAIT_MS);
   expect(await started).toEqual({ kind: "go", accountToken: TOKEN, account: HASH });
   expect(body(fake.fetch)).toEqual({ productId: "uk.keepwise.family.monthly" });
+  vi.useRealTimers();
+  // Roll-85 Q03 J01-5: the reviewer's start answer asks the phone to check for Apple's test shop; anything but true is ignored.
+  for (const [flag, kept] of [[true, true], ["true", false], [1, false]] as const) {
+    store = plugin();
+    server({ status: 200, body: { accountToken: TOKEN, account: HASH, testShopOnly: flag } });
+    expect(await startPurchase("uk.keepwise.family.monthly", store as never), String(flag))
+      .toEqual(kept ? { kind: "go", accountToken: TOKEN, account: HASH, testShopOnly: true } : { kind: "go", accountToken: TOKEN, account: HASH });
+  }
 });
 
 it("opened again while an earlier purchase is still waiting, it shows that and never a buy button", async () => {
@@ -684,7 +711,9 @@ it("J01-5: 409, another account's hash, 401 and sign-in-again keep the transacti
       expect(button(copy.subscribe), label).toBeUndefined();
       expect(html, label).not.toContain(copy.failed);
       if (expected === "signIn") expect(html, label).toContain(copy.signIn);
-      else expect(html.includes(GATED_ON[expected]), label).toBe(gated === GATED_ON);
+      else expect(html.replace(/<a [^>]*>|<\/a>/g, "").includes(GATED_ON[expected]), label).toBe(gated === GATED_ON);
+      // Roll-85 Q05: "email us" goes to the support address.
+      if (expected === "needsSupport" && gated === GATED_ON) expect(html, label).toMatch(/<a href="mailto:[^"]+@[^"]+">email us<\/a>/);
     }
   }
 });
@@ -767,10 +796,10 @@ it("J01-6: pending and unverified show the awaiting line (or confirming while it
     server();
     const { html, button } = await buyFirst(await screen(store, { gated: GATED_ON }));
     // Roll-85 Q05 W2.11: a purchase call that broke once Apple's sheet may have opened is uncertain: no failure line and
-    // no Subscribe (the confirming line stands in until the "uncertain" line is approved).
+    // no Subscribe, and its own approved line.
     expect(button(copy.subscribe), outcome).toEqual(outcome === "thrown" ? undefined : expect.anything());
     expect(html.includes(copy.failed), outcome).toBe(outcome === "failed");
-    if (outcome === "thrown") expect(html, outcome).toContain(copy.confirming);
+    if (outcome === "thrown") expect(html, outcome).toContain(GATED_ON.uncertain);
     expect(html, outcome).not.toContain(GATED_ON.awaiting);
   }
 });
@@ -808,7 +837,12 @@ it("J01-1, J01-2, J01-3 and the outcome lines: registered pending Ben, slots mar
   const { html } = (await screen(store, { gated: GATED_ON }))();
   expect(html.indexOf('<h2 id="kw-plan-uk-keepwise-family-monthly-name">')).toBeLessThan(html.indexOf(GATED_ON.tierFamily));
   // The UK information is one block of its own, all of it, straight before the plans, with the plans' own prices.
-  const [, block] = html.match(/<section[^>]*>(.*?)<\/section>(?=<ul><li><h2 id="kw-plan-)/)!;
+  // Roll-85 Q05: how Apple charges sits between them, outside the block and above the first Subscribe button, and the
+  // block's last link goes to all the subscription information on /terms#apple.
+  const [, block] = html.match(/<section[^>]*>(.*?)<\/section>(?=<p>[^<]*<\/p><ul><li><h2 id="kw-plan-)/)!;
+  expect(html).toContain(`</section><p>${copy.terms}</p><ul>`);
+  expect(block).toContain(`<a href="/terms#apple">${GATED_ON.appleTermsLink}</a>`);
+  if (html.includes(`>${copy.subscribe}<`)) expect(html.indexOf(copy.terms)).toBeLessThan(html.indexOf(`>${copy.subscribe}<`));
   const facts = [...block.matchAll(/<li>([^<]+)<\/li>/g)].map(([, text]) => text);
   expect(facts).toEqual([
     "Family monthly costs £5.67 test, paid once a month. The least you’ll pay in total is £5.67 test.",
@@ -816,7 +850,6 @@ it("J01-1, J01-2, J01-3 and the outcome lines: registered pending Ben, slots mar
     GATED_ON.renewal, GATED_ON.howToCancel, GATED_ON.priceChanges, GATED_ON.reminders, GATED_ON.prePurchase,
   ]);
   expect(block).toContain(`>${GATED_ON.factsHeading}</h2>`);
-  expect(block).toContain(`<a href="https://www.apple.com/uk/legal/internet-services/itunes/uk/terms.html">${GATED_ON.appleTermsLink}</a>`);
   expect(html).not.toMatch(/\{(name|price|monthly)\}/);
 });
 

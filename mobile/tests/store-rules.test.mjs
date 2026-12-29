@@ -520,7 +520,7 @@ test("A8 (J08-12): the native save and print guards stay in place", () => {
   assert.match(ios, /FileSheets\.shared\.closeOnMove = FileSheets\.shared\.closeForLock/);
   assert.doesNotMatch(ios + bridge, /saveStillWanted|relockedAt|getDouble\("since"\)/);
   assert.match(bridge, /func moved\(\) \{\s*tickets\.bump\(\)\s*FileSheets\.shared\.closeOnMove\?\(\)/);
-  assert.match(bridge, /func cover\(\) \{\s*covered = true\s*moved\(\)/);
+  assert.match(bridge, /func cover\(\) \{\s*(\/\/[^\n]*\n\s*)*returnTurn \+= 1\s*covered = true\s*moved\(\)/);
   assert.match(bridge, /observe\(\\\.url, options: \[\.new\]\) \{ \[weak self\] view, _ in\s*self\?\.rules\.checkVisiblePage\(view\)\s*\/\/[^\n]*\n\s*self\?\.rules\.moved\(\)/);
   assert.match(bridge, /if webView\.isLoading \{ self\?\.rules\.moved\(\) \}/);
   assert.match(bridge, /awaitingLockPage = true\s*moved\(\)/);
@@ -685,6 +685,8 @@ test("PR 414 review: a late render fails, old-account pages stay unreachable, co
   assert.match(lock, /decidePolicyFor navigationResponse: WKNavigationResponse[\s\S]{0,900}check\(webView, url\) \{ allowed in\s*if allowed \{ pass\(\) \} else \{ decisionHandler\(\.cancel\) \}/);
   assert.match(bridge, /self\.rules\.readSignIn\(cookies\) \{ answer\(self\.rules\.mayShow\(url\)\) \}/);
   assert.match(bridge, /func resume\(\) \{[\s\S]{0,900}readSignIn\(store\) \{ \[weak self\] in\s*guard let self, turn == self\.returnTurn, self\.covered else \{ return \}\s*self\.uncover\(\)/);
+  // A cookie store that never answers can't leave the app blank: three seconds, then re-locked and uncovered.
+  assert.match(bridge, /asyncAfter\(deadline: \.now\(\) \+ 3\) \{ \[weak self\] in\s*guard let self, turn == self\.returnTurn, self\.covered else \{ return \}\s*self\.session\.unlocked = false[\s\S]{0,200}self\.uncover\(\)/);
   // Minor: only HttpOnly, path "/" cookies on the configured site host.
   assert.match(lock, /cookie\.isHTTPOnly && cookie\.path == "\/" && domain == host/);
   // SHOULD-FIX 4: same-document moves and navigation decisions check the account first (Android).
@@ -780,6 +782,6 @@ test("the signed archive check and the build-number rule are written down", () =
 test("roll-86 Q03 J01-1, J01-17: no WebView or a dead renderer opens emergency help; a site that is down shows Home's note", () => {
   const main = read("android/app/src/main/java/uk/keepwise/app/MainActivity.java");
   assert.match(main, /super\.onCreate\(savedInstanceState\);\s*(\/\/[^\n]*\n\s*)*if \(bridge == null \|\| bridge\.getWebView\(\) == null\) \{\s*startActivity\(EmergencyActivity\.intent\(this\)\);\s*finish\(\);\s*return;/);
-  assert.match(main, /public boolean onRenderProcessGone\(WebView view, android\.webkit\.RenderProcessGoneDetail detail\) \{[\s\S]{0,300}startActivity\(EmergencyActivity\.intent\(MainActivity\.this\)\);\s*finish\(\);\s*return true;/);
-  assert.match(main, /onReceivedHttpError[\s\S]{0,300}request\.isForMainFrame\(\) && rules != null && StoreRules\.isUnavailableStatus\(response\.getStatusCode\(\)\)[\s\S]{0,80}rules\.siteFailed/);
+  assert.match(main, /public boolean onRenderProcessGone\(WebView view, android\.webkit\.RenderProcessGoneDetail detail\) \{[\s\S]{0,600}if \(!detail\.didCrash\(\)\) \{ recreate\(\); return true; \}\s*startActivity\(EmergencyActivity\.intent\(MainActivity\.this\)\);\s*finish\(\);\s*return true;/);
+  assert.match(main, /onReceivedHttpError[\s\S]{0,500}request\.isForMainFrame\(\) && "GET"\.equalsIgnoreCase\(request\.getMethod\(\)\) && StoreRules\.isPagePath\(request\.getUrl\(\)\.getPath\(\)\)\s*&& rules != null && StoreRules\.isUnavailableStatus\(response\.getStatusCode\(\)\)[\s\S]{0,80}rules\.siteFailed/);
 });

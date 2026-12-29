@@ -35,6 +35,12 @@ final class StoreRules {
      * scheme) are not "unreachable".
      */
     /** Roll-86 Q03 J01-17: an answer that means the site is down for now (bad gateway, unavailable, gateway timeout). */
+    /** Roll-86 Q03 J01-17: a page, not an answer from the site's own /api/ or /auth/ routes. */
+    static boolean isPagePath(String path) {
+        if (path == null) return true;
+        return !(path.equals("/api") || path.startsWith("/api/") || path.equals("/auth") || path.startsWith("/auth/"));
+    }
+
     static boolean isUnavailableStatus(int status) {
         return status == 502 || status == 503 || status == 504;
     }

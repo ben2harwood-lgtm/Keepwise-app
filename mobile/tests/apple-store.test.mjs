@@ -136,3 +136,8 @@ test("Ask to Buy: a pending purchase is remembered on the phone for the account 
   assert.equal(count(plugin, /\bdefaults\.(?!standard)\w+\(/g), count(change, /\bdefaults\.\w+\(/g));
   assert.match(plugin, /static var waiting = AskToBuyMarks\(defaults: \.standard\)/);
 });
+
+test("roll-85 Q03 J01-5: when the server asks, the phone checks it is in Apple's test shop straight before the sheet", () => {
+  assert.match(plugin, /let testShopOnly = call\.getBool\("testShopOnly"\) \?\? false/);
+  assert.match(plugin, /if testShopOnly \{\s*guard case \.verified\(let app\)\? = try\? await AppTransaction\.shared,\s*app\.environment == \.sandbox \|\| app\.environment == \.xcode else \{\s*call\.resolve\(\["status": "failed"\]\)\s*return\s*\}\s*\}\s*guard let product = try await Product\.products/);
+});

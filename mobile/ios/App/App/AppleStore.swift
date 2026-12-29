@@ -107,8 +107,19 @@ final class AppleStorePlugin: CAPPlugin, CAPBridgedPlugin {
         }
         // The website's own mark for the signed-in account (not the account number). Kept only in an Ask to Buy note.
         let account = call.getString("account") ?? ""
+        // Roll-85 Q03 J01-5: Apple's reviewer may only buy in Apple's test shop. The server asks for this check, and it is
+        // made here, straight before the sheet: a verified App Store record that says Sandbox (TestFlight and App Review)
+        // or Xcode. Anything else, or no record, opens no sheet ("failed": nothing was bought).
+        let testShopOnly = call.getBool("testShopOnly") ?? false
         Task {
             do {
+                if testShopOnly {
+                    guard case .verified(let app)? = try? await AppTransaction.shared,
+                          app.environment == .sandbox || app.environment == .xcode else {
+                        call.resolve(["status": "failed"])
+                        return
+                    }
+                }
                 guard let product = try await Product.products(for: [productId]).first else {
                     call.reject("Unknown product")
                     return

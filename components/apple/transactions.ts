@@ -24,7 +24,7 @@ type ListenerHandle = { remove(): Promise<void> | void };
 export type AppleStore = {
   products(options: { ids: readonly string[] }): Promise<{ products: StoreProduct[] }>;
   /** account: the start answer's mark, kept only with an Ask to Buy note, so the note says whose it is. */
-  purchase(options: { productId: string; appAccountToken: string; account: string }): Promise<Purchase>;
+  purchase(options: { productId: string; appAccountToken: string; account: string; testShopOnly?: boolean }): Promise<Purchase>;
   /** unverified (roll-85 Q02 J01-5): current subscriptions the phone couldn't verify; older app builds: absent. */
   restore(): Promise<{ signedTransactions: string[]; unverified?: number }>;
   /** waiting: products bought with Ask to Buy that no parent has answered yet (at most 24 hours; older app builds: absent). */
@@ -95,7 +95,7 @@ async function post(path: string, body: object): Promise<{ status: number; answe
  * What the start answer allows: open Apple's sheet with this token, ask to sign in, or no sheet. "failed" (no answer,
  * 5xx, a malformed account) is worth trying again; "unavailable" (a token that isn't a UUID) is not.
  */
-export type Start = { kind: "go"; accountToken: string; account: string } | { kind: "sign-in" } |
+export type Start = { kind: "go"; accountToken: string; account: string; testShopOnly?: boolean } | { kind: "sign-in" } |
   { kind: "refused"; reason: string } | { kind: "failed" } | { kind: "unavailable" };
 
 /** How long the start request waits for the app's signed record before it goes without it. */
@@ -135,7 +135,9 @@ export async function startPurchase(productId: string, store: AppleStore | null 
   const { accountToken, account } = reply.answer;
   if (reply.status !== 200 || typeof account !== "string" || !HASH.test(account)) return { kind: "failed" };
   if (typeof accountToken !== "string" || !UUID.test(accountToken)) return { kind: "unavailable" };
-  return { kind: "go", accountToken, account };
+  // Roll-85 Q03 J01-5: the server says this is Apple's reviewer, so the phone must check it is in Apple's test shop
+  // straight before the sheet opens (AppleStore.swift), and refuses the purchase otherwise.
+  return reply.answer.testShopOnly === true ? { kind: "go", accountToken, account, testShopOnly: true } : { kind: "go", accountToken, account };
 }
 
 /**

@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { APPLE_PAYWALL_PATH } from "../../lib/apple-iap/config";
-import { APPLE_SUBSCRIPTIONS_URL, APPLE_UK_TERMS_URL } from "../../lib/apple-iap/paths";
+import { APPLE_SUBSCRIPTIONS_URL } from "../../lib/apple-iap/paths";
+import { brand } from "../../lib/brand";
 import { isPreviewSite } from "../../lib/preview";
 import type { ApplePaywallCopy, ApplePaywallGatedCopy } from "../../lib/apple-iap/copy";
 import { KEY_FACTS, keyFactsReady, planFacts, planIncludes } from "../../lib/apple-iap/facts";
@@ -166,7 +167,8 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash, b
       // sheet, and the screen asks to sign in again.
       if (accountHash !== null && start.account !== accountHash) return setStatus("signIn");
       sheet = true;
-      const result = await store.purchase({ productId, appAccountToken: start.accountToken, account: start.account });
+      const result = await store.purchase({ productId, appAccountToken: start.accountToken, account: start.account,
+        ...(start.testShopOnly ? { testShopOnly: true } : {}) });
       if (result.status === "purchased-verified" && result.signedTransaction) {
         setStatus("confirming");
         deliver([result.signedTransaction], false, accountHash ?? start.account);
@@ -217,6 +219,12 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash, b
   // role=status only on the result of what the person just did; the screen's standing words are plain text.
   const line = (text: string | null) => text ? <p role="status">{text}</p> : null;
   const plain = (text: string | null) => text ? <p>{text}</p> : null;
+  /** Roll-85 Q05: "email us" in the line is a link to the support address (no new words). */
+  const withEmail = (text: string | null) => {
+    const at = text?.indexOf("email us") ?? -1;
+    if (!text || at < 0) return line(text);
+    return <p role="status">{text.slice(0, at)}<a href={`mailto:${brand.supportEmail}`}>email us</a>{text.slice(at + 8)}</p>;
+  };
   /** Each plan's name and price, so its Subscribe button is read with them (no new words). */
   const planId = (productId: string, part: "name" | "price") => `kw-plan-${productId.replace(/[^a-z0-9]/gi, "-")}-${part}`;
   return (
@@ -225,11 +233,11 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash, b
       {status === "unavailable" ? <p role="status">{copy.unavailable}</p> : null}
       {status === "confirming" ? <p role="status">{copy.confirming}</p> : null}
       {status === "awaiting" ? line(gated.awaiting ?? copy.confirming) : null}
-      {/* Roll-85 Q05 W2.11: its own line once approved (lib/apple-iap/copy.ts "uncertain"); until then the approved
-          "confirming" line, which never says that nothing was bought. */}
-      {status === "uncertain" ? line((gated as { uncertain?: string | null }).uncertain ?? copy.confirming) : null}
+      {/* Roll-85 Q05 W2.11: its own line once approved (CLM-400-350); until then the approved "confirming" line, which
+          never says that nothing was bought. */}
+      {status === "uncertain" ? line(gated.uncertain ?? copy.confirming) : null}
       {status === "otherAccount" ? line(gated.otherAccount) : null}
-      {status === "needsSupport" ? line(gated.needsSupport) : null}
+      {status === "needsSupport" ? withEmail(gated.needsSupport) : null}
       {status === "notNow" ? line(gated.notNow) : null}
       {status === "nothing" ? line(gated.nothingToRestore) : null}
       {status === "failed" ? <p role="alert">{copy.failed}</p> : null}
@@ -243,9 +251,12 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash, b
               .map(({ id, text }) => text ? <li key={id}>{text}</li> : null)}
             {KEY_FACTS.map(key => <li key={key}>{gated[key]}</li>)}
           </ul>
-          <p><a href={APPLE_UK_TERMS_URL}>{gated.appleTermsLink}</a></p>
+          {/* Roll-85 Q05: all the subscription information in one place, which links Apple's own terms. */}
+          <p><a href="/terms#apple">{gated.appleTermsLink}</a></p>
         </section>
       ) : null}
+      {/* Roll-85 Q05: how Apple charges, on its own and above the first Subscribe button. */}
+      <p>{copy.terms}</p>
       {products?.length ? (
         <ul>
           {products.map(product => (
@@ -262,7 +273,6 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash, b
           ))}
         </ul>
       ) : null}
-      <p>{copy.terms}</p>
       <p><a href="/terms">{copy.termsLink}</a> <span aria-hidden="true">·</span> <a href="/privacy">{copy.privacyLink}</a></p>
       <p>
         <button type="button" disabled={busy || !hasStore || !signedIn} onClick={() => void restore()}>{copy.restore}</button>{" "}

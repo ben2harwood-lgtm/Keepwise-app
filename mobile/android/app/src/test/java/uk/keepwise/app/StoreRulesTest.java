@@ -231,6 +231,16 @@ public class StoreRulesTest {
     }
 
     @Test
+    public void onlyPagesNotSiteAnswersCountForTheDownNote() {
+        assertTrue(StoreRules.isPagePath("/"));
+        assertTrue(StoreRules.isPagePath("/app/plan"));
+        assertTrue(StoreRules.isPagePath("/apiary"));
+        assertFalse(StoreRules.isPagePath("/api/account/membership"));
+        assertFalse(StoreRules.isPagePath("/auth/callback"));
+        assertFalse(StoreRules.isPagePath("/api"));
+    }
+
+    @Test
     public void onlyNetworkErrorsCountAsUnreachable() {
         assertTrue(StoreRules.isUnreachableError(android.webkit.WebViewClient.ERROR_HOST_LOOKUP));
         assertTrue(StoreRules.isUnreachableError(android.webkit.WebViewClient.ERROR_CONNECT));
