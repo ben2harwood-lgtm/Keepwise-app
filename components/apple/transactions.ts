@@ -20,9 +20,9 @@ import { APPLE_START_PATH } from "../../lib/apple-iap/paths";
 export type StoreProduct = {
   id: string; displayName: string; displayPrice: string; monthlyPrice?: string; periodUnit: string; periodValue: number;
 };
-/** J01-6: distinct outcomes. Only "failed" means nothing was bought. */
+/** J01-6: distinct outcomes. "failed" is all but certainly no purchase, and surely none when the app says sheetOpened is false. */
 export type PurchaseOutcome = "purchased-verified" | "purchased-unverified" | "pending" | "cancelled" | "failed";
-type Purchase = { status: PurchaseOutcome; signedTransaction?: string };
+type Purchase = { status: PurchaseOutcome; signedTransaction?: string; sheetOpened?: boolean };
 type ListenerHandle = { remove(): Promise<void> | void };
 export type AppleStore = {
   products(options: { ids: readonly string[] }): Promise<{ products: StoreProduct[] }>;
@@ -155,7 +155,7 @@ export function newAttempt(): string {
 }
 
 const RELEASE_TRIES_MS = [0, 1_000, 3_000];
-/** Nothing was bought (the sheet was closed, failed or never opened): gives the attempt's place back. False when the server didn't hear, so the attempt goes on. */
+/** Nothing was bought (the sheet was closed or never opened): gives the attempt's place back. False when the server didn't hear, so the attempt goes on. */
 export async function releasePurchase(attempt: string): Promise<boolean> {
   // Awaited, so a late try can never reach the next press of Subscribe. A lost one would keep the household waiting for 26 hours.
   for (const wait of RELEASE_TRIES_MS) {

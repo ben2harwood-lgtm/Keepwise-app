@@ -22,7 +22,7 @@ export const ACCOUNTS_PER_RUN = 5;
  * The site's host allows 50 outgoing requests a run on its free plan. The most a run can make: 8 of its own (the access
  * period, the short records, three pages of sign-ins, the list, its place in the list, the note that it ran), 3 for each
  * deletion left to finish, and for each account 6, plus 3 for every checkout still open. Where Resend sends our email there
- * are 4 more for each account and deletion left to finish, to look for a hold, tell them it is done and note that (tell), 1 for each account and each entry left on its list, and 1 to note those that went (lib/suppressions.ts). A run takes
+ * are 4 more for each account and deletion left to finish, to look for a hold, tell them it is done and note that (tell), 1 for each account and each entry left on its list, 1 to look for a hold on those entries and 1 to note those that went (lib/suppressions.ts). A run takes
  * as many accounts as fit, up to 5. One with too many open checkouts to fit has some of them settled each time it comes round,
  * at 4 each, until it does (Astra roll-44 Q05 J01-16). The timer runs four times a day, and any account more than two days late
  * counts as a fault. In an outage the database library may repeat a read, which can go over.
@@ -158,7 +158,7 @@ export async function eraseLapsedMembers(db: SupabaseClient, now: Date,
   result.signIns.left = work.signins;
 
   const mine: Row[] = [], resend = usesResend(), entries = work.suppressed ?? [];
-  let left = requests - OWN_REQUESTS - work.jobs.length * JOB_REQUESTS - (sender ? work.jobs.filter(job => job.email).length * TELL_REQUESTS : 0) - (entries.length && entries.length + 1);
+  let left = requests - OWN_REQUESTS - work.jobs.length * JOB_REQUESTS - (sender ? work.jobs.filter(job => job.email).length * TELL_REQUESTS : 0) - (entries.length && entries.length + 2);
   let tooMany: Row | undefined, settle = 0;
   for (const row of work.accounts) {
     // With billing off no checkout is asked about (terminalProofs).

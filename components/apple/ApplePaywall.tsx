@@ -22,21 +22,21 @@ export { appleStore, sendTransaction, type AppleStore, type StoreProduct } from 
  *  - uncertain (roll-85 Q05 W2.11): the purchase call itself broke after Apple's sheet may have opened, so nobody knows
  *    whether it went through: never "failed", never Subscribe again on this screen. Roll-106 Q07 J01-2: also a pending purchase
  *    (Ask to Buy, or a check by the bank), now or when the screen opens again, because Apple never tells the app of a refusal;
- *  - nothing: Restore found nothing; failed: StoreKit failed, nothing was bought; unavailable: no products.
+ *  - failed: StoreKit failed. Subscribe stays, and so does the server's place (see buy); unavailable: no products.
+ * What Restore found is a message of its own beside these (roll-117 Q01 J01-3).
  * Every state after a purchase or restore hides the buy buttons, so nothing ever invites a second purchase.
  * While their wording is pending Ben, awaiting and uncertain fall back to the approved "confirming" line; otherAccount,
  * needsSupport, notNow and nothing show no line at all (docs/launch/APPLE-SUBSCRIPTIONS.md).
  */
 type Status = "idle" | "confirming" | "awaiting" | "uncertain" | "otherAccount" | "needsSupport" | "notNow" | "signIn" |
-  "nothing" | "failed" | "unavailable";
+  "failed" | "unavailable";
 const NO_BUYING: readonly Status[] = ["confirming", "awaiting", "uncertain", "otherAccount", "needsSupport", "notNow", "signIn", "unavailable"];
 
 /**
- * What Restore says when it brings nothing, or fails. It proves nothing about a purchase already under way (waiting for a
- * parent, unverified, or not yet recorded), so that stays on the screen and no buy button comes back over it.
+ * A purchase already under way (waiting for a parent, unverified, or not yet recorded). Restore that brings nothing, or fails, proves
+ * nothing about it, so only its own line stays on the screen.
  */
-const afterRestore = (outcome: "nothing" | "failed") => (now: Status): Status =>
-  NO_BUYING.includes(now) && now !== "unavailable" ? now : outcome;
+const UNDER_WAY: readonly Status[] = ["confirming", "awaiting", "uncertain"];
 
 /** J01-5: once the server has recorded the purchase, the account page shows the membership as it now stands. */
 export const COMPLETED_PATH = "/account";
@@ -44,6 +44,8 @@ export const COMPLETED_PATH = "/account";
 /**
  * What a plan costs, in its own approved words. What Apple bills stands out, and for a yearly plan what that comes to a month is
  * smaller, under it (Apple 3.1.2(c), roll-112 Q01 J01-5).
+ * The (?<=) below needs Safari 16.4. This screen only opens in our iPhone app, which needs iOS 17 or later (IPHONEOS_DEPLOYMENT_TARGET in
+ * project.pbxproj), so every phone that shows it has that (roll-117 Q01 J01-1, kept as it is).
  */
 function Costs({ text }: { text: string }) {
   const [billed, ...rest] = text.split(/(?<=\.) (?=[A-Z])/);
@@ -74,9 +76,11 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash, b
   // Each showing of the screen (for one account): gone once it has closed or the account changed, which stops its
   // retries and keeps its late answers off the screen.
   const [life] = useState({ current: { gone: false } });
-  /** Roll-106 Q06 J01-1: this purchase attempt's id. Kept until Apple's sheet was closed and the server has given its place back. */
-  const [attempt] = useState({ id: null as string | null });
+  /** Roll-106 Q06 J01-1: this purchase attempt's id. Kept until Apple's sheet was closed and the server has given its place back. Unsure: Apple said it failed once. */
+  const [attempt] = useState({ id: null as string | null, unsure: false });
   const [shownFor] = useState({ key: null as string | null }); // Whose screen the state below belongs to.
+  /** What the last Restore came to, when it brought nothing. It never changes the buy buttons. */
+  const [restored, setRestored] = useState<"nothing" | "failed" | null>(null);
   // J01-1 to J01-3: no buy button until what the plan includes and all the UK information are approved, and shown with its own prices.
   // The preview site (no payments) still shows the buttons, so the screen can be tried there.
   const factsReady = keyFactsReady(gated);
@@ -113,8 +117,10 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash, b
     const key = JSON.stringify([signedIn, accountHash]);
     if (shownFor.key !== null && shownFor.key !== key) {
       setStatus("idle");
+      setRestored(null);
       setLooked(false);
       attempt.id = null;
+      attempt.unsure = false;
     }
     shownFor.key = key;
     const store = appleStore();
@@ -148,6 +154,7 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash, b
     const listening = store.addListener("transaction", ({ signedTransaction }) => {
       if (!signedIn || showing.gone) return;
       // Roll-85 Q05 W2.4, Q02 J01-4: Subscribe goes the moment a transaction arrives, before the server has answered.
+      setRestored(null); // Something was found after all.
       setStatus("confirming");
       deliver([signedTransaction], false);
     });
@@ -162,9 +169,9 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash, b
     };
   }, [productIds, signedIn, accountHash, buying]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  /** The server holds a place for 26 hours from the start, so every way out that bought nothing gives it back. */
+  /** The server holds a place for 26 hours from the start, so every way out that surely bought nothing gives it back. */
   async function giveBack() {
-    if (attempt.id && await releasePurchase(attempt.id)) attempt.id = null;
+    if (attempt.id && !attempt.unsure && await releasePurchase(attempt.id)) attempt.id = null;
   }
 
   async function buy(product: StoreProduct) {
@@ -174,6 +181,7 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash, b
     if (!buying || !informed(product)) return; // J01-2, J01-3: never a purchase without the UK information and the renewal line.
     const showing = life.current;
     setBusy(true);
+    setRestored(null);
     let sheet = false;
     try {
       // Roll-106 Q07 J01-2: looked at again now, not only when the screen opened: an earlier purchase may have moved on since. The phone's
@@ -186,7 +194,7 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash, b
       }
       if (held.unverified > 0) return setStatus("awaiting");
       if (held.waiting?.some(({ account }) => !account || account === accountHash)) return setStatus("uncertain");
-      attempt.id ??= newAttempt();
+      const asked = attempt.id ??= newAttempt();
       // J01-5: the server first says whether this account may buy, and gives the token Apple links the purchase to.
       const start = await startPurchase(productId, attempt.id, accountHash, reviewer ? store : null);
       const other = start.kind === "go" && accountHash !== null && start.account !== accountHash;
@@ -217,11 +225,15 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash, b
         setStatus("uncertain"); // Waiting for a parent or the bank, who may say no.
         void waitingPurchase(productId, attempt.id, accountHash);
       }
-      else {
-        // Nothing was bought, so the household's place is given back. Cancelled: nothing changes on the screen.
-        if (result.status === "failed") setStatus("failed");
-        await giveBack();
+      // After Apple's sheet, "failed" can very rarely follow a payment that went through. The place is kept, so the website can't take a
+      // second one, and the same attempt may be pressed again here. A later Cancel says nothing about this one either (roll-122 J01-3).
+      // Only when the app says that no sheet opened is it given back.
+      else if (result.status === "failed") {
+        if (attempt.id !== asked) return; // Another account has signed in since: this is not about them.
+        setStatus("failed");
+        if (result.sheetOpened === false) await giveBack(); else attempt.unsure = true;
       }
+      else await giveBack(); // Cancelled: nothing was bought, and nothing changes on the screen.
     } catch {
       // Roll-85 Q05 W2.11: once Apple's sheet may have opened, a broken answer says nothing about the payment.
       if (!showing.gone) setStatus(sheet ? "uncertain" : "failed");
@@ -235,15 +247,17 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash, b
     const store = appleStore();
     if (!store || !signedIn || busy) return;
     setBusy(true);
+    setRestored(null);
+    setStatus(now => now === "failed" ? "idle" : now); // About an earlier press of Subscribe, not this one.
     try {
       const { signedTransactions, unverified } = await store.restore();
       if (signedTransactions.length) {
         setStatus("confirming");
         deliver(signedTransactions, true);
       } else if ((unverified ?? 0) > 0) setStatus("awaiting"); // Roll-85 Q02 J01-5: possibly paid, never "nothing found".
-      else setStatus(afterRestore("nothing"));
+      else setRestored("nothing");
     } catch {
-      setStatus(afterRestore("failed"));
+      setRestored("failed");
     } finally {
       setBusy(false);
     }
@@ -285,8 +299,8 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash, b
       {status === "otherAccount" ? line(gated.otherAccount) : null}
       {status === "needsSupport" ? withEmail(gated.needsSupport) : null}
       {status === "notNow" ? line(gated.notNow) : null}
-      {status === "nothing" ? line(gated.nothingToRestore) : null}
-      {status === "failed" ? <p role="alert">{copy.failed}</p> : null}
+      {restored === "nothing" && !UNDER_WAY.includes(status) ? line(gated.nothingToRestore) : null}
+      {status === "failed" || (restored === "failed" && !UNDER_WAY.includes(status)) ? <p role="alert">{copy.failed}</p> : null}
       {!signedIn || status === "signIn" ? <p><a href={signIn}>{copy.signIn}</a></p> : null}
       {factsReady && products?.length ? (
         // J01-2: all together, apart from everything else, straight before the plans and with nothing to open or follow.

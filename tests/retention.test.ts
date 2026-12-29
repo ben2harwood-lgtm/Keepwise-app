@@ -15,7 +15,7 @@ const row = (i: number) => ({ user_id: `u${String(i).padStart(4, "0")}`, auth_su
 type Member = ReturnType<typeof row>;
 /** A fake database. `members` is the lapsed list, and kws_retention_work answers from it as the real one does (tests-db/retention-cover.test.ts). */
 function fakeDb(members: Member[], opts: { pending?: string[]; refuse?: Record<string, string>; listError?: boolean; unpaid?: Record<string, unknown[]>;
-  signIns?: { auth_subject: string; due: string }[]; signInRefuse?: string[]; checkouts?: Record<string, number>; removes?: boolean; stuck?: number; suppressed?: string[]; email?: string; untold?: number; holdsDue?: number } = {}) {
+  signIns?: { auth_subject: string; due: string }[]; signInRefuse?: string[]; checkouts?: Record<string, number>; removes?: boolean; stuck?: number; suppressed?: string[]; unheld?: unknown; email?: string; untold?: number; holdsDue?: number } = {}) {
   const signIns = [...(opts.signIns ?? [])];
   let list = [...members], jobs = [...(opts.pending ?? [])];
   const place = { job: "", account: "", urgent: false };
@@ -52,6 +52,7 @@ function fakeDb(members: Member[], opts: { pending?: string[]; refuse?: Record<s
       place.account = args.account_id ? `${args.account_due}${args.account_id}` : ""; place.urgent = args.account_urgent === true;
       return { data: null, error: null };
     }
+    if (fn === "kwe_unheld_entries") return opts.unheld ? { data: opts.unheld, error: null } : { data: args.entries, error: null };
     if (fn === "kwe_held") return { data: false, error: null };
     if (fn === "kwe_suppressions_removed") return { data: null, error: null };
     if (fn === "kwa8b_retire_intent") { checkouts[String(args.intent).split("-")[0]] -= 1; return { data: null, error: null }; }
@@ -266,6 +267,13 @@ describe("eraseLapsedMembers", () => {
       expect(await eraseLapsedMembers(db, now, small)).toMatchObject({ suppressed: 1, faults: 1 });
       expect(asked.slice(0, 3)).toEqual([entry, "gone-already", "still-there"].map(e => `DELETE https://api.resend.com/suppressions/${e}`));
       expect(calls.find(c => c.fn === "kwe_suppressions_removed")?.args).toEqual({ entries: [entry, "gone-already"] });
+    });
+    it("asks again about a hold straight before, leaves a held one alone, and removes nothing when it can't ask (roll-122 J01-2)", async () => {
+      const asked = resend([200, { object: "suppression", id: entry, deleted: true }], [200, {}]);
+      expect(await eraseLapsedMembers(fakeDb([], { suppressed: [entry, "just-held"], unheld: [entry] }).db, now, small)).toMatchObject({ suppressed: 0 });
+      expect(asked.filter(a => a.startsWith("DELETE"))).toHaveLength(1); expect(asked.join()).not.toContain("just-held");
+      const { db } = fakeDb([], { suppressed: [entry], unheld: "no answer" }), again = resend([200, {}]);
+      expect(await eraseLapsedMembers(db, now, small)).toMatchObject({ suppressed: 1 }); expect(again.filter(a => a.startsWith("DELETE"))).toEqual([]);
     });
     it("holds the account and answers with a fault when both keys are lost, and only on a site that sends through Resend", async () => {
       vi.stubEnv("RESEND_SUPPRESSIONS_KEY", ""); vi.stubEnv("RESEND_API_KEY", ""); const fetcher = vi.fn(); vi.stubGlobal("fetch", fetcher);

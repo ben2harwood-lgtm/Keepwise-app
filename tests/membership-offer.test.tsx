@@ -94,11 +94,13 @@ describe("B8 free and paid first-phone comparison", () => {
 
   it.each([["2026-12-29T15:00:00Z", false], ["2027-03-15T12:00:00Z", true], ["2027-10-14T23:10:00Z", true], ["2027-10-15T12:00:00Z", false],
     // 00:30 on 31 May in the UK is still 30 May for Stripe, so it renews on 1 July, and later that day on 30 June.
-    ["2027-05-30T23:30:00Z", true], ["2027-05-31T11:00:00Z", false]])(
-    "says that paying at another time today can move the renewal by a day only when it can (%s)", async (now, moves) => {
+    ["2027-05-30T23:30:00Z", true], ["2027-05-31T11:00:00Z", false],
+    // 30 October or 1 November (roll-122 J01-5).
+    ["2028-09-30T23:30:00Z", true]])(
+    "says that paying at another time today can move the renewal only when it can (%s)", async (now, moves) => {
       const signedOff = vi.spyOn(await import("../lib/trust/claims"), "claimSignedOff").mockReturnValue(true);
       vi.useFakeTimers({ now: new Date(now), toFake: ["Date"] });
-      try { expect(renderToStaticMarkup(await PricingPage()).includes("If you pay at another time today, it can be a day earlier or later.")).toBe(moves); }
+      try { expect(renderToStaticMarkup(await PricingPage()).includes("If you pay at another time today, this date can be different.")).toBe(moves); }
       finally { vi.useRealTimers(); signedOff.mockRestore(); }
     });
 

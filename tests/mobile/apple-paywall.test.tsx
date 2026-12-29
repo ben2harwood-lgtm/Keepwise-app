@@ -55,7 +55,7 @@ const PRODUCTS = [
 function plugin() {
   return {
     products: vi.fn(async () => ({ products: PRODUCTS })),
-    purchase: vi.fn(async (): Promise<{ status: string; signedTransaction?: string }> =>
+    purchase: vi.fn(async (): Promise<{ status: string; signedTransaction?: string; sheetOpened?: boolean }> =>
       ({ status: "purchased-verified", signedTransaction: "jws.signed.tx" })),
     restore: vi.fn(async (): Promise<{ signedTransactions: string[]; unverified?: number }> => ({ signedTransactions: ["jws.restored"] })),
     unfinished: vi.fn(async (): Promise<{ signedTransactions: string[]; unverified: number; waiting?: { productId: string; account: string }[] }> =>
@@ -637,6 +637,26 @@ it("Restore that brings nothing, or fails, never puts Subscribe back over a purc
       expect(shown.html, `${label}, ${outcome}`).not.toContain(copy.failed);
     }
   }
+});
+
+it("Restore shows what it found beside a refused purchase, and the buy buttons stay as they were (roll-117 Q01 J01-3)", async () => {
+  for (const outcome of ["nothing", "failed"]) {
+    for (const cleanup of page.cleanup.splice(0)) cleanup();
+    page.states = [];
+    const store = plugin(); stubDevice(IOS, store); server({ status: 409, body: {} });
+    if (outcome === "nothing") store.restore.mockResolvedValue({ signedTransactions: [] }); else store.restore.mockRejectedValue(new Error("offline"));
+    const view = await screen(store, { gated: GATED_ON }); await buyFirst(view);
+    expect(page.states[STATUS]).toBe("notNow"); expect(view().button(copy.subscribe)).toBeUndefined();
+    view().button(copy.restore)!.props.onClick!(); await settle();
+    expect(page.states[STATUS]).toBe("notNow"); expect(view().html).toContain(GATED_ON.notNow); expect(view().button(copy.subscribe)).toBeUndefined();
+    expect(view().html).toContain(outcome === "nothing" ? GATED_ON.nothingToRestore : copy.failed);
+  }
+  // With nothing refused, the buttons are still there after it.
+  for (const cleanup of page.cleanup.splice(0)) cleanup();
+  page.states = [];
+  const store = plugin(); store.restore.mockResolvedValue({ signedTransactions: [] }); stubDevice(IOS, store); server(STARTED);
+  const view = await screen(store, { gated: GATED_ON }); view().button(copy.restore)!.props.onClick!(); await settle();
+  expect(view().html).toContain(GATED_ON.nothingToRestore); expect(view().button(copy.subscribe)).toBeDefined();
 });
 
 it("Restore pressed while the same purchase is on its way is still sent as a restore", async () => {
@@ -1373,13 +1393,14 @@ it("products found empty never cover what an earlier purchase shows; a new accou
   for (const cleanup of page.cleanup.splice(0)) cleanup();
 });
 
-it("roll-106 Q06 J01-1: one id for an attempt, given back whenever nothing was bought", async () => {
+it("roll-106 Q06 J01-1: one id for an attempt, given back only when nothing can have been bought", async () => {
   const attempts = (fetch: ReturnType<typeof server>["fetch"]) => fetch.mock.calls.filter(([path]) => path === APPLE_START_PATH)
     .map(([, init]) => JSON.parse(String(init?.body)) as { attempt: string; cancelled?: boolean });
-  // Failed or closed: its place is given back (the server holds one for 26 hours, roll-120 Q02 J01-1), and the next press is a new attempt. Waiting: it is kept.
-  for (const [outcome, released] of [["failed", true], ["cancelled", true]] as const) {
+  // Closed: its place is given back, and the next press is a new attempt. Failed after the sheet: kept, and the same attempt asks again (roll-122 J01-3).
+  // Failed before any sheet opened: given back too.
+  for (const [outcome, released, sheetOpened] of [["failed", false], ["failed", false, true], ["failed", true, false], ["cancelled", true]] as const) {
     page.states = [];
-    const store = plugin(); store.purchase.mockResolvedValue({ status: outcome }); stubDevice(IOS, store);
+    const store = plugin(); store.purchase.mockResolvedValue({ status: outcome, sheetOpened }); stubDevice(IOS, store);
     const { fetch } = server(STARTED);
     const answer = fetch.getMockImplementation()!;
     fetch.mockImplementation(async (path, init) => JSON.parse(String(init?.body)).cancelled ? reply({ status: 200, body: { released: true } }) : answer(path, init));
@@ -1388,6 +1409,11 @@ it("roll-106 Q06 J01-1: one id for an attempt, given back whenever nothing was b
     expect(starts).toHaveLength(2); expect(starts[0].attempt === starts[1].attempt, outcome).toBe(!released);
     expect(seen.filter(a => a.cancelled).map(a => a.attempt)).toEqual(released ? starts.map(a => a.attempt) : []);
   }
+  // Failed, then pressed again and cancelled: the first press may still have been paid, so nothing is given back.
+  page.states = [];
+  const twice = plugin(); twice.purchase.mockResolvedValueOnce({ status: "failed" }).mockResolvedValue({ status: "cancelled" }); stubDevice(IOS, twice);
+  const unsure = server(STARTED); const again = await screen(twice); await buyFirst(again); await buyFirst(again);
+  expect(twice.purchase).toHaveBeenCalledTimes(2); expect(attempts(unsure.fetch).some(a => a.cancelled)).toBe(false);
   // The server didn't hear that it was closed: the same attempt goes on, so nobody is told to wait for themselves.
   page.states = [];
   const store = plugin(); store.purchase.mockResolvedValue({ status: "cancelled" }); stubDevice(IOS, store);

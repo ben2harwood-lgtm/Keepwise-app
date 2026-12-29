@@ -230,7 +230,7 @@ Once a refund of the whole payment is closed, we never ask Stripe for it again. 
 
 ### A payment dispute
 
-A member's bank asks about a payment, or takes it back. Stripe tells us with `charge.dispute.created`. The site then puts the dispute on record (`kws_disputes`), switches that membership's renewal off and stops Stripe trying any unpaid bill. It refunds nothing and doesn't close access. The support email lists `dispute:<id>` until support closes it.
+A member's bank asks about a payment, or takes it back. Stripe tells us with `charge.dispute.created`. The site then puts the dispute on record (`kws_disputes`), switches that membership's renewal off and stops Stripe trying any unpaid bill. It refunds nothing and doesn't close access. The support email lists `dispute:<id>` until support closes it. If Stripe already says it ended without a loss (`won`, `warning_closed` or `prevented`) when that message arrives, the site records a new one as closed, leaves renewal as it is and lists nothing. One that was already on record stays open for the steps below.
 
 1. Open the dispute in Stripe the same day and note the date an answer is due. **Never refund a disputed payment, there or any other way, while it is open or once it is lost: the bank returns that money itself, so a refund would pay it twice.** If the same payment is also listed under "A refund that failed" above, don't return it by hand until the dispute is over.
 2. Decide what to do about access. If the card was used without its owner's permission, cancel the subscription in Stripe straight away ("Cancel immediately", with no refund). Access closes when Stripe's message arrives. For a gift, nobody new should use the code: ask a developer to close it.

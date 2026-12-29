@@ -154872,12 +154872,12 @@
       "sources": ["lib/notices/templates.ts"],
       "surfaces": ["Renewal notice email", "Purchase confirmation"],
       "kind": "access",
-      "evidence": "cancelDeadlines. The words about an extension show only when a person has found that the notice was wrong or missing (info_duty_met). The words that begin “If we didn’t give you” show while nobody has checked (DMCC Act 2024 ss265-266, SI 2026/1275 regs 5, 6, 19 and 20).",
+      "evidence": "cancelDeadlines. “Your legal cancellation period has been extended” shows when a person has found that the notice was wrong or missing (info_duty_met). “Your cancellation period has been extended” shows for a late notice nobody has checked: we treat it as extended to the latest day the law could give (DMCC Act 2024 ss265-266, SI 2026/1275 regs 5, 6, 19 and 20).",
       "scope": "Shows only in emails to people who have paid. No real money is taken until this is approved (REQUIRED_EMAIL_CLAIMS in lib/notices/wording.ts). Renumber to the real pull request.",
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
       "withdrawWhen": "The renewal, refund, cancellation or email behaviour it describes changes.",
-      "lines": ["Your legal cooling-off period began on ${date}.", "Your legal cancellation period has been extended. It now ends at the end of ${date} (UK time).", "Your legal cancellation period has been extended. It ended at the end of ${date} (UK time).", "It normally ends at the end of ${date} (UK time). If we didn’t give you the cancellation information the law requires in time, your legal cancellation period is longer than this. Either way, you can cancel and get all your money back until the end of ${date} (UK time).", "It normally ended at the end of ${date} (UK time). If we didn’t give you the cancellation information the law requires in time, your legal cancellation period was longer than this. Either way, you could cancel and get all your money back until the end of ${date} (UK time).", "You can cancel this renewal in that time without giving a reason.", "You could cancel this renewal in that time without giving a reason.", "If you cancelled in time, we refund the whole payment without deducting anything for the days you have used."]
+      "lines": ["Your legal cooling-off period began on ${date}.", "Your legal cancellation period has been extended. It now ends at the end of ${date} (UK time).", "Your legal cancellation period has been extended. It ended at the end of ${date} (UK time).", "Your cancellation period has been extended. It now ends at the end of ${date} (UK time). You can cancel and get all your money back until then.", "Your cancellation period has been extended. It ended at the end of ${date} (UK time). You could cancel and get all your money back until then.", "You can cancel this renewal in that time without giving a reason.", "You could cancel this renewal in that time without giving a reason.", "If you cancelled in time, we refund the whole payment without deducting anything for the days you have used."]
     },
     {
       "id": "CLM-400-222",
@@ -168911,11 +168911,11 @@
     },
     {
       "id": "CLM-400-354",
-      "wording": "If you pay at another time today, it can be a day earlier or later.",
+      "wording": "If you pay at another time today, this date can be different.",
       "sources": ["app/pricing/page.tsx"],
       "surfaces": ["/pricing"],
       "kind": "access",
-      "evidence": "Stripe keeps the UTC time of day, so near a clock change or a month's end a payment later that day can renew a UK day earlier or later. The page compares both dates. tests/family-pricing.test.ts.",
+      "evidence": "Stripe keeps the UTC time of day, so near a clock change or a month's end a payment later that day can renew up to two UK days earlier or later. The page compares both dates. tests/family-pricing.test.ts.",
       "scope": "The monthly renewal date on the pricing page, only on a day when paying later really moves it. Hidden until approved.",
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
