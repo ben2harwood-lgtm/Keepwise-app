@@ -332,11 +332,14 @@ describe("legal notices by release", () => {
   it("offers inherited access only while sharing is live", async () => {
     fixture();
     vi.stubEnv("SYNC_PAUSED", "1");
-    // Paused only means something while sharing isn't live; once the hold is off, sharing is live on the members site.
-    const paused = (await notices()).terms;
-    expect(paused).toContain(syncLive() ? "approved adults in your household" : "only the adult who holds the membership can use it to sign in to the library");
-    expect(paused).not.toContain(syncLive() ? "only the adult who holds the membership can use it to sign in to the library" : "approved adults in your household");
-    vi.stubEnv("LAUNCH_ALL", "1"); vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "notice");
+    // The pause wins over the launch list (Astra roll-93 Q01 J01-7), so it says so with everything else open too.
+    for (const all of ["", "1"]) {
+      vi.stubEnv("LAUNCH_ALL", all);
+      const paused = (await notices()).terms;
+      expect(paused).toContain("only the adult who holds the membership can use it to sign in to the library");
+      expect(paused).not.toContain("approved adults in your household");
+    }
+    vi.stubEnv("SYNC_PAUSED", ""); vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "notice");
     const { terms } = await notices();
     expect(terms).toContain("approved adults in your household");
     expect(terms).not.toContain("only the adult who holds the membership can use it to sign in to the library");
