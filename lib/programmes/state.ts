@@ -12,7 +12,8 @@ import { list, oneOf, readRecord, validDay } from "../../contracts/primitives";
 import { addDays, isPersonId, type HouseholdMap, type PersonId } from "../household/state";
 import { PHASES, PROGRAMMES, PROGRAMME_IDS, fitsPerson, keepsRun, pickAllowed, type Context, type ProgrammeId, type ProgrammeStep } from "./catalogue";
 
-export const PROGRAMMES_SLICE = "household-programmes";
+import { PROGRAMMES_SLICE } from "./slice";
+export { PROGRAMMES_SLICE };
 /** Programmes kept, running and finished. Enough for a busy year; at the limit, the reader chooses one to remove. */
 export const MAX_RUNS = 16;
 /** Each slice is capped at 8,000 characters by the member record; stay inside it, as Team 3's slices do. */

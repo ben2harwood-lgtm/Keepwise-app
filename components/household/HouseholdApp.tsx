@@ -18,7 +18,7 @@ import { YEARLY } from "../../lib/household/yearly-copy";
 import { currentAccount } from "../../lib/household/browser-privacy";
 import { markClearedHere, recheckSharing, retryLeave, setViewer, sharingHint, stopSharing, type StopResult } from "../../lib/sync/client";
 import { useSharingHere } from "../../lib/sync/viewer";
-import { AbuseFirst } from "../sync/AbuseFirst";
+import { AbuseFirst, WATCHED } from "../sync/AbuseFirst";
 import { FirstPhoneStart } from "./FirstPhoneStart";
 import { FirstRun } from "./FirstRun";
 import { ViewerProvider } from "./viewer";
@@ -77,8 +77,9 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
   // Once there's a plan again, its check-in card deletes any ticks that aren't its own, and says so if it can't.
   useEffect(() => { if (noMap) clearOldTicks(); else setTicksLeft(false); }, [noMap]);
   const [cleared, setCleared] = useState<string | null>(null);
-  // A browser that stopped sharing but couldn't tell the household (offline): its id, to try again.
-  const [unlisted, setUnlisted] = useState<string | null>(null);
+  // A browser that stopped sharing but couldn't tell the household (offline): what stopping did, to try again and to keep
+  // its warnings about keys, tabs and the plan on screen after a retry (Astra roll-93 Q06 J01-7).
+  const [unlisted, setUnlisted] = useState<{ result: StopResult; clearPlan: boolean } | null>(null);
   /** Store a new map, dropping marks for actions that no longer apply. True once saved. */
   function save(next: HouseholdMap | null, early = true): Saving {
     // This page still says "kept in this browser only", but another window has started sharing: look again, and
@@ -139,13 +140,14 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
       await save(null); return;
     }
     const result = await stopSharing(schema, false, clearPlan);
-    setUnlisted(result.local !== "failed" && result.server === "failed" ? result.device ?? null : null);
+    setUnlisted(result.local !== "failed" && result.server === "failed" && result.device ? { result, clearPlan } : null);
     setCleared(stopReport(result, clearPlan));
   }
   async function retry(): Promise<void> {
-    if (!unlisted) return;
-    if (await retryLeave(unlisted, false) === "done") { setUnlisted(null); setCleared("Done. This browser is off the household list."); }
-    else setCleared("Still couldn’t reach the household list. Try again when you’re online, or ask another adult to remove this browser.");
+    if (!unlisted?.result.device) return;
+    const { result, clearPlan } = unlisted;
+    if (await retryLeave(result.device!, false) === "done") { setUnlisted(null); setCleared(stopReport({ ...result, server: "done" }, clearPlan)); }
+    else setCleared(`We still couldn’t confirm whether this browser is off the household list. Try again when you’re online. ${stopReport({ ...result, server: "not-needed" }, clearPlan)}`);
   }
 
   // The first questions show only when no other state applies. While sharing is rechecked (another tab, coming
@@ -193,7 +195,7 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
       </section>
       : display.view === "waiting" ? <section className={styles.glass} aria-labelledby="waiting-here">
         <h2 id="waiting-here" className={styles.h2}>Waiting for the household plan</h2>
-        <p>This browser has asked to join a shared household plan. Once an adult in the household lets it in and you’ve checked the numbers on the <a href="/library/household/sharing">Sharing</a> page, the plan arrives here and you choose which person you are. Until then, nothing here can be changed.</p>
+        <p>This browser is waiting for the shared household plan. Open <a href="/library/household/sharing">Sharing</a> to check whether you need to finish joining or wait for the plan to arrive. Until then, nothing here can be changed.</p>
       </section>
       : display.view === "choose" ? <section className={styles.glass} aria-labelledby="choose-you">
         <h2 id="choose-you" className={styles.h2}>Which one is you on the map?</h2>
@@ -245,7 +247,8 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
     </p>
     {ticksLeft && approved("yearly-check-in") && <p role="alert" className={styles.small}>{YEARLY.notCleared}{" "}
       <button type="button" className={`button button-secondary ${styles.button}`} onClick={clearOldTicks}>{YEARLY.clear}</button></p>}
-    {unlisted && <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => { void retry(); }}>Try again to take this browser off the list</button>}
+    {unlisted && <p className={styles.small}>{WATCHED} When you can, try again to remove this browser from the household list. Other adults may see it leave straight away.{" "}
+      <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => { void retry(); }}>Try again</button></p>}
   </div>;
 }
 
@@ -254,7 +257,7 @@ function stopReport(result: StopResult, clearPlan: boolean): string {
   const keys = result.local === "done" ? "This browser stopped sharing: its keys are deleted, so it can’t read or send anything new."
     : result.local === "unconfirmed" ? "This tab’s sharing keys are deleted, but browser storage couldn’t tell your other KeepWise tabs, so one that is joining or recovering could still save new keys. Close every other KeepWise tab, then open Sharing and use Stop sharing again."
     : "This browser’s keys couldn’t be deleted, perhaps because another KeepWise tab is open, so it still holds them. Close other KeepWise tabs, then open Sharing and use Stop sharing again.";
-  const plan = !clearPlan ? "The plan stays in this browser." : result.plan === "cleared" ? "The plan is removed from this browser."
+  const plan = !clearPlan ? "Stopping sharing hasn’t removed any remaining copy of the plan from this browser." : result.plan === "cleared" ? "The plan is removed from this browser."
     : result.local === "done" ? "The plan couldn’t be removed from this browser: use “Clear only the household map” below." : "The plan was kept in this browser.";
   const list = result.server === "done" ? "This browser is off the household list, so other adults may see it leave straight away."
     : result.server === "failed" ? "We couldn’t confirm that this browser is off the household list (the request failed or its answer was lost), so other adults may still see it listed until you try again or they remove it."

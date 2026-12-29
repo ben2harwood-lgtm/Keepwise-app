@@ -21,11 +21,12 @@ const LASTING: Record<string, string> = {
   cleared_here: "You cleared the plan in this browser, but this browser still shares it, so nothing was sent or brought back. To keep it cleared here, stop sharing on this browser. ",
   clear_incomplete: "You cleared the plan in this browser, but a copy that had just arrived couldn’t be removed, so it may still be here. Nothing more is sent or brought back. Clear it again, then stop sharing on this browser. ",
   sign_in_required: "Please sign in again to keep sharing. Changes stay in this browser until you do. ",
-  key_unverified: "This browser couldn’t check the household’s new key, so it stopped sending changes. Ask an adult in the household to remove this browser, then join again. ",
-  not_on_roster: "This browser isn’t on the household’s list of approved browsers, so it stopped sending changes. Ask an adult to remove it, then join again. ",
+  key_unverified: "This browser couldn’t check the household’s new key, so it stopped sending changes. When you can, open Sharing to check what to do next. ",
+  not_on_roster: "This browser isn’t on the household’s list of approved browsers, so it stopped sending changes. When you can, open Sharing to check what to do next. ",
   rollback: "The shared plan looked older than the copy here, so nothing was changed or sent. ",
   record_too_large: "The household plan is too large to share, so this change wasn’t sent. It is kept here. Remove something from the plan to send it. ",
   wrong_household: "This browser’s sharing record doesn’t match the household, so nothing was sent. Stop sharing here, then join again. ",
+  no_locks: "This browser can’t stop two of its tabs from saving over each other, so changes here aren’t sent. They are kept here. Try updating this browser, or stop sharing on it. ",
 };
 
 export function HouseholdSync({ baseSchema, enabled }: { baseSchema: MemberSchema; enabled: boolean }) {
@@ -92,8 +93,8 @@ export function HouseholdSync({ baseSchema, enabled }: { baseSchema: MemberSchem
     {notes.map((note) => <p key={note} className={styles.small}>{note}</p>)}
     <button type="button" className={styles.linkButton} onClick={() => setNotes([])}>OK, hide this</button>
   </div>}<p className={styles.small} role="status" aria-live="polite">
-    {failed !== null ? LASTING[failed] ?? "Couldn’t reach the shared plan just now. Sharing is still on: your changes are kept here and will be sent next time. "
-      : synced ? adults <= 1 ? `Sharing is on (${browsers}). No other adults have joined yet. Changes here are sent automatically. `
+    {failed !== null ? LASTING[failed] ?? "We couldn’t finish sharing just now. Your changes may not have reached the other adults. Open Sharing to check. "
+      : synced ? adults <= 1 ? `Sharing is on (${browsers}). No other adult accounts are currently active. Changes here are sent automatically. `
       : `Shared with ${adults === 2 ? "1 other adult" : `${adults - 1} other adults`} (${browsers} in all). Changes here are sent automatically. `
       : status?.kind === "pending" ? "Waiting for an adult in the household to say yes. "
       : status?.kind === "confirm" ? "Almost there: check the digits with the adult who approved you on the Sharing page. "

@@ -27,7 +27,7 @@ import {
   type StopResult, type SyncStatus,
 } from "../../lib/sync/client";
 import { HelpIfWorried, QuickExit } from "./HelpIfWorried";
-import { AbuseFirst } from "./AbuseFirst";
+import { AbuseFirst, WATCHED } from "./AbuseFirst";
 import { approved } from "../../lib/household/copy";
 import { formatDay } from "../household/parts";
 import { noticeText } from "./notices";
@@ -39,7 +39,7 @@ const PROBLEMS: Record<string, string> = {
   no_plan: "Make your household plan first, then come back to share it.",
   start_interrupted: "Starting sharing was interrupted. Please try again. If your account still shows a shared plan, stop sharing there first.",
   membership_required: "Starting a shared plan needs a KeepWise membership. You can still join one you’re invited to.",
-  sync_invite_invalid: "This invite link has expired or was already used. Ask for a new one.",
+  sync_invite_invalid: "This invite link is no longer valid. Ask for a new one if you still want to join.",
   sync_already_member: "This account already shares a household plan. Leave that one first.",
   sync_household_full: "This household is full (6 adults or 12 browsers).",
   sync_too_many_invites: "There are already 3 open invites. Cancel them to make a new one.",
@@ -49,20 +49,22 @@ const PROBLEMS: Record<string, string> = {
   sync_slow_down: "Too many changes in a short time. Wait ten minutes and try again. Stop sharing still works.",
   household_full: "This household is full (6 adults or 12 browsers).",
   request_changed: "That request changed. Nothing was approved. Check the code again.",
-  sign_in_required: "Please sign in again. You can still stop sharing on this browser below.",
+  sign_in_required: "Please sign in again. If this browser shares a plan, look for Stop sharing on this page.",
   rollback: "The shared plan looked older than the copy here, so nothing was changed. Try again later.",
-  key_unverified: "This browser couldn’t check the household’s new key, so it didn’t use it. Ask an adult in the household to remove this browser, then join again.",
-  not_on_roster: "This browser isn’t on the household’s own list of approved browsers. Ask an adult to remove it, then join again.",
-  use_leave: "To take this browser or your own account out, use Stop sharing below.",
-  cleared_here: "The plan was cleared in this browser, so nothing is sent or brought back. Stop sharing below to finish, or join again later.",
-  clear_incomplete: "The plan was cleared in this browser, but a copy that had just arrived couldn’t be removed, so it may still be here. Nothing more is sent or brought back. Use “Clear only the household map” or “Clear everything saved in this browser” on the Household page again, then stop sharing below.",
-  wrong_household: "This browser’s sharing record doesn’t match the household, so nothing was sent. Stop sharing below, then join again.",
+  key_unverified: `This browser couldn’t check the household’s new key, so it didn’t use it. ${WATCHED} When you can, use Stop sharing on this page before joining again.`,
+  not_on_roster: `This browser isn’t on the household’s own list of approved browsers. ${WATCHED} When you can, use Stop sharing on this page before joining again.`,
+  use_leave: "To take this browser or your own account out, use Stop sharing on this page.",
+  cleared_here: "The plan was cleared in this browser, so nothing is sent or brought back. Stop sharing on this page to finish, or join again later.",
+  clear_incomplete: "The plan was cleared in this browser, but a copy that had just arrived couldn’t be removed, so it may still be here. Nothing more is sent or brought back. Use “Clear only the household map” or “Clear everything saved in this browser” on the Household page again, then stop sharing on this page.",
+  wrong_household: "This browser’s sharing record doesn’t match the household, so nothing was sent. Stop sharing on this page, then join again.",
   not_sharing: "Sharing was stopped on this browser, so nothing was sent.",
   record_too_large: "The household plan is too large to share, so nothing was sent. Remove something from the plan, then try again.",
-  recovery_unchecked: "The new recovery code couldn’t be checked in this browser, so it wasn’t saved. Any earlier code still works. Try again.",
+  recovery_unchecked: "The new recovery code couldn’t be checked in this browser, so it wasn’t saved. This attempt hasn’t replaced an earlier code. Check the household’s recovery code status and try again.",
+  recovery_changed: "The recovery code changed just now, perhaps in another tab or browser, so no new code was made. Check the household’s recovery code status on this page before making another.",
+  no_locks: "This browser can’t stop two of its tabs from saving over each other, so it can’t share the household plan. Nothing was sent or changed. Try updating it, or use another browser.",
 };
 const say = (error: unknown) =>
-  PROBLEMS[error instanceof SyncProblem || (error instanceof Error && error.message === "record_too_large") ? error.message : ""] ?? "Sharing couldn’t be reached. Nothing was sent and nothing in this browser was changed.";
+  PROBLEMS[error instanceof SyncProblem || (error instanceof Error && error.message === "record_too_large") ? error.message : ""] ?? "We couldn’t confirm what happened. Your request may have reached KeepWise and changes may have been saved. When you can, check the household list and plan before trying again.";
 const time = (iso: string) => new Date(iso).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
 
 /** What the other adults can see and do: said in full before starting, joining and approving. */
@@ -84,7 +86,7 @@ export function WhatIsShared() {
       <li>Change anything on the plan, including other people’s entries. A tick shows a step was marked done, not who did it.</li>
       <li>Invite other adults, approve or decline them, and remove any adult or browser.</li>
     </ul>
-    <p className={styles.small}>If there is something you don’t want others to see, such as who can recover your account, leave it as “Not sure” on the plan. Changes you make on the Household page are sent automatically while sharing is on, so stop sharing first if you need to change something privately.</p>
+    <p className={styles.small}>Leave anything you don’t want to share as “Not sure” where that choice is available. Changes on the Household page are sent automatically while sharing is on. Before making private changes, check that sharing has stopped on this browser and that nobody else can access it.</p>
   </>;
 }
 
@@ -100,11 +102,11 @@ function StopHere({ schema, onDone }: { schema: MemberSchema; onDone: (result: S
     <h2 id="stop-h" className={styles.h2}>Stop sharing</h2>
     <AbuseFirst id="stop-watched" />
     <ul className={styles.points}>
-      <li>This browser tries to delete its sharing keys first, even offline or signed out, and the next screen tells you whether that worked. Once they are deleted it can’t read or send anything new. Another open KeepWise tab can stop the delete.</li>
-      <li>No one is emailed. The other adults will see this browser (or your account) leave the list the next time their screen checks, which can be straight away.</li>
+      <li>This browser tries to delete its sharing keys first, even offline or signed out. Another open KeepWise tab can prevent this or save new keys. Check the next screen to see whether sharing has stopped before making private changes.</li>
+      <li>No one is emailed. Other adults may see this browser or your account disappear from the household list straight away. If KeepWise can’t update the list, you may still appear on it. Check the result after stopping.</li>
       <li>Your entry on the plan, its history and recovery details stay on the shared plan, and in other people’s browsers and any screenshots. Leaving doesn’t take back what they’ve already seen.</li>
       <li>If another adult gets into KeepWise through your membership, that access ends when you leave, unless they have their own, and they may notice.</li>
-      <li>After you leave, the household’s key changes the next time another adult’s browser checks, and any printed recovery code stops working.</li>
+      <li>Once KeepWise has recorded that you’ve left, another approved browser needs to complete the household key change. Don’t assume a printed recovery code has stopped working until the key has changed.</li>
     </ul>
     <label className={styles.check}>
       <input type="checkbox" checked={clear} onChange={(event) => setClear(event.target.checked)} />
@@ -130,7 +132,7 @@ function StopReport({ result, onRetry, busy }: { result: Stopped; onRetry: () =>
         : "still shares: its keys couldn’t be deleted, perhaps because another KeepWise tab is open. Close other KeepWise tabs and press Stop sharing again below."}</li>
       <li>The household list: {result.server === "done" ? (result.everywhere ? "you and all your browsers have been taken off it." : "this browser has been taken off it.")
         : result.server === "not-needed" ? "nothing to change."
-        : result.server === "unknown" ? "not asked, because this browser’s sharing record couldn’t be read. If it was in a household, the other adults may still see it listed until one of them removes it."
+        : result.server === "unknown" ? "not asked, because this browser’s sharing record couldn’t be read. This browser may still be listed. If you chose to leave on all your browsers, your other browsers may still see and change the plan. When you can, sign in and use “Leave shared households” on your account page."
         : result.everywhere ? "not confirmed: the request failed or its answer was lost. Your other browsers may still be connected and able to see and change the plan, and the other adults may still see them listed. Try again when you’re online and signed in, or stop sharing on each of them."
         : result.local === "done" ? "not confirmed: the request failed or its answer was lost, so the other adults may still see this browser listed until you try again or someone removes it. It can’t read anything new."
         : result.local === "unconfirmed" ? "not confirmed: the request failed or its answer was lost, so the other adults may still see this browser listed. Until you close your other KeepWise tabs and stop sharing again, one of them could still be in the household."
@@ -241,9 +243,9 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
           <li>Nothing in the plan. It’s locked in this browser before it is sent, with a key that only your household’s browsers hold, and padded to a fixed size so its length gives nothing away.</li>
           <li>Which accounts share a household, each browser’s public key, and when each browser was added or asked to join.</li>
           <li>When the plan was made and last changed, and how many times it has changed.</li>
-          <li>How many times the household’s key has changed, and when it last changed. The key changes each time an adult or browser leaves or is removed, so this shows how often that has happened.</li>
+          <li>How many times the household’s key has changed and when it last changed. A key change can indicate that an adult or browser has left or been removed.</li>
           <li>Whether there is a recovery code, when it was made and which account made it.</li>
-          <li>Invite links: which account made each one, when it expires and whether it has been used. We never store the link’s code, only a scrambled form of it. We see the code itself once, when the link is used to ask to join.</li>
+          <li>Invite links: which account made each one, when it expires and whether it has been used. We store a scrambled form of the code. We receive the code itself each time someone uses the link to ask to join.</li>
           <li>When each account sends or fetches changes. We also count each account’s recent changes and other requests that change something (not views), to stop misuse. Our server also gets each request’s internet address and browser type, as any website does. No name is sent for any browser.</li>
           <li>The locking is done by the KeepWise page your browser loads from our server, so you are trusting that page as well as the lock.</li>
           <li>If every browser is lost and there is no recovery code, the plan can’t be read by anyone, including us.</li>
@@ -279,14 +281,14 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
       <p className={styles.code}>{status.check}</p>
       <p className={styles.small}>Only carry on if they match. Nothing from the household is used on this browser until you do.</p>
       <div className={styles.actions}>
-        <button type="button" className={button(true)} disabled={busy} onClick={() => act(() => confirmJoin(status.check), "You’re in. Choose below which person you are on the map, then open Household to see the shared plan.")}>They match</button>
+        <button type="button" className={button(true)} disabled={busy} onClick={() => act(() => confirmJoin(status.check), "You’re in. Open Household to get the shared plan and choose which person you are on the map.")}>They match</button>
       </div>
       <p className={styles.small}>If they don’t match, use Stop sharing below.</p>
     </section>}
 
     {status?.kind === "removed" && <section className={styles.glass} aria-labelledby="removed-h">
       <h2 id="removed-h" className={styles.h2}>This browser no longer shares a household plan</h2>
-      <p>Someone in the household removed this browser, the request was declined, or you left from another browser or your account page. New changes won’t reach it. The household plan as it was stays in this browser’s storage, so anyone who uses this browser might still get at those choices. The Household page opens it only with a KeepWise membership of your own. Use Stop sharing below to tidy up, and tick the box there to remove the plan from this browser.</p>
+      <p>Someone removed this browser, declined its request, or you left from another browser or your account page. New changes won’t reach this browser. Any plan already saved here may still be readable by someone using it. If your request was declined, this could be your own original plan. Use Stop sharing below to remove the sharing keys. Only tick the box to remove the saved plan if you’re sure you no longer need it.</p>
     </section>}
 
     {status?.kind === "synced" && <>
@@ -298,7 +300,7 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
       {recoveryCode && <section className={`${styles.glass} ${styles.tinted}`} aria-labelledby="rc-h">
         <h2 id="rc-h" className={styles.h2}>Your recovery code</h2>
         <p className={styles.code}>{recoveryCode}</p>
-        <p>Print it or write it down now. It won’t be shown again. It stops working when the household’s key changes, which happens whenever an adult or browser leaves or is removed, or when another adult makes a new one.</p>
+        <p>Print it or write it down now and keep it somewhere private. It won’t be shown again. It stops working when the household’s key changes or anyone makes a replacement code, including you.</p>
         <div className={`${styles.actions} ${styles.noPrint}`}>
           <button type="button" className={button(true)} data-kw-print onClick={() => void printPage()}><PrintLabel>Print</PrintLabel></button>
           <button type="button" className={button()} onClick={() => setRecoveryCode(null)}>I’ve kept it</button>
@@ -307,7 +309,8 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
 
       {status.members.filter((member) => member.status === "pending").map((member) =>
         <section key={member.id} className={`${styles.glass} ${styles.tinted}`} aria-labelledby={`req-${member.id}`}>
-          <h2 id={`req-${member.id}`} className={styles.h2}>{member.mine ? "One of your own browsers wants to join" : "Someone wants to join"}</h2>
+          <h2 id={`req-${member.id}`} className={styles.h2}>{member.mine ? "Someone using your account wants to add a browser" : "Someone wants to join"}</h2>
+          {member.mine && <p><strong>Only approve this if you started the request yourself and the numbers match.</strong></p>}
           <p>{member.adult} asked on {formatDay(member.joined)} from browser {tags[member.id] ?? "…"}. Their screen shows a code. Only say yes if it matches this one exactly:</p>
           <p className={styles.code}>{codes[member.id] ?? "…"}</p>
           <ul className={styles.points}>
@@ -327,7 +330,7 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
 
       {approved && <section className={`${styles.glass} ${styles.tinted}`} aria-labelledby="approved-h">
         <h2 id="approved-h" className={styles.h2}>One last check with {approved.adult}</h2>
-        <p>Their screen should now show these numbers. If it shows anything else, remove that browser below.</p>
+        <p>Ask them to press Check again. When they see “One last check”, compare these numbers. If the numbers don’t match, remove that browser below.</p>
         <p className={styles.code}>{approved.check}</p>
         <div className={styles.actions}><button type="button" className={button()} onClick={() => setApproved(null)}>They match</button></div>
       </section>}
@@ -351,17 +354,21 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
         <AdultRemoval members={status.members} busy={busy} onAsk={(adult, label) => setRemoving({ adult, label })} />
         {removing ? <RemoveConfirm removing={removing} busy={busy} onCancel={() => setRemoving(null)} onRemove={() => {
           const target = removing; setRemoving(null);
-          void act(() => removeFromHousehold(target.adult ? { adult: target.adult } : { devices: [target.device!] }), target.adult
+          // The household key changes, so a recovery code still on screen no longer works (Astra roll-93 Q05 J01-2).
+          void act(async () => { await removeFromHousehold(target.adult ? { adult: target.adult } : { devices: [target.device!] }); setRecoveryCode(null); }, target.adult
             ? `${target.label} and all their browsers are removed. The plan now has a new key, so any printed recovery code no longer works.`
             : "Removed. The plan now has a new key, so any printed recovery code no longer works.");
         }} /> : <>
         <h3 className={styles.h3}>Recovery code</h3>
-        <p className={styles.small}>{status.hasRecovery ? <>This household has a printed recovery code for its current key, made by {status.recoveryMine ? "you" : "another adult"}{status.recoveryMadeOn ? ` on ${formatDay(status.recoveryMadeOn)}` : ""}. Making a new one stops the old one working.</>
+        <p className={styles.small}>{status.hasRecovery ? <>This household has a recovery code for its current key, made by {status.recoveryMine ? "you" : "another adult"}{status.recoveryMadeOn ? ` on ${formatDay(status.recoveryMadeOn)}` : ""}. We can’t tell whether anyone has kept a copy. Making a new one stops the old one working.</>
           : "This household has no working recovery code. If every browser is lost, the plan can’t be read by anyone, including us."}{" "}
           Every adult in the household can see whether there is one, when it was made and whether they made it.</p>
         <div className={styles.actions}>
           <button type="button" className={button()} disabled={busy} onClick={() => act(async () => {
-            setRecoveryCode(await makeRecoveryCode());
+            // Made only over the code this screen shows: one changed elsewhere since is shown before anyone decides again
+            // (Astra roll-93 Q01 J01-2).
+            try { setRecoveryCode(await makeRecoveryCode(status.recoveryRev)); }
+            catch (error) { if (error instanceof SyncProblem && error.message === "recovery_changed") await look(); throw error; }
           }, "Your new recovery code is above.")}>Make a new recovery code</button>
         </div>
         <h3 className={styles.h3}>Invite an adult</h3>
@@ -376,14 +383,17 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
             const result = await syncNow(schema);
             const notes = result.kind === "synced" ? result.notices.map(noticeText) : [];
             setNotes(notes);
-          }, "This browser’s plan and the shared plan are now the same.")}>Send and get changes now</button>
+            // Said to be the same only when the sync says so (Astra roll-93 Q05 J01-6).
+            setMessage(result.kind === "synced" ? "This browser’s plan and the shared plan are now the same."
+              : "We couldn’t confirm that this browser and the shared plan are up to date. Check the sharing status before relying on your changes.");
+          })}>Send and get changes now</button>
         </div>
         </>}
         {invite && <div>
           <h3 className={styles.h3}>Send this link to one adult</h3>
           <p className={styles.link}>{invite.link}</p>
           <QrCode text={invite.link} />
-          <p className={styles.small}>Works once, for 24 hours. It stops working sooner if you cancel open invites or the household’s key changes. The link alone doesn’t let anyone in: you’ll still check a code with them.</p>
+          <p className={styles.small}>Works once, for 24 hours. It stops working sooner if you cancel open invites or the household’s key changes. The link alone doesn’t let anyone in. Any approved adult in the household can check the code and let them in.</p>
         </div>}
       </section>
 
@@ -402,7 +412,7 @@ function AdultRemoval({ members, busy, onAsk }: { members: Member[]; busy: boole
   if (!others.length) return null;
   return <>
     <h3 className={styles.h3}>Remove an adult</h3>
-    <p className={styles.small}>Takes every browser of theirs, including any they add or ask to add while you decide. They keep what they’ve already seen and any screenshots, but get nothing new. No one is emailed; they’ll see they’ve gone the next time they open the plan.</p>
+    <p className={styles.small}>Takes every browser of theirs, including any they add or ask to add while you decide. They keep what they’ve already seen and any screenshots, but get nothing new. No one is emailed. They may notice straight away, including if they already have KeepWise open or lose access through your membership.</p>
     <ul className={styles.list}>
       {others.map(([adultId, label]) => <li key={adultId}>
         <span>{label}</span>
@@ -420,8 +430,9 @@ function RemoveConfirm({ removing, busy, onCancel, onRemove }: { removing: Remov
     <AbuseFirst id="remove-watched" />
     <ul className={styles.points}>
       <li>{removing.adult ? "Every browser of theirs goes, including any they add or ask to add while you decide." : "That browser goes from the household list."}</li>
-      <li>They keep what they’ve already seen and any screenshots or downloads, but get nothing new.</li>
-      <li>No one is emailed. They’ll see they’ve gone the next time they open the plan, and the other adults will see the change in the list.</li>
+      <li>{removing.adult ? "Their removed browsers stop receiving new changes. They may still have earlier copies, screenshots or downloads."
+        : "That browser stops receiving new changes. Anything already saved on it may still be readable. Any other approved browsers of theirs can still see and change the plan."}</li>
+      <li>No one is emailed. They may notice straight away. Other adults can see the change when their household list updates.</li>
       <li>The household key changes, so any printed recovery code stops working. Any adult still in the household can make a new one.</li>
     </ul>
     <div className={styles.actions}>
@@ -496,7 +507,7 @@ export function SharingOff({ baseSchema, paused = false }: { baseSchema: MemberS
   return <div className={styles.root}>
     <div className={styles.topBar}><QuickExit /></div>
     {paused
-      ? <p>Sharing the plan between adults is paused. Nothing new is shared. To take yourself out of a shared household from any browser, use “Leave shared households” on your <a href="/account">account page</a>.</p>
+      ? <p>Sharing between adults is paused. Changes aren’t sent while sharing is paused, but changes you make now may be sent when it resumes. To take yourself out of a shared household from any browser, use “Leave shared households” on your <a href="/account">account page</a>.</p>
       : <p>Sharing the plan between adults is being tested and isn’t switched on yet.</p>}
     {stopped && <StopReport result={stopped} busy={busy} onRetry={retry} />}
     {state === "checking" && <p role="status">Checking this browser…</p>}

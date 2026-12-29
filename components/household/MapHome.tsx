@@ -30,7 +30,7 @@ import { HouseholdRecord, WhoDoesWhat } from "./WhoDoesWhat";
 import { Fold, SOLO_LEAVE, revealFolds, useSolo } from "./Fold";
 import { afterSave, type Saving } from "../../lib/member/saving";
 import styles from "./household.module.css";
-import { AbuseFirst } from "../sync/AbuseFirst";
+import { AbuseFirst, WATCHED } from "../sync/AbuseFirst";
 
 type Save = (next: HouseholdMap | null) => Saving;
 /** The step link already opened on this page (a sharing check can remount the map; it must not jump again). */
@@ -185,7 +185,7 @@ export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] 
         : shared
         ? <>Set up to share with the adults in your household. Changes here are sent end-to-end encrypted, so KeepWise can’t read them, while this browser is still in the household (the Sharing page shows the last check). <NextLink href="/library/household/sharing">Sharing</NextLink></>
         : pausedHere
-          ? <>Household sharing is paused, so nothing is sent now. This browser is still in a shared household: if sharing comes back on, changes you make here will be sent to the other adults. To stop that, use “Leave shared households” on <NextLink href="/account">your account page</NextLink>.</>
+          ? <>Household sharing is paused. Changes you make here may reach the other adults when sharing resumes. {WATCHED} “Leave shared households” on <NextLink href="/account">your account page</NextLink> removes all your browsers from every shared household. Other adults may notice straight away.</>
           : unknownHere
             ? <>We can’t confirm yet whether this browser shares the household plan, so changes here may be sent to the other adults. <NextLink href="/library/household/sharing">Sharing</NextLink></>
             : "Kept in this browser only. Nothing on this page is sent to KeepWise."}</p>

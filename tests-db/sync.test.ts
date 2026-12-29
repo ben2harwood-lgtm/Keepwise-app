@@ -75,31 +75,38 @@ describe("kwsync", () => {
     const recovery = () => JSON.stringify({ v: 1, salt: b64(32), iv: b64(12), ct: b64(48) });
     const check = sha(b64(32));
     expect(await call("kwsync_state", [h.owner, h.device])).toMatchObject({ hasRecovery: false, version: 1 });
-    expect(await call("kwsync_set_recovery", [h.owner, h.device, 1, recovery(), check])).toEqual({ ok: true });
+    expect(await call("kwsync_set_recovery", [h.owner, h.device, 1, 0, recovery(), check])).toEqual({ ok: true, recoveryRev: 1 });
     // The plan didn't change: same version. Every approved adult sees that a code exists.
     expect(await call("kwsync_state", [h.owner, h.device])).toMatchObject({ hasRecovery: true, version: 1, recoveryMine: true });
     expect((await call<{ recoveryMadeOn: string }>("kwsync_state", [h.owner, h.device])).recoveryMadeOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    await expect(call("kwsync_set_recovery", [h.owner, h.device, 2, recovery(), check])).rejects.toThrow(/sync_stale_epoch/);
-    await expect(call("kwsync_set_recovery", [h.owner, h.device, 1, null, check])).rejects.toThrow(/sync_invalid/);
-    await expect(call("kwsync_set_recovery", [h.owner, h.device, 1, recovery(), "x"])).rejects.toThrow(/sync_invalid/);
-    await expect(call("kwsync_set_recovery", [await adult(), h.device, 1, recovery(), check])).rejects.toThrow(/sync_not_member/);
+    await expect(call("kwsync_set_recovery", [h.owner, h.device, 2, 1, recovery(), check])).rejects.toThrow(/sync_stale_epoch/);
+    await expect(call("kwsync_set_recovery", [h.owner, h.device, 1, 1, null, check])).rejects.toThrow(/sync_invalid/);
+    await expect(call("kwsync_set_recovery", [h.owner, h.device, 1, 1, recovery(), "x"])).rejects.toThrow(/sync_invalid/);
+    await expect(call("kwsync_set_recovery", [await adult(), h.device, 1, 1, recovery(), check])).rejects.toThrow(/sync_not_member/);
     // Another adult replaces it: everyone sees who made the current one, so a printed code is never replaced unseen.
     const j = await joined(h);
     await call("kwsync_approve", [h.owner, h.device, j.device, 1, wrap(), ...await version(h), ...record()]);
-    expect(await call("kwsync_set_recovery", [j.user, j.device, 1, recovery(), check])).toEqual({ ok: true });
+    // Made over a revision that is no longer current: refused, and the code made since keeps working (Astra roll-93 Q01 J01-2).
+    expect(await call("kwsync_set_recovery", [j.user, j.device, 1, 0, recovery(), check])).toEqual({ ok: false, reason: "recovery_changed", recoveryRev: 1 });
+    expect(await call("kwsync_state", [h.owner, h.device])).toMatchObject({ recoveryMine: true, recoveryRev: 1 });
+    expect(await call("kwsync_set_recovery", [j.user, j.device, 1, 1, recovery(), check])).toEqual({ ok: true, recoveryRev: 2 });
+    // The first adult's request, made from the screen before that change, is refused too.
+    expect(await call("kwsync_set_recovery", [h.owner, h.device, 1, 1, recovery(), check])).toEqual({ ok: false, reason: "recovery_changed", recoveryRev: 2 });
     expect(await call("kwsync_state", [h.owner, h.device])).toMatchObject({ hasRecovery: true, recoveryMine: false });
     expect(await call("kwsync_state", [j.user, j.device])).toMatchObject({ hasRecovery: true, recoveryMine: true });
     const [made] = await rows<{ by: string }>("select recovery_made_by as by from sync_households where id = $1", [h.household]);
     expect(made.by).toBe(j.user);
     // Someone left: no new code until the key has changed.
     await call("kwsync_leave", [j.user, j.device, false]);
-    expect(await call("kwsync_set_recovery", [h.owner, h.device, 1, recovery(), check])).toEqual({ ok: false, reason: "rotate" });
+    expect(await call("kwsync_set_recovery", [h.owner, h.device, 1, 2, recovery(), check])).toEqual({ ok: false, reason: "rotate" });
     // A key change deletes the code.
     expect(await call("kwsync_rotate", [h.owner, h.device, [], 2, ...await version(h), ...record(), one(h.device), null, link(), []])).toMatchObject({ ok: true });
     expect(await call("kwsync_state", [h.owner, h.device])).toMatchObject({ hasRecovery: false, epoch: 2, recoveryMadeOn: null, recoveryMine: false });
     const [gone] = await rows<{ at: string | null; by: string | null }>("select recovery_made_at as at, recovery_made_by as by from sync_households where id = $1", [h.household]);
     expect(gone).toEqual({ at: null, by: null });
-    expect(await call("kwsync_set_recovery", [h.owner, h.device, 2, recovery(), check])).toEqual({ ok: true });
+    // The key change that ended the code raised the revision.
+    expect(await call("kwsync_state", [h.owner, h.device])).toMatchObject({ recoveryRev: 3 });
+    expect(await call("kwsync_set_recovery", [h.owner, h.device, 2, 3, recovery(), check])).toEqual({ ok: true, recoveryRev: 4 });
   });
 
   it("notes who made the first recovery code at the start", async () => {
