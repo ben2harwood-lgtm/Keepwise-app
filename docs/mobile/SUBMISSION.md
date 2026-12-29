@@ -83,8 +83,8 @@ Each item below names who does it. Nothing here is claimed as done until its evi
      non-standard. Apple's guidance treats that as exempt, so the value is false.
    Ben, as declarant, still answers Apple's export questionnaire himself in App Store Connect, confirms the
    assessment, and records any document (including Apple's France declaration if France is a storefront) before
-   upload. Re-check before each submission if a crypto source is added (including the share extension if the
-   checker ships). **Who:** engineering (evidence done), then Ben. Not done.
+   upload. Re-check before each submission if a crypto source is added (the share extension is not in
+   the January archive: the checker is off). **Who:** engineering (evidence done), then Ben. Not done.
 9. **Household sharing disclosures and children's data.** Sharing is held in code (`lib/sync/held.ts`) until the
    sharing work lands and Ben approves it. Sharing is off at launch (Ben, 29 Dec), so this is not a launch blocker; it must pass before
    sharing opens. The screens shown before
@@ -100,23 +100,24 @@ Each item below names who does it. Nothing here is claimed as done until its evi
 11. **Name, developer name, terms.** Ben confirms "KeepWise" is free to use in both stores (an unrelated
     "Keepwise" reminder app is on Google Play), the developer name, and the License Agreement choice; /terms holds
     the subscription terms before purchase testing. **Who:** Ben, with the legal view for the terms.
-12. **Questionnaires.** Age ratings (both stores), Play target audience (18 and over), the user-generated-content
+12. **Questionnaires.** Age ratings (both stores), Play target audience (Ben decides from the assessment in STORE-PACK-V1.md section 2, not set in advance), the user-generated-content
     assessment (private household sharing: written down, including how a person reports, removes or leaves a
     household; and, before sharing is ever switched on, Google's user-generated-content rules: an in-app way to report
     objectionable content and users, to block a person so they can't invite or reach you again, terms that forbid such
     content, and who answers reports and how fast. Sharing stays off until these pass and section 6 tests them;
     roll-92 Q03 J01-5), ads (none), Google's health and financial-features declarations. **Who:** Ben, or staff he
     authorises; Ben attests.
-13. **SDKs and manifests.** Archive privacy report, app and widget extension manifests (and the share extension's if
-    the checker ships), Capacitor's manifest and signature, required-reason APIs, and a record of every network
+13. **SDKs and manifests.** Archive privacy report, the app manifest, the widget extension manifest
+    (`Widgets/PrivacyInfo.xcprivacy`, UserDefaults reason 1C8F.1; no share extension, the checker is off), Capacitor's manifest and signature, required-reason APIs, and a record of every network
     connection (STORE-PACK-V1.md section 4). **Who:** engineering on the Mac; Ben attests the labels after.
     - **Signed archive check.** After Ben signs, check the signed app and every extension in it:
       `codesign -d --entitlements - App.app` and the same for `App.app/PlugIns/*.appex`. Pass: `get-task-allow` is
       false or absent; the only app group is `group.uk.keepwise.app`; `aps-environment` is absent (the app has no
       push, only local reminders; it appears only if push is ever added). Record the output with the build number.
       **Who:** engineering on the Mac, on Ben's signed build.
-14. **Checker decision.** Off (no extension in the archive) or on (holds closed, disclosed and tested); never
-    embedded and hidden (STORE-PACK-V1.md section 1). **Who:** Ben.
+14. **Checker off.** January has one state: off. The signed iOS archive has no `CheckThis.appex`, the Android
+    package no share alias, and the installed apps no checker screen or "opens soon" note (STORE-PACK-V1.md
+    section 1). **Who:** engineering confirms on the signed builds.
 15. Play: App content declarations in the Console; internal testing; follow what the console asks for testing
     (the 12-tester rule applies to new personal accounts). Apple: App Privacy and age answers. **Who:** Ben.
 
@@ -130,7 +131,7 @@ one whose subscription has ended. So up to four synthetic adult accounts sign in
 | --- | --- | --- | --- |
 | never had | No membership, ever | Apple (can try a purchase in Apple's test shop) | `REVIEWER_NONE_EMAIL`, `REVIEWER_NONE_CODE` |
 | expired | An Apple membership that has ended | Apple (can try a purchase in Apple's test shop) | `REVIEWER_EXPIRED_EMAIL`, `REVIEWER_EXPIRED_CODE` |
-| active | A membership that is running | Google Play, and Apple if it asks for one | `REVIEWER_ACTIVE_EMAIL`, `REVIEWER_ACTIVE_CODE` |
+| active | A membership that is running | Both stores (supplied to Apple up front) | `REVIEWER_ACTIVE_EMAIL`, `REVIEWER_ACTIVE_CODE` |
 | deletion | Never had a membership; the account reviewers delete | Both stores, for the deletion test | `REVIEWER_DELETION_EMAIL`, `REVIEWER_DELETION_CODE` |
 
 
@@ -188,11 +189,14 @@ still needs Ben's approval with the other reviewer notes above.
    reminder really is scheduled on that device. No public screenshot shows a price (Apple 2.3.7; roll-112 Q05 J01-1).
    Separately, on iPhone, save one unedited purchase-screen **review** screenshot per subscription for App Store
    Connect (it goes with the subscription, never in the listing). Never edit screen text or simulate a state.
-   Image 2, Who to contact: crop from the 999 band to the line under the heading ("KeepWise doesn't handle
-   emergencies..."), ending above the first card, so no card title shows (Apple 2.3.8; roll-112 Q05 J01-12).
-4. Inspect every crop for personal data, a code word, checker wording (unless the checker ships), Android prices or
+   Image 2, Who to contact: crop from the 999 band to the sentence "KeepWise can't take reports or send help." and
+   end straight after it: no later paragraph (serious injury, overdose, self-harm, missing child) and no card shows
+   (Apple 2.3.8; roll-117 Q05 J01-6). The final general-audience check covers the app icons, any in-app purchase
+   icons, the Play feature graphic and every final screenshot.
+4. Count the filled-in Apple note: 4,000 bytes or fewer in UTF-8 (STORE-PACK-V1.md section 3).
+5. Inspect every crop for personal data, a code word, checker wording (the checker is off), Android prices or
    buying links, and anything unsuitable for a general audience. Reject any that contain them.
-5. `mobile/store/shots.cjs` still frames the old three-image set and checks the old `review.json` fields. Engineering
+6. `mobile/store/shots.cjs` still frames the old three-image set and checks the old `review.json` fields. Engineering
    updates it to the six-image set and approved captions first. Until then, frame nothing for the stores. After
    framing, check every final image at full size for legibility, complete captions and uncropped instructions. The
    script checks layout and the tester's record; a person checks the pixels and the device state.
@@ -201,7 +205,7 @@ still needs Ben's approval with the other reviewer notes above.
 
 Apple guideline 4.2 (minimum functionality): the full release has native screens, the lock, widgets, offline pages,
 reminders and the in-app subscription, which lowers the risk of a "web view of a website" rejection, but only if each
-works on the reviewed build (blocker 4). The checker is a separate decision (blocker 14), not a fix for 4.2.
+works on the reviewed build (blocker 4). The checker is off in January (blocker 14) and is not a fix for 4.2.
 
 ## Order of work
 

@@ -32,7 +32,7 @@ function element(tagName, ...children) {
 
 // Q03 J01-7: prices are hidden only inside something commercial. The older journeys below model a page's price
 // line, so by default the paragraph sits in a [data-kw-commercial] section; pass commercial = false for anything else.
-function webView(pathname, commitment, paragraph = element("P", "£99 a year"), commercial = true) {
+function webView(pathname, commitment, paragraph = element("P", "£99 a year"), commercial = true, agent = "KeepWiseApp/1.0 (ios)") {
   const location = { pathname };
   const listeners = {};
   let changes;
@@ -57,6 +57,7 @@ function webView(pathname, commitment, paragraph = element("P", "£99 a year"), 
       replaceState(_, _title, path) { location.pathname = path; },
     },
     addEventListener(name, fn) { listeners[name] = fn; },
+    navigator: { userAgent: agent },
   };
   vm.runInNewContext(read("../www/store-guard.js"), {
     window, location, document,
@@ -260,5 +261,12 @@ test("Q03 J01-7: the commercial selector covers the site's markers", async () =>
   const { COMMERCIAL } = (await import("../www/store-guard.js")).default;
   for (const part of ["[data-kw-commercial]", "[data-kw-buy]", "[data-buy]", "[data-offer]", ".price-card", "[data-member-box]", "[data-key-info]"]) {
     assert.ok(COMMERCIAL.split(",").includes(part), part);
+  }
+});
+
+test("roll-122 store Q03 J01-2: Android shows no membership amount, even a member's own on Account or the receipt", () => {
+  for (const path of ["/account", "/account/receipt"]) {
+    assert.equal(webView(path, true, element("P", "£99 a year"), true, "KeepWiseApp/1.0 (android)").hidden(), true, path);
+    assert.equal(webView(path, true).hidden(), false, path);
   }
 });

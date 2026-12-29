@@ -45,6 +45,8 @@ test("the mobile preview host is read from an ignored local file, never committe
   assert.match(configure, /const ALLOWED = new Set\(preview \? \[PRODUCTION, preview\] : \[PRODUCTION\]\);/);
   const gradle = readFileSync(join(repo, "mobile/android/app/build.gradle"), "utf8");
   assert.match(gradle, /buildConfigField "String", "PREVIEW_HOST"/);
+  // Roll-122 store Q03 J01-4: the release build type sets it empty itself.
+  assert.match(gradle, /release \{\s*\/\/[^\n]*\n\s*buildConfigField "String", "PREVIEW_HOST", "\\"\\""/);
   assert.match(readFileSync(join(repo, "mobile/android/app/src/main/java/uk/keepwise/app/StoreRules.java"), "utf8"),
     /static final String\[\] KEEPWISE_HOSTS = hosts\(BuildConfig\.PREVIEW_HOST\);/);
   assert.match(readFileSync(join(repo, "mobile/ios/App/App/KeepWiseBridge.swift"), "utf8"),

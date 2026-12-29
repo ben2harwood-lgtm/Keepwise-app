@@ -87,7 +87,10 @@
   // Remove only our own marker, never a site's buy marker or inline styles.
   function checkPrice(element) {
     if (!element || element.nodeType !== 1) return;
-    var commitment = /^\/account(?:\/receipt)?\/?$/.test(location.pathname) &&
+    // Roll-122 store Q03 J01-2: the iPhone app may show what a member already pays on Account and the receipt; the
+    // Android app shows no membership amount anywhere.
+    var agent = (window.navigator && window.navigator.userAgent) || "";
+    var commitment = agent.indexOf("(android)") === -1 && /^\/account(?:\/receipt)?\/?$/.test(location.pathname) &&
       element.hasAttribute("data-kw-commitment");
     // The same plan box can instead hold a member link or payment status.
     var upsell = element.hasAttribute("data-member-box") && /^\/plan\/?$/.test(location.pathname) &&
