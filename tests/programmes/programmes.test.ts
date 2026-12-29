@@ -210,7 +210,9 @@ describe("programme steps", () => {
       expect(new Set(ids).size).toBe(ids.length);
       for (const step of steps) {
         expect(PROGRAMMES[id].stepIds).toContain(step.id);
-        const words = [step.title, step.why, ...step.steps].join(" ").replace("“safe account”", "");
+        const words = [step.title, step.why, ...step.steps].join(" ").replace("“safe account”", "")
+          // The reader's own safety, never a promise of ours (Astra roll-109, shared words).
+          .replace("Otherwise, if safe, on the day", "");
         expect(words, `${id}/${step.id}`).not.toMatch(/\b(safe|safely|protected|guarantee[ds]?|coach|better than)\b/i);
         expect(words).not.toMatch(/undefined|null|\[object/);
         expect(step.minutes).toBeGreaterThan(0);
