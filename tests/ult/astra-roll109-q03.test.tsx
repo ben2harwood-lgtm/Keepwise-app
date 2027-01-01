@@ -224,7 +224,7 @@ describe("Round 5 dashboard, Astra roll-124 (browser check)", () => {
     try { expect(canKeep()).toBe(true); } finally { if (had) Object.defineProperty(globalThis, "navigator", had); }
     const source = read("features/browser-check/ui/index.tsx");
     expect(source).toContain("const keep = canKeep() && (await tryStoreLock(() => beginRun(token)))?.value === true;");
-    expect(source).toMatch(/if \(!canKeep\(\)\) \{\n\s+forVisit\(\);/);
+    expect(source).toMatch(/if \(!canKeep\(\) \|\| visitMarks !== null\) \{\n\s+forVisit\(\);/);
     expect(source).toMatch(/const forVisit = \(\) => setVisitMarks/);
   });
   it("J01-4: old running notes are removed on the next visit, and the storage note says so", async () => {
@@ -238,7 +238,7 @@ describe("Round 5 dashboard, Astra roll-124 (browser check)", () => {
     pruneRuns();
     expect(Object.keys(JSON.parse(storage.getItem(RUNNING_KEY)!))).toEqual(["now"]);
     expect(read("features/browser-check/ui/index.tsx")).toContain("if (canKeep()) void tryStoreLock(pruneRuns)");
-    expect(STORAGE_NOTE_MORE).toContain("if the page was closed, on your next visit once it is at least five minutes old");
+    expect(STORAGE_NOTE_MORE).toContain("it can stay until a later visit, once it is at least five minutes old");
   });
 });
 
@@ -258,12 +258,32 @@ describe("Second list, Astra roll-127 Q02 (browser check)", () => {
     const source = read("features/browser-check/ui/index.tsx");
     // Only tryStoreLock itself calls the plain lock: every save, clear, clean-up and tick goes through the catch.
     expect(source.match(/withStoreLock\(/g)).toHaveLength(1);
-    expect(source).toMatch(/if \(!locked\) \{[\s\S]{0,160}moveTo\(\{ step: "result", decision, run: saved \}\);/);
+    expect(source).toMatch(/if \(!locked\) \{[\s\S]{0,500}moveTo\(\{ step: "result", decision, run: saved \}\);/);
     expect(source).toContain("locked ? setMarks(locked.value) : forVisit()");
   });
   it("J01-2: the clear button shows when only running notes are left", () => {
     const source = read("features/browser-check/ui/index.tsx");
     expect(source).toContain("(history.length > 0 || Object.keys(marks).length > 0 || clearFailed || notesLeft) &&");
     expect(source).toContain("setNotesLeft(readStore(RUNNING_KEY) !== null);");
+  });
+});
+
+describe("Seventh list, Astra roll-134 (browser check)", () => {
+  it("J01-1: once ticks fall back to this visit only, later ticks stay in that mode for the rest of the visit", () => {
+    const source = read("features/browser-check/ui/index.tsx");
+    const toggle = source.slice(source.indexOf("function toggleMark"), source.indexOf("const comparison"));
+    // The visit's own ticks are shown in place of saved ones, so a later tick must not go to the store and vanish behind them.
+    expect(source).toContain("const shownMarks = visitMarks ?? marks;");
+    expect(toggle).toMatch(/if \(!canKeep\(\) \|\| visitMarks !== null\) \{\n\s+forVisit\(\);\n\s+return;/);
+    expect(toggle.indexOf("visitMarks !== null")).toBeLessThan(toggle.indexOf("saveMark("));
+  });
+  it("J01-2: a second tab hears the running note, and a refused saving lock still tries to end the note; the words promise only a try", async () => {
+    const { STORAGE_NOTE_MORE } = await import("../../features/browser-check/ui");
+    const source = read("features/browser-check/ui/index.tsx");
+    expect(source).toContain("event.key !== ROUTER_KEY && event.key !== RUNNING_KEY) return;");
+    const refused = source.slice(source.indexOf("if (!locked) {"), source.indexOf("const next = locked.value;"));
+    expect(refused).toContain("void tryStoreLock(() => endRun(token))");
+    expect(STORAGE_NOTE_MORE).toContain("We try to remove the note when the check ends.");
+    expect(STORAGE_NOTE_MORE).not.toContain("The note goes when");
   });
 });

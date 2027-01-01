@@ -169857,7 +169857,7 @@
     },
     {
       "id": "CLM-424-411",
-      "wording": "While a check runs, this browser also notes when it started. The note goes when the check ends, or, if the page was closed, on your next visit once it is at least five minutes old. If this browser can’t keep its tabs in step, results and ticks show for this visit only.",
+      "wording": "While a check runs, this browser also notes when it started. We try to remove the note when the check ends. If the page was closed, or the note couldn’t be removed, it can stay until a later visit, once it is at least five minutes old. If this browser can’t keep its tabs in step, results and ticks show for this visit only.",
       "sources": [
         "features/browser-check/ui/index.tsx"
       ],
@@ -169865,7 +169865,7 @@
         "/library/x/browser-check"
       ],
       "kind": "boundary",
-      "evidence": "New 29 Dec 2026, round 5, Astra roll-124 J01-1 and J01-4: running notes older than five minutes are removed inside the store lock on each visit (pruneRuns); without Web Locks, nothing is saved (canKeep). Tests: tests/ult/astra-roll109-q03.test.tsx. Checked 29 Dec 2026 against the banned-words list. Reworded 29 Dec 2026 after Astra roll-127 Q02 J01-2, ROUND-5.md second list, word for word: the note goes on the next visit only once it is five minutes old. The clear button now shows when only running notes are left.",
+      "evidence": "New 29 Dec 2026, round 5, Astra roll-124 J01-1 and J01-4: running notes older than five minutes are removed inside the store lock on each visit (pruneRuns); without Web Locks, nothing is saved (canKeep). Tests: tests/ult/astra-roll109-q03.test.tsx. Checked 29 Dec 2026 against the banned-words list. Reworded 29 Dec 2026 after Astra roll-127 Q02 J01-2, ROUND-5.md second list, word for word: the note goes on the next visit only once it is five minutes old. The clear button now shows when only running notes are left. Reworded 1 Jan 2027 after Astra roll-134 J01-2 (ROUND-5.md seventh list): removal is tried, not promised; a note that couldn't be removed can stay until a later visit once five minutes old. The saving path still tries to remove it when its lock is refused.",
       "scope": "Member tool browser-check. Adult-held. After the storage note, CLM-422-560.",
       "owner": "KW-tools/browser-check",
       "status": "pending-ben",
