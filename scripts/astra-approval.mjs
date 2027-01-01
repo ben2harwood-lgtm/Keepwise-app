@@ -456,6 +456,8 @@ const FILLS = 6;
  * `least` words must be the same on both sides, so that a gap alone never makes two texts alike.
  */
 function fits(short, long, at, { whole, least }) {
+  // The first two words already differ and neither is a gap, as nearly always, so nothing below could match.
+  if (short[0] !== long[at] && short[0] !== GAP && long[at] !== GAP) return short.length === 0 && least <= 0 && (!whole || at === long.length);
   const seen = new Set();
   const next = [[0, at, 0]];
   while (next.length) {
@@ -631,17 +633,17 @@ function edged(words) {
 }
 /** A list's different words and how many gaps it has, worked out once for each list. */
 const lists = new WeakMap();
-const counted = (all) => { if (!lists.has(all)) lists.set(all, { words: new Set(all), gaps: all.filter((one) => one === GAP).length }); return lists.get(all); };
+const counted = (all) => { if (!lists.has(all)) lists.set(all, { words: new Set(all), gaps: all.filter((one) => one === GAP).length, real: all.filter((one) => one !== GAP).length }); return lists.get(all); };
 /** Whether a claim's words hold the whole of a text: as one of its texts or sentences, or anywhere for three words or more. */
 function holds(texts, all, failed) {
-  const real = failed.filter((one) => one !== GAP).length;
+  const { real } = counted(failed);
   if (!real) return false;
   if (texts.some((one) => fits(failed, one, 0, { whole: true, least: Math.min(2, real) }))) return true;
   if (real < 3) return false;
   // Rules most claims out quickly: a word that the claim lacks can only stand where the claim has a gap.
   const { words, gaps: blanks } = counted(all);
-  const missing = failed.filter((one) => one !== GAP && !words.has(one)).length;
-  if (real - missing < 3 || missing > FILLS * blanks) return false;
+  let missing = 0;
+  for (const one of failed) if (one !== GAP && !words.has(one) && ((missing += 1) > FILLS * blanks || real - missing < 3)) return false;
   return all.some((one, at) => (one === failed[0] || one === GAP || failed[0] === GAP) && fits(failed, all, at, { least: 3 }));
 }
 const RUN = 6;
@@ -794,13 +796,16 @@ function saved(root, files, now) {
   }
   // Nor is anyone who answered for Sonnet: the two readers are a second look, not the same one.
   for (const { answeredBy } of all) if (answeredBy) writers.add(answeredBy);
-  files.set(DIR, { problems, marks, clear, items, faults, writers });
+  // Which failed texts hold each run of words, so that a claim is set beside those alone and not beside every run of every text.
+  const byRun = new Map();
+  for (const fault of faults) for (const run of fault.runs) { if (!byRun.has(run)) byRun.set(run, new Set()); byRun.get(run).add(fault); }
+  files.set(DIR, { problems, marks, clear, items, faults, byRun, writers });
   return files.get(DIR);
 }
 
 /** Problems with an approved claim, whoever approved it. */
 export function astraProblems(claim, { root, today, now = Date.now(), files = new Map(), before = approvedBefore() }) {
-  const { problems: broken, marks, clear, items, faults, writers } = saved(root, files, now);
+  const { problems: broken, marks, clear, items, faults, byRun, writers } = saved(root, files, now);
   const problems = [...broken];
   const app = foreign(claim);
   if (app) problems.push(`it holds a link this check doesn't take ("${app}"). Only phone numbers, texts, emails and https pages can be linked, and no messaging app`);
@@ -858,6 +863,7 @@ export function astraProblems(claim, { root, today, now = Date.now(), files = ne
   const whole = [...says(claim), ...parts].flatMap(tokens);
   const all = [0, 1].map((n) => says(claim).flatMap((one) => tokens(one)[n] ?? tokens(one)[0]));
   const mine = new Set([...whole, ...all].flatMap(runs));
+  const sharing = new Set([...mine].flatMap((run) => [...(byRun.get(run) ?? [])]));
   // With nothing taken out. A failed text that has no words, such as <tel:1111>, is looked for anywhere (roll-64 J01-3).
   const own = new Set(says(claim).map(clean));
   const written = [...own].join(" ");
@@ -866,13 +872,14 @@ export function astraProblems(claim, { root, today, now = Date.now(), files = ne
   const homes = [...new Set([...says(claim), ...resolved(says(claim))])];
   const runTo = edged(homes.flatMap((one) => joined(linked(one))));
   const places = new Set(homes.flatMap((one) => [...goesTo(one), ...rings(one)]));
-  for (const { item, text, raw, wordless, squeezed: tight, to, links, forms, runs: theirs } of faults) {
+  for (const fault of faults) {
+    const { item, text, raw, wordless, squeezed: tight, to, links, forms } = fault;
     // Its own failure in a safety job is cleared by its own later pass for safety.
     // What Astra failed, only Astra's pass clears, and for the same role where it has one.
     const theirPass = passedBy[Object.hasOwn(passedBy, item.role) ? item.role : both ? "safety" : null];
     if ((item.checker !== "Astra" || theirPass === "Astra") && (passedAt > item.at || (item.id === claim.id && passedFor[item.role] > item.at))) continue;
     if (own.has(raw) || ((wordless || to) && raw && written.includes(raw)) || (to && standsIn(to, runTo)) || (tight && standsIn(tight, run)) || forms.some((words) => all.some((one) => holds(whole, one, words)))) problems.push(`it holds words that ${item.checker === SONNET ? "Astra or Sonnet" : "Astra"} failed in ${item.name}, and no later answer passes it: "${text}"`);
-    else if ((theirs.some((run) => mine.has(run)) || links.some((one) => places.has(one))) && !clear.has(`${claim.id} ${blockCode(claim)} ${item.name}`)) problems.push(`it shares ${links.some((one) => places.has(one)) ? "a link" : "six words"} with a text that Astra failed in ${item.name}. It needs a later pass, or a named reviewer in ${DIR}/shared/: "${text}"`);
+    else if ((sharing.has(fault) || links.some((one) => places.has(one))) && !clear.has(`${claim.id} ${blockCode(claim)} ${item.name}`)) problems.push(`it shares ${links.some((one) => places.has(one)) ? "a link" : "six words"} with a text that Astra failed in ${item.name}. It needs a later pass, or a named reviewer in ${DIR}/shared/: "${text}"`);
   }
   return [...new Set(problems)];
 }
