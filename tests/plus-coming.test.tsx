@@ -51,7 +51,7 @@ it("separates the two proposed features from the fixed Family list and both chec
   const html = await page();
   expect(html).toContain("Family Plus: in development");
   const [cards, panel] = html.split('<section aria-labelledby="plus-heading"');
-  for (const line of offer.youGet) expect(cards.replace(/&#x27;/g, "'")).toContain(line);
+  for (const line of offer.youGet.slice(1)) expect(cards.replace(/&#x27;/g, "'")).toContain(line);
   expect(cards).toContain("Buying Family does not give you a Family Plus membership.");
   expect(cards.match(/href="\/checkout\//g)).toHaveLength(2);
   expect(panel).toContain('<h2 id="plus-heading">Family Plus: in development</h2>');

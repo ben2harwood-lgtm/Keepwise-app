@@ -153,3 +153,12 @@
     backdrop-filter: none;
   }
 }
+
+/* /pricing: on a wide screen the year card sits under the free card, beside the long membership card. On a phone it comes last. */
+@media (min-width: 921px) {
+  .offer { grid-template-rows: auto 1fr; }
+  .offer > :global([data-offer]) { grid-column: 2; grid-row: 1 / span 2; }
+}
+.more dt { font-weight: 700; }
+.more dd { margin: 0 0 var(--kw-space-4); }
+.more dd:last-child { margin-bottom: 0; }
