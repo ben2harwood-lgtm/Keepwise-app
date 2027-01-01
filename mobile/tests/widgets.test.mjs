@@ -414,6 +414,8 @@ test("H11 J01-1, H10 J01-2: in Recents the emergency screen is only \"KeepWise\"
   assert.match(screen, /protected void onRestart\(\) \{\s*super\.onRestart\(\);\s*setIntent\(intent\(this\)\);\s*if \(page != null\) \{[\s\S]*?waitingForTop = true;\s*page\.setVisibility\(View\.INVISIBLE\);\s*page\.loadUrl\(PAGE\);\s*\}/);
   assert.match(screen, /public void onPageCommitVisible\(WebView v, String url\) \{\s*(\/\/[^\n]*\n\s*)?if \(waitingForTop && PAGE\.equals\(url\)\) topDrawn\(\);/);
   assert.match(screen, /private void topDrawn\(\) \{\s*waitingForTop = false;\s*if \(page == null\) return;\s*page\.setVisibility\(View\.VISIBLE\);\s*String link = waitingLink;\s*waitingLink = null;\s*if \(link != null && !PAGE\.equals\(link\)\) page\.loadUrl\(link\);/);
+  // Roll-132: an abandoned waiting link never reopens a section later.
+  assert.match(screen, /protected void onStop\(\) \{\s*waitingLink = null;\s*super\.onStop\(\);/);
   // Roll-127 Q01 J01-1: a second link while the neutral top loads waits for it, then opens.
   const again = screen.split("protected void onNewIntent(Intent intent) {")[1].split("\n    }")[0];
   assert.match(again, /if \(waitingForTop\) waitingLink = pageFor\(intent\);\s*else page\.loadUrl\(pageFor\(intent\)\);/);
