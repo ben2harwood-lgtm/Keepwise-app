@@ -76,14 +76,16 @@ export async function suppressionsReachable(env: Env = process.env, fetcher: typ
 
 /**
  * Removes entries whose accounts have gone, and forgets each one Resend says it no longer has. The number left, which the clean-up
- * tries again. Support may have put an account on hold since the entry was noted, so that is asked straight before: a held one stays
- * on the list and isn't counted. If it can't be asked, nothing is removed.
+ * tries again. Support may have put an account on hold since its entry was noted, so that is asked for each one, straight before it goes:
+ * a held one stays on the list and isn't counted. One we can't ask about stays too, and is.
  */
 export async function forgetSuppressions(db: SupabaseClient, entries: string[], env: Env = process.env, fetcher: typeof fetch = fetch): Promise<number> {
-  const free = await db.rpc("kwe_unheld_entries", { entries });
-  if (free.error || !Array.isArray(free.data)) return entries.length;
-  const mine = entries.filter((entry) => (free.data as unknown[]).includes(entry)), gone: string[] = [];
-  for (const entry of mine) if (await removeSuppression(entry, env, fetcher)) gone.push(entry);
-  if (gone.length && (await db.rpc("kwe_suppressions_removed", { entries: gone })).error) return mine.length;
-  return mine.length - gone.length;
+  const gone: string[] = []; let left = 0;
+  for (const entry of entries) {
+    const held = await db.rpc("kwe_entry_held", { entry });
+    if (!held.error && held.data === true) continue;
+    if (!held.error && held.data === false && await removeSuppression(entry, env, fetcher)) gone.push(entry); else left += 1;
+  }
+  if (gone.length && (await db.rpc("kwe_suppressions_removed", { entries: gone })).error) return left + gone.length;
+  return left;
 }

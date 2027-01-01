@@ -15,7 +15,7 @@ const row = (i: number) => ({ user_id: `u${String(i).padStart(4, "0")}`, auth_su
 type Member = ReturnType<typeof row>;
 /** A fake database. `members` is the lapsed list, and kws_retention_work answers from it as the real one does (tests-db/retention-cover.test.ts). */
 function fakeDb(members: Member[], opts: { pending?: string[]; refuse?: Record<string, string>; listError?: boolean; unpaid?: Record<string, unknown[]>;
-  signIns?: { auth_subject: string; due: string }[]; signInRefuse?: string[]; checkouts?: Record<string, number>; removes?: boolean; stuck?: number; suppressed?: string[]; unheld?: unknown; email?: string; untold?: number; holdsDue?: number } = {}) {
+  signIns?: { auth_subject: string; due: string }[]; signInRefuse?: string[]; checkouts?: Record<string, number>; removes?: boolean; stuck?: number; suppressed?: string[]; entryHeld?: (entry: string) => unknown; email?: string; untold?: number; holdsDue?: number } = {}) {
   const signIns = [...(opts.signIns ?? [])];
   let list = [...members], jobs = [...(opts.pending ?? [])];
   const place = { job: "", account: "", urgent: false };
@@ -52,7 +52,7 @@ function fakeDb(members: Member[], opts: { pending?: string[]; refuse?: Record<s
       place.account = args.account_id ? `${args.account_due}${args.account_id}` : ""; place.urgent = args.account_urgent === true;
       return { data: null, error: null };
     }
-    if (fn === "kwe_unheld_entries") return opts.unheld ? { data: opts.unheld, error: null } : { data: args.entries, error: null };
+    if (fn === "kwe_entry_held") return { data: opts.entryHeld ? opts.entryHeld(String(args.entry)) : false, error: null };
     if (fn === "kwe_held") return { data: false, error: null };
     if (fn === "kwe_suppressions_removed") return { data: null, error: null };
     if (fn === "kwa8b_retire_intent") { checkouts[String(args.intent).split("-")[0]] -= 1; return { data: null, error: null }; }
@@ -268,12 +268,28 @@ describe("eraseLapsedMembers", () => {
       expect(asked.slice(0, 3)).toEqual([entry, "gone-already", "still-there"].map(e => `DELETE https://api.resend.com/suppressions/${e}`));
       expect(calls.find(c => c.fn === "kwe_suppressions_removed")?.args).toEqual({ entries: [entry, "gone-already"] });
     });
-    it("asks again about a hold straight before, leaves a held one alone, and removes nothing when it can't ask (roll-122 J01-2)", async () => {
+    it("asks about a hold for each one straight before it goes, leaves a held one alone, and one it can't ask about (roll-130 J01-1)", async () => {
       const asked = resend([200, { object: "suppression", id: entry, deleted: true }], [200, {}]);
-      expect(await eraseLapsedMembers(fakeDb([], { suppressed: [entry, "just-held"], unheld: [entry] }).db, now, small)).toMatchObject({ suppressed: 0 });
-      expect(asked.filter(a => a.startsWith("DELETE"))).toHaveLength(1); expect(asked.join()).not.toContain("just-held");
-      const { db } = fakeDb([], { suppressed: [entry], unheld: "no answer" }), again = resend([200, {}]);
+      expect(await eraseLapsedMembers(fakeDb([], { suppressed: [entry, "just-held"], entryHeld: (e) => { asked.push(`HELD? ${e}`); return e === "just-held"; } }).db, now, small)).toMatchObject({ suppressed: 0 });
+      expect(asked.slice(0, 3)).toEqual([`HELD? ${entry}`, `DELETE https://api.resend.com/suppressions/${entry}`, "HELD? just-held"]); expect(asked.filter(a => a.startsWith("DELETE"))).toHaveLength(1);
+      const { db } = fakeDb([], { suppressed: [entry], entryHeld: () => null }), again = resend([200, {}]);
       expect(await eraseLapsedMembers(db, now, small)).toMatchObject({ suppressed: 1 }); expect(again.filter(a => a.startsWith("DELETE"))).toEqual([]);
+    });
+    it("makes 50 requests and no more in the fullest run: emails sent on the second try, entries left at Resend, and an account that doesn't fit", async () => {
+      mocks.words = true; onTestFinished(() => { mocks.words = false; });
+      for (const accounts of [[], [row(1)], [row(1), row(2)]]) {
+        const went = (id: string): [number, object] => [200, { object: "suppression", id, deleted: true }];
+        const asked = resend(went("entry-left-1"), went("entry-left-2"), went("entry-left-3"), [200, {}]);
+        const { db, calls, cleared } = fakeDb(accounts, { pending: ["p1", "p2", "p3", "p4", "p5"], email, suppressed: ["entry-left-1", "entry-left-2", "entry-left-3"], checkouts: { u0001: 9, u0002: 9 } });
+        let sends = 0; const send = vi.fn(async () => { sends += 1; if (sends % 2) throw new Error("busy"); return { id: "em" }; }), proofs = vi.fn(async () => []);
+        const work = (await db.rpc("kws_retention_work", { late_before: now.toISOString(), most: 5 })).data as { jobs: object[] };
+        const listed = db.rpc; (db as { rpc: unknown }).rpc = async (fn: string, args: Record<string, unknown>) => { const got = await listed(fn as never, args as never) as { data: unknown };
+          return fn === "kws_retention_work" ? { ...got, data: { ...(got.data as object), jobs: (got.data as { jobs: object[] }).jobs.map(j => ({ ...j, confirm: true, email })) } } : got; };
+        expect(work.jobs).toHaveLength(5); const before = calls.length; let provider = 0;
+        await eraseLapsedMembers(db, now, { ...small, proofs, sender: { name: "outbox", send }, removeProvider: async () => { provider += 1; } });
+        // And three this list does not make: two more pages of sign-ins, and the note that the timer ran.
+        expect(calls.length - before + cleared.length + asked.length + sends + provider + 3 + proofs.mock.calls.length).toBe(50);
+      }
     });
     it("holds the account and answers with a fault when both keys are lost, and only on a site that sends through Resend", async () => {
       vi.stubEnv("RESEND_SUPPRESSIONS_KEY", ""); vi.stubEnv("RESEND_API_KEY", ""); const fetcher = vi.fn(); vi.stubGlobal("fetch", fetcher);

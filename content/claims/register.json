@@ -154859,12 +154859,12 @@
       "sources": ["lib/notices/templates.ts"],
       "surfaces": ["Renewal notice email", "Purchase confirmation"],
       "kind": "access",
-      "evidence": "cancelDeadlines. “Your legal cancellation period has been extended” shows when a person has found that the notice was wrong or missing (info_duty_met). “Your cancellation period has been extended” shows for a late notice nobody has checked: we treat it as extended to the latest day the law could give (DMCC Act 2024 ss265-266, SI 2026/1275 regs 5, 6, 19 and 20).",
+      "evidence": "cancelDeadlines. “Your legal cancellation period has been extended” shows when a person has found that the notice was wrong or missing (info_duty_met), and for a late notice, which is itself late information. The day is the latest the law could give (DMCC Act 2024 ss265-266, SI 2026/1275 regs 5, 6, 19 and 20).",
       "scope": "Shows only in emails to people who have paid. No real money is taken until this is approved (REQUIRED_EMAIL_CLAIMS in lib/notices/wording.ts). Renumber to the real pull request.",
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
       "withdrawWhen": "The renewal, refund, cancellation or email behaviour it describes changes.",
-      "lines": ["Your legal cooling-off period began on ${date}.", "Your legal cancellation period has been extended. It now ends at the end of ${date} (UK time).", "Your legal cancellation period has been extended. It ended at the end of ${date} (UK time).", "Your cancellation period has been extended. It now ends at the end of ${date} (UK time). You can cancel and get all your money back until then.", "Your cancellation period has been extended. It ended at the end of ${date} (UK time). You could cancel and get all your money back until then.", "You can cancel this renewal in that time without giving a reason.", "You could cancel this renewal in that time without giving a reason.", "If you cancelled in time, we refund the whole payment without deducting anything for the days you have used."]
+      "lines": ["Your legal cooling-off period began on ${date}.", "Your legal cancellation period has been extended. It now ends at the end of ${date} (UK time).", "Your legal cancellation period has been extended. It ended at the end of ${date} (UK time).", "You can cancel this renewal in that time without giving a reason.", "You could cancel this renewal in that time without giving a reason.", "If you cancelled in time, we refund the whole payment without deducting anything for the days you have used."]
     },
     {
       "id": "CLM-400-222",
