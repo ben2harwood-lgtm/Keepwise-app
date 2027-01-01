@@ -169224,6 +169224,42 @@
       "withdrawWhen": "A purchase approved after an account is deleted opens something, or can no longer happen."
     },
     {
+      "id": "CLM-400-397",
+      "wording": "We are processing your membership refund. You do not need to ask for it again.",
+      "lines": [],
+      "sources": [
+        "app/account/delete/page.tsx"
+      ],
+      "surfaces": [
+        "/account/delete"
+      ],
+      "kind": "access",
+      "evidence": "refundsAsked (lib/billing/membership-account.ts) finds a stored refund request for this membership that isn't finished, or finished in the last hour. tests/deletion-loop.test.tsx (roll-158 Q02 J01-3).",
+      "scope": "While a membership refund is on its way, instead of the lines that say deleting refunds nothing or offer a refund. Until approved, those lines are hidden and nothing takes their place.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "What ending a membership or deleting an account refunds changes."
+    },
+    {
+      "id": "CLM-400-398",
+      "wording": "Ending now stops access and cancels outstanding invoices. We automatically refund the whole of any payment for your current membership that is still in its cancellation period. That is normally 14 days from your first payment, a renewal or an upgrade, and sometimes longer. You do not need to ask. Once billing is settled, confirm deletion here.",
+      "lines": [
+        "If you end your membership here, we automatically refund recent membership payments, as explained below. Deleting your account does not refund any other membership payment. Request any other membership refund first."
+      ],
+      "sources": [
+        "app/account/delete/page.tsx"
+      ],
+      "surfaces": [
+        "/account/delete"
+      ],
+      "kind": "access",
+      "evidence": "endNow and endingRefunds (lib/billing/membership-account.ts) store a refund of every payment still inside its time to cancel before the request to end is finished (kwe_end_refunds), and the notices job pays them. The same rule as CLM-400-120 (terms section 6). tests/membership-actions.test.ts, tests-db/delete-now.test.ts (roll-158 Q02 J01-2).",
+      "scope": "Ending a membership on the deletion page when it can't be used as paid up, such as after a failed renewal. Replaces CLM-1004, whose sentence about earlier payments is no longer true. CLM-1004 shows until this is approved, so approve it with CLM-400-120 before memberships open.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "What ending a membership or deleting an account refunds changes."
+    },
+    {
       "id": "CLM-400-368",
       "wording": "We will wait for billing to finish. We normally email you once when the deletion is done.",
       "lines": [],

@@ -511,6 +511,19 @@ export async function applyStripeEvent(event: Record<string, unknown>, config: S
   }
 }
 
+/** A message of our own, named the same on every try, so a second one never records anything twice. */
+const ownMessage = (config: StripeConfig, type: string, on: string, object: string, created: unknown) => ({ object: "event", type, created, livemode: config.mode === "live",
+  id: `evt_kwsrecheck_${createHash("sha256").update(`${type}:${on}`).digest("hex").slice(0, 40)}`,
+  data: { object: { id: on, object, livemode: config.mode === "live" } } });
+
+/** Records a paid membership bill exactly as Stripe's message about it would have, for one that hasn't reached us. */
+export async function recordPaidInvoice(invoiceId: string, config: StripeConfig, db: SupabaseClient, fetcher: typeof fetch): Promise<void> {
+  // Dated by the payment itself, so the date never changes between tries and is never before it.
+  const paid = list((await fetchInvoice(invoiceId, config, fetcher)).payments).find((p) => p.status === "paid");
+  const { paid_at } = object(object(paid).status_transitions);
+  await applyStripeEvent(ownMessage(config, "invoice.paid", invoiceId, "invoice", paid_at), config, db, fetcher);
+}
+
 /** The most calls one paid checkout takes to record, with room for a payment that has been refunded since. */
 export const CHECKOUT_CALLS = 27;
 /**
@@ -528,20 +541,10 @@ export async function recheckCheckout(row: { id: string; session: string; made: 
     if (session.id !== sessionId || session.client_reference_id !== row.id) throw new Error("stripe_session");
     if (session.payment_status !== "paid") return session.status === "expired" ? "settled" : "waiting";
     paid = true;
-    // Names of our own, the same on every try, so a second one never records anything twice.
-    const message = (type: string, on: string, object: string, created: unknown) => ({ object: "event", type, created, livemode: config.mode === "live",
-      id: `evt_kwsrecheck_${createHash("sha256").update(`${type}:${on}`).digest("hex").slice(0, 40)}`,
-      data: { object: { id: on, object, livemode: config.mode === "live" } } });
     const recurring = session.mode === "subscription";
-    await applyStripeEvent(message("checkout.session.completed", sessionId, "checkout.session",
+    await applyStripeEvent(ownMessage(config, "checkout.session.completed", sessionId, "checkout.session",
       recurring ? Math.floor(now.getTime() / 1000) : session.created), config, db, fetcher);
-    if (recurring) {
-      const invoiceId = providerId(session.invoice, "in");
-      // Dated by the payment itself, so the date never changes between tries and is never before it.
-      const paid = list((await fetchInvoice(invoiceId, config, fetcher)).payments).find((p) => p.status === "paid");
-      const { paid_at } = object(object(paid).status_transitions);
-      await applyStripeEvent(message("invoice.paid", invoiceId, "invoice", paid_at), config, db, fetcher);
-    }
+    if (recurring) await recordPaidInvoice(providerId(session.invoice, "in"), config, db, fetcher);
     return "settled";
   } catch { return paid || now.getTime() - Date.parse(row.made) > 2 * 86_400_000 ? "stuck" : "waiting"; }
 }

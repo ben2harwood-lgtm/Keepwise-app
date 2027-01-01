@@ -139,7 +139,8 @@ the customer. Preserve the earliest evidence and never restart a deadline on a r
 From a trusted service session call the following function with bound parameters. Never expose it or the
 service key to a browser. Choose `cancel` for stopping renewal, `end-now` for ending an unpaid renewal, or
 `refund` for cancelling a paid period with a refund. Supply the invoice only for a refund, otherwise null.
-Use `email` or `post` for the channel. The final true permits a new case after the checks above.
+Use `email` or `post` for the channel. An `end-now` also stores a `refund` for each payment that was still in its
+cancellation period at that time, under the same case reference. The final true permits a new case after the checks above.
 
 ```sql
 select * from kwn_request_cancellation(

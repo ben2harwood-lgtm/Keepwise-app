@@ -462,7 +462,7 @@ export async function voidOpenInvoices(config: StripeConfig, id: string, fetcher
 }
 
 /** `waiting`: a full refund has been asked for and Stripe has not finished it. */
-interface SubscriptionCharge { paymentId: string; amount: number; created: string; refunded: number; waiting?: true }
+interface SubscriptionCharge { paymentId: string; invoice: string; renewal: boolean; amount: number; created: string; refunded: number; waiting?: true }
 
 /** Past this many payments, reading each one alone would take more requests than a Worker may make in one go. */
 const READ_ALONE = 3;
@@ -478,6 +478,7 @@ async function subscriptionCharges(id: string, config: StripeConfig, fetcher: ty
   const query = new URLSearchParams({ subscription: id, status: "paid", limit: "100", "expand[]": "data.payments" });
   const invoices = await listAll(config, "/v1/invoices", query, fetcher);
   const charges: SubscriptionCharge[] = [];
+  const returned: Pick<SubscriptionCharge, "paymentId" | "invoice" | "renewal">[] = []; // Gone back in full.
   let firstRefund: { paymentId: string; at: string } | null = null;
   // Many payments are read a page at a time, from the customer they all belong to.
   const together = invoices.length > READ_ALONE ? (await listAll(config, "/v1/charges", new URLSearchParams({
@@ -497,6 +498,7 @@ async function subscriptionCharges(id: string, config: StripeConfig, fetcher: ty
     const paid = list(invoice.payments).filter((p) => p.status === "paid");
     if (paid.length !== 1 || object(paid[0].payment).type !== "payment_intent") throw new Error("stripe_invoice_payments");
     const paymentId = providerId(object(paid[0].payment).payment_intent, "pi");
+    const bill = { paymentId, invoice: providerId(invoice.id, "in"), renewal: invoice.billing_reason === "subscription_cycle" };
     const listed = together?.filter((c) => c.payment_intent === paymentId) ?? [];
     let chargeId: string, charge: Record<string, unknown>;
     if (listed.length === 1) {
@@ -520,13 +522,16 @@ async function subscriptionCharges(id: string, config: StripeConfig, fetcher: ty
         return null;
       });
       // Still on its way: not the end of anything yet, and never a reason to keep back another payment.
-      if (at === null) charges.push({ paymentId, amount: charge.amount, created, refunded: charge.amount_refunded, waiting: true });
-      else if (!firstRefund || at < firstRefund.at) firstRefund = { paymentId, at };
+      if (at === null) charges.push({ ...bill, amount: charge.amount, created, refunded: charge.amount_refunded, waiting: true });
+      else {
+        returned.push(bill);
+        if (!firstRefund || at < firstRefund.at) firstRefund = { paymentId, at };
+      }
     } else {
-      charges.push({ paymentId, amount: charge.amount, created, refunded: charge.amount_refunded });
+      charges.push({ ...bill, amount: charge.amount, created, refunded: charge.amount_refunded });
     }
   }
-  return { firstRefund, charges };
+  return { firstRefund, charges, returned };
 }
 
 /**
@@ -555,6 +560,25 @@ export async function refundPaymentsSince(subscription: string, notifiedAt: Date
   const { charges } = await subscriptionCharges(providerId(subscription, "sub"), config, fetcher,
     scope === "new-renewals" ? since : undefined);
   return refundChargesSince(charges, since, config, db, fetcher);
+}
+
+/**
+ * For "End now". As refundPaymentsSince for what was taken since the cutoff. First it records the payments we have no record of, because
+ * Stripe's message about them hasn't reached us (roll-158 Q02 J01-1): a first payment or an upgrade whenever it was taken, and a renewal
+ * taken before the cutoff. A later renewal buys nothing and only goes back. One that can't be recorded never holds up the money, but the
+ * request stays open, and so does a deletion.
+ */
+export async function settleEndNow(subscription: string, cutoff: Date, known: ReadonlySet<string>, record: (invoice: string) => Promise<void>,
+  config: StripeConfig, db: SupabaseClient, fetcher: typeof fetch): Promise<boolean> {
+  const since = timestamp(Math.floor(cutoff.getTime() / 1000));
+  const { charges, returned } = await subscriptionCharges(providerId(subscription, "sub"), config, fetcher);
+  let held: unknown = null;
+  for (const c of [...returned.filter((c) => !c.renewal), ...charges.filter((c) => !c.renewal || c.created < since)]) {
+    if (!known.has(c.paymentId)) await record(c.invoice).catch((error) => { held ??= error; });
+  }
+  const complete = await refundChargesSince(charges, since, config, db, fetcher);
+  if (held) throw held;
+  return complete;
 }
 
 /** Whether a payment captured since the cutoff is still waiting to be refunded. */

@@ -9,8 +9,8 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { isPlan } from "../pricing";
 import type { AccessUser } from "../access";
-import { type StripeConfig, stripeRequest, modeObject, list, object, providerId } from "./fulfilment";
-import { endNowCutoff, payableRenewal, refundPayment, refundPaymentsSince, unrefundedSince, type Plan, openInvoices, voidOpenInvoices } from "./subscription-events";
+import { recordPaidInvoice, type StripeConfig, stripeRequest, modeObject, list, object, providerId } from "./fulfilment";
+import { endNowCutoff, payableRenewal, refundPayment, settleEndNow, unrefundedSince, type Plan, openInvoices, voidOpenInvoices } from "./subscription-events";
 import { commercialRefundEnds, refundWindow } from "./subscription";
 
 export interface MemberPayment {
@@ -28,7 +28,7 @@ export interface MemberPayment {
 }
 export interface MemberSubscription {
   id: string; intentId: string; providerSubscription: string; plan: Plan; status: string; cancelAtPeriodEnd: boolean;
-  checkoutPlan?: Plan; upgradeInvoice?: string | null; upgradeRequest?: number | null;
+  userId?: string; checkoutPlan?: Plan; upgradeInvoice?: string | null; upgradeRequest?: number | null;
   accessStarts: string; currentPeriodEnd: string; endedAt: string | null; payments: MemberPayment[];
 }
 
@@ -48,7 +48,7 @@ async function subscriptionDetails(db: SupabaseClient, adult: Pick<AccessUser, "
   if (!row) return null;
   if (!isPlan(row.plan)) throw new Error("membership_unavailable");
   return {
-    id: row.id, intentId: row.intent_id, providerSubscription: row.provider_subscription, plan: row.plan, status: row.status,
+    id: row.id, userId: row.user_id, intentId: row.intent_id, providerSubscription: row.provider_subscription, plan: row.plan, status: row.status,
     checkoutPlan: row.checkout_plan ?? row.plan, upgradeInvoice: row.upgrade_invoice ?? null,
     upgradeRequest: row.upgrade_request_id ?? null,
     cancelAtPeriodEnd: row.cancel_at_period_end === true, accessStarts: row.access_starts, currentPeriodEnd: row.current_period_end,
@@ -193,7 +193,9 @@ export async function endNow(db: SupabaseClient, config: StripeConfig, sub: Memb
     provider = await cancelImmediately(config, id, `${END_NOW}:${Math.floor(startedAt.getTime() / 1000)}`, fetcher);
   }
   await voidOpenInvoices(config, id, fetcher);
-  if (!await refundPaymentsSince(id, startedAt, config, db, fetcher)) throw new Error("stripe_refund_pending");
+  // Anything recorded here is there for endingRefunds to see.
+  if (!await settleEndNow(id, startedAt, new Set(sub.payments.map((p) => p.paymentId)), (invoice) => recordPaidInvoice(invoice, config, db, fetcher),
+    config, db, fetcher)) throw new Error("stripe_refund_pending");
   return providerTime(provider.ended_at, sub.endedAt ?? startedAt.toISOString());
 }
 
@@ -300,12 +302,39 @@ export async function refundAndEnd(db: SupabaseClient, config: StripeConfig, sub
 }
 
 /**
- * The payments that go back when somebody ends their membership to delete their account now: every one still inside its time to
+ * The payments that go back when somebody ends their membership now: every one still inside its time to
  * cancel, because asking for that is a clear cancellation (terms section 6). Oldest first. A Family Plus upgrade as well: its refund gives
  * Family time back only while the Family payment could still be refunded, and then that one is here too.
  */
 export function deletionRefunds(sub: MemberSubscription, now: Date): MemberPayment[] {
   return sub.payments.filter((p) => paymentRefund(p, now).right).reverse();
+}
+
+/**
+ * Stores a refund request for each payment deletionRefunds names, dated by the request to end the membership, before that request is
+ * finished (kwe_end_refunds). Read again after Stripe was asked, so a payment we only just heard of counts too. The notices job pays them,
+ * and a deletion waits until it has (roll-158 Q02 J01-1, J01-2).
+ */
+export async function endingRefunds(db: SupabaseClient, sub: MemberSubscription, request_key: string, notifiedAt: Date): Promise<void> {
+  const latest = sub.userId ? await memberSubscription(db, { id: sub.userId }, sub.id) : null;
+  if (!latest) throw new Error("membership_unavailable");
+  const refunds = deletionRefunds(latest, notifiedAt).map((p) => p.invoice);
+  if (!refunds.length) return;
+  const { data, error } = await db.rpc("kwe_end_refunds", { request_key, refunds });
+  if (error || data !== true) throw new Error("cancellation_unavailable");
+}
+
+/**
+ * This membership's refund requests. `open`: not finished, or finished in the last hour, before our record of the payment shows it.
+ * `ending`: a request to end it now isn't finished, so its refunds may not be stored yet, even once Stripe has ended it.
+ */
+export async function refundsAsked(db: SupabaseClient, adult: string, sub: MemberSubscription, now = new Date()): Promise<{ ending: boolean; refunds: { invoice: string; open: boolean }[] }> {
+  const { data, error } = await db.from("notice_acknowledgements").select("subscription_id,action,invoice_id,completed_at,resumed_at").eq("user_id", adult);
+  if (error || !Array.isArray(data)) throw new Error("billing_unavailable");
+  const own = data.filter((row) => row.subscription_id === sub.id && !row.resumed_at);
+  return { ending: own.some((row) => row.action === "end-now" && !row.completed_at),
+    refunds: own.filter((row) => row.action === "refund" && sub.payments.some((p) => p.invoice === row.invoice_id && !p.refunded))
+      .map((row) => ({ invoice: row.invoice_id, open: !row.completed_at || +now - Date.parse(row.completed_at) < 3_600_000 })) };
 }
 
 /** True when our records hold this adult's own refund request for this payment, and Stripe has accepted it. */
