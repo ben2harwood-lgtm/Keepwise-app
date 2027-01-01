@@ -58,7 +58,8 @@ which our server can't stop. Its description must say what it really includes on
   24 hours and never tells an app about a refusal, so a family whose request was declined waits until then to buy. If they write, ask them to check
   that the request is gone, then give the place back: `delete from kwa_reservations where user_id = 'the id';`. It also refuses until every line the buy button needs is approved.
 - **Transaction** (`/api/billing/apple/transaction`): the app hands over what Apple signed. The server checks the signature, asks Apple how the
-  subscription stands now, and records it in one step. The app finishes the purchase only after `recorded: true`,
+  subscription stands now, and records it in one step. A Restore names the account that pressed it (`account`), and is refused with `sign_in` if
+  somebody else is signed in by then. The app finishes the purchase only after `recorded: true`,
   or after `reason: over`: Apple says the subscription has ended, and the KeepWise account it was bought for has gone. It opens nothing, and
   finishing it lets the person buy again on that phone. One that is still running, or that we can't check, is kept.
 - **Notifications** (`/api/billing/apple/notifications`): Apple's own messages. Each is a reason to ask Apple how things stand, never a fact by
