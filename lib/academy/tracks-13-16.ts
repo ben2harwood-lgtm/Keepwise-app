@@ -251,7 +251,7 @@ export const AGES_15_16: Activity[] = [{
     "Choose an adult you trust to try this with. You don’t need a bank app or a real job post.",
     "Read these made-up offers. “Shop work, paid by the hour.” “Pay £25 for your training first.” “Get £20 each time we use your account.” “Great pay, message us for details.”",
     "Sort them: ordinary wages, wants money first, wants to use my account, or can’t tell yet. If you can’t tell, send no money and no bank details.",
-    "Know where to find your bank’s number: it’s on your bank card. You can also dial 159 yourself, if your bank takes part. If a call says it’s from 159, hang up.",
+    "Know where to find your bank’s number: it’s on your bank card. You can also dial 159 yourself, if your bank and phone provider support it. If a call says it’s from 159, hang up.",
     "This part is up to you. If you have a bank app, look at it in private. Check that it locks, and whether alerts show your money on a locked phone. Keep your PIN, codes and balance to yourself. Leave it if someone who worries you could notice a change.",
     "Agree one if-then: “If a job asks me to pay first, lend my account or pass money on, then I stop, send nothing and tell an adult I trust. If anyone is in immediate danger or someone threatens violence, I call 999. For other threats, I get help from an adult I trust. If I’ve paid or shared my account, I act now. If someone who hurts or controls me could be watching my device or my accounts, I get help first, from a device they can’t check. Otherwise, I call my bank straight away.”",
   ], link: { href: "/first-hour", label: "Already paid or shared details? See the first steps after a scam" } },
