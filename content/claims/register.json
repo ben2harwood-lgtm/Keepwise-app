@@ -36571,7 +36571,7 @@
     },
     {
       "id": "CLM-422-313",
-      "wording": "If someone may be in immediate danger, call 999 yourself. For any other unusual request, hang up or stop replying. Don’t send money or give out details. Check with an adult you trust using a number you already know is theirs.",
+      "wording": "If someone may be in immediate danger, call 999 yourself. For any other unusual request, hang up or stop replying. Don’t send money or give out details. If the suspicious caller rang your landline, use a different phone line. If you can't, wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Never wait to call 999. Check with an adult you trust using a number you already know is theirs.",
       "sources": [
         "components/household/CarerBrief.tsx"
       ],
@@ -36579,7 +36579,7 @@
         "/library/household"
       ],
       "kind": "boundary",
-      "evidence": "Astra B04 J04-2 (26 Dec). components/household/CarerBrief.tsx (CARER_SAFETY); tests/household/carer-homes.test.tsx. Group carer-safety, which w3-carer and w3-two-homes need; closed, the brief stays closed as before. Astra's words, with \"a safe adult\" written as \"an adult you trust\" (the word rule). Emergency and safeguarding wording: flagged for Ben's page.",
+      "evidence": "Astra B04 J04-2 (26 Dec). components/household/CarerBrief.tsx (CARER_SAFETY); tests/household/carer-homes.test.tsx. Group carer-safety, which w3-carer and w3-two-homes need; closed, the brief stays closed as before. Astra's words, with \"a safe adult\" written as \"an adult you trust\" (the word rule). Emergency and safeguarding wording: flagged for Ben's page. Reworded 1 Jan 2027 after Astra roll-157 (LAST-FIXES-1-JAN.md): shared words block A, SETTLED round 2, before the callback, with S5 (the suspicious caller), because the sentence before names no caller (Report Fraud courier fraud: criminals can stay on the line).",
       "scope": "Adult-held carer brief, on screen or printed on its own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/carer-safety",
       "status": "pending-ben",
@@ -60788,7 +60788,7 @@
     },
     {
       "id": "CLM-422-475",
-      "wording": "Use a different phone line if you can. If you use the same landline, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes after hanging up. The scammer may still be connected.",
+      "wording": "Use a different phone line if you can. If you use the same landline, wait at least 10 to 15 minutes after hanging up, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. The scammer may still be connected.",
       "sources": [
         "lib/programmes/catalogue.ts"
       ],
@@ -60796,7 +60796,7 @@
         "/library/programmes"
       ],
       "kind": "boundary",
-      "evidence": "28 Dec, Astra roll-44 Q06 J01-6 (blocker; Police.uk: a different phone line; BT: handsets can join an existing call): also before calling the bank back in both versions of the relative going online's bank-call rule (BANK_CALL in lib/programmes/catalogue.ts), after \"If a call says it’s the bank, hang up.\" Closed, the bank rule shows only that line, with no instruction to call back, and no step shows the old \"only phone\" precaution (CLM-499-746 withdrawn). tests/programmes/astra-roll44-q06.test.ts. Reworded 28 Dec to Astra roll-44 Q01 J01-1 (the same words as /code-word CLM-422-488, roll-41 J01-1): PROGRAMME_LANDLINE in lib/programmes/catalogue.ts. Earlier: Ben's signed landline line (CLM-3635, approved 22 Dec for the relative's view), reused from its shared source (LANDLINE in lib/free-tools/code-word-fixes.ts), never retyped, before every instruction to call back in the programmes: new device's numbers step, and both versions of the relative going online's numbers step (callBack in lib/programmes/catalogue.ts). The reasons no longer tell anyone to call back. Astra Q17 J01-8 (28 Dec, blocker; Police.uk, North Wales Police: the scammer can stay on the line). Its own row because /library/programmes is a new place for it. Group programme-landline; closed, no callback instruction shows, so none comes before the precaution. No step that calls back has a 999 line, so the wait never comes before one. tests/programmes/astra-q17.test.ts.",
+      "evidence": "28 Dec, Astra roll-44 Q06 J01-6 (blocker; Police.uk: a different phone line; BT: handsets can join an existing call): also before calling the bank back in both versions of the relative going online's bank-call rule (BANK_CALL in lib/programmes/catalogue.ts), after \"If a call says it’s the bank, hang up.\" Closed, the bank rule shows only that line, with no instruction to call back, and no step shows the old \"only phone\" precaution (CLM-499-746 withdrawn). tests/programmes/astra-roll44-q06.test.ts. Reworded 28 Dec to Astra roll-44 Q01 J01-1 (the same words as /code-word CLM-422-488, roll-41 J01-1): PROGRAMME_LANDLINE in lib/programmes/catalogue.ts. Earlier: Ben's signed landline line (CLM-3635, approved 22 Dec for the relative's view), reused from its shared source (LANDLINE in lib/free-tools/code-word-fixes.ts), never retyped, before every instruction to call back in the programmes: new device's numbers step, and both versions of the relative going online's numbers step (callBack in lib/programmes/catalogue.ts). The reasons no longer tell anyone to call back. Astra Q17 J01-8 (28 Dec, blocker; Police.uk, North Wales Police: the scammer can stay on the line). Its own row because /library/programmes is a new place for it. Group programme-landline; closed, no callback instruction shows, so none comes before the precaution. No step that calls back has a 999 line, so the wait never comes before one. tests/programmes/astra-q17.test.ts. Reworded 1 Jan 2027 after Astra roll-157 (LAST-FIXES-1-JAN.md): both steps, the wait then the check call, with someone other than the person the caller said they were (Gloucestershire Constabulary). The wait stays 10 to 15 minutes.",
       "scope": "Member programmes page, numbers steps. Adult-held.",
       "owner": "KW-352/programme-landline",
       "status": "pending-ben",
@@ -74824,11 +74824,11 @@
     },
     {
       "id": "CLM-499-461",
-      "wording": "Also call 999 if anyone is in immediate danger or a crime is happening now. Otherwise, call the police on 101 about threats.",
+      "wording": "Also call 999 if anyone is in immediate danger or a crime is happening now. Otherwise, call the police on 101 about threats. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
       "sources": ["lib/member/data/conversations.json"],
       "surfaces": ["/library/practice"],
       "kind": "boundary",
-      "evidence": "Words from the outside check B20, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
+      "evidence": "Words from the outside check B20, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck. Reworded 1 Jan 2027 after Astra roll-157 (LAST-FIXES-1-JAN.md): S3 word for word straight after the 101 (nidirect), in all three places this line shows.",
       "scope": "Members' pages and the steps they share, before sign-in opens.",
       "owner": "KW-MEMBER-LINES",
       "status": "pending-ben",
@@ -75088,11 +75088,11 @@
     },
     {
       "id": "CLM-499-483",
-      "wording": "Also call 999 if anyone is in immediate danger or a crime is happening now. Otherwise, call 101 about threats or if someone is targeted because of their race, religion, disability, sexual orientation or being transgender.",
+      "wording": "Also call 999 if anyone is in immediate danger or a crime is happening now. Otherwise, call 101 about threats or if someone is targeted because of their race, religion, disability, sexual orientation or being transgender. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
       "sources": ["lib/member/data/conversations.json"],
       "surfaces": ["/library/practice"],
       "kind": "boundary",
-      "evidence": "Words from the outside check B20, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
+      "evidence": "Words from the outside check B20, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck. Reworded 1 Jan 2027 after Astra roll-157 (LAST-FIXES-1-JAN.md): S3 word for word straight after the 101 (nidirect).",
       "scope": "Members' pages and the steps they share, before sign-in opens.",
       "owner": "KW-MEMBER-LINES",
       "status": "pending-ben",
@@ -75752,11 +75752,11 @@
     },
     {
       "id": "CLM-499-538",
-      "wording": "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. If it isn’t an emergency, call the police on 101 or contact children’s social services now. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
+      "wording": "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. If it isn’t an emergency, call the police on 101 or contact children’s social services now. In Northern Ireland, tell police about suspected serious crime against a child even if you’ve told children’s social services. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
       "sources": ["lib/member/data/conversations.json"],
       "surfaces": ["/library/practice"],
       "kind": "boundary",
-      "evidence": "Words from the outside check B20, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Reworded 28 Dec 2026 after roll-12 Q01 J01-1, with the shared sentence for 999 and 101. Waiting for its recheck.",
+      "evidence": "Words from the outside check B20, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Reworded 28 Dec 2026 after roll-12 Q01 J01-1, with the shared sentence for 999 and 101. Waiting for its recheck. Reworded 1 Jan 2027 after Astra roll-157 (LAST-FIXES-1-JAN.md): S4 word for word after the social services sentence (Criminal Law Act (Northern Ireland) 1967, section 5).",
       "scope": "Members' pages and the steps they share, before sign-in opens.",
       "owner": "KW-MEMBER-LINES",
       "status": "pending-ben",
@@ -77956,11 +77956,11 @@
     },
     {
       "id": "CLM-499-722",
-      "wording": "Call 999 now if the theft is happening or has just happened, the person who took the phone may still be nearby, someone has been hurt or threatened, or anyone feels unsafe.",
+      "wording": "Call 999 now if the theft is happening now, the person who took the phone may still be nearby, someone has been hurt or threatened, or anyone feels unsafe. In England and Wales, also call 999 if it has only just happened.",
       "sources": ["lib/programmes/catalogue.ts"],
       "surfaces": ["/library/programmes"],
       "kind": "boundary",
-      "evidence": "Words from the outside check B19, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
+      "evidence": "Words from the outside check B19, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck. Reworded 1 Jan 2027 after Astra roll-157 (LAST-FIXES-1-JAN.md): S2 word for word: Police Scotland lists a finished theft as a non-emergency, so only England and Wales call 999 when it has only just happened.",
       "scope": "Members' pages and the steps they share, before sign-in opens.",
       "owner": "KW-MEMBER-LINES",
       "status": "pending-ben",
@@ -164358,6 +164358,7 @@
     {
       "id": "CLM-422-961",
       "wording": "Worried about your bank? Use a different phone line if you can. Call your bank on the number on your card or statement, or dial 159 yourself.",
+      "lines": ["In Scotland, call 999 if the scam is happening right now."],
       "sources": [
         "components/household/RelativeView.tsx"
       ],
@@ -164365,7 +164366,7 @@
         "/library/household"
       ],
       "kind": "boundary",
-      "evidence": "Shared words items 5 and 19, word for word (astra-batches/rolling/SAME-FAULT-landline.md, 28 Dec 2026): Astra failed the older landline line site-wide (roll-49 Q01 W5.2; roll-41 Q01 J01-1), because “a different phone” can be a second handset on the same landline, where the scammer may still be connected (Report Fraud courier fraud: a different phone line; BT: several handsets share one line), and “someone whose voice you know” can be the caller whose voice was copied. The bank line under the contacts on the relative's view, in place of Ben's signed CLM-3648: “a different phone line”, the short form, because step 3 of the same sheet gives the full landline words (CLM-422-960). Group relative: the view stays closed until Ben signs this row again.",
+      "evidence": "Shared words items 5 and 19, word for word (astra-batches/rolling/SAME-FAULT-landline.md, 28 Dec 2026): Astra failed the older landline line site-wide (roll-49 Q01 W5.2; roll-41 Q01 J01-1), because “a different phone” can be a second handset on the same landline, where the scammer may still be connected (Report Fraud courier fraud: a different phone line; BT: several handsets share one line), and “someone whose voice you know” can be the caller whose voice was copied. The bank line under the contacts on the relative's view, in place of Ben's signed CLM-3648: “a different phone line”, the short form, because step 3 of the same sheet gives the full landline words (CLM-422-960). Group relative: the view stays closed until Ben signs this row again. Reworded 1 Jan 2027 after Astra roll-157 (LAST-FIXES-1-JAN.md): S1 word for word now stands straight after the 999 line at the top of the relative's view, before this bank line and every step (listed under lines).",
       "scope": "Relative's large-type view and printout on the household map. Adult-held.",
       "owner": "KW-352/relative",
       "status": "pending-ben",
@@ -164390,7 +164391,7 @@
     },
     {
       "id": "CLM-422-963",
-      "wording": "On a call with them? Hang up. Use a different phone line if you can. If you call your bank, a relative or any non-emergency number on the landline they rang, first ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Or wait at least 10 to 15 minutes after hanging up, because the scammer may still be connected. Never wait to call 999. Then contact the organisation on a number from a card, bill or statement, or its own website that you type in yourself. Don't use a number from a search advert. If they said they were the police, call 101. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
+      "wording": "On a call with them? Hang up. Use a different phone line if you can. If you call your bank, a relative or any non-emergency number on the landline they rang, first ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Or wait at least 10 to 15 minutes after hanging up, because the scammer may still be connected. Never wait to call 999. In Scotland, call 999 if the scam is happening right now. Then contact the organisation on a number from a card, bill or statement, or its own website that you type in yourself. Don't use a number from a search advert. If they said they were the police, call 101. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
       "sources": [
         "components/check-anything/CheckAnything.tsx"
       ],
@@ -164398,7 +164399,7 @@
         "/library/check"
       ],
       "kind": "boundary",
-      "evidence": "Shared words items 5 and 19, word for word (astra-batches/rolling/SAME-FAULT-landline.md, 28 Dec 2026): Astra failed the older landline line site-wide (roll-49 Q01 W5.2; roll-41 Q01 J01-1), because “a different phone” can be a second handset on the same landline, where the scammer may still be connected (Report Fraud courier fraud: a different phone line; BT: several handsets share one line), and “someone whose voice you know” can be the caller whose voice was copied. The authority-story signal, in place of CLM-8321's words (unchanged on /emergency) and Ben's approved CLM-9617, whose “using a different phone if you can” the new first sentences now say the safe way.",
+      "evidence": "Shared words items 5 and 19, word for word (astra-batches/rolling/SAME-FAULT-landline.md, 28 Dec 2026): Astra failed the older landline line site-wide (roll-49 Q01 W5.2; roll-41 Q01 J01-1), because “a different phone” can be a second handset on the same landline, where the scammer may still be connected (Report Fraud courier fraud: a different phone line; BT: several handsets share one line), and “someone whose voice you know” can be the caller whose voice was copied. The authority-story signal, in place of CLM-8321's words (unchanged on /emergency) and Ben's approved CLM-9617, whose “using a different phone if you can” the new first sentences now say the safe way. Reworded 1 Jan 2027 after Astra roll-157 (LAST-FIXES-1-JAN.md): S1 word for word after the 999 sentence, before the 101 step (Police Scotland: 999 when the scam is happening now).",
       "scope": "Signal line when a message or call claims to be the police, a fraud team or tech support.",
       "owner": "Team 5 Check anything",
       "status": "pending-ben",
@@ -164414,18 +164415,18 @@
         "/library/check"
       ],
       "kind": "boundary",
-      "evidence": "Shared words items 5 and 19, word for word (astra-batches/rolling/SAME-FAULT-landline.md, 28 Dec 2026): Astra failed the older landline line site-wide (roll-49 Q01 W5.2; roll-41 Q01 J01-1), because “a different phone” can be a second handset on the same landline, where the scammer may still be connected (Report Fraud courier fraud: a different phone line; BT: several handsets share one line), and “someone whose voice you know” can be the caller whose voice was copied. The call result's steps, in place of PR 374's approved lines CLM-8309 and CLM-8322 (both unchanged on /first-hour). The landline line now comes before the bank's number, the next step, which is CLM-8309 without its “Use a different phone if you can.” (listed under lines).",
+      "evidence": "Shared words items 5 and 19, word for word (astra-batches/rolling/SAME-FAULT-landline.md, 28 Dec 2026): Astra failed the older landline line site-wide (roll-49 Q01 W5.2; roll-41 Q01 J01-1), because “a different phone” can be a second handset on the same landline, where the scammer may still be connected (Report Fraud courier fraud: a different phone line; BT: several handsets share one line), and “someone whose voice you know” can be the caller whose voice was copied. The call result's steps, in place of PR 374's approved lines CLM-8309 and CLM-8322 (both unchanged on /first-hour). The landline line now comes before the bank's number, the next step, which is CLM-8309 without its “Use a different phone if you can.” (listed under lines). Reworded 1 Jan 2027 after Astra roll-157 (LAST-FIXES-1-JAN.md): S1 word for word now stands straight after the 999 step in What to do now, before this landline and bank step (listed under lines).",
       "scope": "What to do now, the call result, before the bank's number.",
       "owner": "Team 5 Check anything",
       "status": "pending-ben",
-      "lines": [
+      "lines": ["In Scotland, call 999 if the scam is happening right now.", 
         "Call your bank on the number on your card or statement, or dial 159 yourself."
       ],
       "withdrawWhen": "The shared landline words, the wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
       "id": "CLM-422-967",
-      "wording": "Hang up. Use a different phone line if you can. If you call your bank, a relative or any non-emergency number on the landline they rang, first ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Or wait at least 10 to 15 minutes after hanging up, because the scammer may still be connected. Never wait to call 999. Call your bank on the number on your card or statement, or dial 159 yourself. 159 will never call you. It connects you only to participating banks and other financial providers. If it doesn't work for your bank or from your phone network, use the number on your card or statement. For anyone else, call them back from a different phone line if you can, on a number you already have, not one they gave you.",
+      "wording": "Hang up. Use a different phone line if you can. If you call your bank, a relative or any non-emergency number on the landline they rang, first ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Or wait at least 10 to 15 minutes after hanging up, because the scammer may still be connected. Never wait to call 999. In Scotland, call 999 if the scam is happening right now. Call your bank on the number on your card or statement, or dial 159 yourself. 159 will never call you. It connects you only to participating banks and other financial providers. If it doesn't work for your bank or from your phone network, use the number on your card or statement. For anyone else, call them back from a different phone line if you can, on a number you already have, not one they gave you.",
       "sources": [
         "features/check-anything/ui/next-step.ts"
       ],
@@ -164433,7 +164434,7 @@
         "/library/check"
       ],
       "kind": "boundary",
-      "evidence": "Shared words items 5 and 19, word for word (astra-batches/rolling/SAME-FAULT-landline.md, 28 Dec 2026): Astra failed the older landline line site-wide (roll-49 Q01 W5.2; roll-41 Q01 J01-1), because “a different phone” can be a second handset on the same landline, where the scammer may still be connected (Report Fraud courier fraud: a different phone line; BT: several handsets share one line), and “someone whose voice you know” can be the caller whose voice was copied. CALL_NEXT_STEP: the landline line first, then the bank's number and 159 (CLM-8309, CLM-8310 words), and “a different phone line” for anyone else. Replaces Ben's approved CLM-2049 and the copies of CLM-8309 and CLM-8322 (unchanged on /first-hour).",
+      "evidence": "Shared words items 5 and 19, word for word (astra-batches/rolling/SAME-FAULT-landline.md, 28 Dec 2026): Astra failed the older landline line site-wide (roll-49 Q01 W5.2; roll-41 Q01 J01-1), because “a different phone” can be a second handset on the same landline, where the scammer may still be connected (Report Fraud courier fraud: a different phone line; BT: several handsets share one line), and “someone whose voice you know” can be the caller whose voice was copied. CALL_NEXT_STEP: the landline line first, then the bank's number and 159 (CLM-8309, CLM-8310 words), and “a different phone line” for anyone else. Replaces Ben's approved CLM-2049 and the copies of CLM-8309 and CLM-8322 (unchanged on /first-hour). Reworded 1 Jan 2027 after Astra roll-157 (LAST-FIXES-1-JAN.md): S1 word for word after the 999 sentence, before the bank.",
       "scope": "Do-this-now line in the call or voice note result, after \"Hang up, or don't reply to the voice note.\" (CLM-2030).",
       "owner": "Team 5 Check anything",
       "status": "pending-ben",
@@ -164605,7 +164606,7 @@
     },
     {
       "id": "CLM-422-986",
-      "wording": "Reminders turn off by themselves a year after you turn them on. The cookie expires by then, and their records in this browser are removed the next time you open your library here.",
+      "wording": "Reminders turn off by themselves a year after you turn them on. The cookie expires by then. KeepWise tries to remove their records the next time you open your library here.",
       "sources": [
         "lib/household/reminder-words.ts"
       ],
@@ -164613,7 +164614,7 @@
         "/library/household"
       ],
       "kind": "privacy",
-      "evidence": "REMINDER_DAYS = 365: remindersOn is false a year after the day turned on; cookieSeconds caps the cookie's max-age at the time left; StorageNotice removes leftover records and the cookie the next time /library or /library/household opens (decide, offRecords). Astra A08 J06-10 asks for an enforced retention period.",
+      "evidence": "REMINDER_DAYS = 365: remindersOn is false a year after the day turned on; cookieSeconds caps the cookie's max-age at the time left; StorageNotice removes leftover records and the cookie the next time /library or /library/household opens (decide, offRecords). Astra A08 J06-10 asks for an enforced retention period. Reworded 1 Jan 2027 after Astra roll-157 (LAST-FIXES-1-JAN.md): removal is tried, not promised, in the given sentence word for word (browser storage can fail).",
       "scope": "Plan reminders for signed-in members (lib/household/reminders-switch.ts, off). Shown only while the switch is on and the whole \"plan-reminders\" group is approved; the notes only after the adult turns reminders on. Adult-held.",
       "owner": "KW-352/plan-reminders",
       "status": "pending-ben",

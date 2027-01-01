@@ -63,7 +63,7 @@ export const CARER_SAFETY = {
   picks: "Tick only the adults the carer can contact tonight, and the children they’re looking after. Your ticks aren’t saved.",
   blankRows: ["Call first", "Backup adult, if available"],
   callsHeading: "Unexpected calls and messages",
-  calls: "If someone may be in immediate danger, call 999 yourself. For any other unusual request, hang up or stop replying. Don’t send money or give out details. Check with an adult you trust using a number you already know is theirs.",
+  calls: "If someone may be in immediate danger, call 999 yourself. For any other unusual request, hang up or stop replying. Don’t send money or give out details. If the suspicious caller rang your landline, use a different phone line. If you can't, wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Never wait to call 999. Check with an adult you trust using a number you already know is theirs.",
   tells: "If a child tells you something worrying, listen. Say ‘You did the right thing telling me. It isn’t your fault. I need to tell someone who can help.’ Don’t promise to keep it secret. Don’t contact anyone who may be involved. Get help straight away, even if you can reach a parent.",
   /**
    * Astra roll-14 Q07 J01-1: shared item 0, after the medical 999 line. Astra R40 J01-9: the 999 line here matches the sheet's first line, so a crime happening now is never sent to 101. Then
