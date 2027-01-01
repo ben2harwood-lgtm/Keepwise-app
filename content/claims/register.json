@@ -84100,7 +84100,7 @@
     },
     {
       "id": "CLM-5622",
-      "wording": "If someone who works at the school may be involved, don't speak to that person about it. If you suspect abuse, there are threats, a child may be unsafe, or there may be a nude or sexual picture of a child, call the police first. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now. If none of that applies, tell the head teacher, unless they may be involved. If they may be involved, follow the school's published procedure for reporting concerns about the head teacher. In Scotland, you can also contact your council's education department.",
+      "wording": "If someone who works at the school may be involved, don't speak to that person about it. If you suspect abuse, there are threats, a child may be unsafe, or there may be a nude or sexual picture of a child, call the police first. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now. In Northern Ireland, Tesco Mobile and giffgaff customers should call [028 9065 0222](tel:02890650222) instead of 101. If none of that applies, tell the head teacher, unless they may be involved. If they may be involved, follow the school's published procedure for reporting concerns about the head teacher. In Scotland, you can also contact your council's education department.",
       "sources": [
         "content/guides/cyberbullying.mdx",
         "content/playbooks/cyberbullying.mdx"
@@ -84110,7 +84110,7 @@
         "/library/playbooks/cyberbullying"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Sources: https://www.gov.uk/bullying-at-school/the-law; https://www.gov.wales/challenging-bullying-and-harassment-html; https://www.gov.scot/publications/respect-national-approach-anti-bullying/pages/8/; https://www.legislation.gov.uk/nia/2016/25/pdfs/nia_20160025_en.pdf#page=5 Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) part 4, staff involved; replaces \"choose another trusted adult at school\". EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 26 Dec 2026 after review: Sources narrowed: the deepfake and nudify pages now use shared part 4's line for a sexual picture with staff involved. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026: Astra roll-10 Q04 W1.1 J01-2, Astra's words (https://www.eani.org.uk/complaints-handling-policy-and-procedure). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Changed 28 Dec 2026 after Astra roll-12 (Q04, Q09, Q11, Q12, Q16) and the emergency thread's shared item 0 (999 or 101, 28 December): new words are pending Ben's sign-off.",
+      "evidence": "Changed 1 Jan 2027 (astra-batches/rolling/final-29-dec/SHARED-WORDS-1-JAN.md, site guides): Northern Ireland network exception (shared S3) beside the 101. EMERGENCY WORDING: changed words need Ben's sign-off. Added 20 Dec 2026 after Astra's round 4 review. Sources: https://www.gov.uk/bullying-at-school/the-law; https://www.gov.wales/challenging-bullying-and-harassment-html; https://www.gov.scot/publications/respect-national-approach-anti-bullying/pages/8/; https://www.legislation.gov.uk/nia/2016/25/pdfs/nia_20160025_en.pdf#page=5 Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) part 4, staff involved; replaces \"choose another trusted adult at school\". EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 26 Dec 2026 after review: Sources narrowed: the deepfake and nudify pages now use shared part 4's line for a sexual picture with staff involved. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026: Astra roll-10 Q04 W1.1 J01-2, Astra's words (https://www.eani.org.uk/complaints-handling-policy-and-procedure). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Changed 28 Dec 2026 after Astra roll-12 (Q04, Q09, Q11, Q12, Q16) and the emergency thread's shared item 0 (999 or 101, 28 December): new words are pending Ben's sign-off.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -84402,7 +84402,7 @@
     },
     {
       "id": "CLM-7250",
-      "wording": "If you suspect online child sexual abuse or grooming, tell the police. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now. For suspected online child sexual abuse or grooming, you can also report to [CEOP](https://www.ceop.police.uk/Safety-Centre/Should-I-make-a-report-to-CEOP-YP/Should-I-make-a-report-to-CEOP-concerned-adult/).",
+      "wording": "If you suspect online child sexual abuse or grooming, tell the police. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now. In Northern Ireland, Tesco Mobile and giffgaff customers should call [028 9065 0222](tel:02890650222) instead of 101. For suspected online child sexual abuse or grooming, you can also report to [CEOP](https://www.ceop.police.uk/Safety-Centre/Should-I-make-a-report-to-CEOP-YP/Should-I-make-a-report-to-CEOP-concerned-adult/).",
       "sources": [
         "content/guides/cyberbullying.mdx"
       ],
@@ -84410,7 +84410,7 @@
         "/guides/cyberbullying"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Sources: https://www.ceop.police.uk/Safety-Centre/Should-I-make-a-report-to-CEOP-YP/Should-I-make-a-report-to-CEOP-concerned-adult/ Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) part 7, \"before CEOP\" line and signed CEOP line; covers Astra A21 J01-9 (https://www.ceop.police.uk/Safety-Centre/Should-I-make-a-report-to-CEOP-YP/Should-I-make-a-report-to-CEOP-concerned-adult/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026 after Astra rolling recheck: Astra R14 W1.28 J01-1 (https://www.scotland.police.uk/advice/cybercrime/online-grooming/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Changed 28 Dec 2026 after Astra roll-12 (Q04, Q09, Q11, Q12, Q16) and the emergency thread's shared item 0 (999 or 101, 28 December): new words are pending Ben's sign-off.",
+      "evidence": "Changed 1 Jan 2027 (astra-batches/rolling/final-29-dec/SHARED-WORDS-1-JAN.md, site guides): Northern Ireland network exception (shared S3) beside the 101. EMERGENCY WORDING: changed words need Ben's sign-off. Added 20 Dec 2026 after Astra's round 5 review. Sources: https://www.ceop.police.uk/Safety-Centre/Should-I-make-a-report-to-CEOP-YP/Should-I-make-a-report-to-CEOP-concerned-adult/ Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) part 7, \"before CEOP\" line and signed CEOP line; covers Astra A21 J01-9 (https://www.ceop.police.uk/Safety-Centre/Should-I-make-a-report-to-CEOP-YP/Should-I-make-a-report-to-CEOP-concerned-adult/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026 after Astra rolling recheck: Astra R14 W1.28 J01-1 (https://www.scotland.police.uk/advice/cybercrime/online-grooming/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Changed 28 Dec 2026 after Astra roll-12 (Q04, Q09, Q11, Q12, Q16) and the emergency thread's shared item 0 (999 or 101, 28 December): new words are pending Ben's sign-off.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -93366,7 +93366,7 @@
     },
     {
       "id": "CLM-366-914",
-      "wording": "If someone is asking for sexual pictures, money or a meeting, making threats, or you suspect grooming or sexual abuse, and there is no emergency, call the police on **101** now.",
+      "wording": "If someone is asking for sexual pictures, money or a meeting, making threats, or you suspect grooming or sexual abuse, and there is no emergency, call the police on **101** now. In Northern Ireland, Tesco Mobile and giffgaff customers should call [028 9065 0222](tel:02890650222) instead of 101.",
       "sources": [
         "content/guides/picture-help.mdx"
       ],
@@ -93374,7 +93374,7 @@
         "/guides/picture-help"
       ],
       "kind": "boundary",
-      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A21 J01-1: apply the same 999/101 distinction wherever repeated (https://www.gov.uk/contact-police). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "evidence": "Changed 1 Jan 2027 (astra-batches/rolling/final-29-dec/SHARED-WORDS-1-JAN.md, site guides): Northern Ireland network exception (shared S3) beside the 101. EMERGENCY WORDING: changed words need Ben's sign-off. Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A21 J01-1: apply the same 999/101 distinction wherever repeated (https://www.gov.uk/contact-police). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
       "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
@@ -93538,7 +93538,7 @@
         "/library/playbooks/gambling-loot-boxes"
       ],
       "kind": "boundary",
-      "evidence": "Reworded 1 Jan 2027 to the words in astra-batches/rolling/final-29-dec/LAST-FIXES-1-JAN.md (Astra last words pack), except \"keep them safe\" is \"keep them from harm\", because the site's banned-word check forbids \"keep them safe\". EMERGENCY WORDING: changed words need Ben's sign-off. Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) part 10, then line; covers Astra A22 J02-1 and J02-19 (Astra asked for \"now\"; shared words keep \"today\"). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026 after Astra rolling recheck: Astra R16 W8.3 J01-8, failed twice so Astra's words (https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "evidence": "Reworded 1 Jan 2027 to the words in astra-batches/rolling/final-29-dec/LAST-FIXES-1-JAN.md (Astra last words pack), except it keeps the earlier words \"keep them from harm\", which the site's wording checks require. EMERGENCY WORDING: changed words need Ben's sign-off. Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) part 10, then line; covers Astra A22 J02-1 and J02-19 (Astra asked for \"now\"; shared words keep \"today\"). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026 after Astra rolling recheck: Astra R16 W8.3 J01-8, failed twice so Astra's words (https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
       "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
@@ -93607,6 +93607,42 @@
       "owner": "Content: project review",
       "status": "pending-ben",
       "withdrawWhen": "The numbers on /emergency move or the warning changes."
+    },
+    {
+      "id": "CLM-366-989",
+      "wording": "Could someone who hurts or controls you be watching this device or your accounts? If you're afraid of them, don't change anything yet. Use a device they can't check and get domestic abuse advice first.",
+      "sources": ["content/guides/hi-mum-texts.mdx", "content/guides/parcel-texts.mdx"],
+      "surfaces": ["/guides/hi-mum-texts", "/guides/parcel-texts"],
+      "kind": "boundary",
+      "evidence": "Added 1 Jan 2027 (SHARED-WORDS-1-JAN.md, site guides, CLM-366-944, 949, 8408): shared item 1, the watched-person question, before the bank and landline steps. Same words as CLM-366-928 (hacked account guide), which is followed by the same link. EMERGENCY WORDING: needs Ben's sign-off.",
+      "scope": "UK reporting and help routes as at 1 January 2027. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-990",
+      "wording": "In Scotland, call 999 if the scam is happening right now.",
+      "sources": ["content/guides/hi-mum-texts.mdx", "content/guides/parcel-texts.mdx"],
+      "surfaces": ["/guides/hi-mum-texts", "/guides/parcel-texts"],
+      "kind": "boundary",
+      "evidence": "Added 1 Jan 2027 (SHARED-WORDS-1-JAN.md, site guides, CLM-366-949, 966, 988, 8408, 8411): shared S1 from LAST-FIXES-1-JAN.md, before the landline and bank steps. EMERGENCY WORDING: needs Ben's sign-off.",
+      "scope": "UK reporting and help routes as at 1 January 2027. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-991",
+      "wording": "In Northern Ireland, Tesco Mobile and giffgaff customers should call [028 9065 0222](tel:02890650222) instead of 101.",
+      "sources": ["content/guides/picture-help.mdx"],
+      "surfaces": ["/guides/picture-help"],
+      "kind": "boundary",
+      "evidence": "Added 1 Jan 2027 (SHARED-WORDS-1-JAN.md, site guides, CLM-366-971): shared S3 straight after the 101 in picture-help's school section. CLM-366-971 itself is unchanged, because ai-photo-apps already has the line just above it. EMERGENCY WORDING: needs Ben's sign-off.",
+      "scope": "UK reporting and help routes as at 1 January 2027. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
     },
     {
       "id": "CLM-366-928",
@@ -93970,7 +94006,7 @@
     },
     {
       "id": "CLM-366-951",
-      "wording": "Call 999 in an emergency, including if a crime is happening now or a serious crime is about to happen. In Scotland, also call 999 if the scam is happening right now. Elsewhere, for other ongoing scams, call 101. If you live in Scotland or it happened there, and it isn't happening now, call Police Scotland on 101 from Scotland or 0300 426 0101 from elsewhere in the UK. For non-emergencies in England and Wales, call 101 if the victim is vulnerable, the suspect is known or easily identified in the UK, or a crime is about to happen. In Northern Ireland, call the police on 101 if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the victim may be vulnerable, or if the police could preserve evidence or prevent a loss. For other scams in England, Wales or Northern Ireland, report to Report Fraud at reportfraud.police.uk or on 0300 123 2040.",
+      "wording": "Call 999 in an emergency, including if a crime is happening now or a serious crime is about to happen. In Scotland, also call 999 if the scam is happening right now. Elsewhere, for other ongoing scams, call 101. If you live in Scotland or it happened there, and it isn't happening now, call Police Scotland on 101 from Scotland or 0300 426 0101 from elsewhere in the UK. For non-emergencies in England and Wales, call 101 if the victim is vulnerable, the suspect is known or easily identified in the UK, or a crime is about to happen. In Northern Ireland, call the police on 101 if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the victim may be vulnerable, or if the police could preserve evidence or prevent a loss. In Northern Ireland, Tesco Mobile and giffgaff customers should call [028 9065 0222](tel:02890650222) instead of 101. For other scams in England, Wales or Northern Ireland, report to Report Fraud at reportfraud.police.uk or on 0300 123 2040.",
       "sources": [
         "content/guides/hi-mum-texts.mdx",
         "content/guides/parcel-texts.mdx"
@@ -93980,7 +94016,7 @@
         "/guides/parcel-texts"
       ],
       "kind": "boundary",
-      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-16 replacement, keeping the service name Report Fraud before its address (https://www.reportfraud.police.uk/reporting-a-fraud/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded again 26 Dec 2026 to the final shared words: Astra A22 J02-16 (Scotland rule, Report Fraud) with Final shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md, final set for the recheck) part 11 Northern Ireland scam and 101 lines; the live-crime sentence is replaced by part 11 \"A scam that's still happening\" at the top of the page. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026 after Astra rolling recheck: rolling shared-words.md (27 Dec) item 3, in one paragraph; Astra R16 W14.5. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026: Rolling shared-words.md item 3, newest version (27 Dec). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026: Rolling shared-words.md item 3 (one paragraph), final 27 Dec 13:25. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026: Astra roll-10 Q04 W10.4/W11.4 J01-1 (blocker), Astra's words (https://www.police.uk/advice/advice-and-information/fa/fraud/personal-fraud/dtdc/reporting-door-to-door-or-courier-fraud/). Shared item 3: the emergency thread needs the same change. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Changed 28 Dec 2026 to the emergency thread's new shared item 2 and 3 words (11:30: in Scotland a scam happening now is 999, even if the scammer isn't there, from Police Scotland's scams page, per shared-words.md): new words are pending Ben's sign-off.",
+      "evidence": "Changed 1 Jan 2027 (astra-batches/rolling/final-29-dec/SHARED-WORDS-1-JAN.md, site guides): Northern Ireland network exception (shared S3) beside the 101. EMERGENCY WORDING: changed words need Ben's sign-off. Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-16 replacement, keeping the service name Report Fraud before its address (https://www.reportfraud.police.uk/reporting-a-fraud/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded again 26 Dec 2026 to the final shared words: Astra A22 J02-16 (Scotland rule, Report Fraud) with Final shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md, final set for the recheck) part 11 Northern Ireland scam and 101 lines; the live-crime sentence is replaced by part 11 \"A scam that's still happening\" at the top of the page. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026 after Astra rolling recheck: rolling shared-words.md (27 Dec) item 3, in one paragraph; Astra R16 W14.5. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026: Rolling shared-words.md item 3, newest version (27 Dec). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026: Rolling shared-words.md item 3 (one paragraph), final 27 Dec 13:25. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026: Astra roll-10 Q04 W10.4/W11.4 J01-1 (blocker), Astra's words (https://www.police.uk/advice/advice-and-information/fa/fraud/personal-fraud/dtdc/reporting-door-to-door-or-courier-fraud/). Shared item 3: the emergency thread needs the same change. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Changed 28 Dec 2026 to the emergency thread's new shared item 2 and 3 words (11:30: in Scotland a scam happening now is 999, even if the scammer isn't there, from Police Scotland's scams page, per shared-words.md): new words are pending Ben's sign-off.",
       "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
       "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
@@ -94174,7 +94210,7 @@
     },
     {
       "id": "CLM-366-963",
-      "wording": "If a child may be unsafe, don't wait for a helpline to open. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now. You can also contact children's social services where the child lives. In Northern Ireland, that's the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times.",
+      "wording": "If a child may be unsafe, don't wait for a helpline to open. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now. In Northern Ireland, Tesco Mobile and giffgaff customers should call [028 9065 0222](tel:02890650222) instead of 101. You can also contact children's social services where the child lives. In Northern Ireland, that's the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times.",
       "sources": [
         "content/guides/cyberbullying.mdx",
         "content/guides/picture-help.mdx"
@@ -94184,7 +94220,7 @@
         "/guides/picture-help"
       ],
       "kind": "boundary",
-      "evidence": "Added 26 Dec 2026 (urgent guides, final shared words): Final shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md, final set for the recheck) part 11, children's services at night; placed after the NSPCC helpline hours. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Changed 28 Dec 2026 after Astra roll-12 (Q04, Q09, Q11, Q12, Q16) and the emergency thread's shared item 0 (999 or 101, 28 December): new words are pending Ben's sign-off.",
+      "evidence": "Changed 1 Jan 2027 (astra-batches/rolling/final-29-dec/SHARED-WORDS-1-JAN.md, site guides): Northern Ireland network exception (shared S3) beside the 101. EMERGENCY WORDING: changed words need Ben's sign-off. Added 26 Dec 2026 (urgent guides, final shared words): Final shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md, final set for the recheck) part 11, children's services at night; placed after the NSPCC helpline hours. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Changed 28 Dec 2026 after Astra roll-12 (Q04, Q09, Q11, Q12, Q16) and the emergency thread's shared item 0 (999 or 101, 28 December): new words are pending Ben's sign-off.",
       "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
       "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
