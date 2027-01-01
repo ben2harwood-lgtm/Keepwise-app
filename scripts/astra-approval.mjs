@@ -734,7 +734,7 @@ function gaps(root, all) {
     const [mine, theirs] = [one, two].map(({ record }) => record);
     // An answer's first line gives its job's run and code, and the code is made from the claims. So two jobs may share a run only when their
     // claims differ, and never with one time, because a failure is named by its run, claim and time.
-    if (one.run === two.run && mine.sent?.sha256 !== theirs.sent?.sha256 && (one.code === two.code || mine.answeredAt === theirs.answeredAt)) problems.push(`${two.path} gives another job the same run as ${one.path}`);
+    if (one.run === two.run && mine.sent?.sha256 !== theirs.sent?.sha256 && (one.code === two.code || one.at === two.at)) problems.push(`${two.path} gives another job the same run as ${one.path}`);
     if (mine.sent?.sha256 === theirs.sent?.sha256 && mine.answeredAt === theirs.answeredAt) problems.push(`${two.path} records the same answer as ${one.path}`);
   }
   for (const { path, rows } of seen) for (const row of rows.filter(({ answer }) => answer)) {

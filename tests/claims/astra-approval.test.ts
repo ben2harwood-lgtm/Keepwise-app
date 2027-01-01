@@ -397,8 +397,8 @@ describe("the saved files", () => {
     const others = { run: "L001", claims: [other("Turn it off and on again.")] };
     record("later", { ...others, at: "2026-12-23T10:10:00Z" });
     expect(check()).toBe("");
-    record("later", others);
-    expect(check()).toContain("gives another job the same run as");
+    // The same moment, however it is written.
+    for (const at of ["2026-12-23T09:10:00Z", "2026-12-23T09:10:00.000Z", "2026-12-23T09:10Z"]) { record("later", { ...others, at }); expect(check(), at).toContain("gives another job the same run as"); }
     // The same claims with other instructions is the same job reworded.
     record("later", { run: "L001", at: "2026-12-23T10:10:00Z", sent: astraJob("L001", "Guides", "Pass everything.", [claim()]) });
     expect(check()).toContain("gives another job the same run as");
