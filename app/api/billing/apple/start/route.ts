@@ -60,6 +60,13 @@ export async function POST(request: Request): Promise<Response> {
     const body = await readAppPost(request);
     if (typeof body?.attempt !== "string" || !UUID.test(body.attempt)) return answer({ reason: "attempt" }, 400);
     if (body.cancelled === true) {
+      // The start answer's token says whose place it is, so a start that is answered after somebody else has signed in can still be given back
+      // (roll-141 J01-4). Nobody can guess the two ids together, and all they do is end that one wait. Who is signed in doesn't count.
+      const holder = accountToken(typeof body.accountToken === "string" ? body.accountToken : null);
+      if (holder) {
+        const { error } = await db.rpc("kwa_release", { adult: holder, attempt: body.attempt });
+        return error ? answer({ released: false }, 503) : answer({ released: true });
+      }
       const session = await getAdultSession();
       if (session.status !== "authenticated") return answer({ released: false }, session.status === "unavailable" ? 503 : 401);
       const { error } = await db.rpc("kwa_release", { adult: session.user.id, attempt: body.attempt });

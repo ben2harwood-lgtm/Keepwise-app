@@ -1,7 +1,7 @@
 /**
  * The iPhone app's side of Apple purchases (A7 client, roll-46 J01-5, J01-7, J01-10), against membership's contract:
  *  - POST /api/billing/apple/start {productId, attempt, account, appTransaction?} before Apple's sheet: 200 {accountToken, account} gives the
- *    appAccountToken, 409 {reason} means no sheet, 401 means sign in. {attempt, cancelled: true} after
+ *    appAccountToken, 409 {reason} means no sheet, 401 means sign in. {attempt, cancelled: true, accountToken?} after
  *    the sheet was closed without buying gives the household's place back. {productId, attempt, account, waiting: true} says Apple is waiting
  *    for somebody's approval, so the place is held longer.
  *  - POST /api/billing/apple/transaction {signedTransaction, restore}: 200 {recorded: true, access, until, account}
@@ -155,12 +155,13 @@ export function newAttempt(): string {
 }
 
 const RELEASE_TRIES_MS = [0, 1_000, 3_000];
-/** Nothing was bought (the sheet was closed or never opened): gives the attempt's place back. False when the server didn't hear, so the attempt goes on. */
-export async function releasePurchase(attempt: string): Promise<boolean> {
+/** Nothing was bought (the sheet was closed or never opened): gives the attempt's place back. False when the server didn't hear, so the attempt goes on.
+ * accountToken: the start answer's, so the place is always looked for on the account that held it, whoever is signed in by now. */
+export async function releasePurchase(attempt: string, accountToken?: string): Promise<boolean> {
   // Awaited, so a late try can never reach the next press of Subscribe. A lost one would keep the household waiting for 26 hours.
   for (const wait of RELEASE_TRIES_MS) {
     if (wait) await new Promise(resolve => setTimeout(resolve, wait));
-    const reply = await post(APPLE_START_PATH, { attempt, cancelled: true });
+    const reply = await post(APPLE_START_PATH, { attempt, cancelled: true, ...(accountToken ? { accountToken } : {}) });
     if (reply && reply.status < 500) return reply.status === 200 && reply.answer.released === true;
   }
   return false;

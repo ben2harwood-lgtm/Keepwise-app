@@ -30,6 +30,14 @@ export { appleStore, sendTransaction, type AppleStore, type StoreProduct } from 
  */
 type Status = "idle" | "confirming" | "awaiting" | "uncertain" | "otherAccount" | "needsSupport" | "notNow" | "signIn" |
   "failed" | "unavailable";
+/** One press of Subscribe. token: the start answer's, so its place can be given back after somebody else has signed in. Unsure: Apple said it failed once. */
+type Attempt = { readonly id: string; unsure: boolean; token?: string; release?: Promise<boolean> };
+/**
+ * What this screen knows about one signed-in account. A refresh, or switching away and back, keeps it (roll-141).
+ * rest: a payment that nobody can rule out, whatever the screen shows now. Nothing here clears it.
+ */
+type Owner = { attempt: Attempt | null; rest: Unresolved | "idle"; delivering: number; restoring: boolean; sheet: boolean };
+type Unresolved = "awaiting" | "uncertain" | "otherAccount" | "needsSupport" | "signIn";
 const NO_BUYING: readonly Status[] = ["confirming", "awaiting", "uncertain", "otherAccount", "needsSupport", "notNow", "signIn", "unavailable"];
 
 /**
@@ -73,12 +81,11 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash, b
   const [busy, setBusy] = useState(false);
   const [hasStore, setHasStore] = useState(false);
   const [looked, setLooked] = useState(false); // Whether StoreKit has said if an earlier purchase is still waiting.
-  // Each showing of the screen (for one account): gone once it has closed or the account changed, which stops its
-  // retries and keeps its late answers off the screen.
+  // Each look at the store: gone once the screen has closed, refreshed or changed account.
   const [life] = useState({ current: { gone: false } });
-  /** Roll-106 Q06 J01-1: this purchase attempt's id. Kept until Apple's sheet was closed and the server has given its place back. Unsure: Apple said it failed once. */
-  const [attempt] = useState({ id: null as string | null, unsure: false });
-  const [shownFor] = useState({ key: null as string | null }); // Whose screen the state below belongs to.
+  // Each account's own record, and whose screen this is. Nothing of one account ever shows, or is sent, for another.
+  const [owners] = useState(() => new Map<string, Owner>());
+  const [shownFor] = useState({ current: null as Owner | null });
   /** What the last Restore came to, when it brought nothing. It never changes the buy buttons. */
   const [restored, setRestored] = useState<"nothing" | "failed" | null>(null);
   // J01-1 to J01-3: no buy button until what the plan includes and all the UK information are approved, and shown with its own prices.
@@ -86,43 +93,74 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash, b
   const factsReady = keyFactsReady(gated);
   const informed = (product: StoreProduct) => isPreviewSite() || (factsReady && planFacts(gated, product) !== null && planIncludes(gated, product) !== null);
 
+  /** Whether the screen is open and still about this account. A refresh doesn't change that. */
+  const live = (owner: Owner) => shownFor.current === owner && !life.current.gone;
+  /** Something may already be paid for, or is being looked for: no sheet opens over it. */
+  const unresolved = (owner: Owner) => owner.rest !== "idle" || owner.delivering > 0 || owner.restoring;
+  function hold(owner: Owner, state: Unresolved) {
+    owner.rest = state;
+    if (live(owner)) setStatus(state);
+  }
+
   /**
    * J01-5: what the server's answers come to. Recorded (and so finished) anywhere: the account page.
    * Unconfirmed (recorded, but the answer named no account to compare): finished nowhere, and the account page says how it stands.
    */
-  function settle(results: Sent[], showing: { gone: boolean }) {
-    if (showing.gone) return;
-    if (results.some(r => r.kind === "recorded" || r.kind === "unconfirmed")) window.location.assign(COMPLETED_PATH);
-    else if (results.some(r => r.kind === "sign-in")) setStatus("signIn");
-    else if (results.some(r => r.kind === "kept" && r.reason === "other_account")) setStatus("otherAccount");
-    else if (results.some(r => r.kind === "kept")) setStatus("needsSupport");
-    // Roll-113 H04 J01-2: all of them ended long ago for an account that has gone. Nothing is waiting, so they can buy again.
-    else if (results.length && results.every(r => r.kind === "over")) setStatus(now => now === "confirming" ? "idle" : now);
+  function settle(results: Sent[], owner: Owner) {
+    // Still counted as under way, so no sheet opens and no button comes back while the next page loads.
+    if (live(owner) && results.some(r => r.kind === "recorded" || r.kind === "unconfirmed")) return window.location.assign(COMPLETED_PATH);
+    owner.delivering -= 1;
+    if (!live(owner)) {
+      // It may have been judged under somebody else's sign-in, so only that it is not settled is remembered.
+      if (results.some(r => r.kind !== "recorded" && r.kind !== "over")) hold(owner, "uncertain");
+      return;
+    }
+    if (results.some(r => r.kind === "sign-in")) hold(owner, "signIn");
+    else if (results.some(r => r.kind === "kept" && r.reason === "other_account")) hold(owner, "otherAccount");
+    else if (results.some(r => r.kind === "kept")) hold(owner, "needsSupport");
+    // Roll-113 H04 J01-2: all of them ended long ago for an account that has gone. They can buy again, unless something else is
+    // still unresolved (roll-141 J01-3).
+    else if (owner.delivering === 0 && results.every(r => r.kind === "over")) setStatus(now => now === "confirming" ? owner.rest : now);
     // Retry: still confirming. The transaction stays unfinished for StoreKit to redeliver.
   }
 
   /** account: who must be signed in for the purchase to be finished here (the page's, or this purchase's start answer). */
-  function deliver(signedTransactions: string[], restore: boolean, account: string | null = accountHash) {
+  function deliver(signedTransactions: string[], restore: boolean, owner: Owner, account = accountHash) {
     const store = appleStore();
     if (!store) return;
-    const showing = life.current;
-    void Promise.all(signedTransactions.map(jws => deliverTransaction(store, jws, restore, () => showing.gone, account)))
-      .then(results => settle(results, showing));
+    owner.delivering += 1;
+    if (live(owner)) setStatus("confirming");
+    void Promise.all(signedTransactions.map(jws => deliverTransaction(store, jws, restore, () => !live(owner), account)))
+      .then(results => settle(results, owner));
+  }
+
+  /** Takes in what StoreKit holds for this account. False: nothing. */
+  function found({ signedTransactions, unverified = 0, waiting }: { signedTransactions: string[]; unverified?: number; waiting?: { account: string }[] },
+    restore: boolean, owner: Owner): boolean {
+    // Ask to Buy still waiting for a parent: not unfinished yet, so only the phone's own note says so. Another
+    // account's request on this phone is not this adult's purchase, and says nothing here. A parent may have declined it.
+    const asked = Array.isArray(waiting) && waiting.some(({ account }) => !account || account === accountHash);
+    if (unverified > 0) hold(owner, "awaiting"); // Roll-85 Q02 J01-5: possibly paid, never "nothing found".
+    else if (asked) hold(owner, "uncertain");
+    if (signedTransactions.length) deliver(signedTransactions, restore, owner);
+    return unverified > 0 || asked || signedTransactions.length > 0;
   }
 
   useEffect(() => {
+    const previous = life.current;
     const showing = { gone: false };
     life.current = showing;
-    // Another account (or signed in or out) since the last look: start again, so nothing shown is about the other one.
     const key = JSON.stringify([signedIn, accountHash]);
-    if (shownFor.key !== null && shownFor.key !== key) {
-      setStatus("idle");
+    const owner: Owner = owners.get(key) ?? { attempt: null, rest: "idle", delivering: 0, restoring: false, sheet: false };
+    owners.set(key, owner);
+    if (shownFor.current && shownFor.current !== owner) {
+      // Another account (or signed in or out) since the last look: start again, so nothing shown is about the other one.
+      setStatus(owner.delivering ? "confirming" : owner.rest);
       setRestored(null);
       setLooked(false);
-      attempt.id = null;
-      attempt.unsure = false;
-    }
-    shownFor.key = key;
+      setBusy(owner.restoring || owner.sheet);
+    } else if (previous.gone) setBusy(owner.restoring || owner.sheet); // A refresh: Apple's sheet or Restore may still be open.
+    shownFor.current = owner;
     const store = appleStore();
     if (!store) {
       setStatus("unavailable");
@@ -130,21 +168,15 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash, b
     }
     setHasStore(true);
     // Bought before and not yet confirmed, then the screen was closed: never show a buy button over it.
-    if (signedIn) store.unfinished().then(({ signedTransactions, unverified, waiting }) => {
+    if (signedIn) store.unfinished().then(held => {
       if (showing.gone) return;
-      if (signedTransactions.length) {
-        setStatus("confirming");
-        deliver(signedTransactions, false);
-      } else if (unverified > 0) setStatus("awaiting");
-      // Ask to Buy still waiting for a parent: not unfinished yet, so only the phone's own note says so. Another
-      // account's request on this phone is not this adult's purchase, and says nothing here. A parent may have declined it.
-      else if (Array.isArray(waiting) && waiting.some(({ account }) => !account || account === accountHash)) setStatus("uncertain");
+      found(held, false, owner);
       setLooked(true);
-    }, () => { if (!showing.gone) setStatus("unavailable"); });
-    if (buying) store.products({ ids: productIds }).then(({ products: found }) => {
+    }, () => { if (!showing.gone) setStatus(now => UNDER_WAY.includes(now) ? now : "unavailable"); });
+    if (buying) store.products({ ids: productIds }).then(({ products: offered }) => {
       if (showing.gone) return;
       // Only one-month and one-year plans, in the order of lib/apple-iap/config.ts. Prices come from StoreKit only.
-      const known = productIds.flatMap(id => found.filter(p => p.id === id && p.periodValue === 1 &&
+      const known = productIds.flatMap(id => offered.filter(p => p.id === id && p.periodValue === 1 &&
         (p.periodUnit === "month" || p.periodUnit === "year")));
       setProducts(known);
       // Never over what an earlier purchase shows (confirming, awaiting): only an untouched screen says "not available".
@@ -155,12 +187,11 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash, b
       if (!signedIn || showing.gone) return;
       // Roll-85 Q05 W2.4, Q02 J01-4: Subscribe goes the moment a transaction arrives, before the server has answered.
       setRestored(null); // Something was found after all.
-      setStatus("confirming");
-      deliver([signedTransaction], false);
+      deliver([signedTransaction], false, owner);
     });
     // Roll-85 Q02 J01-5: one the phone couldn't verify may already be paid for: waiting, and no Subscribe.
     const unverified = store.addListener("unverified", () => {
-      if (signedIn && !showing.gone) setStatus("awaiting");
+      if (signedIn && !showing.gone) hold(owner, "awaiting");
     });
     return () => {
       showing.gone = true;
@@ -170,96 +201,111 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash, b
   }, [productIds, signedIn, accountHash, buying]); // eslint-disable-line react-hooks/exhaustive-deps
 
   /** The server holds a place for 26 hours from the start, so every way out that surely bought nothing gives it back. */
-  async function giveBack() {
-    if (attempt.id && !attempt.unsure && await releasePurchase(attempt.id)) attempt.id = null;
+  function giveBack(owner: Owner, press: Attempt) {
+    if (owner.attempt !== press || press.unsure) return;
+    press.release = releasePurchase(press.id, press.token);
+    return press.release;
   }
 
   async function buy(product: StoreProduct) {
     const productId = product.id;
     const store = appleStore();
-    if (!store || !signedIn || busy) return;
+    const owner = shownFor.current;
+    if (!store || !owner || !signedIn || busy || owner.sheet || unresolved(owner)) return;
     if (!buying || !informed(product)) return; // J01-2, J01-3: never a purchase without the UK information and the renewal line.
     const showing = life.current;
+    let opened = false;
     setBusy(true);
     setRestored(null);
-    let sheet = false;
     try {
       // Roll-106 Q07 J01-2: looked at again now, not only when the screen opened: an earlier purchase may have moved on since. The phone's
       // note of a waiting one goes after 24 hours, which proves nothing, so the server is asked next as well.
       const held = await store.unfinished();
-      if (showing.gone) return;
-      if (held.signedTransactions.length) {
-        setStatus("confirming");
-        return deliver(held.signedTransactions, false);
-      }
-      if (held.unverified > 0) return setStatus("awaiting");
-      if (held.waiting?.some(({ account }) => !account || account === accountHash)) return setStatus("uncertain");
-      const asked = attempt.id ??= newAttempt();
+      if (showing.gone || found(held, false, owner)) return;
+      // An earlier press may still be giving its place back. Never reuse its id until it has answered.
+      const prior = owner.attempt;
+      const released = prior?.release && await prior.release;
+      if (showing.gone || owner.attempt !== prior || unresolved(owner)) return;
+      // A retry keeps the reservation, but its late answers are told apart from the earlier press's.
+      const press: Attempt = { id: prior && !released ? prior.id : newAttempt(), unsure: prior?.unsure ?? false };
+      owner.attempt = press;
       // J01-5: the server first says whether this account may buy, and gives the token Apple links the purchase to.
-      const start = await startPurchase(productId, attempt.id, accountHash, reviewer ? store : null);
-      const other = start.kind === "go" && accountHash !== null && start.account !== accountHash;
-      if (showing.gone && start.kind === "go") await giveBack();
-      if (showing.gone) return; // The screen closed, or another adult signed in, while the server answered: no sheet.
+      const start = await startPurchase(productId, press.id, accountHash, reviewer ? store : null);
+      if (start.kind === "go") press.token = start.accountToken;
+      // No sheet: the screen closed, refreshed or changed account while the server answered, or a payment nobody can rule out turned up
+      // meanwhile (roll-141 J01-3, J01-4).
+      if (showing.gone || owner.attempt !== press || owner.sheet || unresolved(owner)) {
+        if (start.kind === "go") await giveBack(owner, press);
+        return;
+      }
       if (start.kind === "sign-in") return setStatus("signIn");
       if (start.kind === "refused") return setStatus("notNow");
       if (start.kind === "unavailable" || start.kind === "failed") { // No sheet opened, so nothing was bought. Unavailable: the server's token is unusable.
         setStatus(start.kind);
-        return await giveBack();
+        await giveBack(owner, press);
+        return;
       }
       // Roll-85 Q02 J01-3: the server's answer must be about the adult this screen belongs to (the page always passes
       // that adult's mark when someone is signed in). Another account has signed in since the screen was drawn: no
       // sheet, and the screen asks to sign in again.
-      if (other) {
+      if (accountHash !== null && start.account !== accountHash) {
         setStatus("signIn");
-        return await giveBack();
+        await giveBack(owner, press);
+        return;
       }
-      sheet = true;
+      opened = owner.sheet = true;
       const result = await store.purchase({ productId, appAccountToken: start.accountToken, account: start.account,
         ...(start.testShopOnly ? { testShopOnly: true } : {}) });
+      // Whatever Apple says is about this account, also after a refresh. While another account is signed in, nothing is sent for it
+      // except its place given back: a purchase stays unfinished in StoreKit until its own account returns.
+      const shown = shownFor.current === owner;
       if (result.status === "purchased-verified" && result.signedTransaction) {
-        setStatus("confirming");
-        deliver([result.signedTransaction], false, accountHash ?? start.account);
+        if (shown) deliver([result.signedTransaction], false, owner, accountHash ?? start.account);
       } else if (result.status === "purchased-verified" || result.status === "purchased-unverified") {
-        setStatus("awaiting"); // Payment may already have happened: never a failure, never another purchase.
+        hold(owner, "awaiting"); // Payment may already have happened: never a failure, never another purchase.
       } else if (result.status === "pending") {
-        setStatus("uncertain"); // Waiting for a parent or the bank, who may say no.
-        void waitingPurchase(productId, attempt.id, accountHash);
+        hold(owner, "uncertain"); // Waiting for a parent or the bank, who may say no.
+        if (shown) void waitingPurchase(productId, press.id, accountHash);
       }
       // After Apple's sheet, "failed" can very rarely follow a payment that went through. The place is kept, so the website can't take a
       // second one, and the same attempt may be pressed again here. A later Cancel says nothing about this one either (roll-122 J01-3).
       // Only when the app says that no sheet opened is it given back.
       else if (result.status === "failed") {
-        if (attempt.id !== asked) return; // Another account has signed in since: this is not about them.
-        setStatus("failed");
-        if (result.sheetOpened === false) await giveBack(); else attempt.unsure = true;
+        if (live(owner) && !unresolved(owner)) setStatus("failed");
+        if (result.sheetOpened === false) await giveBack(owner, press); else press.unsure = true;
       }
-      else await giveBack(); // Cancelled: nothing was bought, and nothing changes on the screen.
+      else await giveBack(owner, press); // Cancelled: nothing was bought, and nothing changes on the screen.
     } catch {
       // Roll-85 Q05 W2.11: once Apple's sheet may have opened, a broken answer says nothing about the payment.
-      if (!showing.gone) setStatus(sheet ? "uncertain" : "failed");
+      if (opened) hold(owner, "uncertain");
+      else if (!showing.gone && !unresolved(owner)) setStatus("failed");
     } finally {
-      setBusy(false);
+      if (opened) owner.sheet = false;
+      // A press that a refresh ended before any sheet no longer has the buttons.
+      if (live(owner) && (opened || !showing.gone)) setBusy(false);
     }
   }
 
   /** J01-7: available whether or not products loaded, only while signed in, and every outcome shows. */
   async function restore() {
     const store = appleStore();
-    if (!store || !signedIn || busy) return;
+    const owner = shownFor.current;
+    if (!store || !owner || !signedIn || busy || owner.restoring || owner.sheet) return;
+    owner.restoring = true;
     setBusy(true);
     setRestored(null);
     setStatus(now => now === "failed" ? "idle" : now); // About an earlier press of Subscribe, not this one.
     try {
-      const { signedTransactions, unverified } = await store.restore();
-      if (signedTransactions.length) {
-        setStatus("confirming");
-        deliver(signedTransactions, true);
-      } else if ((unverified ?? 0) > 0) setStatus("awaiting"); // Roll-85 Q02 J01-5: possibly paid, never "nothing found".
-      else setRestored("nothing");
+      const held = await store.restore();
+      // Another account is signed in: nothing is sent for this one, but what may be paid for is remembered.
+      if (shownFor.current !== owner) {
+        if (held.signedTransactions.length || (held.unverified ?? 0) > 0) hold(owner, "uncertain");
+      } else if (!found(held, true, owner) && live(owner)) setRestored("nothing");
     } catch {
-      setRestored("failed");
+      if (live(owner)) setRestored("failed");
     } finally {
-      setBusy(false);
+      owner.restoring = false;
+      if (live(owner)) setBusy(false);
     }
   }
 

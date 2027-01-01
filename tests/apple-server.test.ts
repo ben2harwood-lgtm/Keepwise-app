@@ -454,6 +454,13 @@ describe("the doors", () => {
     const closing = signedIn(here()); const closed = await (await import("../app/api/billing/apple/start/route")).POST(post("/api/billing/apple/start", { attempt: ATTEMPT, cancelled: true }));
     expect([closed.status, await closed.json(), closing.rpc.mock.calls]).toEqual([200, { released: true }, [["kwa_release", { adult: adult.id, attempt: ATTEMPT }]]]);
     expect((await go({ status: "absent" }, {}, { attempt: ATTEMPT, cancelled: true }))[0]).toBe(401);
+    // With the start answer's token: that account's place, whoever is signed in by now, and never the other's (roll-141 J01-4).
+    const first = "0b0c6f3e-6a4b-4c1e-9f7a-2d3e4f5a6b7c";
+    for (const session of [here(), { status: "absent" }]) {
+      const late = signedIn(session); const freed = await (await import("../app/api/billing/apple/start/route")).POST(post("/api/billing/apple/start", { attempt: ATTEMPT, cancelled: true, accountToken: first }));
+      expect([freed.status, await freed.json(), late.rpc.mock.calls]).toEqual([200, { released: true }, [["kwa_release", { adult: first, attempt: ATTEMPT }]]]);
+    }
+    expect((await go({ status: "absent" }, {}, { attempt: ATTEMPT, cancelled: true, accountToken: "me" }))[0]).toBe(401);
     // Waiting for approval: that attempt's place is held longer (roll-113 H04 J01-1).
     const waits = { productId: "uk.keepwise.family.monthly", attempt: ATTEMPT, account: accountMark(adult.id), waiting: true };
     const asked = signedIn(here()); const held = await (await import("../app/api/billing/apple/start/route")).POST(post("/api/billing/apple/start", waits));
