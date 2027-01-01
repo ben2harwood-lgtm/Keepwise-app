@@ -169811,7 +169811,7 @@
     },
     {
       "id": "CLM-1227-082",
-      "wording": "When you start a purchase in our iPhone app, we also keep the membership you chose, when you started, a random code for that purchase and a time limit, so you don’t pay twice. The limit is 26 hours, and starts again each time we hear that the purchase is still waiting. We remove this waiting record when Apple confirms a running subscription for that membership and we find a payment for your account that was made since you started and hasn’t been refunded. We also try to remove it when you cancel the purchase or it stops before Apple’s payment screen opens, unless an earlier try may have gone through. Otherwise our regular clean-up removes it once the time has passed.",
+      "wording": "When you start a purchase in our iPhone app, we also keep the membership you chose, when you started, a random code for that purchase and a time limit, so you don’t pay twice. The limit is 26 hours, and starts again when you retry the same purchase or each time we hear that it is still waiting. We remove this waiting record when Apple confirms a running subscription for that membership and we find a payment for your account that was made since you started and hasn’t been refunded. We also try to remove it when you cancel the purchase or the app reports that it stopped before Apple’s payment screen opened, unless an earlier try may have gone through. Otherwise our regular clean-up removes it once the time has passed.",
       "sources": [
         "lib/privacy-app-words.ts"
       ],
