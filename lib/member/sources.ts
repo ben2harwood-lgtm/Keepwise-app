@@ -15,7 +15,7 @@ const officialPages: Record<string, Page> = Object.fromEntries([
     url: "https://support.apple.com/en-gb/108806" },
   { title: "Manage your child’s app permissions", publisher: "Google For Families Help",
     url: "https://support.google.com/families/answer/10436839?hl=en" },
-  { title: "Taking photos in schools", publisher: "Information Commissioner’s Office",
+  { title: "Taking photos in schools", publisher: "Information Commission (ICO)",
     url: "https://ico.org.uk/for-the-public/schools/photos/" },
   { title: "Generative artificial intelligence (AI) in education", publisher: "Department for Education, for England", date: "2025-08-12",
     url: "https://www.gov.uk/government/publications/generative-artificial-intelligence-in-education/generative-artificial-intelligence-ai-in-education" },
