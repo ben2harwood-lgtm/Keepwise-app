@@ -137,8 +137,9 @@ export async function missedNotices(store: AppleStore, from: number, to: number,
   const signed = (list as { signedPayload?: unknown }[]).map(item => item?.signedPayload);
   if (!signed.every((one): one is string => typeof one === "string" && one !== "")) throw new AppleUnavailable(200);
   const next = answer.hasMore ? answer.paginationToken : null;
-  if (next !== null && (typeof next !== "string" || !next)) throw new AppleUnavailable(200);
-  return { next, signed };
+  // With more to come, a missing token is never the end, not even a null one.
+  if (answer.hasMore && (typeof next !== "string" || !next)) throw new AppleUnavailable(200);
+  return { next: next as string | null, signed };
 }
 
 /** Tells Apple whose purchase this is, once support has checked the order number (docs/launch/APPLE-SUBSCRIPTIONS.md). Its messages then

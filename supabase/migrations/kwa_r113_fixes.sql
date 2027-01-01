@@ -31,14 +31,15 @@ language sql security definer set search_path = public, pg_temp as $$
   insert into kwa_alerts(key, kind) select distinct 'unread:' || m, 'not_read' from unnest(marks) m where m is not null on conflict (key) do nothing
 $$;
 -- The check should have gone back to `since`, but Apple keeps its list only from `kept`. What came in between is lost, so a purchase begun
--- before `kept` can't be ruled out. The case is dated `kept`: purchases begun later aren't held for it.
+-- before `kept` can't be ruled out. The case is dated `kept`: purchases begun later aren't held for it. It is named by both times, so if a
+-- run opens it and then can't move the check on, the next run's longer gap is a case of its own, told to support by itself: closing the
+-- shorter one never closes that (roll-155 Q01 J01-2).
 create function kwa_note_gap(env text, since timestamptz, kept timestamptz) returns void
 language plpgsql security definer set search_path = public, pg_temp as $$
 begin
   if since is null or kept is null or env is null then raise exception 'apple_gap'; end if;
-  insert into kwa_alerts(key, kind, created_at) values ('gap:' || env || ':' || to_char(since at time zone 'utc', 'YYYY-MM-DD"T"HH24:MI:SS'), 'history_gone', kept)
-    on conflict (key) do update set created_at = greatest(kwa_alerts.created_at, excluded.created_at), closed_at = null,
-      told_at = case when kwa_alerts.closed_at is null then kwa_alerts.told_at end;
+  insert into kwa_alerts(key, kind, created_at) values ('gap:' || env || ':' || to_char(since at time zone 'utc', 'YYYY-MM-DD"T"HH24:MI:SS.MS')
+    || '/' || to_char(kept at time zone 'utc', 'YYYY-MM-DD"T"HH24:MI:SS.MS'), 'history_gone', kept) on conflict (key) do nothing;
 end $$;
 -- As in kwa_apple.sql. Before the first run it goes back a week, or to the oldest purchase still waiting to be settled.
 create or replace function kwa_read_to(env text) returns timestamptz

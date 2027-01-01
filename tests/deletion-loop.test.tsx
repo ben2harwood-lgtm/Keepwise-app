@@ -187,22 +187,44 @@ describe("deleting now, beside deleting at the end (Astra roll-46 Q04 J01-1)", (
   it("offers both, says what is lost, and still offers it after a deletion was scheduled", async () => {
     approve(); const html = await page();
     expect(html).toContain("Delete my account when my membership ends on 2 June 2030"); expect(html).toContain('value="delete-now"');
-    expect(html).toContain("everyone covered by your membership loses access"); expect(html).toContain("we also refund that renewal payment");
+    expect(html).toContain("everyone covered by your membership loses access"); expect(html).toContain("We automatically refund the whole of any payment for your current membership that is still in its cancellation period.");
     // One refund line, and it allows for that renewal (roll-80 Q11 J01-2, Q14 J01-1).
-    expect(html).toContain("except for a recent renewal"); expect(html).not.toContain("does not give you a refund. Request any refund first."); expect(html).not.toMatch(/£|data-kw-buy|checkout\/system/);
+    expect(html).toContain("we automatically refund recent membership payments, as explained below"); expect(html).not.toContain("does not give you a refund. Request any refund first."); expect(html).not.toMatch(/£|data-kw-buy|checkout\/system/);
     rpc.mockResolvedValueOnce({ data: { due: period, pending: false } }); const queued = await page();
     expect(queued).toContain("Cancel scheduled deletion"); expect(queued).toContain('value="delete-now"');
     subs[0].status = "past_due"; expect(await page()).not.toContain('value="delete-now"');
   });
   it("stores both halves, sends the record and asks Stripe, and a Stripe fault leaves them stored", async () => {
-    const row = { key: "k1", notified_at: "2027-01-10T10:00:00Z" };
+    const row = { key: "k1", notified_at: "2027-01-10T10:00:00Z", action: "end-now", invoice_id: null };
     for (const answer of [() => mocks.process.mockResolvedValueOnce(true), () => mocks.process.mockRejectedValueOnce(new Error("stripe"))]) {
       answer(); rpc.mockResolvedValueOnce({ data: [row] });
       expect((await submit("delete-now", { period })).headers.get("location")).toContain("state=ending");
     }
-    expect(rpc).toHaveBeenCalledWith("kwe_delete_now", expect.objectContaining({ adult: "adult", sub: "own", period_end: period }));
+    expect(rpc).toHaveBeenCalledWith("kwe_delete_now", expect.objectContaining({ adult: "adult", sub: "own", period_end: period, refunds: [] }));
     expect(mocks.send).toHaveBeenCalledWith(expect.anything(), "k1");
-    expect(mocks.process).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ id: "own" }), { action: "end-now", invoice_id: null, ...row }, "recovery");
+    expect(mocks.process).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ id: "own" }), row, "recovery");
+  });
+  it("gives back every payment still in its time to cancel, by itself, and no other (roll-152 D507)", async () => {
+    const day = (n: number) => new Date(Date.now() + n * 86_400_000).toISOString();
+    const paid = (invoice: string, days: number, more = {}) => ({ subscription_id: "own", invoice_id: invoice, payment_id: `pi_${invoice}`, amount_pence: 1100, renewal: false, paid_at: day(days),
+      cancel_info_at: day(days), dispatched_at: day(days), info_duty_met: true, contract_made: day(days), period_end: day(days + 30), refunded: false, ...more });
+    const old = (invoice: string, more = {}) => paid(invoice, -70, more);
+    const asked = async (...rows: object[]) => { payments = rows as Record<string, unknown>[]; rpc.mockClear(); rpc.mockResolvedValueOnce({ data: [] }); await submit("delete-now", { period });
+      return (rpc.mock.calls.find(([name]) => name === "kwe_delete_now")![1] as { refunds: string[] }).refunds; };
+    expect(await asked(paid("first", -3))).toEqual(["first"]); expect(await asked(old("first"))).toEqual([]);
+    expect(await asked(old("first"), paid("renewed", -2, { renewal: true, contract_made: day(-70), renewed_at: day(-2) }))).toEqual(["renewed"]);
+    expect(await asked(paid("first", -3, { refunded: true }))).toEqual([]);
+    // Our cancellation details never arrived, so that first payment has longer, and a renewal since goes back as well.
+    expect(await asked(old("first", { cancel_info_at: null, dispatched_at: null, info_duty_met: false }), paid("renewed", -2, { renewal: true, contract_made: day(-70), renewed_at: day(-2) }))).toEqual(["first", "renewed"]);
+    Object.assign(subs[0], { upgrade_invoice: "up" }); expect(await asked(old("first"), paid("up", -1, { renewal: true }))).toEqual(["up"]); expect(await asked(paid("first", -3), paid("up", -1, { renewal: true }))).toEqual(["first", "up"]);
+  });
+  it("asks Stripe for the ending first and then each refund, and one that fails never keeps back another", async () => {
+    const at = "2027-01-10T10:00:00Z"; const rows = [{ key: "k1", notified_at: at, action: "end-now", invoice_id: null }, { key: "k2", notified_at: at, action: "refund", invoice_id: "in_1" }, { key: "k3", notified_at: at, action: "refund", invoice_id: "in_2" }];
+    mocks.process.mockRejectedValueOnce(new Error("stripe")); rpc.mockResolvedValueOnce({ data: rows });
+    expect((await submit("delete-now", { period })).headers.get("location")).toContain("state=ending");
+    expect(mocks.process.mock.calls.map(c => c[2])).toEqual(rows); expect(mocks.send.mock.calls.map(c => c[1])).toEqual(["k1", "k2", "k3"]);
+    mocks.process.mockClear(); rpc.mockResolvedValueOnce({ data: [rows[1]] }); // No ending stored: nothing is asked of Stripe.
+    expect((await submit("delete-now", { period })).headers.get("location")).toContain("state=held"); expect(mocks.process).not.toHaveBeenCalled();
   });
   it("does nothing for a stale page, a missing period or a refusal", async () => {
     expect((await submit("delete-now", { period: "2031-01-01" })).headers.get("location")).toContain("state=membership");

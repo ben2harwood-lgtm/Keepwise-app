@@ -257,7 +257,7 @@ describe("the daily check", () => {
   });
   it("never takes an empty or malformed answer for a list with nothing missed (roll-150 Q01 J01-1)", async () => {
     const good = { notificationHistory: [], hasMore: false };
-    const answers = [null, {}, [], { hasMore: false }, { notificationHistory: [] }, { ...good, notificationHistory: null }, { ...good, notificationHistory: {} }, { ...good, hasMore: "false" }, { ...good, hasMore: true },
+    const answers = [null, {}, [], { hasMore: false }, { notificationHistory: [] }, { ...good, notificationHistory: null }, { ...good, notificationHistory: {} }, { ...good, hasMore: "false" }, { ...good, hasMore: true }, { ...good, hasMore: true, paginationToken: null }, { ...good, hasMore: true, paginationToken: 7 },
       { ...good, hasMore: true, paginationToken: "" }, { ...good, notificationHistory: [{}] }, { ...good, notificationHistory: [null] }, { ...good, notificationHistory: [{ signedPayload: "" }] }];
     for (const answer of [...answers, good]) {
       const db = database({ kwa_unseen: [], kwa_to_check: [], kwa_alerts_due: [] });

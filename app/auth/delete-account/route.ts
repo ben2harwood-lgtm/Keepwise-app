@@ -4,7 +4,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getAdultSession, getAuthClient, verifyProviderIdentity } from "../../../lib/auth/session";
 import { adultTag } from "../../../lib/household/adult-tag";
 import { getDb } from "../../../lib/db";
-import { canEndNow, memberSubscription } from "../../../lib/billing/membership-account";
+import { canEndNow, deletionRefunds, memberSubscription } from "../../../lib/billing/membership-account";
 import { processCancellation, requestCancellation } from "../../../lib/notices/acknowledgement";
 import { sendAcknowledgement } from "../../../lib/notices/quick-send";
 import { ERASURE_COOKIE, freshForDeletion, erasureReceipt, eraseAccount, finishErasure, readReceipt, receiptCookie } from "../../../lib/account-erasure";
@@ -22,13 +22,17 @@ async function changeMembership(db: SupabaseClient, user: AccessUser, action: st
     if (period !== sub.currentPeriodEnd || !["active", "trialing"].includes(sub.status)) return "membership";
   }
   if (action === "delete-now") {
-    const { data, error } = await db.rpc("kwe_delete_now", { adult, sub: sub.id, period_end: sub.currentPeriodEnd, sent_at: notifiedAt.toISOString() });
-    const row = Array.isArray(data) && data.length === 1 ? data[0] : null;
-    if (error || typeof row?.key !== "string" || typeof row.notified_at !== "string") return "held";
-    sendAcknowledgement(db, row.key);
-    // Both halves are stored. If Stripe can't be asked now, the notices job asks again, and the page says it is being finished.
+    const { data, error } = await db.rpc("kwe_delete_now", { adult, sub: sub.id, period_end: sub.currentPeriodEnd, sent_at: notifiedAt.toISOString(),
+      refunds: deletionRefunds(sub, notifiedAt).map(payment => payment.invoice) });
+    const stored: { key: string; notified_at: string; action: "end-now" | "refund"; invoice_id: string | null }[] = Array.isArray(data) ? data : [];
+    if (error || stored[0]?.action !== "end-now" || !stored.every(row => typeof row.key === "string" && typeof row.notified_at === "string")) return "held";
+    for (const row of stored) sendAcknowledgement(db, row.key);
+    // Every part is stored. If Stripe can't be asked now, the notices job asks again, and the page says it is being finished.
     // "recovery" because this membership is paid up, which the first attempt at an ordinary ending refuses.
-    await processCancellation(db, sub, { action: "end-now", invoice_id: null, key: row.key, notified_at: row.notified_at }, "recovery").catch(() => undefined);
+    // The ending first, so nothing more is taken. One part that fails never keeps back another.
+    for (const { action, invoice_id, key, notified_at } of stored) {
+      await processCancellation(db, sub, { action, invoice_id, key, notified_at }, "recovery").catch(() => undefined);
+    }
     return "ending";
   }
   if (action === "queue") {
