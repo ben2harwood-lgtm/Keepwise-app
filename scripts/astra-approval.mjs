@@ -458,19 +458,24 @@ const FILLS = 6;
 function fits(short, long, at, { whole, least }) {
   // The first two words already differ and neither is a gap, as nearly always, so nothing below could match.
   if (short[0] !== long[at] && short[0] !== GAP && long[at] !== GAP) return short.length === 0 && least <= 0 && (!whole || at === long.length);
-  const seen = new Set();
-  const next = [[0, at, 0]];
+  // A place is one number: how far into each, and how many words were the same. `same` never goes above `least`, which is 3 at most.
+  const wide = long.length + 1;
+  const seen = new Set([at * 4]);
+  const next = [at * 4];
+  const go = (i, j, same) => {
+    if (i > short.length || j > long.length) return;
+    const key = (i * wide + j) * 4 + same;
+    if (!seen.has(key)) { seen.add(key); next.push(key); }
+  };
   while (next.length) {
-    const [i, j, same] = next.pop();
+    const key = next.pop();
+    const same = key % 4;
+    const j = ((key - same) / 4) % wide;
+    const i = ((key - same) / 4 - j) / wide;
     if (i === short.length && same >= least && (!whole || j === long.length)) return true;
-    const key = (i * (long.length + FILLS + 2) + j) * 4 + same; // `same` never goes above `least`, which is 3 at most.
-    if (i > short.length || j > long.length || seen.has(key)) continue;
-    seen.add(key);
-    if (i < short.length && short[i] === long[j]) next.push([i + 1, j + 1, Math.min(least, same + (short[i] === GAP ? 0 : 1))]);
-    for (let n = 0; n <= FILLS; n += 1) {
-      if (short[i] === GAP && j + n <= long.length) next.push([i + 1, j + n, same]);
-      if (long[j] === GAP && i + n <= short.length) next.push([i + n, j + 1, same]);
-    }
+    if (i < short.length && short[i] === long[j]) go(i + 1, j + 1, Math.min(least, same + (short[i] === GAP ? 0 : 1)));
+    if (short[i] === GAP) for (let n = 0; n <= FILLS; n += 1) go(i + 1, j + n, same);
+    if (long[j] === GAP) for (let n = 0; n <= FILLS; n += 1) go(i + n, j + 1, same);
   }
   return false;
 }
@@ -636,9 +641,11 @@ const lists = new WeakMap();
 const counted = (all) => { if (!lists.has(all)) lists.set(all, { words: new Set(all), gaps: all.filter((one) => one === GAP).length, real: all.filter((one) => one !== GAP).length }); return lists.get(all); };
 /** Whether a claim's words hold the whole of a text: as one of its texts or sentences, or anywhere for three words or more. */
 function holds(texts, all, failed) {
-  const { real } = counted(failed);
+  const { real, gaps } = counted(failed);
   if (!real) return false;
-  if (texts.some((one) => fits(failed, one, 0, { whole: true, least: Math.min(2, real) }))) return true;
+  // A gap stands for up to FILLS words, so two whole texts whose lengths are further apart than their gaps allow can't be the same.
+  const near = (one) => { const it = counted(one); return it.real <= real + FILLS * gaps && real <= it.real + FILLS * it.gaps; };
+  if (texts.some((one) => near(one) && fits(failed, one, 0, { whole: true, least: Math.min(2, real) }))) return true;
   if (real < 3) return false;
   // Rules most claims out quickly: a word that the claim lacks can only stand where the claim has a gap.
   const { words, gaps: blanks } = counted(all);
