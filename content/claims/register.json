@@ -169861,7 +169861,7 @@
     },
     {
       "id": "CLM-1227-082",
-      "wording": "When you start a purchase in our iPhone app, we also keep the membership you chose, when you started, a random code for that purchase and a time limit, so you don’t pay twice. The limit is 26 hours, and starts again each time we hear that the purchase is still waiting. We remove this waiting record when Apple confirms a running subscription for that membership and we find a payment for your account that was made since you started and hasn’t been refunded, or when you cancel the purchase. Otherwise our regular clean-up removes it once the time has passed.",
+      "wording": "When you start a purchase in our iPhone app, we also keep the membership you chose, when you started, a random code for that purchase and a time limit, so you don’t pay twice. The limit is 26 hours, and starts again each time we hear that the purchase is still waiting. We remove this waiting record when Apple confirms a running subscription for that membership and we find a payment for your account that was made since you started and hasn’t been refunded. We also try to remove it when you cancel the purchase or it stops before Apple’s payment screen opens, unless an earlier try may have gone through. Otherwise our regular clean-up removes it once the time has passed.",
       "sources": [
         "lib/privacy-app-words.ts"
       ],
@@ -169869,7 +169869,7 @@
         "/privacy"
       ],
       "kind": "privacy",
-      "evidence": "supabase/migrations/kwa_r113_fixes.sql, kwa_wait: the adult, the product, when it began, 26 hours and the attempt's own random number. No other way to buy opens meanwhile. Removed by the clean-up once past. Reworded 1 Jan 2027 after roll-133: kwa_apply removes it only when Apple's report shows a running subscription to that product and an unrefunded payment for this account made since the start. It doesn't name the attempt, so the words don't claim an exact match (roll-140).",
+      "evidence": "supabase/migrations/kwa_r113_fixes.sql, kwa_wait: the adult, the product, when it began, 26 hours and the attempt's own random number. No other way to buy opens meanwhile. Removed by the clean-up once past. Reworded 1 Jan 2027 after roll-133: kwa_apply removes it only when Apple's report shows a running subscription to that product and an unrefunded payment for this account made since the start. It doesn't name the attempt, so the words don't claim an exact match (roll-140). ApplePaywall gives the place back (releasePurchase, kwa_release) on a cancel and when the app says no sheet opened, not after an earlier failure that may have been paid; a lost message or a broken answer leaves it to the clean-up, so the words say we try.",
       "scope": "The privacy notice. Under what we get from Apple, while memberships can be bought through Apple.",
       "owner": "KW-PRIVACY-OPENING",
       "status": "pending-ben",
