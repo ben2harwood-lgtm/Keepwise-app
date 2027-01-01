@@ -75,6 +75,15 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 
+it("shows a line Astra approved, and never one a Claude review approved", async () => {
+  approve(device);
+  const i = claims.findIndex(c => c.owner === "KW-TRUST-B" && c.wording === device);
+  claims[i] = Object.assign({}, claims[i], { approvedBy: "Astra" });
+  expect(await privacy()).toContain(device);
+  claims[i] = Object.assign({}, claims[i], { approvedBy: "Claude" });
+  expect(await privacy()).not.toContain(device);
+});
+
 it("keeps the new lines, registration and empty box out while awaiting Ben", async () => {
   configureTestSales();
   registration.icoRef = "ZB123456";

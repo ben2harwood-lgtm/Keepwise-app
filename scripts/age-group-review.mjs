@@ -1,12 +1,13 @@
 /**
  * Course and Academy claims (claims-check.mjs) need a review for each age group that sees the line, then Ben's own
- * approval on the same day or later (Ben, 21 Dec 2026). Either one alone leaves the line held (lib/held-claims.ts).
+ * approval on the same day or later (Ben, 21 Dec 2026). Astra's check can take the place of Ben's for lines Ben doesn't
+ * read (Ben, 22 Dec 2026, astra-approval.mjs). Either one alone leaves the line held (lib/held-claims.ts).
  *
  * "audienceReviews" lists the reviews: { "area": "course", "audience": ["12-14"], "review", "reviewer", "author", "on" }.
  * Each review file is in docs/reviews/ and names the same people and day as the record. Lines and ages can be split over
  * several reviews, but every string the claim publishes needs a verdict, word for word. Changed wording needs a new one.
- * The check knows which ages see an Academy page. It can't tell which course route shows a line, so there the reviewer
- * must name every age group that sees it.
+ * The check knows which ages see an Academy page. It can't tell which course route shows a line, so there every line needs a
+ * pass for every age that any of the claim's reviews lists. Give lines that only some ages see a claim of their own.
  *
  * A rejection in any file in docs/reviews/ blocks those words. If a later review passes the same words, because something
  * around them changed, its record lists the earlier file: "replaces": ["docs/reviews/<earlier file>.md"]. Together the
@@ -18,6 +19,7 @@
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { canApprove } from "../lib/trust/approver.mjs";
 import { claimText } from "./approved-wording.mjs";
 
 const RULE_DAY = "2026-12-21";
@@ -82,7 +84,7 @@ function recordProblems(record, area, claim, { root, today, files }) {
   if (name(record.reviewer) === name(record.author)) problems.push("the reviewer is also the author");
   if (/\bben\b/.test(name(record.reviewer))) problems.push('Ben\'s own approval is approvedBy "Ben", not a review');
   if (!realDay(record.on) || record.on > today || record.on < RULE_DAY) problems.push(`"on" must be a real day from ${RULE_DAY} to today`);
-  if (claim.approvedBy === "Ben" && !(claim.approvedOn >= record.on)) problems.push("Ben's approval must come after the review");
+  if (canApprove(claim.approvedBy) && !(claim.approvedOn >= record.on)) problems.push(`${claim.approvedBy}'s approval must come after the review`);
   const file = String(record.review ?? "");
   if (!REVIEW_FILE.test(file)) return [...problems, "the review must be a file in docs/reviews/"];
   if (!existsSync(join(root, file))) return [...problems, `the review file ${file} does not exist`];
@@ -96,8 +98,8 @@ function recordProblems(record, area, claim, { root, today, files }) {
 }
 
 /** The ages that must have a verdict on every string: a track page's own group, or all of them on any shared page. */
-function agesNeeded(area, claim) {
-  if (area !== "Academy") return [];
+function agesNeeded(area, claim, records) {
+  if (area !== "Academy") return [...new Set(records.flatMap((record) => record.audience))];
   const surfaces = claim.surfaces?.length ? claim.surfaces : [""];
   return [...new Set(surfaces.flatMap((surface) => {
     const [, section, track] = /^\/library\/(academy|advanced)\/([^/]+)/.exec(surface) ?? [];
@@ -114,7 +116,7 @@ export function audienceReviewProblems(area, claim, { root, today, files = new M
   if (claim.courseCopyFile) return [`its wording is in ${claim.courseCopyFile}, which this check can't match to a review`];
   const problems = [];
   if (all.some((record) => !Object.hasOwn(AUDIENCES, record?.area))) problems.push('the area must be "course" or "Academy"');
-  if (claim.approvedBy !== "Ben") problems.push("Ben must give the approval, after the review");
+  if (!canApprove(claim.approvedBy)) problems.push("Ben or Astra must give the approval, or Claude Sonnet 5.6 for an ordinary line, after the review");
   for (const record of records) problems.push(...recordProblems(record, area, claim, { root, today, files }));
   if (problems.length) return [...new Set(problems)];
 
@@ -124,7 +126,7 @@ export function audienceReviewProblems(area, claim, { root, today, files = new M
   if (odd.length) return [`docs/reviews/ must hold only review files named like course-session-01.md, not ${odd.join(", ")}`];
   const verdicts = new Map(names.map((file) => [`docs/reviews/${file}`, verdictsIn(join(root, "docs/reviews", file), claim, files)]));
   for (const [file, { unclear }] of verdicts) for (const line of unclear) problems.push(`${file} has an unclear verdict: "${line}"`);
-  const needed = agesNeeded(area, claim);
+  const needed = agesNeeded(area, claim, records);
   for (const text of claimText(claim).map(clean)) {
     const passing = records.map((record) => ({ record, ages: verdicts.get(record.review).passed
       .filter((pass) => pass.area === area && pass.text === text).flatMap((pass) => pass.ages).filter((group) => record.audience.includes(group)) }))

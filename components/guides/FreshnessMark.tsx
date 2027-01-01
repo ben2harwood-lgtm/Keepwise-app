@@ -5,6 +5,7 @@ import state from "../../content/watch/state.json";
 import { httpsUrl, validDay } from "../../contracts/primitives";
 import type { Guide, GuideSource } from "../../lib/guides";
 import { guideFreshness } from "../../lib/trust/freshness";
+import { canApprove } from "../../lib/trust/approver.mjs";
 import { getLastWatchRun, getRechecks } from "../../lib/trust/rechecks";
 import { checkedLabel } from "./GuideLabels";
 
@@ -23,7 +24,7 @@ export async function showFreshnessMarks() {
     const matches = claims.filter(c => c.id === id);
     const claim = matches[0];
     return matches.length === 1 && claim.wording === copy && claim.status === "approved" &&
-      claim.approvedBy === "Ben" && validDay(claim.approvedOn) && claim.approvedOn <= today &&
+      canApprove(claim.approvedBy) && validDay(claim.approvedOn) && claim.approvedOn <= today &&
       (!("endsOn" in claim) || (validDay(claim.endsOn) && claim.endsOn >= today)) &&
       claim.sources.includes("components/guides/FreshnessMark.tsx") &&
       claim.surfaces.includes("/guides/[slug]") && claim.surfaces.includes("/apps/[slug]");

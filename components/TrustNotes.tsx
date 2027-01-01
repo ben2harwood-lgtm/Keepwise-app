@@ -7,12 +7,13 @@ import { liveCheckoutAllowed } from "../lib/checkout";
 import { company } from "../lib/company";
 import { purchaseCopy } from "../lib/offer";
 import { isPreviewSite } from "../lib/preview";
+import { canApprove } from "../lib/trust/approver.mjs";
 import { salesShown, servedPath } from "../lib/release";
 
 // Keep the register and provider checks on the server, including for the first-phone plan.
 function confirmed(claim: typeof claims[number]) {
   const today = new Date().toISOString().slice(0, 10);
-  return claim.status === "approved" && claim.approvedBy === "Ben" &&
+  return claim.status === "approved" && canApprove(claim.approvedBy) &&
     validDay(claim.approvedOn) && claim.approvedOn <= today &&
     (!("endsOn" in claim) || (validDay(claim.endsOn) && claim.endsOn >= today));
 }

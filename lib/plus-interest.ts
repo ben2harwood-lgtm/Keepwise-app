@@ -25,6 +25,7 @@ export const plusCopy = {
   error: "We couldn’t confirm whether your Family Plus email request was saved or withdrawn.",
 };
 
+// Ben decides when Plus is announced (21 Dec 2026), so these lines stay with Ben.
 function approved(wording: string) {
   const matches = claims.filter(c => c.owner === "KW-PLUS-C1" && c.wording === wording);
   const claim = matches[0];

@@ -41,7 +41,7 @@ GitHub counts a skipped job as passed. So no required check may have an `if:` or
 | Typecheck, tests, content lint | Green (existing `CI` workflow) | `ci.yml` |
 | Glossary lint, design lint `--strict`, claims register | Green; no raw colours outside the tokens | `gate.yml` job 1 |
 | Claims lint | No "safe/safer", "protected", "guarantee", "detects deepfakes/scams", "AI-proof", no fake urgency, and every percentage, £m/£bn figure, "1 in 4", "3 times more" or "better than" on a public page sits in a register claim that lists that file | `claims-lint.mjs` |
-| Rendered claims | Visible registered wording has Ben's approval. Each statistic falls within approved wording on a listed page. | `rendered-claims.mjs` |
+| Rendered claims | Visible registered wording is approved. Each statistic falls within approved wording on a listed page. | `rendered-claims.mjs` |
 | Unregistered wording | Every sentence a pull request adds to a launch page, a guide or a member content page is in the claims register, pending or approved. Older unregistered sentences are counted, not blocked. Labels and buttons are ignored | `unregistered-wording.mjs` |
 | Privacy guard | Every network call, cookie, local/session storage key, IndexedDB/Cache name, analytics event and analytics field is on `privacy-allow.json` | `privacy-guard.mjs` |
 | Axe | 0 serious or critical issues at 375px and 1280px, light and dark | `browser.mjs` |
@@ -115,12 +115,19 @@ Reviewers still verify the actual wording, scope, model identities and Ben’s p
   matches the page (`visible-text.mjs`).
 - A page that crashes fails, even though its error text has no pending wording. Member pages are not checked for pending
   wording yet.
-- Each approval is tied to the exact words Ben approved (`content/claims/approved-wording.json`). If the words change and
-  the approval stays, or a merge joins new words to an old approval, the claims check fails. Set the claim back to
-  `pending-ben`. After Ben approves the new words, run `node scripts/approved-wording.mjs CLM-1234`, naming each claim.
-- An approved course or Academy claim needs a review for each age group that sees it (`audienceReviews`), then Ben's own
-  approval on the same day or later. The format is at the top of `scripts/age-group-review.mjs`. The check can't tell which
-  course route shows a line, so the reviewer must name every age group that sees it.
+- Ben reads emergency and child-safety wording, the final privacy notice and terms, anything about Ben, and the lines listed by id
+  in `BEN_READS`. Those need Astra's pass too. Astra's check is enough for the rest (Ben, 22 December 2026). The claim then
+  says `approvedBy: "Astra"`, never Ben, and a Claude review never counts as Astra's. `scripts/astra-job.mjs` writes each job
+  from the register, `docs/astra/` holds the text sent and Astra's answer unchanged, and the check compares every character of a
+  claim with what was sent. The newest answer about a claim counts. Two named reviewers, neither the job's writer, also mark every claim, and one "Ben" is
+  enough to send it to Ben. The rules and the format are in `scripts/astra-approval.mjs`. If a line might be about a child's
+  safety, add `"reader": "Ben"` to its claim.
+- Each approval is tied to the exact words approved, their pages and scope, and who approved them
+  (`content/claims/approved-wording.json`). If any of them changes and the approval stays, or a merge joins new words to an old approval, the claims check fails. Set the claim back to
+  `pending-ben`. After the new words are approved, run `node scripts/approved-wording.mjs CLM-1234`, naming each claim.
+- An approved course or Academy claim needs a review for each age group that sees it (`audienceReviews`), then an
+  approval on the same day or later, from Ben, or from Astra for lines Ben doesn't read. The format is at the top of `scripts/age-group-review.mjs`. The check can't tell which
+  course route shows a line, so every line of a course claim needs a pass for every age its reviews list.
 - A new claim's id carries its pull request's number: CLM-384-001, then CLM-384-002. Open a draft first to get the number.
   Two branches can then never pick the same id (`new-claim-ids.mjs`). Ids already on `ultimate` keep their plain numbers,
   as do those that open branches used or had set aside on 22 December 2026 (`content/claims/plain-claim-ids.json`).

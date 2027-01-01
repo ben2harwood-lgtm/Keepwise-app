@@ -2,6 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { fingerprint } from "../../scripts/approved-wording.mjs";
 import { checkRegister } from "../../scripts/claims-check.mjs";
 
 const wording = "Open Settings, then choose Family.";
@@ -25,7 +26,11 @@ beforeAll(() => {
 `);
 });
 afterAll(() => rmSync(root, { recursive: true, force: true }));
-const check = (claim: object) => checkRegister({ claims: [claim] }, { root, today: "2026-12-23" });
+/** Approved before the rule that Astra reads first, so only the age-group review is tested here (astra-approval.test.ts has the rest). */
+const check = (claim: object) => {
+  const { id, courseCopyFile, surfaces, scope } = claim as typeof base & { courseCopyFile?: string };
+  return checkRegister({ claims: [claim] }, { root, today: "2026-12-23", before: courseCopyFile ? {} : { [id]: { words: fingerprint(claim as Parameters<typeof fingerprint>[0]), surfaces, scope } } });
+};
 
 describe("academy and course hold", () => {
   const approval = { approvedBy: "Ben", approvedOn: "2026-12-22" };
@@ -35,7 +40,7 @@ describe("academy and course hold", () => {
     const audienceReviews = [audienceReview(area)];
     expect(check({ ...claim, ...approval, audienceReviews })).toEqual([]);
     expect(check({ ...claim, ...approval }).join()).toContain(`${area} claims are held`);
-    expect(check({ ...claim, approvedBy: "Claude", approvedOn: "2026-12-22", audienceReviews }).join()).toContain("Ben must give the approval");
+    expect(check({ ...claim, approvedBy: "Claude", approvedOn: "2026-12-22", audienceReviews }).join()).toContain("Ben or Astra must give the approval");
     expect(check({ ...claim, ...approval, approvedOn: "2026-12-21", audienceReviews }).join()).toContain("must come after the review");
   });
 
