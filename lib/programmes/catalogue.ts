@@ -30,7 +30,7 @@ export const OVERNIGHT = {
  * Astra roll-44 Q01 J01-1 (CLM-422-475): the line check rings someone else, never the person whose voice may be copied,
  * and applies whenever the same landline is used. The same words as the code word page (CLM-422-488, roll-41 J01-1).
  */
-export const PROGRAMME_LANDLINE = "Use a different phone line if you can. If you use the same landline, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes after hanging up. The scammer may still be connected.";
+export const PROGRAMME_LANDLINE = "Use a different phone line if you can. If you use the same landline, wait at least 10 to 15 minutes after hanging up, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. The scammer may still be connected.";
 const callBack = (step: string): string[] => approved("programme-landline") ? [PROGRAMME_LANDLINE, step] : [];
 
 /**
@@ -433,7 +433,7 @@ function secondarySchool(context: Context): ProgrammeStep[] {
     title: "Agree what happens if the phone is lost or a message asks for money",
     why: "Children travelling on their own are a story scammers use: “I’ve lost my phone, this is my new number.”",
     steps: [
-      "Call 999 now if the theft is happening or has just happened, the person who took the phone may still be nearby, someone has been hurt or threatened, or anyone feels unsafe.",
+      "Call 999 now if the theft is happening now, the person who took the phone may still be nearby, someone has been hurt or threatened, or anyone feels unsafe. In England and Wales, also call 999 if it has only just happened.",
       "If the phone is lost, your child goes somewhere with people, such as a shop or school, and asks a trusted adult for help.",
       "An adult locks the phone if they can and tells the mobile provider. If it has banking apps or payment cards on it, contact each bank or card provider straight away.",
       "Agree the callback rule and a family code word, said out loud and not written on the card.",

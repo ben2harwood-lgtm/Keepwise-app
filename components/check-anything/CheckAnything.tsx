@@ -95,7 +95,7 @@ export const SIGNAL_COPY: Record<SignalId, string> = {
   "too-good-to-be-true": "Offers money, a reward or easy earnings that sound too good to be true.",
   "asks-to-click": "Asks you to tap a link, reply or call a number it gives. Use the website, app or number you already know instead.",
   "moves-to-private-chat": "Asks to carry on in a private chat app, a common step in job and investment scams.",
-  "authority-story": "Says it's from the police, a fraud team or tech support. On a call with them? Hang up. Use a different phone line if you can. If you call your bank, a relative or any non-emergency number on the landline they rang, first ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Or wait at least 10 to 15 minutes after hanging up, because the scammer may still be connected. Never wait to call 999. Then contact the organisation on a number from a card, bill or statement, or its own website that you type in yourself. Don't use a number from a search advert. If they said they were the police, call 101. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
+  "authority-story": "Says it's from the police, a fraud team or tech support. On a call with them? Hang up. Use a different phone line if you can. If you call your bank, a relative or any non-emergency number on the landline they rang, first ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Or wait at least 10 to 15 minutes after hanging up, because the scammer may still be connected. Never wait to call 999. In Scotland, call 999 if the scam is happening right now. Then contact the organisation on a number from a card, bill or statement, or its own website that you type in yourself. Don't use a number from a search advert. If they said they were the police, call 101. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
   "payment-alert": "Asks about a payment or charge you may not know about. Check it in your banking app, or call the number on the back of your card, not through this message.",
   "job-offer": "Offers work out of the blue, a common start to job scams.",
   "famous-name": `Uses a famous name or a "mentor" to sell an investment. Scammers often fake these.`,
@@ -566,6 +566,8 @@ export function CallResult({ verdict }: { verdict: Exclude<ReturnType<typeof cal
       <ol className={styles.steps} data-call-steps>
         {/* 999 first, as on /first-hour and /emergency (PR 374). */}
         <li>If someone is in danger right now, call <strong>999</strong>.</li>
+        {/* Shared sentence S1, straight after the 999 line, before the bank (Astra roll-157 E502, CLM-422-966). */}
+        <li>{"In Scotland, call 999 if the scam is happening right now."}</li>
         <li>Do not move money or share a code while you check.</li>
         <li>Your bank and the police will never ask you to move money to a &quot;safe account&quot;.</li>
         {/* The landline line first, then the bank's number, as in CALL_NEXT_STEP: shared words items 5 and 19, word for word

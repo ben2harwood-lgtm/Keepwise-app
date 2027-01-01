@@ -107,7 +107,7 @@
         "followUp": "Tell me when the messages tend to matter. We can choose one time to look for plans."
       }
     ],
-    "nextStep": "Find out where the school puts homework. Check the app’s age rules and who is in the group. If classmates are bullying them or leaving them out on purpose, tell the school’s safeguarding lead. If someone is threatening violence, call 999 now. Also call 999 if anyone is in immediate danger or a crime is happening now. Otherwise, call the police on 101 about threats."
+    "nextStep": "Find out where the school puts homework. Check the app’s age rules and who is in the group. If classmates are bullying them or leaving them out on purpose, tell the school’s safeguarding lead. If someone is threatening violence, call 999 now. Also call 999 if anyone is in immediate danger or a crime is happening now. Otherwise, call the police on 101 about threats. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101."
   },
   {
     "id": "school-notifications",
@@ -217,7 +217,7 @@
         "followUp": "Pick when you’ll look the next morning. We can decide together if the quiet time needs an exception."
       }
     ],
-    "nextStep": "Agree a quiet period and a time to catch up. Ask whether anyone gets angry or threatens them if they don’t reply. If so, help them report it in the app, and tell the school if classmates are involved. If someone is threatening violence, call 999 now. Also call 999 if anyone is in immediate danger or a crime is happening now. Otherwise, call the police on 101 about threats."
+    "nextStep": "Agree a quiet period and a time to catch up. Ask whether anyone gets angry or threatens them if they don’t reply. If so, help them report it in the app, and tell the school if classmates are involved. If someone is threatening violence, call 999 now. Also call 999 if anyone is in immediate danger or a crime is happening now. Otherwise, call the police on 101 about threats. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101."
   },
   {
     "id": "chat-joke-different",
@@ -239,7 +239,7 @@
         "followUp": "Would you like to practise an apology with me first, or shall we get some help?"
       }
     ],
-    "nextStep": "Try ‘I’m sorry my joke hurt you. I’ll stop.’ Then give them space. If either child is being bullied or feels frightened, tell the school’s safeguarding lead and report abusive messages in the app. If someone is threatening violence, call 999 now. Also call 999 if anyone is in immediate danger or a crime is happening now. Otherwise, call 101 about threats or if someone is targeted because of their race, religion, disability, sexual orientation or being transgender."
+    "nextStep": "Try ‘I’m sorry my joke hurt you. I’ll stop.’ Then give them space. If either child is being bullied or feels frightened, tell the school’s safeguarding lead and report abusive messages in the app. If someone is threatening violence, call 999 now. Also call 999 if anyone is in immediate danger or a crime is happening now. Otherwise, call 101 about threats or if someone is targeted because of their race, religion, disability, sexual orientation or being transgender. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101."
   },
   {
     "id": "chat-leaving-group",
@@ -261,7 +261,7 @@
         "followUp": "When will you look on purpose? Let’s talk after you’ve tried it for a few days."
       }
     ],
-    "nextStep": "Choose a change and a date to talk again. Ask whether they feel free to leave the group. If anyone is pressuring them to stay, help them stop replying, and tell the school if classmates are involved. If someone is threatening violence, call 999 now. Also call 999 if anyone is in immediate danger or a crime is happening now. Otherwise, call the police on 101 about threats."
+    "nextStep": "Choose a change and a date to talk again. Ask whether they feel free to leave the group. If anyone is pressuring them to stay, help them stop replying, and tell the school if classmates are involved. If someone is threatening violence, call 999 now. Also call 999 if anyone is in immediate danger or a crime is happening now. Otherwise, call the police on 101 about threats. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101."
   },
   {
     "id": "app-everyone-has-it",
@@ -547,7 +547,7 @@
         "followUp": "I’ll listen first and tell you if we need another adult to help. We can decide how to start that conversation together."
       }
     ],
-    "nextStep": "Add one promise about listening, agree a private way to ask for help, and name another adult they could go to instead of you. If they tell you about abuse, listen and say ‘I’m glad you told me. It’s not your fault.’ Tell them who you need to tell. Don’t speak to the person they name. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. If it isn’t an emergency, call the police on 101 or contact children’s social services now. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101."
+    "nextStep": "Add one promise about listening, agree a private way to ask for help, and name another adult they could go to instead of you. If they tell you about abuse, listen and say ‘I’m glad you told me. It’s not your fault.’ Tell them who you need to tell. Don’t speak to the person they name. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. If it isn’t an emergency, call the police on 101 or contact children’s social services now. In Northern Ireland, tell police about suspected serious crime against a child even if you’ve told children’s social services. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101."
   },
   {
     "id": "trust-show-me",

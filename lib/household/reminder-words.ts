@@ -10,7 +10,7 @@ export const REMINDER_WORDS = {
   what: "Plan reminders can tell you when saved household choices for your account are missing from this browser, and when a backup was last prepared here.",
   browser: "If you turn them on, this browser can keep up to three records for your account: that reminders are on, a marker beside your saved choices, and the date a backup was last prepared here. Anyone using this browser could see them.",
   cookie: "Once you have saved choices, our server also sets a cookie called kw_plan_kept. It tells us that this browser previously held saved choices for your account. It contains none of those choices, and your browser sends it to us when you open KeepWise pages.",
-  howLong: "Reminders turn off by themselves a year after you turn them on. The cookie expires by then, and their records in this browser are removed the next time you open your library here.",
+  howLong: "Reminders turn off by themselves a year after you turn them on. The cookie expires by then. KeepWise tries to remove their records the next time you open your library here.",
   stop: "Turn off plan reminders",
   start: "Turn on plan reminders",
   offWays: "You can turn reminders off at any time. Turning them off, signing out here or clearing everything tries to remove these records and the cookie. If the cookie can’t be removed, it and the marker may remain in this browser.",
