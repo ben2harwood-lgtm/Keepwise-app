@@ -4,7 +4,7 @@
  *    appAccountToken, 409 {reason} means no sheet, 401 means sign in. {attempt, cancelled: true, accountToken?} after
  *    the sheet was closed without buying gives the household's place back. {productId, attempt, account, waiting: true} says Apple is waiting
  *    for somebody's approval, so the place is held longer.
- *  - POST /api/billing/apple/transaction {signedTransaction, restore}: 200 {recorded: true, access, until, account}
+ *  - POST /api/billing/apple/transaction {signedTransaction, restore, account?}: 200 {recorded: true, access, until, account}
  *    means finish it, 409 {recorded: false, reason: "over"} means finish it and carry on (it has ended, and its account has
  *    gone), any other 409 means keep it and say so, 401 means sign in, 5xx means keep it, say confirmation is outstanding
  *    and retry later.
@@ -193,9 +193,9 @@ export async function waitingPurchase(productId: string, attempt: string, mark: 
 export type Sent = { kind: "recorded" } | { kind: "over" } | { kind: "kept"; reason: string } | { kind: "unconfirmed" } | { kind: "sign-in" } |
   { kind: "retry" };
 
-/** expected: the signed-in account's hash, when the caller knows it (the purchase screen). Null: the server's word. */
+/** expected: the signed-in account's hash, when the caller knows it (the purchase screen). The server refuses it for anyone else. Null: the server's word. */
 export async function sendTransaction(signedTransaction: string, restore = false, expected: string | null = null): Promise<Sent> {
-  const reply = await post(APPLE_TRANSACTION_PATH, { signedTransaction, restore });
+  const reply = await post(APPLE_TRANSACTION_PATH, { signedTransaction, restore, ...(expected === null ? {} : { account: expected }) });
   if (!reply) return { kind: "retry" };
   const reason = typeof reply.answer.reason === "string" ? reply.answer.reason : "";
   if (reply.status === 401 || (reply.status === 409 && reason === "sign_in_again")) return { kind: "sign-in" };
@@ -216,8 +216,10 @@ type Delivery = {
   promise: Promise<Sent>; restore: boolean; expected: string | null;
   /** One stop check per caller. Retrying ends only once every caller has stopped (left its page). */
   stops: Set<() => boolean>;
-  /** Ends the current wait early: Restore was pressed during a backoff. */
+  /** Ends the current wait early: Restore was pressed during a backoff, or another account took over. */
   wake: () => void;
+  /** Another account's page asked for the same transaction: this one sends nothing more. */
+  replaced: boolean;
 };
 const delivering = new Map<string, Delivery>();
 
@@ -235,13 +237,17 @@ export function keepDeliveries(stopped: (() => boolean) | null): void {
  * StoreKit only once recorded, or over. One delivery per transaction (by transactionId) at a time, whoever asks: the purchase
  * screen and AppleTransactionSync never both send it. A later caller's restore and account join the running delivery
  * and go with its next send; a restore pressed during a wait sends it at once. The purchase screen closing stops only
- * its own interest: the every-page sync's keeps the delivery going.
+ * its own interest: the every-page sync's keeps the delivery going. Two accounts never share one (roll-144 J01-6): the later one starts
+ * its own, without the other's Restore.
  */
 export function deliverTransaction(store: AppleStore, signedTransaction: string, restore = false,
   stopped: () => boolean = () => false, expected: string | null = null): Promise<Sent> {
   const key = transactionKey(signedTransaction);
   const running = delivering.get(key);
-  if (running) {
+  if (running && running.expected !== null && expected !== null && running.expected !== expected) {
+    running.replaced = true;
+    running.wake();
+  } else if (running) {
     running.stops.add(stopped);
     if (keeper) running.stops.add(keeper);
     running.expected ??= expected;
@@ -252,8 +258,8 @@ export function deliverTransaction(store: AppleStore, signedTransaction: string,
     return running.promise;
   }
   const delivery: Delivery = { promise: Promise.resolve({ kind: "retry" }), restore, expected,
-    stops: new Set(keeper ? [stopped, keeper] : [stopped]), wake: () => {} };
-  const allStopped = () => [...delivery.stops].every(stop => stop());
+    stops: new Set(keeper ? [stopped, keeper] : [stopped]), wake: () => {}, replaced: false };
+  const allStopped = () => delivery.replaced || [...delivery.stops].every(stop => stop());
   delivery.promise = (async (): Promise<Sent> => {
     for (let wait = RETRY_FIRST_MS; ; wait = Math.min(wait * 2, RETRY_MAX_MS)) {
       const restoring = delivery.restore;
@@ -263,7 +269,7 @@ export function deliverTransaction(store: AppleStore, signedTransaction: string,
         return sent;
       }
       // Restore was pressed while this was on its way, and may be answered differently. Sent once more, as a restore.
-      if (sent.kind !== "retry" && delivery.restore && !restoring) continue;
+      if (sent.kind !== "retry" && delivery.restore && !restoring && !delivery.replaced) continue;
       if (sent.kind !== "retry" || allStopped()) return sent;
       await new Promise<void>(resolve => {
         const timer = setTimeout(resolve, wait);
@@ -272,7 +278,7 @@ export function deliverTransaction(store: AppleStore, signedTransaction: string,
       delivery.wake = () => {};
       if (allStopped()) return sent;
     }
-  })().finally(() => delivering.delete(key));
+  })().finally(() => { if (delivering.get(key) === delivery) delivering.delete(key); });
   delivering.set(key, delivery);
   return delivery.promise;
 }

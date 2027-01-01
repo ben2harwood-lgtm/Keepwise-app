@@ -483,7 +483,7 @@ describe("the doors", () => {
   });
   it("says a payment is recorded only when it is, and gives nothing away when it isn't", async () => {
     const result = vi.fn(); vi.doMock("../lib/billing/apple/record", async original => ({ ...await original<object>(), recordFromApp: result }));
-    const go = async (session: object, body: unknown = { signedTransaction: "a.b.c", restore: true }) => {
+    const go = async (session: object, body: unknown = { signedTransaction: "a.b.c", restore: true, account: accountMark(adult.id) }) => {
       signedIn(session); const { POST } = await import("../app/api/billing/apple/transaction/route");
       const response = await POST(post("/api/billing/apple/transaction", body)); return [response.status, await response.json()];
     };
@@ -492,6 +492,12 @@ describe("the doors", () => {
     expect(await go(here())).toEqual([200, { recorded: true, access: "open", until: "2027-02-01T00:00:00Z", account: accountMark(adult.id) }]);
     expect(result.mock.calls[0][3]).toEqual({ adult, restore: true, fresh: true });
     await go(here(700_000)); expect(result.mock.calls[1][3].fresh).toBe(false);
+    // Somebody else has signed in since, or a Restore that names nobody: refused before the payment is read (roll-144 J01-6).
+    for (const body of [{ restore: true, account: "fedcba9876543210" }, { restore: false, account: "fedcba9876543210" }, { restore: true }, { restore: true, account: null }])
+      expect(await go(here(), { signedTransaction: "a.b.c", ...body })).toEqual([401, { recorded: false, reason: "sign_in" }]);
+    expect(result).toHaveBeenCalledTimes(2);
+    // The every-page sync names nobody and restores nothing.
+    expect((await go(here(), { signedTransaction: "a.b.c", restore: false }))[0]).toBe(200); expect(result.mock.calls[2][3].restore).toBe(false);
     for (const [outcome, status, reason] of [["other_account", 409, "other_account"], ["needs_support", 409, "needs_support"], ["not_allowed", 409, "needs_support"], ["over", 409, "over"], ["sign_in_again", 401, "sign_in_again"]] as const) {
       result.mockResolvedValue({ outcome }); expect(await go(here())).toEqual([status, { recorded: false, reason }]);
     }

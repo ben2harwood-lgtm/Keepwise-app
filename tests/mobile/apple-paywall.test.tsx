@@ -513,7 +513,7 @@ it("J01-5: asks the server before Apple's sheet, buys with its token, finishes o
   expect(fetch.mock.calls[0][0]).toBe(APPLE_START_PATH);
   expect(JSON.parse(String(fetch.mock.calls[0][1]?.body))).toEqual({ productId: "uk.keepwise.family.monthly", attempt: expect.stringMatching(/^[0-9a-f-]{36}$/), account: null });
   expect(store.purchase).toHaveBeenCalledWith({ productId: "uk.keepwise.family.monthly", appAccountToken: TOKEN, account: HASH });
-  expect(sent()).toEqual([{ signedTransaction: "jws.signed.tx", restore: false }]);
+  expect(sent()).toEqual([{ signedTransaction: "jws.signed.tx", restore: false, account: HASH }]);
   expect(store.finish).toHaveBeenCalledWith({ signedTransaction: "jws.signed.tx" });
   expect(window.location.assign).toHaveBeenCalledWith("/account");
 });
@@ -1184,7 +1184,7 @@ it("J01-7: one delivery per transactionId, whoever asks and however StoreKit sig
   await vi.advanceTimersByTimeAsync(2_000);
   await settle();
   expect(sent()).toHaveLength(2);
-  expect(sent()[1]).toEqual({ signedTransaction: jws("2000000123", "a"), restore: true });
+  expect(sent()[1]).toEqual({ signedTransaction: jws("2000000123", "a"), restore: true, account: HASH });
   expect(await first).toEqual({ kind: "recorded" });
   expect(await again).toEqual({ kind: "recorded" });
   expect(store.finish).toHaveBeenCalledTimes(1);
@@ -1479,7 +1479,7 @@ it.each([HASH, "fedcba9876543210"])("a sheet that outlives a refresh still deliv
   const { next, close } = await refreshUnderSheet(store);
   close({ status: "purchased-verified", signedTransaction: "late.signed" });
   await settle();
-  expect(sent()).toEqual([{ signedTransaction: "late.signed", restore: false }]);
+  expect(sent()).toEqual([{ signedTransaction: "late.signed", restore: false, account: HASH }]);
   expect(store.finish).toHaveBeenCalledTimes(account === HASH ? 1 : 0);
   if (account === HASH) expect(window.location.assign).toHaveBeenCalledWith("/account");
   else expect(window.location.assign).not.toHaveBeenCalled();
@@ -1585,6 +1585,40 @@ it.each(["answer", "restore"])("an unsettled purchase (%s) that comes back while
   expect(back().html).toContain(GATED_ON.uncertain); expect(back().button(copy.subscribe)).toBeUndefined();
 });
 
+it("roll-144 J01-6: a Restore waiting for the server never goes on under another adult's sign-in", async () => {
+  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+  const store = plugin(); stubDevice(IOS, store); const other = "fedcba9876543210";
+  const { answers, sent } = server(STARTED, OUTSTANDING);
+  store.restore.mockResolvedValue({ signedTransactions: ["jws.shared.phone"] });
+  const first = await screen(store, { gated: GATED_ON, accountHash: HASH });
+  first().button(copy.restore)!.props.onClick!(); await settle();
+  expect(sent()).toEqual([{ signedTransaction: "jws.shared.phone", restore: true, account: HASH }]);
+  // The phone still holds it, so the second adult's own look finds the same one.
+  store.unfinished.mockResolvedValue({ signedTransactions: ["jws.shared.phone"], unverified: 0 });
+  answers.transaction = { status: 409, body: { recorded: false, reason: "other_account" } };
+  const next = await refreshPaywall(store, other);
+  await vi.advanceTimersByTimeAsync(600_000); await settle();
+  const later = sent().slice(1) as { restore: boolean; account?: string }[];
+  expect(later.length).toBeGreaterThan(0);
+  for (const one of later) expect(one).toEqual({ signedTransaction: "jws.shared.phone", restore: false, account: other });
+  expect(store.finish).not.toHaveBeenCalled(); expect(next().html).toContain(GATED_ON.otherAccount);
+});
+
+it("roll-144 J01-6: the every-page sync goes on with a Restore only in the name of the account that pressed it", async () => {
+  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+  const { deliverTransaction, keepDeliveries } = await import("@/components/apple/transactions");
+  const store = plugin(); stubDevice(IOS, store); const { answers, sent } = server(STARTED, OUTSTANDING);
+  keepDeliveries(() => false);
+  try {
+    const pressed = deliverTransaction(store as never, "jws.kept.going", true, () => true, HASH); // Its own screen has gone.
+    await settle(); answers.transaction = { status: 401, body: { recorded: false, reason: "sign_in" } }; // Somebody else has signed in.
+    await vi.advanceTimersByTimeAsync(600_000);
+    expect(await pressed).toEqual({ kind: "sign-in" });
+    expect(sent()).toEqual(Array(2).fill({ signedTransaction: "jws.kept.going", restore: true, account: HASH }));
+    expect(store.finish).not.toHaveBeenCalled();
+  } finally { keepDeliveries(null); }
+});
+
 it("roll-141 J01-4: a start answered after another adult signed in gives the first one's place back, and only that", async () => {
   const store = plugin(); stubDevice(IOS, store);
   const { fetch } = server(); let answer = () => {};
@@ -1651,7 +1685,7 @@ it.each([false, true])("a Restore answered late is the first account's alone (si
   if (back) expect((await refreshPaywall(store))().button(copy.restore)!.props.disabled).toBe(true); // Still going.
   finish();
   await settle();
-  expect(sent()).toEqual(back ? [{ signedTransaction: "old.restore", restore: true }] : []);
+  expect(sent()).toEqual(back ? [{ signedTransaction: "old.restore", restore: true, account: HASH }] : []);
   if (!back) {
     expect(page.states[STATUS]).toBe("idle"); expect(other().button(copy.subscribe)!.props.disabled).toBe(false);
   }
@@ -1702,7 +1736,7 @@ it.each(["empty", "failed", "unverified", "signed"])("roll-141 J01-2: a late %s 
   }
   close();
   await settle();
-  expect(sent()).toEqual(outcome === "signed" ? [{ signedTransaction: "late.restore", restore: true }] : []);
+  expect(sent()).toEqual(outcome === "signed" ? [{ signedTransaction: "late.restore", restore: true, account: HASH }] : []);
   expect(store.finish).not.toHaveBeenCalled();
   if (outcome === "signed") {
     expect(next().html).toContain(copy.confirming);

@@ -13,14 +13,15 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const answer = (body: object, status = 200) => Response.json(body, { status, headers: AUTH_HEADERS });
-/** A purchase made with no account is claimed only by someone who has just proved their email address. */
+/** Sent on for the record only. Nobody can claim a purchase made with no account: kwa_apply in kwa_r113_fixes.sql leaves it to support. */
 const FRESH_SECONDS = 600;
 
 /**
  * The iPhone app hands over a payment Apple has signed. It stays open whether or not anything is on sale, because somebody has
  * already paid. The app finishes the payment with Apple only after `recorded: true` for the account it asked for, or `over`: its
  * account has gone and Apple says it has ended, so it opens nothing for anybody. It keeps and resends it after any 5xx. A refusal
- * never says anything about another account.
+ * never says anything about another account. `account` is the mark of the adult the page is for (account-mark.ts): a Restore always has
+ * it. The every-page sync doesn't know it and never restores, so the account Apple holds decides there.
  */
 export async function POST(request: Request): Promise<Response> {
   const store = appleStore();
@@ -35,6 +36,9 @@ export async function POST(request: Request): Promise<Response> {
     if (session.status === "unavailable") return answer({ recorded: false }, 503);
     if (session.status !== "authenticated") return answer({ recorded: false, reason: "sign_in" }, 401);
     const { user, signedInAt } = session;
+    // The page says whose purchase or Restore this is. Somebody else has signed in since: refused before anything is read or asked of
+    // Apple, so a Restore is only ever for the account that pressed it, retries included (roll-144 J01-6).
+    if ((body.restore === true || body.account !== undefined) && body.account !== accountMark(user.id)) return answer({ recorded: false, reason: "sign_in" }, 401);
     const result = await recordFromApp(db, store, body.signedTransaction,
       { adult: user, restore: body.restore === true, fresh: recentlyProved(signedInAt, FRESH_SECONDS) });
     if (result.outcome === "recorded") return answer({ recorded: true, access: result.access, until: result.until, account: accountMark(user.id) });
