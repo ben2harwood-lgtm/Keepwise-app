@@ -12,6 +12,16 @@ import * as watch from "../../lib/trust/rechecks";
 import recorded from "../../content/watch/state.json";
 
 vi.mock("../../components/Mdx", () => ({ Mdx: () => null }));
+// A fixed snapshot of the Roblox guide's sources (as of 20 Dec 2026), so these checks of the mark's
+// rules don't move whenever the live guide is re-checked against its sources.
+const { robloxLinks } = vi.hoisted(() => ({ robloxLinks: [{"title": "Roblox Help: monthly spending limits", "url": "https://en.help.roblox.com/hc/en-us/articles/55228551609620-Monthly-Spending-Limits"}, {"title": "Roblox Help: how do I add trusted friends?", "url": "https://en.help.roblox.com/hc/en-us/articles/46158344285204"}, {"title": "Roblox Help: how do I change my age?", "url": "https://en.help.roblox.com/hc/en-us/articles/360031323611"}, {"title": "Roblox Help: what happens as my child gets older on Roblox", "url": "https://en.help.roblox.com/hc/en-us/articles/30428367965460"}, {"title": "Roblox: age checks required to chat", "url": "https://about.roblox.com/newsroom/2026/01/roblox-age-checks-required-to-chat"}, {"title": "Roblox: what families should know about Roblox Kids and Roblox Select", "url": "https://about.roblox.com/newsroom/2026/05/what-families-should-know-roblox-kids-select", "consultedOn": "2026-12-12"}, {"title": "Roblox: about facial age estimation", "url": "https://about.roblox.com/age-estimation"}, {"title": "Roblox Help: Parental Controls FAQ", "url": "https://en.help.roblox.com/hc/en-us/articles/30428248050068-Parental-Controls-FAQ", "consultedOn": "2026-12-20"}] }));
+vi.mock("../../lib/guides", async (importOriginal) => {
+  const real = await importOriginal<typeof import("../../lib/guides")>();
+  const pin = <T extends { slug: string } | undefined>(g: T): T =>
+    g && g.slug === "roblox-chat-and-spending" ? ({ ...g, sourceLinks: robloxLinks, sourcesCheckedOn: undefined } as T) : g;
+  return { ...real, getGuide: (slug: string) => pin(real.getGuide(slug)), getGuides: () => real.getGuides().map(pin), guideForPlatform: (slug: string) => pin(real.guideForPlatform(slug)) };
+});
+
 vi.mock("next/server", () => ({ connection: vi.fn() }));
 
 // The watcher rewrites this file each week, so its type must not depend on which sources it holds.
@@ -19,7 +29,7 @@ const state = recorded as { sources: Record<string, object> };
 const guide = getGuide("roblox-chat-and-spending")!;
 const entry = getPlatformEntry("roblox")!;
 const source = guide.sourceLinks.find(s => s.consultedOn)!;
-const on = "2026-12-15";
+const on = "2026-12-20";
 const run = { on, total: 3, firstRecorded: 0, compared: 3, failures: [], lastSuccessOn: on };
 const baseline = { recordedOn: "2026-12-10", fingerprint: "0123456789abcdef" };
 const guideHtml = (changes: Partial<Guide> = {}) =>
@@ -35,7 +45,7 @@ function rechecking(html: string) {
 describe("public source checks", () => {
   beforeEach(() => {
     vi.useFakeTimers();
-    vi.setSystemTime(new Date("2026-12-16T12:00:00Z"));
+    vi.setSystemTime(new Date("2026-12-21T12:00:00Z"));
     vi.spyOn(watch, "getLastWatchRun").mockReturnValue(run);
     vi.spyOn(watch, "getRechecks").mockReturnValue([]);
     vi.spyOn(state, "sources", "get").mockReturnValue({ [source.url]: baseline });
@@ -48,6 +58,8 @@ describe("public source checks", () => {
 
   it.each([undefined, "1"])("keeps pending wording off both routes with flag %s", async flag => {
     vi.stubEnv("KEEPWISE_FRESHNESS_MARKS", flag);
+    // Before the mark's wording was approved.
+    vi.setSystemTime(new Date("2026-12-16T12:00:00Z"));
     const page = await GuideRoute({ params: Promise.resolve({ slug: guide.slug }) });
     const app = await AppRoute({ params: Promise.resolve({ slug: entry.slug }) });
     for (const html of [renderToStaticMarkup(page), renderToStaticMarkup(app)]) {
@@ -77,20 +89,21 @@ describe("public source checks", () => {
   });
 
   it("keeps links without a date when the check is missing, invalid, future or overdue", () => {
-    for (const consultedOn of [undefined, "2026-02-30", "2026-12-17", "2026-09-16"]) {
+    for (const consultedOn of [undefined, "2026-02-30", "2026-12-22", "2026-09-16"]) {
       const html = guideHtml({ sourceLinks: [{ ...source, consultedOn }] });
       rechecking(html);
       expect(html).toContain(source.url);
     }
     rechecking(guideHtml({ sourceLinks: [] }));
+    // Until the freshness change lands (an edit date is not a source check), an old edit still withdraws the date.
     rechecking(guideHtml({ updatedAt: "2026-09-16" }));
     rechecking(appHtmlForMissingGuide());
   });
 
   it("uses the guide kind's inclusive deadline", () => {
-    const changes = { kind: "AI guide", sourceLinks: [{ ...source, consultedOn: "2026-10-17" }] };
-    expect(guideHtml(changes)).toContain("17 October 2026");
-    vi.setSystemTime(new Date("2026-12-17T00:00:00Z"));
+    const changes = { kind: "AI guide", sourceLinks: [{ ...source, consultedOn: "2026-10-22" }] };
+    expect(guideHtml(changes)).toContain("22 October 2026");
+    vi.setSystemTime(new Date("2026-12-22T00:00:00Z"));
     rechecking(guideHtml(changes));
   });
 

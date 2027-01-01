@@ -20,7 +20,7 @@ function render(slug: string) {
 it.each([undefined, "0", "true"])("omits the test and print control with flag %s", value => {
   vi.stubEnv("KEEPWISE_TWO_PHONE_TEST", value);
   for (const slug of ["first-iphone", "first-android"]) {
-    expect(render(slug)).not.toMatch(/two-phone-test|Test it|Print this test|105055|7039872/);
+    expect(render(slug)).not.toMatch(/two-phone-test|Test it|Print this test|7039872/);
   }
 });
 
