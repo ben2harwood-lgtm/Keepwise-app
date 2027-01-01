@@ -149,18 +149,17 @@ function noticeDeadlines(f: ConfirmationFacts | CoolingOffFacts) {
 }
 
 /**
- * When the legal period began and when it ends. A person may have found that the information the law requires wasn't given in time
- * (infoDutyMet false): the period is extended. When a notice is late and nobody has checked, we treat it as extended too and say so
- * without conditions, because a correction only counts if it confirms the extension and its last day (SI 2026/1275 reg 6(5), roll-122
- * J01-1). The day is the latest the law could give.
+ * When the legal period began and when it ends. Extended: a person found that the information the law requires was late or wrong, or
+ * the notice itself was late, which is late information. Never conditional: a correction only counts if it confirms the extension and its
+ * last day (SI 2026/1275 reg 6(5), roll-122 J01-1, roll-130). The day is the latest the law could give.
  */
-function legalPeriod(began: string, f: NoticeTiming, d: ReturnType<typeof noticeDeadlines>): string {
+function legalPeriod(began: string, d: ReturnType<typeof noticeDeadlines>): string {
   const end = `at the end of ${d.lawDay} (UK time).`;
   if (!d.extended) return `${began} and ${d.lawExpired ? "ended" : "ends"} ${end}`;
-  if (f.infoDutyMet === false) return `${began}. Your legal cancellation period has been extended. It ${d.lawExpired ? "ended" : "now ends"} ${end}`;
-  return d.lawExpired ? `${began}. Your cancellation period has been extended. It ended at the end of ${d.lawDay} (UK time). You could cancel and get all your money back until then.`
-    : `${began}. Your cancellation period has been extended. It now ends at the end of ${d.lawDay} (UK time). You can cancel and get all your money back until then.`;
+  return `${began}. Your legal cancellation period has been extended. It ${d.lawExpired ? "ended" : "now ends"} ${end}`;
 }
+
+const REFUNDED_IN_TIME = "If you cancelled in time, we refund the whole payment without deducting anything for the days you have used.";
 
 /** What to do when the page doesn't offer the right button, for a renewal known by its date. */
 const missingButton = (renewed: string) =>
@@ -179,11 +178,11 @@ export function coolingOffNotice(f: CoolingOffFacts): Rendered {
       : `Your ${plans[f.plan].name} membership renewed on ${renewed}, for ${price}. We haven’t yet confirmed receipt of that payment. Once we have, your membership continues until ${ukDay(f.periodEnd)} unless you cancel.` },
   ];
   // In the past tense once the time it is about has gone (roll-107 CLM-400-221).
-  const wholePayment = expired ? "If you cancelled in time, we refund the whole payment without deducting anything for the days you have used."
+  const wholePayment = expired ? REFUNDED_IN_TIME
     : "If you cancel in time, we refund the whole payment without deducting anything for the days you have used.";
   if (statutory) {
     const promise = f.paidAt ? ` Our own promise ${expired ? "gave" : "gives"} you until the end of ${promiseDay}.` : ` ${pending}`;
-    body.push({ p: `${legalPeriod(`Your legal cooling-off period began on ${renewed}`, f, deadlines)} ${lawExpired ? "You could cancel this renewal in that time without giving a reason." : "You can cancel this renewal in that time without giving a reason."}${extended ? ` ${wholePayment}` : ""}${promise}${laterArrival}`, strong: true });
+    body.push({ p: `${legalPeriod(`Your legal cooling-off period began on ${renewed}`, deadlines)} ${lawExpired ? "You could cancel this renewal in that time without giving a reason." : "You can cancel this renewal in that time without giving a reason."}${extended ? ` ${wholePayment}` : ""}${promise}${laterArrival}`, strong: true });
   } else if (!f.paidAt) {
     body.push({ p: pending, strong: true });
   } else if (fixed) {
@@ -262,7 +261,7 @@ export function purchaseConfirmation(f: ConfirmationFacts): Rendered {
   const deadlines = noticeDeadlines(f);
   const { fixed, lawDay, promiseDay: lastDay, expired, laterArrival } = deadlines;
   const upgrade = !!f.upgradeFamilyEnd;
-  const legalDeadline = lawDay ? `${legalPeriod(`Your initial legal cancellation period began on ${ukDay(contract)}`, f, deadlines)} `
+  const legalDeadline = lawDay ? `${legalPeriod(`Your initial legal cancellation period began on ${ukDay(contract)}`, deadlines)} `
     : upgrade ? "You chose this upgrade within the membership you already had, so it does not start a new legal cancellation period. Any legal right you still have to cancel that membership stays the same. " : "";
   const late = ukDate(f.deliveredAt) > ukDate(f.paidAt);
   const renews = ukDay(f.renewsAt); const renewal = gbpPence(f.renewalPence);
@@ -347,7 +346,7 @@ export function purchaseConfirmation(f: ConfirmationFacts): Rendered {
     const outcome = fixed
       ? "We should have sent you this confirmation when you paid. It reaches you more than 12 months late, so your time to cancel this payment ended"
       : "The refund period under our promise ended";
-    body.push({ p: `${outcome} at the end of ${lastDay} (UK time). ${legalDeadline}If you think you should have your money back, email ${legal.supportEmail}.`, strong: true });
+    body.push({ p: `${outcome} at the end of ${lastDay} (UK time). ${legalDeadline}${deadlines.extended ? `${REFUNDED_IN_TIME} ` : ""}If you think you should have your money back, email ${legal.supportEmail}.`, strong: true });
   } else {
     if (late && !fixed) body.push({ p: `Under our promise, your 14 days to cancel run from ${ukDay(f.deliveredAt)}.` });
     const deadline = fixed

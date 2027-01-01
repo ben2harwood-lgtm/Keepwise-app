@@ -4,7 +4,8 @@
 --   kw_redeem_founding from kw_founding_families.sql, kws_erase_signin from kws_short_retention.sql, kwe_delete_checked from
 --   kwn_r80_emails.sql, kws_clear_short_records from kwe_delete_requests.sql and kws_retention_work from kws_r106_fixes.sql. Then
 --   drop trigger kwe_untold_kept on kwe_erasure_jobs; drop function kwe_keep_untold(), kwe_untold(), kwe_confirmations_told(integer),
---   kwe_hold_account(text, text, date), kwe_release_hold(text), kwe_held(uuid); drop table kwe_safety_holds; alter table
+--   kwe_hold_account(text, text, date), kwe_release_hold(text), kwe_entry_held(text), kwe_held(uuid); put kwe_erase_noted
+--   back from kws_short_retention.sql; drop table kwe_safety_holds; alter table kwe_suppression_removals drop column subject; alter table
 --   kws_settings drop column untold; alter table kwe_deletion_queue drop column asked_at.
 begin;
 
@@ -40,11 +41,10 @@ begin
   else perform kws_erase_lapsed(subject, receipt_hash, at, terminal_proofs); end if;
   insert into kwe_suppression_removals(entry, subject) values (entry, subject) on conflict do nothing;
 end $$;
--- Asked straight before any of them is taken off Resend's list: those nobody's hold covers now (roll-122 J01-2).
-create function kwe_unheld_entries(entries jsonb) returns jsonb
+-- Asked straight before each one is taken off Resend's list, because support may have placed a hold since (roll-122 J01-2, roll-130 J01-1).
+create function kwe_entry_held(entry text) returns boolean
 language sql stable security definer set search_path = public, pg_temp as $$
-  select coalesce(jsonb_agg(e.entry), '[]') from jsonb_array_elements_text(entries) e(entry)
-    where not exists(select from kwe_suppression_removals x where x.entry = e.entry and x.subject is not null and kwe_held(x.subject))
+  select exists(select from kwe_suppression_removals x where x.entry = kwe_entry_held.entry and kwe_held(x.subject))
 $$;
 
 -- With an address: holds every account and sign-in that has it, and nothing else, for this case. Without one: only moves the day.
@@ -354,7 +354,7 @@ begin
   return work;
 end $$;
 
-revoke all on function kwe_unheld_entries(jsonb), kwe_held(uuid), kwe_hold_account(text, text, date), kwe_release_hold(text), kwe_keep_untold(), kwe_untold(),
+revoke all on function kwe_entry_held(text), kwe_held(uuid), kwe_hold_account(text, text, date), kwe_release_hold(text), kwe_keep_untold(), kwe_untold(),
   kwe_confirmations_told(integer) from public, anon, authenticated, service_role;
-grant execute on function kwe_unheld_entries(jsonb), kwe_held(uuid), kwe_hold_account(text, text, date), kwe_release_hold(text), kwe_confirmations_told(integer) to service_role;
+grant execute on function kwe_entry_held(text), kwe_held(uuid), kwe_hold_account(text, text, date), kwe_release_hold(text), kwe_confirmations_told(integer) to service_role;
 commit;

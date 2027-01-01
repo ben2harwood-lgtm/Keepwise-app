@@ -206,9 +206,9 @@ describe("adult account erasure", () => {
     afterEach(() => vi.unstubAllGlobals());
     it("is looked up first, stored by its id with the deletion, and removed after it", async () => {
       const asked = resend([200, { object: "suppression", id: entry, email }], [200, { object: "suppression", id: entry, deleted: true }]);
-      rpc.mockImplementation(async (name: string, args: { entries?: string[] }) => ({ data: name === "kwe_unheld_entries" ? args.entries : null, error: null }));
+      rpc.mockImplementation(async (name: string) => ({ data: name === "kwe_entry_held" ? false : null, error: null }));
       await erase(); expect(asked).toEqual(["GET parent%40example.test", `DELETE ${entry}`]);
-      expect(rpc.mock.calls.map(c => c[0])).toEqual(["kwe_erase_noted", "kwe_unheld_entries", "kwe_suppressions_removed"]);
+      expect(rpc.mock.calls.map(c => c[0])).toEqual(["kwe_erase_noted", "kwe_entry_held", "kwe_suppressions_removed"]);
       expect(rpc.mock.calls[0][1]).toMatchObject({ subject: SUBJECT, at: null, entry }); expect(JSON.stringify(rpc.mock.calls)).not.toContain(email);
     });
     it("deletes nothing while Resend can't be reached, and goes on when our key is the problem", async () => {
