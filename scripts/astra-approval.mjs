@@ -66,7 +66,7 @@
  * The program that asked Astra writes the log: { "runs": [{ "run": "F01", "sent": "<sha256>", "answer": "<sha256>", "answeredAt": "..." }] }.
  * Every finished run in it needs a record, so a failing answer can't be left out. A job may be sent again: each answer has its own
  * record, and the newest counts. "compared" names two reviewers who each set both files beside the log and read the whole answer, and
- * neither is the job's writer. "doubts" lists any other claim that its words cast doubt on, or is empty. One doubt is enough.
+ * neither is the job's writer. Two jobs that share a run must have different codes and times. "doubts" lists any other claim that its words cast doubt on, or is empty. One doubt is enough.
  *
  * THE NEWEST ANSWER COUNTS. A claim is passed when the newest answer about it passed it, and its words, pages and scope are still
  * exactly those. Answers from before this layout aren't kept here and count for nothing, good or bad.
@@ -720,7 +720,7 @@ function read(root, path) {
     const { passed, failed } = said?.[i] ?? { passed: false, failed: item.words.map((_, n) => n + 1) };
     return { ...item, name: `${job.run} ${item.id} ${record.answeredAt}`, writer: who(writer), checker: record.checker, passed: passed && Array.isArray(doubts) && !doubts.includes(item.id), failed, unread: !said, at, role: job.role };
   });
-  return { path, record, run: job.run, items, at, problems, rows, wrote: [writer, ...authors].map(who), answeredBy: bySonnet ? who(record.answeredBy) : null };
+  return { path, record, run: job.run, code: job.code, items, at, problems, rows, wrote: [writer, ...authors].map(who), answeredBy: bySonnet ? who(record.answeredBy) : null };
 }
 /** Saved files and finished runs that no record covers, and logs or records that repeat or disagree. */
 function gaps(root, all) {
@@ -730,7 +730,9 @@ function gaps(root, all) {
   const problems = (existsSync(dir) ? readdirSync(dir) : []).map((name) => `${DIR}/originals/${name}`).filter((file) => !used.has(file)).map((file) => `${file} is not named by any record`);
   for (const one of seen) for (const two of seen.slice(seen.indexOf(one) + 1)) {
     const [mine, theirs] = [one, two].map(({ record }) => record);
-    if (one.run === two.run && mine.sent?.sha256 !== theirs.sent?.sha256) problems.push(`${two.path} gives another job the same run as ${one.path}`);
+    // An answer's first line gives its job's run and code, and the code is made from the claims. So two jobs may share a run only when their
+    // claims differ, and never with one time, because a failure is named by its run, claim and time.
+    if (one.run === two.run && mine.sent?.sha256 !== theirs.sent?.sha256 && (one.code === two.code || mine.answeredAt === theirs.answeredAt)) problems.push(`${two.path} gives another job the same run as ${one.path}`);
     if (mine.sent?.sha256 === theirs.sent?.sha256 && mine.answeredAt === theirs.answeredAt) problems.push(`${two.path} records the same answer as ${one.path}`);
   }
   for (const { path, rows } of seen) for (const row of rows.filter(({ answer }) => answer)) {

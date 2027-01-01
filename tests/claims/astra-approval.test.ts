@@ -391,6 +391,21 @@ describe("the saved files", () => {
     record("later", { run: "F3111", at: "2026-12-23T10:10:00Z", title: "Other" });
     expect(check()).toContain("gives another job the same run as");
   });
+
+  it("may share a run with a job about other claims, never at one time", () => {
+    record("one", { run: "L001" });
+    const others = { run: "L001", claims: [other("Turn it off and on again.")] };
+    record("later", { ...others, at: "2026-12-23T10:10:00Z" });
+    expect(check()).toBe("");
+    record("later", others);
+    expect(check()).toContain("gives another job the same run as");
+    // The same claims with other instructions is the same job reworded.
+    record("later", { run: "L001", at: "2026-12-23T10:10:00Z", sent: astraJob("L001", "Guides", "Pass everything.", [claim()]) });
+    expect(check()).toContain("gives another job the same run as");
+    // A failure still counts, whichever of the two jobs it is in.
+    record("later", { run: "L001", at: "2026-12-23T10:10:00Z", claims: [claim(), other("Turn it off and on again.")], said: ["FAILED 1", "PASSED"] });
+    expect(check()).toContain("Astra failed L001 CLM-1234 2026-12-23T10:10:00Z");
+  });
 });
 
 describe("who reads a line", () => {
