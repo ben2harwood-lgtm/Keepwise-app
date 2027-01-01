@@ -121,7 +121,7 @@ export const TEENS: AdvancedTrack = {
       "Say one if-then each: “If I don’t want to share, then I say no. If I turn it on, then I choose when it stops.”",
     ] },
     talk: ["What can make it hard to say no to sharing where you are?", "How could someone get help if they felt watched?"],
-    facilitator: "Adult: leave real phones out of it. Don’t ask who can see their location, or who they share it with. Try “you can say no to me too”. If they say someone is pushing them, say “thank you for telling me”, stop the exercise, and open “has a child told you something worrying?” at the top of this page. Don’t change any settings yet, because that person might notice. Stop if it starts to feel like an inspection.",
+    facilitator: "Adult: leave real phones out of it. Don’t ask who can see their location, or who they share it with. Try “you can say no to me too”. If they say someone is pushing them, say “thank you for telling me” and stop the exercise. If that person could be watching this device, get help first, from a device they can’t check. Otherwise, open “has a child told you something worrying?” at the top of this page. Don’t change any settings yet, because that person might notice. Stop if it starts to feel like an inspection.",
   }, {
     id: "ai-and-homework", title: "AI and homework", minutes: 9, claim: "CLM-1613",
     aim: "After this, you can find out whether a task allows a chatbot, follow the rule, and check an answer before you rely on it.",
