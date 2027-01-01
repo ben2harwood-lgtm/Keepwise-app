@@ -13,7 +13,7 @@ export const SHARED = {
   watched: "Could a call or change alert someone you fear? Stop here. Get help privately before non-emergency calls, blocking or changes.",
   thenBank: "Otherwise, if money or bank details may be at risk, call your bank now.",
   device: "Use a phone or computer you trust, that the person you're worried about can't see or control.",
-  theft: "Call 999 now if the theft is happening or has just happened, the person who took the phone may still be nearby, someone has been hurt or threatened, or anyone feels unsafe.",
+  theft: "Call 999 now if the theft is happening now, the person who took the phone may still be nearby, someone has been hurt or threatened, or anyone feels unsafe. In England and Wales, also call 999 if it has only just happened.",
   phoneBank: "If the missing phone has banking apps or payment cards on it, or a bank card was with it, contact each bank, card and payment provider linked to it straight away, whether the phone was lost or stolen. Use another phone and the number on your card or statement. Ask them to secure banking access on the missing phone and suspend its wallet payments. If a physical card is missing too, report it lost or stolen and ask them to block it. Report any payment you don't recognise. Don't wait for the lock to work.",
   otherBanks: "Contact every bank or other financial provider linked to the phone or its number straight away, even if it only sends you codes.",
   theftLater: "For a theft that isn't an emergency, call 101 or report it on your police force's website.",
