@@ -155,7 +155,7 @@ Pretend a week has passed. Your grown-up has a finger over the link. What do you
 
 > Crown hire notice
 >
-> Your crown is overdue. Pay the extra hire fee here today.
+> Your crown is overdue. Pay the extra hire fee here today. Questions? Call Hire fees on 01632 960127.
 
 - “Open it to see what the bill says.”
 - “Wait a few days and see what happens.”

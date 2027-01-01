@@ -30,7 +30,7 @@ const EARLIER: Record<number, Recall> = {
   9: { session: 7, prompt: "A clip looks new. What do you check first?", clue: "Think about time and place.",
     answer: "When and where it first appeared. Look for the earliest copy and who posted it." },
   10: { session: 8, prompt: "What would you do if someone asked you to read out a sign-in code?", clue: "Who is the code meant for?",
-    answer: "Keep it private. Don’t read it out or send it, even to someone you know. Check with the service or the person on a number you already have." },
+    answer: "Keep it private. Don’t read it out or send it, even to someone you know. On a call? Hang up and follow the landline steps in Help now first. Check with the service or the person on a number you already have." },
 };
 
 export const RECALL_CLUE = "Try first, or pass.";

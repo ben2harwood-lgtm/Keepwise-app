@@ -47,7 +47,7 @@ const WEEK_LATER: Step[] = [
     ...help.payment,
     title: "A week later",
     lead: "Pretend a week has passed. Your grown-up has a finger over the link. What do you say?",
-    message: { from: "Crown hire notice", text: "Your crown is overdue. Pay the extra hire fee here today." },
+    message: { from: "Crown hire notice", text: "Your crown is overdue. Pay the extra hire fee here today. Questions? Call Hire fees on 01632 960127." },
     options: [
       no("“Open it to see what the bill says.”", "That takes you to a page chosen by the sender. Close it and check with the shop.",
         ["A bill might appear for a crown you took back.", "Close it and check with the shop."]),
