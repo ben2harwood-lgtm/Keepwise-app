@@ -117,7 +117,7 @@
         "url": "https://www.reportfraud.police.uk/recruitment-scams/",
         "locale": "en-GB",
         "checkedDate": "2026-12-26",
-        "conditions": "Already paid, shared bank details, or had money come in or go out? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest. Don't send any of the money on. Then report it.",
+        "conditions": "Already paid, shared bank details, or had money come in or go out? If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest. Don't send any of the money on. Then report it.",
         "free": true
       },
       {
@@ -163,7 +163,7 @@
         {
           "id": "continue",
           "text": "Continue and pay the fee",
-          "feedback": "Don't pay to unlock a job. Stop and check with the employer, using contact details you find yourself. Have you really paid? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest.",
+          "feedback": "Don't pay to unlock a job. Stop and check with the employer, using contact details you find yourself. Have you really paid? If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest.",
           "nextNodeId": "later",
           "rationale": "A small amount can still be an inappropriate request.",
           "kind": "repair"
@@ -204,7 +204,7 @@
         {
           "id": "ask",
           "text": "Decline and ask a trusted person for help",
-          "feedback": "Yes, say no. If you'd like support, choose someone who has nothing to do with the job. Never move money through your account for someone else. Have you really shared bank details, or had money come in or go out? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest. Leave any money where it is. Then report it. The end of this page says where.",
+          "feedback": "Yes, say no. If you'd like support, choose someone who has nothing to do with the job. Never move money through your account for someone else. Have you really shared bank details, or had money come in or go out? If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest. Leave any money where it is. Then report it. The end of this page says where.",
           "nextNodeId": "help-exit",
           "rationale": "Getting help is useful even when you are unsure what to call the offer.",
           "kind": "alternative"
@@ -212,7 +212,7 @@
         {
           "id": "unresolved",
           "text": "Leave the original vacancy unconfirmed and refuse the money request",
-          "feedback": "You don't have to prove the job is fake before you refuse to move money. Has money really come in? Leave it where it is. If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest.",
+          "feedback": "You don't have to prove the job is fake before you refuse to move money. Has money really come in? Leave it where it is. If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest.",
           "nextNodeId": "unclear",
           "rationale": "The right next action does not require certainty about the sender.",
           "kind": "uncertain"
@@ -220,7 +220,7 @@
         {
           "id": "stop",
           "text": "Decline any use of my account and stop",
-          "feedback": "Calling it training doesn't change what it is. Keep your account out of it and say no. Has money really come in? Leave it where it is. If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest.",
+          "feedback": "Calling it training doesn't change what it is. Keep your account out of it and say no. Has money really come in? Leave it where it is. If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest.",
           "nextNodeId": "done",
           "rationale": "Account lending or forwarding money for others creates a distinct risk.",
           "kind": "preferred"
@@ -235,7 +235,7 @@
       "prompt": "Practice complete",
       "choices": [],
       "outcome": "completed",
-      "feedback": "You refused to move the money. Your plan: If a job asks me to pay a fee, then I stop and check it myself. If anyone asks me to move money through my account, I refuse. If money arrives, I leave it where it is, and act now. If someone who hurts or controls me could be watching my device, I get help first, from a device they can’t check. Otherwise, I call my bank straight away.",
+      "feedback": "You refused to move the money. Your plan: If a job asks me to pay a fee, then I stop and check it myself. If anyone asks me to move money through my account, I refuse. If money arrives, I leave it where it is, and act now. If someone who hurts or controls me could be watching my device or my accounts, I get help first, from a device they can’t check. Otherwise, I call my bank straight away.",
       "assetIds": []
     },
     {
@@ -243,7 +243,7 @@
       "prompt": "Stop and choose support",
       "choices": [],
       "outcome": "stop-and-seek-help",
-      "feedback": "You refused to move the money and chose to get support. Have you really shared bank details, or had money come in or go out? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest. Your plan: If a job asks me to pay a fee, then I stop and check it myself. If anyone asks me to move money through my account, I refuse. If money arrives, I leave it where it is, and act now. If someone who hurts or controls me could be watching my device, I get help first, from a device they can’t check. Otherwise, I call my bank straight away.",
+      "feedback": "You refused to move the money and chose to get support. Have you really shared bank details, or had money come in or go out? If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest. Your plan: If a job asks me to pay a fee, then I stop and check it myself. If anyone asks me to move money through my account, I refuse. If money arrives, I leave it where it is, and act now. If someone who hurts or controls me could be watching my device or my accounts, I get help first, from a device they can’t check. Otherwise, I call my bank straight away.",
       "assetIds": []
     },
     {
@@ -251,7 +251,7 @@
       "prompt": "Question still open",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "You still don't know whether the job was real. You don't need to know that to refuse to move the money. Your plan: If a job asks me to pay a fee, then I stop and check it myself. If anyone asks me to move money through my account, I refuse. If money arrives, I leave it where it is, and act now. If someone who hurts or controls me could be watching my device, I get help first, from a device they can’t check. Otherwise, I call my bank straight away.",
+      "feedback": "You still don't know whether the job was real. You don't need to know that to refuse to move the money. Your plan: If a job asks me to pay a fee, then I stop and check it myself. If anyone asks me to move money through my account, I refuse. If money arrives, I leave it where it is, and act now. If someone who hurts or controls me could be watching my device or my accounts, I get help first, from a device they can’t check. Otherwise, I call my bank straight away.",
       "assetIds": []
     }
   ],
@@ -262,5 +262,5 @@
   ],
   "maxDepth": 2,
   "replay": "allowed",
-  "notice": "This is a made-up story. You can pause or stop at any time. Have you really paid, shared bank details, or had money come in or go out? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest. Don't move any of the money on."
+  "notice": "This is a made-up story. You can pause or stop at any time. Have you really paid, shared bank details, or had money come in or go out? If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest. Don't move any of the money on."
 }
