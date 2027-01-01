@@ -103,3 +103,20 @@ it("never tells them Family carries on when an upgrade goes back with the whole 
   await rows("delete from notice_acknowledgements where subscription_id = $1", [who.sub]); await now(who, who.ends, who.id, [upgrade]); expect(await told()).toEqual([{ family_kept: false, upgrade: true }]);
   await rows("update billing_payments set refunded = true, refunded_at = now() - interval '1 minute' where invoice_id = $1", [upgrade]); expect(await told()).toEqual([{ family_kept: false, upgrade: true }]);
 });
+
+it("stores refunds with any other request to end now, dated by that request, and the deletion waits for them (roll-158 Q02)", async () => {
+  const who = await member("past_due"), other = await member(); const pay = async (m: Member, when: string) => { const tag = randomUUID().replace(/-/g, "");
+    await rows(`insert into billing_payments(invoice_id, subscription_id, payment_id, amount_pence, currency, renewal, paid_at, period_end) values ($1, $2, $3, 1100, 'GBP', $4::text = '1 day', now() + $4::text::interval, now() + interval '10 days')`, [`in_${tag}`, m.sub, `pi_${tag}`, when]); return `in_${tag}`; };
+  const first = await pay(who, "-3 days"), later = await pay(who, "1 day"), theirs = await pay(other, "-3 days");
+  const [end] = await rows("select * from kwn_request_cancellation($1, $2, 'end-now', 'email', now() - interval '1 day', null, 'case-1', true)", [who.id, who.sub]);
+  const ask = async (key: string, refunds: string[] | null) => (await one("select kwe_end_refunds($1, $2) as ok", [key, refunds])).ok;
+  for (const wrong of [[theirs], [first, later], ["in_none"], null]) expect(await ask(end.key, wrong)).toBe(false);
+  expect(await ask("none", [first])).toBe(false); expect(await rows("select 1 from notice_acknowledgements where action = 'refund' and user_id = $1", [who.id])).toEqual([]);
+  expect(await ask(end.key, [first])).toBe(true); expect(await ask(end.key, [first])).toBe(true);
+  const stored = await rows("select key, invoice_id, channel, evidence_ref, notified_at, amount_pence from notice_acknowledgements where action = 'refund' and user_id = $1", [who.id]);
+  expect(stored).toMatchObject([{ invoice_id: first, channel: "email", evidence_ref: "case-1", notified_at: end.notified_at, amount_pence: 1100 }]);
+  await rows("select kwn_complete_cancellation($1, null, false)", [end.key]); await rows("update billing_subscriptions set status = 'canceled', ended_at = now() where id = $1", [who.sub]);
+  expect(await state(who)).toMatchObject({ pending: true }); await expect(rows("select kwe_erase_account($1, $2)", [who.subject, "d".repeat(64)])).rejects.toThrow("cancellation_pending");
+  expect((await rows("select action from kwn_cancellation_work(now()) where user_id = $1 and billing_pending", [who.id])).map(r => r.action)).toEqual(["refund"]);
+  for (const [role, ok] of [["anon", false], ["authenticated", false], ["service_role", true]]) expect(await one("select has_function_privilege($1, 'kwe_end_refunds(text,text[])', 'execute') as ok", [role])).toEqual({ ok });
+});

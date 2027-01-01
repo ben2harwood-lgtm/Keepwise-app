@@ -26,6 +26,7 @@ const rpc = vi.fn();
 let subs: Record<string, unknown>[];
 let payments: Record<string, unknown>[];
 /** What the gift list answers: a list (none bought, unless a test adds one) or a failed read. */
+let acks: Record<string, unknown>[];
 let gifts: { data: unknown[] | null; error: unknown };
 beforeEach(() => {
   vi.stubEnv("KEEPWISE_RELEASE", "r1");
@@ -37,9 +38,9 @@ beforeEach(() => {
   // Deletion state by default, and a clear "no gifts" answer from the gift list (kws_gifts_for).
   rpc.mockImplementation(async (name: string) => name === "kws_gifts_for" ? gifts : { data: { due: null, pending: false } });
   subs = [{ id: "own", user_id: user.id, plan: "family-year", status: "active", current_period_end: period }];
-  payments = [];
+  payments = []; acks = [];
   mocks.db.mockReturnValue({ rpc, from: (table: string) => ({ select: () => ({ eq: () => ({
-    data: table === "billing_subscriptions" ? subs : payments,
+    data: table === "billing_subscriptions" ? subs : table === "notice_acknowledgements" ? acks : payments,
     single: async () => ({ data: { auth_subject: "subject" } }),
   }) }) }) });
 });
@@ -225,6 +226,29 @@ describe("deleting now, beside deleting at the end (Astra roll-46 Q04 J01-1)", (
     expect(mocks.process.mock.calls.map(c => c[2])).toEqual(rows); expect(mocks.send.mock.calls.map(c => c[1])).toEqual(["k1", "k2", "k3"]);
     mocks.process.mockClear(); rpc.mockResolvedValueOnce({ data: [rows[1]] }); // No ending stored: nothing is asked of Stripe.
     expect((await submit("delete-now", { period })).headers.get("location")).toContain("state=held"); expect(mocks.process).not.toHaveBeenCalled();
+  });
+  it("says refunds are on their way while they are, and never offers one again or says there is none (roll-158 Q02 J01-3)", async () => {
+    const at = new Date().toISOString(); const line = "We are processing your membership refund. You do not need to ask for it again."; const against = /does not refund|does not give you a refund|refund first|14-day refund window|ask for a refund/;
+    payments = [{ subscription_id: "own", invoice_id: "in_1", paid_at: at, cancel_info_at: at, refunded: false }]; Object.assign(subs[0], { status: "canceled", ended_at: at });
+    const ask = { subscription_id: "own", action: "refund", invoice_id: "in_1", completed_at: null, resumed_at: null }; const waiting = { data: { due: at, pending: true, ending: false } };
+    for (const row of [ask, { ...ask, completed_at: at }]) for (const approved of [true, false]) {
+      mocks.approved.clear(); mocks.withheld.clear(); (approved ? mocks.approved : mocks.withheld).add("CLM-400-397"); acks = [row]; rpc.mockResolvedValueOnce(waiting);
+      const html = await page(); expect(html.includes(line)).toBe(approved); expect(html).not.toMatch(against);
+    }
+    // The ending is still being carried out, so its refunds may not be stored yet.
+    acks = []; Object.assign(subs[0], { status: "past_due", ended_at: null }); rpc.mockResolvedValueOnce({ data: { due: null, pending: true, ending: true } }); expect(await page()).not.toMatch(against);
+    // Stripe has ended it, and a later step is still to do: our record shows the end, and no refund is stored yet.
+    Object.assign(subs[0], { status: "canceled", ended_at: at }); acks = [{ ...ask, action: "end-now", invoice_id: null }]; rpc.mockResolvedValueOnce({ data: { due: null, pending: true, ending: false } }); expect(await page()).not.toMatch(against);
+    // Somebody's other membership, one turned back, or one our record already shows: back to the usual lines.
+    Object.assign(subs[0], { status: "canceled", ended_at: at }); mocks.withheld.clear(); mocks.approved.add("CLM-400-397");
+    for (const row of [{ ...ask, subscription_id: "older" }, { ...ask, resumed_at: at }, { ...ask, action: "end-now", completed_at: at }]) { acks = [row]; const html = await page(); expect(html).not.toContain(line); expect(html).toMatch(against); }
+    acks = [ask]; payments[0].refunded = true; expect(await page()).not.toContain(line);
+  });
+  it("tells someone whose renewal failed about the same refunds, once that line is approved (roll-158 Q02 J01-2)", async () => {
+    subs[0].status = "past_due"; mocks.approved.add("CLM-400-398"); const html = await page();
+    expect(html).toContain("We automatically refund the whole of any payment for your current membership that is still in its cancellation period."); expect(html).toContain("If you end your membership here, we automatically refund recent membership payments");
+    expect(html).toContain('value="end-now"'); expect(html).not.toMatch(/does not refund earlier payments|does not give you a refund/);
+    mocks.approved.clear(); mocks.withheld.add("CLM-400-398"); expect(await page()).not.toContain("We automatically refund");
   });
   it("does nothing for a stale page, a missing period or a refusal", async () => {
     expect((await submit("delete-now", { period: "2031-01-01" })).headers.get("location")).toContain("state=membership");

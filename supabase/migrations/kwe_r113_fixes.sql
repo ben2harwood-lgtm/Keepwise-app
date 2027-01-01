@@ -1,6 +1,6 @@
 -- Faults found by the outside check of 29 December 2026 (Astra roll-113 H05, Q01, Q02 and H08). Apply after kws_r106_fixes.sql,
 -- together with the site and the timer that call it.
--- Rollback: drop kwe_delete_now(uuid, uuid, timestamptz, timestamptz, text[]) and put the older one back from kwe_deletion_queue.sql with its
+-- Rollback: drop kwe_end_refunds(text, text[]), drop kwe_delete_now(uuid, uuid, timestamptz, timestamptz, text[]) and put the older one back from kwe_deletion_queue.sql with its
 --   grants; put kwn_due_acks back from kwn_sending_fixes.sql with create or replace, which keeps its grants; put kwe_requested_due and kws_erase_lapsed back from kwe_deletion_queue.sql, kws_redeem_gift from kws_gift.sql,
 --   kw_redeem_founding from kw_founding_families.sql, kws_erase_signin from kws_short_retention.sql, kwe_delete_checked from
 --   kwn_r80_emails.sql, kws_clear_short_records from kwe_delete_requests.sql and kws_retention_work from kws_r106_fixes.sql. Then
@@ -392,6 +392,28 @@ begin
 end $$;
 revoke all on function kwe_delete_now(uuid, uuid, timestamptz, timestamptz, text[]) from public, anon, authenticated;
 grant execute on function kwe_delete_now(uuid, uuid, timestamptz, timestamptz, text[]) to service_role;
+-- The same for every other request to end a membership now, such as after a failed renewal, and for a payment Stripe told us about only after
+-- the press (roll-158 Q02). The site names the payments once Stripe has been asked, before the request is finished. Each refund keeps the
+-- time and the channel of that request.
+create function kwe_end_refunds(request_key text, refunds text[]) returns boolean
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare a notice_acknowledgements;
+begin
+  select * into a from notice_acknowledgements n where n.key = request_key and n.action = 'end-now' and n.resumed_at is null;
+  if not found then return false; end if;
+  perform 1 from billing_subscriptions b where b.id = a.subscription_id for update;
+  -- Somebody else's payment, or one taken after the request, stores nothing. One that has gone back meanwhile needs nothing.
+  if refunds is null or exists(select 1 from unnest(refunds) r where not exists(select 1 from billing_payments p
+      where p.subscription_id = a.subscription_id and p.invoice_id = r and p.paid_at <= a.notified_at)) then return false; end if;
+  insert into notice_acknowledgements(key, user_id, subscription_id, action, invoice_id, channel, evidence_ref, notified_at, ends_at, past_due, amount_pence, check_end)
+    select gen_random_uuid()::text, a.user_id, a.subscription_id, 'refund', p.invoice_id, a.channel, a.evidence_ref, a.notified_at, a.notified_at, false, p.amount_pence, false
+    from billing_payments p where p.subscription_id = a.subscription_id and p.invoice_id = any(refunds) and not p.refunded
+      and not exists(select 1 from notice_acknowledgements n where n.subscription_id = a.subscription_id and n.action = 'refund'
+        and n.invoice_id = p.invoice_id and n.resumed_at is null);
+  return true;
+end $$;
+revoke all on function kwe_end_refunds(text, text[]) from public, anon, authenticated;
+grant execute on function kwe_end_refunds(text, text[]) to service_role;
 -- As in kwn_sending_fixes.sql, but the email about an upgrade's refund never says Family carries on when the whole membership was ended
 -- with it, in one request, so that is settled at once. Ending first and asking for the refund later can still bring Family back.
 create or replace function kwn_due_acks(at timestamptz, only_key text, mode text default 'live')

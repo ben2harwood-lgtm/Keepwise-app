@@ -1,7 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { randomUUID } from "node:crypto";
 import { stripeConfig, type StripeConfig } from "../billing/fulfilment";
-import { canEndNow, endNow, paymentRefund, refundAndEnd, renewalOwed, setRenewal, type MemberSubscription } from "../billing/membership-account";
+import { canEndNow, endingRefunds, endNow, paymentRefund, refundAndEnd, renewalOwed, setRenewal, type MemberSubscription } from "../billing/membership-account";
 import { refundPaymentsSince } from "../billing/subscription-events";
 import { sendAcknowledgement } from "./quick-send";
 
@@ -49,6 +49,7 @@ async function applyCancellation(db: SupabaseClient, sub: MemberSubscription, re
     if (!await refundPaymentsSince(sub.providerSubscription, original, config, db, fetcher, "new-renewals")) return false;
   } else if (request.action === "end-now") {
     await endNow(db, config, sub, original, fetcher, attempt);
+    await endingRefunds(db, sub, request.key, original);
   } else {
     const payment = sub.payments.find(p => p.invoice === request.invoice_id);
     if (!payment) throw new Error("payment_unknown");

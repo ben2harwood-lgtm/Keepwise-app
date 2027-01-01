@@ -4,10 +4,10 @@ import { recurringPrice, subscriptionLine } from "./helpers/subscription-line";
 import { createHmac } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { POST } from "../app/api/billing/webhook/route";
-import { CHECKOUT_CALLS, recheckCheckout, stripeConfig } from "../lib/billing/fulfilment";
+import { CHECKOUT_CALLS, recheckCheckout, recordPaidInvoice, stripeConfig } from "../lib/billing/fulfilment";
 import { recoverCancellations } from "../lib/notices/cancellation-recovery";
 import { RUN_REQUESTS } from "../lib/notices/request-budget";
-import { completeSubscriptionCheckout, refundPaymentsAfterRefund, settleOwedRefunds, subscriptionProjection } from "../lib/billing/subscription-events";
+import { completeSubscriptionCheckout, refundPaymentsAfterRefund, settleEndNow, settleOwedRefunds, subscriptionProjection } from "../lib/billing/subscription-events";
 vi.mock("../lib/db", () => ({ getDb: vi.fn() }));
 import { getDb } from "../lib/db";
 
@@ -820,6 +820,26 @@ describe("verified Plus invoices", () => {
     Object.assign(f.metadata, { kws_upgrade_attempt: attempt });
     expect((await POST(signed(paidEvent()))).status).toBe(503);
     expect(f.rpc).not.toHaveBeenCalled();
+  });
+
+  it("records an upgrade we were never told about while a membership is being ended, whenever it was paid (roll-158 Q02 J01-1)", async () => {
+    for (const [cutoff, sent, back] of [[seconds, 0, false], [seconds - 200, 1, false], [seconds - 200, 0, true]] as const) {
+      const f = upgrade(); Object.assign(f.subscription, { status: "canceled", ended_at: seconds }); const order: string[] = [];
+      if (back) Object.assign(f.charge, { refunded: true, amount_refunded: 19119 });
+      Object.assign(f.refund, { amount: 19119, balance_transaction: { object: "balance_transaction", type: "refund", source: f.refund.id, currency: "gbp", amount: -19119, created: f.refund.created } });
+      const fetcher: typeof fetch = async (input, init) => { const url = new URL(String(input));
+        if (url.pathname === "/v1/refunds" && init?.method === "POST") { order.push("refund"); return Response.json({ ...f.refund, balance_transaction: "txn" }); }
+        if (url.pathname === "/v1/refunds" && !back) return Response.json({ object: "list", has_more: false, data: [] });
+        return f.fetcher(input, init); };
+      const config = stripeConfig()!; const db = vi.mocked(getDb)()!; f.rpc.mockImplementation(async (name) => { order.push(name); return { error: null }; });
+      const end = (known: string[]) => settleEndNow("sub_fixture", new Date(cutoff * 1000), new Set(known), invoice => recordPaidInvoice(invoice, config, db, fetcher), config, db, fetcher);
+      expect(await end([])).toBe(true);
+      expect(order).toEqual([back ? "kws_apply_refunded_payment" : "kws_apply_event", ...(sent ? ["refund"] : [])]);
+      if (!back) expect(f.rpc.mock.calls[0][1].e).toMatchObject({ kind: "invoice_paid", invoice: "in_fixture", familyInvoice: "in_family", upgradeAttempt: "42" });
+      // One we already hold is never recorded again. One that can't be recorded holds the ending, never the money.
+      order.length = 0; expect(await end(["pi_sub"])).toBe(true); expect(order).toEqual(sent ? ["refund"] : []);
+      order.length = 0; f.metadata.kws_upgrade = "other"; await expect(end([])).rejects.toThrow("upgrade_binding"); expect(order).toEqual(sent ? ["refund"] : []);
+    }
   });
 
   it("binds the paid event to the invoice attempt even on later delivery", async () => {

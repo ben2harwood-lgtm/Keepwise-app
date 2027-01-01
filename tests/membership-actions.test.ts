@@ -144,7 +144,7 @@ function fixture(opts: { paidAt?: string; renewal?: boolean; otherAdult?: boolea
   vi.stubGlobal("fetch", fetcher);
   vi.mocked(getAdultSession).mockResolvedValue({ status: "authenticated", signedInAt: Math.floor(Date.now() / 1000), expiresAt: now / 1000 + 600,
     user: { id: "adult", email: "a@example.test", hasPaidPurchase: true, isCurrent: true, isAdmin: false } });
-  return { holds, provider, calls, fetcher, subRow, payRow, extraPay, invoices, failures, rpc };
+  return { binding, holds, provider, calls, fetcher, subRow, payRow, extraPay, invoices, failures, rpc };
 }
 function pastDue(capture?: RenewalCapture) {
   const f = fixture({ capture });
@@ -770,10 +770,14 @@ describe("KW-S2 account membership actions", () => {
     expect(f.calls.filter((c) => c.method === "POST" && c.path === "/v1/refunds" && c.body.get("payment_intent") === "pi_renew").length).toBeGreaterThan(0);
     expect(await follow(response)).toContain("Nothing more will be taken for this membership.");
   });
-  it("leaves a renewal captured before end-now alone", async () => {
+  it("never finishes around a renewal taken before end-now that we hold no record of, and leaves one we do hold to its own refund", async () => {
     const f = pastDue({ at: now / 1000 - 1 });
+    expect((await post("action=end-now")).headers.get("location")).toBe("/account?result=held");
+    expect(f.rpc.mock.calls.some(([name]) => name === "kwn_complete_cancellation")).toBe(false);
+    f.extraPay.push({ ...f.payRow, invoice_id: "in_renewal", payment_id: "pi_renew", renewal: true, paid_at: new Date(now - 1000).toISOString() });
     expect((await post("action=end-now")).headers.get("location")).toBe("/account?result=ended");
     expect(f.calls.some((c) => c.path === "/v1/charges/ch_renew")).toBe(true);
+    expect(f.rpc).toHaveBeenCalledWith("kwe_end_refunds", { request_key: "ack1", refunds: ["in_first", "in_renewal"] });
     expect(f.calls.some((c) => c.path === "/v1/refunds")).toBe(false);
   });
   it.each([{ at: now / 1000, refunded: 1000 }, { at: null }])("holds a partial refund or unverifiable capture during end-now (%j)", async (capture) => {
@@ -1053,6 +1057,45 @@ describe("scheduled cancellation recovery", () => {
     expect(await processCancellation(db, sub, { ...request, key: "back", action: "refund", invoice_id: "in_first" }, "recovery")).toBe(true);
     expect(f.calls.filter(c => c.path === "/v1/refunds").map(c => [c.body.get("payment_intent"), c.body.get("amount")])).toEqual([["pi_first", "9900"]]);
     expect(f.calls.filter(c => c.method === "DELETE")).toHaveLength(1); expect(f.rpc).toHaveBeenCalledWith("kwn_complete_cancellation", expect.objectContaining({ request_key: "back" }));
+  });
+  it("finds a first payment Stripe never told us about before the ending completes, and dates its refund by the press (roll-158 Q02 J01-1)", async () => {
+    const paidAt = Date.parse("2027-01-25T12:00:00Z") / 1000; const f = fixture({ paidAt: "2027-01-25T12:00:00Z" });
+    Object.assign(f.payRow, { subscription_id: "not told", contract_made: "2027-01-25T12:00:00Z", cancel_info_at: null, dispatched_at: null, info_duty_met: false });
+    f.binding.access_starts = f.binding.contract_made = "2027-01-25T12:00:00Z";
+    const first = { object: "invoice", id: "in_first", livemode: false, status: "paid", currency: "gbp", billing_reason: "subscription_create", created: paidAt, customer: "cus_1", amount_due: 9900, amount_paid: 9900, amount_remaining: 0,
+      parent: { type: "subscription_details", subscription_details: { subscription: "sub_mine" } }, lines: { object: "list", has_more: false, data: [{ parent: { type: "subscription_item_details", subscription_item_details: { proration: false } },
+        pricing: { type: "price_details", price_details: { price: "price_year" } }, quantity: 1, currency: "gbp", amount: 9900, period: { start: paidAt, end: paidAt + 365 * 86400 } }] },
+      payments: { object: "list", has_more: false, data: [{ object: "invoice_payment", invoice: "in_first", amount_paid: 9900, currency: "gbp", status: "paid", status_transitions: { paid_at: paidAt }, payment: { type: "payment_intent", payment_intent: "pi_first" } }] } };
+    const real = f.fetcher.getMockImplementation()!; let down = true;
+    f.fetcher.mockImplementation(async (input, init) => {
+      const url = new URL(String(input)); const get = (init?.method ?? "GET") === "GET";
+      if (get && url.pathname === "/v1/invoices" && url.searchParams.get("status") === "paid") return Response.json({ object: "list", has_more: false, data: [first] });
+      if (get && url.pathname === "/v1/invoices/in_first") return down ? new Response("down", { status: 500 }) : Response.json(first);
+      if (url.pathname === "/v1/payment_intents/pi_first") return Response.json({ object: "payment_intent", id: "pi_first", livemode: false, status: "succeeded", amount: 9900, amount_received: 9900, currency: "gbp", latest_charge: "ch_first" });
+      if (url.pathname === "/v1/charges/ch_first") return Response.json({ object: "charge", id: "ch_first", livemode: false, payment_intent: "pi_first", created: paidAt, status: "succeeded", paid: true, captured: true, amount: 9900, amount_captured: 9900,
+        currency: "gbp", refunded: false, amount_refunded: 0, balance_transaction: null });
+      return real(input, init);
+    });
+    f.rpc.mockImplementation(async (name) => { if (name === "kws_apply_event") f.payRow.subscription_id = "row1"; return { data: true }; });
+    const db = vi.mocked(getDb)()!; const sub = (await memberSubscription(db, { id: "adult" }))!; expect(sub.payments).toEqual([]); // So the press itself stored no refund.
+    const end = { key: "end", action: "end-now", invoice_id: null, notified_at: new Date(now).toISOString() } as const; const names = () => f.rpc.mock.calls.map(([name]) => name);
+    await expect(processCancellation(db, sub, end, "recovery")).rejects.toThrow(); expect(names()).not.toContain("kwn_complete_cancellation");
+    // Tried again long after the 14 days: the press was in time.
+    down = false; vi.setSystemTime(now + 60 * 86_400_000); f.rpc.mockClear();
+    expect(await processCancellation(db, sub, end, "recovery")).toBe(true);
+    expect(names()).toEqual(["kws_apply_event", "kwe_end_refunds", "kwn_complete_cancellation"]);
+    expect(f.rpc).toHaveBeenCalledWith("kws_apply_event", expect.objectContaining({ e: expect.objectContaining({ kind: "invoice_paid", invoice: "in_first", renewal: false, paidAt: new Date(paidAt * 1000).toISOString() }) }));
+    expect(f.rpc).toHaveBeenCalledWith("kwe_end_refunds", { request_key: "end", refunds: ["in_first"] });
+  });
+  it("gives the same refunds when a membership is ended after a failed renewal (roll-158 Q02 J01-2)", async () => {
+    const f = pastDue(); expect((await post("action=end-now")).headers.get("location")).toBe("/account?result=ended");
+    expect(f.rpc).toHaveBeenCalledWith("kwe_end_refunds", { request_key: "ack1", refunds: ["in_first"] });
+    // One that can't be stored leaves the ending open, and no payment is given back outside its time.
+    for (const [answer, paid, result, asked] of [[{ data: false }, "2027-01-25T12:00:00Z", "held", true], [{ data: true }, "2026-11-25T12:00:00Z", "ended", false]] as const) {
+      const g = pastDue(); Object.assign(g.payRow, { paid_at: paid, cancel_info_at: paid }); const real = g.rpc.getMockImplementation()!;
+      g.rpc.mockImplementation(async (name, args) => name === "kwe_end_refunds" ? answer : real(name, args));
+      expect((await post("action=end-now")).headers.get("location")).toBe(`/account?result=${result}`); expect(g.rpc.mock.calls.some(([name]) => name === "kwe_end_refunds")).toBe(asked);
+    }
   });
   it("gives back an upgrade too, once, whether or not the Family payment goes back with it (deleting now)", async () => {
     for (const [contract, due] of [["2027-01-25T12:00:00Z", ["in_first", "in_up"]], ["2026-02-01T12:00:00Z", ["in_up"]]] as const) {

@@ -48,7 +48,7 @@ interface GiftWork { intent: string; payment: string; amount: number; requested_
   ack_state: Work["ack_state"] | "none"; retry_unconfirmed: boolean }
 /** The most calls one refund, and one cancellation with its refund, normally take. Neither starts without room for them. */
 const GIFT_CALLS = 5;
-export const CANCELLATION_CALLS = 18;
+export const CANCELLATION_CALLS = 21;
 /** Left for the gift list, the held refunds, the payment list and support's email. */
 const LAST_CALLS = 5;
 /** Of those, support's email: its place, then the email. */

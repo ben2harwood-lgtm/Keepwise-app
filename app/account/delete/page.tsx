@@ -7,7 +7,7 @@ import { redirect } from "next/navigation";
 import { getAdultSession } from "../../../lib/auth/session";
 import { getDb } from "../../../lib/db";
 import { ERASURE_COOKIE, deletionState, freshForDeletion, readReceipt, receiptHash } from "../../../lib/account-erasure";
-import { canEndNow, memberSubscription, paymentRefund, ukDay } from "../../../lib/billing/membership-account";
+import { canEndNow, memberSubscription, paymentRefund, refundsAsked, ukDay } from "../../../lib/billing/membership-account";
 import { membershipState, subscriptionThatCounts } from "../../../lib/billing/membership-state";
 import { deletionRollback } from "../../../lib/release";
 import { SUBSCRIPTION_BILLING_READY } from "../../../lib/checkout";
@@ -56,6 +56,13 @@ const DELETE_NOW = {
   agree: "I understand. End my membership and permanently delete my account.",
   button: "End my membership and start account deletion",
 };
+/** CLM-400-398: the same refunds for someone whose renewal failed (roll-158 Q02 J01-2). The earlier line (CLM-1004) shows until this one is approved. */
+const END_FAILED = {
+  refunds: "If you end your membership here, we automatically refund recent membership payments, as explained below. Deleting your account does not refund any other membership payment. Request any other membership refund first.",
+  effect: "Ending now stops access and cancels outstanding invoices. We automatically refund the whole of any payment for your current membership that is still in its cancellation period. That is normally 14 days from your first payment, a renewal or an upgrade, and sometimes longer. You do not need to ask. Once billing is settled, confirm deletion here.",
+};
+/** CLM-400-397: instead of any line that says deleting refunds nothing, or that invites them to ask again (roll-158 Q02 J01-3). */
+const REFUNDING = "We are processing your membership refund. You do not need to ask for it again.";
 /** CLM-400-321: a gift refund still to come holds only the deletion itself (Astra roll-80 Q11 J01-1). */
 const GIFT_REFUND = "We are waiting for the refund of a gift you cancelled. We can delete your account once our payment provider confirms that refund.";
 /** About membership payments alone: a gift can be refunded when the account goes, as its own lines say (roll-107 CLM-400-211). */
@@ -93,19 +100,26 @@ async function membershipOptions(session: Awaited<ReturnType<typeof getAdultSess
     <p><label><input type="checkbox" required name="confirm" value="delete-now" /> {DELETE_NOW.agree}</label></p>
     <button className="button button-secondary" type="submit">{DELETE_NOW.button}</button>
   </form> : null;
-  const eligible = sub?.payments.some(payment => paymentRefund(payment).right);
+  // Only what is stored counts, never the web address. A payment already asked for isn't offered again.
+  const asked = sub ? await refundsAsked(db, adult, sub) : { ending: false, refunds: [] };
+  const refunding = asked.refunds.some(refund => refund.open);
+  const settling = asked.ending || (!!sub && !sub.endedAt && queue.ending); // Their refunds are stored before the ending is finished.
+  const eligible = sub?.payments.some(payment => paymentRefund(payment).right && !asked.refunds.some(refund => refund.invoice === payment.invoice));
   const fresh = freshForDeletion(session.signedInAt);
   const giftWaits = queue.giftOnly && claimSignedOff("CLM-400-321");
   const finishingNow = (queue.pending && !queue.giftOnly) || (!!sub && !sub.endedAt && queue.ending);
   return <>
-    {now && fresh && !finishingNow ? <p>{DELETE_NOW.refunds}</p> : noRefund}
+    {refunding ? claimSignedOff("CLM-400-397") && <p role="status">{REFUNDING}</p>
+      : settling ? null
+      : now && fresh && !finishingNow ? <p>{DELETE_NOW.refunds}</p>
+      : immediate && fresh && !finishingNow && claimSignedOff("CLM-400-398") ? <p>{END_FAILED.refunds}</p> : noRefund}
     {waiting && waiting !== "unknown" && <p role="status">{APPLE_WAITING}</p>}
     {waiting === "unknown" && claimSignedOff("CLM-400-359") && <p role="status">{APPLE_UNCHECKED}</p>}
     <h2>Your membership</h2>
     {immediate ? <p>{sub.status === "past_due" ? "Your renewal payment failed (past due)." : `Your membership is ${sub.status}.`}</p>
       : running ? <p>{sub.cancelAtPeriodEnd ? "Your membership will not renew." : queue.due ? "We are checking that renewal has stopped." : "Your membership is set to renew."} Your current period ends on {ukDay(sub.currentPeriodEnd)}.</p>
       : <p>{membership.message || "You have no membership of your own."}</p>}
-    {eligible && <p>You have a payment within the 14-day refund window or an extension. You can <Link prefetch={false} href="/account">ask for a refund</Link> now. A refund can end your membership straight away. It does not delete your account: that is a separate step.</p>}
+    {eligible && !settling && <p>You have a payment within the 14-day refund window or an extension. You can <Link prefetch={false} href="/account">ask for a refund</Link> now. A refund can end your membership straight away. It does not delete your account: that is a separate step.</p>}
     {["refunded", "kept", "both"].includes(gift) && <p role="status">You bought a gift that has not been used. If you delete your account, you can no longer save its confirmation, download its code or ask for its refund from your gift page.{gift !== "kept" && claimSignedOff("CLM-400-211") && ` ${GIFT_DELETED}`}{gift !== "refunded" && claimSignedOff("CLM-400-320") && ` ${GIFT_CODE_CHECK}`}{giftPage && <> <Link prefetch={false} data-kw-buy href="/gift">Open your gift page</Link></>}</p>}
     {gift === "unknown" && claimSignedOff("CLM-400-212") && <p role="status">{GIFT_UNCHECKED}{giftPage && <> <Link prefetch={false} data-kw-buy href="/gift">Open your gift page</Link></>}</p>}
     {state === "cancelled" && !queue.due && <p role="status">There is no scheduled deletion for your account.</p>}
@@ -114,7 +128,7 @@ async function membershipOptions(session: Awaited<ReturnType<typeof getAdultSess
     {finishingNow ? finishing
       : !fresh ? <p><Link prefetch={false} href="/sign-in?next=/account/delete">Sign in again</Link> to review and confirm deletion within ten minutes.</p>
       : immediate ? <form action="/auth/delete-account" method="post"><AdultField id={adult} />
-        <p>Ending now stops access and cancels outstanding invoices. This does not refund earlier payments. Once billing is settled, confirm deletion here.</p>
+        <p>{claimSignedOff("CLM-400-398") ? END_FAILED.effect : "Ending now stops access and cancels outstanding invoices. This does not refund earlier payments. Once billing is settled, confirm deletion here."}</p>
         <button className="button button-primary" type="submit" name="confirm" value="end-now">End my membership now and continue</button>
       </form>
       : queue.due && running ? now
