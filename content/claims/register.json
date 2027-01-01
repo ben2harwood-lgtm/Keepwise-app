@@ -19005,7 +19005,7 @@
         "Or a payment was made that the account holder didn't agree to. Choose this now to see what to do first.",
         "A child is being bullied online",
         "What to do today, what to ask the school, and when to go back to them.",
-        "Call 999 now if the theft is happening or has just happened, the person who took the phone may still be nearby, someone has been hurt or threatened, or anyone feels unsafe. If it isn't an emergency, choose this now to see what to do first.",
+        "Call 999 now if the theft is happening now, the person who took the phone may still be nearby, someone has been hurt or threatened, or anyone feels unsafe. In England and Wales, also call 999 if it has only just happened. If it isn't an emergency, choose this now to see what to do first.",
         "Answered by you",
         "Nude, sexual, fake, embarrassing or shared without permission.",
         "What you typed for another problem is still open on this page. Clear it before you hand this device to someone else. This doesn't delete a record you've kept.",
@@ -19014,7 +19014,7 @@
       "sources": ["features/something-happened/words.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Reworded 26 December 2026 after the outside check asked for changes. Marked: emergency and child safety. Describes what the feature does and where it stops. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it. Changed again on 27 December 2026 after the outside check's second set of answers (B28 to B30).",
+      "evidence": "Reworded 26 December 2026 after the outside check asked for changes. Marked: emergency and child safety. Describes what the feature does and where it stops. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it. Changed again on 27 December 2026 after the outside check's second set of answers (B28 to B30). Theft line changed 1 January 2027 after the outside check (roll-157 E511): Police Scotland lists a theft that is over as a non-emergency, https://www.scotland.police.uk/contact-us/non-emergencies/.",
       "scope": "Something's happened (KW077), the first page, choosing what happened. Some lines also show in other problems. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
@@ -20666,13 +20666,14 @@
       "id": "CLM-9868",
       "wording": "Household choices were cleared, but we couldn’t clear your Something’s happened records. Try again.",
       "lines": [
-        "Your Something’s happened records, with their dates and reference numbers (the household download leaves this out)"
+        "Your Something’s happened records, with their dates and reference numbers (the household download leaves this out)",
+        "Any Something’s happened records, including dates and reference numbers. These are left out of the plan download."
       ],
       "sources": ["components/MemberHousehold.tsx"],
       "surfaces": ["/library/household"],
       "kind": "privacy",
-      "evidence": "Describes what the feature does and where it stops. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it.",
-      "scope": "Something's happened (KW077), clearing saved choices on the household page. Some lines also show in other problems. Switched off: members can't see it yet. Shows only when a record has been kept.",
+      "evidence": "Describes what the feature does and where it stops. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it. The first two lines show only for records seen to be there. When storage can't be read, the result is CLM-424-452 and the next confirmation uses the third line, the same words as CLM-422-309 (roll-157 E508, 1 January 2027).",
+      "scope": "Something's happened (KW077), clearing saved choices on the household page. Some lines also show in other problems. Switched off: members can't see it yet. Shows only when a record has been kept, or when storage couldn't be read.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
@@ -20731,7 +20732,7 @@
     },
     {
       "id": "CLM-9872",
-      "wording": "Call 999 now if the theft is happening or has just happened, the person who took the phone may still be nearby, someone has been hurt or threatened, or anyone feels unsafe.",
+      "wording": "Call 999 now if the theft is happening now, the person who took the phone may still be nearby, someone has been hurt or threatened, or anyone feels unsafe. In England and Wales, also call 999 if it has only just happened.",
       "lines": [
         "For a theft that isn't an emergency, call 101 or report it on your police force's website.",
         "If the missing phone has banking apps or payment cards on it, or a bank card was with it, contact each bank, card and payment provider linked to it straight away, whether the phone was lost or stolen. Use another phone and the number on your card or statement. Ask them to secure banking access on the missing phone and suspend its wallet payments. If a physical card is missing too, report it lost or stolen and ask them to block it. Report any payment you don't recognise. Don't wait for the lock to work.",
@@ -20741,7 +20742,7 @@
       "sources": ["features/something-happened/words-shared.ts"],
       "surfaces": ["/library/x/something-happened"],
       "kind": "sources",
-      "evidence": "Marked: emergency and child safety. Shared word for word with /emergency and the guides, from the list the emergency pages keep, written on 26 December 2026 after the outside check asked for changes. Its sources are on that list. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it. Reworded 28 Dec 2026 after Astra (roll-12 Q03, Q05 and Q20): astra-batches/rolling/shared-words.md, items 0, 10, 15 and 16.",
+      "evidence": "Marked: emergency and child safety. Shared word for word with /emergency and the guides, from the list the emergency pages keep, written on 26 December 2026 after the outside check asked for changes. Its sources are on that list. Reviewed by a separate Claude reviewer. Not yet passed by the outside check, and Ben has not read it. Reworded 28 Dec 2026 after Astra (roll-12 Q03, Q05 and Q20): astra-batches/rolling/shared-words.md, items 0, 10, 15 and 16. Theft line changed 1 January 2027 after the outside check (roll-157 E511): Police Scotland lists a theft that is over as a non-emergency, https://www.scotland.police.uk/contact-us/non-emergencies/.",
       "scope": "Something's happened (KW077), shared lines on a stolen phone. They show in more than one problem. Switched off: members can't see it yet.",
       "owner": "KW077 / Something's happened",
       "status": "pending-ben",
@@ -169385,9 +169386,9 @@
         "/library/household"
       ],
       "kind": "privacy",
-      "evidence": "components/MemberHousehold.tsx INCIDENTS_UNKNOWN, from clearRest: browser storage couldn't be read, so whether records remain is unknown. Astra final-29-dec F061 (CLM-9868). Group clear-unknown; closed, the existing line (CLM-9868) shows. tests/household/astra-final-29-dec.test.ts.",
+      "evidence": "components/MemberHousehold.tsx INCIDENTS_UNKNOWN, from clearRest: browser storage couldn't be read, so whether records remain is unknown. Astra final-29-dec F061 (CLM-9868). Shows whenever storage can't be read, so it is needed wherever CLM-9868 is (roll-157 E508, 1 January 2027); it has no group of its own. tests/household/astra-final-29-dec.test.ts.",
       "scope": "Member household page, Clear everything result. Adult-held; local record only.",
-      "owner": "KW-352/clear-unknown",
+      "owner": "KW077 / Something's happened",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },

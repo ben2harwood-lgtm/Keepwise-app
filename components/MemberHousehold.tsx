@@ -57,10 +57,11 @@ export const CLEAR_SCOPE = {
 /**
  * Clear everything's line for Something's happened records. With clear-words open (CLM-422-309) it is listed whether or
  * not any exist, so opening the dialog never shows that a record was kept (Astra B03 J03-10). Closed: as before, only
- * when records exist.
+ * when records exist. `unsure` is true after a clear that couldn't read storage: they are listed as possible, never as
+ * there (Astra roll-157 E508, CLM-9868).
  */
-export function incidentLine(records: boolean | null): string | null {
-  if (approved("clear-words")) return "Any Something’s happened records, including dates and reference numbers. These are left out of the plan download.";
+export function incidentLine(records: boolean | null, unsure = false): string | null {
+  if (approved("clear-words") || (records === null && unsure)) return "Any Something’s happened records, including dates and reference numbers. These are left out of the plan download.";
   return records ? "Your Something’s happened records, with their dates and reference numbers (the household download leaves this out)" : null;
 }
 
@@ -68,7 +69,7 @@ export function incidentLine(records: boolean | null): string | null {
 const INCIDENTS_LEFT = "Household choices were cleared, but we couldn’t clear your Something’s happened records. Try again.";
 /**
  * Storage couldn't be read, so nobody knows whether records remain (Astra final-29-dec F061, CLM-9868): said as that.
- * CLM-424-452, group clear-unknown, pending; closed, INCIDENTS_LEFT as before.
+ * CLM-424-452. It has no group of its own, because the line above would be untrue here (roll-157 E508).
  */
 export const INCIDENTS_UNKNOWN = "Household choices were cleared, but we couldn’t check whether any Something’s happened records remain. Try again.";
 /**
@@ -94,7 +95,7 @@ export function clearRest(forgetCourses: () => boolean = forgetCourseProgress, i
   // deleted, and the clear is never reported as complete while they stay (Astra Q17 J01-6).
   if (found !== false) {
     // Only records seen to be there are said to be there; unreadable storage says it couldn't check.
-    const line = found === null && approved("clear-unknown") ? INCIDENTS_UNKNOWN : INCIDENTS_LEFT;
+    const line = found === null ? INCIDENTS_UNKNOWN : INCIDENTS_LEFT;
     if (!shown) left.push(found === true && approved("clear-kept") ? INCIDENTS_KEPT : line);
     else if (!deleteIncidents()) left.push(line);
   }
@@ -401,7 +402,7 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept, mar
   /** What the dialog lists, and what is saved as it does. */
   function listToClear(value: ClearScope) {
     revision.current = clearRevision(schema, value);
-    setIncidents(value === "all" ? incidentLine(hasIncidents() ?? (incidentsLeft.current || null)) : null);
+    setIncidents(value === "all" ? incidentLine(hasIncidents(), incidentsLeft.current) : null);
     setReminders(value === "all" && remindersOn(accountNow()?.owner ?? null));
   }
   async function clear() {

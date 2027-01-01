@@ -61,6 +61,9 @@ describe("the one full launch", () => {
   // No email goes until its own words and the words on the screen are both approved (lib/billing/deletion-email.ts; roll-115, membership).
   it("tells people when a deletion our timer carried out is done", () => expect(deletionEmailApproved(), "CLM-400-353 or CLM-400-368 is not approved").toBe(true));
 
+  // Clear everything on the household page can show either one, whatever is switched on (roll-157 E508).
+  it.each(["CLM-9868", "CLM-424-452"])("tells people when a Something's happened record may not have been cleared (%s)", (id) => expect(claimSignedOff(id), `${id} is not approved`).toBe(true));
+
   it("warns what clearing site data takes with it", () => expect(claimSignedOff("CLM-400-122"), "CLM-400-122 is not approved").toBe(true));
 
   // Changed answers are kept only by "Save these answers instead", which shows with the first line. The second says when a save was refused.

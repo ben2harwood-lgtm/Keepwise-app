@@ -126,7 +126,7 @@ export const START = {
   money: { title: "Money was sent to a scammer", text: "Or a payment was made that the account holder didn't agree to. Choose this now to see what to do first." },
   bullying: { title: "A child is being bullied online", text: "What to do today, what to ask the school, and when to go back to them." },
   picture: { title: "A child's picture is being shared or threatened", text: "Nude, sexual, fake, embarrassing or shared without permission." },
-  phone: { title: "A phone is lost or stolen", text: "Call 999 now if the theft is happening or has just happened, the person who took the phone may still be nearby, someone has been hurt or threatened, or anyone feels unsafe. If it isn't an emergency, choose this now to see what to do first." },
+  phone: { title: "A phone is lost or stolen", text: "Call 999 now if the theft is happening now, the person who took the phone may still be nearby, someone has been hurt or threatened, or anyone feels unsafe. In England and Wales, also call 999 if it has only just happened. If it isn't an emergency, choose this now to see what to do first." },
   spending: { title: "A child has spent money without asking", text: "In a game or app. How to stop more, and ask for it back." },
   account: { title: "Someone got into an account", text: "Email, games, social media or shopping. How to take it back and lock them out." },
   intimate: "An intimate picture or video of an adult?",

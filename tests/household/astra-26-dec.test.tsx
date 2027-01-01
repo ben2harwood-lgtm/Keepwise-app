@@ -69,7 +69,7 @@ describe("B03 J03-2: clearing never stops before Something's happened records", 
     // Unreadable storage is not "no records": with clear-words open the dialog lists them, so deletion is tried and checked.
     vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,clear-words");
     const tried = vi.fn(() => false);
-    expect(clearRest(() => true, () => null, tried)).toEqual(["Household choices were cleared, but we couldn’t clear your Something’s happened records. Try again."]);
+    expect(clearRest(() => true, () => null, tried)).toEqual(["Household choices were cleared, but we couldn’t check whether any Something’s happened records remain. Try again."]);
     expect(tried).toHaveBeenCalledTimes(1);
     expect(clearRest(() => false, () => null, () => false)).toHaveLength(2);
     // Closed, an unreadable check leaves the records out of the dialog, so they are never deleted (Astra R40 J01-5). The
@@ -77,7 +77,8 @@ describe("B03 J03-2: clearing never stops before Something's happened records", 
     const left = ["Household choices were cleared, but we couldn’t clear your Something’s happened records. Try again."];
     vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard");
     const hidden = vi.fn(() => true);
-    expect(clearRest(() => true, () => null, hidden)).toEqual(left);
+    // It never says records are there when it couldn't look (roll-157 E508).
+    expect(clearRest(() => true, () => null, hidden)).toEqual(["Household choices were cleared, but we couldn’t check whether any Something’s happened records remain. Try again."]);
     expect(hidden).not.toHaveBeenCalled();
     // What the dialog showed when it opened decides, not a later check.
     expect(clearRest(() => true, () => true, hidden, false)).toEqual(left);

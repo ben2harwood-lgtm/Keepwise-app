@@ -23,7 +23,7 @@ import { EMERGENCY_CARDS, plain } from "../../lib/safety/help-pages";
 import { isLaunchPath } from "../../lib/launch";
 import { pendingOpen } from "../helpers/switch-state";
 import { BULLYING_HELP, PICTURE_HELP, pictureHelpHeld } from "../../lib/safety/picture-help";
-import { APPROVED } from "../../features/something-happened/words";
+import { START, APPROVED } from "../../features/something-happened/words";
 import * as sharedWords from "../../features/something-happened/words-shared";
 import * as accountWords from "../../features/something-happened/words-account";
 import * as phoneWords from "../../features/something-happened/words-phone";
@@ -334,8 +334,13 @@ describe("wording", () => {
     expect(money.steps.indexOf("bank")).toBe(0);
     inOrder(text(step(shown(money), "money-bank")), SHARED.landline, APPROVED.callBank);
   });
-  it.each(["landline", "watched", "stillHappening", "courier", "scotland", "ongoing", "englandScam", "niScam", "ni101", "theft", "theftLater"] as const)("scams and phones: %s matches the rebuilt pages word for word", (id) => {
+  it.each(["landline", "watched", "stillHappening", "courier", "scotland", "ongoing", "englandScam", "niScam", "ni101", "theftLater"] as const)("scams and phones: %s matches the rebuilt pages word for word", (id) => {
     expect(rebuilt).toContain(SHARED[id]);
+  });
+  it("says a theft that is over is a 999 call only in England and Wales, in both places (roll-157 E511)", () => {
+    // The shared line S2, 1 January 2027. The emergency pages' copy changes in their own commit, so it is held here as sent.
+    expect(SHARED.theft).toBe("Call 999 now if the theft is happening now, the person who took the phone may still be nearby, someone has been hurt or threatened, or anyone feels unsafe. In England and Wales, also call 999 if it has only just happened.");
+    expect(START.phone.text).toBe(`${SHARED.theft} If it isn't an emergency, choose this now to see what to do first.`);
   });
   it.each(Object.entries(bullyingWords.BULLYING_COPIED))("%s matches the live page or guide word for word", (_, line) => {
     expect(`${urgent} ${guide}`).toContain(line);
