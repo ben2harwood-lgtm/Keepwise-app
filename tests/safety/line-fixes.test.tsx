@@ -45,7 +45,7 @@ describe("corrections to safety lines on the site", () => {
     const { LINE_FIXES, QUICK_EXIT_LINE } = await import("../../lib/safety/line-fixes");
     expect([...Object.values(LINE_FIXES), QUICK_EXIT_LINE].flatMap(words)).toMatchInlineSnapshot(`
       [
-        "AI has added new forms of old harms, such as fake images of real people. If anyone is in immediate danger, call 999 now. Otherwise, get help from a trusted adult and use the emergency signpost to find the right service. You don't need to collect evidence before you report it. Never open, screenshot, record, save or share a nude or sexual picture or video of anyone who may have been under 18 when it was made, even as evidence. That includes fakes.",
+        "AI has added new forms of old harms, such as fake images of real people. If anyone is in immediate danger, someone is threatening violence or a crime is happening now, call 999 now. Otherwise, get help from a trusted adult and use the emergency signpost to find the right service. You don't need to collect evidence before you report it. Never open, screenshot, record, save or share a nude or sexual picture or video of anyone who may have been under 18 when it was made, even as evidence. That includes fakes.",
         "Use Quick exit to leave this page. It doesn’t erase your browser history or call log, and Back may still bring you here.",
         "Calls can show in your phone’s call log. If someone checks your phone, use one they can’t check, if you can.",
         "In danger now? Call 999. Listen to the operator. Speak, whisper, cough or tap only if nobody who might hurt you can hear. On a mobile, press 55 when you’re asked to. On a landline, stay on the line.",

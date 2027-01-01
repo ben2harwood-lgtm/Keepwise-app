@@ -46,7 +46,7 @@ export const FIRST_HOUR_LINES = {
   IMAGE_WARNING: "Never open, screenshot, record, save or share a nude or sexual image or video of anyone who may have been under 18 when it was taken, even as evidence. That includes fakes.",
   ORDINARY_IMAGE: "If there's nothing nude, sexual or intimate in it, ask the app or website to take it down.",
   ADULT_IMAGE: "If it's nude, sexual or intimate and was shared without your permission, you're 18 or over and everyone in it was 18 or over when it was taken, report it to police on 101 and contact the Revenge Porn Helpline (0345 6000 459); if the person pictured already has a copy, they can also use StopNCII to help stop it spreading on platforms that take part.",
-  THEFT: "Call 999 now if the theft is happening or has just happened, the person who took the phone may still be nearby, someone has been hurt or threatened, or anyone feels unsafe.",
+  THEFT: "Call 999 now if the theft is happening now, the person who took the phone may still be nearby, someone has been hurt or threatened, or anyone feels unsafe. In England and Wales, also call 999 if it has only just happened.",
   LOCK: "From another device you trust, try to lock the phone. Open Find My for an iPhone or Find Hub for Android and mark the phone as lost.",
   SIM: "Call your mobile network to block the SIM even if you couldn't lock the phone. Then change your email and banking passwords.",
   THEFT_REPORT: "For a theft that isn't an emergency, call 101 or report it on your police force's website. Don't go to a place shown on the map yourself.",
