@@ -142411,6 +142411,16 @@
           "audience": [
             "adults"
           ],
+          "review": "docs/reviews/academy-round-11-gggg.md",
+          "reviewer": "Claude Opus 5.6 reviewer GGGG",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
           "review": "docs/reviews/academy-round-4-www.md",
           "reviewer": "Claude Opus 5.6 reviewer WWW",
           "author": "Claude, Academy thread",
@@ -142515,6 +142525,16 @@
           "reviewer": "Claude Opus 5.6 reviewer TT",
           "author": "Claude writers, Academy thread",
           "on": "2026-12-27"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/academy-round-11-gggg.md",
+          "reviewer": "Claude Opus 5.6 reviewer GGGG",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
         },
         {
           "area": "Academy",
@@ -142626,6 +142646,17 @@
           "reviewer": "Claude Opus 5.6 reviewer DDD",
           "author": "Claude writers, Academy thread",
           "on": "2026-12-28"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "11-12",
+            "adults"
+          ],
+          "review": "docs/reviews/academy-round-11-gggg.md",
+          "reviewer": "Claude Opus 5.6 reviewer GGGG",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
         },
         {
           "area": "Academy",
@@ -142747,6 +142778,20 @@
           "reviewer": "Claude Opus 5.6 reviewer LLL",
           "author": "Claude, Academy thread",
           "on": "2026-12-29"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "11-12",
+            "13-14",
+            "15-16",
+            "17-18",
+            "adults"
+          ],
+          "review": "docs/reviews/academy-round-11-gggg.md",
+          "reviewer": "Claude Opus 5.6 reviewer GGGG",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
         },
         {
           "area": "Academy",
@@ -143473,6 +143518,16 @@
           "audience": [
             "adults"
           ],
+          "review": "docs/reviews/academy-round-11-gggg.md",
+          "reviewer": "Claude Opus 5.6 reviewer GGGG",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
           "review": "docs/reviews/academy-round-5-yyy.md",
           "reviewer": "Claude Opus 5.6 reviewer YYY",
           "author": "Claude, Academy thread",
@@ -143578,6 +143633,16 @@
           "audience": [
             "adults"
           ],
+          "review": "docs/reviews/academy-round-11-gggg.md",
+          "reviewer": "Claude Opus 5.6 reviewer GGGG",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
           "review": "docs/reviews/academy-round-5-yyy.md",
           "reviewer": "Claude Opus 5.6 reviewer YYY",
           "author": "Claude, Academy thread",
@@ -143621,13 +143686,13 @@
         "After a fictional scam, a caller says its recovery service can get every penny back if you pay a release fee. It already knows which transaction you are worried about. What is your next step?",
         "Don’t pay a fee to get your money back. End the call. Have you really paid? If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, if the scam caller rang your landline, use a different phone line. If you can’t, wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Never wait to call 999. Then call your bank, on the number on your card. “Need help now?” at the top of this page has the rest.",
         "Give the caller a password to confirm who I am",
-        "Don’t give a caller a password or a code. Have you really shared one? In an emergency, call 999 now. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, if the scam caller rang your landline, use a different phone line. If you can’t, hang up and wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Never wait to call 999. If it was any banking password, code, card or security details, call your bank now, on the number on your card. For any other account, use a device you trust to change the password. If you’re locked out, use the provider’s own help page. If you used a password you shared anywhere else, change it there too, with a different one each time. Then sign out other devices.",
+        "Don’t give a caller a password or a code. Have you really shared one? In an emergency, call 999 now. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. Use a different phone line if you can, but never delay calling 999. If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, if the scam caller rang your landline, use a different phone line. If you can’t, hang up and wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. If it was any banking password, code, card or security details, call your bank now, on the number on your card. For any other account, use a device you trust to change the password. If you’re locked out, use the provider’s own help page. If you used a password you shared anywhere else, change it there too, with a different one each time. Then sign out other devices.",
         "End the call and contact my bank or payment provider myself",
         "Yes. Has this really happened to you? If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, if the scam caller rang your landline, use a different phone line. If you can’t, wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Never wait to call 999. Then call your bank, on the number on your card. “Need help now?” at the top of this page has the rest. Ignore any number or link the caller gives you.",
         "Assume all support is fraudulent and give up",
         "It is reasonable to step away from the call. Support remains accessible through your payment provider or an official reporting service.",
         "You’ve ended the call and found your payment provider’s own number. The caller rings again and wants an answer. What do you do?",
-        "Reporting helps. In an emergency, call 999 now. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, if the scam caller rang your landline, use a different phone line. If you can’t, hang up and wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Never wait to call 999. If money or account details may be at risk, contact your bank or payment provider first, straight away. Then report it, even if the scam is still happening. “Official help and guides” on this page says where, and which numbers to call.",
+        "Reporting helps. In an emergency, call 999 now. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. Use a different phone line if you can, but never delay calling 999. If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, if the scam caller rang your landline, use a different phone line. If you can’t, hang up and wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. If money or account details may be at risk, contact your bank or payment provider first, straight away. Then report it, even if the scam is still happening. “Official help and guides” on this page says where, and which numbers to call.",
         "Call back the number the caller gives.",
         "That number came from the caller. Is this real? If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, if the scam caller rang your landline, use a different phone line. If you can’t, hang up and wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Never wait to call 999. Contact your provider now, on its own site or app, or the number on your card.",
         "Explain what happened through the official route. Your provider can explain its process.",
@@ -143641,9 +143706,9 @@
         "You went to your payment provider yourself",
         "You chose to contact your payment provider yourself, not through the caller. They can explain what they can do about the payment. Keep passwords and codes to yourself.",
         "If someone offers to get my money back for a fee, then I end the call. If someone who hurts or controls me could be watching my device or my accounts, I get help first, from a device they can’t check. Otherwise, if a scam caller rang my landline, I use a different phone line. “Need help now?” says what to do if I can’t. Then I contact my bank or payment provider myself straight away.",
-        "You chose to report it. In an emergency, call 999 now. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, if the scam caller rang your landline, use a different phone line. If you can’t, hang up and wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Never wait to call 999. If money or account details may be at risk, contact your bank or payment provider first, straight away. Then report the fraud, even if the scam is still happening. “Official help and guides” on this page says where, and which numbers to call.",
+        "You chose to report it. In an emergency, call 999 now. In Scotland, call 999 if the scam is happening right now. Use a different phone line if you can, but never delay calling 999. If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, if the scam caller rang your landline, use a different phone line. If you can’t, hang up and wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. If money or account details may be at risk, contact your bank or payment provider first, straight away. Then report the fraud, even if the scam is still happening. “Official help and guides” on this page says where, and which numbers to call.",
         "Contact your bank or payment provider now",
-        "Don’t use the caller’s number, and don’t wait to see what happens. In an emergency, call 999 now. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, if the scam caller rang your landline, use a different phone line. If you can’t, hang up and wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Never wait to call 999. If money or account details may be at risk, contact your bank or payment provider now. Use its own app or the number on your card. Then report the fraud."
+        "Don’t use the caller’s number, and don’t wait to see what happens. In an emergency, call 999 now. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. Use a different phone line if you can, but never delay calling 999. If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, if the scam caller rang your landline, use a different phone line. If you can’t, hang up and wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. If money or account details may be at risk, contact your bank or payment provider now. Use its own app or the number on your card. Then report the fraud."
       ],
       "sources": [
         "lib/academy/practice-display.ts"
@@ -143687,6 +143752,16 @@
           "reviewer": "Claude Opus 5.6 reviewer LLL",
           "author": "Claude, Academy thread",
           "on": "2026-12-29"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/academy-round-11-gggg.md",
+          "reviewer": "Claude Opus 5.6 reviewer GGGG",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
         },
         {
           "area": "Academy",
@@ -143786,6 +143861,16 @@
           "audience": [
             "adults"
           ],
+          "review": "docs/reviews/academy-round-11-gggg.md",
+          "reviewer": "Claude Opus 5.6 reviewer GGGG",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
           "review": "docs/reviews/academy-round-5-yyy.md",
           "reviewer": "Claude Opus 5.6 reviewer YYY",
           "author": "Claude, Academy thread",
@@ -143874,6 +143959,16 @@
           "reviewer": "Claude Opus 5.6 reviewer SSS",
           "author": "Claude, Academy thread",
           "on": "2026-12-29"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/academy-round-11-gggg.md",
+          "reviewer": "Claude Opus 5.6 reviewer GGGG",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
         },
         {
           "area": "Academy",
@@ -144058,6 +144153,16 @@
           "audience": [
             "adults"
           ],
+          "review": "docs/reviews/academy-round-11-gggg.md",
+          "reviewer": "Claude Opus 5.6 reviewer GGGG",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
           "review": "docs/reviews/academy-round-5-yyy.md",
           "reviewer": "Claude Opus 5.6 reviewer YYY",
           "author": "Claude, Academy thread",
@@ -144212,6 +144317,16 @@
           "reviewer": "Claude Opus 5.6 reviewer V",
           "author": "Codex and Claude writers, Academy thread",
           "on": "2026-12-22"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/academy-round-11-gggg.md",
+          "reviewer": "Claude Opus 5.6 reviewer GGGG",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
         },
         {
           "area": "Academy",
@@ -144909,7 +145024,7 @@
         "What would you say to end the call?",
         "How could you check if nobody answers?",
         "A routine you can remember: pause, end the call, check another way, and don’t pay if you can’t check. A plan for yourself. Sharing it is up to you.",
-        "This is practice, so don’t ring or pay anyone. Has this happened? Stop here. If the caller is still there, hang up. If anyone is in danger, the scammer is there with you, someone is coming to collect cash, cards or valuables, or the scam is happening right now in Scotland, call 999 now. If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, if they rang your landline, use a different phone line. If you can’t, wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Never wait to call 999. If money or bank details may be at risk, call your bank now, on the number on your card. Then, if the scam is still happening in England, Wales or Northern Ireland and it isn’t an emergency, “Need help now?” above says who to call.",
+        "This is practice: don’t ring or pay anyone. Is this real? Stop here. If the caller is still there, hang up. If anyone is in danger, the scammer is there with you, someone is coming to collect cash, cards or valuables, or the scam is happening now in Scotland, call 999 now. Use a different phone line if you can, but never delay calling 999. If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, if the caller rang your landline, use a different phone line. If you can’t, wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. If money or bank details may be at risk, call your bank now, on the number on your card. Then, if the scam is still happening and it isn’t an emergency, “Need help now?” above says who to call.",
         "Keep any household phrase, names, numbers and recordings out of the app and the worksheet. Practise with the supplied fictional examples.",
         "Picture this made-up call. A voice that sounds like someone in your family says they need money right now for a journey. Practise saying ‘I’ll check first’, then ending the call.",
         "Say it in your head, or write it down.",
@@ -145165,7 +145280,7 @@
         "Say one category and one route. If a route is unknown, say “still to find” and leave it open.",
         "Bookmarks are optional. Only save a public help page if you’re happy for anyone who uses that browser to see it. A bookmark can also show up on other devices signed in to the same account. Remembering where to go counts just as much.",
         "Keep a note somewhere you choose, or don’t keep one.",
-        "Practise with a made-up story. A text asks for a fee, and a later message asks for payment details. Where would you start, instead of replying? If this is real: in an emergency, call 999 now. In Scotland, call 999 if the scam is happening right now. If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, if payment details have already gone, call the bank now. Then report it. In England, Wales or Northern Ireland, if the scam is still happening and it isn’t an emergency, call the police on 101. On Tesco Mobile or giffgaff in Northern Ireland, call 028 9065 0222 instead of 101. In England and Wales, also call 101 if a crime is about to happen, the suspect is known or easily identified in the UK, or the person may be vulnerable. For other fraud in England, Wales or Northern Ireland, use Report Fraud on 0300 123 2040. In Northern Ireland, call 101 instead if it happened in the last 24 hours, you know who did it and they live in Northern Ireland, the person is vulnerable, or the police could preserve evidence or prevent a loss. In Scotland, if it isn’t happening now, call Police Scotland on 101.",
+        "Practise with a made-up story. A text asks for a fee, then another asks for payment details. Where would you start, instead of replying? If this is real: in an emergency, call 999 now. In Scotland, call 999 if the scam is happening right now. If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, if money or payment details have already gone, call the bank now. Then report it. In England, Wales or Northern Ireland, if the scam is still happening and it isn’t an emergency, call the police on 101. On Tesco Mobile or giffgaff in Northern Ireland, call 028 9065 0222 instead of 101. In England and Wales, also call 101 if a crime is about to happen, the suspect is known or easily identified in the UK, or the person may be vulnerable. For other fraud in England, Wales or Northern Ireland, use Report Fraud on 0300 123 2040. In Northern Ireland, call 101 instead if it happened in the last 24 hours, you know who did it and they live in Northern Ireland, the person is vulnerable, or the police could preserve evidence or prevent a loss. In Scotland, if it isn’t happening now, call Police Scotland on 101.",
         "Point to a line, say it aloud or think it through.",
         "Choose when you’ll check it again, such as after you change your bank or your phone. You’re done when you know at least one way to get help. A note and bookmarks are optional. There’s nothing to tick on this page.",
         "Say it, or go over it in your head. That counts as finished.",
@@ -145837,6 +145952,16 @@
         {
           "area": "Academy",
           "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/academy-round-11-gggg.md",
+          "reviewer": "Claude Opus 5.6 reviewer GGGG",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
+        },
+        {
+          "area": "Academy",
+          "audience": [
             "11-12",
             "13-14",
             "15-16",
@@ -145933,6 +146058,16 @@
           "reviewer": "Claude Opus 5.6 reviewer LLL",
           "author": "Claude, Academy thread",
           "on": "2026-12-29"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/academy-round-11-gggg.md",
+          "reviewer": "Claude Opus 5.6 reviewer GGGG",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
         },
         {
           "area": "Academy",
@@ -146210,6 +146345,16 @@
           "reviewer": "Claude Opus 5.6 reviewer LLL",
           "author": "Claude, Academy thread",
           "on": "2026-12-29"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/academy-round-11-gggg.md",
+          "reviewer": "Claude Opus 5.6 reviewer GGGG",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
         },
         {
           "area": "Academy",
@@ -148384,6 +148529,16 @@
           "audience": [
             "13-14"
           ],
+          "review": "docs/reviews/academy-round-11-gggg.md",
+          "reviewer": "Claude Opus 5.6 reviewer GGGG",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "13-14"
+          ],
           "review": "docs/reviews/academy-sweep-ttt.md",
           "reviewer": "Claude Opus 5.6 reviewer TTT",
           "author": "Claude, Academy thread",
@@ -148792,6 +148947,16 @@
           "reviewer": "Claude Opus 5.6 reviewer LLL",
           "author": "Claude, Academy thread",
           "on": "2026-12-29"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "13-14"
+          ],
+          "review": "docs/reviews/academy-round-11-gggg.md",
+          "reviewer": "Claude Opus 5.6 reviewer GGGG",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
         }
       ]
     },
@@ -149090,6 +149255,16 @@
           "reviewer": "Claude Opus 5.6 reviewer RRR",
           "author": "Claude, Academy thread",
           "on": "2026-12-29"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "15-16"
+          ],
+          "review": "docs/reviews/academy-round-11-gggg.md",
+          "reviewer": "Claude Opus 5.6 reviewer GGGG",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
         },
         {
           "area": "Academy",
@@ -149439,6 +149614,16 @@
           "audience": [
             "15-16"
           ],
+          "review": "docs/reviews/academy-round-11-gggg.md",
+          "reviewer": "Claude Opus 5.6 reviewer GGGG",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "15-16"
+          ],
           "review": "docs/reviews/academy-sweep-ttt.md",
           "reviewer": "Claude Opus 5.6 reviewer TTT",
           "author": "Claude, Academy thread",
@@ -149689,6 +149874,16 @@
           ],
           "review": "docs/reviews/academy-round-10-ffff.md",
           "reviewer": "Claude Opus 5.6 reviewer FFFF",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "15-16"
+          ],
+          "review": "docs/reviews/academy-round-11-gggg.md",
+          "reviewer": "Claude Opus 5.6 reviewer GGGG",
           "author": "Claude, Academy thread",
           "on": "2027-01-01"
         },
@@ -149965,6 +150160,16 @@
           "audience": [
             "17-18"
           ],
+          "review": "docs/reviews/academy-round-11-gggg.md",
+          "reviewer": "Claude Opus 5.6 reviewer GGGG",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "17-18"
+          ],
           "review": "docs/reviews/academy-round-7-cccc.md",
           "reviewer": "Claude Opus 5.6 reviewer CCCC",
           "author": "Claude, Academy thread",
@@ -150088,6 +150293,16 @@
           "reviewer": "Claude Opus 5.6 reviewer LLL",
           "author": "Claude, Academy thread",
           "on": "2026-12-29"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "17-18"
+          ],
+          "review": "docs/reviews/academy-round-11-gggg.md",
+          "reviewer": "Claude Opus 5.6 reviewer GGGG",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
         }
       ]
     },
@@ -150321,6 +150536,16 @@
           "audience": [
             "17-18"
           ],
+          "review": "docs/reviews/academy-round-11-gggg.md",
+          "reviewer": "Claude Opus 5.6 reviewer GGGG",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "17-18"
+          ],
           "review": "docs/reviews/academy-sweep-uuu.md",
           "reviewer": "Claude Opus 5.6 reviewer UUU",
           "author": "Claude, Academy thread",
@@ -150437,6 +150662,16 @@
           "reviewer": "Claude Opus 5.6 reviewer RRR",
           "author": "Claude, Academy thread",
           "on": "2026-12-29"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "17-18"
+          ],
+          "review": "docs/reviews/academy-round-11-gggg.md",
+          "reviewer": "Claude Opus 5.6 reviewer GGGG",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
         },
         {
           "area": "Academy",
@@ -150581,6 +150816,16 @@
           "audience": [
             "17-18"
           ],
+          "review": "docs/reviews/academy-round-11-gggg.md",
+          "reviewer": "Claude Opus 5.6 reviewer GGGG",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "17-18"
+          ],
           "review": "docs/reviews/academy-round-4-www.md",
           "reviewer": "Claude Opus 5.6 reviewer WWW",
           "author": "Claude, Academy thread",
@@ -150718,6 +150963,16 @@
           "reviewer": "Claude Opus 5.6 reviewer LLL",
           "author": "Claude, Academy thread",
           "on": "2026-12-29"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "17-18"
+          ],
+          "review": "docs/reviews/academy-round-11-gggg.md",
+          "reviewer": "Claude Opus 5.6 reviewer GGGG",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
         }
       ]
     },
@@ -151368,6 +151623,16 @@
           "audience": [
             "adults"
           ],
+          "review": "docs/reviews/academy-round-11-gggg.md",
+          "reviewer": "Claude Opus 5.6 reviewer GGGG",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
           "review": "docs/reviews/academy-sweep-uuu.md",
           "reviewer": "Claude Opus 5.6 reviewer UUU",
           "author": "Claude, Academy thread",
@@ -151495,6 +151760,16 @@
           "reviewer": "Claude Opus 5.6 reviewer DDD",
           "author": "Claude writers, Academy thread",
           "on": "2026-12-28"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/academy-round-11-gggg.md",
+          "reviewer": "Claude Opus 5.6 reviewer GGGG",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
         },
         {
           "area": "Academy",
@@ -151637,6 +151912,16 @@
           "reviewer": "Claude Opus 5.6 reviewer RRR",
           "author": "Claude, Academy thread",
           "on": "2026-12-29"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/academy-round-11-gggg.md",
+          "reviewer": "Claude Opus 5.6 reviewer GGGG",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
         },
         {
           "area": "Academy",
@@ -152308,6 +152593,16 @@
           "reviewer": "Claude Opus 5.6 reviewer DDD",
           "author": "Claude writers, Academy thread",
           "on": "2026-12-28"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/academy-round-11-gggg.md",
+          "reviewer": "Claude Opus 5.6 reviewer GGGG",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
         }
       ]
     },
@@ -153081,6 +153376,19 @@
             "17-18",
             "adults"
           ],
+          "review": "docs/reviews/academy-round-11-gggg.md",
+          "reviewer": "Claude Opus 5.6 reviewer GGGG",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "13-14",
+            "15-16",
+            "17-18",
+            "adults"
+          ],
           "review": "docs/reviews/academy-sweep-ttt.md",
           "reviewer": "Claude Opus 5.6 reviewer TTT",
           "author": "Claude, Academy thread",
@@ -153700,6 +154008,16 @@
           "audience": [
             "adults"
           ],
+          "review": "docs/reviews/academy-round-11-gggg.md",
+          "reviewer": "Claude Opus 5.6 reviewer GGGG",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
           "review": "docs/reviews/academy-round-5-yyy.md",
           "reviewer": "Claude Opus 5.6 reviewer YYY",
           "author": "Claude, Academy thread",
@@ -153820,6 +154138,16 @@
           "reviewer": "Claude Opus 5.6 reviewer KKK",
           "author": "Claude, Academy thread",
           "on": "2026-12-28"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/academy-round-11-gggg.md",
+          "reviewer": "Claude Opus 5.6 reviewer GGGG",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
         },
         {
           "area": "Academy",
@@ -154188,6 +154516,16 @@
           "reviewer": "Claude Opus 5.6 reviewer O",
           "author": "Codex and Claude writers, Academy thread",
           "on": "2026-12-22"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/academy-round-11-gggg.md",
+          "reviewer": "Claude Opus 5.6 reviewer GGGG",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
         }
       ]
     },
