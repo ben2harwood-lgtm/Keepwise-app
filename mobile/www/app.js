@@ -69,15 +69,21 @@
   window.addEventListener("online", updateConnection);
   window.addEventListener("offline", updateConnection);
   // On return the saved plan is asked about again (sign-out elsewhere may have removed it).
-  window.addEventListener("pageshow", function () { updateConnection(); askPlanSaved(); });
-  updateConnection();
-  var rules = planOffline && window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.StoreRules;
+  var planRead = 0;
+  window.addEventListener("pageshow", askPlanSaved);
   function askPlanSaved() {
-    if (!rules || typeof rules.planSaved !== "function") return;
-    Promise.resolve().then(function () { return rules.planSaved(); }).then(function (result) {
+    var turn = ++planRead;
+    planSaved = false;
+    updateConnection();
+    if (!planOffline) return;
+    Promise.resolve().then(function () {
+      var rules = window.Capacitor?.Plugins?.StoreRules;
+      return typeof rules?.planSaved === "function" ? rules.planSaved() : null;
+    }).catch(function () { return null; }).then(function (result) {
+      if (turn !== planRead) return;
       planSaved = !!result && result.saved === true;
       updateConnection();
-    }, function () { planSaved = false; updateConnection(); });
+    });
   }
   askPlanSaved();
   if (!document.getElementById("checker-soon-note")) return; // Everything below is home-only.

@@ -17,12 +17,17 @@ let ids = 0;
 const fill = (jpeg, { origin = "https://keepwise.uk", deadline = START + 30_000, id = `share-id-${++ids}` } = {}) =>
   template.replace("__KW_ORIGIN__", origin).replace("__KW_DEADLINE__", String(deadline)).replace("__KW_JPEG__", jpeg).replace("__KW_ID__", id);
 
+const textTemplate = readFileSync(new URL("../www/share-text-handover.js", import.meta.url), "utf8");
+const fillText = (body, { deadline = START + 30_000 } = {}) =>
+  textTemplate.replace("__KW_ORIGIN__", "https://keepwise.uk").replace("__KW_DEADLINE__", String(deadline))
+    .replace("__KW_ID__", `share-text-${++ids}`).replace("__KW_CUT__", "false").replace('"__KW_TEXT__"', JSON.stringify(body));
+
 function page({ origin = "https://keepwise.uk", pathname = "/library/check", ready = true } = {}) {
   const events = [];
   const timers = new Map();
   const appended = [];
   let next = 1;
-  const clock = { now: START };
+  const clock = { now: START, mono: 0 };
   const window = { __kwShareImageReady: ready, dispatchEvent: (e) => events.push(e) };
   const body = {
     appendChild: (el) => { el.parentNode = body; appended.push(el); },
@@ -37,6 +42,7 @@ function page({ origin = "https://keepwise.uk", pathname = "/library/check", rea
     window, document,
     location: { origin, pathname },
     Date: { now: () => clock.now },
+    performance: { now: () => clock.mono },
     Math,
     CustomEvent: class { constructor(type, init) { this.type = type; this.detail = init.detail; } },
     setTimeout: (fn) => { const id = next++; timers.set(id, fn); return id; },
@@ -44,10 +50,81 @@ function page({ origin = "https://keepwise.uk", pathname = "/library/check", rea
   };
   const run = (script) => vm.runInNewContext(script, context);
   // Moves the clock on, then fires whatever timers were waiting (as a resumed web view would).
-  const tick = (ms = 500) => { clock.now += ms; const pending = [...timers.values()]; timers.clear(); pending.forEach((fn) => fn()); };
+  const tick = (ms = 500, wallMs = ms) => {
+    clock.mono += ms;
+    clock.now += wallMs;
+    const pending = [...timers.values()];
+    timers.clear();
+    pending.forEach((fn) => fn());
+  };
   const delivered = () => events.map((e) => e.detail.dataUrl.replace("data:image/jpeg;base64,", ""));
   const failNote = () => document.getElementById("kw-share-failed");
-  return { window, location: context.location, events, timers, run, tick, delivered, failNote };
+  return { window, clock, location: context.location, events, timers, run, tick, delivered, failNote };
+}
+
+for (const [kind, make, subject] of [["image", fill, "picture"], ["text", fillText, "message"]]) {
+  function assertFailed(p) {
+    assert.equal(p.events.length, 0);
+    assert.equal(p.timers.size, 0);
+    assert.equal(p.window.__kwShareState, "gave-up");
+    assert.equal(p.failNote().textContent, `KeepWise couldn't check the ${subject} you shared, and it wasn't kept. Please share it again.`);
+  }
+
+  test(`${kind}: delivers once through the exact remaining deadline`, () => {
+    for (const ms of [500, 1000]) {
+      const p = page({ ready: false });
+      p.clock.mono = 42_000;
+      p.run(make("AAAA", { deadline: START + 1000 }));
+      p.window.__kwShareImageReady = true;
+      p.tick(ms);
+      p.tick();
+      assert.deepEqual(p.events.map(e => e.type), [`kw:share-${kind}`]);
+      assert.equal(p.failNote(), null);
+    }
+  });
+
+  test(`${kind}: stalled wall cannot extend either the cap or a shorter remaining budget`, () => {
+    for (const [remaining, elapsed] of [[30_000, 15_000], [1000, 1001]]) {
+      const p = page({ ready: false });
+      p.run(make("AAAA", { deadline: START + remaining }));
+      p.tick(500, 0);
+      p.window.__kwShareImageReady = true;
+      p.tick(elapsed - 500, 0);
+      assertFailed(p);
+    }
+  });
+
+  test(`${kind}: rejects expired wall time even when the monotonic clock barely moves`, () => {
+    const expired = page();
+    expired.run(make("AAAA", { deadline: START - 1 }));
+    assertFailed(expired);
+    const p = page({ ready: false });
+    p.run(make("AAAA", { deadline: START + 1000 }));
+    p.window.__kwShareImageReady = true;
+    p.tick(1, 1001);
+    assertFailed(p);
+  });
+
+  test(`${kind}: rejects clock regressions and invalid readings`, () => {
+    for (const [elapsed, wall] of [[500, -1], [15_000, -1000], [-1, 500], [NaN, 500], [500, NaN]]) {
+      const p = page({ ready: false });
+      p.run(make("AAAA"));
+      p.tick();
+      p.window.__kwShareImageReady = true;
+      p.tick(elapsed, wall);
+      assertFailed(p);
+    }
+    const missing = page();
+    missing.run("delete globalThis.performance");
+    missing.run(make("AAAA"));
+    assertFailed(missing);
+    for (const bad of [{ mono: Infinity }, { mono: Number.MAX_VALUE }, { mono: -1 }, { now: NaN }, { mono: undefined }]) {
+      const p = page();
+      Object.assign(p.clock, bad);
+      p.run(make("AAAA"));
+      assertFailed(p);
+    }
+  });
 }
 
 test("hands the picture to a ready checker page, once", () => {
@@ -224,9 +301,6 @@ test("S5: Android wires eight workers with no queue and reports rejection on the
 // Q03 J01-7 (second reading): run on an unexpected page, both hand-over scripts answer "failed" (and hand nothing
 // over), so the app shows its "couldn't check" note; on the checker they answer "started".
 test("Q03 J01-7: both hand-over scripts report a failure to the app on an unexpected page", () => {
-  const text = readFileSync(new URL("../www/share-text-handover.js", import.meta.url), "utf8");
-  const fillText = (body) => text.replace("__KW_ORIGIN__", "https://keepwise.uk").replace("__KW_DEADLINE__", String(START + 30_000))
-    .replace("__KW_ID__", "share-text-0001").replace("__KW_CUT__", "false").replace('"__KW_TEXT__"', JSON.stringify(body));
   for (const where of [{ origin: "https://evil.example" }, { pathname: "/sign-in" }, { pathname: "/library/check/other" }, { origin: "http://keepwise.uk" }]) {
     const p = page(where);
     assert.equal(p.run(fill("AAAA")), "failed", JSON.stringify(where));
@@ -254,9 +328,6 @@ test("Q03 J01-7: both hand-over scripts report a failure to the app on an unexpe
 test("Q03 J01-7: a hand-over reports its state, and a page that leaves the checker is reported once", () => {
   const PROBE = javaString("STATE_PROBE");
   assert.equal(swiftString("stateProbe"), PROBE, "the same probe on both platforms");
-  const text = readFileSync(new URL("../www/share-text-handover.js", import.meta.url), "utf8");
-  const fillText = (body) => text.replace("__KW_ORIGIN__", "https://keepwise.uk").replace("__KW_DEADLINE__", String(START + 30_000))
-    .replace("__KW_ID__", "share-text-0002").replace("__KW_CUT__", "false").replace('"__KW_TEXT__"', JSON.stringify(body));
   for (const script of [fill("AAAA"), fillText("hello")]) {
     // An in-page address change while it waits: reported once.
     const p = page({ ready: false });

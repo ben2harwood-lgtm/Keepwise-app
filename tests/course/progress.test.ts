@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { COURSE_SESSIONS } from "../../lib/course/sessions";
 import {
   EMPTY_COURSE_PROGRESS,
@@ -8,6 +8,7 @@ import {
   localDay,
   markSessionDone,
   parseCourseProgress,
+  saveSessionDone,
 } from "../../lib/course/progress";
 import { certificateText } from "../../components/course/Certificate";
 
@@ -73,6 +74,42 @@ describe("course progress in the browser", () => {
     };
     return data;
   }
+
+  it("leaves history untouched when only the first read fails", async () => {
+    const { COURSE_PROGRESS_KEY } = await import("../../lib/course/progress");
+    const [first, second] = COURSE_SESSIONS;
+    const data = fakeStorage();
+    const original = JSON.stringify({ version: 1, done: { [first.id]: "2026-12-07" } });
+    data.set(COURSE_PROGRESS_KEY, original);
+    const reads = vi.spyOn(window.localStorage, "getItem").mockImplementationOnce(() => {
+      throw new Error("SecurityError");
+    });
+    const writes = vi.spyOn(window.localStorage, "setItem");
+
+    expect(saveSessionDone(second.id, "2026-12-08")).toBeNull();
+    expect(reads).toHaveBeenCalledTimes(1);
+    expect(writes).not.toHaveBeenCalled();
+    expect(data.get(COURSE_PROGRESS_KEY)).toBe(original);
+    expect(saveSessionDone(second.id, "2026-12-08")).toBe("2026-12-08");
+    expect(writes).toHaveBeenCalledTimes(1);
+  });
+
+  it("starts from an absent key and merges the latest dates and unfinished place", async () => {
+    const { COURSE_PROGRESS_KEY } = await import("../../lib/course/progress");
+    const [first, second, third] = COURSE_SESSIONS;
+    const data = fakeStorage();
+    expect(saveSessionDone(first.id, "2026-12-07")).toBe("2026-12-07");
+    const initial = { version: 1, done: { [first.id]: "2026-12-07" } };
+    expect(JSON.parse(data.get(COURSE_PROGRESS_KEY)!)).toEqual(initial);
+
+    const place = { session: third.id, route: "younger", step: 2 };
+    data.set(COURSE_PROGRESS_KEY, JSON.stringify({ ...initial, place }));
+    expect(saveSessionDone(second.id, "2026-12-08")).toBe("2026-12-08");
+    expect(saveSessionDone(first.id, "2026-12-09")).toBe("2026-12-07");
+    expect(JSON.parse(data.get(COURSE_PROGRESS_KEY)!)).toEqual({
+      version: 1, done: { ...initial.done, [second.id]: "2026-12-08" }, place,
+    });
+  });
 
   it("writes only the course key, and forgets it", async () => {
     const { writeCourseProgress, readCourseProgress, forgetCourseProgress, COURSE_PROGRESS_KEY } = await import("../../lib/course/progress");

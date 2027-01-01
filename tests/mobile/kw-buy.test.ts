@@ -31,3 +31,13 @@ describe("buy elements are tagged for the store apps", () => {
     });
   }
 });
+
+describe("hiding buying in the store apps never hides the safety line", () => {
+  it("FirstPhonePlan tags the buying parts inside BuyBox, not a wrapper around it (its 999 line must show)", () => {
+    const src = readFileSync("components/FirstPhonePlan.tsx", "utf8");
+    expect(src).not.toMatch(/data-kw-buy[^>]*>\s*<BuyBox/);
+    expect(src).toMatch(/<BuyBox[^>]*>\{children && <div data-kw-buy="">\{children\}<\/div>\}<\/BuyBox>/);
+    // BuyBox's own boundary paragraph carries no buy tag.
+    expect(readFileSync("components/BuyBox.tsx", "utf8")).toMatch(/<p className="fine" data-boundary>/);
+  });
+});

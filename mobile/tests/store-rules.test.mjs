@@ -702,7 +702,10 @@ test("PR 414 review: a late render fails, old-account pages stay unreachable, co
   assert.match(android, /public Boolean shouldOverrideLoad\(Uri url\) \{\s*(\/\/[^\n]*\n\s*)*checkAccount\(\);/);
   // SHOULD-FIX 5: the save folder goes with the account (Android).
   const away = android.slice(android.indexOf("private void accountChanged()"), android.indexOf("void touched()"));
-  assert.match(away, /String folder = prefs\(\)\.getString\(SAVE_FOLDER, null\);\s*if \(folder != null\) forgetFolder\(getContext\(\), Uri\.parse\(folder\)\);/);
+  assert.match(away, /String folder = rememberedFolder\(prefs\(\)\);\s*if \(folder != null\) forgetFolder\(getContext\(\), Uri\.parse\(folder\)\);/);
+  assert.match(android, /private Uri savedFolder\(\) \{\s*String saved = rememberedFolder\(prefs\(\)\);\s*if \(saved == null\) return null;\s*Uri folder = Uri\.parse\(saved\);/);
+  assert.match(android, /static String rememberedFolder\(SharedPreferences state\) \{\s*try \{\s*return state\.getString\(SAVE_FOLDER, null\);\s*\} catch \(ClassCastException wrongType\) \{\s*state\.edit\(\)\.remove\(SAVE_FOLDER\)\.apply\(\);\s*return null;\s*\}\s*\}/);
+  assert.equal(android.match(/\bgetString\s*\(\s*SAVE_FOLDER\s*,/g)?.length, 1);
   // Minor: keys count for the idle re-lock; the idle check stops while away; onFinish survives a destroyed activity.
   assert.match(activity, /public boolean dispatchKeyEvent\(android\.view\.KeyEvent event\) \{\s*if \(rules != null\) rules\.touched\(\);/);
   assert.match(android, /private void checkIdle\(\) \{\s*(\/\/[^\n]*\n\s*)*if \(!session\.unlocked \|\| away\) return;/);
