@@ -24,7 +24,7 @@ vi.mock("react", async original => ({
   ...await original<typeof import("react")>(),
   useState: (initial: unknown) => {
     const at = page.at++;
-    if (!(at in page.states)) page.states[at] = initial;
+    if (!(at in page.states)) page.states[at] = typeof initial === "function" ? initial() : initial;
     return [page.states[at], (value: unknown) => { page.states[at] = typeof value === "function" ? value(page.states[at]) : value; }];
   },
   useEffect: (effect: () => void | (() => void)) => {
@@ -299,7 +299,8 @@ it("shows StoreKit's price and period, and buys only with the account id as appA
   }));
   const source = readFileSync("components/apple/ApplePaywall.tsx", "utf8");
   expect(source).toMatch(/store\.purchase\(\{ productId, appAccountToken: start\.accountToken, account: start\.account,\s*\.\.\.\(start\.testShopOnly \? \{ testShopOnly: true \} : \{\}\) \}\)/);
-  expect(source).toMatch(/if \(!store \|\| !signedIn \|\| busy\) return;/);
+  expect(source).toMatch(/^  async function buy\(product: StoreProduct\) \{[^{}]*\n    if \(!store \|\| !owner \|\| !signedIn \|\| busy \|\| owner\.sheet \|\| unresolved\(owner\)\) return;/m);
+  expect(source).toMatch(/^  async function restore\(\) \{[^{}]*\n    if \(!store \|\| !owner \|\| !signedIn \|\| busy \|\| owner\.restoring \|\| owner\.sheet\) return;/m);
   // Finished only through the plugin's finish(), after a recorded answer for the signed-in account's hash.
   expect(readFileSync("components/apple/transactions.ts", "utf8").match(/store\.finish\(/g)).toHaveLength(1);
   expect(source).not.toMatch(/\.finish\(/);
@@ -673,6 +674,7 @@ it("Restore pressed while the same purchase is on its way is still sent as a res
 });
 
 it("J01-5: start's refusals open no sheet: 409 shows the gated line only, 401 asks to sign in", async () => {
+  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] }); // The place is offered back again after a 5xx: not into the next tests.
   for (const [answer, gated] of [[{ status: 409, body: { reason: "stripe" } }, GATED_OFF], [{ status: 409, body: { reason: "pending" } }, GATED_ON],
     [{ status: 401 }, GATED_OFF], [{ status: 200, body: { accountToken: TOKEN, account: "NOT-A-HASH" } }, GATED_OFF],
     [{ status: 500 }, GATED_OFF]] as const) {
@@ -1391,6 +1393,354 @@ it("products found empty never cover what an earlier purchase shows; a new accou
   const fresh = await screen(other, { accountHash: "fedcba9876543210" });
   expect(fresh().button(copy.subscribe)).toBeDefined();
   for (const cleanup of page.cleanup.splice(0)) cleanup();
+});
+
+// Retire the effect as React does on a prop change, retaining the component's state slots.
+function refreshPaywall(store: ReturnType<typeof plugin>, accountHash = HASH) {
+  for (const cleanup of page.cleanup.splice(0)) cleanup();
+  return screen(store, { accountHash, gated: GATED_ON });
+}
+
+it("a late start cannot release a refreshed account's retry of the same reservation", async () => {
+  const store = plugin();
+  stubDevice(IOS, store);
+  const { fetch } = server();
+  let answer = () => {};
+  fetch.mockImplementationOnce(() => new Promise(resolve => { answer = () => resolve(reply(STARTED)); }));
+  store.purchase.mockImplementationOnce(() => new Promise<never>(() => {}));
+  const first = await screen(store, { accountHash: HASH });
+  first().button(copy.subscribe)!.props.onClick!();
+  await settle();
+  expect(fetch).toHaveBeenCalledTimes(1);
+  const next = await refreshPaywall(store);
+  expect(next().button(copy.subscribe)!.props.disabled).toBe(false);
+  await buyFirst(next);
+  answer();
+  await settle();
+  expect(fetch).toHaveBeenCalledTimes(2);
+  const ids = fetch.mock.calls.map(([, init]) => JSON.parse(String(init?.body)).attempt);
+  expect(ids[1]).toBe(ids[0]);
+  expect(store.purchase).toHaveBeenCalledTimes(1);
+  expect(next().button(copy.restore)!.props.disabled).toBe(true);
+});
+
+it.each(["cancelled", "pending", "failed", "purchased-verified"])("a late %s sheet cannot affect another account's purchase", async status => {
+  const store = plugin();
+  const window = stubDevice(IOS, store);
+  const { fetch, answers, sent } = server();
+  let close = () => {};
+  store.purchase.mockImplementationOnce(() => new Promise(resolve => {
+    close = () => resolve({ status, signedTransaction: "old.signed", sheetOpened: false });
+  })).mockImplementationOnce(() => new Promise<never>(() => {}));
+  const first = await screen(store, { accountHash: HASH });
+  first().button(copy.subscribe)!.props.onClick!();
+  await settle();
+  expect(store.purchase).toHaveBeenCalledTimes(1);
+
+  const other = "fedcba9876543210";
+  answers.start = { status: 200, body: { accountToken: TOKEN, account: other } };
+  const next = await refreshPaywall(store, other);
+  expect(next().button(copy.subscribe)!.props.disabled).toBe(false);
+  await buyFirst(next);
+  expect(store.purchase).toHaveBeenCalledTimes(2);
+  const ids = fetch.mock.calls.map(([, init]) => JSON.parse(String(init?.body)).attempt);
+  expect(ids[0]).not.toBe(ids[1]);
+  close();
+  await settle();
+  // No waiting or delivery under the new sign-in. A place is given back only with the first account's own token (roll-141 J01-4).
+  const gone = fetch.mock.calls.slice(2).map(([, init]) => JSON.parse(String(init?.body)));
+  expect(gone).toEqual(status === "cancelled" || status === "failed" ? [{ attempt: ids[0], cancelled: true, accountToken: TOKEN }] : []);
+  expect(sent()).toEqual([]);
+  expect(store.finish).not.toHaveBeenCalled();
+  expect(window.location.assign).not.toHaveBeenCalled();
+  expect(page.states[STATUS]).toBe("idle");
+  expect(next().button(copy.subscribe)!.props.disabled).toBe(true);
+});
+
+/** Presses Subscribe and refreshes the screen while Apple's sheet is open. */
+async function refreshUnderSheet(store: ReturnType<typeof plugin>) {
+  let close: (result: object) => void = () => {};
+  store.purchase.mockImplementationOnce(() => new Promise(resolve => { close = result => resolve(result as never); }));
+  const first = await screen(store, { accountHash: HASH, gated: GATED_ON });
+  first().button(copy.subscribe)!.props.onClick!();
+  await settle();
+  expect(store.purchase).toHaveBeenCalledTimes(1);
+  const next = await refreshPaywall(store);
+  // The sheet is still open: neither button can start anything over it.
+  expect(next().button(copy.subscribe)!.props.disabled).toBe(true);
+  expect(next().button(copy.restore)!.props.disabled).toBe(true);
+  return { next, close };
+}
+
+it.each([HASH, "fedcba9876543210"])("a sheet that outlives a refresh still delivers and settles, with server answer %s", async account => {
+  const store = plugin();
+  const window = stubDevice(IOS, store);
+  const { sent } = server(STARTED, { status: 200, body: { recorded: true, account } });
+  const { next, close } = await refreshUnderSheet(store);
+  close({ status: "purchased-verified", signedTransaction: "late.signed" });
+  await settle();
+  expect(sent()).toEqual([{ signedTransaction: "late.signed", restore: false }]);
+  expect(store.finish).toHaveBeenCalledTimes(account === HASH ? 1 : 0);
+  if (account === HASH) expect(window.location.assign).toHaveBeenCalledWith("/account");
+  else expect(window.location.assign).not.toHaveBeenCalled();
+  expect(next().html).toContain(account === HASH ? copy.confirming : GATED_ON.otherAccount);
+  expect(next().button(copy.subscribe)).toBeUndefined();
+});
+
+it.each([["cancelled", undefined], ["failed", false]] as const)("roll-141 J01-1: %s after a refresh gives the place back and Subscribe works again", async (status, sheetOpened) => {
+  const store = plugin(); stubDevice(IOS, store);
+  const { fetch } = server(); const answer = fetch.getMockImplementation()!;
+  fetch.mockImplementation(async (path, init) => JSON.parse(String(init?.body)).cancelled ? reply({ status: 200, body: { released: true } }) : answer(path, init));
+  const { next, close } = await refreshUnderSheet(store);
+  close({ status, sheetOpened });
+  await settle();
+  expect(next().button(copy.subscribe)!.props.disabled).toBe(false);
+  expect(next().html).not.toContain(GATED_ON.uncertain);
+  store.purchase.mockResolvedValue({ status: "cancelled" });
+  await buyFirst(next);
+  const bodies = fetch.mock.calls.map(([, init]) => JSON.parse(String(init?.body)) as { attempt: string; cancelled?: boolean });
+  expect(bodies.map(b => !!b.cancelled)).toEqual([false, true, false, true]);
+  expect(bodies[1].attempt).toBe(bodies[0].attempt); expect(bodies[2].attempt).not.toBe(bodies[0].attempt);
+});
+
+/** The listeners the screen now has, by event. */
+const heard = (store: ReturnType<typeof plugin>, event: string) =>
+  store.addListener.mock.calls.filter(([name]) => name === event).at(-1)![1] as (sent?: { signedTransaction: string }) => void;
+const OVER: Reply = { status: 409, body: { recorded: false, reason: "over" } };
+
+it("roll-141 J01-3: an expired transaction never clears a payment nobody can rule out, wherever that was heard of", async () => {
+  const ways: [string, (store: ReturnType<typeof plugin>, view: Awaited<ReturnType<typeof screen>>) => Promise<void>, string][] = [
+    ["an unverified update", async store => heard(store, "unverified")(), GATED_ON.awaiting],
+    ["an unverified purchase", async (store, view) => { store.purchase.mockResolvedValue({ status: "purchased-unverified" }); await buyFirst(view); }, GATED_ON.awaiting],
+    ["a purchase waiting for a parent", async (store, view) => { store.purchase.mockResolvedValue({ status: "pending" }); await buyFirst(view); }, GATED_ON.uncertain],
+    ["a sheet that broke", async (store, view) => { store.purchase.mockRejectedValue(new Error("lost")); await buyFirst(view); }, GATED_ON.uncertain],
+    ["an unverified restore", async (store, view) => { store.restore.mockResolvedValue({ signedTransactions: [], unverified: 1 }); view().button(copy.restore)!.props.onClick!(); }, GATED_ON.awaiting],
+  ];
+  for (const [label, happens, line] of ways) for (const refreshed of [false, true]) {
+    for (const cleanup of page.cleanup.splice(0)) cleanup();
+    page.states = [];
+    const store = plugin(); stubDevice(IOS, store); server(STARTED, OVER);
+    let view = await screen(store, { gated: GATED_ON, accountHash: HASH });
+    await happens(store, view); await settle();
+    if (refreshed) view = await refreshPaywall(store);
+    heard(store, "transaction")({ signedTransaction: `old.expired.${label}.${refreshed}` });
+    await settle();
+    expect(store.finish, label).toHaveBeenCalledTimes(1);
+    expect(view().html, label).toContain(line);
+    expect(view().button(copy.subscribe), label).toBeUndefined();
+  }
+});
+
+it("roll-141 J01-3: an expired transaction leaves another one, still on its way, confirming", async () => {
+  const store = plugin(); stubDevice(IOS, store);
+  const { fetch } = server(); const view = await screen(store, { gated: GATED_ON, accountHash: HASH });
+  fetch.mockImplementation(async (_path, init) => JSON.parse(String(init?.body)).signedTransaction === "jws.old" ? reply(OVER) : new Promise<never>(() => {}));
+  heard(store, "transaction")({ signedTransaction: "jws.paid" }); heard(store, "transaction")({ signedTransaction: "jws.old" });
+  await settle();
+  expect(view().html).toContain(copy.confirming); expect(view().button(copy.subscribe)).toBeUndefined();
+});
+
+it.each(["unverified", "transaction"])("roll-141 J01-3: a payment heard of (%s) while the server answers opens no sheet, and the place goes back", async event => {
+  const store = plugin(); stubDevice(IOS, store);
+  const { fetch } = server(STARTED, OUTSTANDING); let answer = () => {};
+  const view = await screen(store, { gated: GATED_ON, accountHash: HASH });
+  fetch.mockImplementationOnce(() => new Promise(resolve => { answer = () => resolve(reply(STARTED)); }));
+  await buyFirst(view);
+  heard(store, event)({ signedTransaction: "jws.meanwhile" });
+  answer(); await settle();
+  expect(store.purchase).not.toHaveBeenCalled();
+  const starts = fetch.mock.calls.filter(([path]) => path === APPLE_START_PATH).map(([, init]) => JSON.parse(String(init?.body)));
+  expect(starts.at(-1)).toEqual({ attempt: starts[0].attempt, cancelled: true, accountToken: TOKEN });
+  expect(view().html).toContain(event === "unverified" ? GATED_ON.awaiting : copy.confirming);
+  expect(view().button(copy.subscribe)).toBeUndefined();
+});
+
+it("a purchase recorded while the server answers a start opens no sheet, and an expired one brings no button back before the page has gone", async () => {
+  const store = plugin(); const window = stubDevice(IOS, store);
+  const { fetch } = server(); let answer = () => {};
+  const view = await screen(store, { gated: GATED_ON, accountHash: HASH });
+  fetch.mockImplementationOnce(() => new Promise(resolve => { answer = () => resolve(reply(STARTED)); }));
+  await buyFirst(view);
+  heard(store, "transaction")({ signedTransaction: "jws.approved.meanwhile" }); await settle();
+  expect(window.location.assign).toHaveBeenCalledWith("/account");
+  answer(); await settle();
+  expect(store.purchase).not.toHaveBeenCalled();
+  fetch.mockImplementation(async () => reply(OVER));
+  heard(store, "transaction")({ signedTransaction: "jws.long.over" }); await settle();
+  expect(view().html).toContain(copy.confirming); expect(view().button(copy.subscribe)).toBeUndefined();
+});
+
+it.each(["answer", "restore"])("an unsettled purchase (%s) that comes back while another adult is signed in still hides Subscribe for the first", async late => {
+  const store = plugin(); stubDevice(IOS, store); const { fetch, sent } = server(); let go = () => {};
+  if (late === "restore") store.restore.mockImplementationOnce(() => new Promise(resolve => { go = () => resolve({ signedTransactions: ["jws.kept.restore"] }); }));
+  else {
+    store.restore.mockResolvedValue({ signedTransactions: ["jws.kept.answer"] });
+    fetch.mockImplementationOnce(() => new Promise(resolve => { go = () => resolve(reply({ status: 409, body: { recorded: false, reason: "needs_support" } })); }));
+  }
+  const first = await screen(store, { gated: GATED_ON, accountHash: HASH });
+  first().button(copy.restore)!.props.onClick!(); await settle();
+  const other = await refreshPaywall(store, "fedcba9876543210"); go(); await settle();
+  expect(other().button(copy.subscribe)!.props.disabled).toBe(false); expect(sent()).toHaveLength(late === "restore" ? 0 : 1);
+  const back = await refreshPaywall(store);
+  expect(back().html).toContain(GATED_ON.uncertain); expect(back().button(copy.subscribe)).toBeUndefined();
+});
+
+it("roll-141 J01-4: a start answered after another adult signed in gives the first one's place back, and only that", async () => {
+  const store = plugin(); stubDevice(IOS, store);
+  const { fetch } = server(); let answer = () => {};
+  const first = await screen(store, { gated: GATED_ON, accountHash: HASH });
+  fetch.mockImplementationOnce(() => new Promise(resolve => { answer = () => resolve(reply(STARTED)); }));
+  await buyFirst(first);
+  const next = await refreshPaywall(store, "fedcba9876543210");
+  answer(); await settle();
+  const bodies = fetch.mock.calls.map(([, init]) => JSON.parse(String(init?.body)));
+  expect(bodies).toHaveLength(2); expect(bodies[1]).toEqual({ attempt: bodies[0].attempt, cancelled: true, accountToken: TOKEN });
+  expect(store.purchase).not.toHaveBeenCalled(); expect(page.states[STATUS]).toBe("idle");
+  expect(next().button(copy.subscribe)!.props.disabled).toBe(false);
+  // The server didn't say that it was released, so the first adult, back again, goes on with the same attempt.
+  const back = await refreshPaywall(store); store.purchase.mockResolvedValue({ status: "cancelled" }); await buyFirst(back);
+  expect(JSON.parse(String(fetch.mock.calls[2][1]?.body)).attempt).toBe(bodies[0].attempt);
+});
+
+it.each([0, 1])("refresh keeps Restore busy until it reports unverified=%i", async unverified => {
+  const store = plugin();
+  stubDevice(IOS, store);
+  const { fetch } = server();
+  let finish = () => {};
+  store.restore.mockImplementationOnce(() => new Promise(resolve => {
+    finish = () => resolve({ signedTransactions: [], unverified });
+  }));
+  const first = await screen(store, { accountHash: HASH });
+  const controls = first();
+  controls.button(copy.restore)!.props.onClick!();
+  await refreshPaywall(store);
+  const next = await refreshPaywall(store);
+  expect(next().button(copy.subscribe)!.props.disabled).toBe(true);
+  expect(next().button(copy.restore)!.props.disabled).toBe(true);
+  controls.button(copy.subscribe)!.props.onClick!(); // Even a queued press cannot start a sheet.
+  next().button(copy.manage)!.props.onClick!();
+  await settle();
+  expect(store.manageSubscriptions).toHaveBeenCalledTimes(1);
+  expect(fetch).not.toHaveBeenCalled();
+  expect(store.purchase).not.toHaveBeenCalled();
+  finish();
+  await settle();
+  const current = next();
+  expect(current.button(copy.restore)!.props.disabled).toBe(false);
+  if (unverified) {
+    expect(current.html).toContain(GATED_ON.awaiting);
+    expect(current.button(copy.subscribe)).toBeUndefined();
+    expect((await refreshPaywall(store))().button(copy.subscribe)).toBeUndefined();
+  } else {
+    expect(current.button(copy.subscribe)!.props.disabled).toBe(false);
+  }
+});
+
+it.each([false, true])("a Restore answered late is the first account's alone (signed in again by then=%s)", async back => {
+  const store = plugin();
+  stubDevice(IOS, store);
+  const { sent } = server();
+  let finish = () => {};
+  store.restore.mockImplementationOnce(() => new Promise(resolve => {
+    finish = () => resolve({ signedTransactions: ["old.restore"], unverified: 1 });
+  }));
+  const first = await screen(store, { accountHash: HASH, gated: GATED_ON });
+  first().button(copy.restore)!.props.onClick!();
+  const other = await refreshPaywall(store, "fedcba9876543210");
+  expect(other().button(copy.subscribe)!.props.disabled).toBe(false);
+  if (back) expect((await refreshPaywall(store))().button(copy.restore)!.props.disabled).toBe(true); // Still going.
+  finish();
+  await settle();
+  expect(sent()).toEqual(back ? [{ signedTransaction: "old.restore", restore: true }] : []);
+  if (!back) {
+    expect(page.states[STATUS]).toBe("idle"); expect(other().button(copy.subscribe)!.props.disabled).toBe(false);
+  }
+  // What nobody could verify is still there for the first account.
+  const next = await refreshPaywall(store);
+  expect(next().button(copy.subscribe)).toBeUndefined();
+});
+
+it("a signed restore arriving after sign-in changes stays unfinished for recovery", async () => {
+  const store = plugin();
+  const window = stubDevice(IOS, store);
+  const { sent } = server();
+  let close = () => {};
+  store.restore.mockImplementationOnce(() => new Promise(resolve => {
+    close = () => resolve({ signedTransactions: ["old.restore"] });
+  }));
+  const first = await screen(store, { accountHash: HASH });
+  first().button(copy.restore)!.props.onClick!();
+  const next = await refreshPaywall(store, "fedcba9876543210");
+  close();
+  await settle();
+  expect(sent()).toEqual([]);
+  expect(store.finish).not.toHaveBeenCalled();
+  expect(window.location.assign).not.toHaveBeenCalled();
+  expect(next().button(copy.subscribe)!.props.disabled).toBe(false);
+});
+
+it.each(["empty", "failed", "unverified", "signed"])("roll-141 J01-2: a late %s restore settles into the refreshed screen", async outcome => {
+  const store = plugin();
+  const window = stubDevice(IOS, store);
+  const { fetch, sent } = server();
+  let close = () => {};
+  store.restore.mockImplementationOnce(() => new Promise((resolve, reject) => {
+    close = () => outcome === "failed" ? reject(new Error("offline")) :
+      resolve({ signedTransactions: outcome === "signed" ? ["late.restore"] : [], unverified: outcome === "unverified" ? 1 : 0 });
+  }));
+  const first = await screen(store, { accountHash: HASH });
+  first().button(copy.restore)!.props.onClick!();
+  const next = await refreshPaywall(store);
+  // Restore may still find a paid subscription. Starting a sheet now risks a second purchase.
+  expect(next().button(copy.subscribe)!.props.disabled).toBe(true);
+  expect(fetch).not.toHaveBeenCalled();
+  expect(store.purchase).not.toHaveBeenCalled();
+
+  let confirm = () => {};
+  if (outcome === "signed") {
+    fetch.mockImplementationOnce(() => new Promise(resolve => { confirm = () => resolve(reply(RECORDED)); }));
+  }
+  close();
+  await settle();
+  expect(sent()).toEqual(outcome === "signed" ? [{ signedTransaction: "late.restore", restore: true }] : []);
+  expect(store.finish).not.toHaveBeenCalled();
+  if (outcome === "signed") {
+    expect(next().html).toContain(copy.confirming);
+    expect(next().button(copy.subscribe)).toBeUndefined();
+    confirm();
+    await settle();
+    expect(store.finish).toHaveBeenCalledTimes(1);
+    expect(store.finish).toHaveBeenCalledWith({ signedTransaction: "late.restore" });
+  }
+  expect(fetch.mock.calls.some(([path]) => path === APPLE_START_PATH)).toBe(false);
+  expect(store.purchase).not.toHaveBeenCalled();
+  expect(window.location.assign.mock.calls).toEqual(outcome === "signed" ? [["/account"]] : []);
+  const current = next();
+  expect(current.html.includes(copy.failed)).toBe(outcome === "failed");
+  expect(current.html.includes(GATED_ON.nothingToRestore)).toBe(outcome === "empty");
+  expect(current.button(copy.restore)!.props.disabled).toBe(false);
+  if (outcome === "empty" || outcome === "failed") {
+    expect(current.button(copy.subscribe)!.props.disabled).toBe(false);
+  } else {
+    expect(current.html).toContain(outcome === "signed" ? copy.confirming : GATED_ON.awaiting);
+    expect(current.button(copy.subscribe)).toBeUndefined();
+  }
+});
+
+it("roll-141 J01-2: a refresh while the server answers still ends on the account page, or offers the plans again", async () => {
+  for (const [answered, line] of [[RECORDED, null], [OVER, copy.subscribe]] as const) {
+    for (const cleanup of page.cleanup.splice(0)) cleanup();
+    page.states = [];
+    const store = plugin(); const window = stubDevice(IOS, store); const { fetch } = server(); let answer = () => {};
+    store.restore.mockResolvedValue({ signedTransactions: [`jws.restoring.${line}`] });
+    const first = await screen(store, { accountHash: HASH, gated: GATED_ON });
+    fetch.mockImplementationOnce(() => new Promise(resolve => { answer = () => resolve(reply(answered)); }));
+    first().button(copy.restore)!.props.onClick!(); await settle();
+    const next = await refreshPaywall(store);
+    answer(); await settle();
+    expect(window.location.assign.mock.calls).toEqual(line ? [] : [["/account"]]);
+    if (line) expect(next().button(copy.subscribe)!.props.disabled).toBe(false);
+  }
 });
 
 it("roll-106 Q06 J01-1: one id for an attempt, given back only when nothing can have been bought", async () => {

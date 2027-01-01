@@ -52,7 +52,8 @@ which our server can't stop. Its description must say what it really includes on
   pays, a web checkout is open, another adult is buying, or a free year or gift has more than 30 days left. Otherwise the
   household's place is held for 26 hours for that one press of Subscribe (its `attempt` id), and the web checkout is closed to them for that
   time. The same attempt may ask again. Any other waits, on the same phone too, until the purchase it was held for is recorded, Apple's sheet
-  is closed without buying or never opened (the app says so with `cancelled: true`) or the time runs out. When Apple waits for somebody's approval (Ask to Buy, or
+  is closed without buying or never opened (the app says so with `cancelled: true`, and the
+  start answer's `accountToken`, so the right account's place goes back even if somebody else has signed in since) or the time runs out. When Apple waits for somebody's approval (Ask to Buy, or
   the bank), the app says `waiting: true` and the 26 hours start again, in the app and on the website. Apple drops an unanswered request after
   24 hours and never tells an app about a refusal, so a family whose request was declined waits until then to buy. If they write, ask them to check
   that the request is gone, then give the place back: `delete from kwa_reservations where user_id = 'the id';`. It also refuses until every line the buy button needs is approved.
