@@ -149804,7 +149804,7 @@
         "Later, you open an email on a laptop. It says it’s from your bank (made up), and it has a code and the words “Scan to confirm your account”. Your phone camera shows bank-confirm.example/login, and hasn’t opened it. What do you do?",
         "Open it on your phone, because it’s a different device from your laptop",
         "A different device doesn’t change who owns the address. Don’t sign in through a code or link in a message. Have you already signed in? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest.",
-        "Leave the code. If someone could be watching my phone, I get help first. If not, I open my bank’s own app, or call the number on my card",
+        "Leave the code. If someone could be watching my phone or my accounts, I get help first. If not, I open my bank’s own app, or call the number on my card",
         "Yes. Your own app or the number on your card is a route the message didn’t pick for you. Already typed in bank details? Tell an adult you trust now. If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest.",
         "Search for the bank’s name and use the first result",
         "Search results can include adverts that look like the real thing. If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, open the app you already have.",
@@ -149884,6 +149884,16 @@
           ],
           "review": "docs/reviews/academy-round-7-cccc.md",
           "reviewer": "Claude Opus 5.6 reviewer CCCC",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "15-16"
+          ],
+          "review": "docs/reviews/academy-round-9-eeee.md",
+          "reviewer": "Claude Opus 5.6 reviewer EEEE",
           "author": "Claude, Academy thread",
           "on": "2027-01-01"
         }
@@ -150037,10 +150047,10 @@
         "Northbank fraud team: £850 payment to “A. Turner” is pending. Not you? Move your money to a holding account within 30 minutes: northbank-help.example",
         "Tap the link and move the money, it’s your bank’s name",
         "A name and a logo can be copied. Never move your money because a message tells you to, even to a “holding” account. If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, open your bank app yourself. If you’ve already moved money or shared details, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest.",
-        "Ignore the text. If someone could be watching my phone, I get help first. If not, I open my bank app myself",
-        "Yes. A deadline plus a name you trust is a warning sign. Have you seen a payment you didn’t make, tapped the link, shared details or moved money? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest.",
-        "Leave the text alone. If someone could be watching my phone, I get help first. If not, I check my bank app for the £850 payment",
-        "Yes. Is the payment there, or have you tapped the link, shared details or moved money? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest.",
+        "Ignore the text. If someone could be watching my phone or my accounts, I get help first. If not, I open my bank app myself",
+        "Yes. A deadline plus a name you trust is a warning sign. Have you seen a payment you didn’t make, tapped the link, shared details or moved money? If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest.",
+        "Leave the text alone. If someone could be watching my phone or my accounts, I get help first. If not, I check my bank app for the £850 payment",
+        "Yes. Is the payment there, or have you tapped the link, shared details or moved money? If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest.",
         "It feels like a quick fix. But a reply can show them your number works. Leave the text. If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, look in your bank app yourself. If you see a payment you didn’t make, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest.",
         "You viewed the room, met the agent and signed. The day before you move in, this email arrives. What do you do?",
         "Our bank details have changed. Please send the first month’s rent to the new account below by 5pm.",
@@ -150172,6 +150182,16 @@
           ],
           "review": "docs/reviews/academy-round-8-dddd.md",
           "reviewer": "Claude Opus 5.6 reviewer DDDD",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "17-18"
+          ],
+          "review": "docs/reviews/academy-round-9-eeee.md",
+          "reviewer": "Claude Opus 5.6 reviewer EEEE",
           "author": "Claude, Academy thread",
           "on": "2027-01-01"
         }

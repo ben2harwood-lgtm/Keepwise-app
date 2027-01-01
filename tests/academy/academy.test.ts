@@ -145,8 +145,8 @@ describe("academy tracks", () => {
     if (bank?.kind !== "choice") throw new Error("Missing bank text choice");
 
     const checks = [
-      "Ignore the text. If someone could be watching my phone, I get help first. If not, I open my bank app myself",
-      "Leave the text alone. If someone could be watching my phone, I get help first. If not, I check my bank app for the £850 payment",
+      "Ignore the text. If someone could be watching my phone or my accounts, I get help first. If not, I open my bank app myself",
+      "Leave the text alone. If someone could be watching my phone or my accounts, I get help first. If not, I check my bank app for the £850 payment",
     ];
     expect(bank.options.filter((o) => o.outcome === "next").map((o) => o.label)).toEqual(checks);
 
