@@ -141948,7 +141948,7 @@
     },
     {
       "id": "CLM-398-015",
-      "wording": "Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check. Otherwise, if money or bank details may be at risk, call your bank now. Did a scammer ring you? Hang up. If they rang your landline, use a different phone line. If you can’t, wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Never wait to call 999. Then ring the number on your card.",
+      "wording": "Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check. Otherwise, did a scammer ring you? Hang up. If they rang your landline, use a different phone line. If you can’t, wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Never wait to call 999. Then, if money or bank details may be at risk, call your bank now, on the number on your card.",
       "sources": [
         "lib/academy/tracks-17-adults.ts"
       ],
@@ -143402,7 +143402,7 @@
         "Leave it paused and hand it to the payment team",
         "The payment stays paused while the team checks its supplier record.",
         "Forward the email to a colleague so they can pay it.",
-        "That passes on an instruction nobody has checked. Hold the payment. Already forwarded one for real? Has anyone paid? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, whoever the account belongs to should call the bank now, on the number on their card. “Need help now?” at the top of this page has the rest. Then call your colleague and ask them to stop.",
+        "That passes on an instruction nobody has checked. Hold the payment. Already forwarded one for real? If nobody has paid yet, or you’re not sure, call your colleague now and ask them to stop. Has anyone paid? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, whoever the account belongs to should call the bank now, on the number on their card. “Need help now?” at the top of this page has the rest.",
         "Call the supplier on a number I trusted before this email",
         "Good choice. Don’t use a number from the email. Ask about both the old and the new account details. Keep the payment on hold until the supplier confirms.",
         "The known supplier number is temporarily unavailable.",
@@ -143437,6 +143437,16 @@
           "reviewer": "Claude Opus 5.6 reviewer TT",
           "author": "Claude writers, Academy thread",
           "on": "2026-12-27"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/academy-round-5-aaaa.md",
+          "reviewer": "Claude Opus 5.6 reviewer AAAA",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
         },
         {
           "area": "Academy",
@@ -143580,16 +143590,16 @@
         "Does knowing about a payment prove who the caller is?",
         "Would you rather make the call to your bank on your own, or with someone you trust nearby?",
         "How would you put your plan in your own words, aloud or in your head?",
-        "This is a made-up story. You can pause or stop at any time. If someone is really asking you to pay to get your money back, end the call. Don’t pay, and don’t share a password or a code. Have you already paid or shared bank details? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest.",
+        "This is a made-up story. You can pause or stop at any time. If someone is really asking you to pay to get your money back, end the call. Don’t pay, and don’t share a password or a code. Have you already paid or shared bank details? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, if a scam caller rang your landline, use a different phone line. “Need help now?” at the top of this page says what to do if you can’t. Then call your bank now, on the number on your card.",
         "In an emergency, call 999 now. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. In England, Wales or Northern Ireland, if the scam is still happening and it isn’t an emergency, call the police on 101. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
-        "Money or account details at risk? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, contact your bank or payment provider now, using its own app or the number on your card. If a scam caller rang your landline, use a different phone line. “Need help now?” at the top of this page says what to do if you can’t.",
+        "Money or account details at risk? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, if a scam caller rang your landline, use a different phone line. “Need help now?” at the top of this page says what to do if you can’t. Then contact your bank or payment provider now, using its own app or the number on your card.",
         "If you have already shared sensitive information, use the official guidance for the type of information involved.",
         "For fraud that isn’t happening now: in England and Wales, call the police on 101 if a crime is about to happen, the suspect is known or easily identified in the UK, or the person may be vulnerable.",
         "For other fraud in England, Wales or Northern Ireland that isn’t happening now, use Report Fraud online or 0300 123 2040. In Northern Ireland, call 101 instead if it happened in the last 24 hours, you know who did it and they live there, the person is vulnerable, or the police could save evidence or prevent a loss. On Tesco Mobile or giffgaff in Northern Ireland use 028 9065 0222 instead of 101.",
         "In Scotland, if the scam isn’t happening now and it isn’t an emergency, call Police Scotland on 101.",
         "Where would you find your payment provider’s own contact details?",
         "After a fictional scam, a caller says its recovery service can get every penny back if you pay a release fee. It already knows which transaction you are worried about. What is your next step?",
-        "Don’t pay a fee to get your money back. End the call, then contact your bank or the company you paid through, using details you find yourself. Have you really paid? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, if the scam caller rang your landline, use a different phone line. If you can’t, wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Never wait to call 999. Then call your bank, on the number on your card. “Need help now?” at the top of this page has the rest.",
+        "Don’t pay a fee to get your money back. End the call. Have you really paid? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, if the scam caller rang your landline, use a different phone line. If you can’t, wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Never wait to call 999. Then call your bank, on the number on your card. “Need help now?” at the top of this page has the rest.",
         "Give the caller a password to confirm who I am",
         "Don’t give a caller a password or a code. Have you really shared one? In an emergency, call 999 now. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, if the scam caller rang your landline, use a different phone line. If you can’t, hang up and wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Never wait to call 999. If it was a banking password, a payment code or card details, call your bank now, on the number on your card. For any other account, use a device you trust. Change the password there and anywhere else you used it, then sign out other devices. If you’re locked out, use the provider’s own help page.",
         "End the call and contact my bank or payment provider myself",
@@ -143603,14 +143613,14 @@
         "Explain what happened through the official route. Your provider can explain its process.",
         "In this story, you haven’t paid this caller or shared a password. What could you do now?",
         "Find out where to report fraud where I live",
-        "Lost money for real? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, contact your bank or payment provider straight away. If a scam caller rang your landline, use a different phone line. “Need help now?” at the top of this page says what to do if you can’t. Then use the official reporting guidance.",
+        "Lost money for real? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, if a scam caller rang your landline, use a different phone line. “Need help now?” at the top of this page says what to do if you can’t. Then contact your bank or payment provider straight away. After that, use the official reporting guidance.",
         "Find my payment provider’s own contact details",
         "Reach the payment provider through its own site, app or known number.",
         "Wait a few days to see if the caller stops.",
         "Don’t wait to find out. If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, if the scam caller rang your landline, use a different phone line. If you can’t, hang up and wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Never wait to call 999. If money or account details may be at risk, contact your bank or payment provider now, using its own app or the number on your card.",
         "You went to your payment provider yourself",
         "You chose to contact your payment provider yourself, not through the caller. They can explain what they can do about the payment. Keep passwords and codes to yourself.",
-        "If someone offers to get my money back for a fee, then I end the call. If someone who hurts or controls me could be watching my device, I get help first, from a device they can’t check. Otherwise, I contact my bank or payment provider myself straight away. If they rang my landline, I use a different phone line. “Need help now?” says what to do if I can’t.",
+        "If someone offers to get my money back for a fee, then I end the call. If someone who hurts or controls me could be watching my device, I get help first, from a device they can’t check. Otherwise, if a scam caller rang my landline, I use a different phone line. “Need help now?” says what to do if I can’t. Then I contact my bank or payment provider myself straight away.",
         "You chose to report it. In an emergency, call 999 now. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, if the scam caller rang your landline, use a different phone line. If you can’t, hang up and wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Never wait to call 999. If money or account details may be at risk, contact your bank or payment provider first, straight away. Then report the fraud, even if the scam is still happening. “Official help and guides” on this page says where, and which numbers to call.",
         "Contact your bank or payment provider now",
         "Don’t use the caller’s number, and don’t wait to see what happens. In an emergency, call 999 now. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, if the scam caller rang your landline, use a different phone line. If you can’t, hang up and wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Never wait to call 999. If money or account details may be at risk, contact your bank or payment provider now. Use its own app or the number on your card. Then report the fraud."
@@ -143667,6 +143677,16 @@
           "reviewer": "Claude Opus 5.6 reviewer WWW",
           "author": "Claude, Academy thread",
           "on": "2026-12-29"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/academy-round-5-aaaa.md",
+          "reviewer": "Claude Opus 5.6 reviewer AAAA",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
         },
         {
           "area": "Academy",
@@ -143809,7 +143829,7 @@
         "That’s a good reason to pause. Keep passwords and codes private. Go to the provider’s own website yourself, or use the official help at the end of this page.",
         "There’s more than one way to get help",
         "The adult could get help without their usual helper, and kept passwords and codes private. No real account was opened. If your phone really is missing, don’t wait. If it was stolen and anyone feels unsafe or the thief may still be nearby, call 999 now. In England and Wales, also call 999 if the theft has only just happened. If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, lock it from another device you trust, ask your mobile network to block the SIM, and contact your bank if it had banking apps or payment cards on it.",
-        "If my phone goes missing and my usual helper is away, then I call 999 if anyone is in danger or a thief may be nearby. If someone who hurts or controls me could be watching my device, I get help first, from a device they can’t check, before I change anything. Otherwise, even if it was stolen, I lock it, ask my network to block the SIM and tell my bank. I keep passwords and codes to myself.",
+        "If my phone goes missing and my usual helper is away, then I call 999 if anyone is in danger, a thief may be nearby or it was stolen just now. If someone who hurts or controls me could be watching my device, I get help first, from a device they can’t check, before I change anything. Otherwise, even if it was stolen, I lock it, ask my network to block the SIM and tell my bank. I keep passwords and codes to myself.",
         "In this story the phone is already locked, so there’s time to find the right page. Go to the provider’s own website yourself. If your phone really is missing, don’t wait. If it was stolen and anyone feels unsafe or the thief may still be nearby, call 999 now. In England and Wales, also call 999 if the theft has only just happened. If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, lock it from another device you trust, ask your mobile network to block the SIM, and contact your bank if it had banking apps or payment cards on it."
       ],
       "sources": [
@@ -143844,6 +143864,16 @@
           "reviewer": "Claude Opus 5.6 reviewer SSS",
           "author": "Claude, Academy thread",
           "on": "2026-12-29"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/academy-round-5-aaaa.md",
+          "reviewer": "Claude Opus 5.6 reviewer AAAA",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
         },
         {
           "area": "Academy",
@@ -146818,7 +146848,7 @@
         "For Apple devices: open the Screen Time guide",
         "What does it feel like when a box hurries you?",
         "Which boxes in your games have been fine?",
-        "Grown-up: if they pick a tricky one, say “That one is tempting. What does the box want?” If they tell you they once tapped something, say “Thank you for telling me. You did the right thing.” Stop there. Check what happened by yourself, in the official app or website and not through the box. Could money or bank details be at risk? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, whoever the account belongs to should call the bank now, on the number on their card. “Need help now?” at the top of this page has the rest. If something was bought by mistake, look for the app store’s own refund page.",
+        "Grown-up: if they pick a tricky one, say “That one is tempting. What does the box want?” If they tell you they once tapped something, say “Thank you for telling me. You did the right thing.” Stop there. If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, check what happened by yourself, in the official app or website and not through the box. Could money or bank details be at risk? Whoever the account belongs to should call the bank now, on the number on their card. “Need help now?” at the top of this page has the rest. If something was bought by mistake, look for the app store’s own refund page.",
         "A box pops up in a game"
       ],
       "sources": [
@@ -146869,10 +146899,10 @@
           "audience": [
             "8-10"
           ],
-          "review": "docs/reviews/academy-round-5-yyy.md",
-          "reviewer": "Claude Opus 5.6 reviewer YYY",
+          "review": "docs/reviews/academy-round-5-aaaa.md",
+          "reviewer": "Claude Opus 5.6 reviewer AAAA",
           "author": "Claude, Academy thread",
-          "on": "2026-12-29"
+          "on": "2027-01-01"
         }
       ]
     },
@@ -147356,7 +147386,7 @@
         "Open the Roblox chat and spending guide",
         "What might make something in a game worth buying, or worth leaving?",
         "What else could you do with £10?",
-        "Grown-up: if a sum goes wrong, say “Good try. How many bags would we need?” Use real coins or bits of pasta to count. If they have spent money before, say “Thank you for telling me. You did the right thing.” Stop there. By yourself, check what was bought, in the official app or website. Could money or bank details be at risk? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, whoever the account belongs to should call the bank now, on the number on their card. “Need help now?” at the top of this page has the rest. If something was bought by mistake, look for the app store’s own refund page. Stop if it feels like a maths test.",
+        "Grown-up: if a sum goes wrong, say “Good try. How many bags would we need?” Use real coins or bits of pasta to count. If they have spent money before, say “Thank you for telling me. You did the right thing.” Stop there. If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, check what was bought by yourself, in the official app or website. Could money or bank details be at risk? Whoever the account belongs to should call the bank now, on the number on their card. “Need help now?” at the top of this page has the rest. If something was bought by mistake, look for the app store’s own refund page. Stop if it feels like a maths test.",
         "“Let’s not get it.”",
         "How many pounds is that?"
       ],
@@ -147398,10 +147428,10 @@
           "audience": [
             "8-10"
           ],
-          "review": "docs/reviews/academy-round-5-yyy.md",
-          "reviewer": "Claude Opus 5.6 reviewer YYY",
+          "review": "docs/reviews/academy-round-5-aaaa.md",
+          "reviewer": "Claude Opus 5.6 reviewer AAAA",
           "author": "Claude, Academy thread",
-          "on": "2026-12-29"
+          "on": "2027-01-01"
         }
       ]
     },
@@ -149626,16 +149656,16 @@
         "The rule: read it first. You never have to open it.",
         "Ask if it matches who the poster says it is from.",
         "A match doesn’t prove who put the code there. If a code asks you to pay or sign in, use the official app or ask someone who works there.",
-        "If you’ve already paid or typed in bank details, tell an adult you trust now. That can be a teacher or someone else outside your home. If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest.",
+        "If you’ve already paid or typed in bank details, tell an adult you trust now. That can be a teacher or someone else outside your home. If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, whoever the account belongs to should call their bank now, on the number on their card. “Need help now?” at the top of this page has the rest.",
         "In a café, a sticker on your table says “Scan to order and pay”. Your camera shows brightbean.example/pay, and the café is called Bright Bean. The name matches, and staff are at the counter. You’re hungry. What do you do?",
         "Show the staff the address, and use it if they say yes, that’s ours",
         "Yes. You asked about the exact address, not just whether they use codes. If they’re not sure, leave the sticker and order at the counter.",
         "Pay, because the name matches the café",
-        "The name isn’t enough, because a sticker can be stuck over the real one. Ask the staff to check the address, or order at the counter. Have you already paid through a code that worries you? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest.",
+        "The name isn’t enough, because a sticker can be stuck over the real one. Ask the staff to check the address, or order at the counter. Have you already paid through a code that worries you? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, whoever the account belongs to should call their bank now, on the number on their card. “Need help now?” at the top of this page has the rest.",
         "Skip the code and order at the counter",
         "Yes. That’s always fine, and you still get your lunch.",
         "Pay if the sticker is flat, with no other sticker under it",
-        "A neat copy can look flat too, so it doesn’t settle it. Ask the staff to check the address, or order at the counter. Have you already paid through a code that worries you? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest.",
+        "A neat copy can look flat too, so it doesn’t settle it. Ask the staff to check the address, or order at the counter. Have you already paid through a code that worries you? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, whoever the account belongs to should call their bank now, on the number on their card. “Need help now?” at the top of this page has the rest.",
         "Later, you open an email on a laptop. It says it’s from your bank (made up), and it has a code and the words “Scan to confirm your account”. Your phone camera shows bank-confirm.example/login, and hasn’t opened it. What do you do?",
         "Open it on your phone, because it’s a different device from your laptop",
         "A different device doesn’t change who owns the address. Don’t sign in through a code or link in a message. Have you already signed in? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest.",
@@ -149657,7 +149687,7 @@
         "Agree one if-then: “If a QR code asks me to pay or sign in, then I leave it and use the official app, or ask someone who works there.”",
         "Where do you see QR codes most?",
         "What would make you ask someone before you scanned?",
-        "Adult: if your teen says they’ve opened one already, say “thanks for telling me.” If anyone is in immediate danger, someone is threatening violence, or the scammer is still there, call 999 now. In Scotland, also call 999 if the scam is happening right now, even if the scammer isn’t there with you. If someone who hurts or controls you or your teen could be watching your devices, don’t change anything yet. Get help first, from a device they can’t check. Otherwise, if they installed something, disconnect that device from the internet first, use another one for the next steps, and get help to check it. If they paid, or typed in card or bank details, help them call the bank now, on the number on their card. If they typed in a password or a code, help them open the real app, change the password there and anywhere else they used it, and sign out other devices. Look away while they type. Then report it. In England, Wales or Northern Ireland, if the scam is still happening and it isn’t an emergency, call the police on 101 now. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101. In Scotland, report all other fraud on 101. In England and Wales, also call 101 if a crime is about to happen, the suspect is known or easily identified in the UK, or your teen may be vulnerable, which can be because of their age. In Northern Ireland, also call 101 if it happened within the last 24 hours, your teen may be vulnerable, which can be because of their age, you know the suspect and they live in Northern Ireland, or the police could prevent a loss or secure evidence. For other fraud in England, Wales or Northern Ireland, call Report Fraud on 0300 123 2040. Stop if it turns into a lecture."
+        "Adult: if your teen says they’ve opened one already, say “thanks for telling me.” If anyone is in immediate danger, someone is threatening violence, or the scammer is still there, call 999 now. In Scotland, also call 999 if the scam is happening right now, even if the scammer isn’t there with you. If someone who hurts or controls you or your teen could be watching your devices, don’t change anything yet. Get help first, from a device they can’t check. Otherwise, if they installed something, disconnect that device from the internet first, use another one for the next steps, and get help to check it. If they paid, or typed in card or bank details or a bank code, whoever the account belongs to should call their bank now, on the number on their card. If they typed in a password or a code, help them open the real app, change the password there and anywhere else they used it, and sign out other devices. Look away while they type. Then report it. In England, Wales or Northern Ireland, if the scam is still happening and it isn’t an emergency, call the police on 101 now. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101. In Scotland, report all other fraud on 101. In England and Wales, also call 101 if a crime is about to happen, the suspect is known or easily identified in the UK, or your teen may be vulnerable, which can be because of their age. In Northern Ireland, also call 101 if it happened within the last 24 hours, your teen may be vulnerable, which can be because of their age, you know the suspect and they live in Northern Ireland, or the police could prevent a loss or secure evidence. For other fraud in England, Wales or Northern Ireland, call Report Fraud on 0300 123 2040. Stop if it turns into a lecture."
       ],
       "sources": [
         "lib/academy/tracks-scams-money.ts"
@@ -149707,10 +149737,10 @@
           "audience": [
             "15-16"
           ],
-          "review": "docs/reviews/academy-round-5-yyy.md",
-          "reviewer": "Claude Opus 5.6 reviewer YYY",
+          "review": "docs/reviews/academy-round-5-aaaa.md",
+          "reviewer": "Claude Opus 5.6 reviewer AAAA",
           "author": "Claude, Academy thread",
-          "on": "2026-12-29"
+          "on": "2027-01-01"
         },
         {
           "area": "Academy",
@@ -150205,7 +150235,7 @@
     },
     {
       "id": "CLM-9134",
-      "wording": "Has a relative just shared a code, or sent money? If someone who hurts or controls them could be watching their device, they should get help first, from a device that person can’t check. Otherwise, they should call their bank now, on the number on their card. “Need help now?” at the top of this page has the rest. This lesson can wait. After this lesson, you can help a relative without taking over or seeing their passwords, and tell them what to do when a caller wants a code.",
+      "wording": "Has a relative just shared a code, or sent money? If someone who hurts or controls them could be watching their device, they should get help first, from a device that person can’t check. Otherwise, if a scam caller rang their landline, they should use a different phone line. “Need help now?” at the top of this page says what to do if they can’t. Then they should call their bank now, on the number on their card. This lesson can wait. After this lesson, you can help a relative without taking over or seeing their passwords, and tell them what to do when a caller wants a code.",
       "lines": [
         "If you’ve done the payments activity, think back first: what do you check before you pay someone new? Now try this. Your grandad is setting up online banking. He asks you to choose a password for him and write it in his diary. What do you do?",
         "Choose it for him and keep a copy in your phone, just in case he forgets",
@@ -150218,7 +150248,7 @@
         "That could give you a way into his account. Use his own email and phone. If he needs more help, his bank can tell him what support it has.",
         "A relative may ask you for help with their phone or online banking. You can help them stay in charge of their own things.",
         "Explain, and let them do it where they can. Look away when they enter anything private. Never keep their passwords or codes. They can always say no, and so can you.",
-        "Have they already shared a code, or has money gone? If someone who hurts or controls them could be watching their device, they should get help first, from a device that person can’t check. Otherwise, they should call their bank now, on the number on their card. “Need help now?” at the top of this page has the rest.",
+        "Have they already shared a code, or has money gone? If someone who hurts or controls them could be watching their device, they should get help first, from a device that person can’t check. Otherwise, if a scam caller rang their landline, they should use a different phone line. “Need help now?” at the top of this page says what to do if they can’t. Then they should call their bank now, on the number on their card.",
         "Grandad then says: “Just do it all for me, love.” What do you do?",
         "Do it for him quickly this once, then show him properly next time he asks",
         "Quicker today. But he may not know what you changed. Ask which parts he’d like to do himself, and tell him about each step as you go.",
@@ -150315,6 +150345,16 @@
           "reviewer": "Claude Opus 5.6 reviewer RRR",
           "author": "Claude, Academy thread",
           "on": "2026-12-29"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "17-18"
+          ],
+          "review": "docs/reviews/academy-round-5-aaaa.md",
+          "reviewer": "Claude Opus 5.6 reviewer AAAA",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
         },
         {
           "area": "Academy",
@@ -150500,7 +150540,7 @@
         "Read it out, because it’s only to receive money and you want it back",
         "A code like this can let someone into your account, or approve a payment. Never read one to a caller. Already read it out for real? Hang up. If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, if they rang your landline, use a different phone line. If you can’t, wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Never wait to call 999. Then call your bank, on the number on your card. “Need help now?” at the top of this page has the rest.",
         "Ask them to send the code to your email instead, so you can check it",
-        "That keeps the call going, and the code would still be private. Hang up, and call your bank yourself on the number on your card. If they rang your landline, use a different phone line. If you can’t, wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Never wait to call 999.",
+        "That keeps the call going, and the code would still be private. Hang up. If they rang your landline, use a different phone line. If you can’t, wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Never wait to call 999. Then call your bank yourself, on the number on your card.",
         "Hanging up is right, and the code stays with you. Your bank needs to know too, because someone is calling about your loss. If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, if they rang your landline, use a different phone line. If you can’t, wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Never wait to call 999. Then call your bank, on the number on your card. If you’ve really shared a code, tell it about that first. “Need help now?” at the top of this page has the rest.",
         "Hang up, then call your bank yourself",
         "Yes. Has this really happened to you? In Scotland, call 999 if the scam is happening right now. If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, if they rang your landline, use a different phone line. If you can’t, wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Never wait to call 999. Call your bank on the number on your card, or dial 159 yourself if your bank takes part. If you shared a code, approved anything or sent money, say that first.",
@@ -150605,6 +150645,16 @@
           "reviewer": "Claude Opus 5.6 reviewer WWW",
           "author": "Claude, Academy thread",
           "on": "2026-12-29"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "17-18"
+          ],
+          "review": "docs/reviews/academy-round-5-aaaa.md",
+          "reviewer": "Claude Opus 5.6 reviewer AAAA",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
         },
         {
           "area": "Academy",
@@ -151282,7 +151332,7 @@
       "id": "CLM-9143",
       "wording": "Help an older relative without taking over",
       "lines": [
-        "After this, you can help an older relative with a login or a worrying call, and still leave them in charge. If a scam is still happening, “Need help now?” on this page says when to call 999. If someone who hurts or controls your relative could be watching their device, they should get help first, from a device that person can’t check. Otherwise, if money or bank details are at risk, contact the bank first.",
+        "After this, you can help an older relative with a login or a worrying call, and still leave them in charge. If a scam is still happening, “Need help now?” on this page says when to call 999. If someone who hurts or controls your relative could be watching their device, they should get help first, from a device that person can’t check. Otherwise, if a scam caller rang their landline, use a different phone line. “Need help now?” says what to do if you can’t. Then, if money or bank details are at risk, contact the bank first.",
         "Your mum offers to give you all her passwords “just in case”. What do you say?",
         "“No thanks, that’s your business”",
         "It respects her. But she’s trying to plan for a problem, and a flat no leaves that worry. Offer another way back in.",
@@ -151293,7 +151343,7 @@
         "“Use one simple password for everything, so it’s easy”",
         "If someone gets hold of that password, several of her accounts could be at risk. Try again: suggest a different long password for each account, starting with her email. She makes them up and types them in privately.",
         "Aim: after this, you can help a parent or grandparent online and leave them in charge.",
-        "If a scam is still happening, “Need help now?” on this page says when to call 999. If someone who hurts or controls them could be watching their device, they should get help first, from a device that person can’t check. Otherwise, if money has gone, or someone has their bank details or a code, contact the bank first.",
+        "If a scam is still happening, “Need help now?” on this page says when to call 999. If someone who hurts or controls them could be watching their device, they should get help first, from a device that person can’t check. Otherwise, if a scam caller rang their landline, use a different phone line. “Need help now?” says what to do if you can’t. Then, if money has gone, or someone has their bank details or a code, contact the bank first.",
         "Helping can drift into doing everything for them. Show, don’t do. They decide who helps, and “no” is a complete answer. Don’t ask for, watch or keep their passwords or codes.",
         "Tell them the callback rule. If a caller asks for money or a code, hang up. Don’t pay, and don’t share the code. If they rang your landline, use a different phone line. If you can’t, wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Never wait to call 999. In Scotland, call 999 first if the scam is happening right now. Then ring a number you found yourself, such as the one on your card.",
         "Your grandad rings you on his mobile. He has left a caller waiting on his landline. The caller says he’s from the bank and wants him to move his money to a “safe account”. Nobody is with him, nobody is coming to his home, and he isn’t afraid of anyone close to him. You both live in England. What do you say?",
@@ -151325,6 +151375,7 @@
         "Where do I step in too fast?",
         "What help have they asked for, and where would they like me to step back?",
         "If anyone is in immediate danger or someone is threatening violence, call 999 now. Is a scam still happening? Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. If safe, don’t hand anything over. Use a different phone line if you can, because the scammer may still be on the landline. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. In England, Wales or Northern Ireland, if the scam is still happening and it isn’t an emergency, call the police on 101. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
+        "Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check. Otherwise, did a scammer ring you? Hang up. If they rang your landline, use a different phone line. If you can’t, wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Never wait to call 999. Then, if money or bank details may be at risk, call your bank now, on the number on your card.",
         "After the bank, report it. In Scotland, call 999 if the scam is happening right now. If you live in Scotland or the fraud happened there, and it isn’t happening now, call Police Scotland on 101 from Scotland or 0300 426 0101 from elsewhere in the UK. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101. In England or Wales, call 101 if the victim is vulnerable, the suspect is known or easily identified in the UK, or a crime is about to happen. In Northern Ireland, call 101 if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the victim may be vulnerable, or if the police could preserve evidence or prevent a loss. For other cases in England, Wales or Northern Ireland, call Report Fraud on 0300 123 2040. In an emergency, call 999 now.",
         "Who else could I talk to? Someone you choose and trust. It doesn’t have to be a relative, and you don’t have to tell anyone else.",
         "Domestic abuse advice, free, any time: England, for women: 0808 2000 247. England, for anyone, including men: Victim Support, 0808 168 9111. Scotland, for anyone: 0800 027 1234. Wales, for anyone: 0808 80 10 800. Northern Ireland, for anyone aged 18 or over: 0808 802 1414.",
@@ -151408,6 +151459,16 @@
           "audience": [
             "adults"
           ],
+          "review": "docs/reviews/academy-round-5-aaaa.md",
+          "reviewer": "Claude Opus 5.6 reviewer AAAA",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
           "review": "docs/reviews/academy-round-5-zzz.md",
           "reviewer": "Claude Opus 5.6 reviewer ZZZ",
           "author": "Claude, Academy thread",
@@ -151454,11 +151515,11 @@
         "It’s natural to want to hear his voice. But this number may be the problem, and a voice can be copied. How could she check without using his phone?",
         "A larger payment, the deposit on a house. Someone calls from what sounds like your solicitor’s office, and gives you a new sort code and account. What do you do?",
         "Write down the new details and pay, because they clearly know all the case details",
-        "Knowing the case details doesn’t show who is calling. Hang up and call the firm on a number you already had. If they rang your landline, use a different phone line. If you can’t, wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Never wait to call 999.",
+        "Knowing the case details doesn’t show who is calling. Hang up. If they rang your landline, use a different phone line. If you can’t, wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Never wait to call 999. Then call the firm on a number you already had.",
         "Say thanks, hang up, and call the firm back on a number you already had",
         "Yes. If they rang your landline, use a different phone line. If you can’t, wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Never wait to call 999. You can also use the number on the firm’s own website, if you type the address in yourself. Already paid, or shared bank details? If anyone is in danger, the scammer is there with you, someone is coming to collect cash, cards or valuables, or the scam is happening right now in Scotland, call 999 now. If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. You can also dial 159 yourself if your bank takes part. 159 will never call you. Then report it. The last step says who to call.",
         "Ask the caller to email the details",
-        "That adds another message from the same source. Hang up and call the firm on a number you already had. If they rang your landline, use a different phone line. If you can’t, wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Never wait to call 999.",
+        "That adds another message from the same source. Hang up. If they rang your landline, use a different phone line. If you can’t, wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Never wait to call 999. Then call the firm on a number you already had.",
         "Your choir emails to say yearly fees now go to a new account. You ring the treasurer on the number from last year’s form. She confirms the old and new details. Your bank app says the name matches. What do you do?",
         "Wait and see whether other members pay first",
         "No harm in asking around. But others may not have checked, and you have. What did the call tell you?",
@@ -151551,10 +151612,10 @@
           "audience": [
             "adults"
           ],
-          "review": "docs/reviews/academy-recheck-rrr.md",
-          "reviewer": "Claude Opus 5.6 reviewer RRR",
+          "review": "docs/reviews/academy-round-5-aaaa.md",
+          "reviewer": "Claude Opus 5.6 reviewer AAAA",
           "author": "Claude, Academy thread",
-          "on": "2026-12-29"
+          "on": "2027-01-01"
         },
         {
           "area": "Academy",
@@ -151763,7 +151824,7 @@
         "Say it aloud, or think it through on your own. Why does each account get its own password? Then finish: “If a site or the manager acts oddly, then I ...”",
         "Example: “If the manager does not fill something in, then I stop and open the site myself. If I’m still not sure, I don’t type my password.”",
         "Recall, aloud or in your head: which account would you change first, and why?",
-        "Might a password have leaked? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, change it now on that account, and anywhere else you used it. If nothing has leaked, you can check one more account next month. Your practice answers aren’t saved.",
+        "Might a password have leaked? If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, change it now on that account, and anywhere else you used it. If nothing has leaked, you can check one more account next month. Your practice answers aren’t saved.",
         "Your mission: plan Sam’s new passwords first. Changing one of your own is up to you. Find the steps under “Mission” on this page.",
         "Practise first with Sam’s made-up accounts. Which one would Sam change first? What could get Sam back in without the usual phone? You can stop there.",
         "If anyone is in immediate danger or someone is threatening violence, call 999 now. Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check.",
@@ -151851,10 +151912,10 @@
           "audience": [
             "adults"
           ],
-          "review": "docs/reviews/academy-round-5-zzz.md",
-          "reviewer": "Claude Opus 5.6 reviewer ZZZ",
+          "review": "docs/reviews/academy-round-5-aaaa.md",
+          "reviewer": "Claude Opus 5.6 reviewer AAAA",
           "author": "Claude, Academy thread",
-          "on": "2026-12-29"
+          "on": "2027-01-01"
         }
       ]
     },
@@ -153060,7 +153121,7 @@
         "One pack fits the plan. It only takes you to 750 gems, so you’d have paid and still have no chest. What’s the full cost?",
         "You turned gems back into pounds. In this game, the pack sizes make the cost harder to see. You’d pay eight pounds and have 350 gems left over.",
         "Then you checked it with the plan. A plan is a limit. You don’t have to spend it.",
-        "Bought something by mistake, or used someone else’s card? Stop buying and tell an adult you trust now. If the card’s owner didn’t agree to it, they need to know now. If someone who hurts or controls the owner could be watching their device, they should get help first, from a device that person can’t check. Otherwise, they should call their bank now, on the number on the card. “Need help now?” at the top of this page has the rest. If you’re afraid to tell someone at home, a teacher is fine too.",
+        "Bought something by mistake, or used someone else’s card? Stop buying and tell an adult you trust now. If you’re afraid of the card’s owner, tell a different adult you trust first, such as a teacher, and let them help you decide what happens next. Otherwise, if the owner didn’t agree to it, they need to know now. If someone who hurts or controls the owner could be watching their device, they should get help first, from a device that person can’t check. Otherwise, they should call their bank now, on the number on the card. “Need help now?” at the top of this page has the rest.",
         "You want one rare hat. It isn’t sold on its own. Each mystery box costs two pounds and gives you one random thing. You might never get the hat. Your friend got it on her second go. What do you do?",
         "Keep opening boxes until the hat turns up",
         "Your friend’s luck doesn’t tell you what you’ll get. The hat might never turn up. If you’ve already spent more than you meant to, stop there and tell an adult you trust now. What are you sure to get for two pounds?",
@@ -153082,11 +153143,11 @@
         "Come back in a month and see if the plan still suits you both. Your practice answers aren’t saved.",
         "Pick a day this week. Agree a monthly amount, if any, the teenager can spend in apps and games.",
         "Agree which gift card or card is used, and who says yes to a purchase. Nobody uses a card unless its owner has said yes. Keep passwords and payment codes private.",
-        "Agree what happens if something is bought by mistake: stop buying and tell an adult you trust now. If the card’s owner didn’t agree to it, they need to know now. If someone who hurts or controls the owner could be watching their device, they should get help first, from a device that person can’t check. Otherwise, they should call their bank now, on the number on the card. “Need help now?” at the top of this page has the rest. Then they can ask the shop or game about a refund. They may not get one.",
+        "Agree what happens if something is bought by mistake: stop buying and tell an adult you trust now. If you’re afraid of the card’s owner, tell a different adult you trust first, such as a teacher, and let them help you decide what happens next. Otherwise, if the owner didn’t agree to it, they need to know now. If someone who hurts or controls the owner could be watching their device, they should get help first, from a device that person can’t check. Otherwise, they should call their bank now, on the number on the card. “Need help now?” at the top of this page has the rest. Then they can ask the shop or game about a refund. They may not get one.",
         "Finish with an if-then: “If it isn’t in the plan, then we talk before anyone pays.”",
         "Which offers are hardest to say no to?",
         "What would you spend your own money on?",
-        "Adult: don’t call the game a waste of money. Try “what makes that one worth it to you?” If they’ve overspent, say “thanks for telling me, let’s stop it there and look at it now”. If a card was used without its owner’s yes, tell the owner now. If someone who hurts or controls the owner could be watching their device, they should get help first, from a device that person can’t check. Otherwise, they should call their bank now, on the number on the card. “Need help now?” at the top of this page has the rest. Stop if you both start adding up the past."
+        "Adult: don’t call the game a waste of money. Try “what makes that one worth it to you?” If they’ve overspent, say “thanks for telling me, let’s stop it there and look at it now”. If a card was used without its owner’s yes, first ask whether your teen is afraid of the owner. If so, don’t tell the owner yet: get safeguarding advice. Otherwise, tell the owner now. If someone who hurts or controls the owner could be watching their device, they should get help first, from a device that person can’t check. Otherwise, they should call their bank now, on the number on the card. “Need help now?” at the top of this page has the rest. Stop if you both start adding up the past."
       ],
       "sources": [
         "content/academy-advanced/teens.ts"
@@ -153161,23 +153222,10 @@
             "17-18",
             "adults"
           ],
-          "review": "docs/reviews/academy-round-5-yyy.md",
-          "reviewer": "Claude Opus 5.6 reviewer YYY",
+          "review": "docs/reviews/academy-round-5-aaaa.md",
+          "reviewer": "Claude Opus 5.6 reviewer AAAA",
           "author": "Claude, Academy thread",
-          "on": "2026-12-29"
-        },
-        {
-          "area": "Academy",
-          "audience": [
-            "13-14",
-            "15-16",
-            "17-18",
-            "adults"
-          ],
-          "review": "docs/reviews/academy-round-5-zzz.md",
-          "reviewer": "Claude Opus 5.6 reviewer ZZZ",
-          "author": "Claude, Academy thread",
-          "on": "2026-12-29"
+          "on": "2027-01-01"
         },
         {
           "area": "Academy",
@@ -153387,7 +153435,7 @@
         "Say it as an if-then: “If a call asks for money, then I hang up and check on a number I already had, before I pay.”",
         "What kinds of request at work should always go through the normal steps?",
         "Where could the person in the story find a number to trust?",
-        "Facilitator: if this has really happened to you or anyone here, stop the practice. If anyone is in immediate danger, or the scam is happening right now in Scotland, call 999 now. If you’re afraid of someone who may be watching your accounts or phone, get domestic abuse advice first, from a device they can’t check. Otherwise, if your own money or bank details may be at risk, contact your bank now. If they rang your landline, use a different phone line. If you can’t, hang up and wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Never wait to call 999. Then use the number on your card. For work money, tell the people who handle payments now, so they can contact the bank. For a work code, tell IT now. If it’s still happening, “Need help now?” at the top of this page says who to call. In the practice, if someone says they’d know the voice, say “you might, and what’s your check if you’re wrong?” Don’t play fake voices to anyone. Stop if it’s upsetting anyone."
+        "Facilitator: if this has really happened to you or anyone here, stop the practice. If anyone is in immediate danger, or the scam is happening right now in Scotland, call 999 now. If you’re afraid of someone who may be watching your accounts or phone, get domestic abuse advice first, from a device they can’t check. Otherwise, if they rang your landline, use a different phone line. If you can’t, hang up and wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Never wait to call 999. If your own money or bank details may be at risk, contact your bank now, on the number on your card. For work money, tell the people who handle payments now, so they can contact the bank. For a work code, tell IT now. If it’s still happening, “Need help now?” at the top of this page says who to call. In the practice, if someone says they’d know the voice, say “you might, and what’s your check if you’re wrong?” Don’t play fake voices to anyone. Stop if it’s upsetting anyone."
       ],
       "sources": [
         "content/academy-advanced/ai-at-work.ts"
@@ -153441,6 +153489,16 @@
           "reviewer": "Claude Opus 5.6 reviewer RRR",
           "author": "Claude, Academy thread",
           "on": "2026-12-29"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/academy-round-5-aaaa.md",
+          "reviewer": "Claude Opus 5.6 reviewer AAAA",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
         },
         {
           "area": "Academy",
@@ -153811,7 +153869,7 @@
         "Hang up, and look up the order with the shop yourself",
         "Yes. Go to the shop’s own site or app, the way you usually do. You can check without the caller.",
         "Pay it. It’s only two pounds, and there is a parcel coming",
-        "A small amount is easy to say yes to, and the timing fits. He’d still have your card number. Has this really happened? If anyone is in immediate danger, or the scam is happening right now in Scotland, call 999 now. If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. If they rang your landline, use a different phone line. “Need help now?” at the top of this page says what to do if you can’t. In this story, where could you check the order?",
+        "A small amount is easy to say yes to, and the timing fits. He’d still have your card number. Has this really happened? If anyone is in immediate danger, or the scam is happening right now in Scotland, call 999 now. If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, if they rang your landline, use a different phone line. “Need help now?” at the top of this page says what to do if you can’t. Then call your bank now, on the number on your card. Where could you check the order?",
         "Ask for his name and a number to ring him back on",
         "Good, that ends the hurry. He could give you a number that reaches him, though. Where could you find one yourself?",
         "You left the call and picked your own way in: the shop, a bill, the back of a card. It works for a real call too. You can always end it and check.",
@@ -153821,7 +153879,7 @@
         "Put the phone down and talk to someone in the family",
         "Hanging up is right, and talking can help. The bank needs to know soon, though. In this story, where could you find its number?",
         "Hang up and call the number on the back of your bank card",
-        "Yes. He can’t change the number on your card, and a bank won’t ring you out of the blue and ask you to move your money. Is this real? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. If they rang your landline, use a different phone line. “Need help now?” at the top of this page has the rest.",
+        "Yes. He can’t change that number, and a bank won’t ring you out of the blue and ask you to move money. Is this real? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, if they rang your landline, use a different phone line. “Need help now?” at the top of this page says what to do if you can’t. Then call your bank now, on the number on your card.",
         "Stay on the line, since he knows what you paid for",
         "Knowing about you makes him sound real. It doesn’t prove who he is. What number do you have that he didn’t give you?",
         "A text says: “Your flu jab is due. Please ring the surgery to book.” There’s no link, and it doesn’t ask for any details. You know your surgery’s number by heart. What do you do?",
@@ -153842,7 +153900,7 @@
         "Say it as an if-then: “If a call surprises me, then I hang up and use my own list, from a different phone line if I can.”",
         "Which calls or messages worry you most?",
         "Who could you ring to talk one through?",
-        "Facilitator: if this has really happened to you or anyone here, stop the practice. If anyone is in immediate danger, the scammer is there, or someone is coming to collect cash, cards or valuables, call 999 now. In Scotland, call 999 if the scam is happening right now. If you’re afraid of someone who may be watching your accounts or phone, get domestic abuse advice first, from a device they can’t check. Otherwise, if money, bank details or card details may be at risk, contact your bank straight away, on the number on your card. If the caller rang your landline, use a different phone line. “Need help now?” at the top of this page says what to do if you can’t, and who to call if the scam is still happening. In the practice, if someone would have paid, say “he sounded very helpful, where could you check?” Play the caller kindly, not as a villain. Stop if it’s upsetting anyone."
+        "Facilitator: if this has really happened to you or anyone here, stop the practice. If anyone is in immediate danger, the scammer is there, or someone is coming to collect cash, cards or valuables, call 999 now. In Scotland, call 999 if the scam is happening right now. If you’re afraid of someone who may be watching your accounts or phone, get domestic abuse advice first, from a device they can’t check. Otherwise, if the caller rang your landline, use a different phone line. “Need help now?” at the top of this page says what to do if you can’t, and who to call if the scam is still happening. Then, if money, bank or card details may be at risk, contact your bank straight away, on the number on your card. In the practice, if someone would have paid, say “he sounded very helpful, where could you check?” Play the caller kindly, not as a villain. Stop if it’s upsetting anyone."
       ],
       "sources": [
         "content/academy-advanced/grandparent.ts"
@@ -153916,6 +153974,16 @@
           "reviewer": "Claude Opus 5.6 reviewer KKK",
           "author": "Claude, Academy thread",
           "on": "2026-12-28"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/academy-round-5-aaaa.md",
+          "reviewer": "Claude Opus 5.6 reviewer AAAA",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
         },
         {
           "area": "Academy",
