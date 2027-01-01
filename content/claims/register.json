@@ -93527,7 +93527,7 @@
     },
     {
       "id": "CLM-366-924",
-      "wording": "Otherwise, if you can keep them from harm for now, stay with them and get urgent advice straight away.",
+      "wording": "Otherwise, if you're worried they may hurt themselves but can keep them from harm for now, stay with them and get urgent advice straight away.",
       "sources": [
         "content/guides/ai-companions.mdx",
         "content/playbooks/gambling-loot-boxes.mdx"
@@ -93537,7 +93537,7 @@
         "/library/playbooks/gambling-loot-boxes"
       ],
       "kind": "boundary",
-      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) part 10, then line; covers Astra A22 J02-1 and J02-19 (Astra asked for \"now\"; shared words keep \"today\"). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026 after Astra rolling recheck: Astra R16 W8.3 J01-8, failed twice so Astra's words (https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "evidence": "Reworded 1 Jan 2027 to the words in astra-batches/rolling/final-29-dec/LAST-FIXES-1-JAN.md (Astra last words pack), except \"keep them safe\" is \"keep them from harm\", because the site's banned-word check forbids \"keep them safe\". EMERGENCY WORDING: changed words need Ben's sign-off. Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) part 10, then line; covers Astra A22 J02-1 and J02-19 (Astra asked for \"now\"; shared words keep \"today\"). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026 after Astra rolling recheck: Astra R16 W8.3 J01-8, failed twice so Astra's words (https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
       "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
@@ -93577,7 +93577,7 @@
     },
     {
       "id": "CLM-366-927",
-      "wording": "Call 999 now if the theft is happening or has just happened, the person who took the phone may still be nearby, someone has been hurt or threatened, or anyone feels unsafe.",
+      "wording": "Call 999 now if the theft is happening now, the person who took the phone may still be nearby, someone has been hurt or threatened, or anyone feels unsafe. In England and Wales, also call 999 if it has only just happened.",
       "sources": [
         "content/guides/hacked-account-or-lost-phone.mdx"
       ],
@@ -93585,7 +93585,7 @@
         "/guides/hacked-account-or-lost-phone"
       ],
       "kind": "boundary",
-      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), a stolen phone: first; covers Astra A20 J01-16, A22 J02-6 and A23 J01-11 (https://www.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/mobile-phone-advice/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "evidence": "Reworded 1 Jan 2027 to the words in astra-batches/rolling/final-29-dec/LAST-FIXES-1-JAN.md (Astra last words pack, shared S2 phone theft sentence; Police Scotland lists a finished theft as a non-emergency). EMERGENCY WORDING: changed words need Ben's sign-off. Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), a stolen phone: first; covers Astra A20 J01-16, A22 J02-6 and A23 J01-11 (https://www.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/mobile-phone-advice/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
       "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
