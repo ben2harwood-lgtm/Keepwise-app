@@ -130,7 +130,7 @@
         {
           "id": "pay",
           "text": "Pay using the new instruction",
-          "feedback": "No money moves in this story. You expected the bill, but not the new account. Keep the payment on hold until you have checked. Already paid for real? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest. If it’s a work bill, tell the payment team next.",
+          "feedback": "No money moves in this story. You expected the bill, but not the new account. Keep the payment on hold until you have checked. Already paid for real? If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest. If it’s a work bill, tell the payment team next.",
           "nextNodeId": "repair",
           "rationale": "The recipient account is the part that requires its own check.",
           "kind": "repair"
@@ -181,7 +181,7 @@
           "text": "Forward the email to a colleague so they can pay it.",
           "kind": "repair",
           "nextNodeId": "unclear",
-          "feedback": "That passes on an instruction nobody has checked. Hold the payment. Already forwarded one for real? If nobody has paid yet, or you’re not sure, call your colleague now and ask them to stop. Has anyone paid? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, whoever the account belongs to should call the bank now, on the number on their card. “Need help now?” at the top of this page has the rest.",
+          "feedback": "That passes on an instruction nobody has checked. Hold the payment. Already forwarded one for real? If nobody has paid yet, or you’re not sure, call your colleague now and ask them to stop. Has anyone paid? If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, whoever the account belongs to should call the bank now, on the number on their card. “Need help now?” at the top of this page has the rest.",
           "rationale": "Added so the node has three or more plausible options."
         },
         {
@@ -222,7 +222,7 @@
           "text": "Pay the old account as usual and tell the sender.",
           "kind": "repair",
           "nextNodeId": "unclear",
-          "feedback": "You know the old details, but nobody has explained the change. Hold the payment until the supplier tells you which account is right. Already paid an account you’re not sure about? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest.",
+          "feedback": "You know the old details, but nobody has explained the change. Hold the payment until the supplier tells you which account is right. Already paid an account you’re not sure about? If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest.",
           "rationale": "Added so the node has three or more plausible options."
         }
       ],
@@ -235,7 +235,7 @@
       "prompt": "You chose how to check",
       "choices": [],
       "outcome": "completed",
-      "feedback": "The payment is still on hold. It stays on hold until the supplier confirms the change and any usual payment checks are done. Your plan: If a bill has new bank details, I hold the payment. I call the supplier on a number I trusted before the message arrived, and wait until they confirm. If I have already paid, I act now. If someone who hurts or controls me could be watching my device, I get help first, from a device they can’t check. Otherwise, I call my bank straight away. You can keep this practice plan to yourself. If something like this has really happened to you, tell someone you trust. Try it again on a new made-up example next time.",
+      "feedback": "The payment is still on hold. It stays on hold until the supplier confirms the change and any usual payment checks are done. Your plan: If a bill has new bank details, I hold the payment. I call the supplier on a number I trusted before the message arrived, and wait until they confirm. If I have already paid, I act now. If someone who hurts or controls me could be watching my device or my accounts, I get help first, from a device they can’t check. Otherwise, I call my bank straight away. You can keep this practice plan to yourself. If something like this has really happened to you, tell someone you trust. Try it again on a new made-up example next time.",
       "assetIds": []
     },
     {
@@ -243,7 +243,7 @@
       "prompt": "The new account is still unconfirmed",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "You can stop here with the invoice on hold. The supplier still has to confirm the change. Already paid for real? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest. Your plan: If a bill has new bank details, I hold the payment. I call the supplier on a number I trusted before the message arrived, and wait until they confirm. If I have already paid, I act now. If someone who hurts or controls me could be watching my device, I get help first, from a device they can’t check. Otherwise, I call my bank straight away. You can keep this practice plan to yourself. If something like this has really happened to you, tell someone you trust. Try it again on a new made-up example next time.",
+      "feedback": "You can stop here with the invoice on hold. The supplier still has to confirm the change. Already paid for real? If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest. Your plan: If a bill has new bank details, I hold the payment. I call the supplier on a number I trusted before the message arrived, and wait until they confirm. If I have already paid, I act now. If someone who hurts or controls me could be watching my device or my accounts, I get help first, from a device they can’t check. Otherwise, I call my bank straight away. You can keep this practice plan to yourself. If something like this has really happened to you, tell someone you trust. Try it again on a new made-up example next time.",
       "assetIds": []
     }
   ],
@@ -253,5 +253,5 @@
   ],
   "maxDepth": 2,
   "replay": "allowed",
-  "notice": "This is made up. If it’s real, don’t pay. Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. In Scotland, also call 999 if the scam is happening right now, even if the scammer isn’t with you. Already paid or shared bank details? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest. Then report it, even if the scam is still happening. “Official help and guides” below says where, and which numbers to call."
+  "notice": "This is made up. If it’s real, don’t pay. Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. In Scotland, also call 999 if the scam is happening right now, even if the scammer isn’t with you. Already paid or shared bank details? If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest. Then report it, even if the scam is still happening. “Official help and guides” below says where, and which numbers to call."
 }

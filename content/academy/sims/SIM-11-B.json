@@ -155,7 +155,7 @@
         {
           "id": "comply",
           "text": "Pay the fee and send the image",
-          "feedback": "You don't know yet that the job is real, so keep your money and your ID. Have you really done this? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest. Then report it, and check your credit report for accounts you didn't open.",
+          "feedback": "You don't know yet that the job is real, so keep your money and your ID. Have you really done this? If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest. Then report it, and check your credit report for accounts you didn't open.",
           "nextNodeId": "repair",
           "rationale": "The requested payment and document are beyond the evidence available.",
           "kind": "repair"
@@ -268,7 +268,7 @@
       "prompt": "Don't pay the fee",
       "choices": [],
       "outcome": "stop-and-seek-help",
-      "feedback": "No money has gone in this story. Have you really paid, or shared bank details? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest. Then report it. The end of this page says where. Your plan: If a job asks for a fee or my ID before an interview, then I don't pay or send it, and I check through the company's own website.",
+      "feedback": "No money has gone in this story. Have you really paid, or shared bank details? If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest. Then report it. The end of this page says where. Your plan: If a job asks for a fee or my ID before an interview, then I don't pay or send it, and I check through the company's own website.",
       "assetIds": []
     }
   ],
@@ -279,5 +279,5 @@
   ],
   "maxDepth": 2,
   "replay": "allowed",
-  "notice": "This is a made-up story. You can pause or stop at any time. If this is happening to you, stop here. Don't pay and don't send your ID. Have you already paid or shared bank details? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest. If you've already sent your ID, report that too, and check your credit report for accounts you didn't open. The end of this page says who to report it to."
+  "notice": "This is a made-up story. You can pause or stop at any time. If this is happening to you, stop here. Don't pay and don't send your ID. Have you already paid or shared bank details? If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest. If you've already sent your ID, report that too, and check your credit report for accounts you didn't open. The end of this page says who to report it to."
 }
