@@ -17,7 +17,7 @@
       "heading": "Do recommendations lead people towards extreme videos?",
       "certainty": "limited",
       "why": "None of these studies looked at children. They used different methods, from automated profiles to tracked adult browsing, and some had support from Google or co-authors from Microsoft Research.",
-      "text": "The research disagrees. Among US adults, a small group watched most extreme videos, often after subscribing, and researchers found little evidence that recommendations explained this. An automated test found such suggestions were rare at each step but reached many test profiles, and some accounts that commented on milder channels later commented on more extreme ones.",
+      "text": "The research disagrees. Among US adults, a small group watched most extreme videos, often after subscribing, and researchers found little evidence that recommendations explained this. An automated test found suggestions from channels classified as problematic were rare at each step but reached many test profiles, and some accounts that commented on milder channels later commented on more extreme ones.",
       "claims": [
         "chen-2023-youtube-subscriptions-extremist-channels-1",
         "chen-2023-youtube-subscriptions-extremist-channels-2",
