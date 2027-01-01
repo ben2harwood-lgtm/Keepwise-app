@@ -18,6 +18,8 @@ const approved = (id: string) => claims.some(c => c.id === id && c.status === "a
 // The member tools' and newer child details' lines (CLM-7820..7824) show together with the tools themselves:
 // one approval group ("notice", lib/household/approval.mjs) opens both, so neither can appear first.
 const toolsNotice = () => groupApproved("notice");
+// The ticks in the family check-in and the lines about them open together (lib/household/approval.mjs, "yearly-check-in").
+const ticksNotice = () => groupApproved("yearly-check-in");
 // What approved adults see about each child (CLM-7823): its own group, opened with the sharing screens' lines.
 const sharingDetails = () => groupApproved("sharing-details");
 
@@ -142,6 +144,8 @@ function AccountPrivacy({ checked, membership, course, email }: { checked: boole
         <h2>What stays on your device.</h2>
         <FirstPhonePrivacy />
         <p>Your progress in the library{course && ", including which family course sessions you chose to mark finished,"} and anything you note in the household planner are kept in your browser on your device. They are not sent to us and we cannot see them{syncLive() ? ", with one exception: if you share your household plan, it is sent to us locked, and while sharing is on every later change you make to the household map is sent automatically, so check before you change something like a recovery contact (see below)" : ""}. Clearing this site&apos;s data in your browser removes what is kept there.</p>
+        {ticksNotice() && <p>We use this browser to remember which check-in steps you tick, whether the steps are open and the day of your first tick. If you tick the step about children’s phones, it also keeps the number or random tag your plan gives each child it covers, not their names. It keeps the date of your last check-in or, before your first, the day you made your plan. These ticks are separate from your household plan and are not sent to us. We stop using these ticks 30 days after your first tick and try to delete them the next time you open your household page. We also try to delete them when you finish or sign out here. You can clear them without deleting your plan. Someone using your signed-in browser could see them.</p>}
+        {ticksNotice() && <p>This browser also keeps two random codes with your ticks: one for your plan and one for your last change. They help it tell old ticks from new ones.</p>}
         {toolsNotice() && <>
           <p>That includes your household map and what you save in the member tools: plan steps and who does them, agreements and dates, checklists, which recovery option and storage place you chose, and your format and support preferences. They are tied to the account signed in on this browser and removed when you sign out or another account signs in.</p>
           <p>Some tools only work on something while the tab is open: a photo or QR image you choose, a web address or text you paste, or files you pick for a backup check. Your browser does the work. Nothing is saved or sent to us, and it is gone when you clear the tool or close the tab.</p>

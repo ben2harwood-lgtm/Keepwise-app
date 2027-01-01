@@ -34,14 +34,15 @@ const FORBIDDEN = /\b(safe|safer|protected|guarantee\w*|expert reviewed|accredit
 
 describe("two homes on the map", () => {
   it("stores the fixed choice for a child only, and one home as no field at all", () => {
-    const two = setHomes(family(), "p3", "two");
+    const one = family();
+    const two = setHomes(one, "p3", "two");
     expect(two.people.find((p) => p.id === "p3")!.homes).toBe("two");
     expect(save(two)).toEqual(two);
     const back = setHomes(two, "p3", "one");
     expect("homes" in back.people.find((p) => p.id === "p3")!).toBe(false);
-    expect(save(back)).toEqual(family());
+    expect(save(back)).toEqual(one);
     // An adult can't be marked, and the reader refuses it from a saved copy too.
-    expect(setHomes(family(), "p2", "two")).toEqual(family());
+    expect(setHomes(one, "p2", "two")).toEqual(one);
     const bad = stored(family());
     expect(readHouseholdMap({ ...bad, people: bad.people.map((p) => p.id === "p2" ? { ...p, homes: "two" } : p) })).toBeNull();
     for (const value of ["one", "both", "", 2, true, "Mum's flat"])

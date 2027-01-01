@@ -6,9 +6,22 @@
 import { EMPTY, PROGRAMMES_SLICE, readProgrammes, withoutPerson } from "../programmes/state";
 import type { MemberSliceValue } from "../member/types";
 import { allActions } from "./plan";
-import { MARKS_SLICE, SLICE, prune, readHouseholdMap, splitHousehold, type HouseholdMap } from "./state";
+import { MARKS_SLICE, SLICE, joinHousehold, prune, readHouseholdMap, readHouseholdMarks, splitHousehold, type HouseholdMap } from "./state";
 
 type Slices = Record<string, Exclude<MemberSliceValue, null>>;
+
+const ordered = (value: unknown): unknown => Array.isArray(value) ? value.map(ordered)
+  : value && typeof value === "object" ? Object.fromEntries(Object.entries(value).filter(([, v]) => v !== undefined)
+    .sort(([a], [b]) => a < b ? -1 : 1).map(([k, v]) => [k, ordered(v)])) : value;
+
+/**
+ * Is `shown`, the map on this screen, still the one that's stored? An edit replaces the whole map, so one made from an
+ * older copy would undo what another tab or adult has saved since.
+ */
+export function stillStored(current: Slices, shown: HouseholdMap): boolean {
+  const map = readHouseholdMap(current[SLICE]);
+  return !!map && JSON.stringify(ordered(joinHousehold(map, readHouseholdMarks(current[MARKS_SLICE])))) === JSON.stringify(ordered(shown));
+}
 
 export function storeHousehold(current: Slices, next: HouseholdMap | null): Slices {
   const slices: Slices = { ...current };

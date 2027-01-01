@@ -43,7 +43,7 @@ it("requires a complete register, Ben and a dated editor for every section", () 
   const signedOff = ["KW-352/dashboard","KW-352/times","KW-352/child"];
   // 22 Dec: Ben approved the 122 sensitive lines on his page (the relative's view and the tools' sensitive lines).
   // Each approved row outside the three signed-off sections is one he read, with him as editor that day.
-  const page = new Set(readFileSync("content/claims/approved-wording.json", "utf8").match(/CLM-\d+/g));
+  const page = new Set(readFileSync("content/claims/approved-wording.json", "utf8").match(/CLM-\d+(?:-\d+)?/g));
   expect(rows.every(c => c.status === (signedOff.includes(c.owner) ? "approved" : c.status))).toBe(true);
   expect(rows.filter(c => !signedOff.includes(c.owner) && c.status === "approved")
     .every(c => (page.has(c.id) && c.approvedBy === "Ben" && c.editor === "Ben" && c.approvedOn === "2026-12-22")
