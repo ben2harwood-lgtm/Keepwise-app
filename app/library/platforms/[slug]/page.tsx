@@ -34,7 +34,7 @@ export default async function PlatformPage(props: {
     return <MemberFrame title={guide.title}>
       <p>{guide.category} · Prepared 12 November 2026</p>
       {sections.map(([title, text]) => <section key={title}><h2>{title}</h2><p>{text}</p></section>)}
-      <p>Pointer to the maker’s help · <a href={guide.source.url} rel="noreferrer">{guide.source.title}</a></p>
+      <p>Pointer to the maker’s help · {guide.source.url ? <a href={guide.source.url} rel="noreferrer">{guide.source.title}</a> : guide.source.title}</p>
       <p>Source consulted <time dateTime={guide.source.consulted}>{guide.source.consulted}</time></p>
       <p>Menus and eligibility can change. Follow the provider’s current help if a screen differs. No device testing is recorded for this guide.</p>
       <p><Link href="/library/platforms" prefetch={false}>Back to all app guides</Link></p>

@@ -20,7 +20,7 @@ export interface Conversation {
 export interface Guide {
   id: string; title: string; category: string; whatItIs: string; whyTheyWantIt: string;
   whatParentsCanChoose: string; limits: string; conversation: string; eligibility: string;
-  source: { title: string; url: string; consulted: string };
+  source: { title: string; url?: string; consulted: string };
 }
 export type MemberSliceValue = string | number | boolean | null
   | readonly MemberSliceValue[] | { readonly [key: string]: MemberSliceValue };
