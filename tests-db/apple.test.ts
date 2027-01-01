@@ -62,6 +62,8 @@ async function web(person: { id: string; subject: string }, more: { ended?: numb
     values ($1, $2, $3, 1100, 'GBP', false, $4, $5)`, [`in_${tag}`, sub, `pi_${tag}`, at(-40), at(more.ended ?? 20)]);
   await rows("update billing_intents set paid_at = $2, payment_id = $3 where id = $1", [intent.id, at(-40), `pi_${tag}`]);
 }
+/** The catch-up has dealt with everything in Apple's list up to now, or has never run. */
+const caughtUp = () => rows("select kwa_note_read('Production', clock_timestamp())"), neverRun = () => rows("delete from kwa_runs");
 const alerts = (kind: string) => rows<{ key: string }>("select key from kwa_alerts where kind = $1", [kind]);
 
 describe("what Apple has been paid for", () => {
@@ -272,7 +274,7 @@ describe("one membership for a household", () => {
   it("lets one of two adults who ask at the same moment go ahead", async () => {
     const [a, b] = [await adult(), await adult()]; await household(a.id, b.id);
     expect((await Promise.all([start(a.id), start(b.id)])).sort()).toEqual([null, "pending"].sort());
-    await rows("update kwa_reservations set until = now() - interval '1 second'");
+    await rows("update kwa_reservations set until = now() - interval '1 second'"); await caughtUp();
     expect(await start(b.id)).toBeNull();
   });
   it("holds an adult's second attempt back, and lets the first ask again (roll-106 Q06 J01-1)", async () => {
@@ -283,7 +285,7 @@ describe("one membership for a household", () => {
     // Closing the sheet gives back that attempt's place, and no other's.
     await rows("select kwa_release($1, $2)", [a.id, attempt(2)]); expect(await start(a.id, true, 2)).toBe("pending");
     await rows("select kwa_release($1, $2)", [a.id, attempt(1)]); expect(await start(a.id, true, 2)).toBeNull();
-    await rows("update kwa_reservations set until = now() - interval '1 second' where user_id = $1", [a.id]);
+    await rows("update kwa_reservations set until = now() - interval '1 second' where user_id = $1", [a.id]); await caughtUp();
     expect(await start(a.id, true, 3)).toBeNull();
     await expect(rows("select kwa_start($1, 'p', true, null)", [a.id])).rejects.toThrow("apple_attempt");
   });
@@ -318,10 +320,76 @@ describe("one membership for a household", () => {
     const held = () => value("select count(*)::int from kwa_reservations where user_id = $1", [a.id]); expect(await held()).toBe(0);
     await wait(a.id); expect(await held()).toBe(0); expect(await waiting(a.id)).toBeNull();
     // Declined: Apple never says so, and it ends by itself.
-    const c = await adult(); await start(c.id); await wait(c.id); await rows("update kwa_reservations set until = until - interval '26 hours' where user_id = $1", [c.id]);
+    const c = await adult(); await start(c.id); await wait(c.id); await rows("update kwa_reservations set until = until - interval '26 hours' where user_id = $1", [c.id]); await caughtUp();
     expect(await waiting(c.id)).toBeNull(); expect(await buyOnWeb(c.subject)).toHaveLength(1);
     // The hold had already gone when the phone's word came.
     const d = await adult(); await wait(d.id); await expect(buyOnWeb(d.subject)).rejects.toThrow("apple_membership");
+  });
+  describe("once its time has passed, until we know no payment was missed (roll-147 Q01 J01-1)", () => {
+    const place = (id: string) => value<number>("select count(*)::int from kwa_reservations where user_id = $1", [id]);
+    const tidy = () => rows("select kwa_tidy(clock_timestamp() - interval '1 minute')");
+    /** Somebody pressed Subscribe 28 hours ago, and nothing more was heard. */
+    const lost = async () => {
+      await rows("delete from kwa_reservations"); await rows("update kwa_alerts set closed_at = now() where closed_at is null"); await neverRun();
+      const [a, b] = [await adult(), await adult()]; await household(a.id, b.id); expect(await start(a.id)).toBeNull();
+      await rows("update kwa_reservations set until = until - interval '28 hours', started = started - interval '28 hours' where user_id = $1", [a.id]);
+      return { a, b };
+    };
+    const closed = async ({ a, b }: Awaited<ReturnType<typeof lost>>) => {
+      for (const person of [a, b]) await expect(buyOnWeb(person.subject)).rejects.toThrow("apple_membership");
+      expect(await start(b.id)).toBe("pending"); expect(await start(a.id, true, 2)).toBe("pending"); await tidy(); expect(await place(a.id)).toBe(1);
+    };
+    it("stays closed on the website, on another phone and to a co-member while Apple's list hasn't been read that far", async () => {
+      const home = await lost(); await closed(home);
+      // Read up to an hour before the end of its time isn't far enough.
+      await rows("select kwa_note_read('Production', now() - interval '3 hours')"); await closed(home);
+      // Then the clean-up takes it away, and buying opens.
+      await caughtUp(); await tidy(); expect(await place(home.a.id)).toBe(0); expect(await buyOnWeb(home.b.subject)).toHaveLength(1);
+    });
+    it("opens as soon as the list has been read, before the clean-up too, and the same press may always go on", async () => {
+      const { a } = await lost(); expect(await start(a.id, true, 1)).toBeNull();
+      const other = await lost(); await caughtUp(); expect(await buyOnWeb(other.a.subject)).toHaveLength(1);
+    });
+    it("never opens for the payment that was missed: recording it comes first", async () => {
+      const home = await lost(); await apply({ original: number(), token: home.a.id, from: -1.1 }); await caughtUp(); await tidy();
+      expect(await place(home.a.id)).toBe(0); expect(await start(home.a.id, true, 2)).toBe("apple");
+      for (const person of [home.a, home.b]) await expect(buyOnWeb(person.subject)).rejects.toThrow("apple_membership");
+    });
+    it("stays closed while support looks into a purchase that couldn't be recorded, and no longer", async () => {
+      const home = await lost(); const original = number(); await rows("select kwa_note_unresolved($1, 'Production')", [original]); await caughtUp(); await closed(home);
+      expect(await value("select kwa_close_alert('stuck:' || left(kwa_fingerprint($1), 16))", [original])).toBe(true); await tidy(); expect(await place(home.a.id)).toBe(0);
+      // Put on record after all, for somebody else: nothing is left to wait for.
+      const next = await lost(); const theirs = number(); await rows("select kwa_note_unresolved($1, 'Production')", [theirs]); await caughtUp(); await closed(next);
+      await apply({ original: theirs, token: (await adult()).id }); expect(await buyOnWeb(next.b.subject)).toHaveLength(1);
+      // One from before this purchase began can't be about it.
+      const last = await lost(); const old = number(); await rows("select kwa_note_unresolved($1, 'Production')", [old]);
+      await rows("update kwa_unresolved set noted_at = now() - interval '3 days' where original_transaction_id = $1", [old]); await caughtUp(); expect(await buyOnWeb(last.a.subject)).toHaveLength(1);
+    });
+    it("counts from the newest message when the same purchase gets stuck again, closed case or not", async () => {
+      const home = await lost(); const original = number();
+      const note = (said: string) => rows("select kwa_note_unresolved($1, 'Production', $2)", [original, said]); const message = at(-27 / 24);
+      const close = () => value("select kwa_close_alert('stuck:' || left(kwa_fingerprint($1), 16))", [original]);
+      // It was stuck long before this press of Subscribe, and support had closed that case.
+      await note(at(-20)); await close(); await caughtUp();
+      await note(message); await closed(home);
+      // The same message read again never undoes support's answer.
+      expect(await close()).toBe(true); await note(message); await tidy(); expect(await place(home.a.id)).toBe(0);
+    });
+    it("stays closed while support looks into a message nobody could read, one case a day", async () => {
+      const home = await lost(); for (let i = 0; i < 2; i++) await rows("select kwa_note_unread()"); await caughtUp(); await closed(home);
+      const open = await rows<{ key: string }>("select key from kwa_alerts where kind = 'not_read' and closed_at is null"); expect(open).toHaveLength(1);
+      expect(open[0].key).toMatch(/^unread:\d{4}-\d\d-\d\d$/);
+      await value("select kwa_close_alert($1)", [open[0].key]); await tidy(); expect(await place(home.a.id)).toBe(0);
+      // Another one the same day opens it again.
+      await rows("select kwa_note_unread()"); expect((await rows<{ key: string }>("select key from kwa_alerts_due()")).map(x => x.key)).toContain(open[0].key);
+      await value("select kwa_close_alert($1)", [open[0].key]);
+    });
+    it("starts the very first reading before the oldest purchase still waiting", async () => {
+      const { a } = await lost(); const from = () => value<Date>("select kwa_read_to('Production')").then(d => Date.now() - d.getTime());
+      expect(await from()).toBeGreaterThan(6.9 * DAY); expect(await from()).toBeLessThan(7.1 * DAY);
+      await rows("update kwa_reservations set started = now() - interval '9 days' where user_id = $1", [a.id]); expect(await from()).toBeGreaterThan(8.9 * DAY);
+      await caughtUp(); expect(await from()).toBeLessThan(DAY);
+    });
   });
   it("lets one of the App Store and a web payment page through when both are asked for at the same moment (G01 J01-1)", async () => {
     // The page was asked for twenty minutes ago and never saved, so it no longer closes the App Store by itself.
@@ -509,10 +577,11 @@ describe("the daily check", () => {
   });
   it("is closed to everyone but the server", async () => {
     for (const role of ["anon", "authenticated"]) {
-      for (const name of ["kwa_apply(jsonb)", "kwa_start(uuid,text,boolean,uuid,boolean)", "kwa_release(uuid,uuid)", "kwa_wait(uuid,text,uuid)", "kwa_waiting(uuid)", "kwa_close_alert(text)", "kwa_alerts_told(text[])", "kwa_mark_reviewer(uuid)", "kwa_note_unresolved(text,text)", "kwa_paid_elsewhere(uuid)"])
+      for (const name of ["kwa_apply(jsonb)", "kwa_start(uuid,text,boolean,uuid,boolean)", "kwa_release(uuid,uuid)", "kwa_wait(uuid,text,uuid)", "kwa_waiting(uuid)", "kwa_close_alert(text)", "kwa_alerts_told(text[])", "kwa_mark_reviewer(uuid)", "kwa_note_unresolved(text,text,timestamptz)", "kwa_note_unread()", "kwa_held(timestamptz,timestamptz)", "kwa_read_to(text)", "kwa_paid_elsewhere(uuid)"])
         expect(await value("select has_function_privilege($1, $2, 'execute')", [role, name]), name).toBe(false);
       for (const table of ["kwa_transactions", "kwa_reviewers", "kwa_unresolved"]) expect(await value("select has_table_privilege($1, $2, 'select')", [role, table]), table).toBe(false);
     }
     expect(await value("select has_table_privilege('service_role', 'kwa_transactions', 'select')")).toBe(false);
+    for (const name of ["kwa_note_unread()", "kwa_read_to(text)", "kwa_billing_source(uuid,boolean)"]) expect(await value("select has_function_privilege('service_role', $1, 'execute')", [name]), name).toBe(true);
   });
 });

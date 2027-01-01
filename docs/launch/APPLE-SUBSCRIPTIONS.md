@@ -53,9 +53,10 @@ which our server can't stop. Its description must say what it really includes on
   household's place is held for 26 hours for that one press of Subscribe (its `attempt` id), and the web checkout is closed to them for that
   time. The same attempt may ask again. Any other waits, on the same phone too, until the purchase it was held for is recorded, Apple's sheet
   is closed without buying or never opened (the app says so with `cancelled: true`, and the
-  start answer's `accountToken`, so the right account's place goes back even if somebody else has signed in since) or the time runs out. When Apple waits for somebody's approval (Ask to Buy, or
+  start answer's `accountToken`, so the right account's place goes back even if somebody else has signed in since) or the time runs out and the catch-up below has
+  read Apple's list past that time. When Apple waits for somebody's approval (Ask to Buy, or
   the bank), the app says `waiting: true` and the 26 hours start again, in the app and on the website. Apple drops an unanswered request after
-  24 hours and never tells an app about a refusal, so a family whose request was declined waits until then to buy. If they write, ask them to check
+  24 hours and never tells an app about a refusal, so a family whose request was declined waits until then, and for the next check or two, to buy. If they write, ask them to check
   that the request is gone, then give the place back: `delete from kwa_reservations where user_id = 'the id';`. It also refuses until every line the buy button needs is approved.
 - **Transaction** (`/api/billing/apple/transaction`): the app hands over what Apple signed. The server checks the signature, asks Apple how the
   subscription stands now, and records it in one step. A Restore names the account that pressed it (`account`), and is refused with `sign_in` if
@@ -68,6 +69,11 @@ which our server can't stop. Its description must say what it really includes on
   (https://developer.apple.com/documentation/appstoreservernotifications/responding-to-app-store-server-notifications).
 - **Catch-up** (`/api/ops/apple`): the timer calls it once an hour. It deals with messages Apple couldn't deliver, checks each running subscription
   about once a day and tells support what needs a person. The history it reads only lists what Apple couldn't deliver.
+  **A place whose 26 hours have passed opens only after this check has worked** (`kwa_held`), because Apple may have taken the money while our site
+  was down. That is usually one to two hours later. Until then the website, other phones and other adults in the home stay closed to buying. It
+  also stays closed while support has an open `stuck:` or `unread:` case from after the purchase began. So while the timer is off, Apple doesn't
+  answer or the Apple keys are missing, these places never open: before buying opens, the timer must run and a failed run must reach somebody,
+  and the keys must never be taken away afterwards. `select * from kwa_runs;` shows how far it has read.
 - **Restore, Manage and sending on unfinished payments** need `APPLE_IAP_ENVIRONMENT` and their own approved lines only. No sales switch stops them.
 - The last three stay open when nothing is on sale, because people who have paid stay members.
 - Apple's request for what a customer has used (`CONSUMPTION_REQUEST`) is marked as seen and never answered.
@@ -126,6 +132,14 @@ cancelled.
 - **Not recorded** (`stuck:`). Apple told us about a purchase and we could not put it on record in seven days, so somebody may have paid and have no
   membership. Its Apple number is in `kwa_unresolved`. The daily check goes on trying it and clears the row once it works. Look in the logs for why it
   fails. If the family writes, check the order number as for `claim:`.
+- **Not read** (`unread:` and the day). Apple's list held a message that we couldn't read, so we don't know which purchase it was about. Look in App Store
+  Connect and in the logs for why: Apple may have changed how it signs, and then `lib/billing/apple/signed.ts` needs a fix. The check has already
+  gone past that message. So once it can be read, go back to before the trouble, `update kwa_runs set read_to = 'the time before it';`, let the
+  hourly check run, and close the case once every purchase since then is on record.
+- **While a `stuck:` or `unread:` case is open**, anybody whose Apple purchase began before it and was never settled can't buy again, because it could be
+  theirs. Closing the case lets them, so never close one before you know whose the payment was.
+  A purchase that keeps failing also holds the check's place for its first seven days, and longer if nothing else from Apple works. Every run then fails and
+  somebody is told. To let one family buy sooner, check with Apple that they paid nothing, then use `kwa_release` as at the end of this page.
 - **Reviewer charged** (`reviewer:`). Apple took a real payment on one of our app reviewer accounts. Nothing opened for it. Cancel it in the phone's
   Settings and ask for the money back at https://reportaproblem.apple.com, from the Apple Account that paid.
 
@@ -151,7 +165,7 @@ screen's lines approved.
   site has to hear about it. Test purchases by anyone else are ignored there. Afterwards, point Sandbox back at the test site.
 - Tell Apple in the review notes: sign in, open Your account, then “Membership in the KeepWise app”. If a purchase won't start, go back to
   Your account and open that screen again.
-- A buyer who opens Apple's payment sheet and then loses the app, or tries on another phone, is asked to wait up to 26 hours, because we can't tell
+- A buyer who opens Apple's payment sheet and then loses the app, or tries on another phone, is asked to wait 26 hours and the next check or two, because we can't tell
   whether a purchase is still on its way. The same goes for a purchase that Apple says failed after its sheet opened, though pressing Subscribe
   again on the same screen works. Closing the sheet with Cancel ends the wait at once. If they are sure they bought nothing and Apple shows no purchase, support can
   end it: `select kwa_release(user_id, attempt) from kwa_reservations where user_id = '<account id>';`. Reviewers never wait.

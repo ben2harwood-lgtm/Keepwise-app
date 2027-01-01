@@ -1,7 +1,8 @@
 -- Apple subscriptions, after Astra's last January check (H04, H05, H08 and roll-113 Q02). Apply after kwa_r106_fixes.sql, whose
 -- functions these replace.
--- Rollback: put back kwa_start, kwa_apply, kwa_note_unresolved and kwa_tidy from kwa_r106_fixes.sql, and kwa_alerts_due and
---   kwa_alerts_told from kwa_apple.sql, then drop kwa_wait, kwa_waiting, kwa_close_alert, kwa_alerts.closed_at and kwa_reservations.waiting.
+-- Rollback: put back kwa_start, kwa_hold_checkout, kwa_apply, kwa_note_unresolved and kwa_tidy from kwa_r106_fixes.sql, and
+--   kwa_billing_source, kwa_read_to, kwa_alerts_due and kwa_alerts_told from kwa_apple.sql, then drop kwa_wait, kwa_waiting, kwa_held,
+--   kwa_note_unread, kwa_note_unresolved(text, text, timestamptz), kwa_close_alert, kwa_alerts.closed_at and kwa_reservations.waiting.
 begin;
 
 -- Support has dealt with it (kwa_close_alert). Until then it is listed again every day.
@@ -10,9 +11,75 @@ alter table kwa_alerts add column closed_at timestamptz;
 -- Apple is known to be waiting for somebody's approval (kwa_wait).
 alter table kwa_reservations add column waiting boolean not null default false;
 
+-- Whether a place held for an Apple purchase still closes every other way to buy. After its time it does so until we know that no
+-- payment was missed: Apple takes the money without us, and its messages can fail while our site is down. So it opens only once the
+-- catch-up (lib/billing/apple/catch-up.ts) has dealt with every message Apple couldn't deliver up to the end of that time, and not
+-- while support has an open case, from after the purchase began, about one that couldn't be read or put on record: it could be this one
+-- (roll-147 Q01 J01-1).
+create function kwa_held(ends timestamptz, began timestamptz) returns boolean
+language sql stable security definer set search_path = public, pg_temp as $$
+  select ends > clock_timestamp()
+    or not exists(select 1 from kwa_runs c where c.read_to >= ends)
+    or exists(select 1 from kwa_alerts a where a.kind = 'not_read' and a.closed_at is null and a.created_at >= began)
+    or exists(select 1 from kwa_unresolved w join kwa_alerts a on a.key = 'stuck:' || left(kwa_fingerprint(w.original_transaction_id), 16)
+      where a.closed_at is null and w.noted_at >= began)
+$$;
+-- A message in Apple's list that we couldn't read, so nobody knows which purchase it was about. One case a day, for support.
+create function kwa_note_unread() returns void
+language sql security definer set search_path = public, pg_temp as $$
+  insert into kwa_alerts(key, kind) values ('unread:' || to_char(clock_timestamp() at time zone 'utc', 'YYYY-MM-DD'), 'not_read')
+    on conflict (key) do update set created_at = clock_timestamp(), closed_at = null, told_at = case when kwa_alerts.closed_at is null then kwa_alerts.told_at end
+$$;
+-- As in kwa_apple.sql. Before the first run it goes back a week, or to the oldest purchase still waiting to be settled.
+create or replace function kwa_read_to(env text) returns timestamptz
+language sql stable security definer set search_path = public, pg_temp as $$
+  select coalesce((select c.read_to from kwa_runs c where c.environment = env),
+    least(clock_timestamp() - interval '7 days', (select min(r.started) from kwa_reservations r)))
+$$;
+-- As in kwa_apple.sql, but a co-member's place counts for as long as kwa_held says.
+create or replace function kwa_billing_source(adult uuid, sharing boolean) returns text
+language plpgsql stable security definer set search_path = public, pg_temp as $$
+declare t timestamptz := clock_timestamp(); others uuid[];
+begin
+  if kwa_live(adult) then return 'apple'; end if;
+  if kwa_web_live(adult) or exists(select 1 from kwe_deletion_queue q where q.user_id = adult) then return 'stripe'; end if;
+  others := case when sharing then array(select p from kwa_people(adult) p where p <> adult) else '{}' end;
+  -- A web checkout page that could still be paid, theirs or a co-member's. One not yet given a page counts for 15 minutes.
+  if exists(select 1 from billing_intents i where i.user_id = any(others || adult) and i.tier in ('system','stay-current')
+      and i.paid_at is null and not i.refunded and i.retired_at is null
+      and case when i.session_id is null then i.created_at > t - interval '15 minutes'
+          else coalesce(i.session_at, i.created_at) > t - interval '25 hours' end) then return 'checkout_open'; end if;
+  if exists(select 1 from kwa_reservations r where r.user_id = any(others) and kwa_held(r.until, r.started)) then return 'pending'; end if;
+  if exists(select 1 from unnest(others) o where kwa_web_live(o) or kwa_live(o)) then return 'household'; end if;
+  -- A free year counts until its last 30 days, theirs or the one that covers their household.
+  if exists(select 1 from kw_founding_grants f where f.recipient_id = adult and f.revoked_at is null and f.ends_at > t + interval '30 days')
+    then return 'founding'; end if;
+  if exists(select 1 from kws_gifts g where g.recipient_id = adult and g.redeemed_at + interval '365 days' > t + interval '30 days'
+      and kws_gift_counts(g.intent_id)) then return 'gift'; end if;
+  if exists(select 1 from unnest(others) o join lateral kws_access_window(o) w on true
+      where w.via_gift and w.access_ends > t + interval '30 days') then return 'household'; end if;
+  return null;
+end $$;
+-- As in kwa_r106_fixes.sql, with the same change.
+create or replace function kwa_hold_checkout() returns trigger
+language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  if new.session_id is not null and (tg_op = 'INSERT' or old.session_id is null) then new.session_at := clock_timestamp(); end if;
+  -- A reviewer account never starts a real payment, whatever its address is now.
+  if new.paid_at is null and kwa_is_reviewer(new.user_id) then raise exception 'reviewer_account'; end if;
+  if new.user_id is null or new.tier not in ('system','stay-current') or new.paid_at is not null
+    or (tg_op = 'UPDATE' and (old.session_id is not null or new.session_id is null)) then return new; end if;
+  if kwa_live(new.user_id) or exists(select 1 from kwa_people(new.user_id) p where
+      exists(select 1 from kwa_subscriptions a where a.user_id = p and a.superseded_at is null and not a.own_only and a.status in ('active','grace','retry'))
+      or exists(select 1 from kwa_reservations r where r.user_id = p and kwa_held(r.until, r.started))
+      or exists(select 1 from kwa_windows(p) w where w.ends > clock_timestamp() and (p = new.user_id or not w.own_only)))
+    then raise exception 'apple_membership'; end if;
+  return new;
+end $$;
+
 -- As in kwa_r106_fixes.sql, with two changes: an attempt that waits for approval can't start again, on its own phone either; and the
 -- place is held for 26 hours from the start, not 30 minutes, so a phone that never manages to say it is waiting still can't lead to a
--- second payment on the website (roll-120 Q02 J01-1). Closing Apple's sheet, or a purchase that failed, gives the place back.
+-- second payment on the website (roll-120 Q02 J01-1), and after that until kwa_held says it is over. Closing Apple's sheet gives the place back.
 create or replace function kwa_start(adult uuid, product text, sharing boolean, attempt uuid, reviewing boolean default false) returns text
 language plpgsql security definer set search_path = public, pg_temp as $$
 declare why text;
@@ -24,7 +91,7 @@ begin
   if kwa_is_reviewer(adult) and not reviewing then return 'reviewer'; end if;
   why := kwa_billing_source(adult, sharing);
   if why is not null then return why; end if;
-  if not reviewing and exists(select 1 from kwa_reservations r where r.user_id = adult and r.until > clock_timestamp()
+  if not reviewing and exists(select 1 from kwa_reservations r where r.user_id = adult and kwa_held(r.until, r.started)
       and (r.attempt is distinct from kwa_start.attempt or r.waiting)) then return 'pending'; end if;
   insert into kwa_reservations as r (user_id, product, until, attempt) values (adult, product, clock_timestamp() + interval '26 hours', attempt)
     on conflict (user_id) do update set product = excluded.product, until = excluded.until, attempt = excluded.attempt, waiting = false,
@@ -183,11 +250,15 @@ begin
     'access', case when ends > t then 'open' else 'ended' end, 'until', ends);
 end $$;
 
--- As in kwa_r106_fixes.sql, and new trouble with a purchase whose case was closed opens it again.
-create or replace function kwa_note_unresolved(original text, environment text) returns void
+-- As in kwa_r106_fixes.sql, and new trouble with a purchase whose case was closed opens it again. `said` is when Apple signed the
+-- message. Apple keeps one number when somebody subscribes again, so a newer message about a purchase already on the list can be a new
+-- payment: kwa_held must count from then. The same message read again changes nothing.
+drop function kwa_note_unresolved(text, text);
+create function kwa_note_unresolved(original text, environment text, said timestamptz default null) returns void
 language plpgsql security definer set search_path = public, pg_temp as $$
 begin
-  insert into kwa_unresolved(original_transaction_id, environment) values (original, environment) on conflict (original_transaction_id) do nothing;
+  insert into kwa_unresolved as w (original_transaction_id, environment, noted_at) values (original, environment, coalesce(said, clock_timestamp()))
+    on conflict (original_transaction_id) do update set noted_at = excluded.noted_at where said > w.noted_at;
   if not found then return; end if;
   insert into kwa_alerts(key, kind) values ('stuck:' || left(kwa_fingerprint(original), 16), 'not_recorded')
     on conflict (key) do update set closed_at = null, told_at = null where kwa_alerts.closed_at is not null;
@@ -212,12 +283,13 @@ begin
   update kwa_alerts set closed_at = clock_timestamp() where key = alert and closed_at is null;
   return found;
 end $$;
--- As in kwa_r106_fixes.sql, but a case goes 24 months after it was closed, and an open one never goes.
+-- As in kwa_r106_fixes.sql, but a case goes 24 months after it was closed, and an open one never goes. A place whose time has passed
+-- goes once nothing is left that could still be its payment.
 create or replace function kwa_tidy(at timestamptz) returns void
 language plpgsql security definer set search_path = public, pg_temp as $$
 begin
   if at is null or at > now() then raise exception 'cutoff_not_allowed'; end if;
-  delete from kwa_reservations where until < at;
+  delete from kwa_reservations r where r.until < at and not kwa_held(r.until, r.started);
   delete from kwa_notifications where seen_at < at - interval '200 days';
   delete from kwa_forgotten where last_seen < at - interval '24 months';
   delete from kwa_alerts where closed_at < at - interval '24 months';
@@ -226,10 +298,11 @@ begin
     and s.signed_at < at - interval '24 months';
 end $$;
 
-revoke all on function kwa_start(uuid, text, boolean, uuid, boolean), kwa_wait(uuid, text, uuid), kwa_waiting(uuid), kwa_apply(jsonb),
-  kwa_note_unresolved(text, text), kwa_alerts_due(), kwa_alerts_told(text[]), kwa_close_alert(text), kwa_tidy(timestamptz)
+revoke all on function kwa_held(timestamptz, timestamptz), kwa_note_unread(), kwa_read_to(text), kwa_billing_source(uuid, boolean), kwa_hold_checkout(),
+  kwa_start(uuid, text, boolean, uuid, boolean), kwa_wait(uuid, text, uuid), kwa_waiting(uuid), kwa_apply(jsonb),
+  kwa_note_unresolved(text, text, timestamptz), kwa_alerts_due(), kwa_alerts_told(text[]), kwa_close_alert(text), kwa_tidy(timestamptz)
   from public, anon, authenticated;
-grant execute on function kwa_start(uuid, text, boolean, uuid, boolean), kwa_wait(uuid, text, uuid), kwa_waiting(uuid), kwa_apply(jsonb),
-  kwa_note_unresolved(text, text), kwa_alerts_due(), kwa_alerts_told(text[]), kwa_close_alert(text), kwa_tidy(timestamptz) to service_role;
+grant execute on function kwa_note_unread(), kwa_read_to(text), kwa_billing_source(uuid, boolean), kwa_start(uuid, text, boolean, uuid, boolean), kwa_wait(uuid, text, uuid), kwa_waiting(uuid), kwa_apply(jsonb),
+  kwa_note_unresolved(text, text, timestamptz), kwa_alerts_due(), kwa_alerts_told(text[]), kwa_close_alert(text), kwa_tidy(timestamptz) to service_role;
 
 commit;

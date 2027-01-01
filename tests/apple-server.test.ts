@@ -172,6 +172,19 @@ describe("the daily check", () => {
     // One nobody will ever be able to read is reported, and doesn't hold up everything after it.
     const other = database({ kwa_unseen: [], kwa_to_check: [], kwa_alerts_due: [] });
     expect(await run(other, site(["not.signed.properly"]) as never)).toMatchObject({ failed: 1, unfinished: false }); expect(names(other)).toContain("kwa_note_read");
+    // Support has a case before its place is passed over, and the clean-up comes last, so no hold on other ways to buy ends in between (roll-147 Q01).
+    expect(names(other).filter(n => ["kwa_note_unread", "kwa_note_read", "kwa_tidy"].includes(n))).toEqual(["kwa_note_unread", "kwa_note_read", "kwa_tidy"]);
+    expect(names(db)).not.toContain("kwa_note_unread");
+    // Also when Apple's message can be read but the purchase in it can't, or there is nothing in it.
+    for (const odd of [notice({}, { signedTransactionInfo: "not.signed.properly" }), undefined]) {
+      const db = database({ kwa_to_check: [], kwa_alerts_due: [] }); const first = db.rpc.getMockImplementation()!;
+      db.rpc.mockImplementation(async (name: string, args?: Record<string, unknown>) => name === "kwa_unseen" ? { data: args?.notes, error: null } as never : first(name, args));
+      expect(await run(db, site([odd as string]) as never)).toMatchObject({ read: 0, failed: 1 }); expect(names(db)).toContain("kwa_note_unread");
+    }
+    // The case can't be opened: nothing is passed over and nothing is tidied.
+    const down = database({ kwa_unseen: [], kwa_to_check: [], kwa_alerts_due: [] }); const rpc = down.rpc.getMockImplementation()!;
+    down.rpc.mockImplementation(async (name: string, args?: Record<string, unknown>) => name === "kwa_note_unread" ? { data: null, error: { message: "down" } } as never : rpc(name, args));
+    await expect(run(down, site(["not.signed.properly"]) as never)).rejects.toThrow("apple_kwa_note_unread"); expect(names(down)).not.toContain("kwa_note_read"); expect(names(down)).not.toContain("kwa_tidy");
   });
   // The made-up certificates start today, so what they sign is dated after that.
   const LATER = NOW + 10 * DAY;
@@ -231,7 +244,7 @@ describe("the daily check", () => {
         : ++asked === 1 ? new Response(null, { status: 503 }) : Response.json(standing()));
       expect(await catchUp(budget.db(db.client), store, null, new Date(NOW + 8 * DAY), budget, budget.fetch(apple as never))).toMatchObject({ failed: 1, unfinished: true });
       // Roll-106 Q06 J01-6: written down for the daily check and support before its place is passed over.
-      expect(db.rpc.mock.calls.filter(c => c[0] === "kwa_note_unresolved")).toEqual([["kwa_note_unresolved", { original: ORIGINAL, environment: "Production" }]]);
+      expect(db.rpc.mock.calls.filter(c => c[0] === "kwa_note_unresolved")).toEqual([["kwa_note_unresolved", { original: ORIGINAL, environment: "Production", said: new Date(NOW).toISOString() }]]);
       return names(db).includes("kwa_note_read");
     };
     expect(await go([])).toBe(false); expect(await go([{ original: ORIGINAL, environment: "Production" }])).toBe(true);

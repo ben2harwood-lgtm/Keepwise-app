@@ -127,14 +127,14 @@ export async function readNotice(store: AppleStore, signed: unknown): Promise<No
     signedPayment: p.data && typeof about.signedTransactionInfo === "string" ? about.signedTransactionInfo : null, signed_at: optional(p.signedDate) };
 }
 
-/** The messages Apple could not deliver to us since then, a page of twenty at a time. */
+/** The messages Apple could not deliver to us since then, a page of twenty at a time. One with nothing signed in it is given as "", which can't be read. */
 export async function missedNotices(store: AppleStore, from: number, to: number, page: string | null, fetcher: typeof fetch = fetch): Promise<{ signed: string[]; next: string | null }> {
   const answer = await ask(store, store.world, "POST", `/inApps/v1/notifications/history${page ? `?paginationToken=${encodeURIComponent(page)}` : ""}`,
     { startDate: from, endDate: to, onlyFailures: true }, fetcher);
   if (!answer || (answer.notificationHistory !== undefined && !Array.isArray(answer.notificationHistory))) throw new AppleUnavailable(200);
   const next = answer.hasMore === true ? answer.paginationToken : null;
   if (next !== null && (typeof next !== "string" || !next)) throw new AppleUnavailable(200);
-  return { next, signed: ((answer.notificationHistory ?? []) as { signedPayload?: unknown }[]).flatMap(item => typeof item?.signedPayload === "string" ? [item.signedPayload] : []) };
+  return { next, signed: ((answer.notificationHistory ?? []) as { signedPayload?: unknown }[]).map(item => typeof item?.signedPayload === "string" ? item.signedPayload : "") };
 }
 
 /** Tells Apple whose purchase this is, once support has checked the order number (docs/launch/APPLE-SUBSCRIPTIONS.md). Its messages then
