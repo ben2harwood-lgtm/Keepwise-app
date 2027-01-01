@@ -74,6 +74,16 @@ export type Renewal =
   | { status: "unavailable" };
 
 /**
+ * True only when the sign-in service itself says no. A page from a proxy or firewall, or a complaint about our key, can
+ * carry the same status, and must not sign anyone out.
+ */
+async function refused(response: Response): Promise<boolean> {
+  if (![400, 401, 403, 404, 422].includes(response.status)) return false;
+  const body = await response.json().catch(() => null) as { error_code?: unknown; error?: unknown } | null;
+  return typeof body?.error_code === "string" || body?.error === "invalid_grant";
+}
+
+/**
  * One exchange with the provider. Supabase accepts the token before the current one, at any time, and answers with the
  * current one, so tabs renewing together and a lost answer are both safe. It accepts older ones for ten seconds. Any
  * other reuse ends the session (supabase.com/docs/guides/auth/sessions, read 21 Dec 2026).
@@ -87,11 +97,13 @@ export async function renewSession(renew: string, env = process.env, now = Date.
     const target = new URL("/auth/v1/token?grant_type=refresh_token", url);
     const local = env.NODE_ENV !== "production" && ["localhost", "127.0.0.1", "[::1]"].includes(target.hostname);
     if (target.protocol !== "https:" && !local) return { status: "unavailable" };
+    // Never follow a redirect with a token. Cloudflare refuses the "error" setting, so a redirect comes back as a 3xx,
+    // which is not ok (tests/worker/outbound.test.ts).
     const response = await fetch(target, {
-      method: "POST", cache: "no-store", redirect: "error", signal: AbortSignal.timeout(RENEW_TIMEOUT_MS),
+      method: "POST", cache: "no-store", redirect: "manual", signal: AbortSignal.timeout(RENEW_TIMEOUT_MS),
       headers: { apikey: key, "Content-Type": "application/json" }, body: JSON.stringify({ refresh_token: renew }),
     });
-    if (!response.ok) return { status: [400, 401, 403, 404, 422].includes(response.status) ? "ended" : "unavailable" };
+    if (!response.ok) return { status: await refused(response) ? "ended" : "unavailable" };
     const body = await response.json() as { access_token?: unknown; refresh_token?: unknown };
     if (typeof body.access_token !== "string" || typeof body.refresh_token !== "string" || !validRenewToken(body.refresh_token)) {
       return { status: "unavailable" };
@@ -102,7 +114,7 @@ export async function renewSession(renew: string, env = process.env, now = Date.
     if (sessionSeconds <= 0 || keepSeconds <= 0) {
       // The provider has just renewed a sign-in that is over here, so end it there too.
       await fetch(new URL("/auth/v1/logout?scope=local", url), {
-        method: "POST", cache: "no-store", redirect: "error", signal: AbortSignal.timeout(RENEW_TIMEOUT_MS),
+        method: "POST", cache: "no-store", redirect: "manual", signal: AbortSignal.timeout(RENEW_TIMEOUT_MS),
         headers: { apikey: key, Authorization: `Bearer ${body.access_token}` },
       }).catch(() => null);
       return { status: "ended" };

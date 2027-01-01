@@ -81,13 +81,13 @@ export function resendSender(settings: { from: string; replyTo?: string; apiKey:
             "Idempotency-Key": message.idempotencyKey },
           body: JSON.stringify({ from: settings.from, to: [message.to], subject: message.subject, text: message.text,
             html: message.html, headers: message.headers, ...(settings.replyTo ? { reply_to: settings.replyTo } : {}) }),
-          cache: "no-store",
+          cache: "no-store", redirect: "manual",
           signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
         });
       } catch { throw new SendFailed("network", true); }
       if (!response.ok) {
-        // 429 and 5xx are temporary. 4xx means the request itself is wrong: retrying will not help.
-        throw new SendFailed(`status_${response.status}`, response.status === 429 || response.status >= 500);
+        // 429, 5xx and a redirect (never followed: the email would go with it) are temporary. 4xx means the request itself is wrong: retrying will not help.
+        throw new SendFailed(`status_${response.status}`, response.status < 400 || response.status === 429 || response.status >= 500);
       }
       let body: unknown;
       try { body = await response.json(); } catch { body = null; }
