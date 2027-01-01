@@ -143676,7 +143676,7 @@
         "After a fictional scam, a caller says its recovery service can get every penny back if you pay a release fee. It already knows which transaction you are worried about. What is your next step?",
         "Don’t pay a fee to get your money back. End the call. Have you really paid? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, if the scam caller rang your landline, use a different phone line. If you can’t, wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Never wait to call 999. Then call your bank, on the number on your card. “Need help now?” at the top of this page has the rest.",
         "Give the caller a password to confirm who I am",
-        "Don’t give a caller a password or a code. Have you really shared one? In an emergency, call 999 now. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, if the scam caller rang your landline, use a different phone line. If you can’t, hang up and wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Never wait to call 999. If it was a banking password, a payment code or card details, call your bank now, on the number on your card. For any other account, use a device you trust. Change the password there and anywhere else you used it, then sign out other devices. If you’re locked out, use the provider’s own help page.",
+        "Don’t give a caller a password or a code. Have you really shared one? In an emergency, call 999 now. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, if the scam caller rang your landline, use a different phone line. If you can’t, hang up and wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Never wait to call 999. If it was any banking password, code, card or security details, call your bank now, on the number on your card. For any other account, use a device you trust. Change the password there and anywhere else you used it, then sign out other devices. If you’re locked out, use the provider’s own help page.",
         "End the call and contact my bank or payment provider myself",
         "Yes. Has this really happened to you? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, if the scam caller rang your landline, use a different phone line. If you can’t, wait at least 15 minutes, then ring someone else whose voice you know, not the person the caller said they were, to check the line is clear. Never wait to call 999. Then call your bank, on the number on your card. “Need help now?” at the top of this page has the rest. Ignore any number or link the caller gives you.",
         "Assume all support is fraudulent and give up",
@@ -143748,6 +143748,16 @@
           "audience": [
             "adults"
           ],
+          "review": "docs/reviews/academy-round-10-ffff.md",
+          "reviewer": "Claude Opus 5.6 reviewer FFFF",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
           "review": "docs/reviews/academy-round-4-www.md",
           "reviewer": "Claude Opus 5.6 reviewer WWW",
           "author": "Claude, Academy thread",
@@ -143772,16 +143782,6 @@
           "reviewer": "Claude Opus 5.6 reviewer YYY",
           "author": "Claude, Academy thread",
           "on": "2026-12-29"
-        },
-        {
-          "area": "Academy",
-          "audience": [
-            "adults"
-          ],
-          "review": "docs/reviews/academy-round-7-cccc.md",
-          "reviewer": "Claude Opus 5.6 reviewer CCCC",
-          "author": "Claude, Academy thread",
-          "on": "2027-01-01"
         },
         {
           "area": "Academy",
@@ -145177,7 +145177,7 @@
         "What words in the card asked for action?",
         "Which route will you use to check a parcel?",
         "What a card asked for, what you still don’t know and your own way to check. A plan for yourself. Sharing it is up to you.",
-        "Has this really happened to you? Stop here. If anyone is in danger, the scammer is there with you, someone is coming to collect cash, cards or valuables, or the scam is happening right now in Scotland, call 999 now. If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, if money or bank details may be at risk, call your bank now, using the number on your card. Then, if the scam is still happening in England, Wales or Northern Ireland and it isn’t an emergency, “Need help now?” at the top of this page says who to call. If you shared a password, use that service’s official help to change it. You don’t need to send a message or a result to anyone for this practice. One card is enough.",
+        "Has this really happened to you? Stop here. If anyone is in danger, the scammer is there with you, someone is coming to collect cash, cards or valuables, or the scam is happening right now in Scotland, call 999 now. If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, if money or bank details may be at risk, call your bank now, using the number on your card. Then, if the scam is still happening in England, Wales or Northern Ireland and it isn’t an emergency, “Need help now?” at the top of this page says who to call. If you shared a password, use that service’s official help to change it. Change it everywhere else you used it, with a different password each time. Then sign out other devices. You don’t need to send a message or a result to anyone for this practice. One card is enough.",
         "Use only the made-up cards on this page. Leave out personal messages, files, sender details and account details. Do it aloud, on paper or in your head. KeepWise doesn’t save what you do in a mission.",
         "UK guidance page for a real suspected phishing incident. Use outside the exercise and choose the advice matching what occurred.",
         "Use the fictional cards below. They use placeholders and show example checker wording. Keep the exercise in text. You do not need to paste anything or open the live checker.",
@@ -145231,8 +145231,8 @@
           "audience": [
             "adults"
           ],
-          "review": "docs/reviews/academy-round-7-cccc.md",
-          "reviewer": "Claude Opus 5.6 reviewer CCCC",
+          "review": "docs/reviews/academy-round-10-ffff.md",
+          "reviewer": "Claude Opus 5.6 reviewer FFFF",
           "author": "Claude, Academy thread",
           "on": "2027-01-01"
         },
@@ -149804,8 +149804,8 @@
         "Later, you open an email on a laptop. It says it’s from your bank (made up), and it has a code and the words “Scan to confirm your account”. Your phone camera shows bank-confirm.example/login, and hasn’t opened it. What do you do?",
         "Open it on your phone, because it’s a different device from your laptop",
         "A different device doesn’t change who owns the address. Don’t sign in through a code or link in a message. Have you already signed in? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest.",
-        "Leave the code. If someone could be watching my phone, I get help first. If not, I open my bank’s own app, or call the number on my card",
-        "Yes. Your own app or the number on your card is a route the message didn’t pick for you. Already typed in bank details? Tell an adult you trust now. If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest.",
+        "Leave the code. If someone could be watching my phone or my accounts, I get help first, from a device they can’t check. If not, I open my bank’s own app, or call the number on my card",
+        "Yes. Your own app or the number on your card is a route the message didn’t pick for you. Already typed in bank details? Tell an adult you trust now. If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest.",
         "Search for the bank’s name and use the first result",
         "Search results can include adverts that look like the real thing. If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, open the app you already have.",
         "Forward the email to a friend and ask what they think",
@@ -149856,6 +149856,16 @@
           "reviewer": "Claude Opus 5.6 reviewer RR",
           "author": "Claude writers, Academy thread",
           "on": "2026-12-27"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "15-16"
+          ],
+          "review": "docs/reviews/academy-round-10-ffff.md",
+          "reviewer": "Claude Opus 5.6 reviewer FFFF",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
         },
         {
           "area": "Academy",
@@ -150037,10 +150047,10 @@
         "Northbank fraud team: £850 payment to “A. Turner” is pending. Not you? Move your money to a holding account within 30 minutes: northbank-help.example",
         "Tap the link and move the money, it’s your bank’s name",
         "A name and a logo can be copied. Never move your money because a message tells you to, even to a “holding” account. If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, open your bank app yourself. If you’ve already moved money or shared details, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest.",
-        "Ignore the text. If someone could be watching my phone, I get help first. If not, I open my bank app myself",
-        "Yes. A deadline plus a name you trust is a warning sign. Have you seen a payment you didn’t make, tapped the link, shared details or moved money? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest.",
-        "Leave the text alone. If someone could be watching my phone, I get help first. If not, I check my bank app for the £850 payment",
-        "Yes. Is the payment there, or have you tapped the link, shared details or moved money? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest.",
+        "Ignore the text. If someone could be watching my phone or my accounts, I get help first, from a device they can’t check. If not, I open my bank app myself",
+        "Yes. A deadline plus a name you trust is a warning sign. Have you seen a payment you didn’t make, tapped the link, shared details or moved money? If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest.",
+        "Leave the text alone. If someone could be watching my phone or my accounts, I get help first, from a device they can’t check. If not, I check my bank app for the £850 payment",
+        "Yes. Is the payment there, or have you tapped the link, shared details or moved money? If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest.",
         "It feels like a quick fix. But a reply can show them your number works. Leave the text. If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check. Otherwise, look in your bank app yourself. If you see a payment you didn’t make, call your bank now, on the number on your card. “Need help now?” at the top of this page has the rest.",
         "You viewed the room, met the agent and signed. The day before you move in, this email arrives. What do you do?",
         "Our bank details have changed. Please send the first month’s rent to the new account below by 5pm.",
@@ -150140,6 +150150,16 @@
           "audience": [
             "17-18"
           ],
+          "review": "docs/reviews/academy-round-10-ffff.md",
+          "reviewer": "Claude Opus 5.6 reviewer FFFF",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "17-18"
+          ],
           "review": "docs/reviews/academy-round-5-zzz.md",
           "reviewer": "Claude Opus 5.6 reviewer ZZZ",
           "author": "Claude, Academy thread",
@@ -150172,6 +150192,16 @@
           ],
           "review": "docs/reviews/academy-round-8-dddd.md",
           "reviewer": "Claude Opus 5.6 reviewer DDDD",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "17-18"
+          ],
+          "review": "docs/reviews/academy-round-9-eeee.md",
+          "reviewer": "Claude Opus 5.6 reviewer EEEE",
           "author": "Claude, Academy thread",
           "on": "2027-01-01"
         }
