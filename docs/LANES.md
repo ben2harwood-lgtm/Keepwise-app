@@ -74,6 +74,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 
 | PR / branch | Lane | Builder | Tier | What |
 | --- | --- | --- | --- | --- |
+| `claude/course-cross-cutting-s0x` (PR 334) | Team 8 Content | Codex | 2 | Round 1 repair. Start Together at the recap and give adults the contact scenes in all ten scripts. Separate review and Ben’s wording sign-off pending. |
 | `claude/track-15-16-k2x7` (PR 325) | Team 11 Programmes and academy | Codex | 1 | Rounds 1 and 2. Keep the payments job refusal unconditional and distinguish app checkout from direct bank transfers for ages 15–16. Wording pending Ben |
 | `claude/academy-17-18-track-k3x7` (PR 327) | Team 11 Programmes and academy | Codex (repair) | 1 | Accept both independent bank-app checks and an agreed backup recovery number in the 17–18 practice rounds and printed answer keys |
 | `claude/lessons-accounts-backup-l2x` (PR 335) | Team 11 Programmes and academy | Codex repair | 1 | Adult password and recovery lessons. Clarify where to change the password and when the spare tablet needs the lost phone. Wording pending Ben. |
@@ -136,6 +137,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 | `claude/catalogue-honesty-labels` | Team 8 Content | Astra | 1 | Match app, topic and A–Z catalogue labels and links to the routes served in each release |
 | `claude/rendered-claims-proof` | Team 8 Content / Gate and release | Astra | 2 | Check rendered public pages for unapproved claims and unregistered statistics. Second review required. |
 | `claude/member-whats-changed` | Team 8 Content | Astra | 2 | Member guide checks and corrections at `/library/whats-changed`. Off the launch list, second review required |
+| `claude/project-thread-9p7xht` | Team 8 Content / Gate and release | Codex | 2 | PR 349 repair 1. Course drafts held for Ben, editor and independent review. Remove obsolete session 7 allowances. |
 | `claude/learning-review-register` | Team 8 Content | Astra | 1 | [Learning Review register](content/course/learning-review-register.md) with all 32 recommendations, owners, dispositions and dates |
 | `claude/course-new-phone-upgrade` | Team 8 Content | Astra | 2 | Session 10 Together: help a grown-up pause before replying, check a saved contact and practise again a week later |
 | `claude/hold-child-routes-1` | Gate and release | Astra | 2 | Hold Academy and the Family AI and Trust Pact in R0 and R1, suppress closed playbook links and check rendered destinations |

@@ -1,6 +1,6 @@
 /**
  * Course progress (Team 8, Tier 2: browser storage). Records only which sessions are finished and the day each
- * was finished, plus the last optional practice card number. No names, answers or scores. Kept in localStorage,
+ * was finished. No card numbers, names, answers or scores. Kept in localStorage,
  * only after the family chooses to keep track. Pure helpers: no network and no clock other than a passed-in day.
  */
 
@@ -33,15 +33,7 @@ export function parseCourseProgress(raw: string | null): CourseProgress {
     for (const [id, day] of Object.entries(saved.done as Record<string, unknown>)) {
       if (IDS.has(id) && typeof day === "string" && DAY.test(day)) done[id] = day;
     }
-    if (saved.version === 2 && saved.cases && typeof saved.cases === "object" && !Array.isArray(saved.cases)) {
-      const cases: Record<string, number> = {};
-      for (const { id, number } of COURSE_SESSIONS) {
-        if (number < 2 || number > 9 || !done[id]) continue;
-        const value = (saved.cases as Record<string, unknown>)[id];
-        if (value === 1 || value === 2 || value === 3) cases[id] = value;
-      }
-      if (Object.keys(cases).length) return { version: 2, done, cases };
-    }
+    // Older saves held the last practice card number. It is dropped on read and never written again (C12).
     return { version: 1, done };
   } catch {
     return EMPTY_COURSE_PROGRESS;
@@ -85,6 +77,16 @@ export function readCourseProgress(): CourseProgress | null {
     return raw === null ? null : parseCourseProgress(raw);
   } catch {
     return null;
+  }
+}
+
+/** True when this browser lets the page read course progress (Astra roll-40 Q03: never say "nothing saved" when we couldn't check). */
+export function courseProgressReadable(): boolean {
+  try {
+    window.localStorage.getItem("keepwise:course:v1");
+    return true;
+  } catch {
+    return false;
   }
 }
 
