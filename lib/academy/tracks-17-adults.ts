@@ -69,7 +69,7 @@ export const AGES_17_18: Activity[] = [{
     "Checking your own bank app is optional. Could a partner, an ex or someone close to you be watching your accounts or your phone? If you’re afraid of them, get domestic abuse advice first, from a device they can’t check.",
     "Otherwise, if you’d like to, look in private, on a device only you control. Check that a lower limit still covers what you need to pay. You don’t have to tell anyone what you changed.",
     "If you save your bank’s phone number, save only that phone number, never your card number, PIN or security code. You can also dial 159 yourself, if your bank takes part. 159 will never call you.",
-    "Choose one if-then: “If a message uses my bank’s name and says to hurry, then I leave the message alone. If someone could be watching my phone, I get help first. If not, I open my bank app myself.”",
+    "Choose one if-then: “If a message uses my bank’s name and says to hurry, then I leave the message alone. If someone could be watching my phone or my accounts, I get help first, from a device they can’t check. If not, I open my bank app myself.”",
   ], link: { href: "/first-hour", label: "Open the first-hour steps" } },
   talk: ["How could a message use a bank’s name to hurry someone?", "If money went to the wrong account, what would you check before you call your bank?", "If you’re helping: when an answer is wrong, say “that one is tricky, what would you look at next?” and move on. If real money has gone, stop. If someone who hurts or controls them could be watching their device, they should get help first, from a device that person can’t check. Otherwise, offer to help them call their bank now. “Need help now?” at the top of this page has the rest. Stop if it turns into a row."],
 }, {

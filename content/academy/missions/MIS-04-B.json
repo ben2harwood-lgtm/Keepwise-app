@@ -287,7 +287,7 @@
     },
     {
       "id": "routes-money",
-      "instruction": "For money and payments, write a reminder such as “if someone could be watching my phone, I get help first. If not, I start from my usual bank app or the customer contact route on my existing card”. Use the same rule for a later request to help recover money.",
+      "instruction": "For money and payments, write a reminder such as “if someone could be watching my phone or my accounts, I get help first, from a device they can’t check. If not, I start from my usual bank app or the customer contact route on my existing card”. Use the same rule for a later request to help recover money.",
       "alternative": "Say “I’ll use my own bank route” and keep the card details private."
     },
     {
