@@ -49,9 +49,9 @@ const confirm = (adult?: string) => <form action="/auth/delete-account" method="
 /** CLM-400-120: deleting now, beside deleting at the end of the paid period. Apple asks for both (Astra roll-46 Q04 J01-1). */
 const DELETE_NOW = {
   heading: "Or start deleting your account now",
-  // The renewal refund is real: endNow and renewalStart, lib/billing/membership-account.ts.
-  refunds: "Deleting your account does not refund membership payments, except for a recent renewal as explained below. Request any other membership refund first.",
-  effect: "Once cancellation is complete, everyone covered by your membership loses access for the rest of the paid period. If your membership renewed in the last 14 days, we also refund that renewal payment. Check whether you can get any other refund and ask for it before deleting your account. Your legal rights are unchanged.",
+  // The refunds are real: deletionRefunds, endNow and renewalStart, lib/billing/membership-account.ts.
+  refunds: "If you end your membership and delete your account now, we automatically refund recent membership payments, as explained below. Otherwise, deleting your account does not refund membership payments. Request any other membership refund first.",
+  effect: "Once cancellation is complete, everyone covered by your membership loses access for the rest of the paid period. We automatically refund the whole of any payment for your current membership that is still in its cancellation period. That is normally 14 days from your first payment, a renewal or an upgrade, and sometimes longer. You do not need to ask. Check whether you can get any other refund, such as for an earlier membership, and ask for it before deleting your account. Your legal rights are unchanged.",
   after: "We’ll email you a record of your cancellation request. Come back to this page to check whether cancellation has finished and confirm deletion. If you do not come back, we normally delete your account within a day of our payment provider confirming that your membership has ended. It takes longer if another payment or refund is still being settled. If deletion has not finished, follow the instructions here or contact support.",
   agree: "I understand. End my membership and permanently delete my account.",
   button: "End my membership and start account deletion",

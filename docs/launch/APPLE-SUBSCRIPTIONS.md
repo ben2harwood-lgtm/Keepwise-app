@@ -138,7 +138,7 @@ cancelled.
   gone past that message. So once it can be read, go back to before the trouble, `update kwa_runs set read_to = 'the time before it';`, let the
   hourly check run, and close each case once every purchase since then is on record. A message that comes later has its own case, so closing the ones in
   the email you worked from never closes that.
-- **Messages gone** (`gap:`, the shop and where the check should have started). The check had not worked for so long that Apple no longer had everything: it keeps real messages for
+- **Messages gone** (`gap:`, the shop, where the check should have started and where Apple's list now starts). If there are several, each covers a longer time and is closed by itself. The check had not worked for so long that Apple no longer had everything: it keeps real messages for
   180 days and test ones for 30. Purchases begun before that can't be ruled out, so those people can't buy again. Find them with
   `select user_id, product, started from kwa_reservations where until < now();`, ask each, and check the order number with Apple. Give back the place of anybody who paid nothing with
   `kwa_release`, as at the end of this page. Close the case once every one of them has been settled.

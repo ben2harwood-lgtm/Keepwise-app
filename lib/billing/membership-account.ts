@@ -299,6 +299,15 @@ export async function refundAndEnd(db: SupabaseClient, config: StripeConfig, sub
   return complete;
 }
 
+/**
+ * The payments that go back when somebody ends their membership to delete their account now: every one still inside its time to
+ * cancel, because asking for that is a clear cancellation (terms section 6). Oldest first. A Family Plus upgrade as well: its refund gives
+ * Family time back only while the Family payment could still be refunded, and then that one is here too.
+ */
+export function deletionRefunds(sub: MemberSubscription, now: Date): MemberPayment[] {
+  return sub.payments.filter((p) => paymentRefund(p, now).right).reverse();
+}
+
 /** True when our records hold this adult's own refund request for this payment, and Stripe has accepted it. */
 export async function refundRequested(db: SupabaseClient, adult: string, invoice: string): Promise<boolean> {
   const { data, error } = await db.from("notice_acknowledgements").select("action,completed_at").eq("user_id", adult).eq("invoice_id", invoice);

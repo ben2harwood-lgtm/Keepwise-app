@@ -26,7 +26,8 @@ import { POST } from "../app/api/account/membership/route";
 import { POST as runJob } from "../app/api/ops/notices/route";
 import AccountPage from "../app/account/page";
 import { upgradeQuote } from "../lib/billing/upgrade";
-import { paymentRefund, type MemberSubscription } from "../lib/billing/membership-account";
+import { deletionRefunds, memberSubscription, paymentRefund, type MemberSubscription } from "../lib/billing/membership-account";
+import { processCancellation } from "../lib/notices/acknowledgement";
 import { syncDisclosed } from "../lib/sync/switch";
 
 const now = Date.parse("2027-02-01T12:00:00.000Z");
@@ -1041,6 +1042,36 @@ describe("scheduled cancellation recovery", () => {
       invoice_id: null, notified_at: new Date(now).toISOString(), ack_state: "delivered" }] : ["kwn_due_acks", "kws_gift_refund_work", "kws_payment_work"].includes(name) ? [] : true }));
     expect(await (await scheduled()).json()).toMatchObject({ recovered: 1 });
     expect(f.calls.filter(c => c.path === "/v1/refunds").map(c => c.key)).toEqual(["kws-refund-pi_renew"]);
+  });
+  it("gives back a first payment after the same press has already ended the membership (deleting now, roll-152 D507)", async () => {
+    const f = fixture(); const request = { notified_at: new Date(now).toISOString() }; const db = vi.mocked(getDb)()!;
+    const sub = (await memberSubscription(db, { id: "adult" }))!; expect(deletionRefunds(sub, new Date(now)).map(p => p.invoice)).toEqual(["in_first"]);
+    expect(await processCancellation(db, sub, { ...request, key: "end", action: "end-now", invoice_id: null }, "recovery")).toBe(true);
+    expect(f.provider).toMatchObject({ status: "canceled", cancellation_details: { comment: `kws-end-now:${now / 1000}` } }); expect(f.calls.some(c => c.path === "/v1/refunds")).toBe(false);
+    // The hourly job can get to it after the 14 days: the press was in time.
+    vi.setSystemTime(now + 20 * 86_400_000); expect(deletionRefunds(sub, new Date())).toEqual([]);
+    expect(await processCancellation(db, sub, { ...request, key: "back", action: "refund", invoice_id: "in_first" }, "recovery")).toBe(true);
+    expect(f.calls.filter(c => c.path === "/v1/refunds").map(c => [c.body.get("payment_intent"), c.body.get("amount")])).toEqual([["pi_first", "9900"]]);
+    expect(f.calls.filter(c => c.method === "DELETE")).toHaveLength(1); expect(f.rpc).toHaveBeenCalledWith("kwn_complete_cancellation", expect.objectContaining({ request_key: "back" }));
+  });
+  it("gives back an upgrade too, once, whether or not the Family payment goes back with it (deleting now)", async () => {
+    for (const [contract, due] of [["2027-01-25T12:00:00Z", ["in_first", "in_up"]], ["2026-02-01T12:00:00Z", ["in_up"]]] as const) {
+      const f = fixture({ paidAt: contract }); Object.assign(f.payRow, { contract_made: contract, dispatched_at: contract, info_duty_met: true });
+      f.extraPay.push({ ...f.payRow, invoice_id: "in_up", payment_id: "pi_up", amount_pence: 13607, renewal: true, paid_at: "2027-01-27T12:00:00Z", cancel_info_at: "2027-01-27T12:00:00Z", dispatched_at: "2027-01-27T12:00:00Z" });
+      Object.assign(f.subRow, { plan: "plus-year", checkout_plan: "family-year", upgrade_invoice: "in_up" });
+      const real = f.fetcher.getMockImplementation()!; const back = new Map<string, number>();
+      f.fetcher.mockImplementation(async (input, init) => {
+        const query = new URL(String(input)).searchParams.get("payment_intent"); const body = new URLSearchParams(String(init?.body ?? ""));
+        if (query && back.has(query)) return Response.json({ object: "list", has_more: false, data: [{ id: "re_1", object: "refund", payment_intent: query, livemode: false, currency: "gbp", amount: back.get(query), status: "succeeded", created: now / 1000 }] });
+        if (init?.method === "POST" && body.has("payment_intent")) back.set(body.get("payment_intent")!, Number(body.get("amount")));
+        return real(input, init);
+      });
+      const db = vi.mocked(getDb)()!; const sub = (await memberSubscription(db, { id: "adult" }))!; const refunds = deletionRefunds(sub, new Date(now)).map(p => p.invoice);
+      expect(refunds).toEqual(due); const request = { notified_at: new Date(now).toISOString() };
+      await processCancellation(db, sub, { ...request, key: "end", action: "end-now", invoice_id: null }, "recovery");
+      for (const invoice of refunds) expect(await processCancellation(db, sub, { ...request, key: invoice, action: "refund", invoice_id: invoice }, "recovery")).toBe(true);
+      expect(f.calls.filter(c => c.path === "/v1/refunds").map(c => c.body.get("payment_intent")).sort()).toEqual(due.length === 2 ? ["pi_first", "pi_up"] : ["pi_up"]);
+    }
   });
   it("refunds the requested invoice and a renewal captured between notification and recovery", async () => {
     const f = await queuedDuringOutage("refund", { at: now / 1000 + 1 });

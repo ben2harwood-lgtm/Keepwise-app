@@ -388,11 +388,16 @@ describe("one membership for a household", () => {
     });
     it("stays closed for a purchase from a time Apple no longer has, and only for that (roll-150 Q01 J01-3)", async () => {
       const home = await lost(); const began = (days: number) => rows("update kwa_reservations set started = now() - $2::interval where user_id = $1", [home.a.id, `${days} days`]);
-      const since = at(-200); const note = () => rows("select kwa_note_gap('Production', $1, $2)", [since, at(-179)]); const key = `gap:Production:${since.slice(0, 19)}`;
+      const since = at(-200), kept = at(-179); const note = (to = kept) => rows("select kwa_note_gap('Production', $1, $2)", [since, to]); const named = (to: string) => `gap:Production:${since.slice(0, 23)}/${to.slice(0, 23)}`; const key = named(kept);
       await began(200); await note(); await note(); await caughtUp(); await closed(home);
       expect((await rows<{ key: string }>("select key from kwa_alerts_due()")).map(x => x.key)).toContain(key);
-      await began(178); expect(await buyOnWeb(home.b.subject)).toHaveLength(1); await began(200);
-      expect(await value("select kwa_close_alert($1)", [key])).toBe(true); await tidy(); expect(await place(home.a.id)).toBe(0);
+      await began(178); expect(await buyOnWeb(home.b.subject)).toHaveLength(1); await rows("delete from billing_intents where user_id = $1", [home.b.id]); await began(200);
+      // The run opened the case and then couldn't move the check on, so the next one finds a longer gap: a case of its own, which support is
+      // told about, and which closing the shorter one leaves open (roll-155 Q01 J01-2).
+      const longer = at(-178.9); await rows("select kwa_alerts_told($1)", [[key]]); await note(longer);
+      const due = (await rows<{ key: string }>("select key from kwa_alerts_due()")).map(x => x.key); expect(due).toContain(named(longer)); expect(due).not.toContain(key);
+      await began(178.95); expect(await value("select kwa_close_alert($1)", [key])).toBe(true); await closed(home); await note(); await closed(home);
+      expect(await value("select kwa_close_alert($1)", [named(longer)])).toBe(true); await tidy(); expect(await place(home.a.id)).toBe(0);
     });
     it("starts the very first reading before the oldest purchase still waiting", async () => {
       const { a } = await lost(); const from = () => value<Date>("select kwa_read_to('Production')").then(d => Date.now() - d.getTime());

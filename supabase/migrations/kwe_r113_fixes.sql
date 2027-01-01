@@ -1,6 +1,7 @@
 -- Faults found by the outside check of 29 December 2026 (Astra roll-113 H05, Q01, Q02 and H08). Apply after kws_r106_fixes.sql,
 -- together with the site and the timer that call it.
--- Rollback: put kwe_requested_due and kws_erase_lapsed back from kwe_deletion_queue.sql, kws_redeem_gift from kws_gift.sql,
+-- Rollback: drop kwe_delete_now(uuid, uuid, timestamptz, timestamptz, text[]) and put the older one back from kwe_deletion_queue.sql with its
+--   grants; put kwn_due_acks back from kwn_sending_fixes.sql with create or replace, which keeps its grants; put kwe_requested_due and kws_erase_lapsed back from kwe_deletion_queue.sql, kws_redeem_gift from kws_gift.sql,
 --   kw_redeem_founding from kw_founding_families.sql, kws_erase_signin from kws_short_retention.sql, kwe_delete_checked from
 --   kwn_r80_emails.sql, kws_clear_short_records from kwe_delete_requests.sql and kws_retention_work from kws_r106_fixes.sql. Then
 --   drop trigger kwe_untold_kept on kwe_erasure_jobs; drop function kwe_keep_untold(), kwe_untold(), kwe_confirmations_told(integer),
@@ -353,6 +354,85 @@ begin
   into work;
   return work;
 end $$;
+
+-- 5. Ending a membership to delete the account now is a clear cancellation, so a payment still inside its time to cancel goes back without
+-- being asked for (terms section 6; roll-152 D507). `refunds` names them, chosen by the server at the time of the press with the same rule as
+-- the account page's refund button (paymentRefund). Each is stored as that button's own request, beside the ending and the deletion, in one step.
+-- So a crash never loses one, its email says how much goes back, and the deletion waits for it. A second press finds them all.
+drop function kwe_delete_now(uuid, uuid, timestamptz, timestamptz);
+create function kwe_delete_now(adult uuid, sub uuid, period_end timestamptz, sent_at timestamptz, refunds text[])
+returns table (key text, notified_at timestamptz, action text, invoice_id text)
+language plpgsql security definer set search_path = public, pg_temp as $$
+#variable_conflict use_column
+declare s billing_subscriptions;
+begin
+  if sent_at is null or not isfinite(sent_at) or sent_at > clock_timestamp() + interval '1 minute' then raise exception 'cancellation_unavailable'; end if;
+  select * into s from billing_subscriptions b where b.id = sub and b.user_id = adult
+    and (b.renewal_claim is null or b.renewal_claimed_at < clock_timestamp() - interval '5 minutes') for update;
+  if not found or s.ended_at is not null or s.status not in ('active','trialing')
+    or s.current_period_end is distinct from period_end then
+    raise exception 'membership_changed';
+  end if;
+  -- A payment that isn't theirs, or has gone back meanwhile, stores nothing: the page is made again.
+  if refunds is null or exists(select 1 from unnest(refunds) r where not exists(select 1 from billing_payments p
+      where p.subscription_id = sub and p.invoice_id = r and not p.refunded and p.paid_at <= sent_at)) then raise exception 'membership_changed'; end if;
+  insert into kwe_deletion_queue(user_id, subscription_id, due) values(adult, sub, sent_at)
+    on conflict (user_id) do update set subscription_id = excluded.subscription_id, due = least(kwe_deletion_queue.due, excluded.due);
+  insert into notice_acknowledgements(key, user_id, subscription_id, action, channel, notified_at, ends_at, past_due, check_end)
+    select gen_random_uuid()::text, adult, sub, 'end-now', 'account', sent_at, sent_at, false, false
+    where not exists(select 1 from notice_acknowledgements a where a.subscription_id = sub and a.action = 'end-now' and a.resumed_at is null);
+  insert into notice_acknowledgements(key, user_id, subscription_id, action, invoice_id, channel, notified_at, ends_at, past_due, amount_pence, check_end)
+    select gen_random_uuid()::text, adult, sub, 'refund', p.invoice_id, 'account', sent_at, sent_at, false, p.amount_pence, false
+    from billing_payments p where p.subscription_id = sub and p.invoice_id = any(refunds)
+      and not exists(select 1 from notice_acknowledgements a where a.subscription_id = sub and a.action = 'refund' and a.invoice_id = p.invoice_id and a.resumed_at is null);
+  -- The ending first. Whatever is stored already keeps its own time.
+  return query select a.key, a.notified_at, a.action, a.invoice_id from notice_acknowledgements a
+    where a.subscription_id = sub and a.user_id = adult and a.resumed_at is null
+      and (a.action = 'end-now' or (a.action = 'refund' and a.completed_at is null)) order by a.action, a.notified_at;
+end $$;
+revoke all on function kwe_delete_now(uuid, uuid, timestamptz, timestamptz, text[]) from public, anon, authenticated;
+grant execute on function kwe_delete_now(uuid, uuid, timestamptz, timestamptz, text[]) to service_role;
+-- As in kwn_sending_fixes.sql, but the email about an upgrade's refund never says Family carries on when the whole membership was ended
+-- with it, in one request, so that is settled at once. Ending first and asking for the refund later can still bring Family back.
+create or replace function kwn_due_acks(at timestamptz, only_key text, mode text default 'live')
+returns table (key text, user_id uuid, email text, action text, ends_at timestamptz, past_due boolean, amount_pence integer,
+  ended_on timestamptz, upgrade boolean, family_end timestamptz, family_kept boolean, later_payments boolean,
+  notified_at timestamptz, channel text, gift_ordered_at timestamptz, gift_paid_at timestamptz)
+language sql stable set search_path = public, pg_temp as $$
+  select k.key, a.user_id, u.email, a.action, a.ends_at, a.past_due, a.amount_pence,
+    -- A refund ends the contract on the day it was asked for, unless it had already ended.
+    least(s.ended_at, a.ends_at),
+    coalesce(p.invoice_id = s.upgrade_invoice, false),
+    -- Once Family carries on, its own cutoff. That moves earlier if the Family payment goes back too.
+    case when p.refunded and s.plan = s.family_plan and s.ended_at > p.refunded_at then s.ended_at else family.period_end end,
+    -- Null until the refund of a Plus upgrade is confirmed. Only then is it settled whether Family carries on.
+    case when p.invoice_id = s.upgrade_invoice and exists(select 1 from notice_acknowledgements n where n.subscription_id = s.id and n.action = 'end-now'
+        and n.resumed_at is null and n.notified_at = a.notified_at) then false
+      when p.invoice_id = s.upgrade_invoice and p.refunded then coalesce(s.plan = s.family_plan and s.ended_at > p.refunded_at, false) end,
+    coalesce(p.invoice_id is distinct from s.upgrade_invoice and exists (select 1 from billing_payments q
+      where q.subscription_id = s.id and q.invoice_id <> p.invoice_id and q.paid_at >= p.paid_at), false),
+    case when k.outcome then p.refunded_at else coalesce(a.notified_at, a.recorded_at) end,
+    case when k.outcome then 'account' else coalesce(a.channel, 'account') end, bought.created_at, bought.paid_at
+  from notice_acknowledgements a join users u on u.id = a.user_id
+  left join billing_subscriptions s on s.id = a.subscription_id and a.action = 'refund'
+  left join billing_payments p on p.invoice_id = a.invoice_id
+  left join billing_payments family on family.invoice_id = s.family_invoice
+  left join billing_intents bought on a.key = 'gift:' || bought.id::text
+  cross join lateral (
+    select a.key, false as outcome
+    union all
+    -- Until the first has gone, it is tried again with what is known by then.
+    select a.key || ':outcome', true where a.outcome_owed and p.invoice_id = s.upgrade_invoice and p.refunded
+      and kwn_notice_done('acknowledgement', a.key, at)) k
+  where (only_key is null or k.key = only_key) and u.email is not null
+    and not kwn_notice_done('acknowledgement', k.key, at)
+    and (a.key not like 'gift:%' or exists (select 1 from billing_intents i
+      where a.key = 'gift:' || i.id::text and starts_with(i.session_id, 'cs_' || mode || '_')))
+    -- Give the initial provider attempt a chance to confirm the live renewal date.
+    and (only_key is not null or a.action <> 'cancel' or a.channel is distinct from 'account'
+      or a.completed_at is not null or a.recorded_at <= at - interval '1 minute')
+  order by a.recorded_at;
+$$;
 
 revoke all on function kwe_entry_held(text), kwe_held(uuid), kwe_hold_account(text, text, date), kwe_release_hold(text), kwe_keep_untold(), kwe_untold(),
   kwe_confirmations_told(integer) from public, anon, authenticated, service_role;

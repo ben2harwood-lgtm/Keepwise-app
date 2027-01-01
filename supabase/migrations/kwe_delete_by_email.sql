@@ -11,7 +11,8 @@ begin;
 do $$ begin
   if to_regclass('public.kws_refund_holds') is null
     or not exists(select from pg_proc where oid = to_regprocedure('public.kwe_deletion_state(uuid)') and strpos(prosrc, '''ending''') > 0)
-    or to_regprocedure('public.kwe_delete_now(uuid,uuid,timestamptz,timestamptz)') is null
+    or coalesce(to_regprocedure('public.kwe_delete_now(uuid,uuid,timestamptz,timestamptz)'),
+      to_regprocedure('public.kwe_delete_now(uuid,uuid,timestamptz,timestamptz,text[])')) is null -- as kwe_r113_fixes.sql makes it
     or not exists(select from pg_proc where oid = to_regprocedure('public.kwe_erase_account(uuid,text,jsonb)') and strpos(prosrc, 'is not true') > 0)
     or not exists(select from pg_proc where oid = to_regprocedure('public.kwe_erase_account_core(uuid,text,jsonb)')
       and strpos(prosrc, 'p->''provider_session'' = ''null''::jsonb') > 0) then
