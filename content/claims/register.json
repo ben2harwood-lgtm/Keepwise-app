@@ -62595,7 +62595,7 @@
     },
     {
       "id": "CLM-415-022",
-      "wording": "Sent money, approved a payment, or shared a bank login, bank code or card details? Call your bank or card provider now on the number on your card or statement, or dial 159 yourself if your bank takes part, even if nothing has left your account. Your phone provider may charge for 159.",
+      "wording": "Sent money, approved a payment, or shared a bank login, bank code or card details? Did you get a bank code you didn’t expect, or did someone ask you for one? Never share the code. Call your bank or card provider now on the number on your card or statement, or dial 159 yourself if your bank takes part, even if nothing has left your account. Your phone provider may charge for 159.",
       "sources": [
         "app/library/tools/family-worries/words.ts"
       ],
@@ -62603,7 +62603,7 @@
         "/library/tools/family-worries"
       ],
       "kind": "boundary",
-      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A09 question 5 (159)). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open. Reworded 29 December 2026 after Astra's words batch (F074; Stop Scams UK, get help now: participating banks only, and the cost depends on the phone provider).",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A09 question 5 (159)). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open. Reworded 29 December 2026 after Astra's words batch (F074; Stop Scams UK, get help now: participating banks only, and the cost depends on the phone provider). Reworded 1 January 2027 after Astra's last words pack (E508; Santander UK, one-time passcodes: call the bank when a code arrives unexpectedly or someone asks for it, and never share it).",
       "scope": "Worries 8 and 16, members' What is worrying your family? page, UK.",
       "owner": "KW-352/worries-help",
       "status": "pending-ben",
@@ -62646,7 +62646,7 @@
     },
     {
       "id": "CLM-415-025",
-      "wording": "Call 999 now if the theft is happening or has just happened, the person who took the phone may still be nearby, someone has been hurt or threatened, or anyone feels unsafe.",
+      "wording": "Call 999 now if the theft is happening now, the person who took the phone may still be nearby, someone has been hurt or threatened, or anyone feels unsafe. In England and Wales, also call 999 if it has only just happened.",
       "sources": [
         "app/library/tools/family-worries/words.ts"
       ],
@@ -62654,7 +62654,7 @@
         "/library/tools/family-worries"
       ],
       "kind": "boundary",
-      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A18 J01-3 and A19). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A18 J01-3 and A19). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open. Reworded 1 January 2027 after Astra's last words pack (E508; Police Scotland, non-emergencies: a finished theft goes to 101, so “just happened” is for England and Wales).",
       "scope": "Worry 17, members' What is worrying your family? page, UK.",
       "owner": "KW-352/worries-help",
       "status": "pending-ben",
@@ -63557,7 +63557,7 @@
     },
     {
       "id": "CLM-415-080",
-      "wording": "If someone online threatens your child, asks them for sexual pictures or tells them to keep the contact secret, listen without blame. Don’t ask to see any sexual pictures. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn’t an emergency, call the police on 101 now. Stop replying. Don’t pay, don’t send any more images or videos, and don’t agree to meet. For suspected online child sexual abuse or grooming, you can also report to CEOP. If you’ve already told the police or children’s social services, you don’t need to tell CEOP as well. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
+      "wording": "If someone online threatens your child, asks them for sexual pictures or tells them to keep the contact secret, listen without blame. Don’t ask to see any sexual pictures. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn’t an emergency, call the police on 101 now. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101. Stop replying. Don’t pay, don’t send any more images or videos, and don’t agree to meet. For suspected online child sexual abuse or grooming, you can also report to CEOP. If you’ve already told the police or children’s social services, you don’t need to tell CEOP as well. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
       "sources": [
         "lib/member/course-fixes.ts"
       ],
@@ -63567,7 +63567,7 @@
         "/library/courses/conversations-without-the-lecture"
       ],
       "kind": "boundary",
-      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer). Child safety or emergency: Ben reads it after the second check.",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer). Child safety or emergency: Ben reads it after the second check. Reworded 1 January 2027 after Astra's last words pack (E508; nidirect, contact the PSNI: the Northern Ireland number beside 101).",
       "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
       "owner": "PR 415 course sources",
       "status": "pending-ben",
@@ -63576,7 +63576,7 @@
     },
     {
       "id": "CLM-415-081",
-      "wording": "Don’t open, save, screenshot, copy, download or forward a nude or sexual image or video of an under-18, and don’t ask a child to show or resend it. If a chat has a nude or sexual picture or video of an under-18, contact the police. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn’t an emergency, call the police on 101 now.",
+      "wording": "Don’t open, save, screenshot, copy, download or forward a nude or sexual image or video of an under-18, and don’t ask a child to show or resend it. If a chat has a nude or sexual picture or video of an under-18, contact the police. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn’t an emergency, call the police on 101 now. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
       "sources": [
         "lib/member/course-fixes.ts"
       ],
@@ -63584,7 +63584,7 @@
         "/library/courses/group-chats-and-messaging"
       ],
       "kind": "boundary",
-      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer). Child safety or emergency: Ben reads it after the second check.",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer). Child safety or emergency: Ben reads it after the second check. Reworded 1 January 2027 after Astra's last words pack (E508; nidirect, contact the PSNI: the Northern Ireland number beside 101).",
       "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
       "owner": "PR 415 course sources",
       "status": "pending-ben",
@@ -63610,7 +63610,7 @@
     },
     {
       "id": "CLM-415-083",
-      "wording": "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. Also call 999 now if a child may have taken an overdose or seriously injured themselves, or you can’t keep them from harm. If you suspect abuse and it isn’t an emergency, call the police on 101 now. If you’re worried about self-harm and none of the reasons to call 999 apply, stay with the child and get urgent medical advice today. If a reply encourages harm, sexual activity or secrecy, stop the conversation, listen without blame and report the content in the app. A child can call Childline free, any time, on 0800 1111.",
+      "wording": "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. Also call 999 now if a child may have taken an overdose or seriously injured themselves, or you can’t keep them from harm. If you suspect abuse and it isn’t an emergency, call the police on 101 now. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101. If you’re worried about self-harm and none of the reasons to call 999 apply, stay with the child and get urgent medical advice today. If a reply encourages harm, sexual activity or secrecy, stop the conversation, listen without blame and report the content in the app. A child can call Childline free, any time, on 0800 1111.",
       "sources": [
         "lib/member/course-fixes.ts"
       ],
@@ -63618,7 +63618,7 @@
         "/library/courses/ai-companions"
       ],
       "kind": "boundary",
-      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer). Child safety or emergency: Ben reads it after the second check.",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer). Child safety or emergency: Ben reads it after the second check. Reworded 1 January 2027 after Astra's last words pack (E508; nidirect, contact the PSNI: the Northern Ireland number beside 101).",
       "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
       "owner": "PR 415 course sources",
       "status": "pending-ben",
