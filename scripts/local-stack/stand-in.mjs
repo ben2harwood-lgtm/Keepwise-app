@@ -35,7 +35,7 @@ const FUNCTIONS = [
   "kws_reviewer_reserve", "kws_reviewer_reset", "kwl_signin_reserve", "kwl_signin_give_back", "kwl_signin_clear",
   "kw_redeem_founding", "kw_revoke_founding", "kw_founding_report",
   // Apple in-app subscriptions (supabase/migrations/kwa_apple.sql).
-  "kwa_start", "kwa_billing_source", "kwa_apply", "kwa_seen", "kwa_unseen", "kwa_standing", "kwa_export", "kwa_to_check", "kwa_checked", "kwa_read_to", "kwa_note_read", "kwa_note_unread", "kwa_alerts_due", "kwa_alerts_told", "kwa_tidy", "kwa_release", "kwa_wait", "kwa_waiting", "kwa_mark_reviewer", "kwa_note_unresolved",
+  "kwa_start", "kwa_billing_source", "kwa_apply", "kwa_seen", "kwa_unseen", "kwa_standing", "kwa_export", "kwa_to_check", "kwa_checked", "kwa_read_to", "kwa_note_read", "kwa_note_unread", "kwa_note_gap", "kwa_alerts_due", "kwa_alerts_told", "kwa_tidy", "kwa_release", "kwa_wait", "kwa_waiting", "kwa_mark_reviewer", "kwa_note_unresolved",
   // Team 12 notices (supabase/migrations/kwn_notices.sql).
   "kwn_record_ack", "kwn_due_acks", "kwn_note_outcome",
   "kwn_request_cancellation", "kwn_complete_cancellation", "kwn_resume", "kwn_cancellation_work",

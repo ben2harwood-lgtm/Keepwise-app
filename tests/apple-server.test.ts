@@ -175,12 +175,18 @@ describe("the daily check", () => {
     // Support has a case before its place is passed over, and the clean-up comes last, so no hold on other ways to buy ends in between (roll-147 Q01).
     expect(names(other).filter(n => ["kwa_note_unread", "kwa_note_read", "kwa_tidy"].includes(n))).toEqual(["kwa_note_unread", "kwa_note_read", "kwa_tidy"]);
     expect(names(db)).not.toContain("kwa_note_unread");
-    // Also when Apple's message can be read but the purchase in it can't, or there is nothing in it.
-    for (const odd of [notice({}, { signedTransactionInfo: "not.signed.properly" }), undefined]) {
+    // Also when Apple's message can be read but the purchase in it can't.
+    for (const odd of [notice({}, { signedTransactionInfo: "not.signed.properly" })]) {
       const db = database({ kwa_to_check: [], kwa_alerts_due: [] }); const first = db.rpc.getMockImplementation()!;
       db.rpc.mockImplementation(async (name: string, args?: Record<string, unknown>) => name === "kwa_unseen" ? { data: args?.notes, error: null } as never : first(name, args));
       expect(await run(db, site([odd as string]) as never)).toMatchObject({ read: 0, failed: 1 }); expect(names(db)).toContain("kwa_note_unread");
     }
+    // Each message has its own mark, the same one whenever it is read again (roll-150 Q01 J01-2). Apple may sign it afresh: its id decides.
+    const marks = async (...messages: string[]) => { const db = database({ kwa_unseen: [], kwa_to_check: [], kwa_alerts_due: [] }); await run(db, site(messages) as never);
+      return (db.rpc.mock.calls.find(c => c[0] === "kwa_note_unread")![1] as { marks: string[] }).marks; };
+    const same = (id: string, tail: string) => `x.${Buffer.from(JSON.stringify({ notificationUUID: id, tail })).toString("base64url")}.y`; const [one, two] = [randomUUID(), randomUUID()];
+    const both = await marks("not.signed.properly", "nor.is.this", "not.signed.properly"); expect(both).toHaveLength(2); for (const m of both) expect(m).toMatch(/^[0-9a-f]{32}$/);
+    expect(await marks("nor.is.this")).toEqual([both[1]]); expect(await marks(same(one, "a"), same(one, "b"), same(two, "a"))).toHaveLength(2);
     // The case can't be opened: nothing is passed over and nothing is tidied.
     const down = database({ kwa_unseen: [], kwa_to_check: [], kwa_alerts_due: [] }); const rpc = down.rpc.getMockImplementation()!;
     down.rpc.mockImplementation(async (name: string, args?: Record<string, unknown>) => name === "kwa_note_unread" ? { data: null, error: { message: "down" } } as never : rpc(name, args));
@@ -248,6 +254,31 @@ describe("the daily check", () => {
       return names(db).includes("kwa_note_read");
     };
     expect(await go([])).toBe(false); expect(await go([{ original: ORIGINAL, environment: "Production" }])).toBe(true);
+  });
+  it("never takes an empty or malformed answer for a list with nothing missed (roll-150 Q01 J01-1)", async () => {
+    const good = { notificationHistory: [], hasMore: false };
+    const answers = [null, {}, [], { hasMore: false }, { notificationHistory: [] }, { ...good, notificationHistory: null }, { ...good, notificationHistory: {} }, { ...good, hasMore: "false" }, { ...good, hasMore: true },
+      { ...good, hasMore: true, paginationToken: "" }, { ...good, notificationHistory: [{}] }, { ...good, notificationHistory: [null] }, { ...good, notificationHistory: [{ signedPayload: "" }] }];
+    for (const answer of [...answers, good]) {
+      const db = database({ kwa_unseen: [], kwa_to_check: [], kwa_alerts_due: [] });
+      const result = await run(db, vi.fn(async () => answer === null ? new Response("", { status: 200 }) : Response.json(answer)) as never);
+      expect(result, JSON.stringify(answer)).toMatchObject(answer === good ? { failed: 0, unfinished: false } : { failed: 1, unfinished: true });
+      expect(names(db).includes("kwa_note_read"), JSON.stringify(answer)).toBe(answer === good);
+    }
+  });
+  it("opens a case before it moves past a time Apple no longer has (roll-150 Q01 J01-3)", async () => {
+    const go = async (days: number, answer: () => Response, gap: unknown = null) => {
+      const db = database({ kwa_read_to: new Date(NOW - days * DAY).toISOString(), kwa_unseen: [], kwa_to_check: [], kwa_alerts_due: [] }); const first = db.rpc.getMockImplementation()!;
+      db.rpc.mockImplementation(async (name: string, args?: Record<string, unknown>) => name === "kwa_note_gap" ? { data: null, error: gap } as never : first(name, args));
+      const ended = await run(db, vi.fn(async () => answer()) as never).then(() => "done", (e: Error) => e.message);
+      return { ended, gaps: db.rpc.mock.calls.filter(c => c[0] === "kwa_note_gap").map(c => c[1]), order: names(db).filter(n => ["kwa_note_gap", "kwa_note_read", "kwa_tidy"].includes(n)) };
+    };
+    const empty = () => Response.json({ notificationHistory: [], hasMore: false }); const kept = new Date(NOW - 179 * DAY).toISOString();
+    const late = await go(200, empty); expect(late.order).toEqual(["kwa_note_gap", "kwa_note_read", "kwa_tidy"]);
+    expect(late.gaps).toEqual([{ env: "Production", since: new Date(NOW - 200 * DAY).toISOString(), kept }]);
+    // Nothing is lost when it starts in time, and the place doesn't move when Apple or the case fails.
+    expect((await go(178, empty)).order).toEqual(["kwa_note_read", "kwa_tidy"]); expect((await go(200, () => new Response(null, { status: 500 }))).order).toEqual(["kwa_tidy"]);
+    expect(await go(200, empty, { message: "down" })).toMatchObject({ ended: "apple_kwa_note_gap", order: ["kwa_note_gap"] });
   });
   it("still checks those that are running when Apple's list can't be read", async () => {
     const db = database({ kwa_to_check: [{ original: ORIGINAL, environment: "Production" }], kwa_apply: { outcome: "recorded" }, kwa_alerts_due: [] });

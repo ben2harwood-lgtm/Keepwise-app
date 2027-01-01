@@ -21,8 +21,14 @@ const ALERTS: Record<string, string> = {
   no_account: "Someone has an Apple purchase that was made with no account, and could not be given it automatically",
   unknown_account: "An Apple purchase names an account that no longer exists",
   not_recorded: "An Apple purchase could not be put on record in seven days, and is being tried again every day",
+  history_gone: "The Apple check has not worked for so long that Apple no longer has some of its messages, so a payment may be missing",
   not_read: "Apple sent a message about a purchase that we could not read, so a payment may be missing",
   reviewer_charged: "Apple took a real payment on an app reviewer's account, and nothing was opened for it",
+};
+/** One mark for one message, the same each time it is read. Its own id when there is one, believed here only to tell two apart. */
+const mark = (signed: string): string => {
+  let id: unknown; try { id = JSON.parse(Buffer.from(signed.split(".")[1] ?? "", "base64url").toString("utf8"))?.notificationUUID; } catch { /* below */ }
+  return createHash("sha256").update(typeof id === "string" && /^[0-9a-f-]{36}$/i.test(id) ? id.toLowerCase() : signed).digest("hex").slice(0, 32);
 };
 export interface CatchUp { read: number; checked: number; failed: number; unfinished: boolean; told: number }
 
@@ -44,10 +50,12 @@ export async function catchUp(db: SupabaseClient, store: AppleStore, sender: Ema
   // Messages also leave enough to ask which subscriptions are due and check three, so a long list after an outage never stops the daily check.
   const messageRoom = () => budget.room(3 + 8 + 10);
 
-  const from = Math.max(Date.parse(String(await call("kwa_read_to", { env: store.world }) ?? "")) || now.getTime() - 7 * DAY, now.getTime() - KEPT[store.world]);
+  const since = Date.parse(String(await call("kwa_read_to", { env: store.world }) ?? "")) || now.getTime() - 7 * DAY;
+  const from = Math.max(since, now.getTime() - KEPT[store.world]);
   // Read in stretches of time, and the place moves on after each one. A stretch with more than a page in it is made shorter first,
   // so even a very long list is worked through over several runs instead of each run starting again at the same page.
-  let start = from, span = now.getTime() - from, readTo = from, readPast = from, page: string | null = null, allRead = true, certain = true, held = false, unread = false;
+  let start = from, span = now.getTime() - from, readTo = from, readPast = from, page: string | null = null, allRead = true, certain = true, held = false;
+  const unread = new Set<string>();
   while (allRead && start < now.getTime()) {
     if (!messageRoom()) { allRead = false; break; }
     const end = Math.min(start + span, now.getTime());
@@ -60,7 +68,7 @@ export async function catchUp(db: SupabaseClient, store: AppleStore, sender: Ema
     // A stretch about to be read again counts its unreadable ones then.
     const shorter = found.next !== null && span > SECOND;
     for (const { signed, id, at } of messages) {
-      if (!id) { if (!shorter) { result.failed += 1; unread = true; } continue; }
+      if (!id) { if (!shorter) { result.failed += 1; unread.add(mark(signed)); } continue; }
       if (!fresh.has(id) || tried.has(id)) continue;
       if (!messageRoom()) { allRead = false; break; }
       tried.add(id);
@@ -68,7 +76,7 @@ export async function catchUp(db: SupabaseClient, store: AppleStore, sender: Ema
         // One that will never be readable is reported now and not waited for. Anything else is tried again next time, and the
         // place stays before it: a purchase Apple's list doesn't have yet too, because it can appear there later.
         result.failed += 1; const old = at !== null && Date.parse(at) < now.getTime() - GIVE_UP;
-        if (error instanceof NotSigned) { unread = true; return; }
+        if (error instanceof NotSigned) { unread.add(mark(signed)); return; }
         certain = false;
         // Before its place is passed over, its purchase is written down for the daily check and for support. If that fails, it waits.
         const kept = old && await readNotice(store, signed).then(n => readPayment(store, n.signedPayment))
@@ -98,11 +106,13 @@ export async function catchUp(db: SupabaseClient, store: AppleStore, sender: Ema
     catch { result.failed += 1; await call("kwa_checked", { original }); }
   }
   result.unfinished ||= !allRead;
-  // Its place is passed over, so a case is opened first: until support closes it, nobody whose purchase it could be is sent to pay again.
-  if (unread) await call("kwa_note_unread");
+  // Their place is passed over, so a case for each is opened first: until support closes it, nobody whose purchase it could be is sent to pay again.
+  if (unread.size) await call("kwa_note_unread", { marks: [...unread] });
   // An old message that still fails is passed over only when something else went through, so the trouble is its own and not Apple's
   // or ours. An hour of overlap, for a message still on its way while this ran.
   const done = Math.min(result.read + result.checked > 0 ? readPast : readTo, now.getTime() - HOUR);
+  // The same for a time Apple no longer has: the place never moves over it without a case.
+  if (done > from && since < from) await call("kwa_note_gap", { env: store.world, since: new Date(since).toISOString(), kept: new Date(from).toISOString() });
   if (done > from) await call("kwa_note_read", { env: store.world, done: new Date(done).toISOString() });
 
   // After its place in the list: a purchase's hold on other ways to buy ends only once everything up to its time was dealt with (kwa_held).

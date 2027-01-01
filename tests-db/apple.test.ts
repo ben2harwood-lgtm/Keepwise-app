@@ -375,14 +375,24 @@ describe("one membership for a household", () => {
       // The same message read again never undoes support's answer.
       expect(await close()).toBe(true); await note(message); await tidy(); expect(await place(home.a.id)).toBe(0);
     });
-    it("stays closed while support looks into a message nobody could read, one case a day", async () => {
-      const home = await lost(); for (let i = 0; i < 2; i++) await rows("select kwa_note_unread()"); await caughtUp(); await closed(home);
-      const open = await rows<{ key: string }>("select key from kwa_alerts where kind = 'not_read' and closed_at is null"); expect(open).toHaveLength(1);
-      expect(open[0].key).toMatch(/^unread:\d{4}-\d\d-\d\d$/);
-      await value("select kwa_close_alert($1)", [open[0].key]); await tidy(); expect(await place(home.a.id)).toBe(0);
-      // Another one the same day opens it again.
-      await rows("select kwa_note_unread()"); expect((await rows<{ key: string }>("select key from kwa_alerts_due()")).map(x => x.key)).toContain(open[0].key);
-      await value("select kwa_close_alert($1)", [open[0].key]);
+    it("stays closed while support looks into messages nobody could read, each with its own case (roll-150 Q01 J01-2)", async () => {
+      const home = await lost(); const [first, second] = [randomUUID(), randomUUID()]; const note = (...marks: string[]) => rows("select kwa_note_unread($1)", [marks]);
+      const close = (mark: string) => value("select kwa_close_alert($1)", [`unread:${mark}`]); const due = async () => (await rows<{ key: string }>("select key from kwa_alerts_due()")).map(x => x.key);
+      await note(first); await note(first, first); await rows("select kwa_alerts_told($1)", [[`unread:${first}`]]); await caughtUp(); await closed(home);
+      // A second the same day, before support closes the first: it is told about by itself, and closing the first leaves it open.
+      await note(second); expect(await due()).toContain(`unread:${second}`); expect(await due()).not.toContain(`unread:${first}`);
+      expect(await close(first)).toBe(true); await closed(home);
+      // The first read again never undoes support's answer, nor hides the second.
+      await note(first, second); expect(await close(first)).toBe(false); await closed(home);
+      expect(await close(second)).toBe(true); await tidy(); expect(await place(home.a.id)).toBe(0);
+    });
+    it("stays closed for a purchase from a time Apple no longer has, and only for that (roll-150 Q01 J01-3)", async () => {
+      const home = await lost(); const began = (days: number) => rows("update kwa_reservations set started = now() - $2::interval where user_id = $1", [home.a.id, `${days} days`]);
+      const since = at(-200); const note = () => rows("select kwa_note_gap('Production', $1, $2)", [since, at(-179)]); const key = `gap:Production:${since.slice(0, 19)}`;
+      await began(200); await note(); await note(); await caughtUp(); await closed(home);
+      expect((await rows<{ key: string }>("select key from kwa_alerts_due()")).map(x => x.key)).toContain(key);
+      await began(178); expect(await buyOnWeb(home.b.subject)).toHaveLength(1); await began(200);
+      expect(await value("select kwa_close_alert($1)", [key])).toBe(true); await tidy(); expect(await place(home.a.id)).toBe(0);
     });
     it("starts the very first reading before the oldest purchase still waiting", async () => {
       const { a } = await lost(); const from = () => value<Date>("select kwa_read_to('Production')").then(d => Date.now() - d.getTime());
@@ -577,11 +587,11 @@ describe("the daily check", () => {
   });
   it("is closed to everyone but the server", async () => {
     for (const role of ["anon", "authenticated"]) {
-      for (const name of ["kwa_apply(jsonb)", "kwa_start(uuid,text,boolean,uuid,boolean)", "kwa_release(uuid,uuid)", "kwa_wait(uuid,text,uuid)", "kwa_waiting(uuid)", "kwa_close_alert(text)", "kwa_alerts_told(text[])", "kwa_mark_reviewer(uuid)", "kwa_note_unresolved(text,text,timestamptz)", "kwa_note_unread()", "kwa_held(timestamptz,timestamptz)", "kwa_read_to(text)", "kwa_paid_elsewhere(uuid)"])
+      for (const name of ["kwa_apply(jsonb)", "kwa_start(uuid,text,boolean,uuid,boolean)", "kwa_release(uuid,uuid)", "kwa_wait(uuid,text,uuid)", "kwa_waiting(uuid)", "kwa_close_alert(text)", "kwa_alerts_told(text[])", "kwa_mark_reviewer(uuid)", "kwa_note_unresolved(text,text,timestamptz)", "kwa_note_unread(text[])", "kwa_note_gap(text,timestamptz,timestamptz)", "kwa_held(timestamptz,timestamptz)", "kwa_read_to(text)", "kwa_paid_elsewhere(uuid)"])
         expect(await value("select has_function_privilege($1, $2, 'execute')", [role, name]), name).toBe(false);
       for (const table of ["kwa_transactions", "kwa_reviewers", "kwa_unresolved"]) expect(await value("select has_table_privilege($1, $2, 'select')", [role, table]), table).toBe(false);
     }
     expect(await value("select has_table_privilege('service_role', 'kwa_transactions', 'select')")).toBe(false);
-    for (const name of ["kwa_note_unread()", "kwa_read_to(text)", "kwa_billing_source(uuid,boolean)"]) expect(await value("select has_function_privilege('service_role', $1, 'execute')", [name]), name).toBe(true);
+    for (const name of ["kwa_note_unread(text[])", "kwa_note_gap(text,timestamptz,timestamptz)", "kwa_read_to(text)", "kwa_billing_source(uuid,boolean)"]) expect(await value("select has_function_privilege('service_role', $1, 'execute')", [name]), name).toBe(true);
   });
 });

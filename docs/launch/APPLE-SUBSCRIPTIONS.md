@@ -71,7 +71,8 @@ which our server can't stop. Its description must say what it really includes on
   about once a day and tells support what needs a person. The history it reads only lists what Apple couldn't deliver.
   **A place whose 26 hours have passed opens only after this check has worked** (`kwa_held`), because Apple may have taken the money while our site
   was down. That is usually one to two hours later. Until then the website, other phones and other adults in the home stay closed to buying. It
-  also stays closed while support has an open `stuck:` or `unread:` case from after the purchase began. So while the timer is off, Apple doesn't
+  also stays closed while support has an open `stuck:`, `unread:` or `gap:` case about a time the purchase could have been paid in. An answer from Apple that isn't a full list
+  counts as a failed run, never as nothing missed. So while the timer is off, Apple doesn't
   answer or the Apple keys are missing, these places never open: before buying opens, the timer must run and a failed run must reach somebody,
   and the keys must never be taken away afterwards. `select * from kwa_runs;` shows how far it has read.
 - **Restore, Manage and sending on unfinished payments** need `APPLE_IAP_ENVIRONMENT` and their own approved lines only. No sales switch stops them.
@@ -132,11 +133,16 @@ cancelled.
 - **Not recorded** (`stuck:`). Apple told us about a purchase and we could not put it on record in seven days, so somebody may have paid and have no
   membership. Its Apple number is in `kwa_unresolved`. The daily check goes on trying it and clears the row once it works. Look in the logs for why it
   fails. If the family writes, check the order number as for `claim:`.
-- **Not read** (`unread:` and the day). Apple's list held a message that we couldn't read, so we don't know which purchase it was about. Look in App Store
+- **Not read** (`unread:` and the message's own mark, one case for each message). Apple's list held a message that we couldn't read, so we don't know which purchase it was about. Look in App Store
   Connect and in the logs for why: Apple may have changed how it signs, and then `lib/billing/apple/signed.ts` needs a fix. The check has already
   gone past that message. So once it can be read, go back to before the trouble, `update kwa_runs set read_to = 'the time before it';`, let the
-  hourly check run, and close the case once every purchase since then is on record.
-- **While a `stuck:` or `unread:` case is open**, anybody whose Apple purchase began before it and was never settled can't buy again, because it could be
+  hourly check run, and close each case once every purchase since then is on record. A message that comes later has its own case, so closing the ones in
+  the email you worked from never closes that.
+- **Messages gone** (`gap:`, the shop and where the check should have started). The check had not worked for so long that Apple no longer had everything: it keeps real messages for
+  180 days and test ones for 30. Purchases begun before that can't be ruled out, so those people can't buy again. Find them with
+  `select user_id, product, started from kwa_reservations where until < now();`, ask each, and check the order number with Apple. Give back the place of anybody who paid nothing with
+  `kwa_release`, as at the end of this page. Close the case once every one of them has been settled.
+- **While a `stuck:`, `unread:` or `gap:` case is open**, anybody whose Apple purchase began before it (for `gap:`, before the time Apple still has) and was never settled can't buy again, because it could be
   theirs. Closing the case lets them, so never close one before you know whose the payment was.
   A purchase that keeps failing also holds the check's place for its first seven days, and longer if nothing else from Apple works. Every run then fails and
   somebody is told. To let one family buy sooner, check with Apple that they paid nothing, then use `kwa_release` as at the end of this page.
@@ -150,6 +156,7 @@ number stays, so a later message can't rebuild the record and nobody else can cl
 as the subscription is recorded for another account.
 
 ## Tests still to run on a real iPhone, once Ben's Apple account is open
+Also let the hourly check run against Apple's test shop when nothing was missed, and see that it works and `kwa_runs` moves on: it refuses a list without `notificationHistory` and `hasMore`.
 Buy, renew, change plan both ways, cancel, let it lapse, buy again, refund, a failed payment with and without grace time, Ask to Buy, buying in Settings with
 no app open, Restore on a second phone, two adults buying at the same moment, no connection straight after paying, and deleting the account while subscribed.
 

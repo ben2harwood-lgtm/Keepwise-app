@@ -2,7 +2,7 @@
 -- functions these replace.
 -- Rollback: put back kwa_start, kwa_hold_checkout, kwa_apply, kwa_note_unresolved and kwa_tidy from kwa_r106_fixes.sql, and
 --   kwa_billing_source, kwa_read_to, kwa_alerts_due and kwa_alerts_told from kwa_apple.sql, then drop kwa_wait, kwa_waiting, kwa_held,
---   kwa_note_unread, kwa_note_unresolved(text, text, timestamptz), kwa_close_alert, kwa_alerts.closed_at and kwa_reservations.waiting.
+--   kwa_note_unread, kwa_note_gap, kwa_note_unresolved(text, text, timestamptz), kwa_close_alert, kwa_alerts.closed_at and kwa_reservations.waiting.
 begin;
 
 -- Support has dealt with it (kwa_close_alert). Until then it is listed again every day.
@@ -14,22 +14,32 @@ alter table kwa_reservations add column waiting boolean not null default false;
 -- Whether a place held for an Apple purchase still closes every other way to buy. After its time it does so until we know that no
 -- payment was missed: Apple takes the money without us, and its messages can fail while our site is down. So it opens only once the
 -- catch-up (lib/billing/apple/catch-up.ts) has dealt with every message Apple couldn't deliver up to the end of that time, and not
--- while support has an open case, from after the purchase began, about one that couldn't be read or put on record: it could be this one
--- (roll-147 Q01 J01-1).
+-- while support has an open case, from after the purchase began, about one that couldn't be read or put on record, or one Apple no longer
+-- keeps: it could be this one (roll-147 Q01 J01-1, roll-150 Q01).
 create function kwa_held(ends timestamptz, began timestamptz) returns boolean
 language sql stable security definer set search_path = public, pg_temp as $$
   select ends > clock_timestamp()
     or not exists(select 1 from kwa_runs c where c.read_to >= ends)
-    or exists(select 1 from kwa_alerts a where a.kind = 'not_read' and a.closed_at is null and a.created_at >= began)
+    or exists(select 1 from kwa_alerts a where a.kind in ('not_read','history_gone') and a.closed_at is null and a.created_at >= began)
     or exists(select 1 from kwa_unresolved w join kwa_alerts a on a.key = 'stuck:' || left(kwa_fingerprint(w.original_transaction_id), 16)
       where a.closed_at is null and w.noted_at >= began)
 $$;
--- A message in Apple's list that we couldn't read, so nobody knows which purchase it was about. One case a day, for support.
-create function kwa_note_unread() returns void
+-- Messages in Apple's list that we couldn't read, so nobody knows which purchase each was about. One case for each message, by its own
+-- mark, so closing one never closes another. The same message read again changes nothing.
+create function kwa_note_unread(marks text[]) returns void
 language sql security definer set search_path = public, pg_temp as $$
-  insert into kwa_alerts(key, kind) values ('unread:' || to_char(clock_timestamp() at time zone 'utc', 'YYYY-MM-DD'), 'not_read')
-    on conflict (key) do update set created_at = clock_timestamp(), closed_at = null, told_at = case when kwa_alerts.closed_at is null then kwa_alerts.told_at end
+  insert into kwa_alerts(key, kind) select distinct 'unread:' || m, 'not_read' from unnest(marks) m where m is not null on conflict (key) do nothing
 $$;
+-- The check should have gone back to `since`, but Apple keeps its list only from `kept`. What came in between is lost, so a purchase begun
+-- before `kept` can't be ruled out. The case is dated `kept`: purchases begun later aren't held for it.
+create function kwa_note_gap(env text, since timestamptz, kept timestamptz) returns void
+language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  if since is null or kept is null or env is null then raise exception 'apple_gap'; end if;
+  insert into kwa_alerts(key, kind, created_at) values ('gap:' || env || ':' || to_char(since at time zone 'utc', 'YYYY-MM-DD"T"HH24:MI:SS'), 'history_gone', kept)
+    on conflict (key) do update set created_at = greatest(kwa_alerts.created_at, excluded.created_at), closed_at = null,
+      told_at = case when kwa_alerts.closed_at is null then kwa_alerts.told_at end;
+end $$;
 -- As in kwa_apple.sql. Before the first run it goes back a week, or to the oldest purchase still waiting to be settled.
 create or replace function kwa_read_to(env text) returns timestamptz
 language sql stable security definer set search_path = public, pg_temp as $$
@@ -298,11 +308,11 @@ begin
     and s.signed_at < at - interval '24 months';
 end $$;
 
-revoke all on function kwa_held(timestamptz, timestamptz), kwa_note_unread(), kwa_read_to(text), kwa_billing_source(uuid, boolean), kwa_hold_checkout(),
+revoke all on function kwa_held(timestamptz, timestamptz), kwa_note_unread(text[]), kwa_note_gap(text, timestamptz, timestamptz), kwa_read_to(text), kwa_billing_source(uuid, boolean), kwa_hold_checkout(),
   kwa_start(uuid, text, boolean, uuid, boolean), kwa_wait(uuid, text, uuid), kwa_waiting(uuid), kwa_apply(jsonb),
   kwa_note_unresolved(text, text, timestamptz), kwa_alerts_due(), kwa_alerts_told(text[]), kwa_close_alert(text), kwa_tidy(timestamptz)
   from public, anon, authenticated;
-grant execute on function kwa_note_unread(), kwa_read_to(text), kwa_billing_source(uuid, boolean), kwa_start(uuid, text, boolean, uuid, boolean), kwa_wait(uuid, text, uuid), kwa_waiting(uuid), kwa_apply(jsonb),
+grant execute on function kwa_note_unread(text[]), kwa_note_gap(text, timestamptz, timestamptz), kwa_read_to(text), kwa_billing_source(uuid, boolean), kwa_start(uuid, text, boolean, uuid, boolean), kwa_wait(uuid, text, uuid), kwa_waiting(uuid), kwa_apply(jsonb),
   kwa_note_unresolved(text, text, timestamptz), kwa_alerts_due(), kwa_alerts_told(text[]), kwa_close_alert(text), kwa_tidy(timestamptz) to service_role;
 
 commit;
