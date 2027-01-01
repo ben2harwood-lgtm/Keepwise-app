@@ -155904,7 +155904,7 @@
     },
     {
       "id": "CLM-349-603",
-      "wording": "Which notice here is the latest from whoever runs it?",
+      "wording": "Which is the latest notice for your class?",
       "surfaces": [
         "/course/who-posted-it-first",
         "/course/who-posted-it-first/paper"
@@ -155930,6 +155930,18 @@
           "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
           "author": "Claude writer (course thread)",
           "on": "2026-12-29"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "8-11",
+            "15-18",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-y-2027-01-01-z3.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2027-01-01"
         }
       ]
     },

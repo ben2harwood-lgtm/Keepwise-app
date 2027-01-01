@@ -36,7 +36,7 @@ export const help = {
   practice: prompt("Which part will you still do yourself?", "You can practise a skill while getting help with a small part of it."),
   group: prompt("Whose words would change?", "Check the task rules and ask everyone in the group before using AI to change shared work."),
   image: prompt("What do you know so far about where this came from?", "A picture or clip alone may not tell you how it was made or changed."),
-  latest: prompt("Which notice here is the latest from whoever runs it?", "Use the newest dated notice from the people in charge, and check it is about your own class or place."),
+  latest: prompt("Which is the latest notice for your class?", "Use the newest dated notice from the people in charge, and check it is about your own class or place."),
   funder: prompt("Which result could help you check who paid for this study?", "A grant to an organisation doesn’t show who paid for one particular study."),
   today: prompt("Which result is dated today and says what was checked?", "The town paper’s diary is dated today and cites the station’s works log. An old clip can’t show today’s work."),
   trace: prompt("Which result here is closest to the original, and what does it tell you?", "Check the most original source shown here: who made or first posted it, and when, if it says."),
