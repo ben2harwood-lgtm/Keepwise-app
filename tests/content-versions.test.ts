@@ -7,10 +7,14 @@ import { affectedAssets, assetCurrentness } from "../lib/derived-assets";
 import { allContent } from "../lib/content";
 import { allBlocks, selectableBlocks } from "../lib/blocks/registry";
 const date = new Date("2026-11-06T12:00:00Z");
+// Members' app guides checked in the answer-bank review, 20 Dec 2026 (PR 366).
+const UPDATED_2026_12_20 = [
+  "content/platforms/instagram.mdx", "content/platforms/tiktok.mdx", "content/platforms/youtube.mdx",
+  "content/platforms/discord.mdx", "content/platforms/pinterest-bereal.mdx", "content/platforms/whatsapp.mdx", "content/platforms/broadband-router.mdx",
+  "content/platforms/ai-chatbots.mdx", "content/platforms/fortnite.mdx", "content/platforms/school-devices.mdx", "content/platforms/steam.mdx",
+];
 // Library docs given the dated under-16 social media note (GOV.UK, 8 Dec 2026).
 const UPDATED_2026_12_11 = [
-  "content/platforms/instagram.mdx", "content/platforms/tiktok.mdx", "content/platforms/youtube.mdx",
-  "content/platforms/discord.mdx", "content/platforms/pinterest-bereal.mdx",
   "content/agebands/5-10.mdx", "content/agebands/11-12.mdx", "content/agebands/13-14.mdx", "content/agebands/15-16.mdx", "content/playbooks/age-up-cards.mdx",
 ];
 // Library docs given dated fact corrections (ages, settings and app names, 22 Dec 2026).
@@ -30,10 +34,10 @@ describe("existing repository version observation without fabricated provenance"
       expect(source.fileHash).toBe(sha(source.id));
       expect(source.bodyHash).toBe(createHash("sha256").update(matter(raw).content).digest("hex"));
       expect(source).toMatchObject({ version: null, review: "unknown", reviewedHash: null, publication: "unknown", eligible: false });
-      if (source.id === "content/platforms/whatsapp.mdx") {
-        expect(source.declaredUpdatedAt).toBe("2026-12-13");
-      } else if (UPDATED_2026_12_22.includes(source.id)) {
+      if (UPDATED_2026_12_22.includes(source.id)) {
         expect(source.declaredUpdatedAt).toBe("2026-12-22");
+      } else if (UPDATED_2026_12_20.includes(source.id)) {
+        expect(source.declaredUpdatedAt).toBe("2026-12-20");
       } else if (UPDATED_2026_12_11.includes(source.id)) {
         expect(source.declaredUpdatedAt).toBe("2026-12-11");
       } else if (source.id === "content/playbooks/screen-time-sleep.mdx") {
