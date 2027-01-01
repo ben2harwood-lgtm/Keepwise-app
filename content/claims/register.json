@@ -141932,7 +141932,7 @@
     },
     {
       "id": "CLM-398-016",
-      "wording": "Know who to call. If anyone is in immediate danger or someone is threatening violence, call 999 now. If you suspect abuse, or a child has been hurt or threatened, call the police on 101 or contact children’s services where the child lives. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101. Do this even if you’ve told a parent. In Scotland, children’s services means council social work. In Northern Ireland, it’s the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times. For advice, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm. If you suspect abuse, don’t wait for the helpline to open: use 999 in immediate danger, otherwise the police on 101 or children’s services.",
+      "wording": "Know who to call. If anyone is in immediate danger or someone is threatening violence, call 999 now. If you suspect abuse, or a child has been hurt or threatened, call the police on 101 or contact children’s services where the child lives. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101. Do this even if you’ve told a parent. In Scotland, children’s services means council social work. In Northern Ireland, it’s the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times. For advice, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm. If you suspect abuse, don’t wait for the helpline to open: use 999 in immediate danger, otherwise the police on 101 or children’s services. In Northern Ireland, tell police about suspected serious crime against a child even if you’ve told children’s services.",
       "sources": [
         "content/academy-advanced/grandparent.ts"
       ],
@@ -141940,7 +141940,7 @@
         "/library/advanced/grandparent"
       ],
       "kind": "sources",
-      "evidence": "Read 2026-12-21. NSPCC Helpline (nspcc.org.uk/about-us/our-services/nspcc-helpline and /keeping-children-safe/reporting-abuse/report): 0808 800 5000, 10am to 4pm, Monday to Friday; if concerns increase, contact the police or local children’s services directly. GOV.UK report child abuse (gov.uk/report-child-abuse): local council children’s social care, police on 101 if not an emergency, 999 if at immediate risk. Northern Ireland: nidirect.gov.uk/articles/reporting-child-abuse-and-neglect, the Gateway teams at the Health and Social Care Trusts, and the same NSPCC hours. Scotland: council social work as named on the KeepWise emergency page. Replaces CLM-398-001, which Ben approved. Changed 27 December 2026 after Astra’s review (runs D03 to D12). Reworded 29 December 2026 after the outside recheck, with the site’s settled landline, Scotland and Northern Ireland words.",
+      "evidence": "Read 2026-12-21. NSPCC Helpline (nspcc.org.uk/about-us/our-services/nspcc-helpline and /keeping-children-safe/reporting-abuse/report): 0808 800 5000, 10am to 4pm, Monday to Friday; if concerns increase, contact the police or local children’s services directly. GOV.UK report child abuse (gov.uk/report-child-abuse): local council children’s social care, police on 101 if not an emergency, 999 if at immediate risk. Northern Ireland: nidirect.gov.uk/articles/reporting-child-abuse-and-neglect, the Gateway teams at the Health and Social Care Trusts, and the same NSPCC hours. Scotland: council social work as named on the KeepWise emergency page. Replaces CLM-398-001, which Ben approved. Changed 27 December 2026 after Astra’s review (runs D03 to D12). Reworded 29 December 2026 after the outside recheck, with the site’s settled landline, Scotland and Northern Ireland words. Northern Ireland sentence added 1 January 2027 after the outside check: section 5 of the Criminal Law Act (Northern Ireland) 1967 (legislation.gov.uk/apni/1967/18/section/5), read 1 January 2027, makes it an offence, without reasonable excuse, not to give police information about a relevant offence within a reasonable time.",
       "scope": "Longer session for grandparents, the plan at the end. Safeguarding wording: needs an outside check and Ben’s sign-off.",
       "owner": "KW-EDU-ACADEMY",
       "status": "pending-ben",
@@ -143768,6 +143768,16 @@
           "audience": [
             "adults"
           ],
+          "review": "docs/reviews/academy-round-12-hhhh.md",
+          "reviewer": "Claude Opus 5.6 reviewer HHHH",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
           "review": "docs/reviews/academy-round-4-www.md",
           "reviewer": "Claude Opus 5.6 reviewer WWW",
           "author": "Claude, Academy thread",
@@ -145083,6 +145093,16 @@
         {
           "area": "Academy",
           "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/academy-round-12-hhhh.md",
+          "reviewer": "Claude Opus 5.6 reviewer HHHH",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
+        },
+        {
+          "area": "Academy",
+          "audience": [
             "11-12",
             "13-14",
             "15-16",
@@ -145329,6 +145349,16 @@
           "reviewer": "Claude Opus 5.6 reviewer LLL",
           "author": "Claude, Academy thread",
           "on": "2026-12-29"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/academy-round-12-hhhh.md",
+          "reviewer": "Claude Opus 5.6 reviewer HHHH",
+          "author": "Claude, Academy thread",
+          "on": "2027-01-01"
         },
         {
           "area": "Academy",
