@@ -180,6 +180,13 @@ public class EmergencyActivity extends Activity {
         super.onPause();
     }
 
+    /** Roll-132: a link left waiting when the screen goes away is dropped, so opening the app later shows the top. */
+    @Override
+    protected void onStop() {
+        waitingLink = null;
+        super.onStop();
+    }
+
     @Override
     protected void onResume() {
         super.onResume();
