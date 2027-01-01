@@ -139,7 +139,7 @@ export async function tryStoreLock<T>(work: () => T): Promise<{ value: T } | nul
 
 /** Only this tool's records, never the whole site's data, which holds the household plan too (Astra roll-113 Q06 J01-2). */
 /** CLM-424-411 (round 5, roll-124 J01-1 and J01-4): the running note, and no saving without Web Locks. */
-export const STORAGE_NOTE_MORE = "While a check runs, this browser also notes when it started. The note goes when the check ends, or, if the page was closed, on your next visit once it is at least five minutes old. If this browser can’t keep its tabs in step, results and ticks show for this visit only.";
+export const STORAGE_NOTE_MORE = "While a check runs, this browser also notes when it started. We try to remove the note when the check ends. If the page was closed, or the note couldn’t be removed, it can stay until a later visit, once it is at least five minutes old. If this browser can’t keep its tabs in step, results and ticks show for this visit only.";
 export const CLEAR_FAILED = "This browser couldn’t confirm that everything this check saved was cleared. Press Clear everything this check saved to try again.";
 
 export function saveRun(saved: SavedRun): SavedRun[] {
@@ -183,7 +183,8 @@ export default function BrowserCheckScreen() {
     if (canKeep()) void tryStoreLock(pruneRuns).then(() => setNotesLeft(readStore(RUNNING_KEY) !== null));
     // Another tab saved or cleared: show what storage holds now.
     const changed = (event: StorageEvent) => {
-      if (event.key !== null && event.key !== HISTORY_KEY && event.key !== ROUTER_KEY) return;
+      // The running note too, so a second tab shows its clear button when only a note is left (Astra roll-134 J01-2).
+      if (event.key !== null && event.key !== HISTORY_KEY && event.key !== ROUTER_KEY && event.key !== RUNNING_KEY) return;
       read();
       // Cleared in another tab: drop any check still running here and the result on show.
       if ((event.key === null || event.key === HISTORY_KEY) && event.newValue === null) {
@@ -235,7 +236,9 @@ export default function BrowserCheckScreen() {
     if (run !== active.current) return;
     setNotesLeft(readStore(RUNNING_KEY) !== null);
     if (!locked) {
-      // The lock was refused: shown for this visit only, nothing saved (roll-127 Q02 J01-1).
+      // The lock was refused: shown for this visit only, nothing saved (roll-127 Q02 J01-1). The note's end is still
+      // tried; if that is refused too, the note stays until a later visit, as CLM-424-411 says (roll-134 J01-2).
+      void tryStoreLock(() => endRun(token)).then(() => setNotesLeft(readStore(RUNNING_KEY) !== null));
       moveTo({ step: "result", decision, run: saved });
       return;
     }
@@ -267,7 +270,9 @@ export default function BrowserCheckScreen() {
       else delete next[id];
       return next;
     });
-    if (!canKeep()) {
+    // Once ticks have fallen back to this visit only, they stay that way for the rest of the visit, so a later saved tick
+    // never hides behind the visit's own (Astra roll-134 J01-1).
+    if (!canKeep() || visitMarks !== null) {
       forVisit();
       return;
     }
