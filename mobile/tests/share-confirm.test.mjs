@@ -70,7 +70,7 @@ function page({ origin = "https://keepwise.uk", pathname = "/library/check", rea
   const body = { appendChild: (el) => { el.parentNode = body; appended.push(el); }, removeChild: () => {} };
   const document = { body, getElementById: (id) => appended.find((el) => el.id === id) || null, createElement: () => ({ style: {}, setAttribute(k, v) { this[k] = v; } }) };
   const context = {
-    window, document, location: { origin, pathname }, Date: { now: () => clock.now }, Math,
+    window, document, location: { origin, pathname }, Date: { now: () => clock.now }, performance: { now: () => clock.now - START }, Math,
     CustomEvent: class { constructor(type, init) { this.type = type; this.detail = init.detail; } },
     setTimeout: (fn) => { const id = next++; timers.set(id, fn); return id; },
     clearTimeout: (id) => timers.delete(id),

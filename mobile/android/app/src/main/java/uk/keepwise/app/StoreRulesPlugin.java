@@ -759,7 +759,7 @@ public class StoreRulesPlugin extends Plugin {
         }
         prefs().edit().remove(PLAN_SAVED).remove(COURSE).apply();
         // The folder the last adult chose for saves: the next adult picks their own.
-        String folder = prefs().getString(SAVE_FOLDER, null);
+        String folder = rememberedFolder(prefs());
         if (folder != null) forgetFolder(getContext(), Uri.parse(folder));
         activity.getPreferences(Context.MODE_PRIVATE).edit().remove("lockDisabled").apply();
         WebView web = view();
@@ -1342,12 +1342,22 @@ public class StoreRulesPlugin extends Plugin {
         });
     }
 
+    /** A stale or malformed preference is not a destination. Never release or use an unverified URI. */
+    static String rememberedFolder(SharedPreferences state) {
+        try {
+            return state.getString(SAVE_FOLDER, null);
+        } catch (ClassCastException wrongType) {
+            state.edit().remove(SAVE_FOLDER).apply();
+            return null;
+        }
+    }
+
     /**
      * J01-5: the folder chosen before, if this app still holds a persisted write grant for it (the family may have
      * taken it away, or the folder may have gone), else null and the folder is asked for again. UI thread.
      */
     private Uri savedFolder() {
-        String saved = prefs().getString(SAVE_FOLDER, null);
+        String saved = rememberedFolder(prefs());
         if (saved == null) return null;
         Uri folder = Uri.parse(saved);
         for (android.content.UriPermission grant : getContext().getContentResolver().getPersistedUriPermissions()) {
@@ -1533,14 +1543,14 @@ public class StoreRulesPlugin extends Plugin {
             if (!canPrint()) { call.reject("unavailable"); return; }
             PrintManager manager = getContext().getSystemService(PrintManager.class);
             String jobName = "KeepWise";
-            PrintDocumentAdapter adapter = new BoundPrintAdapter(view().createPrintDocumentAdapter(jobName), tickets,
-                operation, () -> {
-                    Activity activity = getActivity();
-                    if (activity != null) activity.runOnUiThread(() -> printSheetClosed(call));
-                });
             printing = call;
             PrintJob job;
             try {
+                PrintDocumentAdapter adapter = new BoundPrintAdapter(view().createPrintDocumentAdapter(jobName), tickets,
+                    operation, () -> {
+                        Activity activity = getActivity();
+                        if (activity != null) activity.runOnUiThread(() -> printSheetClosed(call));
+                    });
                 job = manager.print(jobName, adapter, new PrintAttributes.Builder().build());
             } catch (RuntimeException e) {
                 job = null;

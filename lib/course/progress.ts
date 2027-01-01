@@ -99,13 +99,27 @@ export function dayLabel(day: string): string {
 
 /* ---------- Browser storage (the only place this module touches localStorage) ---------- */
 
-export function readCourseProgress(): CourseProgress | null {
+/** A missing key is null. A refused read is undefined and must never start a fresh save. */
+function readStoredProgress(): CourseProgress | null | undefined {
   try {
-    const raw = window.localStorage.getItem("keepwise:course:v1");
+    const raw = window.localStorage.getItem(COURSE_PROGRESS_KEY);
     return raw === null ? null : parseCourseProgress(raw);
   } catch {
-    return null;
+    return undefined;
   }
+}
+
+export function readCourseProgress(): CourseProgress | null {
+  return readStoredProgress() ?? null;
+}
+
+/** Returns the original completion day only after the browser confirms the save. */
+export function saveSessionDone(id: string, day: string): string | null {
+  const current = readStoredProgress();
+  if (current === undefined) return null;
+  const next = markSessionDone(current ?? EMPTY_COURSE_PROGRESS, id, day);
+  const savedDay = next.done[id];
+  return savedDay && writeCourseProgress(next) ? savedDay : null;
 }
 
 /** True when this browser lets the page read course progress (Astra roll-40 Q03: never say "nothing saved" when we couldn't check). */

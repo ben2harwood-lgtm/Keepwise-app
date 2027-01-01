@@ -47,7 +47,7 @@ test("J01-6: a purchase has five distinct outcomes, and only a thrown error is a
   assert.match(purchase, /guard case \.verified = result else \{\s*call\.resolve\(\["status": "purchased-unverified"\]\)/);
   assert.match(purchase, /case \.pending:\s*(?:\/\/[^\n]*\n\s*)?Self\.waiting\.mark\(productId, token: token, account: account\)\s*call\.resolve\(\["status": "pending"\]\)/);
   assert.match(purchase, /@unknown default:[^\n]*\n[^\n]*\n\s*call\.resolve\(\["status": "pending"\]\)/);
-  assert.match(purchase, /\} catch \{\s*call\.resolve\(\["status": "failed"\]\)/);
+  assert.match(purchase, /\} catch \{\s*call\.resolve\(\["status": "failed", "sheetOpened": opened\]\)/);
   assert.doesNotMatch(purchase, /"unknown"|"verified"|"unverified"|Purchase failed/);
 });
 
@@ -139,5 +139,5 @@ test("Ask to Buy: a pending purchase is remembered on the phone for the account 
 
 test("roll-85 Q03 J01-5: when the server asks, the phone checks it is in Apple's test shop straight before the sheet", () => {
   assert.match(plugin, /let testShopOnly = call\.getBool\("testShopOnly"\) \?\? false/);
-  assert.match(plugin, /if testShopOnly \{\s*guard case \.verified\(let app\)\? = try\? await AppTransaction\.shared,\s*app\.environment == \.sandbox \|\| app\.environment == \.xcode else \{\s*call\.resolve\(\["status": "failed"\]\)\s*return\s*\}\s*\}\s*guard let product = try await Product\.products/);
+  assert.match(plugin, /if testShopOnly \{\s*guard case \.verified\(let app\)\? = try\? await AppTransaction\.shared,\s*app\.environment == \.sandbox \|\| app\.environment == \.xcode else \{\s*call\.resolve\(\["status": "failed", "sheetOpened": opened\]\)\s*return\s*\}\s*\}\s*guard let product = try await Product\.products/);
 });

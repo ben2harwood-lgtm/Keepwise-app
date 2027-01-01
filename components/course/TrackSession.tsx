@@ -3,7 +3,7 @@
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import { COURSE_SESSIONS } from "../../lib/course/sessions";
-import { dayLabel, localDay, markSessionDone, readCourseProgress, writeCourseProgress } from "../../lib/course/progress";
+import { dayLabel, localDay, readCourseProgress, saveSessionDone } from "../../lib/course/progress";
 import styles from "./SessionPlayer.module.css";
 
 /**
@@ -25,10 +25,8 @@ export function TrackSession({ sessionId }: { sessionId: string }) {
   if (!session) return null;
 
   function save() {
-    const current = readCourseProgress() ?? { version: 1 as const, done: {} };
-    const next = markSessionDone(current, sessionId, localDay(new Date()));
-    const day = next.done[sessionId];
-    setState(day && writeCourseProgress(next) ? { kind: "saved", day } : { kind: "failed" });
+    const day = saveSessionDone(sessionId, localDay(new Date()));
+    setState(day ? { kind: "saved", day } : { kind: "failed" });
   }
 
   return (

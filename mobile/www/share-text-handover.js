@@ -8,7 +8,28 @@
   if (window.__kwShareImageCancel) window.__kwShareImageCancel();
   var oldNote = document.getElementById("kw-share-failed");
   if (oldNote && oldNote.parentNode) oldNote.parentNode.removeChild(oldNote);
-  var giveUpAt = Math.min(deadline, Date.now() + 10000);
+  var lastWall, lastMono, wallLimit, monoLimit;
+  function withinWindow() {
+    var wall, mono;
+    try {
+      wall = Date.now();
+      mono = performance.now();
+    } catch (error) {
+      return false;
+    }
+    if (!Number.isSafeInteger(deadline) || !Number.isSafeInteger(wall) || wall <= 0 ||
+        !Number.isFinite(mono) || mono < 0 || mono > Number.MAX_SAFE_INTEGER - 10000) return false;
+    if (lastWall === undefined) {
+      // Freeze the remaining budget once, even if the wall clock stalls.
+      wallLimit = Math.min(deadline, wall + 10000);
+      monoLimit = mono + (wallLimit - wall);
+    } else if (wall < lastWall || mono < lastMono) {
+      return false;
+    }
+    lastWall = wall;
+    lastMono = mono;
+    return wall <= wallLimit && mono <= monoLimit;
+  }
   // Q03 J01-7 (second reading): where this hand-over is, for the app, which asks while it waits (CheckerPage.stateProbe,
   // ShareImage.STATE_PROBE): waiting, delivered, gave-up (this page shows its own note), cancelled, or lost (the page
   // stopped being the checker), which the app reports once with its "couldn't check" note.
@@ -32,7 +53,7 @@
     window.__kwShareImageTimer = 0;
     if (!detail) return;
     if (!ours()) { detail = null; window.__kwShareState = "lost"; return; }
-    if (Date.now() > giveUpAt) { fail(); return; }
+    if (!withinWindow()) { fail(); return; }
     if (window.__kwShareImageReady === true) {
       var d = detail;
       detail = null;

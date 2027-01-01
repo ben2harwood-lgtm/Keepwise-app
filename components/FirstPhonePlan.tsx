@@ -178,7 +178,9 @@ export function FirstPhonePlanView({
         ) : notice ? (
           notice
         ) : (
-          <div data-kw-buy=""><BuyBox withFree={false} sales={sales}>{children}</BuyBox></div>
+          // In the store apps only the buying parts hide: the buy links carry data-kw-buy themselves, and the purchase
+          // notes are wrapped here. The 999 and reporting line under them stays (it was hidden with the whole box).
+          <BuyBox withFree={false} sales={sales}>{children && <div data-kw-buy="">{children}</div>}</BuyBox>
         )}
       </section>
 
