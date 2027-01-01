@@ -115,7 +115,7 @@
         {
           "id": "send",
           "text": "Send the whole draft",
-          "feedback": "The chatbot already has what it needs. The address, health detail and passcode don’t help with this task. Nothing was sent here. Have you shared a real passcode? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check, before you change anything. Otherwise, if bank details may be at risk, call your bank now, on the number on your card. After that, change the passcode, and anywhere else you used it.",
+          "feedback": "The chatbot already has what it needs. The address, health detail and passcode don’t help with this task. Nothing was sent here. Have you shared a real passcode? If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check, before you change anything. Otherwise, if bank details may be at risk, call your bank now, on the number on your card. After that, change the passcode, and anywhere else you used it.",
           "nextNodeId": "edit",
           "rationale": "The extra details are unnecessary for the stated purpose.",
           "kind": "repair"
@@ -164,7 +164,7 @@
         {
           "id": "details",
           "text": "Use the generic version but add an account passcode",
-          "feedback": "A passcode has no part in planning an activity. Leave it out, or plan on paper. Have you shared a real passcode? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check, before you change anything. Otherwise, if bank details may be at risk, call your bank now, on the number on your card. After that, change the passcode, and anywhere else you used it.",
+          "feedback": "A passcode has no part in planning an activity. Leave it out, or plan on paper. Have you shared a real passcode? If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check, before you change anything. Otherwise, if bank details may be at risk, call your bank now, on the number on your card. After that, change the passcode, and anywhere else you used it.",
           "nextNodeId": "pause",
           "rationale": "A secret adds exposure even when other details are removed.",
           "kind": "repair"
@@ -195,7 +195,7 @@
       "prompt": "Start again without the private details",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "Nothing was sent in this story. Keep the time, the number of people and the materials. Have you shared a real passcode? If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check, before you change anything. Otherwise, if bank details may be at risk, call your bank now, on the number on your card. After that, change the passcode, and anywhere else you used it. Your plan: If I write to a chatbot, I decide what it needs before I type. I leave out private details, passwords and codes from the start. You can keep this practice plan to yourself. If something like this has really happened to you, tell someone you trust. Try it again on a new made-up example next time.",
+      "feedback": "Nothing was sent in this story. Keep the time, the number of people and the materials. Have you shared a real passcode? If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check, before you change anything. Otherwise, if bank details may be at risk, call your bank now, on the number on your card. After that, change the passcode, and anywhere else you used it. Your plan: If I write to a chatbot, I decide what it needs before I type. I leave out private details, passwords and codes from the start. You can keep this practice plan to yourself. If something like this has really happened to you, tell someone you trust. Try it again on a new made-up example next time.",
       "assetIds": []
     }
   ],
@@ -206,5 +206,5 @@
   ],
   "maxDepth": 2,
   "replay": "allowed",
-  "notice": "This is a made-up message. Don’t say or type any real private details. Already shared a real password or passcode? Stop here. If someone who hurts or controls you could be watching this device, get help first, from a device they can’t check, before you change anything. Otherwise, if bank details may be at risk, call your bank now, on the number on your card. After that, change the password or passcode you shared, everywhere you used it. Use the account’s own website or app, or your device’s settings for a screen lock."
+  "notice": "This is a made-up message. Don’t say or type any real private details. Already shared a real password or passcode? Stop here. If someone who hurts or controls you could be watching this device or your accounts, get help first, from a device they can’t check, before you change anything. Otherwise, if bank details may be at risk, call your bank now, on the number on your card. After that, change the password or passcode you shared, everywhere you used it. Use the account’s own website or app, or your device’s settings for a screen lock."
 }
