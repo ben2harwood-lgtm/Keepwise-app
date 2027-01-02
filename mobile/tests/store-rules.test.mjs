@@ -321,3 +321,57 @@ test("only the exact wake-up reaches the inbox, and the extension offers a persi
   assert.match(ext, /Tap Done, then open KeepWise\.[\s\S]{0,130}done\.isHidden = false\s*return/);
   assert.match(ext, /done\.addTarget[\s\S]*@objc private func dismissShare\(\) \{\s*extensionContext\?\.completeRequest/);
 });
+
+test("A8 (J08-11): Capacitor never logs plugin calls, in any build (recovery codes and backups pass through saveFile)", () => {
+  const config = JSON.parse(read("capacitor.config.json"));
+  // "none" turns Capacitor's logging off in debug and release builds alike (Android Logger.shouldLog, iOS CAPLog).
+  assert.equal(config.loggingBehavior, "none");
+  assert.equal(config.android?.loggingBehavior, undefined, "no Android override of the logging setting");
+  assert.equal(config.ios?.loggingBehavior, undefined, "no iPhone override of the logging setting");
+  assert.equal(config.android?.webContentsDebuggingEnabled, false);
+  // The app's own native code writes nothing to the device log either.
+  const java = readdirSync(new URL("../android/app/src/main/java/uk/keepwise/app", import.meta.url));
+  for (const file of java) {
+    assert.doesNotMatch(read(`android/app/src/main/java/uk/keepwise/app/${file}`), /\bLog\.[vdiwe]\(|\bLogger\.|System\.out/, file);
+  }
+  for (const file of ["FileSave.swift", "KeepWiseBridge.swift"]) {
+    assert.doesNotMatch(read(`ios/App/App/${file}`), /\bCAPLog\.|\bNSLog\(|\bprint\("/, file);
+  }
+});
+
+test("A8 (J08-12): the native save and print guards stay in place", () => {
+  const android = read("android/app/src/main/java/uk/keepwise/app/StoreRulesPlugin.java");
+  const ios = read("ios/App/App/FileSave.swift");
+  // J08-1: never truncate an existing document; tell the provider when a write fails.
+  assert.doesNotMatch(android, /open(OutputStream|FileDescriptor)\([^)]*"wt"/);
+  assert.match(android, /openFileDescriptor\(target, "w"\)/);
+  assert.match(android, /isFreshDocument\(documentSize\(/);
+  assert.match(android, /closeWithError\(/);
+  // J08-2: only a granted content:// document from another app's provider.
+  assert.match(android, /StoreRules\.isSaveTarget\(target\.getScheme\(\), target\.getAuthority\(\)/);
+  assert.match(android, /FLAG_GRANT_WRITE_URI_PERMISSION/);
+  // J08-3: main frame only, and never while locked or covered.
+  assert.match(android, /WebViewFeature\.WEB_MESSAGE_LISTENER/);
+  assert.match(android, /isUsingLegacyBridge\(\)/);
+  assert.equal((android.match(/if \(!filesAllowed\(\)\) \{ call\.reject\("unavailable"\); return; \}/g) ?? []).length, 2);
+  assert.match(read("ios/App/App/KeepWiseBridge.swift"), /FileCallGate\.install\(on: capacitor, site: site\)/);
+  assert.match(ios, /message\.frameInfo/);
+  assert.equal((ios.match(/!self\.filesBlocked/g) ?? []).length, 3);
+  // J08-4: a print that never opens is answered at once.
+  assert.match(android, /if \(job == null\) \{\s*printing = null;/);
+  // J08-5: each print's adapter answers only its own call.
+  assert.match(android, /new FinishingAdapter\(view\(\)\.createPrintDocumentAdapter\(jobName\), call\)/);
+  assert.match(android, /if \(call == null \|\| printing != call\) return;/);
+  // J08-9: one write at a time across activity rebuilds; the worker is never shut down with the activity.
+  assert.match(android, /static final AtomicBoolean WRITING/);
+  assert.doesNotMatch(android, /\.shutdown\(\)/);
+  // J08-10: print offered only where it works.
+  assert.match(android, /response\.put\("print", canPrint\(\)\)/);
+  assert.match(ios, /"print": UIPrintInteractionController\.isPrintingAvailable/);
+  // Only the outcomes the web helper knows (lib/files/output.ts): no other rejection words.
+  for (const [name, text] of [["android", android.slice(android.indexOf("---- A8"))], ["ios", ios]]) {
+    for (const [, word] of text.matchAll(/reject\("([^"]*)"\)/g)) {
+      assert.ok(["busy", "failed", "unavailable"].includes(word), `${name}: ${word}`);
+    }
+  }
+});

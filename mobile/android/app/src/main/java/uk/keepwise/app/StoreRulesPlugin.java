@@ -2,24 +2,51 @@ package uk.keepwise.app;
 
 import android.app.Activity;
 import android.app.KeyguardManager;
+import android.content.ContentResolver;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.Intent;
+import android.content.ActivityNotFoundException;
 import android.hardware.biometrics.BiometricManager;
 import android.hardware.biometrics.BiometricPrompt;
 import android.net.Uri;
 import android.os.Build;
+import android.os.Bundle;
 import android.os.CancellationSignal;
+import android.os.ParcelFileDescriptor;
+import android.print.PageRange;
+import android.print.PrintAttributes;
+import android.print.PrintDocumentAdapter;
+import android.print.PrintJob;
+import android.print.PrintJobInfo;
+import android.print.PrintManager;
 import android.os.SystemClock;
 import android.view.View;
 import android.webkit.WebView;
 import androidx.activity.result.ActivityResult;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.webkit.WebViewFeature;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.ActivityCallback;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.ProviderInfo;
+import android.database.Cursor;
+import android.os.Process;
+import android.provider.DocumentsContract;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 /** The destinations and authentication decisions stay native. No URL argument from JS. */
 @CapacitorPlugin(name = "StoreRules")
@@ -38,8 +65,23 @@ public class StoreRulesPlugin extends Plugin {
     private long shareAt;
     private int lockLoad;
 
+    // A8: one save or print sheet at a time. The pending save is held only here, never in Capacitor's saved calls,
+    // so it is not written into the saved instance state and nothing can be written after the activity is rebuilt.
+    private PluginCall saving;
+    private PluginCall printing;
+    private PrintJob printJob;
+    private ActivityResultLauncher<Intent> savePicker;
+    // J08-9: an accepted write belongs to the process, not to this activity. It runs to the end on one shared
+    // worker even if the activity is rebuilt, and until it ends no save or print can start, in any activity.
+    private static final ExecutorService FILE_WRITER = Executors.newSingleThreadExecutor();
+    private static final AtomicBoolean WRITING = new AtomicBoolean();
+
     @Override public void load() {
         ((MainActivity) getActivity()).rules = this;
+        // Registered here (during onCreate). A result that arrives for an activity rebuilt after the picker opened
+        // finds no pending save and is ignored: the pending call died with the old activity.
+        savePicker = getActivity().registerForActivityResult(new ActivityResultContracts.StartActivityForResult(),
+            this::saveResult);
     }
 
     private WebView view() { return getBridge().getWebView(); }
@@ -350,5 +392,321 @@ public class StoreRulesPlugin extends Plugin {
         JSObject response = new JSObject();
         response.put("success", success);
         call.resolve(response);
+    }
+
+    // ---- A8: save and print, for the KeepWise site only ----
+
+    /** The page on screen is on the KeepWise site (the site half of householdUnlocked's check). UI thread only. */
+    private boolean onKeepWiseSite() {
+        String page = view().getUrl();
+        return page != null && page.startsWith(getContext().getString(R.string.keepwise_site) + "/");
+    }
+
+    private boolean sheetOpen() { return saving != null || printing != null || WRITING.get(); }
+
+    /**
+     * J08-3: plugin calls can only have come from the main frame of an allowed origin. Capacitor delivers them that
+     * way only through the WebMessageListener bridge (it drops sub-frame messages and checks the sender's origin).
+     * The older JavascriptInterface bridge is reachable from every frame and says nothing about the sender, so save
+     * and print are refused there.
+     */
+    private boolean mainFrameOnlyBridge() {
+        return WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER) &&
+            !getBridge().getConfig().isUsingLegacyBridge();
+    }
+
+    /** J08-3: the app is covered, the lock screen is up or on its way, or a locked page is on screen. UI thread. */
+    private boolean filesBlocked() {
+        return away || awaitingLockPage || prompt != null || view().getVisibility() != View.VISIBLE || lockedHere();
+    }
+
+    /** J08-10: the device has the printing feature and its print service. */
+    private boolean canPrint() {
+        return getContext().getPackageManager().hasSystemFeature(PackageManager.FEATURE_PRINTING) &&
+            getContext().getSystemService(PrintManager.class) != null;
+    }
+
+    /** Save and print may start: main-frame bridge, the KeepWise site on screen, nothing locked or covered. */
+    private boolean filesAllowed() {
+        return mainFrameOnlyBridge() && onKeepWiseSite() && !filesBlocked();
+    }
+
+    @PluginMethod public void fileSupport(PluginCall call) {
+        getActivity().runOnUiThread(() -> {
+            if (!mainFrameOnlyBridge() || !onKeepWiseSite()) { call.reject("unavailable"); return; }
+            JSObject response = new JSObject();
+            response.put("save", true);
+            // J08-10: only offer print where the device can actually print.
+            response.put("print", canPrint());
+            call.resolve(response);
+        });
+    }
+
+    /**
+     * Opens the system save-to-file picker (ACTION_CREATE_DOCUMENT) for one file. No temporary file, no
+     * FileProvider: the bytes are decoded only once a destination is chosen, written straight to it, then dropped.
+     */
+    @PluginMethod public void saveFile(PluginCall call) {
+        getActivity().runOnUiThread(() -> {
+            if (!filesAllowed()) { call.reject("unavailable"); return; }
+            if (sheetOpen()) { call.reject("busy"); return; }
+            // J08-8: claimed before any expensive work. The name, type and base64 (up to about 14 million
+            // characters) are checked on the worker, never on the UI thread.
+            saving = call;
+            String name = call.getString("name");
+            String requested = call.getString("type");
+            String base64 = call.getString("base64");
+            Activity activity = getActivity();
+            FILE_WRITER.execute(() -> {
+                String type = StoreRules.fileMimeType(name, requested);
+                boolean valid = type != null && StoreRules.base64FileSize(base64) >= 0;
+                if (activity.isFinishing() || activity.isDestroyed()) return;
+                activity.runOnUiThread(() -> {
+                    if (saving != call) return;
+                    if (!valid) { saving = null; call.reject("failed"); return; }
+                    // Still allowed now the check is done (the page may have changed or been covered meanwhile).
+                    if (!filesAllowed()) { saving = null; call.reject("unavailable"); return; }
+                    Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT)
+                        .addCategory(Intent.CATEGORY_OPENABLE)
+                        .setType(type)
+                        .putExtra(Intent.EXTRA_TITLE, name);
+                    try {
+                        savePicker.launch(intent);
+                    } catch (ActivityNotFoundException | IllegalStateException e) {
+                        saving = null;
+                        call.reject("unavailable");
+                    }
+                });
+            });
+        });
+    }
+
+    private void saveResult(ActivityResult result) {
+        PluginCall call = saving;
+        saving = null;
+        // The activity was rebuilt while the picker was open, so its save is gone: write nothing. The chosen
+        // document is left alone.
+        if (call == null) return;
+        if (result.getResultCode() == Activity.RESULT_CANCELED) {
+            JSObject response = new JSObject();
+            response.put("outcome", "cancelled");
+            call.resolve(response);
+            return;
+        }
+        Intent data = result.getData();
+        Uri target = data == null ? null : data.getData();
+        if (result.getResultCode() != Activity.RESULT_OK || target == null) { call.reject("failed"); return; }
+        // A write left running by an earlier, rebuilt activity: never two at once.
+        if (!WRITING.compareAndSet(false, true)) { call.reject("busy"); return; }
+        // The next save waits until this write has finished.
+        saving = call;
+        Context context = getContext().getApplicationContext();
+        Activity activity = getActivity();
+        String base64 = call.getString("base64");
+        call.getData().remove("base64");
+        FILE_WRITER.execute(() -> {
+            boolean done;
+            try {
+                done = writeNewDocument(context, target, base64);
+            } finally {
+                WRITING.set(false);
+            }
+            // The activity that asked has gone: the write still finished, but nobody is told.
+            if (activity.isFinishing() || activity.isDestroyed()) return;
+            activity.runOnUiThread(() -> {
+                if (saving != call) return;
+                saving = null;
+                if (done) {
+                    JSObject response = new JSObject();
+                    response.put("outcome", "shared");
+                    call.resolve(response);
+                } else {
+                    call.reject("failed");
+                }
+            });
+        });
+    }
+
+    /**
+     * J08-1: writes only into a new, empty document, so an existing backup is never truncated or overwritten (the
+     * picker can hand back an existing file). Opened with "w", never "wt". On a failed write the provider is told
+     * (closeWithError, where it supports it) and the call fails; nothing is deleted. Worker thread only.
+     */
+    private static boolean writeNewDocument(Context context, Uri target, String base64) {
+        // J08-2: only a content:// document that the picker granted this app write access to, and never one of the
+        // app's own providers (where the app's own access would apply).
+        boolean document;
+        try {
+            document = DocumentsContract.isDocumentUri(context, target);
+        } catch (RuntimeException e) {
+            document = false;
+        }
+        boolean granted = context.checkUriPermission(target, Process.myPid(), Process.myUid(),
+            Intent.FLAG_GRANT_WRITE_URI_PERMISSION) == PackageManager.PERMISSION_GRANTED;
+        if (!StoreRules.isSaveTarget(target.getScheme(), target.getAuthority(), document, granted, ownAuthorities(context))) {
+            return false;
+        }
+        ContentResolver resolver = context.getContentResolver();
+        if (!StoreRules.isFreshDocument(documentSize(resolver, target))) return false;
+        byte[] bytes;
+        try {
+            bytes = StoreRules.decodeFile(base64);
+        } catch (OutOfMemoryError e) {
+            bytes = null;
+        }
+        if (bytes == null) return false;
+        ParcelFileDescriptor file = null;
+        boolean written = false;
+        try {
+            file = resolver.openFileDescriptor(target, "w");
+            if (file != null) {
+                // Not closed itself: the descriptor stays owned by `file`, which is closed (or closed with an error) below.
+                FileOutputStream out = new FileOutputStream(file.getFileDescriptor());
+                out.write(bytes);
+                out.flush();
+                written = true;
+            }
+        } catch (Exception | OutOfMemoryError e) {
+            written = false;
+        }
+        if (file == null) return false;
+        try {
+            if (written) file.close();
+            else file.closeWithError("Save failed");
+        } catch (IOException e) {
+            written = false;
+        }
+        return written;
+    }
+
+    /** The authorities of this app's own content providers, or null if they can't be read. */
+    private static Set<String> ownAuthorities(Context context) {
+        try {
+            PackageInfo info = context.getPackageManager().getPackageInfo(context.getPackageName(), PackageManager.GET_PROVIDERS);
+            Set<String> authorities = new HashSet<>();
+            if (info.providers != null) {
+                for (ProviderInfo provider : info.providers) {
+                    if (provider.authority != null) authorities.addAll(Arrays.asList(provider.authority.split(";")));
+                }
+            }
+            return authorities;
+        } catch (PackageManager.NameNotFoundException | RuntimeException e) {
+            return null;
+        }
+    }
+
+    /** The document's size in bytes, or null if the provider doesn't say. */
+    private static Long documentSize(ContentResolver resolver, Uri target) {
+        try (Cursor cursor = resolver.query(target, new String[] { DocumentsContract.Document.COLUMN_SIZE }, null, null, null)) {
+            if (cursor == null || !cursor.moveToFirst() || cursor.isNull(0)) return null;
+            return cursor.getLong(0);
+        } catch (RuntimeException e) {
+            return null;
+        }
+    }
+
+    /** Prints the page on screen with the system print sheet. Creates no file of its own. */
+    @PluginMethod public void print(PluginCall call) {
+        getActivity().runOnUiThread(() -> {
+            if (!filesAllowed()) { call.reject("unavailable"); return; }
+            if (sheetOpen()) { call.reject("busy"); return; }
+            if (!canPrint()) { call.reject("unavailable"); return; }
+            PrintManager manager = getContext().getSystemService(PrintManager.class);
+            String jobName = "KeepWise";
+            PrintDocumentAdapter adapter = new FinishingAdapter(view().createPrintDocumentAdapter(jobName), call);
+            printing = call;
+            PrintJob job;
+            try {
+                job = manager.print(jobName, adapter, new PrintAttributes.Builder().build());
+            } catch (RuntimeException e) {
+                job = null;
+            }
+            // Already answered by its own callbacks: nothing more to do.
+            if (printing != call) return;
+            // J08-4: print() can return null when it fails. No sheet opened, so nothing would ever clear the busy state.
+            if (job == null) {
+                printing = null;
+                printJob = null;
+                call.reject("failed");
+                return;
+            }
+            printJob = job;
+        });
+    }
+
+    /**
+     * The print sheet for this call has closed (its own onFinish), or we are back and it never said so: answer from
+     * its job's state. J08-5: settles once, and only for the call it belongs to; a late callback from an earlier
+     * print never answers a newer one.
+     */
+    private void printFinished(PluginCall call) {
+        if (call == null || printing != call) return;
+        PrintJob job = printJob;
+        printing = null;
+        printJob = null;
+        if (job != null && job.isFailed()) { call.reject("failed"); return; }
+        boolean sent = job != null && (job.isQueued() || job.isStarted() || job.isBlocked() || job.isCompleted());
+        JSObject response = new JSObject();
+        response.put("outcome", sent ? "opened" : "cancelled");
+        call.resolve(response);
+    }
+
+    @Override protected void handleOnResume() {
+        super.handleOnResume();
+        // Fallback only: if the print sheet has closed but the adapter never finished, don't stay "busy" for good.
+        if (printing != null) checkPrintLater(printing, 1);
+    }
+
+    /**
+     * J08-5: back in the app with this print still open. A job still only "created" (the sheet may be closing) is
+     * checked again; after the last check the call is answered from the job's state, so a missing final callback
+     * never leaves save and print busy.
+     */
+    private void checkPrintLater(PluginCall call, int check) {
+        view().postDelayed(() -> {
+            // Answered already, or the app was left again (its next return starts a new check).
+            if (printing != call || away) return;
+            PrintJobInfo info = printJob == null ? null : printJob.getInfo();
+            boolean stillCreated = info != null && info.getState() == PrintJobInfo.STATE_CREATED;
+            if (StoreRules.settlePrintNow(stillCreated, check)) printFinished(call);
+            else checkPrintLater(call, check + 1);
+        }, 3_000);
+    }
+
+    @Override protected void handleOnDestroy() {
+        // A save whose picker is still open dies with the activity: nothing is written later. A write already
+        // accepted finishes on the shared worker and keeps every new save and print waiting until it has (J08-9).
+        saving = null;
+        printing = null;
+        printJob = null;
+        super.handleOnDestroy();
+    }
+
+    /** Passes everything to the web view's adapter and tells us when the print sheet has finished with it. */
+    private final class FinishingAdapter extends PrintDocumentAdapter {
+        private final PrintDocumentAdapter inner;
+        private final PluginCall call;
+
+        FinishingAdapter(PrintDocumentAdapter inner, PluginCall call) {
+            this.inner = inner;
+            this.call = call;
+        }
+
+        @Override public void onStart() { inner.onStart(); }
+
+        @Override public void onLayout(PrintAttributes oldAttributes, PrintAttributes newAttributes,
+                CancellationSignal cancel, LayoutResultCallback callback, Bundle extras) {
+            inner.onLayout(oldAttributes, newAttributes, cancel, callback, extras);
+        }
+
+        @Override public void onWrite(PageRange[] pages, ParcelFileDescriptor destination, CancellationSignal cancel,
+                WriteResultCallback callback) {
+            inner.onWrite(pages, destination, cancel, callback);
+        }
+
+        @Override public void onFinish() {
+            inner.onFinish();
+            getActivity().runOnUiThread(() -> printFinished(call));
+        }
     }
 }
