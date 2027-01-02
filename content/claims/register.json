@@ -3959,10 +3959,12 @@
       "id": "CLM-4170",
       "wording": "Next family check-in",
       "sources": [
-        "mobile/www/index.html"
+        "mobile/www/index.html",
+        "mobile/android/app/src/main/res/values/strings.xml"
       ],
       "surfaces": [
-        "mobile/www/index.html"
+        "mobile/www/index.html",
+        "Android Home Screen widget"
       ],
       "kind": "boundary",
       "evidence": "The app shows a countdown only after a verified native schedule. See mobile/tests/reminders.test.mjs.",
@@ -4088,10 +4090,12 @@
       "wording": "Your family code word card",
       "sources": [
         "mobile/www/lock-settings.js",
-        "mobile/www/lock.html"
+        "mobile/www/lock.html",
+        "mobile/android/app/src/main/res/values/strings.xml"
       ],
       "surfaces": [
-        "mobile/www/index.html"
+        "mobile/www/index.html",
+        "Android Home Screen widget"
       ],
       "kind": "boundary",
       "evidence": "Bundled household lock and device authentication. See docs/mobile/README.md and mobile/tests/household-lock.test.mjs.",

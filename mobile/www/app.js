@@ -126,8 +126,26 @@
     }
   }
 
+  // A5: the Home Screen check-in widget counts to the same reminder as the ring above. Only the choice goes to it
+  // ("off", "monthly" or "quarterly"), and only where the app has widgets; anywhere else this does nothing.
+  // J09-8: with a reminder goes when the last one just scheduled is due, so the widget stops counting when the
+  // schedule runs out. A failed hand-over is tried again, twice, a second apart, unless a newer one has started.
+  let widgetTurn = 0;
+  function tellWidgets(value) {
+    const widgets = window.Capacitor?.Plugins?.Widgets;
+    if (typeof widgets?.update !== "function") return;
+    const last = value === "off" ? undefined : window.KWLogic.reminderDates(value, new Date()).at(-1);
+    const data = last ? { checkIn: value, until: last.getTime() } : { checkIn: "off" };
+    const turn = ++widgetTurn;
+    const send = tries => Promise.resolve().then(() => widgets.update(data)).catch(() => {
+      if (tries > 1 && turn === widgetTurn) window.setTimeout?.(() => { if (turn === widgetTurn) send(tries - 1); }, 1000);
+    });
+    send(3);
+  }
+
   function show(value, message, scheduled = false) {
     refreshHome(scheduled ? value : null);
+    tellWidgets(scheduled && (value === "monthly" || value === "quarterly") ? value : "off");
     radios.forEach(r => { r.checked = r.value === value; });
     if (status) status.textContent = message; // pages without the reminder card (deletion, help) have no status line
   }

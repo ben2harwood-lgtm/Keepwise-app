@@ -8,4 +8,12 @@
     <!-- Written by scripts/configure.mjs: true only once /library/check is live on the release site. -->
     <string name="keepwise_checker_live" translatable="false">false</string>
     <string name="keepwise_site">https://keepwise.uk</string>
+    <!-- A5 Home Screen widgets: the home screen's own labels (www/index.html). Next family check-in (CLM-4170) and
+         Your family code word card (CLM-8805) are claims in content/claims/register.json; Who to contact is the
+         home button's label. No apostrophes, so the register can find the wording as written. -->
+    <string name="widget_contact">Who to contact</string>
+    <string name="widget_check_in">Next family check-in</string>
+    <string name="widget_code_word">Your family code word card</string>
+    <string name="widget_day">day</string>
+    <string name="widget_days">days</string>
 </resources>

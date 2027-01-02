@@ -47,6 +47,7 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        registerPlugin(WidgetsPlugin.class);
         registerPlugin(StoreRulesPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
@@ -74,6 +75,7 @@ public class MainActivity extends BridgeActivity {
             @Override
             public void onPageStarted(WebView view, String url, android.graphics.Bitmap icon) {
                 super.onPageStarted(view, url, icon);
+                WidgetsPlugin.pageStarted();
                 rules.pageStarted(url);
             }
 
@@ -81,6 +83,13 @@ public class MainActivity extends BridgeActivity {
             public void doUpdateVisitedHistory(WebView view, String url, boolean reload) {
                 super.doUpdateVisitedHistory(view, url, reload);
                 rules.checkHistory(url);
+            }
+
+            // J09-4: the new page is about to be drawn; a page replacing a locked one shows only now.
+            @Override
+            public void onPageCommitVisible(WebView view, String url) {
+                super.onPageCommitVisible(view, url);
+                rules.pageCommitVisible(url);
             }
         });
         // Older WebViews: as soon as the page has loaded (the guard runs once per page either way).
@@ -104,6 +113,7 @@ public class MainActivity extends BridgeActivity {
         });
 
         openShared(getIntent());
+        openWidget(getIntent());
     }
 
     @Override
@@ -144,6 +154,21 @@ public class MainActivity extends BridgeActivity {
         super.onNewIntent(intent);
         setIntent(intent);
         openShared(intent);
+        openWidget(intent);
+    }
+
+    /**
+     * A5: a Home Screen widget tap. The page is one of three fixed bundled pages (WidgetData.page); the intent only
+     * says which widget. The code word card still needs the device unlock on lock.html.
+     */
+    private void openWidget(Intent intent) {
+        String page = Widgets.take(intent);
+        if (page == null || rules == null) return;
+        // J09-9: a picture still waiting or being read, or its failure note, must not replace the widget's page
+        // (emergency help) afterwards. Drop it, as a newer share would.
+        pending.cancel();
+        reads.replace(bridge == null ? null : bridge.getWebView());
+        rules.openFromWidget(page);
     }
 
     /**

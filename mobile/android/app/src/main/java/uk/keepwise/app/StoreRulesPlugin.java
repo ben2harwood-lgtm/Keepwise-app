@@ -145,6 +145,9 @@ public class StoreRulesPlugin extends Plugin {
 
     private boolean intercept(String target) {
         if (!HouseholdLock.requiresUnlock(target) || session.unlocked || !enabled()) return false;
+        // J09-1, J09-4: a widget's or share's page is on its way. The locked page stays covered, and no lock screen is
+        // queued over the page that is coming.
+        if (widgetPage != null || coveredUntilDrawn) return true;
         if (awaitingLockPage || StoreRules.isBlocked(target) ||
                 !target.startsWith(getContext().getString(R.string.keepwise_site) + "/")) return true;
         pending = target;
@@ -160,6 +163,35 @@ public class StoreRulesPlugin extends Plugin {
         shareNavigation = true;
         shareAt = SystemClock.elapsedRealtime();
         supersedeQueuedLock();
+        if (lockedHere()) coverUntilDrawn();
+    }
+
+    // J09-4: a locked page is being replaced by an unprotected one. The view stays covered until the new page is
+    // actually drawn (onPageCommitVisible), not just started or committed, so the locked page can't show through.
+    private boolean coveredUntilDrawn;
+    private int drawWait;
+
+    private void coverUntilDrawn() {
+        coveredUntilDrawn = true;
+        int draw = ++drawWait;
+        view().setVisibility(View.INVISIBLE);
+        // If the new page never draws, fall back to the normal check (for a locked page: the lock screen).
+        view().postDelayed(() -> {
+            if (draw != drawWait || !coveredUntilDrawn) return;
+            coveredUntilDrawn = false;
+            if (!away) showUnlessLocked();
+        }, 3_000);
+    }
+
+    /** J09-4: a page has been drawn (onPageCommitVisible). Only now does a page replacing a locked one show. */
+    void pageCommitVisible(String url) {
+        if (widgetPageArrived(url)) return;
+        if (!coveredUntilDrawn || widgetPage != null) return;
+        // The locked page itself redrawing: still covered.
+        if (HouseholdLock.requiresUnlock(url) && !session.unlocked && enabled()) return;
+        coveredUntilDrawn = false;
+        drawWait++;
+        if (!away) showUnlessLocked();
     }
 
     /** An unprotected destination is about to load: drop a lock-screen load still queued for the page being left. */
@@ -185,12 +217,17 @@ public class StoreRulesPlugin extends Plugin {
     }
 
     void checkHistory(String url) {
+        // J09-1: a widget's page that only changed the #fragment fires no page events: it has arrived now.
+        if (widgetPage != null && widgetPage.equals(url) && HouseholdLock.sameDocument(widgetFrom, url)) {
+            widgetPageArrived(url);
+            return;
+        }
         // A share to the open checker or Home only changes the #fragment, which never calls onPageStarted or
         // onPageLoaded: clear the flag here too, and show the page, or nothing else would.
         boolean shareArrived = shareNavigation && !local("lock.html").equals(url);
         if (shareArrived) shareNavigation = false;
         if (awaitingLockPage || StoreRules.isBlocked(url)) return;
-        if (!intercept(url) && shareArrived && !away) view().setVisibility(View.VISIBLE);
+        if (!intercept(url) && shareArrived && !away && !coveredUntilDrawn) view().setVisibility(View.VISIBLE);
     }
 
     void pageLoaded(WebView web) {
@@ -198,12 +235,73 @@ public class StoreRulesPlugin extends Plugin {
             afterUnlock = null;
             web.clearHistory();
         }
+        // J09-4: a widget's page shows once drawn (pageCommitVisible), or after its check (checkWidgetPage).
+        if (widgetPage != null) return;
         if (awaitingLockPage) {
             if (!local("lock.html").equals(web.getUrl())) return;
             awaitingLockPage = false;
             web.clearHistory();
         }
-        if (!intercept(web.getUrl()) && !away) web.setVisibility(View.VISIBLE);
+        if (!intercept(web.getUrl()) && !away && !coveredUntilDrawn) web.setVisibility(View.VISIBLE);
+    }
+
+    // J09-1: the bundled page a widget tap is opening (none of the three is protected), from the tap until that page
+    // has arrived. Until then whatever was on screen stays covered and no lock screen is queued for it, so the
+    // household lock never lands on top of emergency help: like the web, the emergency route is never locked.
+    private String widgetPage;
+    // The page on screen when the tap came: tells a #fragment-only change (lock.html to lock.html#card) apart.
+    private String widgetFrom;
+    private int widgetTap;
+
+    /**
+     * A5: a widget tap opens a fixed bundled page (WidgetData.page). Called on the main thread from onNewIntent,
+     * before onResume. The page about to load decides the lock, not the protected page still on screen (CLM-8810).
+     */
+    void openFromWidget(String page) {
+        String target = local(page);
+        int tap = ++widgetTap;
+        widgetPage = target;
+        widgetFrom = view().getUrl();
+        shareNavigation = false;
+        supersedeQueuedLock();
+        view().setVisibility(View.INVISIBLE);
+        view().post(() -> { if (tap == widgetTap && target.equals(widgetPage)) view().loadUrl(target); });
+        checkWidgetPage(tap, target, 1);
+    }
+
+    /** J09-1: the page a widget tap was opening has arrived: show it. False if this URL isn't that page. */
+    private boolean widgetPageArrived(String url) {
+        if (widgetPage == null || !widgetPage.equals(url)) return false;
+        widgetPage = null;
+        widgetFrom = null;
+        if (!away) view().setVisibility(View.VISIBLE);
+        return true;
+    }
+
+    /**
+     * J09-1: the widget's page hasn't arrived yet. If it is on screen after all (a #fragment change can come with no
+     * page events), show it; otherwise load it again; if it never comes, open Home: never the lock screen, and never
+     * the page that was being left.
+     */
+    private void checkWidgetPage(int tap, String target, int attempt) {
+        view().postDelayed(() -> {
+            if (tap != widgetTap || !target.equals(widgetPage)) return;
+            switch (HouseholdLock.widgetWait(target.equals(view().getUrl()), attempt)) {
+                case SHOW:
+                    widgetPageArrived(target);
+                    break;
+                case RETRY:
+                    view().loadUrl(target);
+                    checkWidgetPage(tap, target, attempt + 1);
+                    break;
+                default:
+                    widgetPage = null;
+                    widgetFrom = null;
+                    supersedeQueuedLock();
+                    view().loadUrl(local("index.html"));
+                    break;
+            }
+        }, 2_000);
     }
 
     void cover() {
@@ -229,7 +327,7 @@ public class StoreRulesPlugin extends Plugin {
         // (re-locking here would queue a lock screen over the share). Only for a share that has just started: a
         // flag left over from an earlier share never keeps the view hidden. Any other page (Home, the checker)
         // shows now: a share that only changes its #fragment never fires onPageLoaded.
-        if (shareNavigation && lockedHere() && SystemClock.elapsedRealtime() - shareAt < 2_000) {
+        if (HouseholdLock.awaitingNewPage(shareNavigation, lockedHere(), SystemClock.elapsedRealtime() - shareAt)) {
             long at = shareAt;
             // If the share never replaces the page, fall back to the normal check (the lock screen) in time.
             view().postDelayed(() -> {
@@ -245,7 +343,9 @@ public class StoreRulesPlugin extends Plugin {
     }
 
     private void showUnlessLocked() {
-        if (!awaitingLockPage && !intercept(view().getUrl())) view().setVisibility(View.VISIBLE);
+        if (!awaitingLockPage && !coveredUntilDrawn && widgetPage == null && !intercept(view().getUrl())) {
+            view().setVisibility(View.VISIBLE);
+        }
     }
 
     @PluginMethod public void lockStatus(PluginCall call) {

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A5 widgets, dark: the bundled pages' dark dock, white text and brass icons (www/app.css). -->
+<resources>
+    <color name="widget_background">#0A2A22</color>
+    <color name="widget_text">#FFFFFF</color>
+    <color name="widget_muted">#CFE3D8</color>
+    <color name="widget_icon">#EFD6A7</color>
+</resources>

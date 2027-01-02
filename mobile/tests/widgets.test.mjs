@@ -1,0 +1,228 @@
+// A5 Home Screen widgets (Android first): what the widgets may hold, where a tap goes, and the home's hand-over.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+import vm from "node:vm";
+import { setImmediate as settle } from "node:timers/promises";
+import { createRequire } from "node:module";
+
+const read = file => readFileSync(new URL("../" + file, import.meta.url), "utf8");
+const java = name => read(`android/app/src/main/java/uk/keepwise/app/${name}.java`);
+const res = path => read(`android/app/src/main/res/${path}`);
+const logic = createRequire(import.meta.url)("../www/logic.js");
+
+function home(saved, Widgets, extra = {}) {
+  const pending = new Map();
+  const elements = {};
+  const radios = ["off", "monthly", "quarterly"].map(value => ({ value, addEventListener(name, fn) { this[name] = fn; } }));
+  const notes = {
+    addListener() {},
+    requestPermissions: async () => ({ display: "granted" }),
+    checkPermissions: async () => ({ display: "granted" }),
+    getPending: async () => ({ notifications: [...pending.values()] }),
+    async cancel({ notifications }) { notifications.forEach(n => pending.delete(n.id)); },
+    async schedule({ notifications }) { notifications.forEach(n => pending.set(n.id, n)); },
+  };
+  const context = vm.createContext({
+    ...extra,
+    Capacitor: { Plugins: { LocalNotifications: notes, Widgets } },
+    navigator: { onLine: false }, location: { hash: "" },
+    localStorage: { getItem: () => saved, setItem(key, value) { saved = value; }, removeItem() { saved = null; } },
+    addEventListener() {},
+    document: {
+      addEventListener() {}, visibilityState: "visible",
+      getElementById(id) { return elements[id] ??= { addEventListener() {}, setAttribute(k, v) { this[k] = v; } }; },
+      querySelectorAll(selector) { return selector === "[data-site]" ? [] : radios; },
+    },
+  });
+  context.window = context;
+  for (const file of ["logic.js", "app.js"]) vm.runInContext(read("www/" + file), context);
+  return {
+    choose(value) {
+      radios.forEach(r => { r.checked = r.value === value; });
+      radios.find(r => r.checked).change();
+    },
+  };
+}
+
+test("the home hands the widgets only the reminder choice, once it is confirmed, and when its schedule ends", async () => {
+  const sent = [];
+  const app = home("off", { update: async data => { sent.push(JSON.stringify(data)); } });
+  await settle();
+  assert.deepEqual(sent, ['{"checkIn":"off"}']);
+  app.choose("quarterly");
+  await settle();
+  // J09-8: the last of the 8 quarterly reminders just scheduled.
+  const until = logic.reminderDates("quarterly", new Date()).at(-1).getTime();
+  assert.equal(sent.at(-1), JSON.stringify({ checkIn: "quarterly", until }));
+  app.choose("off");
+  await settle();
+  assert.equal(sent.at(-1), '{"checkIn":"off"}');
+});
+
+test("a failed hand-over to the widgets is tried again, but never over a newer one (J09-8)", async () => {
+  const sent = [];
+  let failures = 2;
+  const timers = [];
+  home("off", { update: async data => {
+    sent.push(JSON.stringify(data));
+    if (failures-- > 0) throw new Error("not now");
+  } }, { setTimeout: (fn, ms) => { timers.push(ms); fn(); } });
+  for (let i = 0; i < 10; i++) await settle();
+  // Switching reminders off reaches the widget even after two failures: three tries in all, a second apart.
+  assert.deepEqual(sent, ['{"checkIn":"off"}', '{"checkIn":"off"}', '{"checkIn":"off"}']);
+  assert.deepEqual(timers, [1000, 1000]);
+  // It gives up after three tries.
+  const gaveUp = [];
+  home("off", { update: async data => { gaveUp.push(data); throw new Error("refused"); } }, { setTimeout: (fn) => fn() });
+  for (let i = 0; i < 10; i++) await settle();
+  assert.equal(gaveUp.length, 3);
+});
+
+test("without the widget bridge (iPhone, a browser) or when it fails, the home carries on", async () => {
+  home("monthly", undefined);
+  home("monthly", { update: async () => { throw new Error("refused"); } });
+  home("monthly", { update() { throw new Error("refused"); } });
+  await settle();
+});
+
+test("Java counts the same days as the home ring (logic.js reminderProgress)", () => {
+  const test = read("android/app/src/test/java/uk/keepwise/app/WidgetDataTest.java");
+  const cases = [...test.matchAll(/assertEquals\((\d+), WidgetData\.daysUntil\("(\w+)", at\((\d+), (\d+), (\d+), (\d+), (\d+)\)\)\)/g)];
+  assert.ok(cases.length >= 10);
+  for (const [, days, choice, y, m, d, h, min] of cases) {
+    const now = new Date(+y, +m - 1, +d, +h, +min);
+    assert.equal(logic.reminderProgress(choice, now).days, +days, `${choice} ${now}`);
+  }
+});
+
+test("taps are explicit, immutable and go to fixed bundled pages", () => {
+  const widgets = java("Widgets");
+  // J09-5: taps go to the private (not exported) WidgetTapActivity, which hands the fixed page over in the process.
+  assert.match(widgets, /new Intent\(context, WidgetTapActivity\.class\)/);
+  assert.match(widgets, /PendingIntent\.FLAG_IMMUTABLE/);
+  assert.doesNotMatch(widgets, /FLAG_MUTABLE|ACTION_CALL|tel:|http/);
+  assert.match(java("WidgetData"), /"emergency\.html"[\s\S]*"check-in\.html"[\s\S]*"lock\.html#card"/);
+  const tap = java("WidgetTapActivity");
+  assert.match(tap, /WidgetData\.page\(getIntent\(\)\.getStringExtra\(WidgetData\.EXTRA\)\)/);
+  assert.match(tap, /Widgets\.handOff\(page\);/);
+  const manifest = read("android/app/src/main/AndroidManifest.xml");
+  assert.match(manifest, /android:name="\.WidgetTapActivity"[^>]*android:exported="false"/);
+  // MainActivity is exported (the launcher): there the action alone opens nothing and no extra chooses a page.
+  const take = widgets.split("static String take(Intent intent) {")[1].split("\n    }")[0];
+  assert.match(take, /return takeHandOff\(\);/);
+  assert.doesNotMatch(take, /getStringExtra|WidgetData\.page/);
+  // The receivers aren't exported either: only the system delivers their updates and clock broadcasts.
+  for (const name of ["ContactWidget", "CheckInWidget", "CodeWordWidget"]) {
+    assert.match(manifest, new RegExp(`<receiver android:name="\\.${name}"[^>]*android:exported="false">`), name);
+  }
+  assert.match(java("MainActivity"), /setIntent\(intent\);\s*openShared\(intent\);\s*openWidget\(intent\);/);
+  // J09-9: a waiting or still-reading shared picture (or its failure note) can't replace the widget's page later.
+  assert.match(java("MainActivity").split("private void openWidget(Intent intent) {")[1].split("\n    }")[0],
+    /pending\.cancel\(\);\s*reads\.replace\([^;]*\);\s*rules\.openFromWidget\(page\);/);
+  // J09-1: the page about to load decides the lock (CLM-8810). The tap's page is tracked until it arrives; until then
+  // the page being left stays covered, any queued lock screen is dropped, and no new one is queued.
+  const plugin = java("StoreRulesPlugin");
+  const open = plugin.split("void openFromWidget(String page) {")[1].split("\n    }")[0];
+  assert.match(open, /widgetPage = target;/);
+  assert.match(open, /supersedeQueuedLock\(\);/);
+  assert.match(open, /view\(\)\.setVisibility\(View\.INVISIBLE\);/);
+  assert.match(open, /view\(\)\.post\(\(\) -> \{ if \(tap == widgetTap && target\.equals\(widgetPage\)\) view\(\)\.loadUrl\(target\); \}\);/);
+  assert.match(open, /checkWidgetPage\(tap, target, 1\);/);
+  assert.doesNotMatch(open, /openingShare/);
+  const intercept = plugin.split("private boolean intercept(String target) {")[1].split("\n    }")[0];
+  assert.match(intercept, /if \(!HouseholdLock\.requiresUnlock\(target\) \|\| session\.unlocked \|\| !enabled\(\)\) return false;\s*(\/\/[^\n]*\n\s*)*if \(widgetPage != null( \|\| coveredUntilDrawn)?\) return true;/);
+  // It is shown only once it has arrived, and if it never does, Home opens (never the lock screen).
+  // J09-4: shown once drawn (pageCommitVisible) or by its own check, never by the page-loaded path.
+  assert.match(plugin.split("void pageLoaded(WebView web) {")[1], /^[\s\S]*?if \(widgetPage != null\) return;\s*if \(awaitingLockPage\)/);
+  assert.match(plugin.split("void pageCommitVisible(String url) {")[1], /^\s*if \(widgetPageArrived\(url\)\) return;/);
+  assert.match(plugin.split("private void checkWidgetPage(")[1].split("\n    }")[0], /view\(\)\.loadUrl\(local\("index\.html"\)\)/);
+});
+
+test("the check-in widget redraws when the date, time or time zone changes, with no new permission", () => {
+  const manifest = read("android/app/src/main/AndroidManifest.xml");
+  const receiver = manifest.split('android:name=".CheckInWidget"')[1].split("</receiver>")[0];
+  // Intent.ACTION_TIME_CHANGED is the "android.intent.action.TIME_SET" broadcast.
+  for (const [action, constant] of [["DATE_CHANGED", "DATE_CHANGED"], ["TIME_SET", "TIME_CHANGED"], ["TIMEZONE_CHANGED", "TIMEZONE_CHANGED"]]) {
+    assert.match(receiver, new RegExp(`android\\.intent\\.action\\.${action}"`));
+    assert.match(java("CheckInWidget"), new RegExp(`Intent\\.ACTION_${constant}\\b`));
+  }
+  assert.match(java("CheckInWidget"), /Widgets\.refresh\(context\);/);
+});
+
+test("widgets stay on the Home Screen, read no network and add no permissions", () => {
+  const manifest = read("android/app/src/main/AndroidManifest.xml");
+  const permissions = [...manifest.matchAll(/uses-permission android:name="([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(permissions.sort(), [
+    "android.permission.ACCESS_NETWORK_STATE", "android.permission.INTERNET", "android.permission.POST_NOTIFICATIONS",
+    "android.permission.SCHEDULE_EXACT_ALARM", "android.permission.USE_BIOMETRIC",
+  ]);
+  for (const name of ["ContactWidget", "CheckInWidget", "CodeWordWidget"]) assert.match(manifest, new RegExp(`android:name="\\.${name}"`));
+  const infos = readdirSync(new URL("../android/app/src/main/res/xml/", import.meta.url)).filter(f => f.startsWith("widget_"));
+  assert.deepEqual(infos.sort(), ["widget_check_in.xml", "widget_code_word.xml", "widget_contact.xml"]);
+  for (const info of infos) {
+    // Older Android: Home Screen is the only category, with nothing about the lock screen.
+    assert.match(res("xml/" + info), /android:widgetCategory="home_screen"/);
+    assert.doesNotMatch(res("xml/" + info), /keyguard/);
+    // J09-2: from API 36, home_screen alone no longer keeps a widget off the lock screen; not_keyguard does.
+    const v36 = res("xml-v36/" + info);
+    const category = v36.match(/android:widgetCategory="([^"]+)"/)?.[1].split("|");
+    assert.deepEqual(category?.sort(), ["home_screen", "not_keyguard"], info);
+    // Otherwise the same widget as on older Android.
+    const attributes = (xml) => xml.replace(/<!--[\s\S]*?-->/g, "").replace(/android:widgetCategory="[^"]+"/, "");
+    assert.equal(attributes(v36), attributes(res("xml/" + info)), info);
+  }
+  const v36 = readdirSync(new URL("../android/app/src/main/res/xml-v36/", import.meta.url)).filter(f => f.startsWith("widget_"));
+  assert.deepEqual(v36.sort(), infos.sort());
+  for (const name of ["Widgets", "WidgetData", "WidgetsPlugin", "ContactWidget", "CheckInWidget", "CodeWordWidget"]) {
+    assert.doesNotMatch(java(name), /java\.net|HttpURLConnection|URL\(|WebView\b(?!\(\))|loadUrl/, name);
+  }
+});
+
+test("widgets are big enough for their words and count at larger text sizes (J09-10)", () => {
+  const dp = (xml, name) => Number(xml.match(new RegExp(`android:${name}="(\\d+)dp"`))[1]);
+  for (const dir of ["xml", "xml-v36"]) {
+    // Label: 12dp padding each side, a 28dp icon and 10dp gap leave room for the title (was 48dp at 110dp wide).
+    for (const info of ["widget_contact.xml", "widget_code_word.xml"]) {
+      assert.ok(dp(res(`${dir}/${info}`), "minWidth") - 12 * 2 - 28 - 10 >= 110, `${dir}/${info}`);
+    }
+    // Check-in: two title lines and the large count, with padding, at 1.3 times the text size.
+    assert.ok(dp(res(`${dir}/widget_check_in.xml`), "minHeight") >= 110, dir);
+  }
+});
+
+test("the code word widget has no word to show, and Who to contact shows no names or numbers", () => {
+  assert.match(java("CodeWordWidget"), /R\.string\.widget_code_word/);
+  assert.match(java("ContactWidget"), /R\.string\.widget_contact/);
+  // The label layout's only text is the fixed title from strings.xml.
+  const label = res("layout/widget_label.xml");
+  assert.equal([...label.matchAll(/<TextView/g)].length, 1);
+  assert.doesNotMatch(java("Widgets").split("static RemoteViews label")[1].split("static RemoteViews checkInViews")[0],
+    /getString\((?!text\))|prefs|checkIn/);
+  // The plugin takes one checked value and only from the bundled pages.
+  const plugin = java("WidgetsPlugin");
+  assert.match(plugin, /WidgetData\.checkIn\(keys, data\.opt\(WidgetData\.KEY\), data\.opt\(WidgetData\.UNTIL\)\)/);
+  assert.match(plugin, /url\.startsWith\(getBridge\(\)\.getLocalUrl\(\) \+ "\/"\)/);
+  // J09-6: main frame only (no JavascriptInterface bridge), and never a call left over from a page that has gone.
+  assert.match(plugin, /WebViewFeature\.WEB_MESSAGE_LISTENER/);
+  assert.match(plugin, /isUsingLegacyBridge\(\)/);
+  assert.match(plugin, /int page = pages;[\s\S]*if \(!mainFrameOnlyBridge\(\) \|\| page != pages\)/);
+  assert.match(java("MainActivity"), /super\.onPageStarted\(view, url, icon\);\s*WidgetsPlugin\.pageStarted\(\);/);
+});
+
+test("widget lines are the home screen's own, with their claims", () => {
+  const { claims } = JSON.parse(read("../content/claims/register.json"));
+  const strings = res("values/strings.xml");
+  const wording = name => strings.match(new RegExp(`name="${name}">([^<]+)<`))[1];
+  for (const [name, id] of [["widget_check_in", "CLM-4170"], ["widget_code_word", "CLM-8805"]]) {
+    const claim = claims.find(c => c.id === id);
+    assert.equal(claim.wording, wording(name), id);
+    assert.ok(claim.sources.includes("mobile/android/app/src/main/res/values/strings.xml"), id);
+  }
+  const index = read("www/index.html");
+  assert.match(index, /<a class="button--urgent" href="emergency\.html">Who to contact<\/a>/);
+  assert.equal(wording("widget_contact"), "Who to contact");
+  for (const name of ["widget_check_in", "widget_code_word", "widget_day", "widget_days"]) {
+    assert.ok((index + read("www/lock-settings.js") + read("www/app.js")).includes(wording(name)), name);
+  }
+});

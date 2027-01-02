@@ -1,0 +1,71 @@
+package uk.keepwise.app;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
+
+import android.content.Context;
+import android.content.Intent;
+import androidx.test.core.app.ApplicationProvider;
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.robolectric.RobolectricTestRunner;
+import org.robolectric.annotation.Config;
+
+/** J09-12: the widget tap hand-off (J09-5), a malformed preference (J09-7) and the schedule's end (J09-8). */
+@RunWith(RobolectricTestRunner.class)
+@Config(sdk = 35)
+public class WidgetsTest {
+    private static Context context() { return ApplicationProvider.getApplicationContext(); }
+
+    private static Intent fromAnotherApp(String widget) {
+        return new Intent(WidgetData.ACTION).putExtra(WidgetData.EXTRA, widget);
+    }
+
+    @Test
+    public void anotherAppsWidgetActionOpensNothing() {
+        Intent intent = fromAnotherApp(WidgetData.CONTACT);
+        assertNull(Widgets.take(intent));
+        // And nothing is left on the kept Intent to reopen a page later.
+        assertNull(intent.getAction());
+        assertFalse(intent.hasExtra(WidgetData.EXTRA));
+    }
+
+    @Test
+    public void theHandOffFromTheWidgetEntryPointOpensItsPageOnce() {
+        Widgets.handOff("emergency.html");
+        // The page comes from the hand-off, whatever extra the Intent carries.
+        assertEquals("emergency.html", Widgets.take(fromAnotherApp(WidgetData.CHECK_IN)));
+        assertNull(Widgets.take(fromAnotherApp(WidgetData.CHECK_IN)));
+        // Not a widget tap: the hand-off is left for the tap it belongs to.
+        Widgets.handOff("check-in.html");
+        assertNull(Widgets.take(new Intent(Intent.ACTION_MAIN)));
+        assertEquals("check-in.html", Widgets.take(new Intent(WidgetData.ACTION)));
+    }
+
+    @Test
+    public void aStoredValueOfAnotherTypeCountsAsOffAndIsCleared() {
+        context().getSharedPreferences("keepwise_widgets", Context.MODE_PRIVATE).edit().putInt(WidgetData.KEY, 3).commit();
+        assertEquals(WidgetData.OFF, Widgets.checkIn(context()));
+        assertFalse(context().getSharedPreferences("keepwise_widgets", Context.MODE_PRIVATE).contains(WidgetData.KEY));
+    }
+
+    @Test
+    public void theScheduleEndIsKeptWithAReminderAndDroppedWithOff() {
+        long until = 1_830_000_000_000L;
+        Widgets.saveCheckIn(context(), "monthly", until);
+        assertEquals("monthly", Widgets.checkIn(context()));
+        assertEquals(Instant.ofEpochMilli(until).atZone(ZoneId.systemDefault()).toLocalDateTime(),
+            Widgets.lastReminder(context()));
+        Widgets.saveCheckIn(context(), "off", until);
+        assertEquals(WidgetData.OFF, Widgets.checkIn(context()));
+        assertNull(Widgets.lastReminder(context()));
+        // A malformed end counts as none: no count.
+        context().getSharedPreferences("keepwise_widgets", Context.MODE_PRIVATE).edit().putString(WidgetData.UNTIL, "soon").commit();
+        LocalDateTime none = Widgets.lastReminder(context());
+        assertNull(none);
+    }
+}
